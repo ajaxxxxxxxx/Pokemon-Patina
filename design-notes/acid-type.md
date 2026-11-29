@@ -34,7 +34,7 @@ A nonvolatile major status condition that pressures defensive and setup Pokemon 
 
 Acid, Water, Poison and Ground types are immune. Ordinary burn and poison immunities still apply to attacks of every type, including Acid. The new status does not bypass them.
 
-Implementation decisions remaining: selection when stats are already at their minimum, interactions with stat-drop prevention and reversal, cures, status-cleansing abilities and ability suppression.
+Each end-of-turn activation selects uniformly from the five combat stats without filtering or rerolling at minimum stages. Use the existing stat-change pipeline (including ordinary stage limits and failure handling), modeled on Moody's random stat selection. Apply existing stat-change ability mechanics wherever applicable, including Contrary reversing the reduction into a boost and Simple doubling the stage change; do not introduce a Corroded-specific exception to Contrary. This creates a potential beneficial-status strategy analogous to Poison Heal and Toxic Orb. Erosion should follow the same selection rule. Cures, status-cleansing abilities, exact source attribution for prevention/reflection effects, and ability suppression integration remain implementation considerations. A dedicated self-corroding held item is not yet specified.
 
 ## Acid Rain
 
