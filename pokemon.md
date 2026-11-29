@@ -154,6 +154,12 @@ Minimum planned roster: 1,025 official Gen IX species + 29 original species + 1 
 
 Acid/Poison is intentionally unrepresented; do not force type-pair coverage. No regional Weedle, Kakuna, Weavile or Cursola. Rejected lower-tier and earlier regional brainstorms are not part of the roster.
 
+## Cry audio policy
+
+Retain only Eevee's audio sample for the entire Eevee family, including all official and new Eeveelutions and their Mega forms. Remove the eight official Eeveelution samples from the compiled ROM once all references are redirected and audited. Eevee retains normal playback; each non-Ghost Eeveelution uses a unique pitch setting, while Spectreon uses reversed playback. Mega Eeveelutions retain their ordinary form's playback identity and add a common slight distortion effect (including reversed playback for Mega Spectreon). Regional forms reuse their original species' cry at lower pitch. Reserve original new audio samples for genuinely new Pokemon rather than variants or derivatives of existing species. Other derived evolutions and Mega forms reuse existing samples; exact modifiers TBD.
+
+Implement species/form-specific playback metadata using the existing cry ID and audio engine where possible. Exact pitch values, distortion technique, reverse playback compatibility, interaction with existing contextual cry effects, and actual ROM savings require testing. No duplicated waveform assets for pitch or reversal variants.
+
 ## Production
 
 No species or moves implemented yet. Finalize TBD stats, names, evolution rules, moves, sprites, cries, encounters and balance. See [progression](progression-and-player-access.md) for availability requirements.
