@@ -22638,6 +22638,32 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_AcidSpray,
     },
 
+    [MOVE_LIGHT_LEVY] =
+    {
+        .name = COMPOUND_STRING("Light Levy"),
+        .description = COMPOUND_STRING(
+            "Drains energy with a bolt\n"
+            "and heals 75% of damage."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_ELECTRIC,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .healingMove = B_HEAL_BLOCKING >= GEN_6,
+        .contestEffect = CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONES,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_ABSORB,
+            .argument.absorbPercentage = 75,
+        }),
+        .battleAnimScript = gBattleAnimMove_Thunder,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {

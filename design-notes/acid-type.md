@@ -79,7 +79,7 @@ The design includes Flamethrower, elemental punch, Rock Blast and Aqua Jet count
 | Solvent Mist | Acid | Status | — | 100 | 15 | Target Sp. Defense -2 |
 | Concentrate | Acid | Status | — | — | 20 | User Sp. Attack +2; Minimize animation placeholder |
 | Acid Rain (working name) | Acid (draft) | Status | — | — | TBD | Establish Acid Rain; duration and other details follow weather rules |
-| Light Levy | Electric | Special | 75 | 100 | 10 | Solarceny signature candidate; restore 50% of damage dealt |
+| Light Levy | Electric | Special | 80 | 100 | 10 | Solarceny signature candidate; restores 75% of damage dealt, matching Oblivion Wing; Thunder animation and sound placeholder |
 | Radical Blast | Rock | Special | 20 | 90 | 10 | 2–5 hits; independent 10% burn and 10% ordinary poison checks per hit, burn checked first; normal status immunities apply; Rock Blast animation placeholder |
 
 Move contact flags, targeting, animations, exact distribution and implementation details remain open unless stated. Do not create duplicate versions of Erosion or the cross-defense attacks by treating encounter notes as separate move definitions. Erosion excludes accuracy and evasion; its stat pool is the same five combat stats as Corroded.
