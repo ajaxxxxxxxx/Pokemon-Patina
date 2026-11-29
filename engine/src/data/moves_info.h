@@ -22490,7 +22490,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Chemical Contam."),
         .description = COMPOUND_STRING(
             "Contaminates the foe\n"
-            "to inflict ordinary poison."),
+            "to badly poison it."),
         .effect = EFFECT_NON_VOLATILE_STATUS,
         .power = 0,
         .type = TYPE_ACID,
@@ -22499,7 +22499,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
-        .argument = { .nonVolatileStatus = MOVE_EFFECT_POISON },
+        .argument = { .nonVolatileStatus = MOVE_EFFECT_TOXIC },
         .magicCoatAffected = TRUE,
         .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
         .contestCategory = CONTEST_CATEGORY_SMART,
@@ -22568,7 +22568,74 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .mirrorMoveBanned = TRUE,
         .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
         .contestCategory = CONTEST_CATEGORY_SMART,
-        .battleAnimScript = gBattleAnimMove_NastyPlot,
+        .battleAnimScript = gBattleAnimMove_Minimize,
+    },
+
+    [MOVE_RADICAL_BLAST] =
+    {
+        .name = COMPOUND_STRING("Radical Blast"),
+        .description = COMPOUND_STRING(
+            "Hits 2 to 5 times. Each hit\n"
+            "may burn or poison."),
+        .effect = EFFECT_HIT,
+        .power = 20,
+        .type = TYPE_ROCK,
+        .accuracy = 90,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .multiHit = TRUE,
+        .ballisticMove = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_BURN,
+            .chance = 10,
+        }, {
+            .moveEffect = MOVE_EFFECT_POISON,
+            .chance = 10,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .battleAnimScript = gBattleAnimMove_RockBlast,
+    },
+
+    [MOVE_CAUSTIC_SQUALL] =
+    {
+        .name = COMPOUND_STRING("Caustic Squall"),
+        .description = COMPOUND_STRING(
+            "A physical acid gust that\n"
+            "targets the foe's Sp. Def."),
+        .effect = EFFECT_OSMOTIC_STRIKE,
+        .power = 50,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .battleAnimScript = gBattleAnimMove_AquaJet,
+    },
+
+    [MOVE_ACID_DRIZZLE] =
+    {
+        .name = COMPOUND_STRING("Acid Drizzle"),
+        .description = COMPOUND_STRING(
+            "A special acid shower that\n"
+            "targets the foe's Defense."),
+        .effect = EFFECT_PSYSHOCK,
+        .power = 50,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_AcidSpray,
     },
 
     // Z-Moves

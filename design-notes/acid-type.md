@@ -62,6 +62,7 @@ The design includes Flamethrower, elemental punch, Rock Blast and Aqua Jet count
 | Caustic Beam | Acid | Special | 130 | 90 | 5 | User Sp. Attack -2 |
 | Acidic Mist | Acid | Special | 80 | 100 | 10 | All adjacent; 10% poison |
 | Penetrating Solution | Acid | Special | 80 | 100 | 10 | Uses user's Sp. Attack against target's Defense (special damage) |
+| Acid Drizzle | Acid | Special | 50 | 100 | 10 | Weaker Penetrating Solution counterpart; uses Sp. Attack against Defense; noncontact; Acid Spray animation placeholder |
 | Etch | Acid | Physical | 40 | 100 | 30 | No additional effect |
 | Caustic Fang | Acid | Physical | 65 | 95 | 15 | 10% burn, 10% flinch |
 | Corrosive Punch | Acid | Physical | 75 | 100 | 15 | 10% burn; elemental punch counterpart |
@@ -69,16 +70,17 @@ The design includes Flamethrower, elemental punch, Rock Blast and Aqua Jet count
 | Chemical Barrage | Acid | Physical | 25 | 90 | 10 | 2–5 hits; Rock Blast counterpart |
 | Corrosive Claw | Acid | Physical | 80 | 100 | 15 | High critical-hit ratio |
 | Dissolving Strike | Acid | Physical | 120 | 100 | 15 | 1/3 recoil |
-| Osmotic Strike | Acid | Physical | 80 | 100 | 10 | Uses user's Attack against target's Sp. Defense; a 60 BP version or weaker counterpart remains an option for Precision Sting, not a settled replacement |
+| Osmotic Strike | Acid | Physical | 80 | 100 | 10 | Uses user's Attack against target's Sp. Defense |
+| Caustic Squall | Acid | Physical | 50 | 100 | 10 | Weaker Osmotic Strike counterpart; uses Attack against Sp. Defense; contact; Aqua Jet animation placeholder |
 | Corrode | Acid | Status | — | 85 | 15 | Inflicts Corroded |
 | Caustic Coating | Acid | Status | — | 85 | 15 | Burn |
-| Chemical Contamination | Acid | Status | — | 90 | 15 | Poison |
+| Chemical Contamination | Acid | Status | — | 90 | 15 | Badly poisons the target (Toxic status) |
 | Armor Dissolution | Acid | Status | — | 100 | 15 | Target Defense -2 |
 | Solvent Mist | Acid | Status | — | 100 | 15 | Target Sp. Defense -2 |
-| Concentrate | Acid | Status | — | — | 20 | User Sp. Attack +2 |
+| Concentrate | Acid | Status | — | — | 20 | User Sp. Attack +2; Minimize animation placeholder |
 | Acid Rain (working name) | Acid (draft) | Status | — | — | TBD | Establish Acid Rain; duration and other details follow weather rules |
 | Light Levy | Electric | Special | 75 | 100 | 10 | Solarceny signature candidate; restore 50% of damage dealt |
-| Radical Blast | Rock | Special | 25 | 90 | 10 | 2–5 hits, Rock Blast counterpart; chance to burn or poison; normal status immunities apply. Exact status odds and per-hit versus per-use checks TBD; BP, accuracy and PP draft |
+| Radical Blast | Rock | Special | 20 | 90 | 10 | 2–5 hits; independent 10% burn and 10% ordinary poison checks per hit, burn checked first; normal status immunities apply; Rock Blast animation placeholder |
 
 Move contact flags, targeting, animations, exact distribution and implementation details remain open unless stated. Do not create duplicate versions of Erosion or the cross-defense attacks by treating encounter notes as separate move definitions. Erosion excludes accuracy and evasion; its stat pool is the same five combat stats as Corroded.
 
