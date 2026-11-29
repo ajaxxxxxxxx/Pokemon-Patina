@@ -1877,6 +1877,12 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
     },
 
+    [EFFECT_OSMOTIC_STRIKE] =
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 0,
+    },
+
     [EFFECT_SECRET_POWER] =
     {
         .battleScript = BattleScript_EffectHit,
