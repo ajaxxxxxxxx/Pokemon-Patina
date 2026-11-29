@@ -1,0 +1,29 @@
+name: Import pinned Emerald Expansion
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-expansion.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Import exact upstream source tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          git remote add upstream https://github.com/rh-hideout/pokeemerald-expansion.git
+          git fetch --depth=1 upstream refs/tags/expansion/1.17.2
+          test "$(git rev-parse FETCH_HEAD^{commit})" = 79dd436920845ebc145577649de624f65298c209
+          test ! -e engine
+          git read-tree --prefix=engine/ FETCH_HEAD
+          git checkout-index -a
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Import pokeemerald-expansion 1.17.2 under engine/"
+          git push origin HEAD:main
