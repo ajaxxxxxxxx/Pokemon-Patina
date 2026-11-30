@@ -134,3 +134,8 @@ const u32 gMonFrontPic_CapPyroak[] = INCGFX_U32("graphics/pokemon/cap/pyroak/ani
 const u32 gMonBackPic_CapPyroak[] = INCGFX_U32("graphics/pokemon/cap/pyroak/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapPyroak[] = INCGFX_U16("graphics/pokemon/cap/pyroak/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapPyroak[] = INCGFX_U16("graphics/pokemon/cap/pyroak/shiny.pal", ".gbapal");
+// CAP revenankh
+const u32 gMonFrontPic_CapRevenankh[] = INCGFX_U32("graphics/pokemon/cap/revenankh/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapRevenankh[] = INCGFX_U32("graphics/pokemon/cap/revenankh/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapRevenankh[] = INCGFX_U16("graphics/pokemon/cap/revenankh/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapRevenankh[] = INCGFX_U16("graphics/pokemon/cap/revenankh/shiny.pal", ".gbapal");
