@@ -34,3 +34,8 @@ const u32 gMonFrontPic_CapCupra[] = INCGFX_U32("graphics/pokemon/cap/cupra/anim_
 const u32 gMonBackPic_CapCupra[] = INCGFX_U32("graphics/pokemon/cap/cupra/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapCupra[] = INCGFX_U16("graphics/pokemon/cap/cupra/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapCupra[] = INCGFX_U16("graphics/pokemon/cap/cupra/shiny.pal", ".gbapal");
+// CAP argalis
+const u32 gMonFrontPic_CapArgalis[] = INCGFX_U32("graphics/pokemon/cap/argalis/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapArgalis[] = INCGFX_U32("graphics/pokemon/cap/argalis/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapArgalis[] = INCGFX_U16("graphics/pokemon/cap/argalis/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapArgalis[] = INCGFX_U16("graphics/pokemon/cap/argalis/shiny.pal", ".gbapal");
