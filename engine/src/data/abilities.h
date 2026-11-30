@@ -2592,6 +2592,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Protects allies' accuracy."),
     },
 
+    [ABILITY_CORROSIVE_TOUCH] =
+    {
+        .name = _("Corrosive Touch"),
+        .description = COMPOUND_STRING("Contact may corrode foes."),
+        .aiRating = 5,
+    },
+
     [ABILITY_INSISTENT] =
     {
         .name = _("Insistent"),

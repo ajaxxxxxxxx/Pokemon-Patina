@@ -165,3 +165,13 @@ Implement species/form-specific playback metadata using the existing cry ID and 
 ## Production
 
 No species or moves implemented yet. Finalize TBD stats, names, evolution rules, moves, sprites, cries, encounters and balance. See [progression](progression-and-player-access.md) for availability requirements.
+
+
+## Latest roster revisions
+
+These assignments supersede earlier draft entries: Patinian Gastrodon HA Sand Force; Grimer/Muk Corrosive Body / Sticky Hold / HA Corrosive Touch; Beedrill HA Corrosive Touch; Charmite HA Magic Bounce; Houndour/Houndoom Flash Fire / Intimidate / HA Unnerve; Bellsprout family Chlorophyll / Corrosive Body / HA Gluttony; Dunsparce family Serene Grace / Run Away / HA Rattled; Girafarig family Normal/Acid; Radion/Isotore Flame Body / Caustic Body / HA Clear Body; Horsea family Marvel Scale / Sniper / HA Adaptability; Togecidic/Togechymic HA Acidify; Inchid Run Away / Shield Dust / HA Rattled; Acidcoil Shed Skin / Shield Dust / HA Marvel Scale; Corrosaur Regenerator / Multiscale / HA Marvel Scale; Solarceny Solar Power only; Mega Zephyreon Insistent.
+
+- Vitriol: 110/145/130/85/85/45 (600), Acidic Atmosphere.
+- Primal Vitriol: 110/160/155/100/130/45 (700), Primordial Corrosion; future implementation goal.
+- Mega Patinian Houndoom: Dark/Acid, 75/50/100/155/90/130 (600), Solar Power, Houndoominite; ordinary Mega graphics placeholder.
+- Corrosive Touch: 30% chance to inflict Corroded on a target struck by contact, subject to normal status and contact restrictions.
