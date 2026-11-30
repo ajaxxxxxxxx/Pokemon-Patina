@@ -227,6 +227,12 @@ BattleScript_MirrorArmorReflect::
 	trybattlerstatchange BS_SCRIPTING, STAT_CHANGE_SECOND_QUEUE | STAT_CHANGE_IGNORE_MIRROR_ARMOR
 	return
 
+BattleScript_CorrodedTurn::
+	printstring STRINGID_CORRODED_TURN
+	waitmessage B_WAIT_TIME_LONG
+	trystatchanges BS_ATTACKER, STAT_CHANGE_IGNORE_SELF | STAT_CHANGE_IGNORE_MIRROR_ARMOR
+	return
+
 BattleScript_EndTurnStatChange::
 	trystatchanges BS_ATTACKER, STAT_CHANGE_IGNORE_MIRROR_ARMOR
 	return
@@ -4389,6 +4395,12 @@ BattleScript_FlameOrbActivates::
 BattleScript_MoveEffectBurn::
 	statusanimation BS_EFFECT_BATTLER
 	printfromtable gGotBurnedStringIds
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_UpdateEffectStatusIconRet
+
+BattleScript_MoveEffectCorroded::
+	statusanimation BS_EFFECT_BATTLER, STATUS1_POISON
+	printstring STRINGID_CORRODED_INFLICTED
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_UpdateEffectStatusIconRet
 

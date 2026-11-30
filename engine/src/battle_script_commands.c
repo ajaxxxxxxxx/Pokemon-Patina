@@ -1730,6 +1730,10 @@ void SetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId effectBattle
         gBattleMons[effectBattler].status1 |= STATUS1_TOXIC_POISON;
         gBattlescriptCurrInstr = BattleScript_MoveEffectToxic;
         break;
+    case MOVE_EFFECT_CORRODED:
+        gBattleMons[effectBattler].status1 |= STATUS1_CORRODED;
+        gBattlescriptCurrInstr = BattleScript_MoveEffectCorroded;
+        break;
     case MOVE_EFFECT_FROSTBITE:
         gBattleMons[effectBattler].status1 |= STATUS1_FROSTBITE;
         gBattlescriptCurrInstr = BattleScript_MoveEffectFrostbite;
@@ -1760,7 +1764,7 @@ static bool32 CanApplyAdditionalEffect(const struct AdditionalEffect *additional
         return FALSE;
 
     // If Toxic Chain will activate it blocks all other non volatile effects
-    if (gBattleStruct->toxicChainPriority && additionalEffect->moveEffect <= MOVE_EFFECT_FROSTBITE)
+    if (gBattleStruct->toxicChainPriority && (additionalEffect->moveEffect <= MOVE_EFFECT_FROSTBITE || additionalEffect->moveEffect == MOVE_EFFECT_CORRODED))
         return FALSE;
 
     if (additionalEffect->self
@@ -6938,6 +6942,8 @@ static void Cmd_curestatuswithmove(void)
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FREEZE;
         else if (status & STATUS1_FROSTBITE)
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FROSTBITE;
+        else if (status & STATUS1_CORRODED)
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_CORRODED;
 
         gBattleScripting.battler = gBattlerAttacker;
 
@@ -11279,6 +11285,11 @@ void BS_TryPsychoShift(void)
     {
         gBattleCommunication[MULTISTRING_CHOOSER] = 5;
     }
+    else if ((gBattleMons[gBattlerAttacker].status1 & STATUS1_CORRODED)
+          && CanSetNonVolatileStatus(gBattlerAttacker, gBattlerTarget, attackerAbility, targetAbility, MOVE_EFFECT_CORRODED, CHECK_TRIGGER))
+    {
+        gBattleCommunication[MULTISTRING_CHOOSER] = 6;
+    }
     else if (IsSleepClauseActiveForSide(GetBattlerSide(gBattlerTarget)))
     {
         gBattlescriptCurrInstr = cmd->sleepClauseFailInstr;
@@ -11324,6 +11335,8 @@ void BS_CureStatus(void)
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FREEZE;
     else if (status & STATUS1_FROSTBITE)
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FROSTBITE;
+    else if (status & STATUS1_CORRODED)
+        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_CORRODED;
 
     gBattleScripting.battler = battler;
 

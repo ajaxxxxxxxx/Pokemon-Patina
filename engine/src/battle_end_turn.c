@@ -13,6 +13,7 @@
 #include "constants/abilities.h"
 #include "constants/items.h"
 #include "constants/moves.h"
+#include "random.h"
 
 static enum BattlerId GetBattlerSideForMessage(enum BattleSide side)
 {
@@ -617,6 +618,19 @@ static bool32 HandleEndTurnFrostbite(enum BattlerId battler)
     }
 
     return effect;
+}
+
+static bool32 HandleEndTurnCorroded(enum BattlerId battler)
+{
+    gBattleStruct->eventState.endTurnBattler++;
+    if (!(gBattleMons[battler].status1 & STATUS1_CORRODED) || !IsBattlerPresent(battler))
+        return FALSE;
+
+    // Select exactly once, including stats at their stage limits.
+    gBattlerAttacker = gBattlerTarget = battler;
+    SetStatChange(battler, RandomUniform(RNG_RANDOM_FROM_LIST, STAT_ATK, STAT_SPDEF), -1);
+    BattleScriptCall(BattleScript_CorrodedTurn);
+    return TRUE;
 }
 
 static bool32 HandleEndTurnNightmare(enum BattlerId battler)
@@ -1572,6 +1586,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(enum BattlerId battler) =
     [ENDTURN_POISON] = HandleEndTurnPoison,
     [ENDTURN_BURN] = HandleEndTurnBurn,
     [ENDTURN_FROSTBITE] = HandleEndTurnFrostbite,
+    [ENDTURN_CORRODED] = HandleEndTurnCorroded,
     [ENDTURN_NIGHTMARE] = HandleEndTurnNightmare,
     [ENDTURN_CURSE] = HandleEndTurnCurse,
     [ENDTURN_WRAP] = HandleEndTurnWrap,

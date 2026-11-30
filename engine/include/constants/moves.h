@@ -933,6 +933,7 @@ enum __attribute__((packed)) Move
     MOVE_CAUSTIC_SQUALL,
     MOVE_ACID_DRIZZLE,
     MOVE_LIGHT_LEVY,
+    MOVE_CORRODE,
 
     MOVES_COUNT,
 

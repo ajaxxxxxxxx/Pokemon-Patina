@@ -3681,6 +3681,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FREEZE;
                     if (gBattleMons[battler].status1 & STATUS1_FROSTBITE)
                         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FROSTBITE;
+                    if (gBattleMons[battler].status1 & STATUS1_CORRODED)
+                        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_CORRODED;
 
                     gBattleMons[battler].status1 = 0;
                     gBattleMons[battler].volatiles.nightmare = FALSE;
@@ -5296,6 +5298,10 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
     // Move specific checks
     switch (effect)
     {
+    case MOVE_EFFECT_CORRODED:
+        if (IS_BATTLER_ANY_TYPE(battlerDef, TYPE_ACID, TYPE_WATER) || IS_BATTLER_ANY_TYPE(battlerDef, TYPE_POISON, TYPE_GROUND))
+            battleScript = BattleScript_NotAffected;
+        break;
     case MOVE_EFFECT_POISON:
     case MOVE_EFFECT_TOXIC:
         if (gBattleMons[battlerDef].status1 & (STATUS1_POISON | STATUS1_TOXIC_POISON))
@@ -6488,7 +6494,7 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     switch (moveEffect)
     {
     case EFFECT_FACADE:
-        if (gBattleMons[battlerAtk].status1 & (STATUS1_BURN | STATUS1_PSN_ANY | STATUS1_PARALYSIS | STATUS1_FROSTBITE))
+        if (gBattleMons[battlerAtk].status1 & (STATUS1_BURN | STATUS1_PSN_ANY | STATUS1_PARALYSIS | STATUS1_FROSTBITE | STATUS1_CORRODED))
             modifier = uq4_12_multiply(modifier, UQ_4_12(2.0));
         break;
     case EFFECT_BRINE:
@@ -9000,6 +9006,11 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
         else if (gBattleMons[battler].status1 & STATUS1_FROSTBITE)
         {
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FROSTBITE;
+            outcome = IMMUNITY_STATUS_CLEARED;
+        }
+        else if (gBattleMons[battler].status1 & STATUS1_CORRODED)
+        {
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_CORRODED;
             outcome = IMMUNITY_STATUS_CLEARED;
         }
         break;

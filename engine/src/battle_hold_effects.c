@@ -779,6 +779,11 @@ static enum ItemEffect TryCureAnyStatus(enum BattlerId battler)
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FROSTBITE;
             curedStatus = TRUE;
         }
+        if (gBattleMons[battler].status1 & STATUS1_CORRODED)
+        {
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_CORRODED;
+            curedStatus = TRUE;
+        }
         if (gBattleMons[battler].volatiles.confusionTimer > 0)
             curedConfusion = TRUE;
         gBattleMons[battler].status1 = 0;

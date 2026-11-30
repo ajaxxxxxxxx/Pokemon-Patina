@@ -22638,6 +22638,23 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_AcidSpray,
     },
 
+    [MOVE_CORRODE] =
+    {
+        .name = COMPOUND_STRING("Corrode"),
+        .description = COMPOUND_STRING("Corrodes the foe,\n" "lowering stats each turn."),
+        .effect = EFFECT_NON_VOLATILE_STATUS,
+        .type = TYPE_ACID,
+        .accuracy = 85,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .argument = { .nonVolatileStatus = MOVE_EFFECT_CORRODED },
+        .magicCoatAffected = TRUE,
+        .contestEffect = CONTEST_EFFECT_WORSEN_CONDITION_OF_PREV_MONS,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_GastroAcid,
+    },
+
     [MOVE_LIGHT_LEVY] =
     {
         .name = COMPOUND_STRING("Light Levy"),

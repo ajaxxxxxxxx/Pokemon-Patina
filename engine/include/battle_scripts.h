@@ -151,6 +151,8 @@ extern const u8 BattleScript_MoveEffectPoison[];
 extern const u8 BattleScript_FlameOrbActivates[];
 extern const u8 BattleScript_MoveEffectBurn[];
 extern const u8 BattleScript_MoveEffectFrostbite[];
+extern const u8 BattleScript_MoveEffectCorroded[];
+extern const u8 BattleScript_CorrodedTurn[];
 extern const u8 BattleScript_MoveEffectFreeze[];
 extern const u8 BattleScript_MoveEffectParalysis[];
 extern const u8 BattleScript_MoveEffectUproar[];

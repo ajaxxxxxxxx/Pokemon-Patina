@@ -3008,6 +3008,10 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     // check non-volatile effects
     switch (nonVolatileStatus)
     {
+    case MOVE_EFFECT_CORRODED:
+        if (!CanSetNonVolatileStatus(battlerAtk, battlerDef, aiData->abilities[battlerAtk], abilityDef, MOVE_EFFECT_CORRODED, CHECK_TRIGGER) || abilityDef == ABILITY_CONTRARY)
+            ADJUST_SCORE(-10);
+        break;
     case MOVE_EFFECT_POISON:
     case MOVE_EFFECT_TOXIC:
         if (!AI_CanPoison(battlerAtk, battlerDef, abilityDef, move, aiData->partnerMove))

@@ -119,6 +119,7 @@ enum __attribute__((packed)) MoveEffect
     SECRET_POWER_ACC_MINUS_1,
 
     MOVE_EFFECT_RANDOM_COMBAT_STAT_MINUS,
+    MOVE_EFFECT_CORRODED,
     NUM_MOVE_EFFECTS
 };
 
