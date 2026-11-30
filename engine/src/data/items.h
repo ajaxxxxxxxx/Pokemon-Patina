@@ -9424,6 +9424,25 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_FlameOrb,
     },
 
+    [ITEM_TOXIC_BEAKER] =
+    {
+        .name = ITEM_NAME("Toxic Beaker"),
+        .price = 10000,
+        .holdEffect = HOLD_EFFECT_TOXIC_BEAKER,
+        .description = COMPOUND_STRING(
+            "Heals Acid types.\n"
+            "Corrodes other\n"
+            "susceptible holders."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        // Existing engine placeholder until external artwork is approved.
+        .iconPic = gItemIcon_AuxBottle,
+        .iconPalette = gItemIconPalette_AuxGuard,
+    },
+
     [ITEM_TOXIC_ORB] =
     {
         .name = ITEM_NAME("Toxic Orb"),

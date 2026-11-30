@@ -4398,6 +4398,8 @@ BattleScript_MoveEffectBurn::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_UpdateEffectStatusIconRet
 
+BattleScript_ToxicBeakerActivates::
+	call BattleScript_ItemPopUp_Scripting
 BattleScript_MoveEffectCorroded::
 	statusanimation BS_EFFECT_BATTLER, STATUS1_POISON
 	printstring STRINGID_CORRODED_INFLICTED

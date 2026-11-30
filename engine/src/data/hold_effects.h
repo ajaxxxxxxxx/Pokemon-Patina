@@ -326,6 +326,13 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
     {
     },
 
+    [HOLD_EFFECT_TOXIC_BEAKER] =
+    {
+        .leftovers = TRUE,
+        .orbs = TRUE,
+        .orbsWhiteHerbActivation = TRUE,
+    },
+
     [HOLD_EFFECT_BLACK_SLUDGE] =
     {
         .leftovers = TRUE,

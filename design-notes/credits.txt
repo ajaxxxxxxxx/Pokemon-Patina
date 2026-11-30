@@ -1,0 +1,5 @@
+POKEMON PATINA — THIRD-PARTY ASSET CREDITS
+
+Record every approved external asset imported into the project, including asset name, author/source, original URL, license, modifications, and destination path. Obtain project owner approval before importing any external free-use artwork. Preserve required license notices.
+
+No new external assets have been imported for Toxic Beaker. Existing engine artwork is used as a temporary placeholder.
