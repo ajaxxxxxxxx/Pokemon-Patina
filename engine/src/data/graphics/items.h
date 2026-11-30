@@ -2112,3 +2112,6 @@ const u16 gItemIconPalette_SwapSnack[] = INCGFX_U16("graphics/items/icon_palette
 
 const u32 gItemIcon_TwiceSpicedRadish[] = INCGFX_U32("graphics/items/icons/twice_spiced_radish.png", ".4bpp.smol");
 const u16 gItemIconPalette_TwiceSpicedRadish[] = INCGFX_U16("graphics/items/icon_palettes/twice_spiced_radish.pal", ".gbapal");
+
+const u32 gItemIcon_ToxicBeaker[] = INCGFX_U32("graphics/items/icons/toxic_beaker.png", ".4bpp.smol");
+const u16 gItemIconPalette_ToxicBeaker[] = INCGFX_U16("graphics/items/icon_palettes/toxic_beaker.pal", ".gbapal");

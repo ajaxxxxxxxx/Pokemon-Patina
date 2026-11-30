@@ -1755,6 +1755,8 @@ extern const u32 gItemIcon_FineRemedy[];
 extern const u16 gItemIconPalette_FineRemedy[];
 extern const u32 gItemIcon_SuperbRemedy[];
 extern const u16 gItemIconPalette_SuperbRemedy[];
+extern const u32 gItemIcon_ToxicBeaker[];
+extern const u16 gItemIconPalette_ToxicBeaker[];
 extern const u32 gItemIcon_AuxBottle[];
 extern const u16 gItemIconPalette_AuxEvasion[];
 extern const u16 gItemIconPalette_AuxGuard[];

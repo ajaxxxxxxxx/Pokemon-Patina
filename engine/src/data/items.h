@@ -9438,9 +9438,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 30,
-        // Existing engine placeholder until external artwork is approved.
-        .iconPic = gItemIcon_AuxBottle,
-        .iconPalette = gItemIconPalette_AuxGuard,
+        .iconPic = gItemIcon_ToxicBeaker,
+        .iconPalette = gItemIconPalette_ToxicBeaker,
     },
 
     [ITEM_TOXIC_ORB] =

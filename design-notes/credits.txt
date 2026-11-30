@@ -1,5 +1,10 @@
 POKEMON PATINA — THIRD-PARTY ASSET CREDITS
 
-Record every approved external asset imported into the project, including asset name, author/source, original URL, license, modifications, and destination path. Obtain project owner approval before importing any external free-use artwork. Preserve required license notices.
+Obtain project owner approval before importing external assets. Record the in-game asset, source, author, URL, and license. Include Modifications only when changes are made. Preserve required license notices.
 
-No new external assets have been imported for Toxic Beaker. Existing engine artwork is used as a temporary placeholder.
+Asset: Toxic Beaker icon
+Source: Colorful Potion and Elixir Pack
+Author: ChrisPpop
+URL: https://chrisppop.itch.io/colorful-potion-and-elixir-pack
+License: CC0
+Modifications: centered on a 24x24 canvas and converted to a 4-bit indexed palette for Pokémon item icon use.

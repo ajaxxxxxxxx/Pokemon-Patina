@@ -38,7 +38,7 @@ Each end-of-turn activation selects uniformly from the five combat stats without
 
 ## Toxic Beaker
 
-Reusable held item. Acid-type holders restore 1/16 maximum HP in the Black Sludge/Leftovers phase; non-Acid holders become Corroded in the status-orb phase if eligible under ordinary Corroded immunity and major-status rules. Water, Ground and Poison holders that are not Acid-type receive no effect. Acid typing takes precedence for dual types. The item is independent of Vitriol's Primal Reversion catalyst. Existing item suppression and healing restrictions apply. Temporary icon: the engine's existing Aux Guard bottle; external artwork requires approval and attribution in credits.txt. Acquisition and final pricing remain open.
+Reusable held item. Acid-type holders restore 1/16 maximum HP in the Black Sludge/Leftovers phase; non-Acid holders become Corroded in the status-orb phase if eligible under ordinary Corroded immunity and major-status rules. Water, Ground and Poison holders that are not Acid-type receive no effect. Acid typing takes precedence for dual types. The item is independent of Vitriol's Primal Reversion catalyst. Existing item suppression and healing restrictions apply. Icon: yellow flask from Colorful Potion and Elixir Pack (see credits.txt). Acquisition and final pricing remain open.
 
 ## Acid Rain
 
