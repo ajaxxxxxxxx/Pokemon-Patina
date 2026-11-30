@@ -1,0 +1,44 @@
+name: CAP developer import test
+on:
+  workflow_dispatch:
+  push:
+    branches: [Patina-Map-Cleanup]
+    paths:
+      - 'tools/cap_import/**'
+      - '.github/workflows/import-cap.yml'
+permissions:
+  contents: write
+concurrency:
+  group: cap-import-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test-import:
+    if: github.ref == 'refs/heads/Patina-Map-Cleanup'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r tools/cap_import/requirements.txt
+      - name: Import test family and validate generated files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for species in protowatt krilowatt; do
+            python tools/cap_import/import_cap.py "$species"
+            python tools/cap_import/import_cap.py "$species" --apply
+            python tools/cap_import/check_assets.py "$species"
+            git add engine design-notes/credits.txt
+            if ! git diff --cached --quiet; then
+              git commit -m "Import CAP battle assets and data: $species"
+            fi
+          done
+          git push origin HEAD:Patina-Map-Cleanup
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cap-import-reports
+          path: tools/cap_import/.work/preview/*/report.json
