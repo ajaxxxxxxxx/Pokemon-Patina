@@ -156,7 +156,7 @@ Acid/Poison is intentionally unrepresented; do not force type-pair coverage. No 
 
 ## Cry audio policy
 
-Demo policy: all Mega forms and Eeveelutions use the unmodified base cry (Eevee for its entire family). Pitch, reversal and distortion are future work.
+Demo policy: most Mega forms use the unmodified cry of their source species. Preserve existing unique cry audio for atypical forms (including Mega Slowbro) where the upstream cry implementation is exceptional. All Eeveelutions use Eevee's unmodified cry. Pitch, reversal and distortion are future work. Do not remove a sample until its remaining references have been audited.
 
 Retain only Eevee's audio sample for the entire Eevee family, including all official and new Eeveelutions and their Mega forms. Remove the eight official Eeveelution samples from the compiled ROM once all references are redirected and audited. Eevee retains normal playback; each non-Ghost Eeveelution uses a unique pitch setting, while Spectreon uses reversed playback. Mega Eeveelutions retain their ordinary form's playback identity and add a common slight distortion effect (including reversed playback for Mega Spectreon). Regional forms reuse their original species' cry at lower pitch. Reserve original new audio samples for genuinely new Pokemon rather than variants or derivatives of existing species. Other derived evolutions and Mega forms reuse existing samples; exact modifiers TBD.
 
