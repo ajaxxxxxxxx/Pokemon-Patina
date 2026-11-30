@@ -20,3 +20,8 @@ Species: Crucibelle
 Source: Smogon CAP / Pokemon Showdown species data (CAP ID -39)
 Competitive reference: https://www.smogon.com/dex/sv/pokemon/crucibelle/
 Graphics: existing engine placeholders only; external artwork not imported.
+
+Species: Solotl
+Source: Smogon CAP / Pokemon Showdown species data (CAP ID -56)
+Competitive reference: https://www.smogon.com/dex/sv/pokemon/solotl/
+Graphics: existing engine placeholders only; external artwork not imported.
