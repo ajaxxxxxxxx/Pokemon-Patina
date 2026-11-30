@@ -1054,6 +1054,9 @@ enum __attribute__((packed)) Item
 
     ITEM_TOXIC_BEAKER = 874,
 
+    ITEM_BUTTERFREEITE = 875,
+    ITEM_EEVEEITE = 876,
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
