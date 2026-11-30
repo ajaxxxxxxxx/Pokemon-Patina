@@ -149,3 +149,8 @@ const u32 gMonFrontPic_CapShox[] = INCGFX_U32("graphics/pokemon/cap/shox/anim_fr
 const u32 gMonBackPic_CapShox[] = INCGFX_U32("graphics/pokemon/cap/shox/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapShox[] = INCGFX_U16("graphics/pokemon/cap/shox/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapShox[] = INCGFX_U16("graphics/pokemon/cap/shox/shiny.pal", ".gbapal");
+// CAP smogecko
+const u32 gMonFrontPic_CapSmogecko[] = INCGFX_U32("graphics/pokemon/cap/smogecko/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapSmogecko[] = INCGFX_U32("graphics/pokemon/cap/smogecko/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapSmogecko[] = INCGFX_U16("graphics/pokemon/cap/smogecko/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapSmogecko[] = INCGFX_U16("graphics/pokemon/cap/smogecko/shiny.pal", ".gbapal");
