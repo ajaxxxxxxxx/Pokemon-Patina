@@ -2687,3 +2687,9 @@ static const u16 sPatinaHORSEAForms[] = {
     SPECIES_HORSEA_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaCELEBIForms[] = {
+    SPECIES_CELEBI,
+    SPECIES_CELEBI_PATINA,
+    FORM_SPECIES_END,
+};
