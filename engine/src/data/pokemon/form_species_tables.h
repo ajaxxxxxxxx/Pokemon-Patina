@@ -770,6 +770,7 @@ static const u16 sCorsolaFormSpeciesIdTable[] = {
 #if P_GALARIAN_FORMS
     SPECIES_CORSOLA_GALAR,
 #endif
+    SPECIES_CORSOLA_PATINA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_CORSOLA

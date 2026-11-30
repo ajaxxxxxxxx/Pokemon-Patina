@@ -7210,6 +7210,86 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .formSpeciesIdTable = sCorsolaFormSpeciesIdTable,
     },
 
+    [SPECIES_CORSOLA_PATINA] =
+    {
+        .baseHP = 65,
+        .baseAttack = 35,
+        .baseDefense = 115,
+        .baseSpeed = 35,
+        .baseSpAttack = 45,
+        .baseSpDefense = 115,
+        .types = MON_TYPES(TYPE_ROCK, TYPE_ACID),
+        .catchRate = 60,
+    #if P_UPDATED_EXP_YIELDS >= GEN_7
+        .expYield = 144,
+    #elif P_UPDATED_EXP_YIELDS >= GEN_5
+        .expYield = 133,
+    #else
+        .expYield = 113,
+    #endif
+        .evYield_Defense = 1,
+        .evYield_SpDefense = 1,
+        .itemRare = ITEM_LUMINOUS_MOSS,
+        .genderRatio = PERCENT_FEMALE(75),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_WATER_3),
+        .abilities = { ABILITY_NATURAL_CURE, ABILITY_HUSTLE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_PINK,
+        .speciesName = _("Corsola"),
+        .cryId = CRY_CORSOLA,
+        .natDexNum = NATIONAL_DEX_CORSOLA,
+        .categoryName = _("Coral"),
+        .height = 6,
+        .weight = 50,
+        .description = COMPOUND_STRING(
+            "Corsola live in warm southern seas.\n"
+            "If the sea becomes polluted, the beautiful\n"
+            "coral stalks become discolored and crumble\n"
+            "away in tatters."),
+        .pokemonScale = 410,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Corsola,
+        .frontPicSize = MON_COORDS_SIZE(48, 40),
+        .frontPicYOffset = 12,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 11),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_H_SLIDE,
+        .backPic = gMonBackPic_Corsola,
+        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 40) : MON_COORDS_SIZE(56, 48),
+        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 12 : 8,
+        .backAnimId = BACK_ANIM_H_SLIDE,
+        .palette = gMonPalette_Corsola,
+        .shinyPalette = gMonShinyPalette_Corsola,
+        .iconSprite = gMonIcon_Corsola,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 1, SHADOW_SIZE_M)
+        FOOTPRINT(Corsola)
+        OVERWORLD(
+            sPicTable_Corsola,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Corsola,
+            gShinyOverworldPalette_Corsola
+        )
+        .levelUpLearnset = sCorsolaLevelUpLearnset,
+        .teachableLearnset = sCorsolaTeachableLearnset,
+        .eggMoveLearnset = sCorsolaEggMoveLearnset,
+        .formSpeciesIdTable = sCorsolaFormSpeciesIdTable,
+        .isPatinianForm = TRUE,
+    },
+
 #if P_GALARIAN_FORMS
     [SPECIES_CORSOLA_GALAR] =
     {
