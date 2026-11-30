@@ -184,5 +184,37 @@
     "shiny": "UNVERIFIED",
     "analysis": "UNVERIFIED",
     "reviewed": false
+  },
+  "chuggalong": {
+    "concept": "Gekokeso",
+    "stats": "Brambane",
+    "movepool": "sun_dew (original)",
+    "leadership": "dex; ausma; kenn; shnowshner; SHSP",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/cap-34-final-product-2-0-release.3743641/"
+    ]
+  },
+  "monohm": {
+    "design": "AmamamA (final design artwork)",
+    "stats": "jas61292",
+    "shiny": "Darquezze (original shiny sprites)",
+    "dex": "Bice",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/cap-prevos-monohm-duohm-final-product.3670052/",
+      "https://www.smogon.com/forums/threads/cap-prevos-monohm-and-duohm-movepools.3685008/"
+    ]
+  },
+  "duohm": {
+    "design": "Slapperfish (final design artwork)",
+    "stats": "jas61292",
+    "shiny": "Darquezze (original shiny sprites)",
+    "dex": "Bice",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/cap-prevos-monohm-duohm-final-product.3670052/",
+      "https://www.smogon.com/forums/threads/cap-prevos-monohm-and-duohm-movepools.3685008/"
+    ]
   }
 }
