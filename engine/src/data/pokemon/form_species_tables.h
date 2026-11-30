@@ -2590,3 +2590,9 @@ static const u16 sPatinaBELLSPROUTForms[] = {
     SPECIES_BELLSPROUT_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaARBOKForms[] = {
+    SPECIES_ARBOK,
+    SPECIES_ARBOK_PATINA,
+    FORM_SPECIES_END,
+};
