@@ -6614,7 +6614,8 @@ bool32 IsSpeciesRegionalForm(enum Species species)
     return gSpeciesInfo[species].isAlolanForm
         || gSpeciesInfo[species].isGalarianForm
         || gSpeciesInfo[species].isHisuianForm
-        || gSpeciesInfo[species].isPaldeanForm;
+        || gSpeciesInfo[species].isPaldeanForm
+        || gSpeciesInfo[species].isPatinianForm;
 }
 
 bool32 IsSpeciesRegionalFormFromRegion(enum Species species, enum Region region)
@@ -6625,6 +6626,7 @@ bool32 IsSpeciesRegionalFormFromRegion(enum Species species, enum Region region)
     case REGION_GALAR:  return gSpeciesInfo[species].isGalarianForm;
     case REGION_HISUI:  return gSpeciesInfo[species].isHisuianForm;
     case REGION_PALDEA: return gSpeciesInfo[species].isPaldeanForm;
+    case REGION_PATINA: return gSpeciesInfo[species].isPatinianForm;
     default:            return FALSE;
     }
 }
