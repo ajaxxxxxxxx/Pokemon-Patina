@@ -468,5 +468,22 @@
       "https://www.smogon.com/forums/threads/smogons-first-create-a-pokemon-reflections-opinions-and-closing.35326/",
       "https://www.smogon.com/forums/threads/cap-revision-syclant-final-thread.48130/"
     ]
+  },
+  "breezi": {
+    "leadership": "Birkal (final product compilation)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/breezi-final-product.3488792/"
+    ]
+  },
+  "fidgit": {
+    "leadership": "Sunday",
+    "concept": "Aldaron; Magmortified",
+    "stats": "gengod (original)",
+    "movepool": "X-Act (original)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/dex/sv/pokemon/fidgit/"
+    ]
   }
 }
