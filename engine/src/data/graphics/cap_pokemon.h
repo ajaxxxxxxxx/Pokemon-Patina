@@ -204,3 +204,8 @@ const u32 gMonFrontPic_CapSyclar[] = INCGFX_U32("graphics/pokemon/cap/syclar/ani
 const u32 gMonBackPic_CapSyclar[] = INCGFX_U32("graphics/pokemon/cap/syclar/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapSyclar[] = INCGFX_U16("graphics/pokemon/cap/syclar/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapSyclar[] = INCGFX_U16("graphics/pokemon/cap/syclar/shiny.pal", ".gbapal");
+// CAP syclant
+const u32 gMonFrontPic_CapSyclant[] = INCGFX_U32("graphics/pokemon/cap/syclant/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapSyclant[] = INCGFX_U32("graphics/pokemon/cap/syclant/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapSyclant[] = INCGFX_U16("graphics/pokemon/cap/syclant/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapSyclant[] = INCGFX_U16("graphics/pokemon/cap/syclant/shiny.pal", ".gbapal");
