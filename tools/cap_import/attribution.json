@@ -216,5 +216,33 @@
       "https://www.smogon.com/forums/threads/cap-prevos-monohm-duohm-final-product.3670052/",
       "https://www.smogon.com/forums/threads/cap-prevos-monohm-and-duohm-movepools.3685008/"
     ]
+  },
+  "cyclohm": {
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/movepool-revisions-cyclohm.74951/",
+      "https://www.smogon.com/forums/threads/cap-updates-cyclohm-pokedex-submissions.3669328/"
+    ]
+  },
+  "pluffle": {
+    "dex": "Sunfished (original Pokédex entries)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/cap-22-pre-evo-part-8-pokedex-submissions.3591643/"
+    ]
+  },
+  "kerfluffle": {
+    "dex": "Deck Knight (original Pokédex entries)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/articles/cap-22-kerfluffle"
+    ]
+  },
+  "brattler": {
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/cap-5-pre-evo-part-8-dex-entry-submissions.3485916/",
+      "https://www.smogon.com/forums/threads/cap-data-page-assistance.3727559/page-3"
+    ]
   }
 }
