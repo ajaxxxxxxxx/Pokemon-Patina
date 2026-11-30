@@ -270,6 +270,7 @@ static const u16 sVictreebelFormSpeciesIdTable[] = {
 #if P_GEN_9_MEGA_EVOLUTIONS
     SPECIES_VICTREEBEL_MEGA,
 #endif
+    SPECIES_VICTREEBEL_PATINA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_BELLSPROUT
