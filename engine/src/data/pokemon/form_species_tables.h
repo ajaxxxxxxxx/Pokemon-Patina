@@ -2648,3 +2648,9 @@ static const u16 sPatinaFARIGIRAFForms[] = {
     SPECIES_FARIGIRAF_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaGIRAFARIGForms[] = {
+    SPECIES_GIRAFARIG,
+    SPECIES_GIRAFARIG_PATINA,
+    FORM_SPECIES_END,
+};
