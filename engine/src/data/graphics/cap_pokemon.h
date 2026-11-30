@@ -169,3 +169,8 @@ const u32 gMonFrontPic_CapSwirlpool[] = INCGFX_U32("graphics/pokemon/cap/swirlpo
 const u32 gMonBackPic_CapSwirlpool[] = INCGFX_U32("graphics/pokemon/cap/swirlpool/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapSwirlpool[] = INCGFX_U16("graphics/pokemon/cap/swirlpool/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapSwirlpool[] = INCGFX_U16("graphics/pokemon/cap/swirlpool/shiny.pal", ".gbapal");
+// CAP coribalis
+const u32 gMonFrontPic_CapCoribalis[] = INCGFX_U32("graphics/pokemon/cap/coribalis/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapCoribalis[] = INCGFX_U32("graphics/pokemon/cap/coribalis/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapCoribalis[] = INCGFX_U16("graphics/pokemon/cap/coribalis/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapCoribalis[] = INCGFX_U16("graphics/pokemon/cap/coribalis/shiny.pal", ".gbapal");
