@@ -12138,6 +12138,76 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .levelUpLearnset = sHeatmorLevelUpLearnset,
         .teachableLearnset = sHeatmorTeachableLearnset,
         .eggMoveLearnset = sHeatmorEggMoveLearnset,
+        .formSpeciesIdTable = sPatinaHEATMORForms,
+    },
+
+    [SPECIES_HEATMOR_PATINA] =
+    {
+        .baseHP = 85,
+        .baseAttack = 75,
+        .baseDefense = 85,
+        .baseSpeed = 39,
+        .baseSpAttack = 115,
+        .baseSpDefense = 85,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_ACID),
+        .catchRate = 90,
+        .expYield = 169,
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_FLASH_FIRE, ABILITY_LIQUID_OOZE, ABILITY_CONTRARY },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("Heatmor"),
+        .cryId = CRY_HEATMOR,
+        .natDexNum = NATIONAL_DEX_HEATMOR,
+        .categoryName = _("Anteater"),
+        .height = 14,
+        .weight = 580,
+        .description = COMPOUND_STRING(
+            "It draws in air through its tail,\n"
+            "transforms it into fire, and uses it like\n"
+            "a tongue. They burn through Durant's steel\n"
+            "bodies and consume their insides."),
+        .pokemonScale = 265,
+        .pokemonOffset = 2,
+        .trainerScale = 262,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Heatmor,
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
+        .frontPicYOffset = 6,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 40),
+            ANIMCMD_FRAME(0, 5),
+        ),
+        .frontAnimId = ANIM_H_SHAKE,
+        .backPic = gMonBackPic_Heatmor,
+        .backPicSize = MON_COORDS_SIZE(64, 24),
+        .backPicYOffset = 21,
+        .backAnimId = BACK_ANIM_DIP_RIGHT_SIDE,
+        .palette = gMonPalette_Heatmor,
+        .shinyPalette = gMonShinyPalette_Heatmor,
+        .iconSprite = gMonIcon_Heatmor,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(5, 7, SHADOW_SIZE_L)
+        FOOTPRINT(Heatmor)
+        OVERWORLD(
+            sPicTable_Heatmor,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Heatmor,
+            gShinyOverworldPalette_Heatmor
+        )
+        .levelUpLearnset = sHeatmorLevelUpLearnset,
+        .teachableLearnset = sHeatmorTeachableLearnset,
+        .eggMoveLearnset = sHeatmorEggMoveLearnset,
+        .formSpeciesIdTable = sPatinaHEATMORForms,
+        .isPatinianForm = TRUE,
     },
 #endif //P_FAMILY_HEATMOR
 

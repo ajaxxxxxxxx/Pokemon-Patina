@@ -2713,3 +2713,9 @@ static const u16 sPatinaFINNEONForms[] = {
     SPECIES_FINNEON_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaHEATMORForms[] = {
+    SPECIES_HEATMOR,
+    SPECIES_HEATMOR_PATINA,
+    FORM_SPECIES_END,
+};
