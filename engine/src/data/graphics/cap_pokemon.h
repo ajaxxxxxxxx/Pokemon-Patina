@@ -79,3 +79,8 @@ const u32 gMonFrontPic_CapPluffle[] = INCGFX_U32("graphics/pokemon/cap/pluffle/a
 const u32 gMonBackPic_CapPluffle[] = INCGFX_U32("graphics/pokemon/cap/pluffle/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapPluffle[] = INCGFX_U16("graphics/pokemon/cap/pluffle/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapPluffle[] = INCGFX_U16("graphics/pokemon/cap/pluffle/shiny.pal", ".gbapal");
+// CAP kerfluffle
+const u32 gMonFrontPic_CapKerfluffle[] = INCGFX_U32("graphics/pokemon/cap/kerfluffle/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapKerfluffle[] = INCGFX_U32("graphics/pokemon/cap/kerfluffle/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapKerfluffle[] = INCGFX_U16("graphics/pokemon/cap/kerfluffle/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapKerfluffle[] = INCGFX_U16("graphics/pokemon/cap/kerfluffle/shiny.pal", ".gbapal");
