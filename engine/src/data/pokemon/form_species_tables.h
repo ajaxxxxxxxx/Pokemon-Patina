@@ -2669,3 +2669,9 @@ static const u16 sPatinaHOUNDOURForms[] = {
     SPECIES_HOUNDOUR_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaKINGDRAForms[] = {
+    SPECIES_KINGDRA,
+    SPECIES_KINGDRA_PATINA,
+    FORM_SPECIES_END,
+};
