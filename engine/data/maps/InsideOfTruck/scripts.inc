@@ -18,7 +18,7 @@ InsideOfTruck_EventScript_SetIntroFlags::
 	clearflag FLAG_HIDE_MAP_NAME_POPUP
 	setrespawn HEAL_LOCATION_PATINA_LAB_DEMO
 	setvar VAR_LITTLEROOT_INTRO_STATE, 1
-	setdynamicwarp MAP_PATINA_LAB_DEMO, 14, 28
+	setdynamicwarp MAP_PATINA_LAB_DEMO, 20, 28
 	releaseall
 	end
 
