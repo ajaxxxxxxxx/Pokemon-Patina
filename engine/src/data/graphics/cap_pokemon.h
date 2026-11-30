@@ -139,3 +139,8 @@ const u32 gMonFrontPic_CapRevenankh[] = INCGFX_U32("graphics/pokemon/cap/revenan
 const u32 gMonBackPic_CapRevenankh[] = INCGFX_U32("graphics/pokemon/cap/revenankh/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapRevenankh[] = INCGFX_U16("graphics/pokemon/cap/revenankh/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapRevenankh[] = INCGFX_U16("graphics/pokemon/cap/revenankh/shiny.pal", ".gbapal");
+// CAP flox
+const u32 gMonFrontPic_CapFlox[] = INCGFX_U32("graphics/pokemon/cap/flox/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapFlox[] = INCGFX_U32("graphics/pokemon/cap/flox/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapFlox[] = INCGFX_U16("graphics/pokemon/cap/flox/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapFlox[] = INCGFX_U16("graphics/pokemon/cap/flox/shiny.pal", ".gbapal");
