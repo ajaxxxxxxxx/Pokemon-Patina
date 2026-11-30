@@ -101,3 +101,17 @@ Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc
 Data revision: 51d66c4096cbc62343fd76d075810e5bf269a8d1
 Modifications: crop, nearest-neighbor fit, joint GBA color quantization and dominant shiny color mapping (normal silhouette retained), duplicate static front frame. Individual artists and analysis authors pending verified attribution. Icon, cry, footprint and overworld retain engine placeholders.
 CAP IMPORT crucibelle END
+
+CAP IMPORT crucibelle-mega BEGIN
+Asset: Crucibelle-Mega battle sprites and species/learnset data
+Source: Smogon Create-A-Pokemon Project / Pokemon Showdown contributors
+Project: https://www.smogon.com/cap/
+Usage terms: https://www.smogon.com/forums/threads/ask-a-simple-question-get-a-simple-answer-cap-v-3-0-read-the-op.3463255/
+Competitive reference: https://www.smogon.com/dex/sv/pokemon/crucibelle-mega/
+Sprite URL: https://play.pokemonshowdown.com/sprites/gen5/crucibelle-mega.png
+Sprite URL: https://play.pokemonshowdown.com/sprites/gen5-shiny/crucibelle-mega.png
+Sprite URL: https://play.pokemonshowdown.com/sprites/gen5-back/crucibelle-mega.png
+Sprite URL: https://play.pokemonshowdown.com/sprites/gen5-back-shiny/crucibelle-mega.png
+Data revision: 51d66c4096cbc62343fd76d075810e5bf269a8d1
+Modifications: crop, nearest-neighbor fit, joint GBA color quantization and dominant shiny color mapping (normal silhouette retained), duplicate static front frame. Individual artists and analysis authors pending verified attribution. Icon, cry, footprint and overworld retain engine placeholders.
+CAP IMPORT crucibelle-mega END
