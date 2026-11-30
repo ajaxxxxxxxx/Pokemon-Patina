@@ -194,3 +194,8 @@ const u32 gMonFrontPic_CapVolkritter[] = INCGFX_U32("graphics/pokemon/cap/volkri
 const u32 gMonBackPic_CapVolkritter[] = INCGFX_U32("graphics/pokemon/cap/volkritter/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapVolkritter[] = INCGFX_U16("graphics/pokemon/cap/volkritter/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapVolkritter[] = INCGFX_U16("graphics/pokemon/cap/volkritter/shiny.pal", ".gbapal");
+// CAP volkraken
+const u32 gMonFrontPic_CapVolkraken[] = INCGFX_U32("graphics/pokemon/cap/volkraken/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapVolkraken[] = INCGFX_U32("graphics/pokemon/cap/volkraken/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapVolkraken[] = INCGFX_U16("graphics/pokemon/cap/volkraken/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapVolkraken[] = INCGFX_U16("graphics/pokemon/cap/volkraken/shiny.pal", ".gbapal");
