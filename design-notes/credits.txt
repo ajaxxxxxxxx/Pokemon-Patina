@@ -45,3 +45,8 @@ Species: Aurumoth
 Source: Smogon CAP / Pokemon Showdown species data (CAP ID -27)
 Competitive reference: https://www.smogon.com/dex/sv/pokemon/aurumoth/
 Graphics: existing engine placeholders only; external artwork not imported.
+
+Species: Chuggon
+Source: Smogon CAP / Pokemon Showdown species data (CAP ID -73)
+Competitive reference: https://www.smogon.com/dex/sv/pokemon/chuggon/
+Graphics: existing engine placeholders only; external artwork not imported.
