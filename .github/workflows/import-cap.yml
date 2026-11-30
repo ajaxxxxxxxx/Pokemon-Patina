@@ -26,7 +26,7 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for species in pyroak revenankh flox shox; do
+          for species in smogecko smoguana smokomodo swirlpool; do
             python tools/cap_import/import_cap.py "$species"
             python tools/cap_import/import_cap.py "$species" --apply
             python tools/cap_import/check_assets.py "$species"

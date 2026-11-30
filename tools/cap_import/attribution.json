@@ -360,5 +360,42 @@
     "sources": [
       "https://www.smogon.com/forums/threads/cap-35-final-product-2-0-release.3756039/"
     ]
+  },
+  "smogecko": {
+    "design": "Kyrads",
+    "movepool": "G-Luke (original)",
+    "dex": "G-Luke (original)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/cap-25f-prevo-smogecko-smoguana-final-product.3651833/",
+      "https://www.smogon.com/forums/threads/cap-data-page-assistance.3727559/page-3"
+    ]
+  },
+  "smoguana": {
+    "design": "Kyrads",
+    "movepool": "G-Luke (original)",
+    "dex": "G-Luke (original)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/cap-25f-prevo-smogecko-smoguana-final-product.3651833/",
+      "https://www.smogon.com/forums/threads/cap-data-page-assistance.3727559/page-3"
+    ]
+  },
+  "smokomodo": {
+    "design": "Yilx",
+    "leadership": "reachzero (topic leader)",
+    "concept": "Granny Pie (starter trio framework); Deck Knight (Astounding Ability Actualization)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/cap-25-final-products.3644298/"
+    ]
+  },
+  "swirlpool": {
+    "design": "Sunfished",
+    "dex": "StephXPM (original)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/cap-25w-prevo-swirlpool-coribalis-final-product.3651834/"
+    ]
   }
 }
