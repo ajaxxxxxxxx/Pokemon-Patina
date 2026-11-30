@@ -109,3 +109,8 @@ const u32 gMonFrontPic_CapNecturna[] = INCGFX_U32("graphics/pokemon/cap/necturna
 const u32 gMonBackPic_CapNecturna[] = INCGFX_U32("graphics/pokemon/cap/necturna/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapNecturna[] = INCGFX_U16("graphics/pokemon/cap/necturna/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapNecturna[] = INCGFX_U16("graphics/pokemon/cap/necturna/shiny.pal", ".gbapal");
+// CAP snugglow
+const u32 gMonFrontPic_CapSnugglow[] = INCGFX_U32("graphics/pokemon/cap/snugglow/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapSnugglow[] = INCGFX_U32("graphics/pokemon/cap/snugglow/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapSnugglow[] = INCGFX_U16("graphics/pokemon/cap/snugglow/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapSnugglow[] = INCGFX_U16("graphics/pokemon/cap/snugglow/shiny.pal", ".gbapal");
