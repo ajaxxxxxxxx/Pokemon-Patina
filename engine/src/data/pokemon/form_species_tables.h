@@ -2663,3 +2663,9 @@ static const u16 sPatinaSNEASLERForms[] = {
     SPECIES_SNEASLER_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaHOUNDOURForms[] = {
+    SPECIES_HOUNDOUR,
+    SPECIES_HOUNDOUR_PATINA,
+    FORM_SPECIES_END,
+};
