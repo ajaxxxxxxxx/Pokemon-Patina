@@ -58,51 +58,68 @@ def load_sprite(name, suffix):
     raise ValueError("missing sprite " + name + suffix)
 
 def align_pair(normal, shiny):
-    if normal.size != shiny.size:
-        raise ValueError("normal/shiny dimensions differ; manual alignment needed")
-    mask = normal.getchannel("A").point(lambda a: 255 if a >= 128 else 0)
-    if mask.tobytes() != shiny.getchannel("A").point(lambda a: 255 if a >= 128 else 0).tobytes():
-        raise ValueError("normal/shiny silhouettes differ; manual alignment needed")
-    bounds = mask.getbbox()
-    if not bounds:
-        raise ValueError("empty sprite")
-    a, b = normal.crop(bounds), shiny.crop(bounds)
-    w, h = a.size
-    scale = min(1, 64 / w, 64 / h)
-    size = (max(1, int(w * scale)), max(1, int(h * scale)))
-    result = []
-    for im in (a, b):
-        im = im.resize(size, Image.Resampling.NEAREST)
-        canvas = Image.new("RGBA", (64, 64))
-        canvas.paste(im, ((64-size[0])//2, 64-size[1]))
+    # Align independently cropped sprites, not their original transparent margins.
+    def crop(im):
+        mask = im.getchannel("A").point(lambda a: 255 if a >= 128 else 0)
+        bounds = mask.getbbox()
+        if not bounds:
+            raise ValueError("empty sprite")
+        return im.crop(bounds)
+    a,b = crop(normal),crop(shiny)
+    w,h = a.size
+    scale = min(1,64/w,64/h)
+    size = (max(1,int(w*scale)),max(1,int(h*scale)))
+    # Preserve normal geometry; use the shiny artwork as a color reference.
+    # Minor pose differences are handled by learning a dominant color mapping.
+    result=[]
+    for im in (a,b):
+        im=im.resize(size,Image.Resampling.NEAREST)
+        canvas=Image.new("RGBA",(64,64))
+        canvas.paste(im,((64-size[0])//2,64-size[1]))
         result.append(canvas)
     return result
 
 def convert(images):
-    # A shared index represents a normal/shiny color pair, across both views.
-    pairs = collections.Counter()
-    for a, b in images:
-        for p, q in zip(a.getdata(), b.getdata()):
-            if p[3] >= 128:
-                pairs[(p[:3], q[:3])] += 1
-    if not pairs:
-        raise ValueError("empty sprite pair")
-    chosen = [p for p, _ in pairs.most_common(15)]
-    def nearest(pair):
-        return min(range(len(chosen)), key=lambda i: sum(
-            (a-b)**2 for x,y in zip(pair,chosen[i]) for a,b in zip(x,y)))
-    lookup = {p: nearest(p)+1 for p in pairs}
-    palettes = [[(0,0,0)] + [p[i] for p in chosen] for i in (0,1)]
-    for p in palettes:
-        p.extend([(0,0,0)]*(16-len(p)))
-    result = []
+    normal_counts=collections.Counter()
+    shiny_counts=collections.Counter()
+    votes=collections.defaultdict(collections.Counter)
+    def gba(rgb):
+        return tuple(round(round(v*31/255)*255/31) for v in rgb)
     for a,b in images:
-        im = Image.new("P", (64,64))
+        for p,q in zip(a.getdata(),b.getdata()):
+            if p[3]>=128:
+                color=gba(p[:3])
+                normal_counts[color]+=1
+                if q[3]>=128:
+                    votes[color][gba(q[:3])]+=1
+            if q[3]>=128:
+                shiny_counts[gba(q[:3])]+=1
+    if not normal_counts or not shiny_counts:
+        raise ValueError("empty sprite pair")
+    # Quantize the normal colors jointly across front/back, weighted by use.
+    pixels=[c for c,n in normal_counts.items() for _ in range(n)]
+    sample=Image.new("RGB",(len(pixels),1))
+    sample.putdata(pixels)
+    quant=sample.quantize(colors=15,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE)
+    palette=quant.getpalette()
+    chosen=[tuple(palette[i*3:i*3+3]) for i in sorted(set(quant.getdata()))]
+    def dist(a,b): return sum((x-y)**2 for x,y in zip(a,b))
+    lookup={c:min(range(len(chosen)),key=lambda i:dist(c,chosen[i]))+1 for c in normal_counts}
+    grouped=collections.defaultdict(collections.Counter)
+    for c,counts in votes.items():
+        grouped[lookup[c]].update(counts)
+    shiny=[]
+    for i,c in enumerate(chosen,1):
+        shiny.append(grouped[i].most_common(1)[0][0] if grouped[i] else min(shiny_counts,key=lambda q:dist(c,q)))
+    palettes=[[(0,0,0)]+chosen,[(0,0,0)]+shiny]
+    for p in palettes:p.extend([(0,0,0)]*(16-len(p)))
+    result=[]
+    for a,b in images:
+        im=Image.new("P",(64,64))
         im.putpalette([v for p in palettes[0] for v in p])
-        im.putdata([lookup[(p[:3],q[:3])] if p[3]>=128 else 0
-                    for p,q in zip(a.getdata(),b.getdata())])
+        im.putdata([lookup[gba(p[:3])] if p[3]>=128 else 0 for p in a.getdata()])
         result.append(im)
-    return result, palettes, len(pairs)
+    return result,palettes,len(normal_counts)
 
 def png(im):
     out = io.BytesIO()
@@ -231,10 +248,10 @@ def prepare(name, dex, learns):
     cr=credits.read_text()
     begin="CAP IMPORT "+name+" BEGIN"
     end="CAP IMPORT "+name+" END"
-    note=begin+"\nAsset: "+data["name"]+" battle sprites and species/learnset data\nSource: Smogon Create-A-Pokemon Project / Pokemon Showdown contributors\nProject: https://www.smogon.com/cap/\nUsage terms: https://www.smogon.com/forums/threads/ask-a-simple-question-get-a-simple-answer-cap-v-3-0-read-the-op.3463255/\nCompetitive reference: https://www.smogon.com/dex/sv/pokemon/"+name+"/\n"+ "\n".join("Sprite URL: "+u for u in urls)+"\nData revision: "+MANIFEST["data_revision"]+"\nModifications: crop, nearest-neighbor fit, indexed shared normal/shiny palette, duplicate static front frame. Individual artists and analysis authors pending verified attribution. Icon, cry, footprint and overworld retain engine placeholders.\n"+end
+    note=begin+"\nAsset: "+data["name"]+" battle sprites and species/learnset data\nSource: Smogon Create-A-Pokemon Project / Pokemon Showdown contributors\nProject: https://www.smogon.com/cap/\nUsage terms: https://www.smogon.com/forums/threads/ask-a-simple-question-get-a-simple-answer-cap-v-3-0-read-the-op.3463255/\nCompetitive reference: https://www.smogon.com/dex/sv/pokemon/"+name+"/\n"+ "\n".join("Sprite URL: "+u for u in urls)+"\nData revision: "+MANIFEST["data_revision"]+"\nModifications: crop, nearest-neighbor fit, joint GBA color quantization and dominant shiny color mapping (normal silhouette retained), duplicate static front frame. Individual artists and analysis authors pending verified attribution. Icon, cry, footprint and overworld retain engine placeholders.\n"+end
     cr=re.sub(re.escape(begin)+r"[\s\S]*?"+re.escape(end),lambda _:note,cr) if begin in cr else cr+"\n"+note+"\n"
     files[credits]=cr.encode()
-    report={"species":name,"level_moves":len(lv),"teachable":len(tm),"egg_moves":len(egg),"unsupported_moves":missing,"original_color_pairs":count,"palette_reduced":count>15,"files":[str(p.relative_to(ROOT)) for p in files],"placeholder_assets":["icon","cry","footprint","overworld"],"metadata_pending":["catch rate","experience yield","EV yield","growth rate","egg cycles","dex description","individual credits"]}
+    report={"species":name,"level_moves":len(lv),"teachable":len(tm),"egg_moves":len(egg),"unsupported_moves":missing,"original_normal_colors_gba":count,"palette_reduced":count>15,"files":[str(p.relative_to(ROOT)) for p in files],"placeholder_assets":["icon","cry","footprint","overworld"],"metadata_pending":["catch rate","experience yield","EV yield","growth rate","egg cycles","dex description","individual credits"]}
     return files,report
 
 def main():
