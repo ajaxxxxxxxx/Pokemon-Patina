@@ -25,3 +25,8 @@ Species: Solotl
 Source: Smogon CAP / Pokemon Showdown species data (CAP ID -56)
 Competitive reference: https://www.smogon.com/dex/sv/pokemon/solotl/
 Graphics: existing engine placeholders only; external artwork not imported.
+
+Species: Astrolotl
+Source: Smogon CAP / Pokemon Showdown species data (CAP ID -57)
+Competitive reference: https://www.smogon.com/dex/sv/pokemon/astrolotl/
+Graphics: existing engine placeholders only; external artwork not imported.
