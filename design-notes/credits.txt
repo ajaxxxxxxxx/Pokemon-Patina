@@ -115,3 +115,160 @@ Sprite URL: https://play.pokemonshowdown.com/sprites/gen5-back-shiny/crucibelle-
 Data revision: 51d66c4096cbc62343fd76d075810e5bf269a8d1
 Modifications: crop, nearest-neighbor fit, joint GBA color quantization and dominant shiny color mapping (normal silhouette retained), duplicate static front frame. Individual artists and analysis authors pending verified attribution. Icon, cry, footprint and overworld retain engine placeholders.
 CAP IMPORT crucibelle-mega END
+
+CAP CONTRIBUTOR AUDIT BEGIN
+The following credits distinguish original design and historical winning submissions from the exact sprite revisions used in Patina. UNVERIFIED means attribution research is incomplete, not that the contributor is unknown or waived. Pokédex writers are credited for reference; placeholder dex prose remains in the engine. No additional artwork imported by this audit.
+
+Species: crucibelle
+Original design: Yilx
+Concept: UNVERIFIED
+Project leadership: jas61292 (topic leader); imanalt, DetroitLolcat, Sparktrain, HeaLnDeaL (leadership team)
+Stats: UNVERIFIED
+Movepool: UNVERIFIED
+Pokédex text: UNVERIFIED
+Battle sprite artists: UNVERIFIED
+Shiny palette artists: UNVERIFIED
+Competitive analysis authors: UNVERIFIED
+Reference: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+Reference: https://www.smogon.com/forums/threads/cap-21-final-product.3560958/
+Reference: https://www.smogon.com/forums/threads/gen-8-cap-updates-cap21-crucibelle.3658269/
+Reference: https://www.smogon.com/forums/threads/cap-21-pokedex-poll-3.3567819/
+
+Species: crucibelle-mega
+Original design: Yilx
+Concept: UNVERIFIED
+Project leadership: jas61292 (topic leader); imanalt, DetroitLolcat, Sparktrain, HeaLnDeaL (leadership team)
+Stats: UNVERIFIED
+Movepool: UNVERIFIED
+Pokédex text: UNVERIFIED
+Battle sprite artists: UNVERIFIED
+Shiny palette artists: UNVERIFIED
+Competitive analysis authors: UNVERIFIED
+Reference: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+Reference: https://www.smogon.com/forums/threads/cap-21-final-product.3560958/
+
+Species: protowatt
+Original design: ToastTyrant13 (original design sprite); Slapperfish (final design render, not a battle sprite credit)
+Concept: UNVERIFIED
+Project leadership: UNVERIFIED
+Stats: UNVERIFIED
+Movepool: UNVERIFIED
+Pokédex text: MrDollSteak
+Battle sprite artists: UNVERIFIED
+Shiny palette artists: UNVERIFIED
+Competitive analysis authors: UNVERIFIED
+Reference: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+Reference: https://www.smogon.com/forums/threads/cap-prevo-protowatt-final-product.3675324/
+Reference: https://www.smogon.com/forums/threads/cap-prevos-protowatt-movepool.3686823/post-8900857
+
+Species: krilowatt
+Original design: Arkeis
+Concept: reachzero
+Project leadership: beej (topic leader)
+Stats: Deck Knight
+Movepool: Jibaku (original)
+Pokédex text: UNVERIFIED
+Battle sprite artists: UNVERIFIED
+Shiny palette artists: UNVERIFIED
+Competitive analysis authors: UNVERIFIED
+Reference: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+Reference: https://www.smogon.com/forums/threads/movepool-revisions-krilowatt.74825/
+Reference: https://www.smogon.com/forums/threads/gen-8-cap-updates-cap10-krilowatt.3660910/
+Reference: https://www.smogon.com/forums/threads/cap-updates-krilowatt-pokedex-submissions.3674744/
+
+Species: solotl
+Original design: Gravity Monkey
+Concept: UNVERIFIED
+Project leadership: UNVERIFIED
+Stats: UNVERIFIED
+Movepool: UNVERIFIED
+Pokédex text: MrDollSteak
+Battle sprite artists: UNVERIFIED
+Shiny palette artists: UNVERIFIED
+Competitive analysis authors: UNVERIFIED
+Reference: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+Reference: https://www.smogon.com/forums/threads/cap-27-prevo-final-product.3667708/
+
+Species: astrolotl
+Original design: Quanyails
+Concept: Voltage
+Project leadership: Jho; Wulfanator; GMars; Jordy; LucarioOfLegends
+Stats: MrDollSteak
+Movepool: G-Luke (original)
+Pokédex text: sneakyjeans
+Battle sprite artists: MrDollSteak (winning original sprite submission; exact downloaded revision not yet checked)
+Shiny palette artists: UNVERIFIED
+Competitive analysis authors: UNVERIFIED
+Reference: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+Reference: https://www.smogon.com/forums/threads/cap-27-final-product.3665917/
+
+Species: cupra
+Original design: paintseagull
+Concept: UNVERIFIED
+Project leadership: UNVERIFIED
+Stats: UNVERIFIED
+Movepool: UNVERIFIED
+Pokédex text: UNVERIFIED
+Battle sprite artists: UNVERIFIED
+Shiny palette artists: UNVERIFIED
+Competitive analysis authors: UNVERIFIED
+Reference: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+Reference: https://www.smogon.com/forums/threads/pre-encaplopedia-unupdated-mons.3487207/
+Reference: https://www.smogon.com/forums/threads/cap-4-pre-evos-part-7-movepool-submissions.3478284/
+
+Species: argalis
+Original design: paintseagull
+Concept: UNVERIFIED
+Project leadership: UNVERIFIED
+Stats: UNVERIFIED
+Movepool: UNVERIFIED
+Pokédex text: UNVERIFIED
+Battle sprite artists: UNVERIFIED
+Shiny palette artists: UNVERIFIED
+Competitive analysis authors: UNVERIFIED
+Reference: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+Reference: https://www.smogon.com/forums/threads/pre-encaplopedia-unupdated-mons.3487207/
+Reference: https://www.smogon.com/forums/threads/cap-4-pre-evos-part-7-movepool-submissions.3478284/
+
+Species: aurumoth
+Original design: KoA
+Concept: UNVERIFIED
+Project leadership: bugmaniacbob (topic leader)
+Stats: UNVERIFIED
+Movepool: UNVERIFIED
+Pokédex text: UNVERIFIED
+Battle sprite artists: UNVERIFIED
+Shiny palette artists: UNVERIFIED
+Competitive analysis authors: UNVERIFIED
+Reference: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+Reference: https://www.smogon.com/forums/threads/cap-4-final-product.3474773/
+Reference: https://www.smogon.com/forums/threads/gen-8-cap-updates-cap15-aurumoth.3658771/
+
+Species: chuggon
+Original design: Yokaiju
+Concept: UNVERIFIED
+Project leadership: UNVERIFIED
+Stats: UNVERIFIED
+Movepool: UNVERIFIED
+Pokédex text: UNVERIFIED
+Battle sprite artists: UNVERIFIED
+Shiny palette artists: UNVERIFIED
+Competitive analysis authors: UNVERIFIED
+Reference: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+Reference: https://www.smogon.com/forums/threads/cap-34-prevos-final-product.3777065/
+Reference: https://www.smogon.com/forums/threads/cap-34-prevos-pokedex-submissions.3760600/
+
+Species: draggalong
+Original design: Yokaiju
+Concept: UNVERIFIED
+Project leadership: UNVERIFIED
+Stats: UNVERIFIED
+Movepool: UNVERIFIED
+Pokédex text: UNVERIFIED
+Battle sprite artists: UNVERIFIED
+Shiny palette artists: UNVERIFIED
+Competitive analysis authors: UNVERIFIED
+Reference: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+Reference: https://www.smogon.com/forums/threads/cap-34-prevos-final-product.3777065/
+Reference: https://www.smogon.com/forums/threads/cap-34-prevos-pokedex-submissions.3760600/
+CAP CONTRIBUTOR AUDIT END

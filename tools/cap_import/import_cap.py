@@ -169,6 +169,10 @@ def replace_field(b, field, value):
 def prepare(name, dex, learns):
     if name not in MANIFEST["approved"]:
         raise ValueError("species not approved: "+name)
+    attribution = json.loads((HERE / "attribution.json").read_text()).get(name, {})
+    required = ("design", "stats", "movepool", "dex", "sprite", "shiny", "analysis")
+    if not attribution.get("reviewed") or not attribution.get("sources") or any(not attribution.get(k) or "UNVERIFIED" in attribution[k] for k in required):
+        raise ValueError("CAP attribution incomplete for "+name+"; verify individual credits in attribution.json before import")
     data = species_data(dex,name.replace("-", ""))
     mega = data.get("forme") == "Mega"
     base_name = data.get("baseSpecies", name).lower()
@@ -283,7 +287,10 @@ def prepare(name, dex, learns):
     cr=credits.read_text()
     begin="CAP IMPORT "+name+" BEGIN"
     end="CAP IMPORT "+name+" END"
-    note=begin+"\nAsset: "+data["name"]+" battle sprites and species/learnset data\nSource: Smogon Create-A-Pokemon Project / Pokemon Showdown contributors\nProject: https://www.smogon.com/cap/\nUsage terms: https://www.smogon.com/forums/threads/ask-a-simple-question-get-a-simple-answer-cap-v-3-0-read-the-op.3463255/\nCompetitive reference: https://www.smogon.com/dex/sv/pokemon/"+name+"/\n"+ "\n".join("Sprite URL: "+u for u in urls)+"\nData revision: "+MANIFEST["data_revision"]+"\nModifications: crop, nearest-neighbor fit, joint GBA color quantization and dominant shiny color mapping (normal silhouette retained), duplicate static front frame. Individual artists and analysis authors pending verified attribution. Icon, cry, footprint and overworld retain engine placeholders.\n"+end
+    note=begin+"\nAsset: "+data["name"]+" battle sprites and species/learnset data\nSource: Smogon Create-A-Pokemon Project / Pokemon Showdown contributors\nProject: https://www.smogon.com/cap/\nUsage terms: https://www.smogon.com/forums/threads/ask-a-simple-question-get-a-simple-answer-cap-v-3-0-read-the-op.3463255/\nCompetitive reference: https://www.smogon.com/dex/sv/pokemon/"+name+"/\n"+ "\n".join("Sprite URL: "+u for u in urls)+"\nData revision: "+MANIFEST["data_revision"]+"\nModifications: crop, nearest-neighbor fit, joint GBA color quantization and dominant shiny color mapping (normal silhouette retained), duplicate static front frame. Icon, cry, footprint and overworld retain engine placeholders.\n"+end
+    contributor_lines="\n".join(k+": "+v for k,v in attribution.items() if isinstance(v,str))
+    contributor_lines+="\n"+"\n".join("Contributor source: "+u for u in attribution["sources"])
+    note=note.replace("\n"+end,"\n"+contributor_lines+"\n"+end)
     cr=re.sub(re.escape(begin)+r"[\s\S]*?"+re.escape(end),lambda _:note,cr) if begin in cr else cr+"\n"+note+"\n"
     files[credits]=cr.encode()
     report={"species":name,"level_moves":len(lv),"teachable":len(tm),"egg_moves":len(egg),"unsupported_moves":missing,"original_normal_colors_gba":count,"palette_reduced":count>15,"files":[str(p.relative_to(ROOT)) for p in files],"placeholder_assets":["icon","cry","footprint","overworld"],"metadata_pending":["catch rate","experience yield","EV yield","growth rate","egg cycles","dex description","individual credits"]}
