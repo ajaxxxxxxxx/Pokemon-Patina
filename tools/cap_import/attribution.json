@@ -321,5 +321,44 @@
       "https://www.smogon.com/forums/threads/final-product-embirch-and-flarelm.3476066/",
       "https://www.smogon.com/forums/threads/capmon-sprite-revamping.86078/"
     ]
+  },
+  "pyroak": {
+    "design": "Elagune",
+    "leadership": "Gothic Togekiss",
+    "stats": "Aldaron & Mekkah (original)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/movepool-revisions-pyroak.74828/"
+    ]
+  },
+  "revenankh": {
+    "design": "KoA",
+    "leadership": "Hyra",
+    "stats": "futuresuperstar (original)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/smog/issue12/art_cap",
+      "https://www.smogon.com/forums/threads/movepool-revisions-revenankh.75585/"
+    ]
+  },
+  "flox": {
+    "design": "Scepticskep",
+    "dex": "Ixkukul",
+    "sprite": "breadstickslug (published original sprite set)",
+    "shiny": "samirsin (published original shiny set)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/cap-35-prevo-final-product.3776855/"
+    ]
+  },
+  "shox": {
+    "design": "Amamama",
+    "stats": "Amamama (original spread)",
+    "sprite": "breadstickslug (published original sprite set)",
+    "concept": "Reviloja753",
+    "leadership": "kenn; ausma; SHSP; Brambane; Earthflax",
+    "movepool": "Wulfanator (2.0 movepool)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/cap-35-final-product-2-0-release.3756039/"
+    ]
   }
 }
