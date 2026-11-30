@@ -2592,6 +2592,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Protects allies' accuracy."),
     },
 
+    [ABILITY_PERSISTENT] =
+    {
+        .name = _("Persistent"),
+        .description = COMPOUND_STRING("Field effects last 2 extra turns."),
+        .aiRating = 6,
+    },
+
     [ABILITY_ACIDIC_ATMOSPHERE] =
     {
         .name = _("Acidic Atmosphere"),
