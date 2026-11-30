@@ -6274,6 +6274,73 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         )
         .levelUpLearnset = sSneaslerLevelUpLearnset,
         .teachableLearnset = sSneaslerTeachableLearnset,
+        .formSpeciesIdTable = sPatinaSNEASLERForms,
+    },
+
+    [SPECIES_SNEASLER_PATINA] =
+    {
+        .baseHP        = 80,
+        .baseAttack    = 130,
+        .baseDefense   = 60,
+        .baseSpeed     = 120,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_FIGHTING, TYPE_ACID),
+        .catchRate = 20,
+        .expYield = 102,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_TOUGH_CLAWS, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_BLUE,
+        .noFlip = TRUE,
+        .speciesName = _("Sneasler"),
+        .cryId = CRY_SNEASLER,
+        .natDexNum = NATIONAL_DEX_SNEASLER,
+        .categoryName = _("Free Climb"),
+        .height = 13,
+        .weight = 430,
+        .description = COMPOUND_STRING(
+            "Because of its wicked poison and daunting\n"
+            "physical prowess, no other species could\n"
+            "hope to best it on frozen highlands. It\n"
+            "prefers solitude and doesn't form packs."),
+        .pokemonScale = 272,
+        .pokemonOffset = 3,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Sneasler,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Sneasler,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 6,
+        //.backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Sneasler,
+        .shinyPalette = gMonShinyPalette_Sneasler,
+        .iconSprite = gMonIcon_Sneasler,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(2, 11, SHADOW_SIZE_M)
+        FOOTPRINT(Sneasler)
+        OVERWORLD(
+            sPicTable_Sneasler,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Sneasler,
+            gShinyOverworldPalette_Sneasler
+        )
+        .levelUpLearnset = sSneaslerLevelUpLearnset,
+        .teachableLearnset = sSneaslerTeachableLearnset,
+        .formSpeciesIdTable = sPatinaSNEASLERForms,
+        .isPatinianForm = TRUE,
     },
 #endif //P_HISUIAN_FORMS
 #endif //P_FAMILY_SNEASEL

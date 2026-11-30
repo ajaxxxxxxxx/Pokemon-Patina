@@ -2654,3 +2654,9 @@ static const u16 sPatinaGIRAFARIGForms[] = {
     SPECIES_GIRAFARIG_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaSNEASLERForms[] = {
+    SPECIES_SNEASLER,
+    SPECIES_SNEASLER_PATINA,
+    FORM_SPECIES_END,
+};
