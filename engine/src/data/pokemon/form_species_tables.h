@@ -1140,6 +1140,7 @@ static const u16 sCherrimFormSpeciesIdTable[] = {
 static const u16 sShellosFormSpeciesIdTable[] = {
     SPECIES_SHELLOS_WEST,
     SPECIES_SHELLOS_EAST,
+    SPECIES_SHELLOS_PATINA,
     FORM_SPECIES_END,
 };
 
