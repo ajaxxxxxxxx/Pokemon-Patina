@@ -46,7 +46,7 @@ Sandstorm-like residual damage except Acid, Poison, Ground and Water types are i
 
 Draft baseline: damage equal to 1/16 maximum HP at end of turn; five turns of ordinary ability-set weather; immunity if either defensive type qualifies. No automatic type damage bonus, defensive bonus or additional status effect. Interaction with Thunder (rain-like accuracy without weakening Fire) is exploratory, not established. Ability and weather-extending item names, move parameters, immunity abilities/items, field visuals and exact weather interactions remain TBD.
 
-### Primal Acid Rain
+### Primal Acid Rain — future design goal (not for demo)
 Primal Vitriol's sole ability (working name Primordial Corrosion) establishes persistent Acid Rain while it remains active. Ordinary weather moves and abilities cannot replace it, following Primordial Sea and Desolate Land mechanics; other primordial weather abilities (Desolate Land, Primordial Sea and Delta Stream) can override it. Pokemon switching is unrestricted. On ability activation, dissolve existing entry hazards on both sides (Stealth Rock, Spikes, Toxic Spikes, Sticky Web); hazards may be placed normally afterward. Weather retains ordinary Acid Rain residual damage and type immunities. Test activation timing relative to entry hazard damage, weather suppression, simultaneous primordial abilities and weather restoration when a competing setter leaves. Weather Ball should become Acid-type in Acid Rain with ordinary weather power behavior (draft).
 
 ## Draft move catalog

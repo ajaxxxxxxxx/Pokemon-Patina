@@ -133,16 +133,16 @@ Names established: Familieon, Champeon, Zephyreon, Noxeon, Loameon, Litheon, Pap
 
 ## Custom abilities
 
-- **Prevailing Wind:** establishes ordinary Tailwind for the user's side upon Mega Evolution or entry into battle, equivalent to using the Tailwind move (four turns, doubles Speed). Tailwind persists for its remaining duration after the user leaves or faints; use ordinary Tailwind behavior when already active.
+- **Prevailing Wind (future design goal; not for demo):** establishes ordinary Tailwind for the user's side upon Mega Evolution or entry into battle, equivalent to using the Tailwind move (four turns, doubles Speed). Tailwind persists for its remaining duration after the user leaves or faints; use ordinary Tailwind behavior when already active.
 - **Thick Bark:** halves incoming Ice-, Bug-, Acid- and Poison-type attack damage, following Thick Fat-style mechanics; Fire is unaffected. Mega Leafeon's ability.
 - **Acidify:** Acid counterpart to Pixilate; converts eligible Normal-type damaging moves to Acid and applies the same power multiplier as the configured Pixilate generation (1.2x under modern rules). Hidden ability of the Acid Eeveelution.
 - **Corrosive Body:** chance to inflict Corroded on an attacker making contact; draft 30% activation rate, following comparable contact-status abilities and ordinary Corroded immunity rules.
 - **Caustic Body:** mechanically identical to Poison Point; 30% chance to inflict ordinary poison on an attacker making contact, with normal poison immunity rules.
-- **Burning Brightly:** prevents accuracy-reducing effects and improves move accuracy by 10%. Draft implementation: 1.1x multiplier, blocks accuracy-stage reductions; evasion and other accuracy interactions TBD.
+- **Burning Brightly:** boosts the user's and living ally's move accuracy by 10% (multiplicative), prevents accuracy-stage reductions for both, and ignores opposing Bright Powder/Lax Incense accuracy penalties. Use Victory Star and existing stat protection logic; ordinary evasion stages remain effective.
 - **Precision Sting:** Technician (1.5x power for eligible moves of 60 BP or less) plus Serene Grace (double eligible secondary-effect chances).
-- **Familial Bond:** eligible damaging moves strike twice, second hit at 50% damage; universal 1.5x STAB; immunity to major statuses including Corroded. Nominal eligible damage multiplier 2.25x. Draft standard Parental Bond exclusions for spread and multihit moves; test secondary effects, Power-Up Punch, priority, contact punishment, Focus Sash, recovery, ability suppression and existing/volatile statuses.
+- **Familial Bond (future design goal; not for demo):** eligible damaging moves strike twice, second hit at 50% damage; universal 1.5x STAB; immunity to major statuses including Corroded. Nominal eligible damage multiplier 2.25x. Draft standard Parental Bond exclusions for spread and multihit moves; test secondary effects, Power-Up Punch, priority, contact punishment, Focus Sash, recovery, ability suppression and existing/volatile statuses.
 - **Acidic Atmosphere (working name):** establishes ordinary Acid Rain on entry; Vitriol's sole ability, also available to the Acid/Flying cloud family.
-- **Primordial Corrosion (working name):** Primal Vitriol's sole ability; persistent Acid Rain while active; ordinary weather cannot replace it, but other primordial weather abilities can. Clears existing entry hazards on both sides on activation; neither switching nor subsequent hazard placement is restricted. See [weather rules](acid-type.md#acid-rain) for unresolved interactions.
+- **Primordial Corrosion (working name) (future design goal; not for demo):** Primal Vitriol's sole ability; persistent Acid Rain while active; ordinary weather cannot replace it, but other primordial weather abilities can. Clears existing entry hazards on both sides on activation; neither switching nor subsequent hazard placement is restricted. See [weather rules](acid-type.md#acid-rain) for unresolved interactions.
 
 ## Existing species learnset improvements
 
@@ -155,6 +155,8 @@ Minimum planned roster: 1,025 official Gen IX species + 29 original species + 1 
 Acid/Poison is intentionally unrepresented; do not force type-pair coverage. No regional Weedle, Kakuna, Weavile or Cursola. Rejected lower-tier and earlier regional brainstorms are not part of the roster.
 
 ## Cry audio policy
+
+Demo policy: all Mega forms and Eeveelutions use the unmodified base cry (Eevee for its entire family). Pitch, reversal and distortion are future work.
 
 Retain only Eevee's audio sample for the entire Eevee family, including all official and new Eeveelutions and their Mega forms. Remove the eight official Eeveelution samples from the compiled ROM once all references are redirected and audited. Eevee retains normal playback; each non-Ghost Eeveelution uses a unique pitch setting, while Spectreon uses reversed playback. Mega Eeveelutions retain their ordinary form's playback identity and add a common slight distortion effect (including reversed playback for Mega Spectreon). Regional forms reuse their original species' cry at lower pitch. Reserve original new audio samples for genuinely new Pokemon rather than variants or derivatives of existing species. Other derived evolutions and Mega forms reuse existing samples; exact modifiers TBD.
 
