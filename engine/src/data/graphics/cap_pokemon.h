@@ -94,3 +94,8 @@ const u32 gMonFrontPic_CapMalaconda[] = INCGFX_U32("graphics/pokemon/cap/malacon
 const u32 gMonBackPic_CapMalaconda[] = INCGFX_U32("graphics/pokemon/cap/malaconda/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapMalaconda[] = INCGFX_U16("graphics/pokemon/cap/malaconda/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapMalaconda[] = INCGFX_U16("graphics/pokemon/cap/malaconda/shiny.pal", ".gbapal");
+// CAP mollux
+const u32 gMonFrontPic_CapMollux[] = INCGFX_U32("graphics/pokemon/cap/mollux/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapMollux[] = INCGFX_U32("graphics/pokemon/cap/mollux/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapMollux[] = INCGFX_U16("graphics/pokemon/cap/mollux/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapMollux[] = INCGFX_U16("graphics/pokemon/cap/mollux/shiny.pal", ".gbapal");
