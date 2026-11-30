@@ -9,3 +9,8 @@ const u32 gMonFrontPic_CapKrilowatt[] = INCGFX_U32("graphics/pokemon/cap/krilowa
 const u32 gMonBackPic_CapKrilowatt[] = INCGFX_U32("graphics/pokemon/cap/krilowatt/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapKrilowatt[] = INCGFX_U16("graphics/pokemon/cap/krilowatt/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapKrilowatt[] = INCGFX_U16("graphics/pokemon/cap/krilowatt/shiny.pal", ".gbapal");
+// CAP crucibelle
+const u32 gMonFrontPic_CapCrucibelle[] = INCGFX_U32("graphics/pokemon/cap/crucibelle/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapCrucibelle[] = INCGFX_U32("graphics/pokemon/cap/crucibelle/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapCrucibelle[] = INCGFX_U16("graphics/pokemon/cap/crucibelle/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapCrucibelle[] = INCGFX_U16("graphics/pokemon/cap/crucibelle/shiny.pal", ".gbapal");
