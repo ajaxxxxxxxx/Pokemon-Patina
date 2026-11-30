@@ -50,3 +50,8 @@ Species: Chuggon
 Source: Smogon CAP / Pokemon Showdown species data (CAP ID -73)
 Competitive reference: https://www.smogon.com/dex/sv/pokemon/chuggon/
 Graphics: existing engine placeholders only; external artwork not imported.
+
+Species: Draggalong
+Source: Smogon CAP / Pokemon Showdown species data (CAP ID -74)
+Competitive reference: https://www.smogon.com/dex/sv/pokemon/draggalong/
+Graphics: existing engine placeholders only; external artwork not imported.
