@@ -174,3 +174,8 @@ const u32 gMonFrontPic_CapCoribalis[] = INCGFX_U32("graphics/pokemon/cap/coribal
 const u32 gMonBackPic_CapCoribalis[] = INCGFX_U32("graphics/pokemon/cap/coribalis/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapCoribalis[] = INCGFX_U16("graphics/pokemon/cap/coribalis/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapCoribalis[] = INCGFX_U16("graphics/pokemon/cap/coribalis/shiny.pal", ".gbapal");
+// CAP snaelstrom
+const u32 gMonFrontPic_CapSnaelstrom[] = INCGFX_U32("graphics/pokemon/cap/snaelstrom/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapSnaelstrom[] = INCGFX_U32("graphics/pokemon/cap/snaelstrom/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapSnaelstrom[] = INCGFX_U16("graphics/pokemon/cap/snaelstrom/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapSnaelstrom[] = INCGFX_U16("graphics/pokemon/cap/snaelstrom/shiny.pal", ".gbapal");
