@@ -477,6 +477,7 @@ static const u16 sStarmieFormSpeciesIdTable[] = {
 #if P_GEN_9_MEGA_EVOLUTIONS
     SPECIES_STARMIE_MEGA,
 #endif
+    SPECIES_STARMIE_PATINA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_STARYU
