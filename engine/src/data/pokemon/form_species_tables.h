@@ -2701,3 +2701,9 @@ static const u16 sPatinaCARNIVINEForms[] = {
     SPECIES_CARNIVINE_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaLUMINEONForms[] = {
+    SPECIES_LUMINEON,
+    SPECIES_LUMINEON_PATINA,
+    FORM_SPECIES_END,
+};

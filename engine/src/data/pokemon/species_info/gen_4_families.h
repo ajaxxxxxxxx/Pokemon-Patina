@@ -5823,6 +5823,92 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         )
         .levelUpLearnset = sLumineonLevelUpLearnset,
         .teachableLearnset = sLumineonTeachableLearnset,
+        .formSpeciesIdTable = sPatinaLUMINEONForms,
+    },
+
+    [SPECIES_LUMINEON_PATINA] =
+    {
+        .baseHP = 69,
+        .baseAttack = 31,
+        .baseDefense = 100,
+        .baseSpeed = 55,
+        .baseSpAttack = 95,
+        .baseSpDefense = 110,
+        .types = MON_TYPES(TYPE_WATER, TYPE_ICE),
+        .catchRate = 75,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 161 : 156,
+        .evYield_Speed = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_ERRATIC,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_2),
+        .abilities = { ABILITY_STORM_DRAIN, ABILITY_LIGHTNING_ROD, ABILITY_BURNING_BRIGHTLY },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Lumineon"),
+        .cryId = CRY_LUMINEON,
+        .natDexNum = NATIONAL_DEX_LUMINEON,
+        .categoryName = _("Neon"),
+        .height = 12,
+        .weight = 240,
+        .description = COMPOUND_STRING(
+            "Lumineon swimming in the darkness\n"
+            "of the deep sea look like stars shining\n"
+            "in the night sky. It competes for food\n"
+            "with Lanturn."),
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Lumineon,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 6,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 40),
+            ANIMCMD_FRAME(0, 8),
+        ),
+        .frontAnimId = ANIM_H_STRETCH,
+        .backPic = gMonBackPic_Lumineon,
+        .backPicSize = MON_COORDS_SIZE(56, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_CONVEX_DOUBLE_ARC,
+        .palette = gMonPalette_Lumineon,
+        .shinyPalette = gMonShinyPalette_Lumineon,
+        .iconSprite = gMonIcon_Lumineon,
+        .iconPalIndex = 0,
+#if P_GENDER_DIFFERENCES
+        .frontPicFemale = gMonFrontPic_LumineonF,
+        .frontPicSizeFemale = MON_COORDS_SIZE(56, 56),
+        .backPicFemale = gMonBackPic_LumineonF,
+        .backPicSizeFemale = MON_COORDS_SIZE(56, 64),
+#endif //P_GENDER_DIFFERENCES
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-1, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Lumineon)
+        OVERWORLD(
+            sPicTable_Lumineon,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Lumineon,
+            gShinyOverworldPalette_Lumineon
+        )
+        OVERWORLD_FEMALE(
+            sPicTable_LumineonF,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following
+        )
+        .levelUpLearnset = sLumineonLevelUpLearnset,
+        .teachableLearnset = sLumineonTeachableLearnset,
+        .formSpeciesIdTable = sPatinaLUMINEONForms,
+        .isPatinianForm = TRUE,
     },
 #endif //P_FAMILY_FINNEON
 
