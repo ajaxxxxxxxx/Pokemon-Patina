@@ -2596,3 +2596,9 @@ static const u16 sPatinaARBOKForms[] = {
     SPECIES_ARBOK_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaEKANSForms[] = {
+    SPECIES_EKANS,
+    SPECIES_EKANS_PATINA,
+    FORM_SPECIES_END,
+};
