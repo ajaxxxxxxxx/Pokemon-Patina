@@ -1357,6 +1357,76 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         )
         .levelUpLearnset = sLiepardLevelUpLearnset,
         .teachableLearnset = sLiepardTeachableLearnset,
+        .formSpeciesIdTable = sPatinaLIEPARDForms,
+    },
+
+    [SPECIES_LIEPARD_PATINA] =
+    {
+        .baseHP = 64,
+        .baseAttack = 50,
+        .baseDefense = 65,
+        .baseSpeed = 112,
+        .baseSpAttack = 85,
+        .baseSpDefense = 70,
+        .types = MON_TYPES(TYPE_DARK, TYPE_FAIRY),
+        .catchRate = 90,
+        .expYield = 156,
+        .evYield_Speed = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_PRANKSTER, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_PURPLE,
+        .speciesName = _("Liepard"),
+        .cryId = CRY_LIEPARD,
+        .natDexNum = NATIONAL_DEX_LIEPARD,
+        .categoryName = _("Cruel"),
+        .height = 11,
+        .weight = 375,
+        .description = COMPOUND_STRING(
+            "Many Trainers are drawn to their\n"
+            "beautiful form and fur. These Pokémon\n"
+            "vanish and appear unexpectedly.\n"
+            "They run silently in the night."),
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Liepard,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 45),
+            ANIMCMD_FRAME(0, 15),
+        ),
+        .frontAnimId = ANIM_GROW_VIBRATE,
+        .backPic = gMonBackPic_Liepard,
+        .backPicSize = MON_COORDS_SIZE(56, 48),
+        .backPicYOffset = 9,
+        .backAnimId = BACK_ANIM_H_STRETCH,
+        .palette = gMonPalette_Liepard,
+        .shinyPalette = gMonShinyPalette_Liepard,
+        .iconSprite = gMonIcon_Liepard,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-1, 11, SHADOW_SIZE_M)
+        FOOTPRINT(Liepard)
+        OVERWORLD(
+            sPicTable_Liepard,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Liepard,
+            gShinyOverworldPalette_Liepard
+        )
+        .levelUpLearnset = sLiepardLevelUpLearnset,
+        .teachableLearnset = sLiepardTeachableLearnset,
+        .formSpeciesIdTable = sPatinaLIEPARDForms,
+        .isPatinianForm = TRUE,
     },
 #endif //P_FAMILY_PURRLOIN
 

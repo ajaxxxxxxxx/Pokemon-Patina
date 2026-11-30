@@ -2719,3 +2719,9 @@ static const u16 sPatinaHEATMORForms[] = {
     SPECIES_HEATMOR_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaLIEPARDForms[] = {
+    SPECIES_LIEPARD,
+    SPECIES_LIEPARD_PATINA,
+    FORM_SPECIES_END,
+};
