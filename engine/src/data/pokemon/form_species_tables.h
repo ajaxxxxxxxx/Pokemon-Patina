@@ -720,6 +720,7 @@ static const u16 sUnownFormSpeciesIdTable[] = {
 static const u16 sDudunsparceFormSpeciesIdTable[] = {
     SPECIES_DUDUNSPARCE_TWO_SEGMENT,
     SPECIES_DUDUNSPARCE_THREE_SEGMENT,
+    SPECIES_DUDUNSPARCE_PATINA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_DUNSPARCE
