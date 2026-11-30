@@ -791,6 +791,7 @@ static const u16 sHoundoomFormSpeciesIdTable[] = {
 #if P_MEGA_EVOLUTIONS
     SPECIES_HOUNDOOM_MEGA,
 #endif
+    SPECIES_HOUNDOOM_PATINA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_HOUNDOUR
