@@ -925,3 +925,21 @@ leadership: reachzero
 Contributor source: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
 Contributor source: https://www.smogon.com/forums/threads/cap-25-final-products.3644298/
 CAP IMPORT tomohawk END
+
+CAP IMPORT volkritter BEGIN
+Asset: Volkritter battle sprites and species/learnset data
+Source: Smogon Create-A-Pokemon Project / Pokemon Showdown contributors
+Project: https://www.smogon.com/cap/
+Usage terms: https://www.smogon.com/forums/threads/ask-a-simple-question-get-a-simple-answer-cap-v-3-0-read-the-op.3463255/
+Competitive reference: https://www.smogon.com/dex/sv/pokemon/volkritter/
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/svolkritter.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/svolkritter-s.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/svolkritter-b.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/svolkritter-b-s.png
+Data revision: 51d66c4096cbc62343fd76d075810e5bf269a8d1
+Modifications: crop, nearest-neighbor fit, joint GBA color quantization and dominant shiny color mapping (normal silhouette retained), duplicate static front frame. Icon, cry, footprint and overworld retain engine placeholders.
+
+Contributor source: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+Contributor source: https://www.smogon.com/forums/threads/pre-encaplopedia-updated-prevos.3612944/
+Contributor source: https://www.smogon.com/forums/threads/cap-18-pre-evo-part-7-sprite-poll.3511462/
+CAP IMPORT volkritter END

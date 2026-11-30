@@ -189,3 +189,8 @@ const u32 gMonFrontPic_CapTomohawk[] = INCGFX_U32("graphics/pokemon/cap/tomohawk
 const u32 gMonBackPic_CapTomohawk[] = INCGFX_U32("graphics/pokemon/cap/tomohawk/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapTomohawk[] = INCGFX_U16("graphics/pokemon/cap/tomohawk/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapTomohawk[] = INCGFX_U16("graphics/pokemon/cap/tomohawk/shiny.pal", ".gbapal");
+// CAP volkritter
+const u32 gMonFrontPic_CapVolkritter[] = INCGFX_U32("graphics/pokemon/cap/volkritter/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapVolkritter[] = INCGFX_U32("graphics/pokemon/cap/volkritter/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapVolkritter[] = INCGFX_U16("graphics/pokemon/cap/volkritter/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapVolkritter[] = INCGFX_U16("graphics/pokemon/cap/volkritter/shiny.pal", ".gbapal");
