@@ -207,7 +207,7 @@ def prepare(name, dex, learns):
         "speciesName": '_("'+(data["baseSpecies"] if mega else data["name"])+'")',
         "natDexNum":"NATIONAL_DEX_"+(base_ident if mega else ident),
         "types":"MON_TYPES("+", ".join("TYPE_"+symbol(x) for x in data["types"])+")",
-        "abilities":"{ "+", ".join("ABILITY_"+symbol(data["abilities"].get("0") if mega else data["abilities"].get(k,"None")) for k in ("0","1","H"))+" }",
+        "abilities":"{ "+", ".join("ABILITY_"+({"MOUNTAINEER": "MAGIC_GUARD"}.get(ability, ability) if name == "syclant" else ability) for ability in (symbol(data["abilities"].get("0") if mega else data["abilities"].get(k,"None")) for k in ("0","1","H")))+" }",
         "eggGroups":"MON_EGG_GROUPS("+", ".join("EGG_GROUP_"+symbol(x) for x in data["eggGroups"])+")",
         "genderRatio":{"F":"MON_FEMALE","M":"MON_MALE","N":"MON_GENDERLESS"}.get(data.get("gender"),"PERCENT_FEMALE("+str(data.get("genderRatio",{}).get("F",.5)*100)+")"),
         "bodyColor":"BODY_COLOR_"+symbol(data["color"]),

@@ -2975,7 +2975,7 @@
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
-        .abilities = { ABILITY_COMPOUND_EYES, ABILITY_MOUNTAINEER, ABILITY_ICE_BODY },
+        .abilities = { ABILITY_COMPOUND_EYES, ABILITY_MAGIC_GUARD, ABILITY_ICE_BODY },
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Syclant"),
         .cryId = CRY_PORYGON,
