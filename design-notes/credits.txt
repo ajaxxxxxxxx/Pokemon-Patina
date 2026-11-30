@@ -55,3 +55,7 @@ Species: Draggalong
 Source: Smogon CAP / Pokemon Showdown species data (CAP ID -74)
 Competitive reference: https://www.smogon.com/dex/sv/pokemon/draggalong/
 Graphics: existing engine placeholders only; external artwork not imported.
+
+CAP learnset data: https://github.com/smogon/pokemon-showdown/blob/master/data/learnsets.ts
+Source blob: 1a09dbadef62e73565af6a223a2cd8f5189baf7e
+Modifications: latest available level-up schedule; union of supported historical machine/tutor and egg moves; unsupported moves omitted. No external graphics imported.
