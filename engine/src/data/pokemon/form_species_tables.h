@@ -54,6 +54,7 @@ static const u16 sBeedrillFormSpeciesIdTable[] = {
 #if P_MEGA_EVOLUTIONS
     SPECIES_BEEDRILL_MEGA,
 #endif
+    SPECIES_BEEDRILL_PATINA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_WEEDLE
