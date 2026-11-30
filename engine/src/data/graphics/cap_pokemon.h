@@ -104,3 +104,8 @@ const u32 gMonFrontPic_CapNecturine[] = INCGFX_U32("graphics/pokemon/cap/necturi
 const u32 gMonBackPic_CapNecturine[] = INCGFX_U32("graphics/pokemon/cap/necturine/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapNecturine[] = INCGFX_U16("graphics/pokemon/cap/necturine/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapNecturine[] = INCGFX_U16("graphics/pokemon/cap/necturine/shiny.pal", ".gbapal");
+// CAP necturna
+const u32 gMonFrontPic_CapNecturna[] = INCGFX_U32("graphics/pokemon/cap/necturna/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapNecturna[] = INCGFX_U32("graphics/pokemon/cap/necturna/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapNecturna[] = INCGFX_U16("graphics/pokemon/cap/necturna/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapNecturna[] = INCGFX_U16("graphics/pokemon/cap/necturna/shiny.pal", ".gbapal");
