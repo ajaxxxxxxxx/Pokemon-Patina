@@ -397,5 +397,46 @@
       "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
       "https://www.smogon.com/forums/threads/cap-25w-prevo-swirlpool-coribalis-final-product.3651834/"
     ]
+  },
+  "coribalis": {
+    "dex": "pokehimon (original)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/cap-25w-prevo-swirlpool-coribalis-final-product.3651834/"
+    ]
+  },
+  "snaelstrom": {
+    "design": "Pipotchi",
+    "concept": "Granny Pie (starter trio framework); Deck Knight (Astounding Ability Actualization)",
+    "leadership": "reachzero; EpicUmbreon29; snake_rattler; jas61292; cbrevan",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/cap-25-final-products.3644298/",
+      "https://www.smogon.com/articles/cap25-recap",
+      "https://www.smogon.com/forums/threads/cap-25-part-9-cap-25w-full-movepool-submissions.3642823/"
+    ]
+  },
+  "scratchet": {
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/cap-1-pre-evo-final-product.3448517/",
+      "https://www.smogon.com/forums/threads/pre-encaplopedia-updated-prevos.3612944/"
+    ]
+  },
+  "tomohawk": {
+    "design": "Cartoons!",
+    "concept": "Korski",
+    "leadership": "reachzero",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/cap-25-final-products.3644298/"
+    ]
+  },
+  "volkritter": {
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/pre-encaplopedia-updated-prevos.3612944/",
+      "https://www.smogon.com/forums/threads/cap-18-pre-evo-part-7-sprite-poll.3511462/"
+    ]
   }
 }
