@@ -55,7 +55,21 @@ def load_sprite(name, suffix):
         except urllib.error.HTTPError as e:
             if e.code != 404:
                 raise
-    raise ValueError("missing sprite " + name + suffix)
+    directories={"":"gen5","-b":"gen5-back","-s":"gen5-shiny","-b-s":"gen5-back-shiny"}
+    directory=directories[suffix]
+    url="https://play.pokemonshowdown.com/sprites/"+directory+"/"+name+".png"
+    cache=WORK/"showdown-published"/directory/(name+".png")
+    if not cache.exists():
+        req=urllib.request.Request(url,headers={"User-Agent":"Patina-CAP-importer"})
+        with urllib.request.urlopen(req,timeout=60) as response:
+            raw=response.read()
+        with Image.open(io.BytesIO(raw)) as im:
+            if im.format!="PNG": raise ValueError("published sprite is not PNG")
+            im.verify()
+        cache.parent.mkdir(parents=True,exist_ok=True)
+        cache.write_bytes(raw)
+    with Image.open(cache) as im:
+        return im.convert("RGBA"),url
 
 def align_pair(normal, shiny):
     # Align independently cropped sprites, not their original transparent margins.
@@ -155,7 +169,10 @@ def replace_field(b, field, value):
 def prepare(name, dex, learns):
     if name not in MANIFEST["approved"]:
         raise ValueError("species not approved: "+name)
-    data = species_data(dex,name)
+    data = species_data(dex,name.replace("-", ""))
+    mega = data.get("forme") == "Mega"
+    base_name = data.get("baseSpecies", name).lower()
+    base_ident = symbol(base_name)
     ident = symbol(name)
     path = ENGINE/"src/data/pokemon/species_info/cap_families.h"
     cap = path.read_text()
@@ -168,24 +185,25 @@ def prepare(name, dex, learns):
     if existing:
         b = existing[0]
     else:
-        template = cblock(cap,"crucibelle")
+        template = cblock(cap,base_name if mega else "crucibelle")
         if not template: raise ValueError("missing CAP template")
-        b = template[0].replace("[SPECIES_CRUCIBELLE]", "[SPECIES_"+ident+"]")
+        b = template[0].replace("[SPECIES_"+(base_ident if mega else "CRUCIBELLE")+"]", "[SPECIES_"+ident+"]")
         b = re.sub(r"\n        \.evolutions = [^\n]+","",b)
-        if "SPECIES_"+ident+"," in species: raise ValueError("duplicate species constant")
-        species = species.replace("    SPECIES_CUSTOM_END,", "    SPECIES_"+ident+",\n    SPECIES_CUSTOM_END,")
+        if "SPECIES_"+ident+"," in species and not mega: raise ValueError("duplicate species constant")
+        if "SPECIES_"+ident+"," not in species:
+            species = species.replace("    SPECIES_CUSTOM_END,", "    SPECIES_"+ident+",\n    SPECIES_CUSTOM_END,")
         last = re.search(r"#define NATIONAL_DEX_COUNT  NATIONAL_DEX_(\w+)",nat)[1]
         nat = nat.replace("    NATIONAL_DEX_"+last+",","    NATIONAL_DEX_"+last+",\n    NATIONAL_DEX_"+ident+",")
         nat = nat.replace("#define NATIONAL_DEX_COUNT  NATIONAL_DEX_"+last,"#define NATIONAL_DEX_COUNT  NATIONAL_DEX_"+ident)
         files[speciespath]=species.encode()
-        files[dexpath]=nat.encode()
+        if not mega: files[dexpath]=nat.encode()
     for field,key in (("HP","hp"),("Attack","atk"),("Defense","def"),("SpAttack","spa"),("SpDefense","spd"),("Speed","spe")):
         b=replace_field(b,"base"+field,str(data["baseStats"][key]))
     fields={
-        "speciesName": '_("'+data["name"]+'")',
-        "natDexNum":"NATIONAL_DEX_"+ident,
+        "speciesName": '_("'+(data["baseSpecies"] if mega else data["name"])+'")',
+        "natDexNum":"NATIONAL_DEX_"+(base_ident if mega else ident),
         "types":"MON_TYPES("+", ".join("TYPE_"+symbol(x) for x in data["types"])+")",
-        "abilities":"{ "+", ".join("ABILITY_"+symbol(data["abilities"].get(k,"None")) for k in ("0","1","H"))+" }",
+        "abilities":"{ "+", ".join("ABILITY_"+symbol(data["abilities"].get("0") if mega else data["abilities"].get(k,"None")) for k in ("0","1","H"))+" }",
         "eggGroups":"MON_EGG_GROUPS("+", ".join("EGG_GROUP_"+symbol(x) for x in data["eggGroups"])+")",
         "genderRatio":{"F":"MON_FEMALE","M":"MON_MALE","N":"MON_GENDERLESS"}.get(data.get("gender"),"PERCENT_FEMALE("+str(data.get("genderRatio",{}).get("F",.5)*100)+")"),
         "bodyColor":"BODY_COLOR_"+symbol(data["color"]),
@@ -196,7 +214,7 @@ def prepare(name, dex, learns):
     moves={}
     for m in re.findall(r"\b(MOVE_[A-Z0-9_]+)\s*(?:=|,)",(ENGINE/"include/constants/moves.h").read_text()):
         moves.setdefault(m[5:].replace("_","").lower(),m)
-    lv,tm,egg,missing=learnsets(learns,name,moves)
+    lv,tm,egg,missing=learnsets(learns,base_name if mega else name,moves)
     fields["levelUpLearnset"]="(const struct LevelUpMove[]) { "+", ".join("{ %s, %d }"%(m,l) for l,m in lv)+", { LEVEL_UP_MOVE_END, 0 } }"
     for key,values in (("teachableLearnset",tm),("eggMoveLearnset",egg)):
         fields[key]="(const u16[]) { "+", ".join(values+["MOVE_UNAVAILABLE"])+" }"
@@ -218,7 +236,24 @@ def prepare(name, dex, learns):
                   frontAnimFrames="sAnims_SingleFramePlaceHolder",
                   frontPicSize="MON_COORDS_SIZE(64, 64)",backPicSize="MON_COORDS_SIZE(64, 64)")
     for key,value in fields.items(): b=replace_field(b,key,value)
-    cap=cap.replace(existing[0],b) if existing else cap+"\n"+b+"\n"
+    if mega:
+        for field,value in (("formSpeciesIdTable","sCapCrucibelleForms"),("formChangeTable","sCapCrucibelleChange"),("isMegaEvolution","TRUE")):
+            if re.search(r"(?m)^        \."+field+r" =",b):
+                b=replace_field(b,field,value)
+            else:
+                b=b.replace("\n    },","\n        ."+field+" = "+value+",\n    },")
+        b=re.sub(r"\n        \.eggMoveLearnset = [^\n]+","",b)
+    cap=cap.replace(existing[0],b) if existing else cap+"\n"+("#if P_MEGA_EVOLUTIONS\n"+b+"\n#endif\n" if mega else b+"\n")
+    if mega:
+        pre=cblock(cap,base_name)
+        if not pre: raise ValueError("missing mega base")
+        bb=pre[0]
+        for field,value in (("formSpeciesIdTable","sCapCrucibelleForms"),("formChangeTable","sCapCrucibelleChange")):
+            if re.search(r"(?m)^        \."+field+r" =",bb):
+                bb=replace_field(bb,field,value)
+            else:
+                bb=bb.replace("\n    },","\n        ."+field+" = "+value+",\n    },")
+        cap=cap.replace(pre[0],bb)
     if data.get("prevo"):
         pre=cblock(cap,data["prevo"])
         if not pre: raise ValueError("import pre-evolution first")

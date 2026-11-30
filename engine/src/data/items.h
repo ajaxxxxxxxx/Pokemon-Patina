@@ -16151,6 +16151,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_Beedrillite,
         .iconPalette = gItemIconPalette_Beedrillite,
     },
+    [ITEM_CRUCIBELLITE] =
+    {
+        .name = ITEM_NAME("Crucibellite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "Enables Crucibelle\n"
+            "to Mega Evolve."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_Beedrillite,
+        .iconPalette = gItemIconPalette_Beedrillite,
+    },
 };
 
 #undef ITEM_NAME
