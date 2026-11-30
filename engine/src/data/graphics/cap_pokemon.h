@@ -84,3 +84,8 @@ const u32 gMonFrontPic_CapKerfluffle[] = INCGFX_U32("graphics/pokemon/cap/kerflu
 const u32 gMonBackPic_CapKerfluffle[] = INCGFX_U32("graphics/pokemon/cap/kerfluffle/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapKerfluffle[] = INCGFX_U16("graphics/pokemon/cap/kerfluffle/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapKerfluffle[] = INCGFX_U16("graphics/pokemon/cap/kerfluffle/shiny.pal", ".gbapal");
+// CAP brattler
+const u32 gMonFrontPic_CapBrattler[] = INCGFX_U32("graphics/pokemon/cap/brattler/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapBrattler[] = INCGFX_U32("graphics/pokemon/cap/brattler/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapBrattler[] = INCGFX_U16("graphics/pokemon/cap/brattler/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapBrattler[] = INCGFX_U16("graphics/pokemon/cap/brattler/shiny.pal", ".gbapal");
