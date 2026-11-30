@@ -16712,6 +16712,88 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .evolutions = EVOLUTION({EVO_TRADE, 0, SPECIES_KINGDRA, CONDITIONS({IF_HOLD_ITEM, ITEM_DRAGON_SCALE})},
                                 {EVO_ITEM, ITEM_DRAGON_SCALE, SPECIES_KINGDRA}),
     #endif
+        .formSpeciesIdTable = sPatinaSEADRAForms,
+    },
+
+    [SPECIES_SEADRA_PATINA] =
+    {
+        .baseHP        = 55,
+        .baseAttack    = 65,
+        .baseDefense   = 95,
+        .baseSpeed     = 85,
+        .baseSpAttack  = 95,
+        .baseSpDefense = P_UPDATED_STATS >= GEN_2 ? 45 : 95,
+        .types = MON_TYPES(TYPE_DRAGON, TYPE_ACID),
+        .catchRate = 75,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 154 : 155,
+        .evYield_Defense = 1,
+        .evYield_SpAttack = 1,
+        .itemRare = ITEM_DRAGON_SCALE,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_DRAGON),
+    #if P_UPDATED_ABILITIES >= GEN_4
+        .abilities = { ABILITY_POISON_POINT, ABILITY_SNIPER, ABILITY_DAMP },
+    #else
+        .abilities = { ABILITY_POISON_POINT, ABILITY_NONE, ABILITY_DAMP },
+    #endif
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Seadra"),
+        .cryId = CRY_SEADRA,
+        .natDexNum = NATIONAL_DEX_SEADRA,
+        .categoryName = _("Dragon"),
+        .height = 12,
+        .weight = 250,
+        .description = COMPOUND_STRING(
+            "The poisonous barbs all over its body are\n"
+            "highly valued as ingredients for making\n"
+            "traditional herbal medicine. It shows no\n"
+            "mercy to anything approaching its nest."),
+        .pokemonScale = 299,
+        .pokemonOffset = 3,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Seadra,
+        .frontPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 56) : MON_COORDS_SIZE(64, 56),
+        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 7 : 6,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 11),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_V_SLIDE,
+        .backPic = gMonBackPic_Seadra,
+        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 48) : MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 8 : 6,
+        .backAnimId = BACK_ANIM_CONVEX_DOUBLE_ARC,
+        .palette = gMonPalette_Seadra,
+        .shinyPalette = gMonShinyPalette_Seadra,
+        .iconSprite = gMonIcon_Seadra,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-2, 7, SHADOW_SIZE_M)
+        FOOTPRINT(Seadra)
+        OVERWORLD(
+            sPicTable_Seadra,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_SPOT,
+            sAnimTable_Following,
+            gOverworldPalette_Seadra,
+            gShinyOverworldPalette_Seadra
+        )
+        .levelUpLearnset = sSeadraLevelUpLearnset,
+        .teachableLearnset = sSeadraTeachableLearnset,
+    #if P_GEN_2_CROSS_EVOS
+        .evolutions = EVOLUTION({EVO_TRADE, 0, SPECIES_KINGDRA_PATINA, CONDITIONS({IF_HOLD_ITEM, ITEM_DRAGON_SCALE})},
+                                {EVO_ITEM, ITEM_DRAGON_SCALE, SPECIES_KINGDRA_PATINA}),
+    #endif
+        .formSpeciesIdTable = sPatinaSEADRAForms,
+        .isPatinianForm = TRUE,
     },
 
 #if P_GEN_2_CROSS_EVOS
