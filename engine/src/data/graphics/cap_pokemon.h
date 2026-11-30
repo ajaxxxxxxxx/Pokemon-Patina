@@ -209,3 +209,8 @@ const u32 gMonFrontPic_CapSyclant[] = INCGFX_U32("graphics/pokemon/cap/syclant/a
 const u32 gMonBackPic_CapSyclant[] = INCGFX_U32("graphics/pokemon/cap/syclant/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapSyclant[] = INCGFX_U16("graphics/pokemon/cap/syclant/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapSyclant[] = INCGFX_U16("graphics/pokemon/cap/syclant/shiny.pal", ".gbapal");
+// CAP breezi
+const u32 gMonFrontPic_CapBreezi[] = INCGFX_U32("graphics/pokemon/cap/breezi/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapBreezi[] = INCGFX_U32("graphics/pokemon/cap/breezi/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapBreezi[] = INCGFX_U16("graphics/pokemon/cap/breezi/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapBreezi[] = INCGFX_U16("graphics/pokemon/cap/breezi/shiny.pal", ".gbapal");

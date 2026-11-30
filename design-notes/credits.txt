@@ -1003,3 +1003,20 @@ Contributor source: https://www.smogon.com/forums/threads/encaplopedia-the-compl
 Contributor source: https://www.smogon.com/forums/threads/smogons-first-create-a-pokemon-reflections-opinions-and-closing.35326/
 Contributor source: https://www.smogon.com/forums/threads/cap-revision-syclant-final-thread.48130/
 CAP IMPORT syclant END
+
+CAP IMPORT breezi BEGIN
+Asset: Breezi battle sprites and species/learnset data
+Source: Smogon Create-A-Pokemon Project / Pokemon Showdown contributors
+Project: https://www.smogon.com/cap/
+Usage terms: https://www.smogon.com/forums/threads/ask-a-simple-question-get-a-simple-answer-cap-v-3-0-read-the-op.3463255/
+Competitive reference: https://www.smogon.com/dex/sv/pokemon/breezi/
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/sbreezi.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/sbreezi-s.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/sbreezi-b.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/sbreezi-b-s.png
+Data revision: 51d66c4096cbc62343fd76d075810e5bf269a8d1
+Modifications: crop, nearest-neighbor fit, joint GBA color quantization and dominant shiny color mapping (normal silhouette retained), duplicate static front frame. Icon, cry, footprint and overworld retain engine placeholders.
+leadership: Birkal (final product compilation)
+Contributor source: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+Contributor source: https://www.smogon.com/forums/threads/breezi-final-product.3488792/
+CAP IMPORT breezi END
