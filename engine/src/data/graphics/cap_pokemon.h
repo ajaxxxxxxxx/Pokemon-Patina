@@ -29,3 +29,8 @@ const u32 gMonFrontPic_CapAstrolotl[] = INCGFX_U32("graphics/pokemon/cap/astrolo
 const u32 gMonBackPic_CapAstrolotl[] = INCGFX_U32("graphics/pokemon/cap/astrolotl/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapAstrolotl[] = INCGFX_U16("graphics/pokemon/cap/astrolotl/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapAstrolotl[] = INCGFX_U16("graphics/pokemon/cap/astrolotl/shiny.pal", ".gbapal");
+// CAP cupra
+const u32 gMonFrontPic_CapCupra[] = INCGFX_U32("graphics/pokemon/cap/cupra/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapCupra[] = INCGFX_U32("graphics/pokemon/cap/cupra/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapCupra[] = INCGFX_U16("graphics/pokemon/cap/cupra/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapCupra[] = INCGFX_U16("graphics/pokemon/cap/cupra/shiny.pal", ".gbapal");
