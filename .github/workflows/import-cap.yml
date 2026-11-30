@@ -1,6 +1,9 @@
 name: CAP developer import test
 on:
   workflow_dispatch:
+  push:
+    branches: [Patina-Map-Cleanup]
+    paths: ['.github/workflows/import-cap.yml']
 permissions:
   contents: write
 concurrency:
@@ -23,7 +26,7 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for species in crucibelle-mega; do
+          for species in solotl astrolotl; do
             python tools/cap_import/import_cap.py "$species"
             python tools/cap_import/import_cap.py "$species" --apply
             python tools/cap_import/check_assets.py "$species"
