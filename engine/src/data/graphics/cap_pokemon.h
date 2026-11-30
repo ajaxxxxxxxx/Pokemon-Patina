@@ -24,3 +24,8 @@ const u32 gMonFrontPic_CapSolotl[] = INCGFX_U32("graphics/pokemon/cap/solotl/ani
 const u32 gMonBackPic_CapSolotl[] = INCGFX_U32("graphics/pokemon/cap/solotl/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapSolotl[] = INCGFX_U16("graphics/pokemon/cap/solotl/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapSolotl[] = INCGFX_U16("graphics/pokemon/cap/solotl/shiny.pal", ".gbapal");
+// CAP astrolotl
+const u32 gMonFrontPic_CapAstrolotl[] = INCGFX_U32("graphics/pokemon/cap/astrolotl/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapAstrolotl[] = INCGFX_U32("graphics/pokemon/cap/astrolotl/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapAstrolotl[] = INCGFX_U16("graphics/pokemon/cap/astrolotl/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapAstrolotl[] = INCGFX_U16("graphics/pokemon/cap/astrolotl/shiny.pal", ".gbapal");

@@ -290,3 +290,26 @@ dex: MrDollSteak
 Contributor source: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
 Contributor source: https://www.smogon.com/forums/threads/cap-27-prevo-final-product.3667708/
 CAP IMPORT solotl END
+
+CAP IMPORT astrolotl BEGIN
+Asset: Astrolotl battle sprites and species/learnset data
+Source: Smogon Create-A-Pokemon Project / Pokemon Showdown contributors
+Project: https://www.smogon.com/cap/
+Usage terms: https://www.smogon.com/forums/threads/ask-a-simple-question-get-a-simple-answer-cap-v-3-0-read-the-op.3463255/
+Competitive reference: https://www.smogon.com/dex/sv/pokemon/astrolotl/
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/sastrolotl.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/sastrolotl-s.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/sastrolotl-b.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/sastrolotl-b-s.png
+Data revision: 51d66c4096cbc62343fd76d075810e5bf269a8d1
+Modifications: crop, nearest-neighbor fit, joint GBA color quantization and dominant shiny color mapping (normal silhouette retained), duplicate static front frame. Icon, cry, footprint and overworld retain engine placeholders.
+design: Quanyails
+stats: MrDollSteak
+movepool: G-Luke (original)
+dex: sneakyjeans
+sprite: MrDollSteak (winning original sprite submission; exact downloaded revision not yet checked)
+concept: Voltage
+leadership: Jho; Wulfanator; GMars; Jordy; LucarioOfLegends
+Contributor source: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+Contributor source: https://www.smogon.com/forums/threads/cap-27-final-product.3665917/
+CAP IMPORT astrolotl END
