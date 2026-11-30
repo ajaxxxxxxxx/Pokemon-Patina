@@ -21,6 +21,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r tools/cap_import/requirements.txt
+      - run: python tools/cap_import/test_import_cap.py
       - name: Import test family and validate generated files
         shell: bash
         run: |
@@ -40,5 +41,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
+          include-hidden-files: true
           name: cap-import-reports
           path: tools/cap_import/.work/preview/*/report.json

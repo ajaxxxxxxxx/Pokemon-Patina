@@ -130,7 +130,8 @@ def learnsets(source, name, moves):
     return sorted(levels),sorted(teach),sorted(egg),missing
 
 def replace_field(b, field, value):
-    b,n = re.subn(r"\."+field+r" = [^\n]+", "."+field+" = "+value+",",b)
+    # SpeciesInfo fields are indented eight spaces; nested overworld fields are not.
+    b,n = re.subn(r"(?m)^        \."+re.escape(field)+r" = [^\n]+", lambda _: "        ."+field+" = "+value+",",b)
     if n!=1: raise ValueError("expected one field "+field)
     return b
 
