@@ -59,3 +59,17 @@ Graphics: existing engine placeholders only; external artwork not imported.
 CAP learnset data: https://github.com/smogon/pokemon-showdown/blob/master/data/learnsets.ts
 Source blob: 1a09dbadef62e73565af6a223a2cd8f5189baf7e
 Modifications: latest available level-up schedule; union of supported historical machine/tutor and egg moves; unsupported moves omitted. No external graphics imported.
+
+CAP IMPORT protowatt BEGIN
+Asset: Protowatt battle sprites and species/learnset data
+Source: Smogon Create-A-Pokemon Project / Pokemon Showdown contributors
+Project: https://www.smogon.com/cap/
+Usage terms: https://www.smogon.com/forums/threads/ask-a-simple-question-get-a-simple-answer-cap-v-3-0-read-the-op.3463255/
+Competitive reference: https://www.smogon.com/dex/sv/pokemon/protowatt/
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/sprotowatt.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/sprotowatt-s.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/sprotowatt-b.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/sprotowatt-b-s.png
+Data revision: 51d66c4096cbc62343fd76d075810e5bf269a8d1
+Modifications: crop, nearest-neighbor fit, joint GBA color quantization and dominant shiny color mapping (normal silhouette retained), duplicate static front frame. Individual artists and analysis authors pending verified attribution. Icon, cry, footprint and overworld retain engine placeholders.
+CAP IMPORT protowatt END
