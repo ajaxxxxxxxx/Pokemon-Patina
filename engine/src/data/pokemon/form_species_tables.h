@@ -2571,3 +2571,9 @@ static const u16 sTerapagosFormSpeciesIdTable[] = {
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_TERAPAGOS
+
+static const u16 sPatinaSTARYUForms[] = {
+    SPECIES_STARYU,
+    SPECIES_STARYU_PATINA,
+    FORM_SPECIES_END,
+};
