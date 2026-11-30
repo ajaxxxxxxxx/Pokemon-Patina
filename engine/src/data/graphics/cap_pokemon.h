@@ -129,3 +129,8 @@ const u32 gMonFrontPic_CapFlarelm[] = INCGFX_U32("graphics/pokemon/cap/flarelm/a
 const u32 gMonBackPic_CapFlarelm[] = INCGFX_U32("graphics/pokemon/cap/flarelm/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapFlarelm[] = INCGFX_U16("graphics/pokemon/cap/flarelm/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapFlarelm[] = INCGFX_U16("graphics/pokemon/cap/flarelm/shiny.pal", ".gbapal");
+// CAP pyroak
+const u32 gMonFrontPic_CapPyroak[] = INCGFX_U32("graphics/pokemon/cap/pyroak/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapPyroak[] = INCGFX_U32("graphics/pokemon/cap/pyroak/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapPyroak[] = INCGFX_U16("graphics/pokemon/cap/pyroak/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapPyroak[] = INCGFX_U16("graphics/pokemon/cap/pyroak/shiny.pal", ".gbapal");
