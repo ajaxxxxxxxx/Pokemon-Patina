@@ -159,3 +159,8 @@ const u32 gMonFrontPic_CapSmoguana[] = INCGFX_U32("graphics/pokemon/cap/smoguana
 const u32 gMonBackPic_CapSmoguana[] = INCGFX_U32("graphics/pokemon/cap/smoguana/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapSmoguana[] = INCGFX_U16("graphics/pokemon/cap/smoguana/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapSmoguana[] = INCGFX_U16("graphics/pokemon/cap/smoguana/shiny.pal", ".gbapal");
+// CAP smokomodo
+const u32 gMonFrontPic_CapSmokomodo[] = INCGFX_U32("graphics/pokemon/cap/smokomodo/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapSmokomodo[] = INCGFX_U32("graphics/pokemon/cap/smokomodo/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapSmokomodo[] = INCGFX_U16("graphics/pokemon/cap/smokomodo/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapSmokomodo[] = INCGFX_U16("graphics/pokemon/cap/smokomodo/shiny.pal", ".gbapal");
