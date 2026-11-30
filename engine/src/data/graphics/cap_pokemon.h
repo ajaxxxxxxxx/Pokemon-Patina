@@ -64,3 +64,8 @@ const u32 gMonFrontPic_CapMonohm[] = INCGFX_U32("graphics/pokemon/cap/monohm/ani
 const u32 gMonBackPic_CapMonohm[] = INCGFX_U32("graphics/pokemon/cap/monohm/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapMonohm[] = INCGFX_U16("graphics/pokemon/cap/monohm/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapMonohm[] = INCGFX_U16("graphics/pokemon/cap/monohm/shiny.pal", ".gbapal");
+// CAP duohm
+const u32 gMonFrontPic_CapDuohm[] = INCGFX_U32("graphics/pokemon/cap/duohm/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapDuohm[] = INCGFX_U32("graphics/pokemon/cap/duohm/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapDuohm[] = INCGFX_U16("graphics/pokemon/cap/duohm/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapDuohm[] = INCGFX_U16("graphics/pokemon/cap/duohm/shiny.pal", ".gbapal");
