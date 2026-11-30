@@ -30,3 +30,8 @@ Species: Astrolotl
 Source: Smogon CAP / Pokemon Showdown species data (CAP ID -57)
 Competitive reference: https://www.smogon.com/dex/sv/pokemon/astrolotl/
 Graphics: existing engine placeholders only; external artwork not imported.
+
+Species: Cupra
+Source: Smogon CAP / Pokemon Showdown species data (CAP ID -25)
+Competitive reference: https://www.smogon.com/dex/sv/pokemon/cupra/
+Graphics: existing engine placeholders only; external artwork not imported.
