@@ -214,3 +214,8 @@ const u32 gMonFrontPic_CapBreezi[] = INCGFX_U32("graphics/pokemon/cap/breezi/ani
 const u32 gMonBackPic_CapBreezi[] = INCGFX_U32("graphics/pokemon/cap/breezi/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapBreezi[] = INCGFX_U16("graphics/pokemon/cap/breezi/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapBreezi[] = INCGFX_U16("graphics/pokemon/cap/breezi/shiny.pal", ".gbapal");
+// CAP fidgit
+const u32 gMonFrontPic_CapFidgit[] = INCGFX_U32("graphics/pokemon/cap/fidgit/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapFidgit[] = INCGFX_U32("graphics/pokemon/cap/fidgit/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapFidgit[] = INCGFX_U16("graphics/pokemon/cap/fidgit/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapFidgit[] = INCGFX_U16("graphics/pokemon/cap/fidgit/shiny.pal", ".gbapal");
