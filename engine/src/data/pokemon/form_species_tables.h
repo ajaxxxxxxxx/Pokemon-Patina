@@ -2608,3 +2608,9 @@ static const u16 sPatinaTENTACRUELForms[] = {
     SPECIES_TENTACRUEL_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaTENTACOOLForms[] = {
+    SPECIES_TENTACOOL,
+    SPECIES_TENTACOOL_PATINA,
+    FORM_SPECIES_END,
+};
