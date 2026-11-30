@@ -184,3 +184,8 @@ const u32 gMonFrontPic_CapScratchet[] = INCGFX_U32("graphics/pokemon/cap/scratch
 const u32 gMonBackPic_CapScratchet[] = INCGFX_U32("graphics/pokemon/cap/scratchet/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapScratchet[] = INCGFX_U16("graphics/pokemon/cap/scratchet/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapScratchet[] = INCGFX_U16("graphics/pokemon/cap/scratchet/shiny.pal", ".gbapal");
+// CAP tomohawk
+const u32 gMonFrontPic_CapTomohawk[] = INCGFX_U32("graphics/pokemon/cap/tomohawk/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapTomohawk[] = INCGFX_U32("graphics/pokemon/cap/tomohawk/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapTomohawk[] = INCGFX_U16("graphics/pokemon/cap/tomohawk/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapTomohawk[] = INCGFX_U16("graphics/pokemon/cap/tomohawk/shiny.pal", ".gbapal");
