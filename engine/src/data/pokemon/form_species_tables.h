@@ -751,6 +751,7 @@ static const u16 sSneaselFormSpeciesIdTable[] = {
 #if P_HISUIAN_FORMS
     SPECIES_SNEASEL_HISUI,
 #endif
+    SPECIES_SNEASEL_PATINA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_SNEASEL
