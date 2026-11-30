@@ -49,6 +49,27 @@ def preprocess(source, cc, generation):
         [cc, "-E", "-P", "-x", "c", *[f"-D{k}={v}" for k,v in sorted(defs.items())], "-"],
         input=source, text=True)
 
+def balanced_arguments(source, pattern):
+    match = re.search(pattern, source)
+    if not match:
+        return None
+    start = match.end()
+    depth = 0
+    args = []
+    for i in range(start, len(source)):
+        char = source[i]
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            if depth == 0:
+                args.append(source[start:i].strip())
+                return args
+            depth -= 1
+        elif char == "," and depth == 0:
+            args.append(source[start:i].strip())
+            start = i + 1
+    raise ValueError("Unclosed argument list: " + source[match.start():match.start()+100])
+
 def fields(source):
     # CPP expands local species macros and picks the generation-specific branches.
     parts = re.split(r"(?m)^\s*\[SPECIES_(\w+)\]\s*=\s*", source)
@@ -59,7 +80,7 @@ def fields(source):
             m = re.search(r"\." + key + r"\s*=\s*([^,\n]+)", body)
             return m.group(1).strip() if m else None
         stats = [field("base"+k) for k in STATS]
-        types = re.search(r"\.types\s*=\s*MON_TYPES\((.*)\)\s*,", body)
+        types = balanced_arguments(body, r"\.types\s*=\s*MON_TYPES\(")
         abilities = re.search(r"\.abilities\s*=\s*\{([^}]*)\}", body)
         if not all(stats) or not types or not abilities:
             # Do not silently omit a changed/new entry with an unsupported initializer.
@@ -68,7 +89,7 @@ def fields(source):
         name = re.search(r'\.speciesName\s*=\s*_\("([^"]+)"\)', body)
         evos = re.search(r"\.evolutions\s*=\s*EVOLUTION\((.*?)\)\s*,", body, re.S)
         result[sid] = dict(id=sid, name=name.group(1) if name else sid.title(),
-            stats=stats, types=types.group(1).split(","),
+            stats=stats, types=types,
             abilities=abilities.group(1).split(","), dex=field("natDexNum"),
             evos=re.findall(r"SPECIES_(\w+)", evos.group(1)) if evos else [])
     return result
