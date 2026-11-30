@@ -2725,3 +2725,9 @@ static const u16 sPatinaLIEPARDForms[] = {
     SPECIES_LIEPARD_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaPURRLOINForms[] = {
+    SPECIES_PURRLOIN,
+    SPECIES_PURRLOIN_PATINA,
+    FORM_SPECIES_END,
+};
