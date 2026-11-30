@@ -244,5 +244,47 @@
       "https://www.smogon.com/forums/threads/cap-5-pre-evo-part-8-dex-entry-submissions.3485916/",
       "https://www.smogon.com/forums/threads/cap-data-page-assistance.3727559/page-3"
     ]
+  },
+  "malaconda": {
+    "leadership": "jas61292; Korski (typing); Deck Knight (ability); capefeather (stats); DetroitLolcat (movepool)",
+    "concept": "Base Speed",
+    "stats": "Birkal & ginganinja (original)",
+    "movepool": "CiteAndPrune (original)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/cap-5-final-product.3482704/",
+      "https://www.smogon.com/forums/threads/gen-8-cap-updates-cap16-malaconda.3660901/"
+    ]
+  },
+  "mollux": {
+    "leadership": "Deck Knight",
+    "concept": "Theorymon",
+    "stats": "Rising_Dusk (original)",
+    "movepool": "nyttyn (original)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/gen-8-cap-updates-cap-14-mollux.3658291/",
+      "https://www.smogon.com/smog/issue21/cap"
+    ]
+  },
+  "necturine": {
+    "name": "Vader~~",
+    "stats": "Elevator Music (original)",
+    "movepool": "Deck Knight (original)",
+    "dex": "Kaprikorn (original)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/cap-2-pre-evo-final-product.3464482/",
+      "https://www.smogon.com/forums/threads/cap-prevos-necturine-movepool-discussion.3633390/"
+    ]
+  },
+  "necturna": {
+    "leadership": "Rising_Dusk",
+    "concept": "Korski",
+    "stats": "capefeather (original)",
+    "movepool": "Deck Knight (original)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/smog/issue19/cap"
+    ]
   }
 }
