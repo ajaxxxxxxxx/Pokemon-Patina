@@ -2616,3 +2616,9 @@ static const u16 sPatinaTENTACOOLForms[] = {
     SPECIES_TENTACOOL_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaCLOYSTERForms[] = {
+    SPECIES_CLOYSTER,
+    SPECIES_CLOYSTER_PATINA,
+    FORM_SPECIES_END,
+};
