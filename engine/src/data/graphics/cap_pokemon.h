@@ -164,3 +164,8 @@ const u32 gMonFrontPic_CapSmokomodo[] = INCGFX_U32("graphics/pokemon/cap/smokomo
 const u32 gMonBackPic_CapSmokomodo[] = INCGFX_U32("graphics/pokemon/cap/smokomodo/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapSmokomodo[] = INCGFX_U16("graphics/pokemon/cap/smokomodo/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapSmokomodo[] = INCGFX_U16("graphics/pokemon/cap/smokomodo/shiny.pal", ".gbapal");
+// CAP swirlpool
+const u32 gMonFrontPic_CapSwirlpool[] = INCGFX_U32("graphics/pokemon/cap/swirlpool/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapSwirlpool[] = INCGFX_U32("graphics/pokemon/cap/swirlpool/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapSwirlpool[] = INCGFX_U16("graphics/pokemon/cap/swirlpool/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapSwirlpool[] = INCGFX_U16("graphics/pokemon/cap/swirlpool/shiny.pal", ".gbapal");
