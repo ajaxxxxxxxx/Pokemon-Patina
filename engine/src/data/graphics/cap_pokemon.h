@@ -119,3 +119,8 @@ const u32 gMonFrontPic_CapPlasmanta[] = INCGFX_U32("graphics/pokemon/cap/plasman
 const u32 gMonBackPic_CapPlasmanta[] = INCGFX_U32("graphics/pokemon/cap/plasmanta/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapPlasmanta[] = INCGFX_U16("graphics/pokemon/cap/plasmanta/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapPlasmanta[] = INCGFX_U16("graphics/pokemon/cap/plasmanta/shiny.pal", ".gbapal");
+// CAP embirch
+const u32 gMonFrontPic_CapEmbirch[] = INCGFX_U32("graphics/pokemon/cap/embirch/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapEmbirch[] = INCGFX_U32("graphics/pokemon/cap/embirch/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapEmbirch[] = INCGFX_U16("graphics/pokemon/cap/embirch/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapEmbirch[] = INCGFX_U16("graphics/pokemon/cap/embirch/shiny.pal", ".gbapal");
