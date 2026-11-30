@@ -33,6 +33,9 @@ def block(source, name):
         raise ValueError("missing upstream entry " + name)
     return match[1]
 
+def strip_inherited_form_metadata(block):
+    return re.sub(r"(?m)^        \.(?:formSpeciesIdTable|formChangeTable|isMegaEvolution) = [^\n]+\n", "", block)
+
 def species_data(source, name):
     s = re.sub(r"([,{]\s*)([A-Za-z][A-Za-z0-9]*|\d+):", r'\1"\2":', block(source, name))
     return json.loads(re.sub(r",\s*([}\]])", r"\1", s))
@@ -240,6 +243,8 @@ def prepare(name, dex, learns):
                   frontAnimFrames="sAnims_SingleFramePlaceHolder",
                   frontPicSize="MON_COORDS_SIZE(64, 64)",backPicSize="MON_COORDS_SIZE(64, 64)")
     for key,value in fields.items(): b=replace_field(b,key,value)
+    if name not in ("crucibelle", "crucibelle-mega"):
+        b = strip_inherited_form_metadata(b)
     if mega:
         for field,value in (("formSpeciesIdTable","sCapCrucibelleForms"),("formChangeTable","sCapCrucibelleChange"),("isMegaEvolution","TRUE")):
             if re.search(r"(?m)^        \."+field+r" =",b):
