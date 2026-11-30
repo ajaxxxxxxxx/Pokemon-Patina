@@ -19,3 +19,8 @@ const u32 gMonFrontPic_CapCrucibelleMega[] = INCGFX_U32("graphics/pokemon/cap/cr
 const u32 gMonBackPic_CapCrucibelleMega[] = INCGFX_U32("graphics/pokemon/cap/crucibelle-mega/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapCrucibelleMega[] = INCGFX_U16("graphics/pokemon/cap/crucibelle-mega/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapCrucibelleMega[] = INCGFX_U16("graphics/pokemon/cap/crucibelle-mega/shiny.pal", ".gbapal");
+// CAP solotl
+const u32 gMonFrontPic_CapSolotl[] = INCGFX_U32("graphics/pokemon/cap/solotl/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapSolotl[] = INCGFX_U32("graphics/pokemon/cap/solotl/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapSolotl[] = INCGFX_U16("graphics/pokemon/cap/solotl/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapSolotl[] = INCGFX_U16("graphics/pokemon/cap/solotl/shiny.pal", ".gbapal");
