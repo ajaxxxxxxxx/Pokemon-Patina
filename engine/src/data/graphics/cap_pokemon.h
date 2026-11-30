@@ -114,3 +114,8 @@ const u32 gMonFrontPic_CapSnugglow[] = INCGFX_U32("graphics/pokemon/cap/snugglow
 const u32 gMonBackPic_CapSnugglow[] = INCGFX_U32("graphics/pokemon/cap/snugglow/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapSnugglow[] = INCGFX_U16("graphics/pokemon/cap/snugglow/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapSnugglow[] = INCGFX_U16("graphics/pokemon/cap/snugglow/shiny.pal", ".gbapal");
+// CAP plasmanta
+const u32 gMonFrontPic_CapPlasmanta[] = INCGFX_U32("graphics/pokemon/cap/plasmanta/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapPlasmanta[] = INCGFX_U32("graphics/pokemon/cap/plasmanta/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapPlasmanta[] = INCGFX_U16("graphics/pokemon/cap/plasmanta/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapPlasmanta[] = INCGFX_U16("graphics/pokemon/cap/plasmanta/shiny.pal", ".gbapal");
