@@ -1146,6 +1146,7 @@ static const u16 sShellosFormSpeciesIdTable[] = {
 static const u16 sGastrodonFormSpeciesIdTable[] = {
     SPECIES_GASTRODON_WEST,
     SPECIES_GASTRODON_EAST,
+    SPECIES_GASTRODON_PATINA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_SHELLOS

@@ -3185,6 +3185,71 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .formSpeciesIdTable = sGastrodonFormSpeciesIdTable,
     },
 
+    [SPECIES_GASTRODON_PATINA] =
+    {
+        .baseHP        = 111,
+        .baseAttack    = 83,
+        .baseDefense   = 68,
+        .baseSpeed     = 39,
+        .baseSpAttack  = 92,
+        .baseSpDefense = 82,
+        .types = MON_TYPES(TYPE_ACID, TYPE_GROUND),
+        .catchRate = 75,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 166 : 176,
+        .evYield_HP = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_STORM_DRAIN, ABILITY_WATER_ABSORB, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_PURPLE,
+        .speciesName = _("Gastrodon"),
+        .cryId = CRY_GASTRODON,
+        .natDexNum = NATIONAL_DEX_GASTRODON,
+        .categoryName = _("Sea Slug"),
+        .height = 9,
+        .weight = 299,
+        .description = COMPOUND_STRING(
+            "It appears on shallow-water beaches to\n"
+            "eat sand for nourishment. Should one\n"
+            "Gastrodon encounter another of a\n"
+            "different color, a fierce battle will ensue."),
+        .pokemonScale = 338,
+        .pokemonOffset = 8,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_GastrodonWestSea,
+        .frontPicSize = MON_COORDS_SIZE(48, 48),
+        .frontPicYOffset = 8,
+        .frontAnimFrames = sAnims_Gastrodon,
+        .frontAnimId = ANIM_CIRCULAR_STRETCH_TWICE,
+        .backPic = gMonBackPic_GastrodonWestSea,
+        .backPicSize = MON_COORDS_SIZE(56, 64),
+        .backPicYOffset = 3,
+        .backAnimId = BACK_ANIM_SHRINK_GROW_VIBRATE,
+        .palette = gMonPalette_GastrodonWestSea,
+        .shinyPalette = gMonShinyPalette_GastrodonWestSea,
+        .iconSprite = gMonIcon_GastrodonWestSea,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(1, 3, SHADOW_SIZE_M)
+        FOOTPRINT(Gastrodon)
+        OVERWORLD(
+            sPicTable_GastrodonWestSea,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_GastrodonWestSea,
+            gShinyOverworldPalette_GastrodonWestSea
+        )
+        .levelUpLearnset = sGastrodonLevelUpLearnset,
+        .teachableLearnset = sGastrodonTeachableLearnset,
+        .formSpeciesIdTable = sGastrodonFormSpeciesIdTable,
+        .isPatinianForm = TRUE,
+    },
+
     [SPECIES_GASTRODON_EAST] =
     {
         .baseHP        = 111,
