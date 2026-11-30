@@ -59,3 +59,8 @@ const u32 gMonFrontPic_CapChuggalong[] = INCGFX_U32("graphics/pokemon/cap/chugga
 const u32 gMonBackPic_CapChuggalong[] = INCGFX_U32("graphics/pokemon/cap/chuggalong/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapChuggalong[] = INCGFX_U16("graphics/pokemon/cap/chuggalong/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapChuggalong[] = INCGFX_U16("graphics/pokemon/cap/chuggalong/shiny.pal", ".gbapal");
+// CAP monohm
+const u32 gMonFrontPic_CapMonohm[] = INCGFX_U32("graphics/pokemon/cap/monohm/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapMonohm[] = INCGFX_U32("graphics/pokemon/cap/monohm/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapMonohm[] = INCGFX_U16("graphics/pokemon/cap/monohm/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapMonohm[] = INCGFX_U16("graphics/pokemon/cap/monohm/shiny.pal", ".gbapal");
