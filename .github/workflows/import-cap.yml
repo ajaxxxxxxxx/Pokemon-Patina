@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [Patina-Map-Cleanup]
-    paths: ['.github/workflows/import-cap.yml']
+    paths: ['.github/workflows/import-cap.yml', 'tools/cap_import/**']
 permissions:
   contents: write
 concurrency:
