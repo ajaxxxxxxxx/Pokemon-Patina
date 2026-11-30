@@ -124,3 +124,8 @@ const u32 gMonFrontPic_CapEmbirch[] = INCGFX_U32("graphics/pokemon/cap/embirch/a
 const u32 gMonBackPic_CapEmbirch[] = INCGFX_U32("graphics/pokemon/cap/embirch/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapEmbirch[] = INCGFX_U16("graphics/pokemon/cap/embirch/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapEmbirch[] = INCGFX_U16("graphics/pokemon/cap/embirch/shiny.pal", ".gbapal");
+// CAP flarelm
+const u32 gMonFrontPic_CapFlarelm[] = INCGFX_U32("graphics/pokemon/cap/flarelm/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapFlarelm[] = INCGFX_U32("graphics/pokemon/cap/flarelm/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapFlarelm[] = INCGFX_U16("graphics/pokemon/cap/flarelm/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapFlarelm[] = INCGFX_U16("graphics/pokemon/cap/flarelm/shiny.pal", ".gbapal");
