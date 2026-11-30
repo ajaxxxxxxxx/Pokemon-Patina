@@ -35,3 +35,8 @@ Species: Cupra
 Source: Smogon CAP / Pokemon Showdown species data (CAP ID -25)
 Competitive reference: https://www.smogon.com/dex/sv/pokemon/cupra/
 Graphics: existing engine placeholders only; external artwork not imported.
+
+Species: Argalis
+Source: Smogon CAP / Pokemon Showdown species data (CAP ID -26)
+Competitive reference: https://www.smogon.com/dex/sv/pokemon/argalis/
+Graphics: existing engine placeholders only; external artwork not imported.
