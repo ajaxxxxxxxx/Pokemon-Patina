@@ -99,3 +99,8 @@ const u32 gMonFrontPic_CapMollux[] = INCGFX_U32("graphics/pokemon/cap/mollux/ani
 const u32 gMonBackPic_CapMollux[] = INCGFX_U32("graphics/pokemon/cap/mollux/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapMollux[] = INCGFX_U16("graphics/pokemon/cap/mollux/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapMollux[] = INCGFX_U16("graphics/pokemon/cap/mollux/shiny.pal", ".gbapal");
+// CAP necturine
+const u32 gMonFrontPic_CapNecturine[] = INCGFX_U32("graphics/pokemon/cap/necturine/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapNecturine[] = INCGFX_U32("graphics/pokemon/cap/necturine/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapNecturine[] = INCGFX_U16("graphics/pokemon/cap/necturine/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapNecturine[] = INCGFX_U16("graphics/pokemon/cap/necturine/shiny.pal", ".gbapal");
