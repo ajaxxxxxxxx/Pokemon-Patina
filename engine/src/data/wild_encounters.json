@@ -7,18 +7,18 @@
         {
           "type": "land_mons",
           "encounter_rates": [
-            20,
-            20,
-            10,
-            10,
-            10,
-            10,
             5,
             5,
-            4,
-            4,
-            1,
-            1
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
           ]
         },
         {
@@ -36574,6 +36574,75 @@
                 "min_level": 26,
                 "max_level": 26,
                 "species": "SPECIES_SMEARGLE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_PATINA_WILDDEMO",
+          "base_label": "gPatinaWilddemo1",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_MIMIKYU"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_ABSOL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_PARAS"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_MUK"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_MUK_ALOLA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_GOURGEIST"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_AXEW"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_SCATTERBUG"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_NINCADA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_KROKOROK"
               }
             ]
           }
