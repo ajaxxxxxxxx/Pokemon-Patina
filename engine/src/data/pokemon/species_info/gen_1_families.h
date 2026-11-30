@@ -19785,7 +19785,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sEeveeFormSpeciesIdTable,
         .formChangeTable = sEeveeFormChangeTable,
-        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_FAMILIEON, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD}, {IF_HOLD_ITEM, ITEM_EXPERT_BELT})},
+        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_CHAMPEON, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD}, {IF_HOLD_ITEM, ITEM_BLACK_BELT})},
+                                {EVO_LEVEL, 0, SPECIES_FAMILIEON, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD}, {IF_HOLD_ITEM, ITEM_EXPERT_BELT})},
                                 {EVO_ITEM, ITEM_THUNDER_STONE, SPECIES_JOLTEON},
                                 {EVO_ITEM, ITEM_WATER_STONE, SPECIES_VAPOREON},
                                 {EVO_ITEM, ITEM_FIRE_STONE, SPECIES_FLAREON}
