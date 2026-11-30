@@ -39,3 +39,8 @@ const u32 gMonFrontPic_CapArgalis[] = INCGFX_U32("graphics/pokemon/cap/argalis/a
 const u32 gMonBackPic_CapArgalis[] = INCGFX_U32("graphics/pokemon/cap/argalis/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapArgalis[] = INCGFX_U16("graphics/pokemon/cap/argalis/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapArgalis[] = INCGFX_U16("graphics/pokemon/cap/argalis/shiny.pal", ".gbapal");
+// CAP aurumoth
+const u32 gMonFrontPic_CapAurumoth[] = INCGFX_U32("graphics/pokemon/cap/aurumoth/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapAurumoth[] = INCGFX_U32("graphics/pokemon/cap/aurumoth/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapAurumoth[] = INCGFX_U16("graphics/pokemon/cap/aurumoth/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapAurumoth[] = INCGFX_U16("graphics/pokemon/cap/aurumoth/shiny.pal", ".gbapal");
