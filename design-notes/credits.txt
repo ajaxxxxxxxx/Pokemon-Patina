@@ -536,3 +536,24 @@ Contributor source: https://www.smogon.com/forums/threads/encaplopedia-the-compl
 Contributor source: https://www.smogon.com/forums/threads/cap-5-pre-evo-part-8-dex-entry-submissions.3485916/
 Contributor source: https://www.smogon.com/forums/threads/cap-data-page-assistance.3727559/page-3
 CAP IMPORT brattler END
+
+CAP IMPORT malaconda BEGIN
+Asset: Malaconda battle sprites and species/learnset data
+Source: Smogon Create-A-Pokemon Project / Pokemon Showdown contributors
+Project: https://www.smogon.com/cap/
+Usage terms: https://www.smogon.com/forums/threads/ask-a-simple-question-get-a-simple-answer-cap-v-3-0-read-the-op.3463255/
+Competitive reference: https://www.smogon.com/dex/sv/pokemon/malaconda/
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/smalaconda.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/smalaconda-s.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/smalaconda-b.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/smalaconda-b-s.png
+Data revision: 51d66c4096cbc62343fd76d075810e5bf269a8d1
+Modifications: crop, nearest-neighbor fit, joint GBA color quantization and dominant shiny color mapping (normal silhouette retained), duplicate static front frame. Icon, cry, footprint and overworld retain engine placeholders.
+leadership: jas61292; Korski (typing); Deck Knight (ability); capefeather (stats); DetroitLolcat (movepool)
+concept: Base Speed
+stats: Birkal & ginganinja (original)
+movepool: CiteAndPrune (original)
+Contributor source: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+Contributor source: https://www.smogon.com/forums/threads/cap-5-final-product.3482704/
+Contributor source: https://www.smogon.com/forums/threads/gen-8-cap-updates-cap16-malaconda.3660901/
+CAP IMPORT malaconda END

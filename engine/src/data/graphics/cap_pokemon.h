@@ -89,3 +89,8 @@ const u32 gMonFrontPic_CapBrattler[] = INCGFX_U32("graphics/pokemon/cap/brattler
 const u32 gMonBackPic_CapBrattler[] = INCGFX_U32("graphics/pokemon/cap/brattler/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapBrattler[] = INCGFX_U16("graphics/pokemon/cap/brattler/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapBrattler[] = INCGFX_U16("graphics/pokemon/cap/brattler/shiny.pal", ".gbapal");
+// CAP malaconda
+const u32 gMonFrontPic_CapMalaconda[] = INCGFX_U32("graphics/pokemon/cap/malaconda/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapMalaconda[] = INCGFX_U32("graphics/pokemon/cap/malaconda/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapMalaconda[] = INCGFX_U16("graphics/pokemon/cap/malaconda/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapMalaconda[] = INCGFX_U16("graphics/pokemon/cap/malaconda/shiny.pal", ".gbapal");
