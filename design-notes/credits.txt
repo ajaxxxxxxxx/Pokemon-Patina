@@ -8,3 +8,15 @@ Author: ChrisPpop
 URL: https://chrisppop.itch.io/colorful-potion-and-elixir-pack
 License: CC0
 Modifications: centered on a 24x24 canvas and converted to a 4-bit indexed palette for Pokémon item icon use.
+
+CAP species data (owner-approved; graphics not imported in this pass)
+Source: Smogon Create-A-Pokemon Project / Pokemon Showdown contributors
+URL: https://www.smogon.com/cap/
+Species data: https://github.com/smogon/pokemon-showdown/blob/master/data/pokedex.ts
+Usage conditions: https://www.smogon.com/forums/threads/ask-a-simple-question-get-a-simple-answer-cap-v-3-0-read-the-op.3463255/
+Individual artist and analysis author attribution pending asset import and verification.
+
+Species: Crucibelle
+Source: Smogon CAP / Pokemon Showdown species data (CAP ID -39)
+Competitive reference: https://www.smogon.com/dex/sv/pokemon/crucibelle/
+Graphics: existing engine placeholders only; external artwork not imported.

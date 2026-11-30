@@ -160,6 +160,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
     #include "species_info/gen_8_families.h"
     #include "species_info/gen_9_families.h"
     #include "species_info/patina_families.h"
+    #include "species_info/cap_families.h"
 
     [SPECIES_EGG] =
     {
