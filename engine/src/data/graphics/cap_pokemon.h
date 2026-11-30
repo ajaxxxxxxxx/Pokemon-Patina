@@ -144,3 +144,8 @@ const u32 gMonFrontPic_CapFlox[] = INCGFX_U32("graphics/pokemon/cap/flox/anim_fr
 const u32 gMonBackPic_CapFlox[] = INCGFX_U32("graphics/pokemon/cap/flox/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapFlox[] = INCGFX_U16("graphics/pokemon/cap/flox/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapFlox[] = INCGFX_U16("graphics/pokemon/cap/flox/shiny.pal", ".gbapal");
+// CAP shox
+const u32 gMonFrontPic_CapShox[] = INCGFX_U32("graphics/pokemon/cap/shox/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapShox[] = INCGFX_U32("graphics/pokemon/cap/shox/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapShox[] = INCGFX_U16("graphics/pokemon/cap/shox/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapShox[] = INCGFX_U16("graphics/pokemon/cap/shox/shiny.pal", ".gbapal");
