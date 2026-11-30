@@ -49,3 +49,8 @@ const u32 gMonFrontPic_CapChuggon[] = INCGFX_U32("graphics/pokemon/cap/chuggon/a
 const u32 gMonBackPic_CapChuggon[] = INCGFX_U32("graphics/pokemon/cap/chuggon/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapChuggon[] = INCGFX_U16("graphics/pokemon/cap/chuggon/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapChuggon[] = INCGFX_U16("graphics/pokemon/cap/chuggon/shiny.pal", ".gbapal");
+// CAP draggalong
+const u32 gMonFrontPic_CapDraggalong[] = INCGFX_U32("graphics/pokemon/cap/draggalong/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapDraggalong[] = INCGFX_U32("graphics/pokemon/cap/draggalong/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapDraggalong[] = INCGFX_U16("graphics/pokemon/cap/draggalong/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapDraggalong[] = INCGFX_U16("graphics/pokemon/cap/draggalong/shiny.pal", ".gbapal");
