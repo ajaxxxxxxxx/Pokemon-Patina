@@ -2578,3 +2578,9 @@ static const u16 sPatinaSTARYUForms[] = {
     SPECIES_STARYU_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaWEEPINBELLForms[] = {
+    SPECIES_WEEPINBELL,
+    SPECIES_WEEPINBELL_PATINA,
+    FORM_SPECIES_END,
+};
