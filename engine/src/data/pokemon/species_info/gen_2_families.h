@@ -4450,6 +4450,72 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         )
         .levelUpLearnset = sFarigirafLevelUpLearnset,
         .teachableLearnset = sFarigirafTeachableLearnset,
+        .formSpeciesIdTable = sPatinaFARIGIRAFForms,
+    },
+
+    [SPECIES_FARIGIRAF_PATINA] =
+    {
+        .baseHP        = 120,
+        .baseAttack    = 90,
+        .baseDefense   = 70,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 110,
+        .baseSpDefense = 70,
+        .types = MON_TYPES(TYPE_PSYCHIC, TYPE_ACID),
+        .catchRate = 45,
+        .expYield = 260,
+        .evYield_HP = 3,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_CUD_CHEW, ABILITY_ARMOR_TAIL, ABILITY_SAP_SIPPER },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Farigiraf"),
+        .cryId = CRY_FARIGIRAF,
+        .natDexNum = NATIONAL_DEX_FARIGIRAF,
+        .categoryName = _("Long Neck"),
+        .height = 32,
+        .weight = 1600,
+        .description = COMPOUND_STRING(
+            "Now that the brain waves from the\n"
+            "head and tail are synced up, the\n"
+            "psychic power of this Pokémon is 10\n"
+            "times stronger than Girafarig's."),
+        .pokemonScale = 356,
+        .pokemonOffset = 17,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Farigiraf,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Farigiraf,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        //.backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Farigiraf,
+        .shinyPalette = gMonShinyPalette_Farigiraf,
+        .iconSprite = gMonIcon_Farigiraf,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(11, 13, SHADOW_SIZE_L)
+        FOOTPRINT(Farigiraf)
+        OVERWORLD(
+            sPicTable_Farigiraf,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Farigiraf,
+            gShinyOverworldPalette_Farigiraf
+        )
+        .levelUpLearnset = sFarigirafLevelUpLearnset,
+        .teachableLearnset = sFarigirafTeachableLearnset,
+        .formSpeciesIdTable = sPatinaFARIGIRAFForms,
+        .isPatinianForm = TRUE,
     },
 #endif //P_GEN_9_CROSS_EVOS
 #endif //P_FAMILY_GIRAFARIG
