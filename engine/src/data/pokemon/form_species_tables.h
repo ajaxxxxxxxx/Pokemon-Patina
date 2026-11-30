@@ -2622,3 +2622,9 @@ static const u16 sPatinaCLOYSTERForms[] = {
     SPECIES_CLOYSTER_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaSHELLDERForms[] = {
+    SPECIES_SHELLDER,
+    SPECIES_SHELLDER_PATINA,
+    FORM_SPECIES_END,
+};
