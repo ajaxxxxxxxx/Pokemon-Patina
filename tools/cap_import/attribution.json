@@ -286,5 +286,40 @@
       "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
       "https://www.smogon.com/smog/issue19/cap"
     ]
+  },
+  "snugglow": {
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/pre-encaplopedia-unupdated-mons.3487207/",
+      "https://www.smogon.com/forums/threads/cap-19-pre-evo-part-8-pokedex-submissions.3525492/"
+    ]
+  },
+  "plasmanta": {
+    "leadership": "Stratos; Bughouse; ginganinja; Deck Knight; alexwolf",
+    "concept": "Yilx",
+    "stats": "HeaLnDeaL",
+    "movepool": "HeaLnDeaL (original)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/cap-data-page-assistance.3727559/"
+    ]
+  },
+  "embirch": {
+    "design": "Elagune (original design)",
+    "sprite": "Cartoons! (early sprite set; exact downloaded revision unverified)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/final-product-embirch-and-flarelm.3476066/",
+      "https://www.smogon.com/forums/threads/capmon-sprite-revamping.86078/"
+    ]
+  },
+  "flarelm": {
+    "design": "Elagune (original design)",
+    "sprite": "Cartoons! (early sprite set; exact downloaded revision unverified)",
+    "sources": [
+      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
+      "https://www.smogon.com/forums/threads/final-product-embirch-and-flarelm.3476066/",
+      "https://www.smogon.com/forums/threads/capmon-sprite-revamping.86078/"
+    ]
   }
 }
