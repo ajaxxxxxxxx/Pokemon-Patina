@@ -2556,4 +2556,45 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Aura Guard"),
         .description = COMPOUND_STRING("Unimplemented."),
     },
+    [ABILITY_CAUSTIC_BODY] =
+    {
+        .name = _("Caustic Body"),
+        .description = COMPOUND_STRING("May poison foe on contact."),
+    },
+
+    [ABILITY_CORROSIVE_BODY] =
+    {
+        .name = _("Corrosive Body"),
+        .description = COMPOUND_STRING("May corrode foe on contact."),
+    },
+
+    [ABILITY_ACIDIFY] =
+    {
+        .name = _("Acidify"),
+        .description = COMPOUND_STRING("Normal moves become Acid."),
+    },
+
+    [ABILITY_THICK_BARK] =
+    {
+        .name = _("Thick Bark"),
+        .description = COMPOUND_STRING("Halves four types' damage."),
+    },
+
+    [ABILITY_PRECISION_STING] =
+    {
+        .name = _("Precision Sting"),
+        .description = COMPOUND_STRING("Boosts weak moves and effects."),
+    },
+
+    [ABILITY_BURNING_BRIGHTLY] =
+    {
+        .name = _("Burning Brightly"),
+        .description = COMPOUND_STRING("Protects allies' accuracy."),
+    },
+
+    [ABILITY_ACIDIC_ATMOSPHERE] =
+    {
+        .name = _("Acidic Atmosphere"),
+        .description = COMPOUND_STRING("Summons acid rain."),
+    },
 };

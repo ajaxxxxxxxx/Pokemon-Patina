@@ -22638,6 +22638,21 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_AcidSpray,
     },
 
+    [MOVE_ACID_RAIN] =
+    {
+        .name = COMPOUND_STRING("Acid Rain"),
+        .description = COMPOUND_STRING("Caustic rain damages foes\n" "and allies for 5 turns."),
+        .effect = EFFECT_WEATHER,
+        .type = TYPE_ACID,
+        .pp = 5,
+        .target = TARGET_FIELD,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .argument = { .weatherType = BATTLE_WEATHER_ACID_RAIN },
+        .battleAnimScript = gBattleAnimMove_RainDance,
+    },
+
     [MOVE_CORRODE] =
     {
         .name = COMPOUND_STRING("Corrode"),

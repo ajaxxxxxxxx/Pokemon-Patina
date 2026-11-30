@@ -141,6 +141,21 @@ static bool32 HandleEndTurnWeatherDamage(enum BattlerId battler)
                 effect = TRUE;
         }
         break;
+    case BATTLE_WEATHER_ACID_RAIN:
+        if (ability != ABILITY_OVERCOAT
+         && !IS_BATTLER_ANY_TYPE(battler, TYPE_ACID, TYPE_POISON, TYPE_GROUND)
+         && !IS_BATTLER_OF_TYPE(battler, TYPE_WATER)
+         && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
+         && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
+         && GetBattlerHoldEffect(battler) != HOLD_EFFECT_SAFETY_GOGGLES
+         && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
+        {
+            SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_ACID_RAIN;
+            BattleScriptCall(BattleScript_DamagingWeather);
+            effect = TRUE;
+        }
+        break;
     case BATTLE_WEATHER_SANDSTORM:
         if (ability != ABILITY_SAND_VEIL
          && ability != ABILITY_SAND_FORCE
