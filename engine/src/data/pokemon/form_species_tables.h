@@ -2584,3 +2584,9 @@ static const u16 sPatinaWEEPINBELLForms[] = {
     SPECIES_WEEPINBELL_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaBELLSPROUTForms[] = {
+    SPECIES_BELLSPROUT,
+    SPECIES_BELLSPROUT_PATINA,
+    FORM_SPECIES_END,
+};
