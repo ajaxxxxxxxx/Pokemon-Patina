@@ -59,7 +59,7 @@ def fields(source):
             m = re.search(r"\." + key + r"\s*=\s*([^,\n]+)", body)
             return m.group(1).strip() if m else None
         stats = [field("base"+k) for k in STATS]
-        types = re.search(r"\.types\s*=\s*MON_TYPES\(([^)]*)\)", body)
+        types = re.search(r"\.types\s*=\s*MON_TYPES\((.*)\)\s*,", body)
         abilities = re.search(r"\.abilities\s*=\s*\{([^}]*)\}", body)
         if not all(stats) or not types or not abilities:
             # Do not silently omit a changed/new entry with an unsupported initializer.
