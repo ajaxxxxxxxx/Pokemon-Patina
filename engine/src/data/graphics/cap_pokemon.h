@@ -179,3 +179,8 @@ const u32 gMonFrontPic_CapSnaelstrom[] = INCGFX_U32("graphics/pokemon/cap/snaels
 const u32 gMonBackPic_CapSnaelstrom[] = INCGFX_U32("graphics/pokemon/cap/snaelstrom/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapSnaelstrom[] = INCGFX_U16("graphics/pokemon/cap/snaelstrom/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapSnaelstrom[] = INCGFX_U16("graphics/pokemon/cap/snaelstrom/shiny.pal", ".gbapal");
+// CAP scratchet
+const u32 gMonFrontPic_CapScratchet[] = INCGFX_U32("graphics/pokemon/cap/scratchet/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapScratchet[] = INCGFX_U32("graphics/pokemon/cap/scratchet/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapScratchet[] = INCGFX_U16("graphics/pokemon/cap/scratchet/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapScratchet[] = INCGFX_U16("graphics/pokemon/cap/scratchet/shiny.pal", ".gbapal");
