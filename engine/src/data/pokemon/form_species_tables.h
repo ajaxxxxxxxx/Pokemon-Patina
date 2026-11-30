@@ -142,6 +142,7 @@ static const u16 sSandshrewFormSpeciesIdTable[] = {
 #if P_ALOLAN_FORMS
     SPECIES_SANDSHREW_ALOLA,
 #endif
+    SPECIES_SANDSHREW_PATINA,
     FORM_SPECIES_END,
 };
 
