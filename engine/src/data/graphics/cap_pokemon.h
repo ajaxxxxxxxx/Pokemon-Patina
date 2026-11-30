@@ -44,3 +44,8 @@ const u32 gMonFrontPic_CapAurumoth[] = INCGFX_U32("graphics/pokemon/cap/aurumoth
 const u32 gMonBackPic_CapAurumoth[] = INCGFX_U32("graphics/pokemon/cap/aurumoth/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapAurumoth[] = INCGFX_U16("graphics/pokemon/cap/aurumoth/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapAurumoth[] = INCGFX_U16("graphics/pokemon/cap/aurumoth/shiny.pal", ".gbapal");
+// CAP chuggon
+const u32 gMonFrontPic_CapChuggon[] = INCGFX_U32("graphics/pokemon/cap/chuggon/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapChuggon[] = INCGFX_U32("graphics/pokemon/cap/chuggon/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapChuggon[] = INCGFX_U16("graphics/pokemon/cap/chuggon/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapChuggon[] = INCGFX_U16("graphics/pokemon/cap/chuggon/shiny.pal", ".gbapal");
