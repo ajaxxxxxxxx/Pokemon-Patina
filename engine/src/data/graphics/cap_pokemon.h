@@ -74,3 +74,8 @@ const u32 gMonFrontPic_CapCyclohm[] = INCGFX_U32("graphics/pokemon/cap/cyclohm/a
 const u32 gMonBackPic_CapCyclohm[] = INCGFX_U32("graphics/pokemon/cap/cyclohm/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapCyclohm[] = INCGFX_U16("graphics/pokemon/cap/cyclohm/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapCyclohm[] = INCGFX_U16("graphics/pokemon/cap/cyclohm/shiny.pal", ".gbapal");
+// CAP pluffle
+const u32 gMonFrontPic_CapPluffle[] = INCGFX_U32("graphics/pokemon/cap/pluffle/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_CapPluffle[] = INCGFX_U32("graphics/pokemon/cap/pluffle/back.png", ".4bpp.smol");
+const u16 gMonPalette_CapPluffle[] = INCGFX_U16("graphics/pokemon/cap/pluffle/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_CapPluffle[] = INCGFX_U16("graphics/pokemon/cap/pluffle/shiny.pal", ".gbapal");
