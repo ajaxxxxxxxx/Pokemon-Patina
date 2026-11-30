@@ -2636,3 +2636,9 @@ static const u16 sPatinaSHUCKLEForms[] = {
     SPECIES_SHUCKLE_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaDUNSPARCEForms[] = {
+    SPECIES_DUNSPARCE,
+    SPECIES_DUNSPARCE_PATINA,
+    FORM_SPECIES_END,
+};
