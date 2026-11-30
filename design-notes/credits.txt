@@ -793,3 +793,23 @@ Contributor source: https://www.smogon.com/forums/threads/encaplopedia-the-compl
 Contributor source: https://www.smogon.com/forums/threads/cap-25f-prevo-smogecko-smoguana-final-product.3651833/
 Contributor source: https://www.smogon.com/forums/threads/cap-data-page-assistance.3727559/page-3
 CAP IMPORT smogecko END
+
+CAP IMPORT smoguana BEGIN
+Asset: Smoguana battle sprites and species/learnset data
+Source: Smogon Create-A-Pokemon Project / Pokemon Showdown contributors
+Project: https://www.smogon.com/cap/
+Usage terms: https://www.smogon.com/forums/threads/ask-a-simple-question-get-a-simple-answer-cap-v-3-0-read-the-op.3463255/
+Competitive reference: https://www.smogon.com/dex/sv/pokemon/smoguana/
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/ssmoguana.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/ssmoguana-s.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/ssmoguana-b.png
+Sprite URL: https://raw.githubusercontent.com/smogon/sprites/685f60c81d955d056fc018e51292fa069cddbb19/src/sprites/gen5/ssmoguana-b-s.png
+Data revision: 51d66c4096cbc62343fd76d075810e5bf269a8d1
+Modifications: crop, nearest-neighbor fit, joint GBA color quantization and dominant shiny color mapping (normal silhouette retained), duplicate static front frame. Icon, cry, footprint and overworld retain engine placeholders.
+design: Kyrads
+movepool: G-Luke (original)
+dex: G-Luke (original)
+Contributor source: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+Contributor source: https://www.smogon.com/forums/threads/cap-25f-prevo-smogecko-smoguana-final-product.3651833/
+Contributor source: https://www.smogon.com/forums/threads/cap-data-page-assistance.3727559/page-3
+CAP IMPORT smoguana END
