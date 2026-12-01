@@ -175,3 +175,15 @@ These assignments supersede earlier draft entries: Patinian Gastrodon HA Sand Fo
 - Primal Vitriol: 110/160/155/100/130/45 (700), Primordial Corrosion; future implementation goal.
 - Mega Patinian Houndoom: Dark/Acid, 75/50/100/155/90/130 (600), Acidify, Houndoominite; ordinary Mega graphics placeholder.
 - Corrosive Touch: 30% chance to inflict Corroded on a target struck by contact, subject to normal status and contact restrictions.
+
+### Additional regional balance revisions
+
+- Patinian Sandshrew/Sandslash: Sand Veil / Corrosive Touch / HA Sand Rush.
+- Patinian Heatmor: Flash Fire / White Smoke / HA Contrary.
+- Patinian Shuckle: Sturdy / Insistent / HA Corrosive Body.
+- Patinian Girafarig: Inner Focus / Competitive / HA Sap Sipper; 60/45/55/125/55/115 (455).
+- Patinian Farigiraf: Competitive / Armor Tail / HA Sap Sipper; 110/90/60/125/60/75 (520).
+- Patinian Staryu/Starmie: Regenerator / Natural Cure / HA Analytic.
+- Patinian Horsea/Seadra/Kingdra: Multiscale / Sniper / HA Adaptability.
+
+These revisions supersede previous assignments and the original regional HP-preservation rule specifically for Girafarig and Farigiraf.

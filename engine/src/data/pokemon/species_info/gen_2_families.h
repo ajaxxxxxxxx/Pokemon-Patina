@@ -4391,12 +4391,12 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 
     [SPECIES_GIRAFARIG_PATINA] =
     {
-        .baseHP = 70,
+        .baseHP = 60,
         .baseAttack = 45,
-        .baseDefense = 65,
-        .baseSpeed = 100,
-        .baseSpAttack = 110,
-        .baseSpDefense = 65,
+        .baseDefense = 55,
+        .baseSpeed = 115,
+        .baseSpAttack = 125,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_ACID),
         .catchRate = 60,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 159 : 149,
@@ -4406,7 +4406,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_INNER_FOCUS, ABILITY_EARLY_BIRD, ABILITY_SAP_SIPPER },
+        .abilities = { ABILITY_INNER_FOCUS, ABILITY_COMPETITIVE, ABILITY_SAP_SIPPER },
         .bodyColor = BODY_COLOR_YELLOW,
         .speciesName = _("Girafarig"),
         .cryId = CRY_GIRAFARIG,
@@ -4542,12 +4542,12 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 
     [SPECIES_FARIGIRAF_PATINA] =
     {
-        .baseHP        = 120,
+        .baseHP        = 110,
         .baseAttack    = 90,
-        .baseDefense   = 70,
-        .baseSpeed     = 60,
-        .baseSpAttack  = 110,
-        .baseSpDefense = 70,
+        .baseDefense   = 60,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 125,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_ACID),
         .catchRate = 45,
         .expYield = 260,
@@ -4557,7 +4557,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_CUD_CHEW, ABILITY_ARMOR_TAIL, ABILITY_SAP_SIPPER },
+        .abilities = { ABILITY_COMPETITIVE, ABILITY_ARMOR_TAIL, ABILITY_SAP_SIPPER },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Farigiraf"),
         .cryId = CRY_FARIGIRAF,
@@ -5734,7 +5734,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
     #if P_UPDATED_ABILITIES >= GEN_4
-        .abilities = { ABILITY_STURDY, ABILITY_GLUTTONY, ABILITY_CORROSIVE_BODY },
+        .abilities = { ABILITY_STURDY, ABILITY_INSISTENT, ABILITY_CORROSIVE_BODY },
     #else
         .abilities = { ABILITY_STURDY, ABILITY_NONE, ABILITY_CONTRARY },
     #endif
