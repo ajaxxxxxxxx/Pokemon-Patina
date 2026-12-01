@@ -1,3 +1,3 @@
 Explicit demo build request
-Source commit: 7bb401ff2a8a81ffc729cdc97dc7c11377fb14f8
-Reason: compile after removing obsolete Contest Hall callbacks and event scripts
+Source commit: fd036e9460a958e5a22ed983a7547458ea110b6e
+Reason: verify generated merchant NPC identifiers and removed Birth Island puzzle
