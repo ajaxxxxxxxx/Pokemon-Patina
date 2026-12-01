@@ -15,7 +15,7 @@ PatinaWilddemo_Battle_01Intro:
 	.string "real Patina!$"
 
 PatinaWilddemo_Battle_02::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_02, PatinaWilddemo_Battle_02Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_02, PatinaWilddemo_Battle_02Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaWilddemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaWilddemo_Battle_02Intro:
@@ -38,7 +38,7 @@ PatinaWilddemo_Battle_04Intro:
 	.string "game!$"
 
 PatinaWilddemo_Battle_05::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_05, PatinaWilddemo_Battle_05Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_05, PatinaWilddemo_Battle_05Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaWilddemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaWilddemo_Battle_05Intro:
@@ -78,7 +78,7 @@ PatinaWilddemo_Battle_09Intro:
 	.string "team?$"
 
 PatinaWilddemo_Battle_10::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_10, PatinaWilddemo_Battle_10Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_10, PatinaWilddemo_Battle_10Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaWilddemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaWilddemo_Battle_10Intro:
@@ -93,7 +93,7 @@ PatinaWilddemo_Battle_11Intro:
 	.string "Show me what Patina can do!$"
 
 PatinaWilddemo_Battle_12::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_12, PatinaWilddemo_Battle_12Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_12, PatinaWilddemo_Battle_12Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaWilddemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaWilddemo_Battle_12Intro:
@@ -131,7 +131,7 @@ PatinaWilddemo_Battle_16Intro:
 	.string "game!$"
 
 PatinaWilddemo_Battle_17::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_17, PatinaWilddemo_Battle_17Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_17, PatinaWilddemo_Battle_17Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaWilddemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaWilddemo_Battle_17Intro:
@@ -163,7 +163,7 @@ PatinaWilddemo_Battle_20Intro:
 	.string "final game!$"
 
 PatinaWilddemo_Battle_21::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_21, PatinaWilddemo_Battle_21Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_21, PatinaWilddemo_Battle_21Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaWilddemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaWilddemo_Battle_21Intro:
@@ -209,7 +209,7 @@ PatinaWilddemo_Battle_26Intro:
 	.string "game build!$"
 
 PatinaWilddemo_Battle_27::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_27, PatinaWilddemo_Battle_27Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_27, PatinaWilddemo_Battle_27Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaWilddemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaWilddemo_Battle_27Intro:
@@ -256,7 +256,7 @@ PatinaWilddemo_Battle_32Intro:
 	.string "final game!$"
 
 PatinaWilddemo_Battle_33::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_33, PatinaWilddemo_Battle_33Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_33, PatinaWilddemo_Battle_33Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaWilddemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaWilddemo_Battle_33Intro:
@@ -294,7 +294,7 @@ PatinaWilddemo_Battle_37Intro:
 	.string "real Patina!$"
 
 PatinaWilddemo_Battle_38::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_38, PatinaWilddemo_Battle_38Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_38, PatinaWilddemo_Battle_38Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaWilddemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaWilddemo_Battle_38Intro:
@@ -309,7 +309,7 @@ PatinaWilddemo_Battle_39Intro:
 	.string "Let's see what you've got!$"
 
 PatinaWilddemo_Battle_40::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_40, PatinaWilddemo_Battle_40Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_WILD_40, PatinaWilddemo_Battle_40Intro, PatinaWilddemo_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaWilddemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaWilddemo_Battle_40Intro:
