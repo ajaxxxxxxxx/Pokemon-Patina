@@ -1,3 +1,5 @@
 Explicit demo build request
 Source commit: 47858284ba088c07b499cc04f3593a8dabce5927
 Reason: user requested another compilation and delayed result inspection
+
+Explicit compilation request: December 1, 2026 — user requested compile action again.
