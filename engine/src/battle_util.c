@@ -226,7 +226,7 @@ const struct BattleWeatherInfo gBattleWeatherInfo[BATTLE_WEATHER_COUNT] = {
     {
         .flag = B_WEATHER_ACID_RAIN,
         .rock = HOLD_EFFECT_NONE,
-        .abilityStartMessage = B_MSG_STARTED_ACIDIC_ATMOSPHERE,
+        .abilityStartMessage = B_MSG_STARTED_TOX_AIR,
         .moveStartMessage = B_MSG_STARTED_ACID_RAIN,
         .endMessage = B_MSG_WEATHER_END_ACID_RAIN,
         .continuesMessage = B_MSG_WEATHER_TURN_ACID_RAIN,
@@ -3364,7 +3364,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
-        case ABILITY_ACIDIC_ATMOSPHERE:
+        case ABILITY_TOX_AIR:
             if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_ACID_RAIN, gLastUsedAbility))
                 effect++;
             break;

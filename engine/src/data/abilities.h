@@ -2613,9 +2613,9 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 6,
     },
 
-    [ABILITY_ACIDIC_ATMOSPHERE] =
+    [ABILITY_TOX_AIR] =
     {
-        .name = _("Acidic Atmosphere"),
+        .name = _("Acid Rain"),
         .description = COMPOUND_STRING("Summons acid rain."),
     },
 };
