@@ -1,3 +1,3 @@
 Explicit demo build request
-Source commit: f330ad04628ec046bf823b323af43e4b814059f0
-Reason: compile after removing obsolete nurse and field poison special map conditions
+Source commit: 7d6c06492bbbdf8bdb3aaf0fa826cf1f8ee1185f
+Reason: user requested fresh compilation using project action
