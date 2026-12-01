@@ -182,7 +182,7 @@ These assignments supersede earlier draft entries: Patinian Gastrodon HA Sand Fo
 - Patinian Heatmor: Flash Fire / White Smoke / HA Contrary.
 - Patinian Shuckle: Sturdy / Insistent / HA Corrosive Body.
 - Patinian Girafarig: Inner Focus / Competitive / HA Sap Sipper; 60/45/55/125/55/115 (455).
-- Patinian Farigiraf: Competitive / Armor Tail / HA Sap Sipper; 110/90/60/125/60/75 (520).
+- Patinian Farigiraf: Armor Tail / Competitive / HA Sap Sipper; 110/90/60/125/60/75 (520).
 - Patinian Staryu/Starmie: Regenerator / Natural Cure / HA Analytic.
 - Patinian Horsea/Seadra/Kingdra: Multiscale / Sniper / HA Adaptability.
 
