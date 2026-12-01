@@ -379,33 +379,7 @@ void SetPlayerSecretBase(void)
 // Set the 'open' entrance metatile for any occupied secret base on this map
 void SetOccupiedSecretBaseEntranceMetatiles(struct MapEvents const *events)
 {
-    u16 bgId;
-    u16 i, j;
-
-    for (bgId = 0; bgId < events->bgEventCount; bgId++)
-    {
-        if (events->bgEvents[bgId].kind == BG_EVENT_SECRET_BASE)
-        {
-            for (j = 0; j < SECRET_BASES_COUNT; j++)
-            {
-                if (gSaveBlock1Ptr->secretBases[j].secretBaseId == events->bgEvents[bgId].bgUnion.secretBaseId)
-                {
-                    s16 x = events->bgEvents[bgId].x + MAP_OFFSET;
-                    s16 y = events->bgEvents[bgId].y + MAP_OFFSET;
-                    s16 tile_id = MapGridGetMetatileIdAt(x, y);
-                    for (i = 0; i < ARRAY_COUNT(sSecretBaseEntranceMetatiles); i++)
-                    {
-                        if (sSecretBaseEntranceMetatiles[i].closedMetatileId == tile_id)
-                        {
-                            MapGridSetMetatileIdAt(x, y, sSecretBaseEntranceMetatiles[i].openMetatileId | MAPGRID_IMPASSABLE);
-                            break;
-                        }
-                    }
-                    break;
-                }
-            }
-        }
-    }
+    (void)events;
 }
 
 static void SetSecretBaseWarpDestination(void)
@@ -451,9 +425,6 @@ void EnterSecretBase(void)
 
 bool8 SecretBaseMapPopupEnabled(void)
 {
-    if (gMapHeader.mapType == MAP_TYPE_SECRET_BASE && VarGet(VAR_INIT_SECRET_BASE) == 0)
-        return FALSE;
-
     return TRUE;
 }
 
@@ -508,11 +479,7 @@ void EnterNewlyCreatedSecretBase(void)
 
 bool8 CurMapIsSecretBase(void)
 {
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SECRET_BASE_RED_CAVE1)
-     && (u8)gSaveBlock1Ptr->location.mapNum <= MAP_NUM(MAP_SECRET_BASE_SHRUB4))
-        return TRUE;
-    else
-        return FALSE;
+    return FALSE;
 }
 
 void InitSecretBaseAppearance(bool8 hidePC)
@@ -672,19 +639,13 @@ void SetCurSecretBaseIdFromPosition(const struct MapPosition *position, const st
 
 void WarpIntoSecretBase(const struct MapPosition *position, const struct MapEvents *events)
 {
-    SetCurSecretBaseIdFromPosition(position, events);
-    TrySetCurSecretBaseIndex();
-    ScriptContext_SetupScript(SecretBase_EventScript_Enter);
+    (void)position;
+    (void)events;
 }
 
 bool8 TrySetCurSecretBase(void)
 {
-    SetCurSecretBaseId();
-    TrySetCurSecretBaseIndex();
-    if (gSpecialVar_Result == TRUE)
-        return FALSE;
-
-    return TRUE;
+    return FALSE;
 }
 
 static void Task_WarpOutOfSecretBase(u8 taskId)
