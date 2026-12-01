@@ -41,8 +41,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapCrucibelle,
         .shinyPalette = gMonShinyPalette_CapCrucibelle,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapCrucibelle,
+        .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -113,8 +113,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapSolotl,
         .shinyPalette = gMonShinyPalette_CapSolotl,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapSolotl,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -184,8 +184,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapAstrolotl,
         .shinyPalette = gMonShinyPalette_CapAstrolotl,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapAstrolotl,
+        .iconPalIndex = 4,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -254,8 +254,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapCupra,
         .shinyPalette = gMonShinyPalette_CapCupra,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapCupra,
+        .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -325,7 +325,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapArgalis,
         .shinyPalette = gMonShinyPalette_CapArgalis,
-        .iconSprite = gMonIcon_QuestionMark,
+        .iconSprite = gMonIcon_CapArgalis,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
@@ -396,8 +396,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapAurumoth,
         .shinyPalette = gMonShinyPalette_CapAurumoth,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapAurumoth,
+        .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -466,8 +466,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapChuggon,
         .shinyPalette = gMonShinyPalette_CapChuggon,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapChuggon,
+        .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -537,8 +537,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapDraggalong,
         .shinyPalette = gMonShinyPalette_CapDraggalong,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapDraggalong,
+        .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -608,8 +608,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapProtowatt,
         .shinyPalette = gMonShinyPalette_CapProtowatt,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapProtowatt,
+        .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -679,8 +679,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapKrilowatt,
         .shinyPalette = gMonShinyPalette_CapKrilowatt,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapKrilowatt,
+        .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -750,8 +750,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapCrucibelleMega,
         .shinyPalette = gMonShinyPalette_CapCrucibelleMega,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapCrucibelleMega,
+        .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -893,8 +893,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapMonohm,
         .shinyPalette = gMonShinyPalette_CapMonohm,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapMonohm,
+        .iconPalIndex = 4,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -964,7 +964,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapDuohm,
         .shinyPalette = gMonShinyPalette_CapDuohm,
-        .iconSprite = gMonIcon_QuestionMark,
+        .iconSprite = gMonIcon_CapDuohm,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
@@ -1035,8 +1035,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapCyclohm,
         .shinyPalette = gMonShinyPalette_CapCyclohm,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapCyclohm,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -1105,8 +1105,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapPluffle,
         .shinyPalette = gMonShinyPalette_CapPluffle,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapPluffle,
+        .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -1176,8 +1176,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapKerfluffle,
         .shinyPalette = gMonShinyPalette_CapKerfluffle,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapKerfluffle,
+        .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -1246,8 +1246,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapBrattler,
         .shinyPalette = gMonShinyPalette_CapBrattler,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapBrattler,
+        .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -1317,8 +1317,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapMalaconda,
         .shinyPalette = gMonShinyPalette_CapMalaconda,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapMalaconda,
+        .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -1387,7 +1387,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapMollux,
         .shinyPalette = gMonShinyPalette_CapMollux,
-        .iconSprite = gMonIcon_QuestionMark,
+        .iconSprite = gMonIcon_CapMollux,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
@@ -1457,8 +1457,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapNecturine,
         .shinyPalette = gMonShinyPalette_CapNecturine,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapNecturine,
+        .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -1528,8 +1528,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapNecturna,
         .shinyPalette = gMonShinyPalette_CapNecturna,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapNecturna,
+        .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -1598,8 +1598,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapSnugglow,
         .shinyPalette = gMonShinyPalette_CapSnugglow,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapSnugglow,
+        .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -1669,8 +1669,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapPlasmanta,
         .shinyPalette = gMonShinyPalette_CapPlasmanta,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapPlasmanta,
+        .iconPalIndex = 4,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -1739,8 +1739,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapEmbirch,
         .shinyPalette = gMonShinyPalette_CapEmbirch,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapEmbirch,
+        .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -1810,8 +1810,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapFlarelm,
         .shinyPalette = gMonShinyPalette_CapFlarelm,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapFlarelm,
+        .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -1881,8 +1881,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapPyroak,
         .shinyPalette = gMonShinyPalette_CapPyroak,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapPyroak,
+        .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -1951,8 +1951,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapRevenankh,
         .shinyPalette = gMonShinyPalette_CapRevenankh,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapRevenankh,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -2021,7 +2021,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapFlox,
         .shinyPalette = gMonShinyPalette_CapFlox,
-        .iconSprite = gMonIcon_QuestionMark,
+        .iconSprite = gMonIcon_CapFlox,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
@@ -2092,8 +2092,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapShox,
         .shinyPalette = gMonShinyPalette_CapShox,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapShox,
+        .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -2162,8 +2162,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapSmogecko,
         .shinyPalette = gMonShinyPalette_CapSmogecko,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapSmogecko,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -2233,8 +2233,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapSmoguana,
         .shinyPalette = gMonShinyPalette_CapSmoguana,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapSmoguana,
+        .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -2304,8 +2304,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapSmokomodo,
         .shinyPalette = gMonShinyPalette_CapSmokomodo,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapSmokomodo,
+        .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -2374,8 +2374,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapSwirlpool,
         .shinyPalette = gMonShinyPalette_CapSwirlpool,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapSwirlpool,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -2445,8 +2445,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapCoribalis,
         .shinyPalette = gMonShinyPalette_CapCoribalis,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapCoribalis,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -2516,8 +2516,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapSnaelstrom,
         .shinyPalette = gMonShinyPalette_CapSnaelstrom,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapSnaelstrom,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -2586,8 +2586,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapScratchet,
         .shinyPalette = gMonShinyPalette_CapScratchet,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapScratchet,
+        .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -2657,7 +2657,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapTomohawk,
         .shinyPalette = gMonShinyPalette_CapTomohawk,
-        .iconSprite = gMonIcon_QuestionMark,
+        .iconSprite = gMonIcon_CapTomohawk,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
@@ -2727,8 +2727,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapVolkritter,
         .shinyPalette = gMonShinyPalette_CapVolkritter,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapVolkritter,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -2798,7 +2798,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapVolkraken,
         .shinyPalette = gMonShinyPalette_CapVolkraken,
-        .iconSprite = gMonIcon_QuestionMark,
+        .iconSprite = gMonIcon_CapVolkraken,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
@@ -2868,7 +2868,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapSyclar,
         .shinyPalette = gMonShinyPalette_CapSyclar,
-        .iconSprite = gMonIcon_QuestionMark,
+        .iconSprite = gMonIcon_CapSyclar,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
@@ -2939,7 +2939,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapSyclant,
         .shinyPalette = gMonShinyPalette_CapSyclant,
-        .iconSprite = gMonIcon_QuestionMark,
+        .iconSprite = gMonIcon_CapSyclant,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
@@ -3009,8 +3009,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapBreezi,
         .shinyPalette = gMonShinyPalette_CapBreezi,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_CapBreezi,
+        .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -3080,7 +3080,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapFidgit,
         .shinyPalette = gMonShinyPalette_CapFidgit,
-        .iconSprite = gMonIcon_QuestionMark,
+        .iconSprite = gMonIcon_CapFidgit,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
