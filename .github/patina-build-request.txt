@@ -1,3 +1,3 @@
 Explicit demo build request
-Source commit: 9070c8d3ba3b1195323a5785dc3216ea30e042c6
-Reason: test after removal of Faraway Island encounter and movement hooks
+Source commit: 9637c3f9ac8a575f5236cde86b08b9cd5d924bbc
+Reason: test after removing vanilla Regi and Dotted Hole puzzles
