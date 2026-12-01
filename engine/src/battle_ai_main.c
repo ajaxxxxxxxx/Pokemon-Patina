@@ -969,6 +969,14 @@ static void DoAIScoreProcessing(enum BattlerId battlerAtk, enum BattlerId battle
 
     if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_CHECK_VIABILITY)
         AI_CompareDamagingMoves(battlerAtk, battlerDef);
+
+    // Apply after other scoring so no AI strategy can reward a known blocked move.
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = gBattleMons[battlerAtk].moves[i];
+        if (move != MOVE_NONE && move != MOVE_UNAVAILABLE && AI_IsMoveBlockedByInsistent(battlerAtk, move))
+            gAiThinkingStruct->score[i] = 0;
+    }
 }
 
 static struct ChosenAction ChooseMoveOrAction_Singles(enum BattlerId battler)
@@ -2027,6 +2035,10 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             if (weather & (B_WEATHER_SUN | B_WEATHER_PRIMAL_ANY))
                 ADJUST_SCORE(-8);
             break;
+        case BATTLE_WEATHER_ACID_RAIN:
+            if (weather & (B_WEATHER_ACID_RAIN | B_WEATHER_PRIMAL_ANY) || gBattleStruct->overworldWeatherPresent)
+                return 0;
+            break;
         case BATTLE_WEATHER_SANDSTORM:
             if (weather & (B_WEATHER_SANDSTORM | B_WEATHER_PRIMAL_ANY))
                 ADJUST_SCORE(-8);
@@ -3009,7 +3021,11 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     switch (nonVolatileStatus)
     {
     case MOVE_EFFECT_CORRODED:
-        if (!CanSetNonVolatileStatus(battlerAtk, battlerDef, aiData->abilities[battlerAtk], abilityDef, MOVE_EFFECT_CORRODED, CHECK_TRIGGER) || abilityDef == ABILITY_CONTRARY)
+        if (!CanSetNonVolatileStatus(battlerAtk, battlerDef, abilityAtk, abilityDef, MOVE_EFFECT_CORRODED, CHECK_TRIGGER)
+         || DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
+         || PartnerMoveEffectIsStatusSameTarget(GetPartnerBattler(battlerAtk), battlerDef, aiData->partnerMove)
+         || abilityDef == ABILITY_CONTRARY
+         || abilityDef == ABILITY_CLEAR_BODY || abilityDef == ABILITY_WHITE_SMOKE || abilityDef == ABILITY_FULL_METAL_BODY)
             ADJUST_SCORE(-10);
         break;
     case MOVE_EFFECT_POISON:
@@ -4364,6 +4380,18 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     // Non-volatile statuses
     switch (GetMoveNonVolatileStatus(move))
     {
+    case MOVE_EFFECT_CORRODED:
+        if (CanSetNonVolatileStatus(battlerAtk, battlerDef, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], MOVE_EFFECT_CORRODED, CHECK_TRIGGER)
+         && !DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
+         && !PartnerMoveEffectIsStatusSameTarget(GetPartnerBattler(battlerAtk), battlerDef, aiData->partnerMove)
+         && aiData->abilities[battlerDef] != ABILITY_CONTRARY
+         && aiData->abilities[battlerDef] != ABILITY_CLEAR_BODY
+         && aiData->abilities[battlerDef] != ABILITY_WHITE_SMOKE
+         && aiData->abilities[battlerDef] != ABILITY_FULL_METAL_BODY
+         && aiData->holdEffects[battlerDef] != HOLD_EFFECT_CURE_STATUS
+         && aiData->hpPercents[battlerDef] > 20)
+            ADJUST_SCORE(DECENT_EFFECT);
+        break;
     case MOVE_EFFECT_POISON:
     case MOVE_EFFECT_TOXIC:
         IncreasePoisonScore(battlerAtk, battlerDef, move, &score);
@@ -6486,6 +6514,10 @@ static s32 AI_PowerfulStatus(enum BattlerId battlerAtk, enum BattlerId battlerDe
             break;
         case BATTLE_WEATHER_SUN:
             if (IsWeatherActive(B_WEATHER_SUN | B_WEATHER_PRIMAL_ANY) == WEATHER_INACTIVE)
+                ADJUST_SCORE(POWERFUL_STATUS_MOVE);
+            break;
+        case BATTLE_WEATHER_ACID_RAIN:
+            if (ShouldSetWeather(battlerAtk, B_WEATHER_ACID_RAIN))
                 ADJUST_SCORE(POWERFUL_STATUS_MOVE);
             break;
         case BATTLE_WEATHER_SANDSTORM:

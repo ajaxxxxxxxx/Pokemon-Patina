@@ -67,6 +67,24 @@ bool32 WeatherChecker(enum BattlerId battler, u32 weather, enum FieldEffectOutco
     if (IsWeatherActive(B_WEATHER_PRIMAL_ANY) != WEATHER_INACTIVE)
         return (FIELD_EFFECT_BLOCKED == desiredResult);
 
+    if (weather & B_WEATHER_ACID_RAIN)
+    {
+        // Compare active sides, including the partner in doubles.
+        s32 advantage = 0;
+        for (enum BattlerId i = 0; i < gBattlersCount; i++)
+        {
+            if (!IsBattlerAlive(i))
+                continue;
+            bool32 ally = IsBattlerAlly(battler, i);
+            if (AI_TakesAcidRainDamage(i))
+                advantage += ally ? -2 : 2;
+            if (HasMoveWithEffect(i, EFFECT_WEATHER_BALL))
+                advantage += ally ? 1 : -1;
+        }
+        enum FieldEffectOutcome outcome = advantage > 0 ? FIELD_EFFECT_POSITIVE : advantage < 0 ? FIELD_EFFECT_NEGATIVE : FIELD_EFFECT_NEUTRAL;
+        return outcome == desiredResult;
+    }
+
     enum SideBattlers { USER, PARTNER, COUNT };
 
     enum SideBattlers sideBattlers = USER;
@@ -564,6 +582,16 @@ s32 CalcWeatherScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
             if (HasMoveWithFlag(battlerDef, MoveHas50AccuracyInSun) || HasMoveWithFlag(GetPartnerBattler(battlerDef), MoveHas50AccuracyInSun))
                 score += WEAK_EFFECT;
         }
+        break;
+    case BATTLE_WEATHER_ACID_RAIN:
+        if (ShouldSetWeather(battlerAtk, B_WEATHER_ACID_RAIN))
+        {
+            score += DECENT_EFFECT;
+            if (aiData->abilities[battlerAtk] == ABILITY_PERSISTENT)
+                score += WEAK_EFFECT;
+        }
+        else if (ShouldClearWeather(battlerAtk, B_WEATHER_ACID_RAIN))
+            score -= DECENT_EFFECT;
         break;
     case BATTLE_WEATHER_SANDSTORM:
         if (ShouldSetWeather(battlerAtk, B_WEATHER_SANDSTORM))

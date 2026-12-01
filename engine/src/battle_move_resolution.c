@@ -1586,7 +1586,7 @@ static enum CancelerResult CancelerPriorityBlock(struct BattleCalcValues *cv)
 
 // Insistent protects the current field from moves, not abilities or natural expiry.
 // Switch moves and damaging field-clearing moves remain usable.
-static bool32 IsMoveInsistentBanned(enum Move move)
+bool32 IsMoveInsistentBanned(enum Move move)
 {
     switch (GetMoveEffect(move))
     {
