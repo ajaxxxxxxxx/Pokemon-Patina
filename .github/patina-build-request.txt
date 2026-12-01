@@ -1,3 +1,4 @@
 Explicit demo build request
 Source commit: 9637c3f9ac8a575f5236cde86b08b9cd5d924bbc
 Reason: test after removing vanilla Regi and Dotted Hole puzzles
+Compile after Gigantamax graphics declaration removal and base Mega cry remapping.
