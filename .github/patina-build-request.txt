@@ -1,3 +1,3 @@
 Explicit demo build request
-Source commit: dfc3a9b206ad2150392ad6b07e07acb073d0b7ff
-Reason: test after legacy trainer and healing data cleanup
+Source commit: 9070c8d3ba3b1195323a5785dc3216ea30e042c6
+Reason: test after removal of Faraway Island encounter and movement hooks
