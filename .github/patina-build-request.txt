@@ -1,3 +1,2 @@
 Explicit demo build request
-Source commit: 30b1c61611cabdee9cab87cd7ef6ac0448490c5d
-Reason: compile after Gigantamax graphics removal and Mega cry table alignment
+Reason: compile after removing obsolete Hoenn TV reporter encounters and map layout dependencies
