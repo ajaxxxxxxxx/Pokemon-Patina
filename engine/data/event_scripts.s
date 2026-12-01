@@ -697,27 +697,12 @@ EventScript_CableClub_SetVarResult0::
 	return
 
 Common_EventScript_UnionRoomAttendant::
-#if IS_FRLG
-	call CableClub_EventScript_UnionRoomAttendant_Frlg
-#else
-	call CableClub_EventScript_UnionRoomAttendant
-#endif
 	end
 
 Common_EventScript_WirelessClubAttendant::
-#if IS_FRLG
-	call CableClub_EventScript_WirelessClubAttendant_Frlg
-#else
-	call CableClub_EventScript_WirelessClubAttendant
-#endif
 	end
 
 Common_EventScript_DirectCornerAttendant::
-#if IS_FRLG
-	call CableClub_EventScript_DirectCornerAttendant_Frlg
-#else
-	call CableClub_EventScript_DirectCornerAttendant
-#endif
 	end
 
 Common_EventScript_RemoveStaticPokemon::
@@ -800,13 +785,10 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/scripts/pc_transfer.inc"
 	.include "data/scripts/questionnaire.inc"
-	.include "data/scripts/abnormal_weather.inc"
 	.include "data/scripts/trainer_script.inc"
 	.include "data/scripts/berry_tree.inc"
 	.include "data/scripts/secret_base.inc"
-	.include "data/scripts/cable_club.inc"
 	.include "data/text/cable_club.inc"
-	.include "data/scripts/contest_hall.inc"
 	.include "data/scripts/tv.inc"
 	.include "data/text/tv.inc"
 	.include "data/scripts/interview.inc"
@@ -818,12 +800,9 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/profile_man.inc"
 	.include "data/scripts/day_care.inc"
 	.include "data/scripts/flash.inc"
-	.include "data/scripts/players_house.inc"
-	.include "data/scripts/berry_blender.inc"
 	.include "data/text/mauville_man.inc"
 	.include "data/text/trainers.inc"
 	.include "data/scripts/repel.inc"
-	.include "data/scripts/safari_zone.inc"
 	.include "data/scripts/roulette.inc"
 	.include "data/scripts/pokedex_rating.inc"
 	.include "data/text/pokedex_rating.inc"
@@ -838,13 +817,11 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/text/match_call.inc"
 	.include "data/scripts/apprentice.inc"
 	.include "data/text/apprentice.inc"
-	.include "data/scripts/battle_pike.inc"
 	.include "data/text/blend_master.inc"
 	.include "data/text/battle_tent.inc"
 	.include "data/text/event_ticket_2.inc"
 	.include "data/text/move_tutors.inc"
 	.include "data/scripts/move_tutors.inc"
-	.include "data/scripts/trainer_hill.inc"
 	.include "data/scripts/test_signpost.inc"
 	.include "data/scripts/follower.inc"
 	.include "data/text/save.inc"
