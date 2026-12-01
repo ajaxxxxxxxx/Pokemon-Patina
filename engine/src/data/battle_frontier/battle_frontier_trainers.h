@@ -1,3 +1,4 @@
+#if 0 // Patina demo: preserve original Frontier trainers for future use.
 const struct BattleFrontierTrainer gBattleFrontierTrainers[FRONTIER_TRAINERS_COUNT] =
 {
     [FRONTIER_TRAINER_BRADY] = {
@@ -2404,3 +2405,6 @@ const struct BattleFrontierTrainer gBattleFrontierTrainers[FRONTIER_TRAINERS_COU
         .monSet = (const u16[]){FRONTIER_MONS_AROMA_LADY_3}
     }
 };
+#else
+const struct BattleFrontierTrainer gBattleFrontierTrainers[FRONTIER_TRAINERS_COUNT] = {0};
+#endif
