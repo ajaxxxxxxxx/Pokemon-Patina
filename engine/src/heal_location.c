@@ -53,27 +53,9 @@ const struct HealLocation *GetHealLocation(u32 index)
         return &sHealLocations[index - 1];
 }
 
-static bool32 IsLastHealLocation(u32 healLocation)
+// The demo has no player-house healing destinations.
+bool32 IsLastHealLocationPlayerHouse(void)
 {
-    const struct HealLocation *loc = GetHealLocation(healLocation);
-    const struct WarpData *warpData = &gSaveBlock1Ptr->lastHealLocation;
-
-    return warpData->mapGroup == loc->mapGroup
-        && warpData->mapNum == loc->mapNum
-        && warpData->warpId == WARP_ID_NONE
-        && warpData->x == loc->x
-        && warpData->y == loc->y;
-}
-
-bool32 IsLastHealLocationPlayerHouse()
-{
-    if (IsLastHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE)
-        || IsLastHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F)
-        || IsLastHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE)
-        || IsLastHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F)
-        || IsLastHealLocation(HEAL_LOCATION_PALLET_TOWN))
-        return TRUE;
-
     return FALSE;
 }
 

@@ -864,7 +864,7 @@
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-// Patina demo-only aliases reuse trainers from maps removed on this branch.
+// Patina demo trainers reuse stable numeric IDs. Unused vanilla constants remain for legacy engine references; their parties are omitted.
 #define TRAINER_PATINA_LAB_ACID_A TRAINER_GRUNT_AQUA_HIDEOUT_1
 #define TRAINER_PATINA_LAB_ACID_B TRAINER_GRUNT_AQUA_HIDEOUT_2
 #define TRAINER_PATINA_LAB_CORRODE_A TRAINER_GRUNT_AQUA_HIDEOUT_3
