@@ -1500,6 +1500,7 @@ static bool32 IsValidLocationForVsSeeker(void)
 
 void FieldUseFunc_VsSeeker(u8 taskId)
 {
+#if 0 // Patina demo: retained for future restoration.
     if (IsValidLocationForVsSeeker())
     {
         sItemUseOnFieldCB = Task_InitVsSeekerAndCheckForTrainersOnScreen;
@@ -1507,6 +1508,8 @@ void FieldUseFunc_VsSeeker(u8 taskId)
     }
     else
         DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
+#endif
+    DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
 }
 
 void Task_ItemUse_CloseMessageBoxAndReturnToField_VsSeeker(u8 taskId)

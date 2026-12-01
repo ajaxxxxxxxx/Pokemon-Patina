@@ -230,6 +230,7 @@ void VsSeekerResetObjectMovementAfterChargeComplete(void)
 
 bool8 UpdateVsSeekerStepCounter(void)
 {
+#if 0 // Patina demo: retained for future restoration.
 #if FREE_MATCH_CALL == FALSE
     u8 x = 0;
 
@@ -261,6 +262,8 @@ bool8 UpdateVsSeekerStepCounter(void)
     }
 #endif //FREE_MATCH_CALL
 
+    return FALSE;
+#endif
     return FALSE;
 }
 
@@ -591,10 +594,13 @@ u16 GetRematchTrainerIdVSSeeker(u16 trainerId)
 
 bool32 IsVsSeekerEnabled(void)
 {
+#if 0 // Patina demo: retained for future restoration.
     if (I_VS_SEEKER_CHARGING == 0)
         return FALSE;
 
     return (CheckBagHasItem(ITEM_VS_SEEKER, 1));
+#endif
+    return FALSE;
 }
 
 static bool8 ObjectEventIdIsSane(u8 objectEventId)

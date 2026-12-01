@@ -798,11 +798,13 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
             ScriptContext_SetupScript(MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall);
             return TRUE;
         }
+#if 0 // Patina demo: restore when VS Seeker is enabled.
         if (UpdateVsSeekerStepCounter())
         {
             ScriptContext_SetupScript(EventScript_VsSeekerChargingDone);
             return TRUE;
         }
+#endif
     }
 
     if (SafariZoneTakeStep() == TRUE)
@@ -812,8 +814,10 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
         ScriptContext_SetupScript(SSTidalCorridor_EventScript_ReachedStepCount);
         return TRUE;
     }
+#if 0 // Patina demo: restore when Match Call is enabled.
     if (TryStartMatchCall())
         return TRUE;
+#endif
     return FALSE;
 }
 

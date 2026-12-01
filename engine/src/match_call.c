@@ -1157,6 +1157,7 @@ static u32 GetActiveMatchCallTrainerId(u32 activeMatchCallId)
 */
 bool32 TryStartMatchCall(void)
 {
+#if 0 // Patina demo: retained for future restoration.
     if (FlagGet(FLAG_HAS_MATCH_CALL)
         && UpdateMatchCallStepCounter()
         && UpdateMatchCallMinutesCounter()
@@ -1168,6 +1169,8 @@ bool32 TryStartMatchCall(void)
         return TRUE;
     }
 
+    return FALSE;
+#endif
     return FALSE;
 }
 
