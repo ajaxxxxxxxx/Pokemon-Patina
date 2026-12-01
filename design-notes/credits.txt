@@ -2,6 +2,14 @@ POKEMON PATINA — THIRD-PARTY ASSET CREDITS
 
 Obtain project owner approval before importing external assets. Record the in-game asset, source, author, URL, and license. Include Modifications only when changes are made. Preserve required license notices.
 
+
+Asset: Smogon CAP Pokémon artwork, battle sprites, menu icons, species and learnset data used throughout Pokémon Patina
+Source: Smogon Create-A-Pokémon Project and Pokémon Showdown
+Authors: Smogon CAP artists, designers and contributors; Pokémon Showdown contributors. Existing individual contributor credits below remain applicable.
+URLs: https://www.smogon.com/cap/ ; https://github.com/smogon/sprites ; https://github.com/smogon/pokemon-showdown ; https://play.pokemonshowdown.com/sprites/pokemonicons-sheet.png
+Usage terms: https://www.smogon.com/forums/threads/ask-a-simple-question-get-a-simple-answer-cap-v-3-0-read-the-op.3463255/ (no blanket open-source artwork license asserted)
+Modifications: GBA-compatible sprite palettes and canvas formatting; menu icons cropped from original Showdown icon sheet, mapped to existing GBA icon palettes, and static frames duplicated without resizing. No battle sprites repurposed as menu icons.
+
 Asset: Toxic Beaker icon
 Source: Colorful Potion and Elixir Pack
 Author: ChrisPpop
