@@ -1,3 +1,3 @@
 Explicit demo build request
-Source commit: 590053dac74b23542eb5eb43b199566ea40b5408
-Reason: compile and assemble after vanilla event cleanup, functional demo scripts restoration, and ten additional doubles encounters
+Source commit: 7bb401ff2a8a81ffc729cdc97dc7c11377fb14f8
+Reason: compile after removing obsolete Contest Hall callbacks and event scripts
