@@ -183,7 +183,8 @@ Route117_PokemonDayCare_EventScript_CheckEnoughMoney::
 	end
 
 Route117_PokemonDayCare_EventScript_RetrieveMon::
-	applymovement LOCALID_DAYCARE_LADY, Route117_PokemonDayCare_Movement_RetrieveDaycareMon
+	@ Patina storage: use in-place movement until the permanent daycare has a back room.
+	applymovement LOCALID_DAYCARE_LADY, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	specialvar VAR_RESULT, TakePokemonFromDaycare
 	special SubtractMoneyFromVar0x8005

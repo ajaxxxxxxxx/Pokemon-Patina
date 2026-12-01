@@ -832,6 +832,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/maps/PatinaLabDemo/scripts.inc"
 	.include "data/maps/PatinaDemoStorage/scripts.inc"
+	.include "data/text/patina_frontier_recovered.inc"
 
 @ Patina: inert compatibility labels for deleted map events.
 SecretBase_MapScripts::

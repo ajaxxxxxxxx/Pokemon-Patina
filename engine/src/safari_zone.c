@@ -12,6 +12,7 @@
 #include "constants/game_stat.h"
 #include "field_screen_effect.h"
 
+#if 0 // Patina demo: preserve original Safari implementation until a new Safari map exists.
 struct PokeblockFeeder
 {
     /*0x00*/ s16 x;
@@ -241,3 +242,22 @@ static void DecrementFeederStepCounters(void)
         }
     }
 }
+
+#endif
+
+// Disabled Safari API: retain callers and exported data without starting map-dependent scripts.
+EWRAM_DATA u8 gNumSafariBalls = 0;
+EWRAM_DATA u16 gSafariZoneStepCounter = 0;
+bool32 GetSafariZoneFlag(void) { return FALSE; }
+void SetSafariZoneFlag(void) { FlagClear(FLAG_SYS_SAFARI_MODE); }
+void ResetSafariZoneFlag(void) { FlagClear(FLAG_SYS_SAFARI_MODE); }
+void EnterSafariMode(void) { ResetSafariZoneFlag(); }
+void ExitSafariMode(void) { ResetSafariZoneFlag(); gNumSafariBalls = 0; gSafariZoneStepCounter = 0; }
+bool8 SafariZoneTakeStep(void) { return FALSE; }
+void SafariZoneRetirePrompt(void) { ExitSafariMode(); }
+void CB2_EndSafariBattle(void) { ExitSafariMode(); SetMainCallback2(CB2_ReturnToField); }
+void GetPokeblockFeederInFront(void) { gSpecialVar_Result = 0xFFFF; }
+void GetPokeblockFeederWithinRange(void) { gSpecialVar_Result = 0xFFFF; }
+struct Pokeblock *SafariZoneGetPokeblockInFront(void) { return NULL; }
+struct Pokeblock *SafariZoneGetActivePokeblock(void) { return NULL; }
+void SafariZoneActivatePokeblockFeeder(u8 pkblId) { (void)pkblId; }
