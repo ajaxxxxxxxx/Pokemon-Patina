@@ -503,3 +503,246 @@ PatinaLabDemo_BerriesItems:
 PatinaLabDemo_BerriesText:
 	.string "BERRIES for 1 each!$"
 `
+
+raw `
+PatinaLabDemo_DemoDefeat:
+	.string "Experiment complete!$"
+PatinaLabDemo_NeedTwo:
+	.string "Bring two usable POKéMON.$"
+PatinaLabDemo_Battle_ACID_A::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_ACID_A, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_ACID_A::
+	msgbox PatinaLabDemo_Sign_ACID_AText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_ACID_AText:
+	.string "Acid typing: offense. Acid\n"
+	.string "hits Grass hard. Water, Fire,\p"
+	.string "Ground, Poison and Normal\n"
+	.string "resist it. Try switching to a\p"
+	.string "resistant partner.$"
+
+PatinaLabDemo_Battle_ACID_B::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_ACID_B, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_ACID_B::
+	msgbox PatinaLabDemo_Sign_ACID_BText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_ACID_BText:
+	.string "Acid typing: defense. Acid\n"
+	.string "resists Grass, Fighting and\p"
+	.string "Poison. Water and Ground hit\n"
+	.string "it hard. Acid attacks do not\p"
+	.string "affect Acid types.$"
+
+PatinaLabDemo_Battle_CORRODE_A::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_CORRODE_A, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_CORRODE_A::
+	msgbox PatinaLabDemo_Sign_CORRODE_AText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_CORRODE_AText:
+	.string "Corrode Scientist A. Corroded\n"
+	.string "lowers a random combat stat\p"
+	.string "each turn. Protect and\n"
+	.string "recovery buy time for those\p"
+	.string "reductions to accumulate.$"
+
+PatinaLabDemo_Battle_CORRODE_B::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_CORRODE_B, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_CORRODE_B::
+	msgbox PatinaLabDemo_Sign_CORRODE_BText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_CORRODE_BText:
+	.string "Corrode Scientist B.\n"
+	.string "Corrosive Touch may corrode a\p"
+	.string "foe on contact. Contrary\n"
+	.string "reverses stat drops, so a\p"
+	.string "corroded Contrary user can\n"
+	.string "gain stats.$"
+
+PatinaLabDemo_Battle_RAIN_A::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_RAIN_A, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_RAIN_A::
+	msgbox PatinaLabDemo_Sign_RAIN_AText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_RAIN_AText:
+	.string "Acid Rain Lover A. Acidic\n"
+	.string "Atmosphere starts Acid Rain.\p"
+	.string "Acid, Water, Ground and\n"
+	.string "Poison avoid its residual\p"
+	.string "damage. This team uses an\n"
+	.string "automatic setter.$"
+
+PatinaLabDemo_Battle_RAIN_B::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_RAIN_B, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_RAIN_B::
+	msgbox PatinaLabDemo_Sign_RAIN_BText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_RAIN_BText:
+	.string "Acid Rain Lover B. Acid Rain\n"
+	.string "can also be set by a move.\p"
+	.string "Persistent can extend field\n"
+	.string "effects. Weather Ball becomes\p"
+	.string "Acid during Acid Rain.$"
+
+PatinaLabDemo_Battle_BODY_A::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_BODY_A, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_BODY_A::
+	msgbox PatinaLabDemo_Sign_BODY_AText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_BODY_AText:
+	.string "Contact Defense A. Caustic\n"
+	.string "Body may poison contact\p"
+	.string "attackers. Corrosive Body may\n"
+	.string "corrode them instead.\p"
+	.string "Noncontact moves avoid both\n"
+	.string "triggers.$"
+
+PatinaLabDemo_Battle_BODY_B::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_BODY_B, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_BODY_B::
+	msgbox PatinaLabDemo_Sign_BODY_BText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_BODY_BText:
+	.string "Contact Offense B. Corrosive\n"
+	.string "Touch rewards making contact.\p"
+	.string "Caustic Rush strikes first;\n"
+	.string "repeated contact can pressure\p"
+	.string "targets with corrosion.$"
+
+PatinaLabDemo_Battle_FIELD_A::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_FIELD_A, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_FIELD_A::
+	msgbox PatinaLabDemo_Sign_FIELD_AText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_FIELD_AText:
+	.string "Persistent Scientist A.\n"
+	.string "Persistent extends supported\p"
+	.string "field effects by two turns.\n"
+	.string "Fidgit uses Trick Room to\p"
+	.string "give slower partners the\n"
+	.string "first move.$"
+
+PatinaLabDemo_Battle_FIELD_B::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_FIELD_B, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_FIELD_B::
+	msgbox PatinaLabDemo_Sign_FIELD_BText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_FIELD_BText:
+	.string "Insistent Scientist B.\n"
+	.string "Insistent blocks other\p"
+	.string "Pokemon's field-changing\n"
+	.string "moves. This team sets up a\p"
+	.string "field effect first, then uses\n"
+	.string "Shuckle to protect it.$"
+
+PatinaLabDemo_Battle_LIGHT_A::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_LIGHT_A, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_LIGHT_A::
+	msgbox PatinaLabDemo_Sign_LIGHT_AText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_LIGHT_AText:
+	.string "Burning Brightly Technician\n"
+	.string "A. Burning Brightly boosts\p"
+	.string "its user's and ally's\n"
+	.string "accuracy by 10 percent and\p"
+	.string "protects their accuracy. Try\n"
+	.string "powerful inaccurate attacks.$"
+
+PatinaLabDemo_Battle_LIGHT_B::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_LIGHT_B, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_LIGHT_B::
+	msgbox PatinaLabDemo_Sign_LIGHT_BText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_LIGHT_BText:
+	.string "Burning Brightly Technician\n"
+	.string "B. Burning Brightly can\p"
+	.string "support physical attacks too.\n"
+	.string "It helps against accuracy\p"
+	.string "reduction and evasion\n"
+	.string "effects, but moves can still\p"
+	.string "miss.$"
+
+PatinaLabDemo_Battle_MEGA_A::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_MEGA_A, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_MEGA_A::
+	msgbox PatinaLabDemo_Sign_MEGA_AText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_MEGA_AText:
+	.string "Mega Scientist A. Mega\n"
+	.string "Jolteon gains Huge Power,\p"
+	.string "changing a familiar special\n"
+	.string "attacker into a physical or\p"
+	.string "mixed threat. Priority\n"
+	.string "bypasses its high Speed.$"
+
+PatinaLabDemo_Battle_MEGA_B::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_MEGA_B, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_MEGA_B::
+	msgbox PatinaLabDemo_Sign_MEGA_BText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_MEGA_BText:
+	.string "Mega Scientist B. Mega\n"
+	.string "Patinian Beedrill uses\p"
+	.string "Precision Sting to boost weak\n"
+	.string "attacks and secondary\p"
+	.string "effects. Small attacks can\n"
+	.string "become dangerous.$"
+
+PatinaLabDemo_Battle_LEGEND_A::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_LEGEND_A, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_LEGEND_A::
+	msgbox PatinaLabDemo_Sign_LEGEND_AText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_LEGEND_AText:
+	.string "Legendary Scientist A.\n"
+	.string "Vitriol is a pure Acid\p"
+	.string "legendary with Acidic\n"
+	.string "Atmosphere. Its rain puts\p"
+	.string "steady pressure on nonimmune\n"
+	.string "targets.$"
+
+PatinaLabDemo_Battle_LEGEND_B::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_LEGEND_B, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_LEGEND_B::
+	msgbox PatinaLabDemo_Sign_LEGEND_BText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_LEGEND_BText:
+	.string "Legendary Scientist B.\n"
+	.string "Solarceny uses Dark Aura to\p"
+	.string "empower Dark attacks, while\n"
+	.string "corrupted Celebi uses Acid\p"
+	.string "coverage. These are different\n"
+	.string "legendary threats.$"
+
+`
