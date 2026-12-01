@@ -5044,11 +5044,46 @@ bool8 TryIncrementMonLevel(struct Pokemon *mon)
 bool32 CanLearnTeachableMove(enum Species species, enum Move move)
 {
     const u16 *teachableLearnset = GetSpeciesTeachableLearnset(species);
-    if (species == SPECIES_EGG)
+    enum Move counterpart = MOVE_NONE;
+    bool32 acidTyped;
+    bool32 compatibleType;
+    if (species == SPECIES_EGG || species == SPECIES_NONE)
         return FALSE;
     for (u32 i = 0; teachableLearnset[i] != MOVE_UNAVAILABLE; i++)
     {
         if (teachableLearnset[i] == move)
+            return TRUE;
+    }
+
+    // Provisional Acid TM compatibility for the demo. Existing learnsets remain intact.
+    acidTyped = GetSpeciesType(species, 0) == TYPE_ACID || GetSpeciesType(species, 1) == TYPE_ACID;
+    compatibleType = acidTyped
+        || GetSpeciesType(species, 0) == TYPE_POISON || GetSpeciesType(species, 1) == TYPE_POISON
+        || GetSpeciesType(species, 0) == TYPE_WATER || GetSpeciesType(species, 1) == TYPE_WATER
+        || GetSpeciesType(species, 0) == TYPE_FIRE || GetSpeciesType(species, 1) == TYPE_FIRE
+        || GetSpeciesType(species, 0) == TYPE_GRASS || GetSpeciesType(species, 1) == TYPE_GRASS;
+    switch (move)
+    {
+    case MOVE_CORROSIVE_JET: counterpart = MOVE_FLAMETHROWER; break;
+    case MOVE_CHEMICAL_TORRENT: counterpart = MOVE_FIRE_BLAST; break;
+    case MOVE_CAUSTIC_BEAM: counterpart = MOVE_OVERHEAT; break;
+    case MOVE_CHEMICAL_BARRAGE: counterpart = MOVE_BULLET_SEED; break;
+    case MOVE_CHEMICAL_CONTAMINATION: counterpart = MOVE_TOXIC; break;
+    case MOVE_ACID_RAIN: counterpart = MOVE_SANDSTORM; break;
+    default: return FALSE;
+    }
+
+    // Acid species may use their own type's basic coverage and weather tools.
+    if (acidTyped)
+        return TRUE;
+    if (!compatibleType)
+        return FALSE;
+    if (move == MOVE_CHEMICAL_CONTAMINATION
+     && GetSpeciesType(species, 0) != TYPE_POISON && GetSpeciesType(species, 1) != TYPE_POISON)
+        return FALSE;
+    for (u32 i = 0; teachableLearnset[i] != MOVE_UNAVAILABLE; i++)
+    {
+        if (teachableLearnset[i] == counterpart)
             return TRUE;
     }
     return FALSE;
