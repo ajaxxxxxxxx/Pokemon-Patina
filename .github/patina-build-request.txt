@@ -1,2 +1,3 @@
 Explicit demo build request
-Reason: compile after removing Union Room avatar module and disabling wireless lobby entry points
+Source commit: 590053dac74b23542eb5eb43b199566ea40b5408
+Reason: compile and assemble after vanilla event cleanup, functional demo scripts restoration, and ten additional doubles encounters
