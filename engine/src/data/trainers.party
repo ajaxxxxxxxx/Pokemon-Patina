@@ -129,18 +129,6 @@ Ability: ABILITY_REGENERATOR
 - MOVE_ICE_BEAM
 - MOVE_RECOVER
 
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Poochyena
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_AQUA_HIDEOUT_2 ===
 Name: Acid TestB
 Class: Scientist FRLG
@@ -182,22 +170,6 @@ Ability: ABILITY_ARMOR_TAIL
 - MOVE_TRICK_ROOM
 - MOVE_PROTECT
 
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Carvanha
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_AQUA_HIDEOUT_3 ===
 Name: Corrode A
 Class: Scientist FRLG
@@ -230,18 +202,6 @@ Ability: ABILITY_CURSED_BODY
 - MOVE_SHADOW_BALL
 - MOVE_CORROSIVE_JET
 - MOVE_PROTECT
-
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_4 ===
 Name: Corrode B
@@ -284,18 +244,6 @@ Ability: ABILITY_CORROSIVE_TOUCH
 - MOVE_CORRODE
 - MOVE_PROTECT
 
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Carvanha
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_1 ===
 Name: AcidRain A
 Class: Scientist FRLG
@@ -336,18 +284,6 @@ Ability: ABILITY_REGENERATOR
 - MOVE_CORROSIVE_JET
 - MOVE_PROTECT
 - MOVE_EARTH_POWER
-
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Poochyena
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_2 ===
 Name: AcidRain B
@@ -390,18 +326,6 @@ Ability: ABILITY_REGENERATOR
 - MOVE_RECOVER
 - MOVE_PROTECT
 
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Carvanha
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_3 ===
 Name: Contact A
 Class: Engineer FRLG
@@ -434,18 +358,6 @@ Ability: ABILITY_CORROSIVE_BODY
 - MOVE_EROSION
 - MOVE_PROTECT
 - MOVE_REST
-
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GABRIELLE_1 ===
 Name: GABRIELLE
@@ -536,18 +448,6 @@ Ability: ABILITY_ACIDIC_ATMOSPHERE
 - MOVE_CORROSIVE_JET
 - MOVE_EARTHQUAKE
 - MOVE_PROTECT
-
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Poochyena
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_MARCEL ===
 Name: MARCEL
@@ -642,18 +542,6 @@ Ability: ABILITY_CORROSIVE_TOUCH
 - MOVE_PROTECT
 - MOVE_SHADOW_SNEAK
 
-
-Class: Team Aqua
-Pic: Aqua Grunt F
-Gender: Female
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Carvanha
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_DECLAN ===
 Name: DECLAN
 Class: Swimmer M
@@ -724,18 +612,6 @@ Ability: ABILITY_ROUGH_SKIN
 - MOVE_STEALTH_ROCK
 - MOVE_SWORDS_DANCE
 
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Poochyena
-Level: 11
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_WEATHER_INST_1 ===
 Name: Field LabA
 Class: Scientist FRLG
@@ -776,22 +652,6 @@ Ability: ABILITY_SOLID_ROCK
 - MOVE_CORROSIVE_JET
 - MOVE_RECOVER
 - MOVE_PROTECT
-
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 27
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Poochyena
-Level: 27
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_WEATHER_INST_2 ===
 Name: Field LabB
@@ -834,22 +694,6 @@ Ability: ABILITY_REGENERATOR
 - MOVE_PROTECT
 - MOVE_WILL_O_WISP
 
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Poochyena
-Level: 27
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Carvanha
-Level: 27
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_WEATHER_INST_3 ===
 Name: Optics A
 Class: Engineer FRLG
@@ -890,26 +734,6 @@ Ability: ABILITY_SHIELD_DUST
 - MOVE_DRACO_METEOR
 - MOVE_SLACK_OFF
 - MOVE_PROTECT
-
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Poochyena
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Zubat
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Carvanha
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MUSEUM_1 ===
 Name: Optics B
@@ -952,18 +776,6 @@ Ability: ABILITY_CORROSIVE_TOUCH
 - MOVE_EARTHQUAKE
 - MOVE_PROTECT
 
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Carvanha
-Level: 15
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_MUSEUM_2 ===
 Name: Mega Lab A
 Class: Scientist FRLG
@@ -996,22 +808,6 @@ Ability: ABILITY_HARVEST
 - MOVE_KNOCK_OFF
 - MOVE_SYNTHESIS
 - MOVE_PROTECT
-
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 14
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Carvanha
-Level: 14
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SPACE_CENTER_1 ===
 Name: Mega Lab B
@@ -1046,18 +842,6 @@ Ability: ABILITY_PERSISTENT
 - MOVE_TAILWIND
 - MOVE_PROTECT
 
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Numel
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_MT_PYRE_1 ===
 Name: Legend A
 Class: Scientist FRLG
@@ -1090,18 +874,6 @@ Ability: ABILITY_CLEAR_BODY
 - MOVE_CORROSIVE_JET
 - MOVE_PROTECT
 - MOVE_REST
-
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MT_PYRE_2 ===
 Name: Legend B
@@ -1143,18 +915,6 @@ Ability: ABILITY_ACIDIFY
 - MOVE_SHADOW_BALL
 - MOVE_PROTECT
 - MOVE_QUICK_ATTACK
-
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Carvanha
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MT_PYRE_3 ===
 Name: Demo 03
@@ -1213,22 +973,6 @@ Ability: ABILITY_SWIFT_SWIM
 - MOVE_ICE_BEAM
 - MOVE_RAIN_DANCE
 
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Poochyena
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Carvanha
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_WEATHER_INST_4 ===
 Name: Demo 04
 Class: Expert
@@ -1285,18 +1029,6 @@ Ability: ABILITY_CURSED_BODY
 - MOVE_CORROSIVE_JET
 - MOVE_WILL_O_WISP
 - MOVE_RECOVER
-
-
-Class: Team Aqua
-Pic: Aqua Grunt F
-Gender: Female
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Carvanha
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_5 ===
 Name: Demo 05
@@ -1355,18 +1087,6 @@ Ability: ABILITY_ACIDIFY
 - MOVE_CORROSIVE_JET
 - MOVE_EARTH_POWER
 
-
-Class: Team Aqua
-Pic: Aqua Grunt F
-Gender: Female
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Carvanha
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_AQUA_HIDEOUT_6 ===
 Name: Demo 06
 Class: Gentleman
@@ -1423,18 +1143,6 @@ Ability: ABILITY_MAGIC_GUARD
 - MOVE_SURF
 - MOVE_ICE_BEAM
 - MOVE_PROTECT
-
-
-Class: Team Aqua
-Pic: Aqua Grunt F
-Gender: Female
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_FREDRICK ===
 Name: FREDRICK
@@ -3140,26 +2848,6 @@ Ability: ABILITY_LEVITATE
 - MOVE_WILL_O_WISP
 - MOVE_PAIN_SPLIT
 
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Mightyena
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Mightyena
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Numel
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_CINDY_2 ===
 Name: CINDY
 Class: Lady
@@ -3707,18 +3395,6 @@ Ability: ABILITY_PIXILATE
 - MOVE_SHADOW_BALL
 - MOVE_PSYSHOCK
 - MOVE_MYSTICAL_FIRE
-
-
-Class: Team Magma
-Pic: Magma Grunt F
-Gender: Female
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Numel
-Level: 20
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_STEVE_2 ===
 Name: STEVE
@@ -4477,22 +4153,6 @@ Ability: ABILITY_LEVITATE
 - MOVE_EARTH_POWER
 - MOVE_DARK_PULSE
 
-
-Class: Team Aqua
-Pic: Aqua Grunt F
-Gender: Female
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Poochyena
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Zubat
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_AQUA_HIDEOUT_8 ===
 Name: Demo 10
 Class: Cooltrainer
@@ -4549,18 +4209,6 @@ Ability: ABILITY_COMPETITIVE
 - MOVE_CORROSIVE_JET
 - MOVE_SHADOW_BALL
 - MOVE_NASTY_PLOT
-
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Carvanha
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_SHAWN ===
 Name: SHAWN
@@ -11695,22 +11343,6 @@ Ability: ABILITY_REGENERATOR
 - MOVE_U_TURN
 - MOVE_WOOD_HAMMER
 
-
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Mightyena
-Level: 35
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Golbat
-Level: 35
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
 === TRAINER_GRUNT_UNUSED ===
 Name: Demo 12
 Class: Expert
@@ -11767,22 +11399,6 @@ Ability: ABILITY_FLASH_FIRE
 - MOVE_CORROSIVE_JET
 - MOVE_NASTY_PLOT
 - MOVE_HYPER_VOICE
-
-
-Class: Team Magma
-Pic: Aqua Grunt F
-Gender: Female
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Wailmer
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Zubat
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MT_PYRE_4 ===
 Name: Demo 13
@@ -11841,22 +11457,6 @@ Ability: ABILITY_SHED_SKIN
 - MOVE_FLAMETHROWER
 - MOVE_EARTHQUAKE
 
-
-Class: Team Aqua
-Pic: Aqua Grunt F
-Gender: Female
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Wailmer
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Zubat
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_JAGGED_PASS ===
 Name: Demo 14
 Class: Gentleman
@@ -11913,22 +11513,6 @@ Ability: ABILITY_FOREWARN
 - MOVE_SHADOW_CLAW
 - MOVE_WILL_O_WISP
 - MOVE_PROTECT
-
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Poochyena
-Level: 22
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Numel
-Level: 22
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_MARC ===
 Name: MARC
@@ -12105,18 +11689,6 @@ Ability: ABILITY_HARVEST
 - MOVE_SYNTHESIS
 - MOVE_U_TURN
 
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 20
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_CLARENCE ===
 Name: CLARENCE
 Class: Swimmer M
@@ -12252,22 +11824,6 @@ Ability: ABILITY_BLAZE
 - MOVE_U_TURN
 - MOVE_MACH_PUNCH
 
-
-Class: Team Magma
-Pic: Magma Grunt F
-Gender: Female
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Poochyena
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_SPACE_CENTER_4 ===
 Name: Demo 17
 Class: Cooltrainer
@@ -12324,18 +11880,6 @@ Ability: ABILITY_BURNING_BRIGHTLY
 - MOVE_SCALD
 - MOVE_ICY_WIND
 - MOVE_PROTECT
-
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Baltoy
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SPACE_CENTER_5 ===
 Name: Demo 18
@@ -12394,18 +11938,6 @@ Ability: ABILITY_REGENERATOR
 - MOVE_EARTH_POWER
 - MOVE_RECOVER
 
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_SPACE_CENTER_6 ===
 Name: Demo 19
 Class: Beauty
@@ -12463,18 +11995,6 @@ Ability: ABILITY_BURNING_BRIGHTLY
 - MOVE_ENERGY_BALL
 - MOVE_VOLT_SWITCH
 
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Mightyena
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_SPACE_CENTER_7 ===
 Name: Demo 20
 Class: Expert
@@ -12531,18 +12051,6 @@ Ability: ABILITY_TECHNICIAN
 - MOVE_CAUSTIC_RUSH
 - MOVE_SILVER_WIND
 - MOVE_ELECTROWEB
-
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Baltoy
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_MACEY ===
 Name: MACEY
@@ -12677,22 +12185,6 @@ Ability: ABILITY_WATER_ABSORB
 - MOVE_WISH
 - MOVE_PROTECT
 - MOVE_ICE_BEAM
-
-
-Class: Team Aqua
-Pic: Aqua Grunt F
-Gender: Female
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 27
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Poochyena
-Level: 27
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TABITHA_MT_CHIMNEY ===
 Name: TABITHA
@@ -15095,18 +14587,6 @@ Ability: ABILITY_NATURAL_CURE
 - MOVE_PARTING_SHOT
 - MOVE_AURA_SPHERE
 
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_MAGMA_HIDEOUT_2 ===
 Name: Demo 23
 Class: Psychic
@@ -15163,18 +14643,6 @@ Ability: ABILITY_INTIMIDATE
 - MOVE_AURA_SPHERE
 - MOVE_ROOST
 - MOVE_STEALTH_ROCK
-
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Poochyena
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_3 ===
 Name: Demo 24
@@ -15233,18 +14701,6 @@ Ability: ABILITY_TRIAGE
 - MOVE_BULK_UP
 - MOVE_MOONLIGHT
 
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Numel
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_MAGMA_HIDEOUT_4 ===
 Name: Demo 25
 Class: Cooltrainer
@@ -15301,22 +14757,6 @@ Ability: ABILITY_PERSISTENT
 - MOVE_SLUDGE_BOMB
 - MOVE_STEALTH_ROCK
 - MOVE_PROTECT
-
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Baltoy
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Zubat
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_5 ===
 Name: Demo 26
@@ -15375,22 +14815,6 @@ Ability: ABILITY_DARK_AURA
 - MOVE_CRUNCH
 - MOVE_SNARL
 
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Baltoy
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Numel
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_MAGMA_HIDEOUT_6 ===
 Name: Demo 27
 Class: Beauty
@@ -15447,18 +14871,6 @@ Ability: ABILITY_ACIDIC_ATMOSPHERE
 - MOVE_CORROSIVE_JET
 - MOVE_ROOST
 - MOVE_TAILWIND
-
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Mightyena
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_7 ===
 Name: Demo 28
@@ -15517,18 +14929,6 @@ Ability: ABILITY_SERENE_GRACE
 - MOVE_AIR_SLASH
 - MOVE_ROOST
 
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_MAGMA_HIDEOUT_8 ===
 Name: Demo 29
 Class: Hiker
@@ -15585,18 +14985,6 @@ Ability: ABILITY_BATTERY
 - MOVE_CORROSIVE_JET
 - MOVE_VOLT_SWITCH
 - MOVE_FLASH_CANNON
-
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Poochyena
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_9 ===
 Name: Demo 30
@@ -15655,18 +15043,6 @@ Ability: ABILITY_INFILTRATOR
 - MOVE_PSYCHIC
 - MOVE_TRICK
 
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_MAGMA_HIDEOUT_10 ===
 Name: Demo 31
 Class: Psychic
@@ -15723,18 +15099,6 @@ Ability: ABILITY_COMPOUND_EYES
 - MOVE_BUG_BUZZ
 - MOVE_EARTH_POWER
 - MOVE_U_TURN
-
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Mightyena
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_11 ===
 Name: Demo 32
@@ -15793,18 +15157,6 @@ Ability: ABILITY_TECHNICIAN
 - MOVE_CLOSE_COMBAT
 - MOVE_KNOCK_OFF
 
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Baltoy
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_MAGMA_HIDEOUT_12 ===
 Name: Demo 33
 Class: Cooltrainer
@@ -15861,18 +15213,6 @@ Ability: ABILITY_THICK_FAT
 - MOVE_CRUNCH
 - MOVE_CURSE
 - MOVE_REST
-
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Numel
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_13 ===
 Name: Demo 34
@@ -15931,18 +15271,6 @@ Ability: ABILITY_BURNING_BRIGHTLY
 - MOVE_WILL_O_WISP
 - MOVE_PROTECT
 
-
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_MAGMA_HIDEOUT_14 ===
 Name: Demo 35
 Class: Beauty
@@ -15999,18 +15327,6 @@ Ability: ABILITY_MAGIC_GUARD
 - MOVE_SURF
 - MOVE_ICE_BEAM
 - MOVE_EARTH_POWER
-
-
-Class: Team Magma
-Pic: Magma Grunt F
-Gender: Female
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Mightyena
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_15 ===
 Name: Demo 36
@@ -16069,18 +15385,6 @@ Ability: ABILITY_CONTRARY
 - MOVE_GIGA_DRAIN
 - MOVE_FOCUS_BLAST
 
-
-Class: Team Magma
-Pic: Magma Grunt F
-Gender: Female
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Numel
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 === TRAINER_GRUNT_MAGMA_HIDEOUT_16 ===
 Name: Demo 37
 Class: Hiker
@@ -16137,18 +15441,6 @@ Ability: ABILITY_CLEAR_BODY
 - MOVE_CORROSIVE_JET
 - MOVE_EARTH_POWER
 - MOVE_FLAMETHROWER
-
-
-Class: Team Magma
-Pic: Magma Grunt F
-Gender: Female
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Baltoy
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TABITHA_MAGMA_HIDEOUT ===
 Name: TABITHA
@@ -19219,22 +18511,6 @@ Ability: ABILITY_CLEAR_BODY
 - MOVE_STEALTH_ROCK
 - MOVE_PROTECT
 
-
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Hiker
-Double Battle: No
-AI: Basic Trainer
-
-Geodude
-Level: 26
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-
-Numel
-Level: 26
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-
 === TRAINER_SAWYER_3 ===
 Name: Demo 39
 Class: Psychic
@@ -19291,26 +18567,6 @@ Ability: ABILITY_LEVITATE
 - MOVE_DARK_PULSE
 - MOVE_FLAMETHROWER
 - MOVE_U_TURN
-
-
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Hiker
-Double Battle: No
-AI: Basic Trainer
-
-Machop
-Level: 28
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-Numel
-Level: 28
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-Graveler
-Level: 28
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
 === TRAINER_SAWYER_4 ===
 Name: Demo 40
@@ -19369,26 +18625,6 @@ Ability: ABILITY_DROUGHT
 - MOVE_EARTH_POWER
 - MOVE_GROWTH
 
-
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Hiker
-Double Battle: No
-AI: Basic Trainer
-
-Machop
-Level: 30
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-
-Numel
-Level: 30
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-
-Graveler
-Level: 30
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-
 === TRAINER_SAWYER_5 ===
 Name: Demo 41
 Class: Cooltrainer
@@ -19445,26 +18681,6 @@ Ability: ABILITY_MOLD_BREAKER
 - MOVE_IRON_HEAD
 - MOVE_RAPID_SPIN
 - MOVE_SWORDS_DANCE
-
-
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Hiker
-Double Battle: No
-AI: Basic Trainer
-
-Machoke
-Level: 33
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Camerupt
-Level: 33
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Golem
-Level: 33
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 === TRAINER_GABRIELLE_2 ===
 Name: Demo 42
@@ -19523,38 +18739,6 @@ Ability: ABILITY_ELECTROMORPHOSIS
 - MOVE_VOLT_SWITCH
 - MOVE_SHADOW_BALL
 
-
-Class: Pkmn Breeder
-Pic: Pokemon Breeder F
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Check Bad Move
-
-Skitty
-Level: 31
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-
-Mightyena
-Level: 31
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-
-Zigzagoon
-Level: 31
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-
-Lotad
-Level: 31
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-
-Seedot
-Level: 31
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-
-Taillow
-Level: 31
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-
 === TRAINER_GABRIELLE_3 ===
 Name: Demo 43
 Class: Beauty
@@ -19611,38 +18795,6 @@ Ability: ABILITY_REGENERATOR
 - MOVE_CORROSIVE_JET
 - MOVE_ICE_BEAM
 - MOVE_RECOVER
-
-
-Class: Pkmn Breeder
-Pic: Pokemon Breeder F
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Check Bad Move
-
-Skitty
-Level: 33
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-Mightyena
-Level: 33
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-Linoone
-Level: 33
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-Lombre
-Level: 33
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-Nuzleaf
-Level: 33
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-Taillow
-Level: 33
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
 === TRAINER_GABRIELLE_4 ===
 Name: Demo 44
@@ -19701,38 +18853,6 @@ Ability: ABILITY_MAGIC_BOUNCE
 - MOVE_QUIVER_DANCE
 - MOVE_ROOST
 
-
-Class: Pkmn Breeder
-Pic: Pokemon Breeder F
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Check Bad Move
-
-Delcatty
-Level: 35
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-
-Mightyena
-Level: 35
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-
-Linoone
-Level: 35
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-
-Lombre
-Level: 35
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-
-Nuzleaf
-Level: 35
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-
-Swellow
-Level: 35
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-
 === TRAINER_GABRIELLE_5 ===
 Name: Demo 45
 Class: Hiker
@@ -19789,38 +18909,6 @@ Ability: ABILITY_TOUGH_CLAWS
 - MOVE_CORROSIVE_CLAW
 - MOVE_KNOCK_OFF
 - MOVE_SWORDS_DANCE
-
-
-Class: Pkmn Breeder
-Pic: Pokemon Breeder F
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Check Bad Move
-
-Delcatty
-Level: 37
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Mightyena
-Level: 37
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Linoone
-Level: 37
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Ludicolo
-Level: 37
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Shiftry
-Level: 37
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Swellow
-Level: 37
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 === TRAINER_THALIA_2 ===
 Name: Demo 46
@@ -19879,22 +18967,6 @@ Ability: ABILITY_GUTS
 - MOVE_KNOCK_OFF
 - MOVE_MACH_PUNCH
 
-
-Class: Beauty
-Pic: Beauty
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Check Bad Move
-
-Wailmer
-Level: 34
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-
-Horsea
-Level: 34
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-
 === TRAINER_THALIA_3 ===
 Name: Demo 47
 Class: Psychic
@@ -19951,26 +19023,6 @@ Ability: ABILITY_ANALYTIC
 - MOVE_FIRE_BLAST
 - MOVE_POWER_GEM
 - MOVE_U_TURN
-
-
-Class: Beauty
-Pic: Beauty
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Check Bad Move
-
-Luvdisc
-Level: 36
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-Wailmer
-Level: 36
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-Seadra
-Level: 36
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
 === TRAINER_THALIA_4 ===
 Name: THALIA
