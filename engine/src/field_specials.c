@@ -976,13 +976,6 @@ u8 GetBattleOutcome(void)
     return gBattleOutcome;
 }
 
-void CableCarWarp(void)
-{
-    if (gSpecialVar_0x8004 != 0)
-        SetWarpDestination(MAP_GROUP(MAP_ROUTE112_CABLE_CAR_STATION), MAP_NUM(MAP_ROUTE112_CABLE_CAR_STATION), WARP_ID_NONE, 6, 4);
-    else
-        SetWarpDestination(MAP_GROUP(MAP_MT_CHIMNEY_CABLE_CAR_STATION), MAP_NUM(MAP_MT_CHIMNEY_CABLE_CAR_STATION), WARP_ID_NONE, 6, 4);
-}
 
 void SetHiddenItemFlag(void)
 {
@@ -3709,19 +3702,6 @@ static void Task_LinkRetireStatusWithBattleTowerPartner(u8 taskId)
 
 #undef tState
 
-void Script_DoRayquazaScene(void)
-{
-    if (!gSpecialVar_0x8004)
-    {
-        // Groudon/Kyogre fight scene
-        DoRayquazaScene(0, TRUE, CB2_ReturnToFieldContinueScriptPlayMapMusic);
-    }
-    else
-    {
-        // Rayquaza arrives scene
-        DoRayquazaScene(1, FALSE, CB2_ReturnToFieldContinueScriptPlayMapMusic);
-    }
-}
 
 #define playCount data[0]
 #define delay     data[1]
