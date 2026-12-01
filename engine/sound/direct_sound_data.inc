@@ -1086,13 +1086,13 @@ Cry_Slowking::
 	.incbin "sound/direct_sound_samples/cries/slowking.bin"
 .endif
 .endif @ P_GEN_2_CROSS_EVOS
-.if P_MEGA_EVOLUTIONS == TRUE
+.if P_MODIFIED_MEGA_CRIES == TRUE
 	.align 2
 Cry_SlowbroMega::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/slowbro_mega.bin"
 .endif
-.endif @ P_MEGA_EVOLUTIONS
+.endif @ P_MODIFIED_MEGA_CRIES
 .if P_GALARIAN_FORMS == TRUE
 	.align 2
 Cry_SlowpokeGalar::
@@ -3877,13 +3877,13 @@ Cry_Rayquaza::
 	.incbin "sound/direct_sound_samples/cries/rayquaza.bin"
 .endif
 
-.if P_MEGA_EVOLUTIONS == TRUE
+.if P_MODIFIED_MEGA_CRIES == TRUE
 	.align 2
 Cry_RayquazaMega::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/rayquaza_mega.bin"
 .endif
-.endif @ P_MEGA_EVOLUTIONS
+.endif @ P_MODIFIED_MEGA_CRIES
 .endif @ P_FAMILY_RAYQUAZA
 
 .if P_FAMILY_JIRACHI == TRUE
