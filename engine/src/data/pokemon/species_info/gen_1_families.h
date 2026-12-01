@@ -20347,11 +20347,11 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     [SPECIES_JOLTEON_MEGA] =
     {
         .baseHP = 65,
-        .baseAttack = 75,
-        .baseDefense = 75,
+        .baseAttack = 65,
+        .baseDefense = 85,
         .baseSpeed = 160,
-        .baseSpAttack = 140,
-        .baseSpDefense = 110,
+        .baseSpAttack = 125,
+        .baseSpDefense = 125,
         .types = MON_TYPES(TYPE_ELECTRIC),
         .catchRate = 45,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 184 : 197,
