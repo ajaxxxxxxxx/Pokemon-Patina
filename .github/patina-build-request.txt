@@ -1,0 +1,3 @@
+Explicit demo build request
+Source commit: dfc3a9b206ad2150392ad6b07e07acb073d0b7ff
+Reason: test after legacy trainer and healing data cleanup
