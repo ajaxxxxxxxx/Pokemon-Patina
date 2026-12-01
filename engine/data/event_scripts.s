@@ -834,3 +834,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/PatinaWilddemo/scripts.inc"
 
 	.include "data/maps/PatinaLabDemo/scripts.inc"
+	.include "data/maps/PatinaDemoStorage/scripts.inc"

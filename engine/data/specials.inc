@@ -490,8 +490,6 @@ gSpecials::
 	def_special ScrollableMultichoice_RedrawPersistentMenu
 	def_special ChooseMonForMoveTutor, waitstate=1
 	def_special ScrollableMultichoice_ClosePersistentMenu
-	def_special DoDeoxysRockInteraction, waitstate=1
-	def_special SetDeoxysRockPalette
 	def_special CreateEnemyEventMon
 	def_special StartMirageTowerDisintegration, waitstate=1
 	def_special StartMirageTowerShake, waitstate=1
