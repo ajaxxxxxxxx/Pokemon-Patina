@@ -130,7 +130,6 @@ gStdScripts::
 gStdScripts_End::
 
 
-	.include "data/scripts/shared_secret_base.inc"
 	.include "data/maps/InsideOfTruck/scripts.inc"
 
 .if IS_FRLG
@@ -149,7 +148,6 @@ gStdScripts_End::
 	.include "data/scripts/mystery_event_club.inc"
 	.include "data/scripts/day_care_frlg.inc"
 	.include "data/text/day_care_frlg.inc"
-	.include "data/scripts/seagallop.inc"
 	.include "data/scripts/static_pokemon.inc"
 	.include "data/scripts/aide.inc"
 	.include "data/scripts/pokemon_mansion.inc"
@@ -787,7 +785,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/questionnaire.inc"
 	.include "data/scripts/trainer_script.inc"
 	.include "data/scripts/berry_tree.inc"
-	.include "data/scripts/secret_base.inc"
 	.include "data/text/cable_club.inc"
 	.include "data/scripts/tv.inc"
 	.include "data/text/tv.inc"
@@ -835,3 +832,287 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/maps/PatinaLabDemo/scripts.inc"
 	.include "data/maps/PatinaDemoStorage/scripts.inc"
+
+@ Patina: inert compatibility labels for deleted map events.
+SecretBase_MapScripts::
+	.byte 0
+SecretBase_EventScript_PC::
+	end
+SecretBase_EventScript_PCShowMainMenu::
+	end
+SecretBase_EventScript_PCCancel::
+	end
+SecretBase_EventScript_PCMainMenuWithRegister::
+	end
+SecretBase_EventScript_PCMainMenuWithoutRegister::
+	end
+SecretBase_EventScript_PCPackUp::
+	end
+SecretBase_EventScript_PCDecorationMenu::
+	end
+SecretBase_EventScript_PCRegistryMenu::
+	end
+SecretBase_EventScript_RecordMixingPC::
+	end
+SecretBase_EventScript_PCRegisterMenu::
+	end
+SecretBase_EventScript_ShowRegisterMenu::
+	end
+SecretBase_EventScript_PCRegister::
+	end
+SecretBase_EventScript_AlreadyRegistered::
+	end
+SecretBase_EventScript_CantRegisterTooManyBases::
+	end
+SecretBase_EventScript_PCRegistryInfo::
+	end
+SecretBase_EventScript_PCTurnOff::
+	end
+SecretBase_EventScript_Poster::
+	end
+SecretBase_EventScript_FurnitureBottom::
+	end
+SecretBase_EventScript_FurnitureMiddle::
+	end
+SecretBase_EventScript_FurnitureTop::
+	end
+SecretBase_EventScript_SandOrnament::
+	end
+SecretBase_EventScript_ShieldOrToyTV::
+	end
+SecretBase_EventScript_BattleTowerShield::
+	end
+SecretBase_EventScript_ToyTV::
+	end
+SecretBase_EventScript_SeedotTV::
+	end
+SecretBase_EventScript_SkittyTV::
+	end
+SecretBase_Text_SmallIndentInWall::
+	.string "$"
+SecretBase_Text_IndentUseSecretPower::
+	.string "$"
+SecretBase_Text_DiscoveredSmallCavern::
+	.string "$"
+SecretBase_EventScript_CheckEntrance::
+	end
+SecretBase_EventScript_Cave::
+	end
+SecretBase_EventScript_CaveUseSecretPower::
+	end
+SecretBase_EventScript_CaveNoSecretPower::
+	end
+SecretBase_EventScript_CaveEnter::
+	end
+SecretBase_EventScript_Tree::
+	end
+SecretBase_EventScript_TreeUseSecretPower::
+	end
+SecretBase_EventScript_TreeNoSecretPower::
+	end
+SecretBase_EventScript_TreeEnter::
+	end
+SecretBase_EventScript_Shrub::
+	end
+SecretBase_EventScript_ShrubUseSecretPower::
+	end
+SecretBase_EventScript_ShrubNoSecretPower::
+	end
+SecretBase_EventScript_ShrubEnter::
+	end
+SecretBase_EventScript_InitSecretBase::
+	end
+SecretBase_EventScript_FirstEntrance::
+	end
+SecretBase_EventScript_SetAsBase::
+	end
+SecretBase_EventScript_Enter::
+	end
+SecretBase_EventScript_EnterPlayersBase::
+	end
+SecretBase_EventScript_AlreadyHasSecretBase::
+	end
+SecretBase_EventScript_NoSecretPower::
+	end
+SecretBase_EventScript_CancelOnEntrance::
+	end
+SecretBase_EventScript_SetDecorationFlags::
+	end
+SecretBase_EventScript_InitDecorations::
+	end
+SecretBase_EventScript_SetDecoration::
+	end
+SecretBase_EventScript_SetDecoration2::
+	end
+SecretBase_EventScript_PutAwayDecoration::
+	end
+SecretBase_EventScript_PutAwayDecorationLoop::
+	end
+SecretBase_EventScript_PutAwayDecorationEnd::
+	end
+SecretBase_EventScript_RecordMixTrainer::
+	end
+SecretBase_EventScript_Trainer0::
+	end
+SecretBase_EventScript_Trainer0PreChampion::
+	end
+SecretBase_EventScript_Trainer0DeclineBattle::
+	end
+SecretBase_EventScript_Trainer0PostBattle::
+	end
+SecretBase_EventScript_Trainer1::
+	end
+SecretBase_EventScript_Trainer1PreChampion::
+	end
+SecretBase_EventScript_Trainer1DeclineBattle::
+	end
+SecretBase_EventScript_Trainer1PostBattle::
+	end
+SecretBase_EventScript_Trainer2::
+	end
+SecretBase_EventScript_Trainer2PreChampion::
+	end
+SecretBase_EventScript_Trainer2DeclineBattle::
+	end
+SecretBase_EventScript_Trainer2PostBattle::
+	end
+SecretBase_EventScript_Trainer3::
+	end
+SecretBase_EventScript_Trainer3PreChampion::
+	end
+SecretBase_EventScript_Trainer3DeclineBattle::
+	end
+SecretBase_EventScript_Trainer3PostBattle::
+	end
+SecretBase_EventScript_Trainer4::
+	end
+SecretBase_EventScript_Trainer4PreChampion::
+	end
+SecretBase_EventScript_Trainer4DeclineBattle::
+	end
+SecretBase_EventScript_Trainer4PostBattle::
+	end
+SecretBase_EventScript_Trainer5::
+	end
+SecretBase_EventScript_Trainer5PreChampion::
+	end
+SecretBase_EventScript_Trainer5DeclineBattle::
+	end
+SecretBase_EventScript_Trainer5PostBattle::
+	end
+SecretBase_EventScript_Trainer6::
+	end
+SecretBase_EventScript_Trainer6PreChampion::
+	end
+SecretBase_EventScript_Trainer6DeclineBattle::
+	end
+SecretBase_EventScript_Trainer6PostBattle::
+	end
+SecretBase_EventScript_Trainer7::
+	end
+SecretBase_EventScript_Trainer7PreChampion::
+	end
+SecretBase_EventScript_Trainer7DeclineBattle::
+	end
+SecretBase_EventScript_Trainer7PostBattle::
+	end
+SecretBase_EventScript_Trainer8::
+	end
+SecretBase_EventScript_Trainer8PreChampion::
+	end
+SecretBase_EventScript_Trainer8DeclineBattle::
+	end
+SecretBase_EventScript_Trainer8PostBattle::
+	end
+SecretBase_EventScript_Trainer9::
+	end
+SecretBase_EventScript_Trainer9PreChampion::
+	end
+SecretBase_EventScript_Trainer9DeclineBattle::
+	end
+SecretBase_EventScript_Trainer9PostBattle::
+	end
+SecretBase_EventScript_BattleTrainer::
+	end
+SecretBase_EventScript_DrewSecretBaseBattle::
+	end
+SecretBase_EventScript_WonSecretBaseBattle::
+	end
+SecretBase_EventScript_LostSecretBaseBattle::
+	end
+SecretBase_EventScript_DollInteract::
+	end
+SecretBase_EventScript_CushionInteract::
+	end
+TrainerHill_1F_EventScript_DummyOnWarp::
+	end
+EventScript_TrainerHillTimer::
+	end
+TrainerHill_1F_EventScript_DummyWarpToEntranceCounter::
+	end
+TrainerHill_1F_EventScript_WarpSilentToEntranceCounter::
+	end
+TrainerHill_1F_EventScript_Lost::
+	end
+TrainerHill_EventScript_WarpToEntranceCounter::
+	end
+TrainerHill_1F_Movement_SetInvisible::
+	step_end
+TrainerHill_EventScript_TrainerBattle::
+	end
+EventScript_ChooseDestFromOneIsland::
+	end
+EventScript_ChooseDestFromOneIslandVermilionAllowed::
+	end
+EventScript_ChooseDestFromTwoIsland::
+	end
+EventScript_ChooseDestFromTwoIslandVermilionAllowed::
+	end
+EventScript_SailToVermilion2::
+	end
+EventScript_SailToOneIsland2::
+	end
+EventScript_SailToTwoIsland2::
+	end
+EventScript_SailToThreeIsland2::
+	end
+EventScript_ChooseDestFromIsland::
+	end
+EventScript_ChooseDestFromIslandVermilionAllowed::
+	end
+EventScript_SailToDest::
+	end
+EventScript_DepartingVermilion::
+	end
+EventScript_DepartingNotVermilion::
+	end
+EventScript_SetSail::
+	end
+EventScript_CancelSail::
+	end
+VermilionCity_EventScript_WalkUpPier::
+	end
+VermilionCity_Movement_WalkUp::
+	step_end
+EventScript_SeviiDestinationsPage1::
+	end
+EventScript_SeviiDestinationsPage2::
+	end
+EventScript_SailToVermilionCity::
+	end
+EventScript_SailToOneIsland::
+	end
+EventScript_SailToTwoIsland::
+	end
+EventScript_SailToThreeIsland::
+	end
+EventScript_SailToFourIsland::
+	end
+EventScript_SailToFiveIsland::
+	end
+EventScript_SailToSixIsland::
+	end
+EventScript_SailToSevenIsland::
+	end
+Text_AllAboardSeagallopNum::
+	.string "$"
