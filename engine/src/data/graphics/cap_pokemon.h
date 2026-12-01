@@ -229,6 +229,7 @@ const u8 gMonIcon_CapArgalis[] = INCGFX_U8("graphics/pokemon/argalis/icon.png", 
 const u8 gMonIcon_CapAurumoth[] = INCGFX_U8("graphics/pokemon/aurumoth/icon.png", ".4bpp");
 const u8 gMonIcon_CapChuggon[] = INCGFX_U8("graphics/pokemon/chuggon/icon.png", ".4bpp");
 const u8 gMonIcon_CapDraggalong[] = INCGFX_U8("graphics/pokemon/draggalong/icon.png", ".4bpp");
+const u8 gMonIcon_CapChuggalong[] = INCGFX_U8("graphics/pokemon/chuggalong/icon.png", ".4bpp");
 const u8 gMonIcon_CapMonohm[] = INCGFX_U8("graphics/pokemon/monohm/icon.png", ".4bpp");
 const u8 gMonIcon_CapDuohm[] = INCGFX_U8("graphics/pokemon/duohm/icon.png", ".4bpp");
 const u8 gMonIcon_CapCyclohm[] = INCGFX_U8("graphics/pokemon/cyclohm/icon.png", ".4bpp");

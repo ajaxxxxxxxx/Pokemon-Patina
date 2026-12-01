@@ -823,7 +823,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_CapChuggalong,
         .shinyPalette = gMonShinyPalette_CapChuggalong,
-        .iconSprite = gMonIcon_CapDraggalong,
+        .iconSprite = gMonIcon_CapChuggalong,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
