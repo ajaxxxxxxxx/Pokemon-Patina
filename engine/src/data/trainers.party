@@ -450,7 +450,7 @@ Class: Cooltrainer
 Pic: Cooltrainer F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_INCANDENT @ ITEM_LIFE_ORB
@@ -925,7 +925,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_KERFLUFFLE @ ITEM_LIFE_ORB
@@ -1210,7 +1210,7 @@ Class: Cooltrainer
 Pic: Cooltrainer F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_CORROSTORM @ ITEM_LEFTOVERS
@@ -1324,7 +1324,7 @@ Class: Expert
 Pic: Expert M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_ACCUMULACID @ ITEM_ASSAULT_VEST
@@ -1609,7 +1609,7 @@ Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_WISPFUL @ ITEM_LIFE_ORB
@@ -1837,7 +1837,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_FERREON @ ITEM_LEFTOVERS
@@ -2179,7 +2179,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_CHARMOTH @ ITEM_FOCUS_SASH
@@ -2521,7 +2521,7 @@ Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_GASTRODON_PATINA @ ITEM_LEFTOVERS
@@ -2806,7 +2806,7 @@ Class: Gentleman
 Pic: Gentleman
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_ZEPHYREON @ ITEM_EEVEEITE
@@ -2920,7 +2920,7 @@ Class: Expert
 Pic: Expert F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_TOGEKISS @ ITEM_LEFTOVERS
