@@ -1,2 +1,2 @@
 Explicit demo build request
-Reason: compile after removing obsolete Hoenn TV reporter encounters and map layout dependencies
+Reason: compile after removing Union Room avatar module and disabling wireless lobby entry points
