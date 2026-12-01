@@ -9,6 +9,10 @@
 #include "constants/field_effects.h"
 #include "constants/metatile_behaviors.h"
 
+// The original encounter is omitted from the destructive Patina demo maps.
+// Retain the engine entry points, but never access an absent Mew object.
+#ifdef LOCALID_FARAWAY_ISLAND_MEW
+
 static enum Direction GetValidMewMoveDirection(enum Direction);
 static bool8 ShouldMewMoveNorth(struct ObjectEvent *, u8);
 static bool8 ShouldMewMoveSouth(struct ObjectEvent *, u8);
@@ -463,3 +467,34 @@ static u8 GetRandomMewDirectionCandidate(u8 numDirections)
 {
     return sMewDirectionCandidates[VarGet(VAR_FARAWAY_ISLAND_STEP_COUNTER) % numDirections];
 }
+
+#else
+
+enum Direction GetMewMoveDirection(void)
+{
+    return DIR_NONE;
+}
+
+void UpdateFarawayIslandStepCounter(void) {}
+
+bool8 ObjectEventIsFarawayIslandMew(struct ObjectEvent *objectEvent)
+{
+    (void)objectEvent;
+    return FALSE;
+}
+
+bool8 IsMewPlayingHideAndSeek(void)
+{
+    return FALSE;
+}
+
+bool8 ShouldMewShakeGrass(struct ObjectEvent *objectEvent)
+{
+    (void)objectEvent;
+    return FALSE;
+}
+
+void SetMewAboveGrass(void) {}
+void DestroyMewEmergingGrassSprite(void) {}
+
+#endif // LOCALID_FARAWAY_ISLAND_MEW
