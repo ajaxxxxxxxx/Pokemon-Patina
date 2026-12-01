@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [Patina-Map-Cleanup]
-    paths: ['engine/**', '.github/workflows/build-patina-demo.yml']
+    paths: ['.github/patina-build-request.txt']
 permissions:
   contents: read
 concurrency:
