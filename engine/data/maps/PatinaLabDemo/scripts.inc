@@ -1,0 +1,41 @@
+@ Temporary empty demo scripts; original scripts.pory is retained.
+PatinaLabDemo_MapScripts::
+	.byte 0
+
+PatinaLabDemo_Nurse::
+PatinaLabDemo_Mart::
+PatinaLabDemo_Stones::
+PatinaLabDemo_Berries::
+PatinaLabDemo_Battle_ACID_A::
+PatinaLabDemo_Sign_ACID_A::
+PatinaLabDemo_Battle_ACID_B::
+PatinaLabDemo_Sign_ACID_B::
+PatinaLabDemo_Battle_CORRODE_A::
+PatinaLabDemo_Sign_CORRODE_A::
+PatinaLabDemo_Battle_CORRODE_B::
+PatinaLabDemo_Sign_CORRODE_B::
+PatinaLabDemo_Battle_RAIN_A::
+PatinaLabDemo_Sign_RAIN_A::
+PatinaLabDemo_Battle_RAIN_B::
+PatinaLabDemo_Sign_RAIN_B::
+PatinaLabDemo_Battle_BODY_A::
+PatinaLabDemo_Sign_BODY_A::
+PatinaLabDemo_Battle_BODY_B::
+PatinaLabDemo_Sign_BODY_B::
+PatinaLabDemo_Battle_FIELD_A::
+PatinaLabDemo_Sign_FIELD_A::
+PatinaLabDemo_Battle_FIELD_B::
+PatinaLabDemo_Sign_FIELD_B::
+PatinaLabDemo_Battle_LIGHT_A::
+PatinaLabDemo_Sign_LIGHT_A::
+PatinaLabDemo_Battle_LIGHT_B::
+PatinaLabDemo_Sign_LIGHT_B::
+PatinaLabDemo_Battle_MEGA_A::
+PatinaLabDemo_Sign_MEGA_A::
+PatinaLabDemo_Battle_MEGA_B::
+PatinaLabDemo_Sign_MEGA_B::
+PatinaLabDemo_Battle_LEGEND_A::
+PatinaLabDemo_Sign_LEGEND_A::
+PatinaLabDemo_Battle_LEGEND_B::
+PatinaLabDemo_Sign_LEGEND_B::
+	end
