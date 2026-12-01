@@ -200,9 +200,9 @@ gCryTable::
 .if P_GEN_2_CROSS_EVOS == TRUE
 	cry Cry_Slowking
 .endif @ P_GEN_2_CROSS_EVOS
-.if P_MEGA_EVOLUTIONS == TRUE
+.if P_MODIFIED_MEGA_CRIES == TRUE
 	cry Cry_SlowbroMega
-.endif @ P_MEGA_EVOLUTIONS
+.endif @ P_MODIFIED_MEGA_CRIES
 .if P_GALARIAN_FORMS == TRUE
 	cry Cry_SlowpokeGalar
 .endif @ P_GALARIAN_FORMS
@@ -1095,9 +1095,9 @@ gCryTable::
 .endif @ P_FAMILY_GROUDON
 .if P_FAMILY_RAYQUAZA == TRUE
 	cry Cry_Rayquaza
-.if P_MEGA_EVOLUTIONS == TRUE
+.if P_MODIFIED_MEGA_CRIES == TRUE
 	cry Cry_RayquazaMega
-.endif @ P_MEGA_EVOLUTIONS
+.endif @ P_MODIFIED_MEGA_CRIES
 .endif @ P_FAMILY_RAYQUAZA
 .if P_FAMILY_JIRACHI == TRUE
 	cry Cry_Jirachi
@@ -2748,9 +2748,9 @@ gCryTable_Reverse::
 .if P_GEN_2_CROSS_EVOS == TRUE
 	cry_reverse Cry_Slowking
 .endif @ P_GEN_2_CROSS_EVOS
-.if P_MEGA_EVOLUTIONS == TRUE
+.if P_MODIFIED_MEGA_CRIES == TRUE
 	cry_reverse Cry_SlowbroMega
-.endif @ P_MEGA_EVOLUTIONS
+.endif @ P_MODIFIED_MEGA_CRIES
 .if P_GALARIAN_FORMS == TRUE
 	cry_reverse Cry_SlowpokeGalar
 .endif @ P_GALARIAN_FORMS
@@ -3643,9 +3643,9 @@ gCryTable_Reverse::
 .endif @ P_FAMILY_GROUDON
 .if P_FAMILY_RAYQUAZA == TRUE
 	cry_reverse Cry_Rayquaza
-.if P_MEGA_EVOLUTIONS == TRUE
+.if P_MODIFIED_MEGA_CRIES == TRUE
 	cry_reverse Cry_RayquazaMega
-.endif @ P_MEGA_EVOLUTIONS
+.endif @ P_MODIFIED_MEGA_CRIES
 .endif @ P_FAMILY_RAYQUAZA
 .if P_FAMILY_JIRACHI == TRUE
 	cry_reverse Cry_Jirachi
