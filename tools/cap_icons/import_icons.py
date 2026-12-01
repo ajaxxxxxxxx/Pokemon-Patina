@@ -16,7 +16,7 @@ URL = "https://play.pokemonshowdown.com/sprites/pokemonicons-sheet.png?v22"
 INDEX_SOURCE = "https://github.com/smogon/pokemon-showdown-client/blob/815e2eb90fc6b31e3993a6a4018ddcb0763c84a5/play.pokemonshowdown.com/src/battle-dex-data.ts"
 INDEX = json.loads((HERE / "icon_indices.json").read_text())
 
-def convert(cell, palettes):
+def convert(cell, palettes, allow_resize=False):
     rgba = cell.convert("RGBA")
     bounds = rgba.getchannel("A").getbbox()
     if not bounds:
@@ -24,7 +24,11 @@ def convert(cell, palettes):
     cropped = rgba.crop(bounds)
     w, h = cropped.size
     if w > 32 or h > 32:
-        raise ValueError(f"original artwork {w}x{h} exceeds 32x32; no scaling")
+        if not allow_resize:
+            raise ValueError(f"original artwork {w}x{h} exceeds 32x32; no scaling")
+        # Chuggalong is wider than the GBA canvas; preserve aspect ratio and pixel edges.
+        cropped.thumbnail((32, 32), Image.Resampling.NEAREST)
+        w, h = cropped.size
     pixels = list(cropped.getdata())
     def nearest(c, pal):
         return min(range(1, 16), key=lambda i: sum((a-b)**2 for a,b in zip(c[:3],pal[i])))
@@ -79,7 +83,7 @@ def main():
         x=(num%12)*40
         y=(num//12)*30
         try:
-            image,pal,size=convert(sheet.crop((x,y,x+40,y+30)),palettes)
+            image,pal,size=convert(sheet.crop((x,y,x+40,y+30)),palettes,allow_resize=(name=="chuggalong"))
         except ValueError as e:
             report["skipped"].append({"species":name,"reason":str(e)})
             # Keep prior icon if present, including its declaration.
@@ -95,7 +99,7 @@ def main():
         updated,n=re.subn(r"\.iconPalIndex = [^,\n]+,",f".iconPalIndex = {pal},",updated)
         assert n==1
         s=s.replace(block,updated,1)
-        report["imported"].append({"species":name,"index":num,"dimensions":size,"palette":pal,"path":path})
+        report["imported"].append({"species":name,"index":num,"dimensions":size,"palette":pal,"path":path,"resize_allowed":name=="chuggalong"})
     if not output:
         raise ValueError("no icons imported")
     g=g.rstrip()+"\n\n// CAP MENU ICONS BEGIN\n"+"\n".join(decl)+"\n// CAP MENU ICONS END\n"

@@ -8,7 +8,7 @@ Source: Smogon Create-A-Pokémon Project and Pokémon Showdown
 Authors: Smogon CAP artists, designers and contributors; Pokémon Showdown contributors. Existing individual contributor credits below remain applicable.
 URLs: https://www.smogon.com/cap/ ; https://github.com/smogon/sprites ; https://github.com/smogon/pokemon-showdown ; https://play.pokemonshowdown.com/sprites/pokemonicons-sheet.png
 Usage terms: https://www.smogon.com/forums/threads/ask-a-simple-question-get-a-simple-answer-cap-v-3-0-read-the-op.3463255/ (no blanket open-source artwork license asserted)
-Modifications: GBA-compatible sprite palettes and canvas formatting; menu icons cropped from original Showdown icon sheet, mapped to existing GBA icon palettes, and static frames duplicated without resizing. No battle sprites repurposed as menu icons.
+Modifications: GBA-compatible sprite palettes and canvas formatting; menu icons cropped from original Showdown icon sheet, mapped to existing GBA icon palettes, and static frames duplicated without resizing, except Chuggalong's oversized original menu icon, fitted proportionally using nearest-neighbor scaling. No battle sprites repurposed as menu icons.
 
 Asset: Toxic Beaker icon
 Source: Colorful Potion and Elixir Pack
@@ -414,7 +414,7 @@ Contributor source: https://www.smogon.com/forums/threads/cap-34-prevos-pokedex-
 CAP IMPORT draggalong END
 
 CAP IMPORT chuggalong BEGIN
-Asset: Chuggalong battle sprites and species/learnset data
+Asset: Chuggalong battle sprites, authentic Showdown menu icon (sheet index 1634), and species/learnset data
 Source: Smogon Create-A-Pokemon Project / Pokemon Showdown contributors
 Project: https://www.smogon.com/cap/
 Usage terms: https://www.smogon.com/forums/threads/ask-a-simple-question-get-a-simple-answer-cap-v-3-0-read-the-op.3463255/
