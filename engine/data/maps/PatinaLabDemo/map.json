@@ -538,14 +538,6 @@
   "coord_events": [],
   "bg_events": [
     {
-      "type": "hidden_item",
-      "x": 13,
-      "y": 29,
-      "elevation": 0,
-      "item": "ITEM_ULTRA_BALL",
-      "flag": "FLAG_TEMP_1"
-    },
-    {
       "type": "sign",
       "x": 23,
       "y": 26,
