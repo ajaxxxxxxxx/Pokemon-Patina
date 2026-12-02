@@ -1690,7 +1690,7 @@ void SetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId effectBattle
 {
     gEffectBattler = effectBattler;
 
-    if (effect == MOVE_EFFECT_SLEEP || effect == MOVE_EFFECT_FREEZE)
+    if (effect == MOVE_EFFECT_SLEEP)
         CancelMultiTurnMoves(effectBattler);
 
     BattleScriptPush(battleScript);
@@ -1718,7 +1718,7 @@ void SetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId effectBattle
         gBattlescriptCurrInstr = BattleScript_MoveEffectBurn;
         break;
     case MOVE_EFFECT_FREEZE:
-        GetBattlerPartyState(effectBattler)->freezeTurns = 2;
+
         gBattleMons[effectBattler].status1 |= STATUS1_FREEZE;
         gBattlescriptCurrInstr = BattleScript_MoveEffectFreeze;
         break;
@@ -11292,6 +11292,11 @@ void BS_TryPsychoShift(void)
           && CanSetNonVolatileStatus(gBattlerAttacker, gBattlerTarget, attackerAbility, targetAbility, MOVE_EFFECT_CORRODED, CHECK_TRIGGER))
     {
         gBattleCommunication[MULTISTRING_CHOOSER] = 6;
+    }
+    else if ((gBattleMons[gBattlerAttacker].status1 & STATUS1_FREEZE)
+          && CanSetNonVolatileStatus(gBattlerAttacker, gBattlerTarget, attackerAbility, targetAbility, MOVE_EFFECT_FREEZE, CHECK_TRIGGER))
+    {
+        gBattleCommunication[MULTISTRING_CHOOSER] = 7;
     }
     else if (IsSleepClauseActiveForSide(GetBattlerSide(gBattlerTarget)))
     {

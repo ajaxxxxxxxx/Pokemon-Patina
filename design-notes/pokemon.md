@@ -191,3 +191,6 @@ These revisions supersede previous assignments and the original regional HP-pres
 ## Separate icy status conditions
 
 Freeze and Frostbite coexist as mutually exclusive major statuses. Both are blocked by either Ice typing and Magma Armor; Ice Heal and Aspear Berry cure either, alongside universal status cures. Frostbite halves special damage and deals modern burn-equivalent residual damage. Ice Beam, Ice Punch, Powder Snow and Ice Burn inflict Frostbite; Blizzard, Ice Fang, Freeze-Dry and Freezing Glare inflict Freeze; Tri Attack retains Burn/Paralysis/Freeze. Retain ordinary secondary-effect chances. Keep B_USE_FROSTBITE FALSE for other configurable effects.
+
+### Frozen redesign
+Frozen shares Paralysis's 50% Speed penalty and 25% action-failure roll, never thaws naturally, and is not incapacitation. Existing Ice-type and Magma Armor immunity, thawing moves, sunlight protection and icy cures remain. Quick Feet bypasses the Speed penalty; catch bonus matches Paralysis. Psycho Shift transfers Frozen; Synchronize does not. AI shares paralysis scoring and cure/switch logic with Freeze-specific immunity checks. Flash Freeze and Chilling Mist remain proposed moves.
