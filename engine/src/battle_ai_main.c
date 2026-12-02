@@ -3024,8 +3024,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         if (!CanSetNonVolatileStatus(battlerAtk, battlerDef, abilityAtk, abilityDef, MOVE_EFFECT_CORRODED, CHECK_TRIGGER)
          || DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
          || PartnerMoveEffectIsStatusSameTarget(GetPartnerBattler(battlerAtk), battlerDef, aiData->partnerMove)
-         || abilityDef == ABILITY_CONTRARY
-         || abilityDef == ABILITY_CLEAR_BODY || abilityDef == ABILITY_WHITE_SMOKE || abilityDef == ABILITY_FULL_METAL_BODY)
+         || abilityDef == ABILITY_CONTRARY)
             ADJUST_SCORE(-10);
         break;
     case MOVE_EFFECT_POISON:
@@ -4386,9 +4385,6 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
          && !DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
          && !PartnerMoveEffectIsStatusSameTarget(GetPartnerBattler(battlerAtk), battlerDef, aiData->partnerMove)
          && aiData->abilities[battlerDef] != ABILITY_CONTRARY
-         && aiData->abilities[battlerDef] != ABILITY_CLEAR_BODY
-         && aiData->abilities[battlerDef] != ABILITY_WHITE_SMOKE
-         && aiData->abilities[battlerDef] != ABILITY_FULL_METAL_BODY
          && aiData->holdEffects[battlerDef] != HOLD_EFFECT_CURE_STATUS
          && aiData->hpPercents[battlerDef] > 20)
             ADJUST_SCORE(DECENT_EFFECT);

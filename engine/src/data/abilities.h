@@ -89,7 +89,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_WATER_ABSORB] =
     {
         .name = _("Water Absorb"),
-        .description = COMPOUND_STRING("Restores HP if hit by Water."),
+        .description = COMPOUND_STRING("Heals from Water; no ice status."),
         .aiRating = 7,
         .breakable = TRUE,
     },
@@ -147,7 +147,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_FLASH_FIRE] =
     {
         .name = _("Flash Fire"),
-        .description = COMPOUND_STRING("Absorbs Fire; no icy status."),
+        .description = COMPOUND_STRING("Absorbs Fire; no burn/ice status."),
         .aiRating = 6,
         .breakable = TRUE,
     },
@@ -225,14 +225,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_SYNCHRONIZE] =
     {
         .name = _("Synchronize"),
-        .description = COMPOUND_STRING("Shares burn/psn/par/freeze."),
+        .description = COMPOUND_STRING("Shares burn/psn/par/ice/acid."),
         .aiRating = 4,
     },
 
     [ABILITY_CLEAR_BODY] =
     {
         .name = _("Clear Body"),
-        .description = COMPOUND_STRING("Stats can't be lowered."),
+        .description = COMPOUND_STRING("Blocks stat drops and corrosion."),
         .aiRating = 4,
         .breakable = TRUE,
     },
@@ -373,7 +373,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_THICK_FAT] =
     {
         .name = _("Thick Fat"),
-        .description = COMPOUND_STRING("Halves Fire and Ice damage."),
+        .description = COMPOUND_STRING("Halves Fire/Ice; no burn/ice status."),
         .aiRating = 7,
         .breakable = TRUE,
     },
@@ -672,7 +672,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_HEATPROOF] =
     {
         .name = _("Heatproof"),
-        .description = COMPOUND_STRING("Halves Fire; no icy status."),
+        .description = COMPOUND_STRING("Halves Fire; no burn/ice status."),
         .aiRating = 5,
         .breakable = TRUE,
     },
@@ -883,9 +883,9 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Storm Drain"),
         .description = COMPOUND_STRING(
         #if B_REDIRECT_ABILITY_IMMUNITY >= GEN_4
-            "Draws Water to up Sp. Atk."),
+            "Draws Water; Sp. Atk up; no ice status."),
         #else
-            "Draws Water-type moves."),
+            "Draws Water; no ice status."),
         #endif
         .aiRating = 7,
         .breakable = TRUE,
@@ -1112,9 +1112,9 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Overcoat"),
         .description = COMPOUND_STRING(
         #if B_POWDER_OVERCOAT >= GEN_6
-            "Blocks weather and powder."),
+            "Blocks weather/powder; no burn/ice."),
         #else
-            "Prevents weather damage."),
+            "Blocks weather; no burn/ice status."),
         #endif
         .aiRating = 5,
         .breakable = TRUE,
@@ -2572,7 +2572,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_THICK_BARK] =
     {
         .name = _("Thick Bark"),
-        .description = COMPOUND_STRING("Halves four types' damage."),
+        .description = COMPOUND_STRING("Halves 4 types; no burn/ice status."),
     },
 
     [ABILITY_PRECISION_STING] =

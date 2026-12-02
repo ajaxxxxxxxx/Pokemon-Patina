@@ -1126,6 +1126,11 @@ static bool32 AI_IsMoveEffectInPlus(enum BattlerId battlerAtk, enum BattlerId ba
                 if (AI_CanBurn(battlerAtk, battlerDef, abilityDef, GetPartnerBattler(battlerAtk), move, MOVE_NONE))
                     return TRUE;
                 break;
+            case MOVE_EFFECT_CORRODED:
+                if (abilityDef != ABILITY_CONTRARY
+                 && CanSetNonVolatileStatus(battlerAtk, battlerDef, abilityAtk, abilityDef, MOVE_EFFECT_CORRODED, CHECK_TRIGGER))
+                    return TRUE;
+                break;
             case MOVE_EFFECT_FREEZE:
             case MOVE_EFFECT_FROSTBITE:
                 if (CanBeFrozen(battlerAtk, battlerDef, abilityDef))

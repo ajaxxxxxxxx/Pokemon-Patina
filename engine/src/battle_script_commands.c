@@ -1665,6 +1665,8 @@ void TrySynchronizeActivation(enum BattlerId battlerAtk, enum BattlerId effectBa
      || effect == MOVE_EFFECT_TOXIC
      || effect == MOVE_EFFECT_PARALYSIS
      || effect == MOVE_EFFECT_FREEZE
+     || effect == MOVE_EFFECT_FROSTBITE
+     || effect == MOVE_EFFECT_CORRODED
      || effect == MOVE_EFFECT_BURN)
     {
         if (CanSetNonVolatileStatus(
@@ -8768,7 +8770,9 @@ static void Cmd_setnonvolatilestatus(void)
     switch (cmd->trigger)
     {
     case TRIGGER_ON_ABILITY:
-        if (gBattleScripting.moveEffect >= MOVE_EFFECT_CONFUSION)
+        if (gBattleScripting.moveEffect >= MOVE_EFFECT_CONFUSION
+         && gBattleScripting.moveEffect != MOVE_EFFECT_CORRODED
+         && gBattleScripting.moveEffect != MOVE_EFFECT_FROSTBITE)
             SetMoveEffectHelper(gBattleScripting.battler, gEffectBattler, gBattleScripting.moveEffect, cmd->nextInstr, EFFECT_PRIMARY);
         else
             SetNonVolatileStatus(gBattleScripting.battler, gEffectBattler, gBattleScripting.moveEffect, cmd->nextInstr, TRIGGER_ON_ABILITY);
@@ -8820,6 +8824,10 @@ static u32 GetMoveEffectFromStatus(enum BattlerId battler)
         return MOVE_EFFECT_FREEZE;
     case STATUS1_BURN:
         return MOVE_EFFECT_BURN;
+    case STATUS1_FROSTBITE:
+        return MOVE_EFFECT_FROSTBITE;
+    case STATUS1_CORRODED:
+        return MOVE_EFFECT_CORRODED;
     default:
         return MOVE_EFFECT_NONE;
     }

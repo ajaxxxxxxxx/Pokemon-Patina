@@ -5364,6 +5364,11 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
     case MOVE_EFFECT_CORRODED:
         if (IS_BATTLER_ANY_TYPE(battlerDef, TYPE_ACID, TYPE_WATER) || IS_BATTLER_ANY_TYPE(battlerDef, TYPE_POISON, TYPE_GROUND))
             battleScript = BattleScript_NotAffected;
+        else if (abilityDef == ABILITY_CLEAR_BODY)
+        {
+            abilityAffected = TRUE;
+            battleScript = BattleScript_ImmunityProtected;
+        }
         break;
     case MOVE_EFFECT_POISON:
     case MOVE_EFFECT_TOXIC:
@@ -5422,7 +5427,10 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         {
             battleScript = BattleScript_NotAffected;
         }
-        else if (abilityDef == ABILITY_WATER_VEIL || abilityDef == ABILITY_WATER_BUBBLE)
+        else if (abilityDef == ABILITY_WATER_VEIL || abilityDef == ABILITY_WATER_BUBBLE
+              || abilityDef == ABILITY_FLASH_FIRE || abilityDef == ABILITY_HEATPROOF
+              || abilityDef == ABILITY_THICK_BARK || abilityDef == ABILITY_THICK_FAT
+              || abilityDef == ABILITY_OVERCOAT)
         {
             abilityAffected = TRUE;
             battleScript = BattleScript_ImmunityProtected;
@@ -5477,6 +5485,11 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
               || abilityDef == ABILITY_FLAME_BODY
               || abilityDef == ABILITY_FLASH_FIRE
               || abilityDef == ABILITY_HEATPROOF
+              || abilityDef == ABILITY_THICK_BARK
+              || abilityDef == ABILITY_THICK_FAT
+              || abilityDef == ABILITY_OVERCOAT
+              || abilityDef == ABILITY_WATER_ABSORB
+              || abilityDef == ABILITY_STORM_DRAIN
               || abilityDef == ABILITY_THERMAL_EXCHANGE)
         {
             abilityAffected = TRUE;
@@ -9088,6 +9101,18 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
             outcome = IMMUNITY_STATUS_CLEARED;
         }
         break;
+    case ABILITY_CLEAR_BODY:
+        if (gBattleMons[battler].status1 & STATUS1_CORRODED)
+        {
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_CORRODED;
+            outcome = IMMUNITY_STATUS_CLEARED;
+        }
+        break;
+    case ABILITY_THICK_BARK:
+    case ABILITY_THICK_FAT:
+    case ABILITY_OVERCOAT:
+    case ABILITY_FLASH_FIRE:
+    case ABILITY_HEATPROOF:
     case ABILITY_THERMAL_EXCHANGE:
         if (gBattleMons[battler].status1 & STATUS1_BURN)
         {
@@ -9095,11 +9120,11 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
             outcome = IMMUNITY_STATUS_CLEARED;
             break;
         }
-        // Fall through: Thermal Exchange also protects against icy statuses.
+        // Fall through: these abilities also protect against icy statuses.
     case ABILITY_MAGMA_ARMOR:
     case ABILITY_FLAME_BODY:
-    case ABILITY_FLASH_FIRE:
-    case ABILITY_HEATPROOF:
+    case ABILITY_WATER_ABSORB:
+    case ABILITY_STORM_DRAIN:
         if (gBattleMons[battler].status1 & STATUS1_FREEZE)
         {
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FREEZE;
