@@ -20,6 +20,8 @@ InsideOfTruck_EventScript_SetIntroFlags::
 	setflag FLAG_SYS_POKEMON_GET
 	setflag FLAG_SYS_POKEDEX_GET
 	setflag FLAG_SYS_PC_LANETTE
+	setflag FLAG_PATINA_POKE_RIDER
+	setflag FLAG_PATINA_EGG_MOVES
 	setflag FLAG_BADGE01_GET
 	setflag FLAG_BADGE02_GET
 	setflag FLAG_BADGE03_GET
