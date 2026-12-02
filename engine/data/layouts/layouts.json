@@ -15,8 +15,8 @@
     {
       "id": "LAYOUT_PATINA_WILDDEMO",
       "name": "PatinaWilddemo_Layout",
-      "width": 30,
-      "height": 30,
+      "width": 20,
+      "height": 20,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Petalburg",
       "border_filepath": "data/layouts/PatinaWilddemo/border.bin",
@@ -25,8 +25,8 @@
     {
       "id": "LAYOUT_PATINA_LAB_DEMO",
       "name": "PatinaLabDemo_Layout",
-      "width": 30,
-      "height": 30,
+      "width": 15,
+      "height": 15,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_Lab",
       "border_filepath": "data/layouts/PatinaLabDemo/border.bin",

@@ -3,8 +3,8 @@
     {
       "id": "HEAL_LOCATION_PATINA_LAB_DEMO",
       "map": "MAP_PATINA_LAB_DEMO",
-      "x": 20,
-      "y": 28,
+      "x": 6,
+      "y": 12,
       "respawn_map": "MAP_PATINA_LAB_DEMO",
       "respawn_npc": "LOCALID_NONE",
       "respawn_x": 20,
