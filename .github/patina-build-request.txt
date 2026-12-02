@@ -1,3 +1,3 @@
 Explicit demo build request
-Source commit: 099bb7d768cd0d5436d60660da2de1d1fba0b4d3
-Reason: Rebuild after persistent Exp. Share flag fix
+Source commit: 7975fd9ec1236aa79c56d0a2af48f90808cabe68
+Reason: Rebuild after Trainer Hill TM prize replacement
