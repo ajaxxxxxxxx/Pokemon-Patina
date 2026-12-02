@@ -3045,7 +3045,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     case MOVE_EFFECT_PARALYSIS:
         if (!AI_CanParalyze(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
             ADJUST_SCORE(-10);
-        if (nonVolatileStatus == MOVE_EFFECT_FREEZE ? (battlerAtk == battlerDef || DoesBattlerBenefitFromAllVolatileStatus(battlerDef, aiData->abilities[battlerDef])) : !ShouldParalyze(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
+        if (!ShouldApplySpeedControl(battlerAtk, battlerDef, aiData->abilities[battlerDef], nonVolatileStatus))
             ADJUST_SCORE(-5);
         break;
     case MOVE_EFFECT_BURN:

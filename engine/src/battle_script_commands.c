@@ -1664,6 +1664,7 @@ void TrySynchronizeActivation(enum BattlerId battlerAtk, enum BattlerId effectBa
     if (effect == MOVE_EFFECT_POISON
      || effect == MOVE_EFFECT_TOXIC
      || effect == MOVE_EFFECT_PARALYSIS
+     || effect == MOVE_EFFECT_FREEZE
      || effect == MOVE_EFFECT_BURN)
     {
         if (CanSetNonVolatileStatus(
@@ -8815,6 +8816,8 @@ static u32 GetMoveEffectFromStatus(enum BattlerId battler)
         return MOVE_EFFECT_TOXIC;
     case STATUS1_PARALYSIS:
         return MOVE_EFFECT_PARALYSIS;
+    case STATUS1_FREEZE:
+        return MOVE_EFFECT_FREEZE;
     case STATUS1_BURN:
         return MOVE_EFFECT_BURN;
     default:
@@ -11297,6 +11300,7 @@ void BS_TryPsychoShift(void)
           && CanSetNonVolatileStatus(gBattlerAttacker, gBattlerTarget, attackerAbility, targetAbility, MOVE_EFFECT_FREEZE, CHECK_TRIGGER))
     {
         gBattleCommunication[MULTISTRING_CHOOSER] = 7;
+        synchronizeEffect = MOVE_EFFECT_FREEZE;
     }
     else if (IsSleepClauseActiveForSide(GetBattlerSide(gBattlerTarget)))
     {

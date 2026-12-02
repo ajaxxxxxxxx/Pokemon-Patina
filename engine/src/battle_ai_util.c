@@ -3691,10 +3691,10 @@ bool32 ShouldFreezeOrFrostbite(enum BattlerId battlerAtk, enum BattlerId battler
     }
 }
 
-bool32 ShouldParalyze(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityDef)
+bool32 ShouldApplySpeedControl(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityDef, enum MoveEffect effect)
 {
     // Battler can be paralyzed and has move/ability that synergizes with being paralyzed
-    if (CanBeParalyzed(battlerAtk, battlerDef, abilityDef) && (
+    if ((effect == MOVE_EFFECT_FREEZE ? CanBeFrozen(battlerAtk, battlerDef, abilityDef) : CanBeParalyzed(battlerAtk, battlerDef, abilityDef)) && (
         DoesBattlerBenefitFromAllVolatileStatus(battlerDef, abilityDef)))
     {
         if (battlerAtk == battlerDef) // Targeting self
@@ -3706,6 +3706,11 @@ bool32 ShouldParalyze(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
         return FALSE;
     else
         return TRUE;
+}
+
+bool32 ShouldParalyze(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityDef)
+{
+    return ShouldApplySpeedControl(battlerAtk, battlerDef, abilityDef, MOVE_EFFECT_PARALYSIS);
 }
 
 bool32 AI_CanPoison(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability defAbility, enum Move move, enum Move partnerMove)

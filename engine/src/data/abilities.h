@@ -73,14 +73,15 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_STATIC] =
     {
         .name = _("Static"),
-        .description = COMPOUND_STRING("May paralyze on contact."),
+        .description = COMPOUND_STRING("Contact para; immune to it."),
         .aiRating = 4,
+        .breakable = TRUE,
     },
 
     [ABILITY_VOLT_ABSORB] =
     {
         .name = _("Volt Absorb"),
-        .description = COMPOUND_STRING("Restores if hit by Electric."),
+        .description = COMPOUND_STRING("Absorbs Electric; no para."),
         .aiRating = 7,
         .breakable = TRUE,
     },
@@ -146,7 +147,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_FLASH_FIRE] =
     {
         .name = _("Flash Fire"),
-        .description = COMPOUND_STRING("Powers up Fire if hit by it."),
+        .description = COMPOUND_STRING("Absorbs Fire; no icy status."),
         .aiRating = 6,
         .breakable = TRUE,
     },
@@ -224,7 +225,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_SYNCHRONIZE] =
     {
         .name = _("Synchronize"),
-        .description = COMPOUND_STRING("Passes on brn/par/psn."),
+        .description = COMPOUND_STRING("Shares burn/psn/par/freeze."),
         .aiRating = 4,
     },
 
@@ -246,12 +247,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_LIGHTNING_ROD] =
     {
         .name = _("Lightning Rod"),
-        .description = COMPOUND_STRING(
-        #if B_REDIRECT_ABILITY_IMMUNITY >= GEN_4
-            "Draws Electr. to up Sp. Atk."),
-        #else
-            "Draws Electric moves."),
-        #endif
+        .description = COMPOUND_STRING("Draws Electric; no paralysis."),
         .aiRating = 7,
         .breakable = TRUE,
     },
@@ -392,8 +388,9 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_FLAME_BODY] =
     {
         .name = _("Flame Body"),
-        .description = COMPOUND_STRING("May burn foe on contact."),
+        .description = COMPOUND_STRING("Contact burn; no icy status."),
         .aiRating = 4,
+        .breakable = TRUE,
     },
 
     [ABILITY_RUN_AWAY] =
@@ -617,7 +614,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_MOTOR_DRIVE] =
     {
         .name = _("Motor Drive"),
-        .description = COMPOUND_STRING("Ups Speed if hit by Electr."),
+        .description = COMPOUND_STRING("Electric ups Speed; no para."),
         .aiRating = 6,
         .breakable = TRUE,
     },
@@ -675,7 +672,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_HEATPROOF] =
     {
         .name = _("Heatproof"),
-        .description = COMPOUND_STRING("Halves Fire-type damage."),
+        .description = COMPOUND_STRING("Halves Fire; no icy status."),
         .aiRating = 5,
         .breakable = TRUE,
     },
@@ -1611,8 +1608,9 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_GALVANIZE] =
     {
         .name = _("Galvanize"),
-        .description = COMPOUND_STRING("Normal moves turn Electric."),
+        .description = COMPOUND_STRING("Normal to Electric; no para."),
         .aiRating = 8,
+        .breakable = TRUE,
     },
 
     [ABILITY_SURGE_SURFER] =
@@ -1719,8 +1717,9 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_BATTERY] =
     {
         .name = _("Battery"),
-        .description = COMPOUND_STRING("Boosts ally's Sp. Atk."),
+        .description = COMPOUND_STRING("Boosts ally Sp.Atk; no para."),
         .aiRating = 0,
+        .breakable = TRUE,
     },
 
     [ABILITY_FLUFFY] =
@@ -2153,7 +2152,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_THERMAL_EXCHANGE] =
     {
         .name = _("Thermal Exchange"),
-        .description = COMPOUND_STRING("Ups Attack if hit by Fire."),
+        .description = COMPOUND_STRING("Fire ups Atk; no burn/ice."),
         .aiRating = 4,
         .breakable = TRUE,
     },

@@ -5401,7 +5401,13 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         {
             battleScript = BattleScript_ButItFailed;
         }
-        else if (abilityDef == ABILITY_LIMBER)
+        else if (abilityDef == ABILITY_LIMBER
+              || abilityDef == ABILITY_BATTERY
+              || abilityDef == ABILITY_LIGHTNING_ROD
+              || abilityDef == ABILITY_VOLT_ABSORB
+              || abilityDef == ABILITY_MOTOR_DRIVE
+              || abilityDef == ABILITY_STATIC
+              || abilityDef == ABILITY_GALVANIZE)
         {
             abilityAffected = TRUE;
             battleScript = BattleScript_ImmunityProtected;
@@ -5467,7 +5473,11 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         {
             battleScript = BattleScript_NotAffected;
         }
-        else if (abilityDef == ABILITY_MAGMA_ARMOR)
+        else if (abilityDef == ABILITY_MAGMA_ARMOR
+              || abilityDef == ABILITY_FLAME_BODY
+              || abilityDef == ABILITY_FLASH_FIRE
+              || abilityDef == ABILITY_HEATPROOF
+              || abilityDef == ABILITY_THERMAL_EXCHANGE)
         {
             abilityAffected = TRUE;
             battleScript = BattleScript_NotAffected;
@@ -9048,6 +9058,12 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
         }
         break;
     case ABILITY_LIMBER:
+    case ABILITY_BATTERY:
+    case ABILITY_LIGHTNING_ROD:
+    case ABILITY_VOLT_ABSORB:
+    case ABILITY_MOTOR_DRIVE:
+    case ABILITY_STATIC:
+    case ABILITY_GALVANIZE:
         if (gBattleMons[battler].status1 & STATUS1_PARALYSIS)
         {
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_PARALYSIS;
@@ -9066,14 +9082,24 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
         break;
     case ABILITY_WATER_VEIL:
     case ABILITY_WATER_BUBBLE:
-    case ABILITY_THERMAL_EXCHANGE:
         if (gBattleMons[battler].status1 & STATUS1_BURN)
         {
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_BURN;
             outcome = IMMUNITY_STATUS_CLEARED;
         }
         break;
+    case ABILITY_THERMAL_EXCHANGE:
+        if (gBattleMons[battler].status1 & STATUS1_BURN)
+        {
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_BURN;
+            outcome = IMMUNITY_STATUS_CLEARED;
+            break;
+        }
+        // Fall through: Thermal Exchange also protects against icy statuses.
     case ABILITY_MAGMA_ARMOR:
+    case ABILITY_FLAME_BODY:
+    case ABILITY_FLASH_FIRE:
+    case ABILITY_HEATPROOF:
         if (gBattleMons[battler].status1 & STATUS1_FREEZE)
         {
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FREEZE;
@@ -9082,11 +9108,6 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
         else if (gBattleMons[battler].status1 & STATUS1_FROSTBITE)
         {
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FROSTBITE;
-            outcome = IMMUNITY_STATUS_CLEARED;
-        }
-        else if (gBattleMons[battler].status1 & STATUS1_CORRODED)
-        {
-            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_CORRODED;
             outcome = IMMUNITY_STATUS_CLEARED;
         }
         break;
