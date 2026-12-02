@@ -4529,7 +4529,7 @@
         .speciesName = _("Caprifern"),
         .cryId = CRY_OMANYTE,
         .natDexNum = NATIONAL_DEX_CAPRIFERN,
-        .categoryName = _("Living Garden"),
+        .categoryName = _("Garden Snail"),
         .height = 15,
         .weight = 960,
         .description = gFallbackPokedexText,
