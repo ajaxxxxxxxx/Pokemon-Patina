@@ -1,97 +1,64 @@
 #include "global.h"
 #include "test/battle.h"
 
-ASSUMPTIONS
+SINGLE_BATTLE_TEST("Patina icy moves inflict their assigned status")
 {
-    ASSUME(MoveHasAdditionalEffect(MOVE_POWDER_SNOW, MOVE_EFFECT_FREEZE_OR_FROSTBITE) == TRUE);
-}
-
-#if B_USE_FROSTBITE == TRUE
-SINGLE_BATTLE_TEST("Powder Snow inflicts frostbite")
-#else
-SINGLE_BATTLE_TEST("Powder Snow inflicts freeze")
-#endif
-{
+    enum Move move;
+    u32 status;
+    PARAMETRIZE { move = MOVE_ICE_BEAM; status = STATUS1_FROSTBITE; }
+    PARAMETRIZE { move = MOVE_ICE_PUNCH; status = STATUS1_FROSTBITE; }
+    PARAMETRIZE { move = MOVE_POWDER_SNOW; status = STATUS1_FROSTBITE; }
+    PARAMETRIZE { move = MOVE_BLIZZARD; status = STATUS1_FREEZE; }
+    PARAMETRIZE { move = MOVE_ICE_FANG; status = STATUS1_FREEZE; }
+    PARAMETRIZE { move = MOVE_FREEZE_DRY; status = STATUS1_FREEZE; }
+    PARAMETRIZE { move = MOVE_FREEZING_GLARE; status = STATUS1_FREEZE; }
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(player, MOVE_POWDER_SNOW); }
+        TURN { MOVE(player, move); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_POWDER_SNOW, player);
-        HP_BAR(opponent);
-        ANIMATION(ANIM_TYPE_STATUS, (B_USE_FROSTBITE ? B_ANIM_STATUS_FRB : B_ANIM_STATUS_FRZ), opponent);
-        FREEZE_OR_FROSTBURN_STATUS(opponent, TRUE);
-    }
-}
-
-#if B_USE_FROSTBITE == TRUE
-SINGLE_BATTLE_TEST("Powder Snow cannot frostbite an Ice-type Pokémon")
-#else
-SINGLE_BATTLE_TEST("Powder Snow cannot freeze an Ice-type Pokémon")
-#endif
-{
-    GIVEN {
-        ASSUME(GetSpeciesType(SPECIES_SNORUNT, 0) == TYPE_ICE);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_SNORUNT);
-    } WHEN {
-        TURN { MOVE(player, MOVE_POWDER_SNOW); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_POWDER_SNOW, player);
-        HP_BAR(opponent);
-        NONE_OF {
+        if (status == STATUS1_FROSTBITE) {
+            ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_FRB, opponent);
+            STATUS_ICON(opponent, frostbite: TRUE);
+        } else {
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_FRZ, opponent);
-            FREEZE_OR_FROSTBURN_STATUS(opponent, TRUE);
+            STATUS_ICON(opponent, freeze: TRUE);
         }
     }
 }
 
-SINGLE_BATTLE_TEST("Freeze cannot be inflicted in Sunlight")
+SINGLE_BATTLE_TEST("Ice types in either type slot cannot be frozen or frostbitten")
 {
+    enum Move move;
+    enum Species species;
+    PARAMETRIZE { move = MOVE_ICE_BEAM; species = SPECIES_SNORUNT; }
+    PARAMETRIZE { move = MOVE_BLIZZARD; species = SPECIES_SNORUNT; }
+    PARAMETRIZE { move = MOVE_ICE_BEAM; species = SPECIES_DEWGONG; }
+    PARAMETRIZE { move = MOVE_BLIZZARD; species = SPECIES_DEWGONG; }
+    PARAMETRIZE { move = MOVE_ICE_BEAM; species = SPECIES_FROSLASS; }
+    PARAMETRIZE { move = MOVE_BLIZZARD; species = SPECIES_FROSLASS; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(species);
+    } WHEN {
+        TURN { MOVE(player, move); }
+    } THEN {
+        EXPECT_EQ(opponent->status1, STATUS1_NONE);
+    }
+}
+
+SINGLE_BATTLE_TEST("Neither Freeze nor Frostbite can be inflicted in sunlight")
+{
+    enum Move move;
+    PARAMETRIZE { move = MOVE_ICE_BEAM; }
+    PARAMETRIZE { move = MOVE_BLIZZARD; }
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(opponent, MOVE_SUNNY_DAY); MOVE(player, MOVE_ICE_BEAM); }
-    } SCENE {
-        NOT MESSAGE("Wobbuffet was frozen solid!");
-    }
-}
-
-#if B_STATUS_TYPE_IMMUNITY > GEN_1
-#if B_USE_FROSTBITE == TRUE
-SINGLE_BATTLE_TEST("Freezing Glare should frostbite Psychic-types")
-#else
-SINGLE_BATTLE_TEST("Freezing Glare should freeze Psychic-types")
-#endif
-#else
-#if B_USE_FROSTBITE == TRUE
-SINGLE_BATTLE_TEST("Freezing Glare shouldn't freeze Psychic-types")
-#else
-SINGLE_BATTLE_TEST("Freezing Glare shouldn't freeze Psychic-types")
-#endif
-#endif
-{
-    GIVEN {
-        ASSUME(GetSpeciesType(SPECIES_ARTICUNO_GALAR, 0) == TYPE_PSYCHIC);
-        ASSUME(MoveHasAdditionalEffect(MOVE_FREEZING_GLARE, MOVE_EFFECT_FREEZE_OR_FROSTBITE) == TRUE);
-        ASSUME(GetMoveType(MOVE_FREEZING_GLARE) == TYPE_PSYCHIC);
-        PLAYER(SPECIES_ARTICUNO_GALAR);
-        OPPONENT(SPECIES_ARTICUNO_GALAR);
-    } WHEN {
-        TURN { MOVE(player, MOVE_FREEZING_GLARE); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_FREEZING_GLARE, player);
-        HP_BAR(opponent);
-        #if B_STATUS_TYPE_IMMUNITY > GEN_1
-            ANIMATION(ANIM_TYPE_STATUS, (B_USE_FROSTBITE ? B_ANIM_STATUS_FRB : B_ANIM_STATUS_FRZ), opponent);
-            FREEZE_OR_FROSTBURN_STATUS(opponent, TRUE);
-        #else
-            NONE_OF {
-                ANIMATION(ANIM_TYPE_STATUS, (B_USE_FROSTBITE ? B_ANIM_STATUS_FRB : B_ANIM_STATUS_FRZ), opponent);
-                FREEZE_OR_FROSTBURN_STATUS(opponent, TRUE);
-            }
-        #endif
+        TURN { MOVE(opponent, MOVE_SUNNY_DAY); MOVE(player, move); }
+    } THEN {
+        EXPECT_EQ(opponent->status1, STATUS1_NONE);
     }
 }

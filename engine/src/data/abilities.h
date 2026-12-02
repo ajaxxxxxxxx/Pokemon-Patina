@@ -325,11 +325,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     {
         .name = _("Magma Armor"),
         .description = COMPOUND_STRING(
-        #if B_USE_FROSTBITE
-            "Prevents frostbite."),
-        #else
-            "Prevents freezing."),
-        #endif
+            "Prevents freeze and frostbite."),
         .aiRating = 1,
         .breakable = TRUE,
     },

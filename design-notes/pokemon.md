@@ -187,3 +187,7 @@ These assignments supersede earlier draft entries: Patinian Gastrodon HA Sand Fo
 - Patinian Horsea/Seadra/Kingdra: Multiscale / Sniper / HA Adaptability.
 
 These revisions supersede previous assignments and the original regional HP-preservation rule specifically for Girafarig and Farigiraf.
+
+## Separate icy status conditions
+
+Freeze and Frostbite coexist as mutually exclusive major statuses. Both are blocked by either Ice typing and Magma Armor; Ice Heal and Aspear Berry cure either, alongside universal status cures. Frostbite halves special damage and deals modern burn-equivalent residual damage. Ice Beam, Ice Punch, Powder Snow and Ice Burn inflict Frostbite; Blizzard, Ice Fang, Freeze-Dry and Freezing Glare inflict Freeze; Tri Attack retains Burn/Paralysis/Freeze. Retain ordinary secondary-effect chances. Keep B_USE_FROSTBITE FALSE for other configurable effects.
