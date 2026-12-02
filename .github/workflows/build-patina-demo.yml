@@ -2,7 +2,7 @@ name: Build Patina Demo
 on:
   workflow_dispatch:
   push:
-    branches: [Patina-Map-Cleanup]
+    branches: [main]
     paths: ['.github/patina-build-request.txt']
 permissions:
   contents: read
@@ -11,6 +11,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

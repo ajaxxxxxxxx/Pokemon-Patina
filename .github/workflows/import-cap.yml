@@ -2,8 +2,8 @@ name: CAP developer import test
 on:
   workflow_dispatch:
   push:
-    branches: [Patina-Map-Cleanup]
-    paths: ['.github/workflows/import-cap.yml', 'tools/cap_import/**']
+    branches: [main]
+    paths: ['tools/cap_import/**']
 permissions:
   contents: write
 concurrency:
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   test-import:
-    if: github.ref == 'refs/heads/Patina-Map-Cleanup'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,7 +35,7 @@ jobs:
               git commit -m "Import CAP battle assets and data: $species"
             fi
           done
-          git push origin HEAD:Patina-Map-Cleanup
+          git push origin HEAD:main
       - uses: actions/upload-artifact@v4
         if: always()
         with:

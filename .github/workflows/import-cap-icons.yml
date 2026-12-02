@@ -2,8 +2,8 @@ name: CAP menu icon import
 on:
   workflow_dispatch:
   push:
-    branches: [Patina-Map-Cleanup]
-    paths: ['.github/workflows/import-cap-icons.yml', 'tools/cap_icons/**']
+    branches: [main]
+    paths: ['tools/cap_icons/**']
 permissions:
   contents: write
 concurrency:
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   icons:
-    if: github.ref == 'refs/heads/Patina-Map-Cleanup'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,7 +27,7 @@ jobs:
           git add engine/graphics/pokemon engine/src/data/graphics/cap_pokemon.h engine/src/data/pokemon/species_info/cap_families.h
           if ! git diff --cached --quiet; then
             git commit -m "Import authentic Smogon CAP menu icons"
-            git push origin HEAD:Patina-Map-Cleanup
+            git push origin HEAD:main
           fi
       - uses: actions/upload-artifact@v4
         if: always()

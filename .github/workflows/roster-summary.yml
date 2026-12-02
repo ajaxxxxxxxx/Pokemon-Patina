@@ -2,12 +2,13 @@ name: Roster summary verification
 on:
   workflow_dispatch:
   push:
-    branches: [Patina-Map-Cleanup]
-    paths: ['tools/roster_summary.py', 'tools/test_roster_summary.py', '.github/workflows/roster-summary.yml']
+    branches: [main]
+    paths: ['tools/roster_summary.py', 'tools/test_roster_summary.py']
 permissions:
   contents: read
 jobs:
   summary:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
