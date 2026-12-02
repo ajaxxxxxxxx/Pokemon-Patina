@@ -5055,6 +5055,12 @@ bool32 CanLearnTeachableMove(enum Species species, enum Move move)
             return TRUE;
     }
 
+    // The Spiral Fossil family uses explicit Acid move compatibility only.
+    // In particular, Sandstorm must not grant Acid Rain to this family.
+    if (species == SPECIES_GASTREWPOD || species == SPECIES_ESCARGOAT
+     || species == SPECIES_CRAGRICORN || species == SPECIES_CAPRIFERN)
+        return FALSE;
+
     // Provisional Acid TM compatibility for the demo. Existing learnsets remain intact.
     acidTyped = GetSpeciesType(species, 0) == TYPE_ACID || GetSpeciesType(species, 1) == TYPE_ACID;
     compatibleType = acidTyped
