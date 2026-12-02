@@ -2186,29 +2186,6 @@ void SetContestTrainerGfxIds(void)
     gSaveBlock1Ptr->vars[VAR_OBJ_GFX_ID_2 - VARS_START] = gContestMons[2].trainerGfxId;
 }
 
-// Unused
-void GetNpcContestantLocalId(void)
-{
-    u16 localId;
-    u8 contestant = gSpecialVar_0x8005;
-    switch (contestant)
-    {
-    case 0:
-        localId = LOCALID_CONTESTANT_1;
-        break;
-    case 1:
-        localId = LOCALID_CONTESTANT_2;
-        break;
-    case 2:
-        localId = LOCALID_CONTESTANT_3;
-        break;
-    default: // Invalid
-        localId = 100;
-        break;
-    }
-
-    gSpecialVar_0x8004 = localId;
-}
 
 void BufferContestTrainerAndMonNames(void)
 {
@@ -2394,45 +2371,6 @@ void SetLinkContestPlayerGfx(void)
     }
 }
 
-void LoadLinkContestPlayerPalettes(void)
-{
-    int i;
-    u8 objectEventId;
-    enum GameVersion version;
-    struct Sprite *sprite;
-    static const u8 sContestantLocalIds[CONTESTANT_COUNT] = {
-        LOCALID_CONTESTANT_1,
-        LOCALID_CONTESTANT_2,
-        LOCALID_CONTESTANT_3,
-        LOCALID_CONTESTANT_4,
-    };
-
-    // gReservedSpritePaletteCount = 12;
-    // TODO: Does dynamically allocating link player palettes break link contests?
-    if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
-    {
-        for (i = 0; i < gNumLinkContestPlayers; i++)
-        {
-            objectEventId = GetObjectEventIdByLocalIdAndMap(sContestantLocalIds[i], gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
-            sprite = &gSprites[gObjectEvents[objectEventId].spriteId];
-            version = (u8)gLinkPlayers[i].version;
-            if (version == VERSION_RUBY || version == VERSION_SAPPHIRE)
-            {
-                if (gLinkPlayers[i].gender == MALE)
-                    sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_RS_BRENDAN);
-                else
-                    sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_RS_MAY);
-            }
-            else
-            {
-                if (gLinkPlayers[i].gender == MALE)
-                    sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_BRENDAN);
-                else
-                    sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_MAY);
-            }
-        }
-    }
-}
 
 bool8 GiveMonArtistRibbon(void)
 {

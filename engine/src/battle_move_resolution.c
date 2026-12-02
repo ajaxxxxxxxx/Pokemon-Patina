@@ -1584,8 +1584,95 @@ static enum CancelerResult CancelerPriorityBlock(struct BattleCalcValues *cv)
     return CANCELER_RESULT_SUCCESS;
 }
 
+// Insistent protects the current field from moves, not abilities or natural expiry.
+// Switch moves and damaging field-clearing moves remain usable.
+bool32 IsMoveInsistentBanned(enum Move move)
+{
+    switch (GetMoveEffect(move))
+    {
+    case EFFECT_WEATHER_AND_SWITCH:
+    case EFFECT_HIT_ESCAPE:
+    case EFFECT_PARTING_SHOT:
+    case EFFECT_TELEPORT:
+    case EFFECT_BATON_PASS:
+    case EFFECT_SHED_TAIL:
+    case EFFECT_ALLY_SWITCH:
+    case EFFECT_HIT_SWITCH_TARGET:
+        return FALSE;
+    case EFFECT_WEATHER:
+    case EFFECT_TERRAIN:
+    case EFFECT_TAILWIND:
+    case EFFECT_TRICK_ROOM:
+    case EFFECT_MAGIC_ROOM:
+    case EFFECT_WONDER_ROOM:
+    case EFFECT_GRAVITY:
+    case EFFECT_REFLECT:
+    case EFFECT_LIGHT_SCREEN:
+    case EFFECT_AURORA_VEIL:
+    case EFFECT_MIST:
+    case EFFECT_SAFEGUARD:
+    case EFFECT_LUCKY_CHANT:
+    case EFFECT_MUD_SPORT:
+    case EFFECT_WATER_SPORT:
+    case EFFECT_FAIRY_LOCK:
+    case EFFECT_HEAL_BLOCK:
+    case EFFECT_DEFOG:
+    case EFFECT_TIDY_UP:
+    case EFFECT_COURT_CHANGE:
+    case EFFECT_PLEDGE:
+        return TRUE;
+    default:
+        break;
+    }
+
+    // Also cover damaging setters and the healing restriction from Psychic Noise.
+    for (u32 i = 0; i < GetMoveAdditionalEffectCount(move); i++)
+    {
+        switch (GetMoveAdditionalEffectById(move, i)->moveEffect)
+        {
+        case MOVE_EFFECT_SUN:
+        case MOVE_EFFECT_RAIN:
+        case MOVE_EFFECT_SANDSTORM:
+        case MOVE_EFFECT_HAIL:
+        case MOVE_EFFECT_ELECTRIC_TERRAIN:
+        case MOVE_EFFECT_GRASSY_TERRAIN:
+        case MOVE_EFFECT_MISTY_TERRAIN:
+        case MOVE_EFFECT_PSYCHIC_TERRAIN:
+        case MOVE_EFFECT_RAINBOW:
+        case MOVE_EFFECT_SEA_OF_FIRE:
+        case MOVE_EFFECT_SWAMP:
+        case MOVE_EFFECT_PSYCHIC_NOISE:
+        case MOVE_EFFECT_VINE_LASH:
+        case MOVE_EFFECT_WILDFIRE:
+        case MOVE_EFFECT_CANNONADE:
+        case MOVE_EFFECT_VOLCALITH:
+            return TRUE;
+        default:
+            break;
+        }
+    }
+
+    return FALSE;
+}
+
 static enum CancelerResult CancelerExplodingDamp(struct BattleCalcValues *cv)
 {
+    if (IsMoveInsistentBanned(cv->move))
+    {
+        for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+        {
+            if (battler == cv->battlerAtk || !IsBattlerAlive(battler))
+                continue;
+            if (GetBattlerAbility(battler) != ABILITY_INSISTENT)
+                continue;
+
+            gBattlerAbility = battler;
+            gLastUsedAbility = ABILITY_INSISTENT;
+            RecordAbilityBattle(battler, ABILITY_INSISTENT);
+            gBattlescriptCurrInstr = BattleScript_PokemonCannotUseMove;
+            return CANCELER_RESULT_FAILURE;
+        }
+    }
     if (!IsMoveDampBanned(cv->move))
         return CANCELER_RESULT_SUCCESS;
 
@@ -4287,7 +4374,7 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
             if (IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES) && IsBattlerAlive(cv->battlerAtk))
             {
                 u32 chance = GetMoveSecondaryEffectChance(cv->move);
-                bool32 hasSereneGrace = cv->abilities[cv->battlerAtk] == ABILITY_SERENE_GRACE;
+                bool32 hasSereneGrace = (cv->abilities[cv->battlerAtk] == ABILITY_SERENE_GRACE || cv->abilities[cv->battlerAtk] == ABILITY_PRECISION_STING);
                 bool32 hasRainbow = gSideStatuses[GetBattlerSide(cv->battlerAtk)] & SIDE_STATUS_RAINBOW;
                 bool32 hasFlinchEffect = gFieldTimers.terrain == B_TERRAIN_NONE
                                       && gBattleEnvironmentInfo[gBattleEnvironment].secretPowerEffect == MOVE_EFFECT_FLINCH;

@@ -584,18 +584,7 @@ static void GetInEReaderMode(void)
 
 bool8 InTrainerHillChallenge(void)
 {
-#if FREE_TRAINER_HILL == FALSE
-    if (VarGet(VAR_TRAINER_HILL_IS_ACTIVE) == 0)
-        return FALSE;
-    else if (gSaveBlock1Ptr->trainerHill.spokeToOwner)
-        return FALSE;
-    else if (GetCurrentTrainerHillMapId() != 0)
-        return TRUE;
-    else
-        return FALSE;
-#else
     return FALSE;
-#endif //FREE_TRAINER_HILL
 }
 
 static void IsTrainerHillChallengeActive(void)
@@ -768,39 +757,12 @@ void GenerateTrainerHillFloorLayout(u16 *mapArg)
 
 bool32 InTrainerHill(void)
 {
-    bool32 ret;
-
-    if (gMapHeader.mapLayoutId == LAYOUT_TRAINER_HILL_1F
-        || gMapHeader.mapLayoutId == LAYOUT_TRAINER_HILL_2F
-        || gMapHeader.mapLayoutId == LAYOUT_TRAINER_HILL_3F
-        || gMapHeader.mapLayoutId == LAYOUT_TRAINER_HILL_4F)
-        ret = TRUE;
-    else
-        ret = FALSE;
-
-    return ret;
+    return FALSE;
 }
 
 u8 GetCurrentTrainerHillMapId(void)
 {
-    u8 mapId;
-
-    if (gMapHeader.mapLayoutId == LAYOUT_TRAINER_HILL_1F)
-        mapId = TRAINER_HILL_1F;
-    else if (gMapHeader.mapLayoutId == LAYOUT_TRAINER_HILL_2F)
-        mapId = TRAINER_HILL_2F;
-    else if (gMapHeader.mapLayoutId == LAYOUT_TRAINER_HILL_3F)
-        mapId = TRAINER_HILL_3F;
-    else if (gMapHeader.mapLayoutId == LAYOUT_TRAINER_HILL_4F)
-        mapId = TRAINER_HILL_4F;
-    else if (gMapHeader.mapLayoutId == LAYOUT_TRAINER_HILL_ROOF)
-        mapId = TRAINER_HILL_ROOF;
-    else if (gMapHeader.mapLayoutId == LAYOUT_TRAINER_HILL_ENTRANCE)
-        mapId = TRAINER_HILL_ENTRANCE;
-    else
-        mapId = 0;
-
-    return mapId;
+    return 0;
 }
 
 static bool32 UNUSED OnTrainerHillRoof(void)

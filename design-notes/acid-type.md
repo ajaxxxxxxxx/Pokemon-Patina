@@ -1,6 +1,6 @@
 # Acid type and draft move catalog
 
-Acid is the sole new elemental type (19 total). Existing species and move typings are not retroactively changed: Acid and Acid Spray remain Poison-type, for example. New Acid species, regional forms and broader learnset compatibility introduce the type. Acid is a natural element as well as an industrial one.
+Acid is the sole new elemental type. Existing species and move typings are not retroactively changed: Acid and Acid Spray remain Poison-type, for example. New Acid species, regional forms and broader learnset compatibility introduce the type. Acid is a natural element as well as an industrial one.
 
 ## Type chart
 
@@ -32,26 +32,26 @@ Offense: four strengths, six resistances, one immunity. Defense: two weaknesses,
 
 A nonvolatile major status condition that pressures defensive and setup Pokemon off the field. At the end of each turn, reduce one randomly selected combat stat by one stage: Attack, Defense, Sp. Attack, Sp. Defense or Speed. No direct HP damage, accuracy or evasion changes. Switching resets stat stages normally but retains the status.
 
-Acid, Water, Poison and Ground types are immune. Ordinary burn and poison immunities still apply to attacks of every type, including Acid. The new status does not bypass them.
-
-Each end-of-turn activation selects uniformly from the five combat stats without filtering or rerolling at minimum stages. Use the existing stat-change pipeline (including ordinary stage limits and failure handling), modeled on Moody's random stat selection. Apply existing stat-change ability mechanics wherever applicable, including Contrary reversing the reduction into a boost and Simple doubling the stage change; do not introduce a Corroded-specific exception to Contrary. This creates a potential beneficial-status strategy analogous to Poison Heal and Toxic Orb. Erosion should follow the same selection rule. Cures, status-cleansing abilities, exact source attribution for prevention/reflection effects, and ability suppression integration remain implementation considerations. Toxic Beaker is the dedicated self-corroding held item.
+Acid, Water, Poison and Ground types are immune.
 
 ## Toxic Beaker
 
-Reusable held item. Acid-type holders restore 1/16 maximum HP in the Black Sludge/Leftovers phase; non-Acid holders become Corroded in the status-orb phase if eligible under ordinary Corroded immunity and major-status rules. Water, Ground and Poison holders that are not Acid-type receive no effect. Acid typing takes precedence for dual types. The item is independent of Vitriol's Primal Reversion catalyst. Existing item suppression and healing restrictions apply. Icon: yellow flask from Colorful Potion and Elixir Pack (see credits.txt). Acquisition and final pricing remain open.
+Reusable held item. Acid-type holders restore 1/16 maximum HP in the Black Sludge/Leftovers phase; non-Acid holders become Corroded in the status-orb phase if eligible under ordinary Corroded immunity and major-status rules. Water, Ground and Poison holders that are not Acid-type receive no effect. Acid typing takes precedence for dual types.
 
 ## Acid Rain
 
 Sandstorm-like residual damage except Acid, Poison, Ground and Water types are immune. The Acid/Flying cloud/storm family and Vitriol have an ability that establishes this weather (working name Acidic Atmosphere); it is Vitriol's sole ability.
 
-Draft baseline: damage equal to 1/16 maximum HP at end of turn; five turns of ordinary ability-set weather; immunity if either defensive type qualifies. No automatic type damage bonus, defensive bonus or additional status effect. Interaction with Thunder (rain-like accuracy without weakening Fire) is exploratory, not established. Ability and weather-extending item names, move parameters, immunity abilities/items, field visuals and exact weather interactions remain TBD.
+Draft baseline: damage equal to 1/16 maximum HP at end of turn; five turns of ordinary ability-set weather; immunity if either defensive type qualifies. No automatic type damage bonus, defensive bonus or additional status effect. Ability and weather-extending item names, move parameters, immunity abilities/items, field visuals and exact weather interactions remain TBD. May add a weather-extending held item. May add it to the list of durations extended by the CAPmon Fidgit and its ability "Persistent."
+
+Weather Ball should become Acid-type in Acid Rain. Plans to implement Acid/Ground and Toxic Rain/Sandstorm for Castform.
 
 ### Primal Acid Rain
-Primal Vitriol's sole ability (working name Primordial Corrosion) establishes persistent Acid Rain while it remains active. Ordinary weather moves and abilities cannot replace it, following Primordial Sea and Desolate Land mechanics; other primordial weather abilities (Desolate Land, Primordial Sea and Delta Stream) can override it. Pokemon switching is unrestricted. On ability activation, dissolve existing entry hazards on both sides (Stealth Rock, Spikes, Toxic Spikes, Sticky Web); hazards may be placed normally afterward. Weather retains ordinary Acid Rain residual damage and type immunities. Test activation timing relative to entry hazard damage, weather suppression, simultaneous primordial abilities and weather restoration when a competing setter leaves. Weather Ball should become Acid-type in Acid Rain with ordinary weather power behavior (draft).
+Primal Vitriol's sole ability (working name Primordial Corrosion) establishes persistent Acid Rain while it remains active. Ordinary weather moves and abilities cannot replace it, following Primordial Sea and Desolate Land mechanics; other primordial weather abilities (Desolate Land, Primordial Sea, and Delta Stream) can override it. Pokemon switching is unrestricted. On ability activation, dissolve existing entry hazards on both sides (Stealth Rock, Spikes, Toxic Spikes, Sticky Web); hazards may be placed normally afterward. Weather retains ordinary Acid Rain residual damage and type immunities. Test activation timing relative to entry hazard damage, weather suppression, simultaneous primordial abilities and weather restoration when a competing setter leaves.
 
 ## Draft move catalog
 
-One row per new move or unresolved move concept. Names and numerical parameters are draft unless specified otherwise. BP is base power; accuracy is a percentage; a dash denotes not applicable; TBD denotes an unresolved parameter. Existing moves used in example sets or learnsets are not new move definitions.
+Names and numerical parameters are drafts/in testing. BP is base power; accuracy is a percentage; a dash denotes not applicable; TBD denotes an unresolved parameter.
 
 The design includes Flamethrower, elemental punch, Rock Blast and Aqua Jet counterparts, weaker utility attacks, and attacks that target the opposite defensive stat.
 
@@ -86,13 +86,13 @@ The design includes Flamethrower, elemental punch, Rock Blast and Aqua Jet count
 | Light Levy | Electric | Special | 80 | 100 | 10 | Solarceny signature candidate; restores 75% of damage dealt, matching Oblivion Wing; Thunder animation and sound placeholder |
 | Radical Blast | Rock | Special | 20 | 90 | 10 | 2–5 hits; independent 10% burn and 10% ordinary poison checks per hit, burn checked first; normal status immunities apply; Rock Blast animation placeholder |
 
-Move contact flags, targeting, animations, exact distribution and implementation details remain open unless stated. Do not create duplicate versions of Erosion or the cross-defense attacks by treating encounter notes as separate move definitions. Erosion excludes accuracy and evasion; its stat pool is the same five combat stats as Corroded.
+Move contact flags, targeting, animations, exact distribution and implementation details remain open unless stated. Erosion excludes accuracy and evasion; its target pool is the same five combat stats as Corroded.
 
 ## Move compatibility and balance
 
 Many Water, Grass, Fire and Poison Pokemon should have access to suitable Acid moves without acquiring Acid typing. Choose learnsets by anatomy, chemical ecology and battle role. No blanket distribution of recovery plus Corroded to bulky species. Existing species may receive learnset improvements (including Ledian) without changing their type.
 
-Precision Sting, Burning Brightly and Familial Bond are defined in the [Pokemon roster](pokemon.md#custom-abilities). Test secondary effects, multihit attacks, conditional power, priority, spread moves and cross-defense damage calculations in combination with these abilities. Individual Pokemon learnsets and encounter movesets belong in the roster and gym documents, not in duplicate move-definition tables.
+Precision Sting, Burning Brightly and Familial Bond are defined in the [Pokemon roster](pokemon.md#custom-abilities). Test secondary effects, multihit attacks, conditional power, priority, spread moves and cross-defense damage calculations in combination with these abilities.
 
 ## Acid-induced evolution
 

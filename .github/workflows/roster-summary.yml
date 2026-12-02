@@ -1,0 +1,37 @@
+name: Roster summary verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [Patina-Map-Cleanup]
+    paths: ['tools/roster_summary.py', 'tools/test_roster_summary.py', '.github/workflows/roster-summary.yml']
+permissions:
+  contents: read
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 tools/test_roster_summary.py
+      - run: python3 tools/roster_summary.py --spread --output roster.md
+      - run: python3 tools/roster_summary.py --format json --output roster.json
+      - run: |
+          python3 - <<'PY'
+          import json
+          groups = json.load(open('roster.json'))
+          rows = {r['id']:r for g in groups for r in g}
+          assert 'BULBASAUR' not in rows
+          assert rows['FIDGIT']['bst'] == 555
+          assert 'ABILITY_PERSISTENT' in rows['FIDGIT']['abilities']
+          assert rows['HOUNDOOM_PATINA_MEGA']['bst'] == 600
+          assert rows['VITRIOL']['bst'] == 600
+          assert [max(r['bst'] for r in g) for g in groups] == sorted(max(r['bst'] for r in g) for g in groups)
+          print(len(rows), 'new/changed entries')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patina-roster
+          path: |
+            roster.md
+            roster.json

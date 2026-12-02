@@ -66,8 +66,6 @@ static void ItemUseOnFieldCB_Rod(u8);
 static void ItemUseOnFieldCB_Itemfinder(u8);
 static void ItemUseOnFieldCB_Berry(u8);
 static void ItemUseOnFieldCB_WailmerPailBerry(u8);
-static void ItemUseOnFieldCB_WailmerPailSudowoodo(u8);
-static bool8 TryToWaterSudowoodo(void);
 static void BootUpSoundTMHM(u8);
 static void Task_ShowTMHMContainedMessage(u8);
 static void UseTMHMYesNo(u8);
@@ -801,12 +799,7 @@ static void ItemUseOnFieldCB_Berry(u8 taskId)
 
 void ItemUseOutOfBattle_WailmerPail(u8 taskId)
 {
-    if (TryToWaterSudowoodo() == TRUE)
-    {
-        sItemUseOnFieldCB = ItemUseOnFieldCB_WailmerPailSudowoodo;
-        SetUpItemUseOnFieldCallback(taskId);
-    }
-    else if (TryToWaterBerryTree() == TRUE)
+    if (TryToWaterBerryTree() == TRUE)
     {
         sItemUseOnFieldCB = ItemUseOnFieldCB_WailmerPailBerry;
         SetUpItemUseOnFieldCallback(taskId);
@@ -824,26 +817,7 @@ static void ItemUseOnFieldCB_WailmerPailBerry(u8 taskId)
     DestroyTask(taskId);
 }
 
-static bool8 TryToWaterSudowoodo(void)
-{
-    s16 x, y;
-    u8 elevation;
-    u8 objId;
-    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
-    elevation = PlayerGetElevation();
-    objId = GetObjectEventIdByPosition(x, y, elevation);
-    if (objId == OBJECT_EVENTS_COUNT || gObjectEvents[objId].graphicsId != OBJ_EVENT_GFX_SUDOWOODO)
-        return FALSE;
-    else
-        return TRUE;
-}
 
-static void ItemUseOnFieldCB_WailmerPailSudowoodo(u8 taskId)
-{
-    LockPlayerFieldControls();
-    ScriptContext_SetupScript(BattleFrontier_OutsideEast_EventScript_WaterSudowoodo);
-    DestroyTask(taskId);
-}
 
 void ItemUseOutOfBattle_Medicine(u8 taskId)
 {
@@ -1500,6 +1474,7 @@ static bool32 IsValidLocationForVsSeeker(void)
 
 void FieldUseFunc_VsSeeker(u8 taskId)
 {
+#if 0 // Patina demo: retained for future restoration.
     if (IsValidLocationForVsSeeker())
     {
         sItemUseOnFieldCB = Task_InitVsSeekerAndCheckForTrainersOnScreen;
@@ -1507,6 +1482,8 @@ void FieldUseFunc_VsSeeker(u8 taskId)
     }
     else
         DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
+#endif
+    DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
 }
 
 void Task_ItemUse_CloseMessageBoxAndReturnToField_VsSeeker(u8 taskId)

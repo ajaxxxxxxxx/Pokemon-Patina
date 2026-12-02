@@ -2556,4 +2556,66 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Aura Guard"),
         .description = COMPOUND_STRING("Unimplemented."),
     },
+    [ABILITY_CAUSTIC_BODY] =
+    {
+        .name = _("Caustic Body"),
+        .description = COMPOUND_STRING("May poison foe on contact."),
+    },
+
+    [ABILITY_CORROSIVE_BODY] =
+    {
+        .name = _("Corrosive Body"),
+        .description = COMPOUND_STRING("May corrode foe on contact."),
+    },
+
+    [ABILITY_ACIDIFY] =
+    {
+        .name = _("Acidify"),
+        .description = COMPOUND_STRING("Normal moves become Acid."),
+    },
+
+    [ABILITY_THICK_BARK] =
+    {
+        .name = _("Thick Bark"),
+        .description = COMPOUND_STRING("Halves four types' damage."),
+    },
+
+    [ABILITY_PRECISION_STING] =
+    {
+        .name = _("Precision Sting"),
+        .description = COMPOUND_STRING("Boosts weak moves and effects."),
+    },
+
+    [ABILITY_BURNING_BRIGHTLY] =
+    {
+        .name = _("Burning Brightly"),
+        .description = COMPOUND_STRING("Protects allies' accuracy."),
+    },
+
+    [ABILITY_CORROSIVE_TOUCH] =
+    {
+        .name = _("Corrosive Touch"),
+        .description = COMPOUND_STRING("Contact may corrode foes."),
+        .aiRating = 5,
+    },
+
+    [ABILITY_INSISTENT] =
+    {
+        .name = _("Insistent"),
+        .description = COMPOUND_STRING("Blocks others' field-changing moves."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_PERSISTENT] =
+    {
+        .name = _("Persistent"),
+        .description = COMPOUND_STRING("Field effects last 2 extra turns."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_TOX_AIR] =
+    {
+        .name = _("Acid Rain"),
+        .description = COMPOUND_STRING("Summons acid rain."),
+    },
 };

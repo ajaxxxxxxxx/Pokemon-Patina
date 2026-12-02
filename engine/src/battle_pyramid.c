@@ -1651,18 +1651,12 @@ u8 GetPyramidRunMultiplier(void)
 
 u8 CurrentBattlePyramidLocation(void)
 {
-    if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
-        return PYRAMID_LOCATION_FLOOR;
-    else if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP)
-        return PYRAMID_LOCATION_TOP;
-    else
-        return PYRAMID_LOCATION_NONE;
+    return PYRAMID_LOCATION_NONE;
 }
 
 bool8 InBattlePyramid(void)
 {
-    return gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR
-        || gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP;
+    return FALSE;
 }
 
 void PausePyramidChallenge(void)
@@ -1701,7 +1695,7 @@ u8 GetTrainerEncounterMusicIdInBattlePyramid(u16 trainerId)
 
 static void UNUSED BattlePyramidRetireChallenge(void)
 {
-    ScriptContext_SetupScript(BattlePyramid_Retire);
+    // Patina: no Battle Pyramid maps.
 }
 
 static u16 GetUniqueTrainerId(u8 objectEventId)
@@ -1839,16 +1833,7 @@ void LoadBattlePyramidObjectEventTemplates(void)
 
 void LoadBattlePyramidFloorObjectEventScripts(void)
 {
-    int i;
-    struct ObjectEventTemplate *events = gSaveBlock1Ptr->objectEventTemplates;
-
-    for (i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
-    {
-        if (events[i].graphicsId != OBJ_EVENT_GFX_ITEM_BALL)
-            events[i].script = BattlePyramid_TrainerBattle;
-        else
-            events[i].script = BattlePyramid_FindItemBall;
-    }
+    // Patina: no Battle Pyramid object events.
 }
 
 static void GetPyramidEntranceAndExitSquareIds(u8 *entranceSquareId, u8 *exitSquareId)
@@ -2202,5 +2187,5 @@ u16 GetBattlePyramidPickupItemId(void)
 }
 
 const u8 *GetBattlePyramidTrainerScript() {
-    return BattlePyramid_TrainerBattle;
+    return NULL;
 }

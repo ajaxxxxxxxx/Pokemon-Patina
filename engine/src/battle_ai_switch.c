@@ -1011,7 +1011,7 @@ static bool32 ShouldSwitchIfAbilityBenefit(struct SwitchAiContext *switchContext
     {
     case ABILITY_NATURAL_CURE:
         //Attempt to cure bad ailment
-        if (gBattleMons[switchContext->battler].status1 & (STATUS1_SLEEP | STATUS1_FREEZE | STATUS1_TOXIC_POISON)
+        if (gBattleMons[switchContext->battler].status1 & (STATUS1_SLEEP | STATUS1_FREEZE | STATUS1_TOXIC_POISON | STATUS1_CORRODED)
             && gAiLogicData->mostSuitableMonId[switchContext->battler] != PARTY_SIZE
             && (switchContext->hasStatRaised ? RandomPercentage(RNG_AI_SWITCH_NATURAL_CURE, GetSwitchChance(SHOULD_SWITCH_NATURAL_CURE_STRONG_STATS_RAISED)) : RandomPercentage(RNG_AI_SWITCH_NATURAL_CURE, GetSwitchChance(SHOULD_SWITCH_NATURAL_CURE_STRONG))))
             break;
@@ -1358,7 +1358,8 @@ void GetShouldSwitchMoveData(struct SwitchAiContext *switchContext)
     {
         aiMove = gBattleMons[switchContext->battler].moves[moveIndex];
         aiMoveEffect = GetMoveEffect(aiMove);
-        if (aiMove != MOVE_NONE && gBattleMons[switchContext->battler].pp[moveIndex] > 0)
+        if (aiMove != MOVE_NONE && gBattleMons[switchContext->battler].pp[moveIndex] > 0
+         && !AI_IsMoveBlockedByInsistent(switchContext->battler, aiMove))
         {
             enum MoveEffect nonVolatileStatus = GetMoveNonVolatileStatus(aiMove);
             // Check if mon has an "important" status move
@@ -1367,6 +1368,7 @@ void GetShouldSwitchMoveData(struct SwitchAiContext *switchContext)
             || IsExplosionMove(aiMove)
             || nonVolatileStatus == MOVE_EFFECT_SLEEP
             || nonVolatileStatus == MOVE_EFFECT_TOXIC
+            || nonVolatileStatus == MOVE_EFFECT_CORRODED
             || nonVolatileStatus == MOVE_EFFECT_PARALYSIS
             || nonVolatileStatus == MOVE_EFFECT_BURN
             || aiMoveEffect == EFFECT_YAWN

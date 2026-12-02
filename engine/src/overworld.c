@@ -133,7 +133,7 @@ static void InitObjectEventsLocal(void);
 static void InitOverworldGraphicsRegisters(void);
 static u8 GetSpriteForLinkedPlayer(u8);
 static u16 KeyInterCB_SendNothing(u32);
-static void ResetMirageTowerAndSaveBlockPtrs(void);
+static void ResetSaveBlockPtrsForMapLoad(void);
 static void ResetScreenForMapLoad(void);
 static void OffsetCameraFocusByLinkPlayerId(void);
 static void SpawnLinkPlayers(void);
@@ -1632,7 +1632,8 @@ static void InitOverworldBgs_NoResetHeap(void)
 
 void CleanupOverworldWindowsAndTilemaps(void)
 {
-    ClearMirageTowerPulseBlendEffect();
+    // Patina: Mirage Tower is absent; do not run its effect cleanup on menu entry.
+    // ClearMirageTowerPulseBlendEffect();
     FreeAllOverworldWindowBuffers();
     TRY_FREE_AND_SET_NULL(gOverworldTilemapBuffer_Bg3);
     TRY_FREE_AND_SET_NULL(gOverworldTilemapBuffer_Bg2);
@@ -2226,7 +2227,7 @@ static bool32 LoadMapInStepsLink(u8 *state)
         InitOverworldBgs();
         ScriptContext_Init();
         UnlockPlayerFieldControls();
-        ResetMirageTowerAndSaveBlockPtrs();
+        ResetSaveBlockPtrsForMapLoad();
         ResetScreenForMapLoad();
         (*state)++;
         break;
@@ -2308,7 +2309,7 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
         (*state)++;
         break;
     case 1:
-        ResetMirageTowerAndSaveBlockPtrs();
+        ResetSaveBlockPtrsForMapLoad();
         ResetScreenForMapLoad();
         (*state)++;
         break;
@@ -2380,7 +2381,7 @@ static bool32 ReturnToFieldLocal(u8 *state)
     switch (*state)
     {
     case 0:
-        ResetMirageTowerAndSaveBlockPtrs();
+        ResetSaveBlockPtrsForMapLoad();
         ResetScreenForMapLoad();
         ResumeMap(FALSE);
         InitObjectEventsReturnToField();
@@ -2415,7 +2416,7 @@ static bool32 ReturnToFieldLink(u8 *state)
     {
     case 0:
         FieldClearVBlankHBlankCallbacks();
-        ResetMirageTowerAndSaveBlockPtrs();
+        ResetSaveBlockPtrsForMapLoad();
         ResetScreenForMapLoad();
         (*state)++;
         break;
@@ -2491,9 +2492,10 @@ static void DoMapLoadLoop(u8 *state)
     while (!LoadMapInStepsLocal(state, FALSE));
 }
 
-static void ResetMirageTowerAndSaveBlockPtrs(void)
+static void ResetSaveBlockPtrsForMapLoad(void)
 {
-    ClearMirageTowerPulseBlend();
+    // Patina: Mirage Tower is absent; preserve only shared save/heap reset.
+    // ClearMirageTowerPulseBlend();
     MoveSaveBlocks_ResetHeap();
 }
 
@@ -2600,7 +2602,8 @@ static void ResumeMap(bool32 a1)
     if (!a1)
         SetUpFieldTasks();
     RunOnResumeMapScript();
-    TryStartMirageTowerPulseBlendEffect();
+    // Patina: do not restart the removed Mirage Tower effect on field resume.
+    // TryStartMirageTowerPulseBlendEffect();
 }
 
 static void InitObjectEventsLink(void)
@@ -3074,16 +3077,6 @@ static u16 KeyInterCB_SendNothing(u32 key)
 
 static u16 KeyInterCB_WaitForPlayersToExit(u32 keyOrPlayerId)
 {
-    // keyOrPlayerId could be any keycode. This callback does no sanity checking
-    // on the size of the key. It's assuming that it is being called from
-    // CB1_OverworldLink.
-    if (sPlayerLinkStates[keyOrPlayerId] != PLAYER_LINK_STATE_EXITING_ROOM)
-        CheckRfuKeepAliveTimer();
-    if (AreAllPlayersInLinkState(PLAYER_LINK_STATE_EXITING_ROOM) == TRUE)
-    {
-        ScriptContext_SetupScript(EventScript_DoLinkRoomExit);
-        SetKeyInterceptCallback(KeyInterCB_SendNothing);
-    }
     return LINK_KEY_CODE_EMPTY;
 }
 
@@ -3198,63 +3191,14 @@ static bool32 PlayerIsAtSouthExit(struct CableClubPlayer *player)
 
 static const u8 *TryInteractWithPlayer(struct CableClubPlayer *player)
 {
-    struct MapPosition otherPlayerPos;
-    u8 linkPlayerId;
-
-    if (player->movementMode != MOVEMENT_MODE_FREE && player->movementMode != MOVEMENT_MODE_SCRIPTED)
-        return FACING_NONE;
-
-    otherPlayerPos = player->pos;
-    otherPlayerPos.x += gDirectionToVectors[player->facing].x;
-    otherPlayerPos.y += gDirectionToVectors[player->facing].y;
-    otherPlayerPos.elevation = ELEVATION_TRANSITION;
-    linkPlayerId = GetLinkPlayerIdAt(otherPlayerPos.x, otherPlayerPos.y);
-
-    if (linkPlayerId != MAX_LINK_PLAYERS)
-    {
-        if (!player->isLocalPlayer)
-            return CableClub_EventScript_TooBusyToNotice;
-        else if (sPlayerLinkStates[linkPlayerId] != PLAYER_LINK_STATE_IDLE)
-            return CableClub_EventScript_TooBusyToNotice;
-        else if (!GetLinkTrainerCardColor(linkPlayerId))
-            return CableClub_EventScript_ReadTrainerCard;
-        else
-            return CableClub_EventScript_ReadTrainerCardColored;
-    }
-
-    return GetInteractedLinkPlayerScript(&otherPlayerPos, player->metatileBehavior, player->facing);
+    return NULL; // Patina: Cable Club interactions disabled.
 }
 
 // This returns which direction to force the player to look when one of
 // these event scripts runs.
 static u16 GetDirectionForEventScript(const u8 *script)
 {
-    if (script == EventScript_BattleColosseum_4P_PlayerSpot0)
-        return FACING_FORCED_RIGHT;
-    else if (script == EventScript_BattleColosseum_4P_PlayerSpot1)
-        return FACING_FORCED_LEFT;
-    else if (script == EventScript_BattleColosseum_4P_PlayerSpot2)
-        return FACING_FORCED_RIGHT;
-    else if (script == EventScript_BattleColosseum_4P_PlayerSpot3)
-        return FACING_FORCED_LEFT;
-    else if (script == EventScript_RecordCenter_Spot0)
-        return FACING_FORCED_RIGHT;
-    else if (script == EventScript_RecordCenter_Spot1)
-        return FACING_FORCED_LEFT;
-    else if (script == EventScript_RecordCenter_Spot2)
-        return FACING_FORCED_RIGHT;
-    else if (script == EventScript_RecordCenter_Spot3)
-        return FACING_FORCED_LEFT;
-    else if (script == EventScript_BattleColosseum_2P_PlayerSpot0)
-        return FACING_FORCED_RIGHT;
-    else if (script == EventScript_BattleColosseum_2P_PlayerSpot1)
-        return FACING_FORCED_LEFT;
-    else if (script == EventScript_TradeCenter_Chair0)
-        return FACING_FORCED_RIGHT;
-    else if (script == EventScript_TradeCenter_Chair1)
-        return FACING_FORCED_LEFT;
-    else
-        return FACING_NONE;
+    return FACING_NONE;
 }
 
 static void InitLinkPlayerQueueScript(void)
@@ -3278,9 +3222,7 @@ static void RunInteractLocalPlayerScript(const u8 *script)
 
 static void RunConfirmLeaveCableClubScript(void)
 {
-    PlaySE(SE_WIN_OPEN);
-    ScriptContext_SetupScript(EventScript_ConfirmLeaveCableClubRoom);
-    LockPlayerFieldControls();
+    // Patina: Cable Club disabled.
 }
 
 static void InitMenuBasedScript(const u8 *script)
@@ -3292,8 +3234,7 @@ static void InitMenuBasedScript(const u8 *script)
 
 static void RunTerminateLinkScript(void)
 {
-    ScriptContext_SetupScript(EventScript_TerminateLink);
-    LockPlayerFieldControls();
+    // Patina: Cable Club disabled.
 }
 
 bool32 Overworld_IsRecvQueueAtMax(void)

@@ -1617,9 +1617,9 @@ bool32 TrySetReflect(enum BattlerId battler)
     {
         gSideStatuses[side] |= SIDE_STATUS_REFLECT;
         if (GetBattlerHoldEffect(battler) == HOLD_EFFECT_LIGHT_CLAY)
-            gSideTimers[side].reflectTimer = 8;
+            gSideTimers[side].reflectTimer = GetPersistentDuration(battler, 8);
         else
-            gSideTimers[side].reflectTimer = 5;
+            gSideTimers[side].reflectTimer = GetPersistentDuration(battler, 5);
 
         if (IsDoubleBattle() && CountAliveMonsInBattle(BATTLE_ALIVE_SIDE, battler) == 2)
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SET_REFLECT_DOUBLE;
@@ -1638,9 +1638,9 @@ bool32 TrySetLightScreen(enum BattlerId battler)
     {
         gSideStatuses[side] |= SIDE_STATUS_LIGHTSCREEN;
         if (GetBattlerHoldEffect(battler) == HOLD_EFFECT_LIGHT_CLAY)
-            gSideTimers[side].lightscreenTimer = 8;
+            gSideTimers[side].lightscreenTimer = GetPersistentDuration(battler, 8);
         else
-            gSideTimers[side].lightscreenTimer = 5;
+            gSideTimers[side].lightscreenTimer = GetPersistentDuration(battler, 5);
 
         if (IsDoubleBattle() && CountAliveMonsInBattle(BATTLE_ALIVE_SIDE, battler) == 2)
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SET_LIGHTSCREEN_DOUBLE;
@@ -4363,7 +4363,7 @@ static void Cmd_setgravity(void)
     else
     {
         gFieldStatuses |= STATUS_FIELD_GRAVITY;
-        gFieldTimers.gravityTimer = 5;
+        gFieldTimers.gravityTimer = GetPersistentDuration(gBattlerAttacker, 5);
         gBattlescriptCurrInstr = cmd->nextInstr;
     }
 }
@@ -5899,7 +5899,7 @@ static void Cmd_setmist(void)
     }
     else
     {
-        gSideTimers[GetBattlerSide(gBattlerAttacker)].mistTimer = 5;
+        gSideTimers[GetBattlerSide(gBattlerAttacker)].mistTimer = GetPersistentDuration(gBattlerAttacker, 5);
         gSideStatuses[GetBattlerSide(gBattlerAttacker)] |= SIDE_STATUS_MIST;
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SET_MIST;
     }
@@ -6356,7 +6356,7 @@ static void Cmd_settailwind(void)
     if (!(gSideStatuses[side] & SIDE_STATUS_TAILWIND))
     {
         gSideStatuses[side] |= SIDE_STATUS_TAILWIND;
-        gSideTimers[side].tailwindTimer = (GetConfig(B_TAILWIND_TURNS) >= GEN_5 ? 4 : 3);
+        gSideTimers[side].tailwindTimer = GetPersistentDuration(gBattlerAttacker, GetConfig(B_TAILWIND_TURNS) >= GEN_5 ? 4 : 3);
         gBattlescriptCurrInstr = cmd->nextInstr;
     }
     else
@@ -6576,7 +6576,10 @@ static void Cmd_setvolatile(void)
 {
     CMD_ARGS(u8 battler, u8 _volatile, u8 value);
 
-    SetMonVolatile(GetBattlerForBattleScript(cmd->battler), cmd->_volatile, cmd->value);
+    u32 value = cmd->value;
+    if (cmd->_volatile == VOLATILE_HEAL_BLOCK_TIMER && gCurrentMove == MOVE_HEAL_BLOCK)
+        value = GetPersistentDuration(gBattlerAttacker, value);
+    SetMonVolatile(GetBattlerForBattleScript(cmd->battler), cmd->_volatile, value);
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
@@ -6646,7 +6649,7 @@ static void Cmd_setsafeguard(void)
     else
     {
         gSideStatuses[GetBattlerSide(gBattlerAttacker)] |= SIDE_STATUS_SAFEGUARD;
-        gSideTimers[GetBattlerSide(gBattlerAttacker)].safeguardTimer = 5;
+        gSideTimers[GetBattlerSide(gBattlerAttacker)].safeguardTimer = GetPersistentDuration(gBattlerAttacker, 5);
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SET_SAFEGUARD;
     }
 
@@ -7295,7 +7298,7 @@ static void HandleRoomMove(u32 statusFlag, u8 *timer, u8 stringId)
     else
     {
         gFieldStatuses |= statusFlag;
-        *timer = 5;
+        *timer = GetPersistentDuration(gBattlerAttacker, 5);
         gBattleCommunication[MULTISTRING_CHOOSER] = stringId;
     }
 }
@@ -7635,7 +7638,7 @@ static void Cmd_settypebasedhalvers(void)
                 if (!(gFieldStatuses & STATUS_FIELD_MUDSPORT))
                 {
                     gFieldStatuses |= STATUS_FIELD_MUDSPORT;
-                    gFieldTimers.mudSportTimer = 5;
+                    gFieldTimers.mudSportTimer = GetPersistentDuration(gBattlerAttacker, 5);
                     gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_WEAKEN_ELECTRIC;
                     worked = TRUE;
                 }
@@ -7657,7 +7660,7 @@ static void Cmd_settypebasedhalvers(void)
                 if (!(gFieldStatuses & STATUS_FIELD_WATERSPORT))
                 {
                     gFieldStatuses |= STATUS_FIELD_WATERSPORT;
-                    gFieldTimers.waterSportTimer = 5;
+                    gFieldTimers.waterSportTimer = GetPersistentDuration(gBattlerAttacker, 5);
                     gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_WEAKEN_FIRE;
                     worked = TRUE;
                 }
@@ -10485,7 +10488,7 @@ void BS_TrySetFairyLock(void)
     else
     {
         gFieldStatuses |= STATUS_FIELD_FAIRY_LOCK;
-        gFieldTimers.fairyLockTimer = 2;
+        gFieldTimers.fairyLockTimer = GetPersistentDuration(gBattlerAttacker, 2);
         gBattlescriptCurrInstr = cmd->nextInstr;
     }
 }
@@ -11032,7 +11035,7 @@ void BS_SetLuckyChant(void)
     if (!(gSideStatuses[side] & SIDE_STATUS_LUCKY_CHANT))
     {
         gSideStatuses[side] |= SIDE_STATUS_LUCKY_CHANT;
-        gSideTimers[side].luckyChantTimer = 5;
+        gSideTimers[side].luckyChantTimer = GetPersistentDuration(gBattlerAttacker, 5);
         gBattlescriptCurrInstr = cmd->nextInstr;
     }
     else
@@ -11676,9 +11679,9 @@ void BS_SetAuroraVeil(void)
     {
         gSideStatuses[side] |= SIDE_STATUS_AURORA_VEIL;
         if (GetBattlerHoldEffect(gBattlerAttacker) == HOLD_EFFECT_LIGHT_CLAY)
-            gSideTimers[GetBattlerSide(gBattlerAttacker)].auroraVeilTimer = 8;
+            gSideTimers[GetBattlerSide(gBattlerAttacker)].auroraVeilTimer = GetPersistentDuration(gBattlerAttacker, 8);
         else
-            gSideTimers[GetBattlerSide(gBattlerAttacker)].auroraVeilTimer = 5;
+            gSideTimers[GetBattlerSide(gBattlerAttacker)].auroraVeilTimer = GetPersistentDuration(gBattlerAttacker, 5);
 
         if (IsDoubleBattle() && CountAliveMonsInBattle(BATTLE_ALIVE_SIDE, gBattlerAttacker) == 2)
             gBattleCommunication[MULTISTRING_CHOOSER] = 5;

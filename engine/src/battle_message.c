@@ -398,6 +398,10 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_RAINCONTINUES]                        = COMPOUND_STRING("Rain continues to fall."), //not in gen 5+
     [STRINGID_DOWNPOURCONTINUES]                    = COMPOUND_STRING("The downpour continues."), // unused
     [STRINGID_RAINSTOPPED]                          = COMPOUND_STRING("The rain stopped."),
+    [STRINGID_ACID_RAIN_START] = COMPOUND_STRING("Acid rain began to fall!"),
+    [STRINGID_ACID_RAIN_CONTINUES] = COMPOUND_STRING("Acid rain continues."),
+    [STRINGID_ACID_RAIN_END] = COMPOUND_STRING("The acid rain stopped."),
+    [STRINGID_ACID_RAIN_DAMAGE] = COMPOUND_STRING("{B_BUFF1} is hurt by acid rain!"),
     [STRINGID_SANDSTORMBREWED]                      = COMPOUND_STRING("A sandstorm kicked up!"),
     [STRINGID_SANDSTORMRAGES]                       = COMPOUND_STRING("The sandstorm is raging."),
     [STRINGID_SANDSTORMSUBSIDED]                    = COMPOUND_STRING("The sandstorm subsided."),
@@ -1024,6 +1028,7 @@ const u16 gNoEscapeStringIds[] =
 
 const u16 gMoveWeatherChangeStringIds[] =
 {
+    [B_MSG_STARTED_ACID_RAIN] = STRINGID_ACID_RAIN_START,
     [B_MSG_STARTED_RAIN]      = STRINGID_STARTEDTORAIN,
     [B_MSG_STARTED_DOWNPOUR]  = STRINGID_DOWNPOURSTARTED, // Unused
     [B_MSG_WEATHER_FAILED]    = STRINGID_BUTITFAILED,
@@ -1036,6 +1041,7 @@ const u16 gMoveWeatherChangeStringIds[] =
 
 const u16 gAbilityWeatherChangeStringId[] =
 {
+    [B_MSG_STARTED_TOX_AIR] = STRINGID_ACID_RAIN_START,
     [B_MSG_STARTED_DRIZZLE]        = STRINGID_STARTEDTORAIN,
     [B_MSG_STARTED_SAND_STREAM]    = STRINGID_SANDSTORMBREWED,
     [B_MSG_STARTED_DROUGHT]        = STRINGID_SUNLIGHTGOTBRIGHT,
@@ -1048,6 +1054,7 @@ const u16 gAbilityWeatherChangeStringId[] =
 
 const u16 gWeatherEndsStringIds[B_MSG_WEATHER_END_COUNT] =
 {
+    [B_MSG_WEATHER_END_ACID_RAIN] = STRINGID_ACID_RAIN_END,
     [B_MSG_WEATHER_END_RAIN]                       = STRINGID_RAINSTOPPED,
     [B_MSG_WEATHER_END_SUN]                        = STRINGID_SUNLIGHTFADED,
     [B_MSG_WEATHER_END_SANDSTORM]                  = STRINGID_SANDSTORMSUBSIDED,
@@ -1061,6 +1068,7 @@ const u16 gWeatherEndsStringIds[B_MSG_WEATHER_END_COUNT] =
 
 const u16 gWeatherTurnStringIds[] =
 {
+    [B_MSG_WEATHER_TURN_ACID_RAIN] = STRINGID_ACID_RAIN_CONTINUES,
     [B_MSG_WEATHER_TURN_RAIN]         = STRINGID_RAINCONTINUES,
     [B_MSG_WEATHER_TURN_DOWNPOUR]     = STRINGID_DOWNPOURCONTINUES,
     [B_MSG_WEATHER_TURN_SUN]          = STRINGID_SUNLIGHTSTRONG,
@@ -1073,6 +1081,7 @@ const u16 gWeatherTurnStringIds[] =
 
 const u16 gSandStormHailDmgStringIds[] =
 {
+    [B_MSG_ACID_RAIN] = STRINGID_ACID_RAIN_DAMAGE,
     [B_MSG_SANDSTORM] = STRINGID_PKMNBUFFETEDBYSANDSTORM,
     [B_MSG_HAIL]      = STRINGID_PKMNPELTEDBYHAIL
 };

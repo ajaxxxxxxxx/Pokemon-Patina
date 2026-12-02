@@ -44,7 +44,6 @@
 #include "union_room.h"
 #include "union_room_battle.h"
 #include "union_room_chat.h"
-#include "union_room_player_avatar.h"
 #include "window.h"
 #include "constants/battle_frontier.h"
 #include "constants/cable_club.h"
@@ -2413,6 +2412,8 @@ static void Task_CardOrNewsOverWireless(u8 taskId)
 
 void RunUnionRoom(void)
 {
+    // Patina has no wireless lobby; retain the script entry point as an inert compatibility hook.
+    return;
     struct WirelessLink_URoom *uroom;
 
     ResetHostRfuGameData();
@@ -2491,12 +2492,9 @@ static void Task_RunUnionRoom(u8 taskId)
         ClearRfuPlayerList(uroom->playerList->players, MAX_UNION_ROOM_LEADERS);
         gPlayerCurrActivity = IN_UNION_ROOM;
         uroom->searchTaskId = CreateTask_SearchForChildOrParent(uroom->incomingParentList, uroom->incomingChildList, LINK_GROUP_UNION_ROOM_RESUME);
-        InitUnionRoomPlayerObjects(uroom->objects);
-        SetTilesAroundUnionRoomPlayersPassable();
         uroom->state = UR_STATE_INIT_OBJECTS;
         break;
     case UR_STATE_INIT_OBJECTS:
-        CreateUnionRoomPlayerSprites(uroom->spriteIds, taskData[0]);
         if (++taskData[0] == MAX_UNION_ROOM_LEADERS)
             uroom->state = UR_STATE_INIT_LINK;
         break;
@@ -2589,14 +2587,7 @@ static void Task_RunUnionRoom(u8 taskId)
         {
             if (JOY_NEW(A_BUTTON))
             {
-                if (TryInteractWithUnionRoomMember(uroom->playerList, &taskData[0], &taskData[1], uroom->spriteIds))
-                {
-                    PlaySE(SE_SELECT);
-                    StartScriptInteraction();
-                    uroom->state = UR_STATE_INTERACT_WITH_PLAYER;
-                    break;
-                }
-                else if (IsPlayerFacingTradingBoard())
+                if (IsPlayerFacingTradingBoard())
                 {
                     UpdateGameData_SetActivity(ACTIVITY_PLYRTALK | IN_UNION_ROOM, 0, TRUE);
                     PlaySE(SE_PC_LOGIN);
@@ -2612,7 +2603,6 @@ static void Task_RunUnionRoom(u8 taskId)
             case PLIST_NEW_PLAYER:
                 PlaySE(SE_PC_LOGIN);
             case PLIST_RECENT_UPDATE:
-                ScheduleUnionRoomPlayerRefresh(uroom);
                 break;
             case PLIST_CONTACTED:
                 uroom->state = UR_STATE_PLAYER_CONTACTED_YOU;
@@ -2621,7 +2611,6 @@ static void Task_RunUnionRoom(u8 taskId)
                 UpdateGameData_SetActivity(ACTIVITY_NPCTALK | IN_UNION_ROOM, GetActivePartnersInfo(uroom), FALSE);
                 break;
             }
-            HandleUnionRoomPlayerRefresh(uroom);
         }
         break;
     case UR_STATE_WAIT_FOR_START_MENU:
@@ -2689,7 +2678,6 @@ static void Task_RunUnionRoom(u8 taskId)
         if (!gReceivedRemoteLinkPlayers)
         {
             HandleCancelActivity(FALSE);
-            UpdateUnionRoomMemberFacing(taskData[0], taskData[1], uroom->playerList);
             uroom->state = UR_STATE_INIT_LINK;
         }
         break;
@@ -3015,7 +3003,6 @@ static void Task_RunUnionRoom(u8 taskId)
         Free(uroom->incomingParentList);
         Free(uroom->incomingChildList);
         DestroyTask(uroom->searchTaskId);
-        DestroyUnionRoomPlayerSprites(uroom->spriteIds);
         uroom->state = UR_STATE_START_ACTIVITY_FADE;
         break;
     case UR_STATE_START_ACTIVITY_FADE:
@@ -3025,7 +3012,6 @@ static void Task_RunUnionRoom(u8 taskId)
     case UR_STATE_START_ACTIVITY:
         if (!UpdatePaletteFade())
         {
-            DestroyUnionRoomPlayerObjects();
             DestroyTask(taskId);
             Free(sWirelessLinkMain.uRoom);
             CreateTask_StartActivity();
@@ -3229,7 +3215,6 @@ static void Task_RunUnionRoom(u8 taskId)
         if (PrintOnTextbox(&uroom->textState, gStringVar4))
         {
             HandleCancelActivity(TRUE);
-            UpdateUnionRoomMemberFacing(taskData[0], taskData[1], uroom->playerList);
             uroom->state = UR_STATE_MAIN;
         }
         break;
@@ -3287,6 +3272,8 @@ static bool32 HandleContactFromOtherPlayer(struct WirelessLink_URoom *uroom)
 
 void InitUnionRoom(void)
 {
+    // Do not start wireless discovery in the single-player demo.
+    return;
     struct WirelessLink_URoom *data;
 
     if (!ShouldCheckForUnionRoom())
@@ -4313,9 +4300,7 @@ static bool32 PollPartnerYesNoResponse(struct WirelessLink_URoom *data)
 
 bool32 InUnionRoom(void)
 {
-    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNION_ROOM)
-        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNION_ROOM)
-        ? TRUE : FALSE;
+    return FALSE;
 }
 
 static bool32 HasAtLeastTwoMonsOfLevel30OrLower(void)

@@ -44,6 +44,9 @@ static const u16 sButterfreeFormSpeciesIdTable[] = {
 #if P_GIGANTAMAX_FORMS
     SPECIES_BUTTERFREE_GMAX,
 #endif
+#if P_MEGA_EVOLUTIONS
+    SPECIES_BUTTERFREE_MEGA,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_CATERPIE
@@ -53,6 +56,10 @@ static const u16 sBeedrillFormSpeciesIdTable[] = {
     SPECIES_BEEDRILL,
 #if P_MEGA_EVOLUTIONS
     SPECIES_BEEDRILL_MEGA,
+#endif
+    SPECIES_BEEDRILL_PATINA,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_BEEDRILL_PATINA_MEGA,
 #endif
     FORM_SPECIES_END,
 };
@@ -142,6 +149,7 @@ static const u16 sSandshrewFormSpeciesIdTable[] = {
 #if P_ALOLAN_FORMS
     SPECIES_SANDSHREW_ALOLA,
 #endif
+    SPECIES_SANDSHREW_PATINA,
     FORM_SPECIES_END,
 };
 
@@ -150,6 +158,7 @@ static const u16 sSandslashFormSpeciesIdTable[] = {
 #if P_ALOLAN_FORMS
     SPECIES_SANDSLASH_ALOLA,
 #endif
+    SPECIES_SANDSLASH_PATINA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_SANDSHREW
@@ -268,6 +277,7 @@ static const u16 sVictreebelFormSpeciesIdTable[] = {
 #if P_GEN_9_MEGA_EVOLUTIONS
     SPECIES_VICTREEBEL_MEGA,
 #endif
+    SPECIES_VICTREEBEL_PATINA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_BELLSPROUT
@@ -363,6 +373,7 @@ static const u16 sGrimerFormSpeciesIdTable[] = {
 #if P_ALOLAN_FORMS
     SPECIES_GRIMER_ALOLA,
 #endif
+    SPECIES_GRIMER_PATINA,
     FORM_SPECIES_END,
 };
 
@@ -371,6 +382,7 @@ static const u16 sMukFormSpeciesIdTable[] = {
 #if P_ALOLAN_FORMS
     SPECIES_MUK_ALOLA,
 #endif
+    SPECIES_MUK_PATINA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_GRIMER
@@ -475,6 +487,7 @@ static const u16 sStarmieFormSpeciesIdTable[] = {
 #if P_GEN_9_MEGA_EVOLUTIONS
     SPECIES_STARMIE_MEGA,
 #endif
+    SPECIES_STARMIE_PATINA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_STARYU
@@ -713,6 +726,7 @@ static const u16 sUnownFormSpeciesIdTable[] = {
 static const u16 sDudunsparceFormSpeciesIdTable[] = {
     SPECIES_DUDUNSPARCE_TWO_SEGMENT,
     SPECIES_DUDUNSPARCE_THREE_SEGMENT,
+    SPECIES_DUDUNSPARCE_PATINA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_DUNSPARCE
@@ -743,6 +757,7 @@ static const u16 sSneaselFormSpeciesIdTable[] = {
 #if P_HISUIAN_FORMS
     SPECIES_SNEASEL_HISUI,
 #endif
+    SPECIES_SNEASEL_PATINA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_SNEASEL
@@ -761,6 +776,7 @@ static const u16 sCorsolaFormSpeciesIdTable[] = {
 #if P_GALARIAN_FORMS
     SPECIES_CORSOLA_GALAR,
 #endif
+    SPECIES_CORSOLA_PATINA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_CORSOLA
@@ -780,6 +796,10 @@ static const u16 sHoundoomFormSpeciesIdTable[] = {
     SPECIES_HOUNDOOM,
 #if P_MEGA_EVOLUTIONS
     SPECIES_HOUNDOOM_MEGA,
+#endif
+    SPECIES_HOUNDOOM_PATINA,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_HOUNDOOM_PATINA_MEGA,
 #endif
     FORM_SPECIES_END,
 };
@@ -1129,12 +1149,14 @@ static const u16 sCherrimFormSpeciesIdTable[] = {
 static const u16 sShellosFormSpeciesIdTable[] = {
     SPECIES_SHELLOS_WEST,
     SPECIES_SHELLOS_EAST,
+    SPECIES_SHELLOS_PATINA,
     FORM_SPECIES_END,
 };
 
 static const u16 sGastrodonFormSpeciesIdTable[] = {
     SPECIES_GASTRODON_WEST,
     SPECIES_GASTRODON_EAST,
+    SPECIES_GASTRODON_PATINA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_SHELLOS
@@ -2568,3 +2590,313 @@ static const u16 sTerapagosFormSpeciesIdTable[] = {
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_TERAPAGOS
+
+static const u16 sPatinaSTARYUForms[] = {
+    SPECIES_STARYU,
+    SPECIES_STARYU_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaWEEPINBELLForms[] = {
+    SPECIES_WEEPINBELL,
+    SPECIES_WEEPINBELL_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaBELLSPROUTForms[] = {
+    SPECIES_BELLSPROUT,
+    SPECIES_BELLSPROUT_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaARBOKForms[] = {
+    SPECIES_ARBOK,
+    SPECIES_ARBOK_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaEKANSForms[] = {
+    SPECIES_EKANS,
+    SPECIES_EKANS_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaTENTACRUELForms[] = {
+    SPECIES_TENTACRUEL,
+    SPECIES_TENTACRUEL_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaTENTACOOLForms[] = {
+    SPECIES_TENTACOOL,
+    SPECIES_TENTACOOL_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaCLOYSTERForms[] = {
+    SPECIES_CLOYSTER,
+    SPECIES_CLOYSTER_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaSHELLDERForms[] = {
+    SPECIES_SHELLDER,
+    SPECIES_SHELLDER_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaSHUCKLEForms[] = {
+    SPECIES_SHUCKLE,
+    SPECIES_SHUCKLE_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaDUNSPARCEForms[] = {
+    SPECIES_DUNSPARCE,
+    SPECIES_DUNSPARCE_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaFARIGIRAFForms[] = {
+    SPECIES_FARIGIRAF,
+    SPECIES_FARIGIRAF_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaGIRAFARIGForms[] = {
+    SPECIES_GIRAFARIG,
+    SPECIES_GIRAFARIG_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaSNEASLERForms[] = {
+    SPECIES_SNEASLER,
+    SPECIES_SNEASLER_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaHOUNDOURForms[] = {
+    SPECIES_HOUNDOUR,
+    SPECIES_HOUNDOUR_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaKINGDRAForms[] = {
+    SPECIES_KINGDRA,
+    SPECIES_KINGDRA_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaSEADRAForms[] = {
+    SPECIES_SEADRA,
+    SPECIES_SEADRA_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaHORSEAForms[] = {
+    SPECIES_HORSEA,
+    SPECIES_HORSEA_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaCELEBIForms[] = {
+    SPECIES_CELEBI,
+    SPECIES_CELEBI_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaCARNIVINEForms[] = {
+    SPECIES_CARNIVINE,
+    SPECIES_CARNIVINE_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaLUMINEONForms[] = {
+    SPECIES_LUMINEON,
+    SPECIES_LUMINEON_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaFINNEONForms[] = {
+    SPECIES_FINNEON,
+    SPECIES_FINNEON_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaHEATMORForms[] = {
+    SPECIES_HEATMOR,
+    SPECIES_HEATMOR_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaLIEPARDForms[] = {
+    SPECIES_LIEPARD,
+    SPECIES_LIEPARD_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaPURRLOINForms[] = {
+    SPECIES_PURRLOIN,
+    SPECIES_PURRLOIN_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaFAMILIEONMegaForms[] = {
+    SPECIES_FAMILIEON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_FAMILIEON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaVAPOREONMegaForms[] = {
+    SPECIES_VAPOREON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_VAPOREON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaJOLTEONMegaForms[] = {
+    SPECIES_JOLTEON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_JOLTEON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaFLAREONMegaForms[] = {
+    SPECIES_FLAREON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_FLAREON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaESPEONMegaForms[] = {
+    SPECIES_ESPEON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_ESPEON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaUMBREONMegaForms[] = {
+    SPECIES_UMBREON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_UMBREON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaLEAFEONMegaForms[] = {
+    SPECIES_LEAFEON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_LEAFEON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaGLACEONMegaForms[] = {
+    SPECIES_GLACEON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_GLACEON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaSYLVEONMegaForms[] = {
+    SPECIES_SYLVEON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_SYLVEON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaCHAMPEONMegaForms[] = {
+    SPECIES_CHAMPEON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_CHAMPEON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaZEPHYREONMegaForms[] = {
+    SPECIES_ZEPHYREON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_ZEPHYREON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaNOXEONMegaForms[] = {
+    SPECIES_NOXEON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_NOXEON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaLOAMEONMegaForms[] = {
+    SPECIES_LOAMEON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_LOAMEON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaLITHEONMegaForms[] = {
+    SPECIES_LITHEON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_LITHEON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaPAPILEONMegaForms[] = {
+    SPECIES_PAPILEON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_PAPILEON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaSPECTREONMegaForms[] = {
+    SPECIES_SPECTREON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_SPECTREON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaFERREONMegaForms[] = {
+    SPECIES_FERREON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_FERREON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaDRAKEONMegaForms[] = {
+    SPECIES_DRAKEON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_DRAKEON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaERODEONMegaForms[] = {
+    SPECIES_ERODEON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_ERODEON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
+static const u16 sCapCrucibelleForms[] = {
+    SPECIES_CRUCIBELLE,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_CRUCIBELLE_MEGA,
+#endif
+    FORM_SPECIES_END,
+};

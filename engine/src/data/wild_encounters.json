@@ -36587,62 +36587,62 @@
               {
                 "min_level": 40,
                 "max_level": 60,
-                "species": "SPECIES_MURKROW"
+                "species": "SPECIES_SYCLAR"
               },
               {
                 "min_level": 40,
                 "max_level": 60,
-                "species": "SPECIES_MIMIKYU"
+                "species": "SPECIES_EMBIRCH"
               },
               {
                 "min_level": 40,
                 "max_level": 60,
-                "species": "SPECIES_ABSOL"
+                "species": "SPECIES_PYROAK"
               },
               {
                 "min_level": 40,
                 "max_level": 60,
-                "species": "SPECIES_PARAS"
+                "species": "SPECIES_SMOGECKO"
               },
               {
                 "min_level": 40,
                 "max_level": 60,
-                "species": "SPECIES_MUK"
+                "species": "SPECIES_MOLLUX"
               },
               {
                 "min_level": 40,
                 "max_level": 60,
-                "species": "SPECIES_MUK_ALOLA"
+                "species": "SPECIES_TOMOHAWK"
               },
               {
                 "min_level": 40,
                 "max_level": 60,
-                "species": "SPECIES_METANG"
+                "species": "SPECIES_SNAELSTROM"
               },
               {
                 "min_level": 40,
                 "max_level": 60,
-                "species": "SPECIES_GOURGEIST"
+                "species": "SPECIES_NECTURINE"
               },
               {
                 "min_level": 40,
                 "max_level": 60,
-                "species": "SPECIES_AXEW"
+                "species": "SPECIES_MONOHM"
               },
               {
                 "min_level": 40,
                 "max_level": 60,
-                "species": "SPECIES_SCATTERBUG"
+                "species": "SPECIES_FLOX"
               },
               {
                 "min_level": 40,
                 "max_level": 60,
-                "species": "SPECIES_NINCADA"
+                "species": "SPECIES_FIDGIT"
               },
               {
                 "min_level": 40,
                 "max_level": 60,
-                "species": "SPECIES_KROKOROK"
+                "species": "SPECIES_AURUMOTH"
               }
             ]
           }

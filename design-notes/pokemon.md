@@ -20,8 +20,8 @@ Stat order: HP / Atk / Def / SpA / SpD / Spe. All stat spreads, names, abilities
 | Voltacid → Plumbolt → Accumulacid | Electric/Acid | 45/35/55/65/55/30 (285); 65/45/75/95/75/40 (395); 95/65/95/125/100/50 (530) | Leaking single battery to pair sharing pool to stack with rising caustic body; candidate Battery / Caustic Body / HA TBD |
 | Drumuck → Barrotten → Vatoxic | Steel/Acid | 50/55/65/30/60/20 (280); 75/75/90/45/85/30 (400); 105/95/120/60/110/40 (530) | Overturned rusty drum to upright steel barrel with distinct fluid shape to multiple barrels feeding one body; Vatoxic name fixed; Poison Point / Magnet Pull / HA Levitate |
 | Inchid → Acidcoil → Corrosaur | Acid → Acid/Dragon → Acid/Dragon | 30/15/40/35/35/45 (200); 70/65/80/85/70/50 (420); 105/100/120/125/100/50 (600) | Fixed names; Inchid candidate Run Away / Shield Dust; evolution at level 21+ with high friendship, then held item (item and trigger TBD); see family notes below |
-| Heliosnore | Normal/Electric | 160/60/80/110/100/30 (540, draft) | Distinct Snorlax-derived species; relaxed sleeping posture, passive solar energy storage. Abilities and relationship to Munchlax TBD. Solarceny is its unique corrupted form. |
-| Solarceny (corrupted Heliosnore) | Dark/Electric | 160/125/75/100/65/75 (600, draft) | Unique corrupted form of Heliosnore, central to Mewtwo plot; menacing forward-hunched predatory posture replaces relaxed sleeping pose. Reallocate bulk and special offense toward Attack and medium Speed; BST target at least 600, exact spread TBD. Monopolizes sunlight; candidate Solar Power / Opportunist / HA Lightning Rod; signature Light Levy in [move catalog](acid-type.md#draft-move-catalog). Species ID and permanent/reversible form mechanics TBD. |
+| Heliosnore | Normal/Electric | 160/60/80/110/100/30 (540, draft) | Distinct Snorlax-derived species; relaxed sleeping posture, passive solar energy storage. Abilities: Solar Power / Thick Fat / HA Unaware; relationship to Munchlax TBD. Solarceny is its unique corrupted form. |
+| Solarceny (corrupted Heliosnore) | Dark/Electric | 160/125/75/100/65/75 (600, draft) | Unique corrupted form of Heliosnore, central to Mewtwo plot; menacing forward-hunched predatory posture replaces relaxed sleeping pose. Reallocate bulk and special offense toward Attack and medium Speed; BST target at least 600, exact spread TBD. Monopolizes sunlight; sole ability Dark Aura; signature Light Levy in [move catalog](acid-type.md#draft-move-catalog). Species ID and permanent/reversible form mechanics TBD. |
 | Vitriol | Acid | 600 BST target; distribution TBD | Sole ability Acidic Atmosphere (working name); establishes Acid Rain. Environmental climax and criminal exploitation; weather legendary affiliation favored for Yellow Orb plot, final mythology TBD. See learnset notes below and [narrative](narrative-outline.md). |
 | Charmite → Charmoth | Bug/Fairy | 60/30/45/55/65/45 (300, draft); **85/40/85/100/100/90 (500)** | Cute termite-like first stage evolves into elegant moth with intricate butterfly-like wings. Candidate Compound Eyes / Shield Dust; Charmoth HA Magic Bounce. Flexible setup attacker, Baton Pass support or doubles partner. Learnset includes Sweet Scent, Baton Pass, Minimize, Protect, Substitute and Ominous Wind; additional candidates Quiver Dance, Pollen Puff, Moonblast, Draining Kiss, Silver Wind, Bug Buzz, Sleep Powder, Stun Spore, Tailwind, Rage Powder and Aromatherapy. Evolution trigger and exact learnset distribution TBD. |
 | Vialit → Flaskor → Retortox | Ghost/Acid | 35/25/45/65/65/45 (280); 55/35/65/90/90/65 (400); 75/45/85/125/115/75 (520) | Possessed/animated alchemical or chemistry equipment; candidate vial → flask → interconnected retorts; candidate Cursed Body / Caustic Body; HA TBD; stats and evolution triggers draft |
@@ -133,16 +133,16 @@ Names established: Familieon, Champeon, Zephyreon, Noxeon, Loameon, Litheon, Pap
 
 ## Custom abilities
 
-- **Prevailing Wind:** establishes ordinary Tailwind for the user's side upon Mega Evolution or entry into battle, equivalent to using the Tailwind move (four turns, doubles Speed). Tailwind persists for its remaining duration after the user leaves or faints; use ordinary Tailwind behavior when already active.
+- **Prevailing Wind (future design goal; not for demo):** establishes ordinary Tailwind for the user's side upon Mega Evolution or entry into battle, equivalent to using the Tailwind move (four turns, doubles Speed). Tailwind persists for its remaining duration after the user leaves or faints; use ordinary Tailwind behavior when already active.
 - **Thick Bark:** halves incoming Ice-, Bug-, Acid- and Poison-type attack damage, following Thick Fat-style mechanics; Fire is unaffected. Mega Leafeon's ability.
 - **Acidify:** Acid counterpart to Pixilate; converts eligible Normal-type damaging moves to Acid and applies the same power multiplier as the configured Pixilate generation (1.2x under modern rules). Hidden ability of the Acid Eeveelution.
 - **Corrosive Body:** chance to inflict Corroded on an attacker making contact; draft 30% activation rate, following comparable contact-status abilities and ordinary Corroded immunity rules.
 - **Caustic Body:** mechanically identical to Poison Point; 30% chance to inflict ordinary poison on an attacker making contact, with normal poison immunity rules.
-- **Burning Brightly:** prevents accuracy-reducing effects and improves move accuracy by 10%. Draft implementation: 1.1x multiplier, blocks accuracy-stage reductions; evasion and other accuracy interactions TBD.
+- **Burning Brightly:** boosts the user's and living ally's move accuracy by 10% (multiplicative), prevents accuracy-stage reductions for both, and ignores opposing Bright Powder/Lax Incense accuracy penalties. Use Victory Star and existing stat protection logic; ordinary evasion stages remain effective.
 - **Precision Sting:** Technician (1.5x power for eligible moves of 60 BP or less) plus Serene Grace (double eligible secondary-effect chances).
-- **Familial Bond:** eligible damaging moves strike twice, second hit at 50% damage; universal 1.5x STAB; immunity to major statuses including Corroded. Nominal eligible damage multiplier 2.25x. Draft standard Parental Bond exclusions for spread and multihit moves; test secondary effects, Power-Up Punch, priority, contact punishment, Focus Sash, recovery, ability suppression and existing/volatile statuses.
+- **Familial Bond (future design goal; not for demo):** eligible damaging moves strike twice, second hit at 50% damage; universal 1.5x STAB; immunity to major statuses including Corroded. Nominal eligible damage multiplier 2.25x. Draft standard Parental Bond exclusions for spread and multihit moves; test secondary effects, Power-Up Punch, priority, contact punishment, Focus Sash, recovery, ability suppression and existing/volatile statuses.
 - **Acidic Atmosphere (working name):** establishes ordinary Acid Rain on entry; Vitriol's sole ability, also available to the Acid/Flying cloud family.
-- **Primordial Corrosion (working name):** Primal Vitriol's sole ability; persistent Acid Rain while active; ordinary weather cannot replace it, but other primordial weather abilities can. Clears existing entry hazards on both sides on activation; neither switching nor subsequent hazard placement is restricted. See [weather rules](acid-type.md#acid-rain) for unresolved interactions.
+- **Primordial Corrosion (working name) (future design goal; not for demo):** Primal Vitriol's sole ability; persistent Acid Rain while active; ordinary weather cannot replace it, but other primordial weather abilities can. Clears existing entry hazards on both sides on activation; neither switching nor subsequent hazard placement is restricted. See [weather rules](acid-type.md#acid-rain) for unresolved interactions.
 
 ## Existing species learnset improvements
 
@@ -156,6 +156,8 @@ Acid/Poison is intentionally unrepresented; do not force type-pair coverage. No 
 
 ## Cry audio policy
 
+Demo policy: most Mega forms use the unmodified cry of their source species. Preserve existing unique cry audio for atypical forms (including Mega Slowbro) where the upstream cry implementation is exceptional. All Eeveelutions use Eevee's unmodified cry. Pitch, reversal and distortion are future work. Do not remove a sample until its remaining references have been audited.
+
 Retain only Eevee's audio sample for the entire Eevee family, including all official and new Eeveelutions and their Mega forms. Remove the eight official Eeveelution samples from the compiled ROM once all references are redirected and audited. Eevee retains normal playback; each non-Ghost Eeveelution uses a unique pitch setting, while Spectreon uses reversed playback. Mega Eeveelutions retain their ordinary form's playback identity and add a common slight distortion effect (including reversed playback for Mega Spectreon). Regional forms reuse their original species' cry at lower pitch. Reserve original new audio samples for genuinely new Pokemon rather than variants or derivatives of existing species. Other derived evolutions and Mega forms reuse existing samples; exact modifiers TBD.
 
 Implement species/form-specific playback metadata using the existing cry ID and audio engine where possible. Exact pitch values, distortion technique, reverse playback compatibility, interaction with existing contextual cry effects, and actual ROM savings require testing. No duplicated waveform assets for pitch or reversal variants.
@@ -163,3 +165,25 @@ Implement species/form-specific playback metadata using the existing cry ID and 
 ## Production
 
 No species or moves implemented yet. Finalize TBD stats, names, evolution rules, moves, sprites, cries, encounters and balance. See [progression](progression-and-player-access.md) for availability requirements.
+
+
+## Latest roster revisions
+
+These assignments supersede earlier draft entries: Patinian Gastrodon HA Sand Force; Grimer/Muk Corrosive Body / Sticky Hold / HA Corrosive Touch; Beedrill HA Corrosive Touch; Charmite HA Magic Bounce; Houndour/Houndoom Flash Fire / Intimidate / HA Unnerve; Bellsprout family Chlorophyll / Corrosive Body / HA Gluttony; Dunsparce family Serene Grace / Run Away / HA Rattled; Girafarig family Normal/Acid; Radion/Isotore Flame Body / Caustic Body / HA Clear Body; Horsea family Marvel Scale / Sniper / HA Adaptability; Togecidic/Togechymic HA Acidify; Inchid Run Away / Shield Dust / HA Rattled; Acidcoil Shed Skin / Shield Dust / HA Marvel Scale; Corrosaur Regenerator / Multiscale / HA Marvel Scale; Solarceny Dark Aura only; Heliosnore Solar Power / Thick Fat / HA Unaware; Mega Zephyreon Insistent.
+
+- Vitriol: 110/145/130/85/85/45 (600), Acidic Atmosphere.
+- Primal Vitriol: 110/160/155/100/130/45 (700), Primordial Corrosion; future implementation goal.
+- Mega Patinian Houndoom: Dark/Acid, 75/50/100/155/90/130 (600), Acidify, Houndoominite; ordinary Mega graphics placeholder.
+- Corrosive Touch: 30% chance to inflict Corroded on a target struck by contact, subject to normal status and contact restrictions.
+
+### Additional regional balance revisions
+
+- Patinian Sandshrew/Sandslash: Sand Veil / Corrosive Touch / HA Sand Rush.
+- Patinian Heatmor: Flash Fire / White Smoke / HA Contrary.
+- Patinian Shuckle: Sturdy / Insistent / HA Corrosive Body.
+- Patinian Girafarig: Inner Focus / Competitive / HA Sap Sipper; 60/45/55/125/55/115 (455).
+- Patinian Farigiraf: Armor Tail / Competitive / HA Sap Sipper; 110/90/60/125/60/75 (520).
+- Patinian Staryu/Starmie: Regenerator / Natural Cure / HA Analytic.
+- Patinian Horsea/Seadra/Kingdra: Multiscale / Sniper / HA Adaptability.
+
+These revisions supersede previous assignments and the original regional HP-preservation rule specifically for Girafarig and Farigiraf.

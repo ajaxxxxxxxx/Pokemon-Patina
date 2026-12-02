@@ -6,6 +6,7 @@
 #include "battle_ai_field_statuses.h"
 #include "battle_ai_util.h"
 #include "battle_ai_main.h"
+#include "battle_move_resolution.h"
 #include "battle_stat_change.h"
 #include "battle_controllers.h"
 #include "battle_factory.h"
@@ -581,12 +582,27 @@ static __attribute__((noinline)) ARM_FUNC s32 RandomRollDmg(s32 dmg)
     return dmg;
 }
 
+bool32 AI_IsMoveBlockedByInsistent(enum BattlerId battlerAtk, enum Move move)
+{
+    if (!IsMoveInsistentBanned(move))
+        return FALSE;
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        if (battler != battlerAtk && IsBattlerAlive(battler)
+         && gAiLogicData->abilities[battler] == ABILITY_INSISTENT)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 bool32 IsDamageMoveUnusable(struct DamageContext *ctx)
 {
     enum Ability battlerDefAbility = ctx->abilities[ctx->battlerDef];
     enum Ability partnerDefAbility = ctx->abilities[GetPartnerBattler(ctx->battlerDef)];
     struct AiLogicData *aiData = gAiLogicData;
 
+    if (AI_IsMoveBlockedByInsistent(ctx->battlerAtk, ctx->move))
+        return TRUE;
     if (ctx->typeEffectivenessModifier == UQ_4_12(0.0))
         return TRUE;
     if (gBattleStruct->battlerState[ctx->battlerDef].commandingDondozo)
@@ -3380,6 +3396,15 @@ static bool32 DoesBattlerTakeHailDamage(enum BattlerId battlerId, enum Ability a
     return FALSE;
 }
 
+bool32 AI_TakesAcidRainDamage(enum BattlerId battler)
+{
+    return !IS_BATTLER_ANY_TYPE(battler, TYPE_ACID, TYPE_POISON, TYPE_GROUND)
+        && !IS_BATTLER_OF_TYPE(battler, TYPE_WATER)
+        && gAiLogicData->abilities[battler] != ABILITY_OVERCOAT
+        && gAiLogicData->abilities[battler] != ABILITY_MAGIC_GUARD
+        && gAiLogicData->holdEffects[battler] != HOLD_EFFECT_SAFETY_GOGGLES;
+}
+
 static u32 GetWeatherDamage(enum BattlerId battlerId)
 {
     enum Ability ability = gAiLogicData->abilities[battlerId];
@@ -3388,6 +3413,11 @@ static u32 GetWeatherDamage(enum BattlerId battlerId)
     u32 weather = AI_GetWeather();
     if (!weather)
         return 0;
+
+    if ((weather & B_WEATHER_ACID_RAIN) && AI_TakesAcidRainDamage(battlerId)
+      && gBattleMons[battlerId].volatiles.semiInvulnerable != STATE_UNDERGROUND
+      && gBattleMons[battlerId].volatiles.semiInvulnerable != STATE_UNDERWATER)
+        damage = max(1, GetNonDynamaxMaxHP(battlerId) / 16);
 
     if (weather & B_WEATHER_SANDSTORM)
     {
@@ -3437,6 +3467,12 @@ bool32 BattlerWillFaintFromWeather(enum BattlerId battler, enum Ability ability)
 {
     if (gAiLogicData->holdEffects[battler] == HOLD_EFFECT_SAFETY_GOGGLES)
         return FALSE;
+
+    if ((AI_GetWeather() & B_WEATHER_ACID_RAIN) && AI_TakesAcidRainDamage(battler)
+      && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
+      && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
+      && gBattleMons[battler].hp <= max(1, GetNonDynamaxMaxHP(battler) / 16))
+        return TRUE;
 
     if ((DoesBattlerTakeSandstormDamage(battler, ability) || DoesBattlerTakeHailDamage(battler, ability))
       && gBattleMons[battler].hp <= max(1, GetNonDynamaxMaxHP(battler) / 16))
@@ -4052,6 +4088,12 @@ static bool32 ShouldCureStatusInternal(enum BattlerId battlerAtk, enum BattlerId
     bool32 targetingAlly = IsTargetingPartner(battlerAtk, battlerDef);
     u32 status = gBattleMons[battlerDef].status1;
 
+    if (status & STATUS1_CORRODED)
+    {
+        bool32 benefits = aiData->abilities[battlerDef] == ABILITY_CONTRARY;
+        return (targetingSelf || targetingAlly) ? !benefits : benefits;
+    }
+
     if (status & STATUS1_SLEEP)
     {
         if (targetingAlly || targetingSelf)
@@ -4361,7 +4403,8 @@ bool32 PartnerMoveEffectIsStatusSameTarget(enum BattlerId battlerAtkPartner, enu
     enum MoveEffect nonVolatileStatus = GetMoveNonVolatileStatus(partnerMove);
     if (partnerMove != MOVE_NONE
      && gBattleStruct->moveTarget[battlerAtkPartner] == battlerDef
-     && (nonVolatileStatus == MOVE_EFFECT_POISON
+     && (nonVolatileStatus == MOVE_EFFECT_CORRODED
+       || nonVolatileStatus == MOVE_EFFECT_POISON
        || nonVolatileStatus == MOVE_EFFECT_TOXIC
        || nonVolatileStatus == MOVE_EFFECT_SLEEP
        || nonVolatileStatus == MOVE_EFFECT_PARALYSIS

@@ -730,6 +730,10 @@ enum StringID
     STRINGID_CORRODED_CURED,
     STRINGID_CORRODED_PARTY_CURED,
     STRINGID_CORRODED_ITEM_CURED,
+    STRINGID_ACID_RAIN_START,
+    STRINGID_ACID_RAIN_CONTINUES,
+    STRINGID_ACID_RAIN_END,
+    STRINGID_ACID_RAIN_DAMAGE,
     STRINGID_COUNT
 };
 
@@ -778,6 +782,7 @@ enum MoveWeatherChangeStringID
     B_MSG_STARTED_HAIL,
     B_MSG_STARTED_SNOW,
     B_MSG_STARTED_FOG,
+    B_MSG_STARTED_ACID_RAIN,
 };
 
 // gAbilityWeatherChangeStringId
@@ -791,6 +796,7 @@ enum AbilityWeatherChangeStringID
     B_MSG_STARTED_DESOLATE_LAND,
     B_MSG_STARTED_PRIMORDIAL_SEA,
     B_MSG_STARTED_STRONG_WINDS,
+    B_MSG_STARTED_TOX_AIR,
 };
 
 // gWeatherEndsStringIds
@@ -805,6 +811,7 @@ enum WeatherEndStringID
     B_MSG_WEATHER_END_EXTREMELY_HARSH_SUNLIGHT,
     B_MSG_WEATHER_END_HEAVY_RAIN,
     B_MSG_WEATHER_END_STRONG_WINDS,
+    B_MSG_WEATHER_END_ACID_RAIN,
     B_MSG_WEATHER_END_COUNT
 };
 
@@ -819,6 +826,7 @@ enum WeatherTurnStringID
     B_MSG_WEATHER_TURN_SNOW,
     B_MSG_WEATHER_TURN_FOG,
     B_MSG_WEATHER_TURN_STRONG_WINDS,
+    B_MSG_WEATHER_TURN_ACID_RAIN,
 };
 
 // gSandStormHailSnowContinuesStringIds / gSandStormHailDmgStringIds/ gSandStormHailSnowEndStringIds
@@ -826,6 +834,7 @@ enum SandstormHailSnowStringID
 {
     B_MSG_SANDSTORM,
     B_MSG_HAIL,
+    B_MSG_ACID_RAIN,
 };
 
 // gReflectLightScreenSafeguardStringIds

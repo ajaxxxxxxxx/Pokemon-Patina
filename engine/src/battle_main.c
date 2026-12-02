@@ -2059,7 +2059,6 @@ static void EndLinkBattleInSteps(void)
         if (IsLinkTaskFinished() == TRUE)
         {
             SetLinkStandbyCallback();
-            BattlePutTextOnWindow(gText_LinkStandby3, B_WIN_MSG);
             gBattleCommunication[MULTIUSE_STATE]++;
         }
         break;
@@ -2269,7 +2268,6 @@ static void AskRecordBattle(void)
             {
                 // Other battlers may be recording, wait for them
                 SetLinkStandbyCallback();
-                BattlePutTextOnWindow(gText_LinkStandby3, B_WIN_MSG);
             }
             gBattleCommunication[MULTIUSE_STATE]++; // STATE_END_RECORD_NO
         }
@@ -2318,7 +2316,6 @@ static void AskRecordBattle(void)
             if (gMain.anyLinkBattlerHasFrontierPass)
             {
                 SetLinkStandbyCallback();
-                BattlePutTextOnWindow(gText_LinkStandby3, B_WIN_MSG);
             }
             gBattleCommunication[MULTIUSE_STATE]++;
         }
@@ -5558,6 +5555,8 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
                 return TYPE_FIRE;
             else if (weather & B_WEATHER_RAIN)
                 return TYPE_WATER;
+            else if (weather & B_WEATHER_ACID_RAIN)
+                return TYPE_ACID;
             else if (weather & B_WEATHER_SANDSTORM)
                 return TYPE_ROCK;
             else if (weather & B_WEATHER_ICY_ANY)

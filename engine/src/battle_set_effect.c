@@ -665,7 +665,7 @@ static void HandleSetEffectPsychicNoise(struct BattleCalcValues *cv, struct SetE
     }
     else if (!gBattleMons[se->effectBattler].volatiles.healBlockTimer)
     {
-        gBattleMons[se->effectBattler].volatiles.healBlockTimer = 2;
+        gBattleMons[se->effectBattler].volatiles.healBlockTimer = GetPersistentDuration(cv->battlerAtk, 2);
         BattleScriptPush(se->script);
         gBattlescriptCurrInstr = BattleScript_MoveEffectPsychicNoise;
     }
@@ -896,7 +896,7 @@ static void HandleSetEffectRainbow(struct BattleCalcValues *cv, struct SetEffect
         return;
 
     gSideStatuses[side] |= SIDE_STATUS_RAINBOW;
-    gSideTimers[side].rainbowTimer = 4;
+    gSideTimers[side].rainbowTimer = GetPersistentDuration(cv->battlerAtk, 4);
     BattleScriptPush(se->script);
     gBattlescriptCurrInstr = BattleScript_TheRainbowActivates;
 }
@@ -909,7 +909,7 @@ static void HandleSetEffectSeaOfFire(struct BattleCalcValues *cv, struct SetEffe
         return;
 
     gSideStatuses[side] |= SIDE_STATUS_SEA_OF_FIRE;
-    gSideTimers[side].seaOfFireTimer = 4;
+    gSideTimers[side].seaOfFireTimer = GetPersistentDuration(cv->battlerAtk, 4);
     BattleScriptPush(se->script);
     gBattlescriptCurrInstr = BattleScript_SeaOfFireActivates;
 }
@@ -921,7 +921,7 @@ static void HandleSetEffectSwamp(struct BattleCalcValues *cv, struct SetEffect *
         return;
 
     gSideStatuses[side] |= SIDE_STATUS_SWAMP;
-    gSideTimers[side].swampTimer = 4;
+    gSideTimers[side].swampTimer = GetPersistentDuration(cv->battlerAtk, 4);
     BattleScriptPush(se->script);
     gBattlescriptCurrInstr = BattleScript_TheSwampActivates;
 }
@@ -1004,7 +1004,7 @@ static void HandleSetEffectGmaxNonTypeDamage(struct BattleCalcValues *cv, struct
     {
         u32 moveType = GetMoveType(gCurrentMove);
         gSideStatuses[side] |= SIDE_STATUS_DAMAGE_NON_TYPES;
-        gSideTimers[side].damageNonTypesTimer = 5;
+        gSideTimers[side].damageNonTypesTimer = GetPersistentDuration(cv->battlerAtk, 5);
         gSideTimers[side].damageNonTypesType = moveType;
         BattleScriptPush(se->script);
         ChooseDamageNonTypesString(moveType);
