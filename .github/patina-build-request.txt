@@ -1,3 +1,4 @@
 Explicit demo build request
 Source commit: 9d0fbee181025f81da93ed5b4f729c2533ed145b
 Reason: post-DEMO playtest build with starting Exp. Share
+2026-12-02: Build latest main after demo map resizing (4e0fcd8).
