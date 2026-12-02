@@ -27,8 +27,8 @@
 
 // Exp. Share config
 // To use this feature, replace the 0 with the flag ID you're assigning it to.
-// Eg: Replace with FLAG_UNUSED_0x264 so you can use that flag to toggle the feature.
-#define I_EXP_SHARE_FLAG        0           // If this flag is set, every Pokémon in the party will gain experience, regardless if they participated in the battle or not.
+// Patina reserves a persistent flag; it is clear (disabled) on a new save.
+#define I_EXP_SHARE_FLAG        FLAG_PATINA_EXP_SHARE           // If this flag is set, every Pokémon in the party will gain experience, regardless if they participated in the battle or not.
 #define I_EXP_SHARE_ITEM        GEN_6       // In Gen6+, the Exp. Share is a Key item that toggles the effect described above.
 
 // Repel/Lure config

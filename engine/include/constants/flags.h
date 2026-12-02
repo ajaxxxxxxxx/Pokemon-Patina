@@ -666,7 +666,7 @@
 
 #define FLAG_PATINA_POKE_RIDER 0x264 // Patina map Fly unlock
 #define FLAG_PATINA_EGG_MOVES 0x265 // Patina egg move relearner unlock
-#define FLAG_UNUSED_0x266  0x266 // Unused Flag
+#define FLAG_PATINA_EXP_SHARE 0x266 // Patina Exp. Share toggle (set = enabled)
 #define FLAG_UNUSED_0x267  0x267 // Unused Flag
 #define FLAG_UNUSED_0x268  0x268 // Unused Flag
 #define FLAG_UNUSED_0x269  0x269 // Unused Flag
