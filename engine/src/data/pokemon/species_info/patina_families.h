@@ -24,7 +24,11 @@
         .categoryName = _("Acid Cloud"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It drifts above industrial areas,\n"
+            "gathering corrosive vapors. Its\n"
+            "appearance is often mistaken for an\n"
+            "ordinary rain cloud."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -94,7 +98,10 @@
         .categoryName = _("Acid Storm"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Locals can tell this Pokémon apart\n"
+            "from normal rain clouds, and recommend\n"
+            "something stronger than umbrellas."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -164,7 +171,9 @@
         .categoryName = _("Sulfur Newt"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It bathes in sulfurous pools, which\n"
+            "protect Sulflet from larger Pokémon."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -234,7 +243,11 @@
         .categoryName = _("Caustic Newt"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Its body produces intense heat and\n"
+            "corrosive secretions. It is remarkably\n"
+            "comfortable near active volcanic\n"
+            "vents."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -304,7 +317,10 @@
         .categoryName = _("Isotope"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "This Pokémon is frequently mistaken\n"
+            "for an ordinary rock, until it\n"
+            "suddenly unleashes tremendous energy."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
