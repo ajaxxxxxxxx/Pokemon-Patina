@@ -83,17 +83,19 @@ Gender: Male
 Music: Male
 Double Battle: No
 
-=== TRAINER_GRUNT_AQUA_HIDEOUT_1 ===
-Name: Acid TestA
-Class: Scientist FRLG
-Pic: Scientist FRLG
-Gender: Male
-Music: Male
+=== TRAINER_GRUNT_MT_PYRE_3 ===
+Name: Demo 01
+Class: Beauty
+Pic: Beauty
+Gender: Female
+Music: Female
 Double Battle: No
 AI: Basic Trainer
+Party Size: 6
 
 SPECIES_CORROSAUR @ ITEM_LEFTOVERS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_REGENERATOR
@@ -104,6 +106,7 @@ Ability: ABILITY_REGENERATOR
 
 SPECIES_SANDSLASH_PATINA @ ITEM_SOFT_SAND
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_CORROSIVE_TOUCH
@@ -114,6 +117,7 @@ Ability: ABILITY_CORROSIVE_TOUCH
 
 SPECIES_STARMIE_PATINA @ ITEM_LIFE_ORB
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_REGENERATOR
@@ -122,17 +126,9 @@ Ability: ABILITY_REGENERATOR
 - MOVE_ICE_BEAM
 - MOVE_RECOVER
 
-=== TRAINER_GRUNT_AQUA_HIDEOUT_2 ===
-Name: Acid TestB
-Class: Scientist FRLG
-Pic: Scientist FRLG
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
 SPECIES_GASTRODON_PATINA @ ITEM_LEFTOVERS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_STORM_DRAIN
@@ -143,6 +139,7 @@ Ability: ABILITY_STORM_DRAIN
 
 SPECIES_VICTREEBEL_PATINA @ ITEM_SITRUS_BERRY
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_CORROSIVE_BODY
@@ -153,6 +150,7 @@ Ability: ABILITY_CORROSIVE_BODY
 
 SPECIES_CLOYSTER_PATINA @ ITEM_WHITE_HERB
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_SKILL_LINK
@@ -163,6 +161,7 @@ Ability: ABILITY_SKILL_LINK
 
 SPECIES_FARIGIRAF_PATINA @ ITEM_MENTAL_HERB
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_ARMOR_TAIL
@@ -171,17 +170,9 @@ Ability: ABILITY_ARMOR_TAIL
 - MOVE_TRICK_ROOM
 - MOVE_PROTECT
 
-=== TRAINER_GRUNT_AQUA_HIDEOUT_3 ===
-Name: Corrode A
-Class: Scientist FRLG
-Pic: Scientist FRLG
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer / Force Setup First Turn
-
 SPECIES_SHUCKLE_PATINA @ ITEM_LEFTOVERS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_STURDY
@@ -192,6 +183,7 @@ Ability: ABILITY_STURDY
 
 SPECIES_CAUSTOLA @ ITEM_SITRUS_BERRY
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_SOLID_ROCK
@@ -202,6 +194,7 @@ Ability: ABILITY_SOLID_ROCK
 
 SPECIES_RETORTOX @ ITEM_SPELL_TAG
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_CURSED_BODY
@@ -210,17 +203,9 @@ Ability: ABILITY_CURSED_BODY
 - MOVE_CORROSIVE_JET
 - MOVE_PROTECT
 
-=== TRAINER_GRUNT_AQUA_HIDEOUT_4 ===
-Name: Corrode B
-Class: Scientist FRLG
-Pic: Scientist FRLG
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
 SPECIES_SULFURMANDER @ ITEM_SITRUS_BERRY
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_CORROSIVE_TOUCH
@@ -231,6 +216,7 @@ Ability: ABILITY_CORROSIVE_TOUCH
 
 SPECIES_HEATMOR_PATINA @ ITEM_TOXIC_BEAKER
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_CONTRARY
@@ -241,6 +227,7 @@ Ability: ABILITY_CONTRARY
 
 SPECIES_BEEDRILL_PATINA @ ITEM_FOCUS_SASH
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_CORROSIVE_TOUCH
@@ -251,6 +238,7 @@ Ability: ABILITY_CORROSIVE_TOUCH
 
 SPECIES_MUK_PATINA @ ITEM_BLACK_SLUDGE
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_CORROSIVE_TOUCH
@@ -259,17 +247,9 @@ Ability: ABILITY_CORROSIVE_TOUCH
 - MOVE_CORRODE
 - MOVE_PROTECT
 
-=== TRAINER_GRUNT_SEAFLOOR_CAVERN_1 ===
-Name: AcidRain A
-Class: Scientist FRLG
-Pic: Scientist FRLG
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
 SPECIES_CORROSTORM @ ITEM_LEFTOVERS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_TOX_AIR
@@ -278,18 +258,9 @@ Ability: ABILITY_TOX_AIR
 - MOVE_TAILWIND
 - MOVE_PROTECT
 
-SPECIES_GASTRODON_PATINA @ ITEM_SITRUS_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_STORM_DRAIN
-- MOVE_EARTH_POWER
-- MOVE_ACIDIC_MIST
-- MOVE_RECOVER
-- MOVE_PROTECT
-
 SPECIES_TENTACRUEL_PATINA @ ITEM_BLACK_SLUDGE
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_CLEAR_BODY
@@ -298,27 +269,9 @@ Ability: ABILITY_CLEAR_BODY
 - MOVE_PROTECT
 - MOVE_ICE_BEAM
 
-SPECIES_CORROSAUR @ ITEM_DRAGON_FANG
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_DRAGON_PULSE
-- MOVE_CORROSIVE_JET
-- MOVE_PROTECT
-- MOVE_EARTH_POWER
-
-=== TRAINER_GRUNT_SEAFLOOR_CAVERN_2 ===
-Name: AcidRain B
-Class: Scientist FRLG
-Pic: Scientist FRLG
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer / Force Setup First Turn
-
 SPECIES_FIDGIT @ ITEM_FOCUS_SASH
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_PERSISTENT
@@ -327,18 +280,9 @@ Ability: ABILITY_PERSISTENT
 - MOVE_EARTH_POWER
 - MOVE_PROTECT
 
-SPECIES_VICTREEBEL_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CORROSIVE_BODY
-- MOVE_WEATHER_BALL
-- MOVE_GIGA_DRAIN
-- MOVE_SLEEP_POWDER
-- MOVE_PROTECT
-
 SPECIES_PICKLEVAT @ ITEM_LEFTOVERS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_CAUSTIC_BODY
@@ -347,27 +291,9 @@ Ability: ABILITY_CAUSTIC_BODY
 - MOVE_ACID_RAIN
 - MOVE_PROTECT
 
-SPECIES_STARMIE_PATINA @ ITEM_SITRUS_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_CORROSIVE_JET
-- MOVE_PSYCHIC
-- MOVE_RECOVER
-- MOVE_PROTECT
-
-=== TRAINER_GRUNT_SEAFLOOR_CAVERN_3 ===
-Name: Contact A
-Class: Engineer FRLG
-Pic: Engineer FRLG
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
 SPECIES_ISOTORE @ ITEM_ROCKY_HELMET
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_CAUSTIC_BODY
@@ -376,57 +302,9 @@ Ability: ABILITY_CAUSTIC_BODY
 - MOVE_PROTECT
 - MOVE_REST
 
-SPECIES_MUK_PATINA @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CORROSIVE_BODY
-- MOVE_CORROSIVE_PUNCH
-- MOVE_KNOCK_OFF
-- MOVE_PROTECT
-- MOVE_REST
-
-SPECIES_SHUCKLE_PATINA @ ITEM_SITRUS_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CORROSIVE_BODY
-- MOVE_POWER_SPLIT
-- MOVE_EROSION
-- MOVE_PROTECT
-- MOVE_REST
-
-=== TRAINER_GRUNT_PETALBURG_WOODS ===
-Name: Demo 01
-Class: Cooltrainer
-Pic: Cooltrainer M
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_CORROSAUR @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_DRAGON_PULSE
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_RECOVER
-
-SPECIES_PICKLEVAT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SWIFT_SWIM
-- MOVE_HYDRO_PUMP
-- MOVE_CORROSIVE_JET
-- MOVE_ICE_BEAM
-- MOVE_RAIN_DANCE
-
 SPECIES_CHAMPEON @ ITEM_FLAME_ORB
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_GUTS
@@ -437,6 +315,7 @@ Ability: ABILITY_GUTS
 
 SPECIES_SYCLANT @ ITEM_LIFE_ORB
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_COMPOUND_EYES
@@ -447,6 +326,7 @@ Ability: ABILITY_COMPOUND_EYES
 
 SPECIES_INFERNAPE @ ITEM_LIFE_ORB
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_BLAZE
@@ -457,6 +337,7 @@ Ability: ABILITY_BLAZE
 
 SPECIES_VITRIOL @ ITEM_LEFTOVERS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_TOX_AIR
@@ -465,66 +346,9 @@ Ability: ABILITY_TOX_AIR
 - MOVE_EARTHQUAKE
 - MOVE_PROTECT
 
-=== TRAINER_GRUNT_SEAFLOOR_CAVERN_4 ===
-Name: Contact B
-Class: Engineer FRLG
-Pic: Engineer FRLG
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-SPECIES_BEEDRILL_PATINA @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CORROSIVE_TOUCH
-- MOVE_CAUSTIC_RUSH
-- MOVE_U_TURN
-- MOVE_CORROSIVE_CLAW
-- MOVE_PROTECT
-
-SPECIES_SANDSLASH_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CORROSIVE_TOUCH
-- MOVE_CORROSIVE_CLAW
-- MOVE_EARTHQUAKE
-- MOVE_ROCK_SLIDE
-- MOVE_PROTECT
-
-SPECIES_SULFURMANDER @ ITEM_SITRUS_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CORROSIVE_TOUCH
-- MOVE_CORROSIVE_PUNCH
-- MOVE_FIRE_PUNCH
-- MOVE_PROTECT
-- MOVE_ROCK_SLIDE
-
-SPECIES_MUK_PATINA @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CORROSIVE_TOUCH
-- MOVE_CORROSIVE_PUNCH
-- MOVE_KNOCK_OFF
-- MOVE_PROTECT
-- MOVE_SHADOW_SNEAK
-
-=== TRAINER_GRUNT_RUSTURF_TUNNEL ===
-Name: Demo 02
-Class: Cooltrainer
-Pic: Cooltrainer F
-Gender: Female
-Music: Female
-Double Battle: Yes
-AI: Basic Trainer
-
 SPECIES_INCANDENT @ ITEM_LIFE_ORB
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_BURNING_BRIGHTLY
@@ -533,18 +357,9 @@ Ability: ABILITY_BURNING_BRIGHTLY
 - MOVE_ENERGY_BALL
 - MOVE_VOLT_SWITCH
 
-SPECIES_RETORTOX @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CURSED_BODY
-- MOVE_SHADOW_BALL
-- MOVE_CORROSIVE_JET
-- MOVE_WILL_O_WISP
-- MOVE_RECOVER
-
 SPECIES_VOLKRAKEN @ ITEM_CHOICE_SPECS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_ANALYTIC
@@ -555,6 +370,7 @@ Ability: ABILITY_ANALYTIC
 
 SPECIES_SCIZOR @ ITEM_CHOICE_BAND
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_TECHNICIAN
@@ -565,6 +381,7 @@ Ability: ABILITY_TECHNICIAN
 
 SPECIES_LUMINEON_PATINA @ ITEM_SITRUS_BERRY
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_BURNING_BRIGHTLY
@@ -575,6 +392,7 @@ Ability: ABILITY_BURNING_BRIGHTLY
 
 SPECIES_GARCHOMP @ ITEM_ROCKY_HELMET
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_ROUGH_SKIN
@@ -583,37 +401,9 @@ Ability: ABILITY_ROUGH_SKIN
 - MOVE_STEALTH_ROCK
 - MOVE_SWORDS_DANCE
 
-=== TRAINER_GRUNT_WEATHER_INST_1 ===
-Name: Field LabA
-Class: Scientist FRLG
-Pic: Scientist FRLG
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer / Force Setup First Turn
-
-SPECIES_FIDGIT @ ITEM_MENTAL_HERB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_PERSISTENT
-- MOVE_TRICK_ROOM
-- MOVE_EARTH_POWER
-- MOVE_PROTECT
-- MOVE_HELPING_HAND
-
-SPECIES_SHUCKLE_PATINA @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_STURDY
-- MOVE_CORRODE
-- MOVE_EROSION
-- MOVE_POWER_SPLIT
-- MOVE_PROTECT
-
 SPECIES_VATOXIC @ ITEM_LIFE_ORB
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_LEVITATE
@@ -622,27 +412,9 @@ Ability: ABILITY_LEVITATE
 - MOVE_PROTECT
 - MOVE_EARTH_POWER
 
-SPECIES_CAUSTOLA @ ITEM_SITRUS_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SOLID_ROCK
-- MOVE_POWER_GEM
-- MOVE_CORROSIVE_JET
-- MOVE_RECOVER
-- MOVE_PROTECT
-
-=== TRAINER_GRUNT_WEATHER_INST_2 ===
-Name: Field LabB
-Class: Scientist FRLG
-Pic: Scientist FRLG
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
 SPECIES_CHARMOTH @ ITEM_FOCUS_SASH
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_PERSISTENT
@@ -651,18 +423,9 @@ Ability: ABILITY_PERSISTENT
 - MOVE_BUG_BUZZ
 - MOVE_PROTECT
 
-SPECIES_SHUCKLE_PATINA @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_INSISTENT
-- MOVE_CORRODE
-- MOVE_POWER_SPLIT
-- MOVE_PROTECT
-- MOVE_EROSION
-
 SPECIES_KRILOWATT @ ITEM_LIFE_ORB
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_MAGIC_GUARD
@@ -673,6 +436,7 @@ Ability: ABILITY_MAGIC_GUARD
 
 SPECIES_ASTROLOTL @ ITEM_SITRUS_BERRY
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_REGENERATOR
@@ -681,37 +445,9 @@ Ability: ABILITY_REGENERATOR
 - MOVE_PROTECT
 - MOVE_WILL_O_WISP
 
-=== TRAINER_GRUNT_WEATHER_INST_3 ===
-Name: Optics A
-Class: Engineer FRLG
-Pic: Engineer FRLG
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-SPECIES_INCANDENT @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_THUNDER
-- MOVE_FIRE_BLAST
-- MOVE_PROTECT
-- MOVE_THUNDER_WAVE
-
-SPECIES_ASTROLOTL @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_FIRE_BLAST
-- MOVE_DRACO_METEOR
-- MOVE_PROTECT
-- MOVE_WILL_O_WISP
-
 SPECIES_WISPFUL @ ITEM_SITRUS_BERRY
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_BURNING_BRIGHTLY
@@ -722,6 +458,7 @@ Ability: ABILITY_BURNING_BRIGHTLY
 
 SPECIES_CYCLOHM @ ITEM_LEFTOVERS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_SHIELD_DUST
@@ -730,27 +467,9 @@ Ability: ABILITY_SHIELD_DUST
 - MOVE_SLACK_OFF
 - MOVE_PROTECT
 
-=== TRAINER_GRUNT_MUSEUM_1 ===
-Name: Optics B
-Class: Engineer FRLG
-Pic: Engineer FRLG
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-SPECIES_LUMINEON_PATINA @ ITEM_SITRUS_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_BLIZZARD
-- MOVE_SCALD
-- MOVE_PROTECT
-- MOVE_ICY_WIND
-
 SPECIES_CRUCIBELLE @ ITEM_LIFE_ORB
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_REGENERATOR
@@ -759,37 +478,9 @@ Ability: ABILITY_REGENERATOR
 - MOVE_PROTECT
 - MOVE_HEAD_SMASH
 
-SPECIES_INCANDENT @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_THUNDER
-- MOVE_FIRE_BLAST
-- MOVE_PROTECT
-- MOVE_THUNDER_WAVE
-
-SPECIES_SANDSLASH_PATINA @ ITEM_WIDE_LENS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CORROSIVE_TOUCH
-- MOVE_STONE_EDGE
-- MOVE_CORROSIVE_CLAW
-- MOVE_EARTHQUAKE
-- MOVE_PROTECT
-
-=== TRAINER_GRUNT_MUSEUM_2 ===
-Name: Mega Lab A
-Class: Scientist FRLG
-Pic: Scientist FRLG
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
 SPECIES_JOLTEON @ ITEM_EEVEEITE
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_VOLT_ABSORB
@@ -798,18 +489,9 @@ Ability: ABILITY_VOLT_ABSORB
 - MOVE_THUNDERBOLT
 - MOVE_VOLT_SWITCH
 
-SPECIES_LUMINEON_PATINA @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_STORM_DRAIN
-- MOVE_SCALD
-- MOVE_ICE_BEAM
-- MOVE_U_TURN
-- MOVE_PROTECT
-
 SPECIES_MALACONDA @ ITEM_SITRUS_BERRY
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_HARVEST
@@ -818,95 +500,9 @@ Ability: ABILITY_HARVEST
 - MOVE_SYNTHESIS
 - MOVE_PROTECT
 
-=== TRAINER_GRUNT_SPACE_CENTER_1 ===
-Name: Mega Lab B
-Class: Scientist FRLG
-Pic: Scientist FRLG
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_BEEDRILL_PATINA @ ITEM_BEEDRILLITE
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TECHNICIAN
-- MOVE_FELL_STINGER
-- MOVE_CAUSTIC_RUSH
-- MOVE_SILVER_WIND
-- MOVE_ELECTROWEB
-
-SPECIES_KRILOWATT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_MAGIC_GUARD
-- MOVE_THUNDERBOLT
-- MOVE_SURF
-- MOVE_ICE_BEAM
-- MOVE_PROTECT
-
-SPECIES_CHARMOTH @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_PERSISTENT
-- MOVE_BUG_BUZZ
-- MOVE_MOONBLAST
-- MOVE_TAILWIND
-- MOVE_PROTECT
-
-=== TRAINER_GRUNT_MT_PYRE_1 ===
-Name: Legend A
-Class: Scientist FRLG
-Pic: Scientist FRLG
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_VITRIOL @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TOX_AIR
-- MOVE_CORROSIVE_JET
-- MOVE_CAUSTIC_BEAM
-- MOVE_CORRODE
-- MOVE_RECOVER
-
-SPECIES_CORROSAUR @ ITEM_SITRUS_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_MULTISCALE
-- MOVE_DRAGON_PULSE
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_PROTECT
-
-SPECIES_ISOTORE @ ITEM_ROCKY_HELMET
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CLEAR_BODY
-- MOVE_POWER_GEM
-- MOVE_CORROSIVE_JET
-- MOVE_PROTECT
-- MOVE_REST
-
-=== TRAINER_GRUNT_MT_PYRE_2 ===
-Name: Legend B
-Class: Scientist FRLG
-Pic: Scientist FRLG
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
 SPECIES_SOLARCENY @ ITEM_LIFE_ORB
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_DARK_AURA
@@ -917,6 +513,7 @@ Ability: ABILITY_DARK_AURA
 
 SPECIES_CELEBI_PATINA @ ITEM_LEFTOVERS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_NATURAL_CURE
@@ -927,6 +524,7 @@ Ability: ABILITY_NATURAL_CURE
 
 SPECIES_HOUNDOOM_PATINA @ ITEM_SITRUS_BERRY
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_FLASH_FIRE
@@ -937,6 +535,7 @@ Ability: ABILITY_FLASH_FIRE
 
 SPECIES_ERODEON @ ITEM_FOCUS_SASH
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_ACIDIFY
@@ -945,37 +544,9 @@ Ability: ABILITY_ACIDIFY
 - MOVE_PROTECT
 - MOVE_QUICK_ATTACK
 
-=== TRAINER_GRUNT_MT_PYRE_3 ===
-Name: Demo 03
-Class: Beauty
-Pic: Beauty
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_BEEDRILL_PATINA @ ITEM_BEEDRILLITE
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TECHNICIAN
-- MOVE_FELL_STINGER
-- MOVE_CAUSTIC_RUSH
-- MOVE_SILVER_WIND
-- MOVE_ELECTROWEB
-
-SPECIES_ERODEON @ ITEM_CHOICE_SPECS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_ACIDIFY
-- MOVE_HYPER_VOICE
-- MOVE_SHADOW_BALL
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-
 SPECIES_SMOKOMODO @ ITEM_LIFE_ORB
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_TECHNICIAN
@@ -986,6 +557,7 @@ Ability: ABILITY_TECHNICIAN
 
 SPECIES_SNORLAX @ ITEM_LEFTOVERS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_THICK_FAT
@@ -994,37 +566,9 @@ Ability: ABILITY_THICK_FAT
 - MOVE_CURSE
 - MOVE_REST
 
-SPECIES_CORROSAUR @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_DRAGON_PULSE
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_RECOVER
-
-SPECIES_PICKLEVAT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SWIFT_SWIM
-- MOVE_HYDRO_PUMP
-- MOVE_CORROSIVE_JET
-- MOVE_ICE_BEAM
-- MOVE_RAIN_DANCE
-
-=== TRAINER_GRUNT_WEATHER_INST_4 ===
-Name: Demo 04
-Class: Expert
-Pic: Expert M
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
 SPECIES_VAPOREON @ ITEM_LEFTOVERS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_WATER_ABSORB
@@ -1033,18 +577,9 @@ Ability: ABILITY_WATER_ABSORB
 - MOVE_PROTECT
 - MOVE_ICE_BEAM
 
-SPECIES_CYCLOHM @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SHIELD_DUST
-- MOVE_THUNDERBOLT
-- MOVE_DRAGON_PULSE
-- MOVE_FLAMETHROWER
-- MOVE_SLACK_OFF
-
 SPECIES_MAMOSWINE @ ITEM_LIFE_ORB
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_THICK_FAT
@@ -1053,47 +588,9 @@ Ability: ABILITY_THICK_FAT
 - MOVE_ICE_SHARD
 - MOVE_KNOCK_OFF
 
-SPECIES_WISPFUL @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_FIRE_BLAST
-- MOVE_MOONBLAST
-- MOVE_WILL_O_WISP
-- MOVE_PROTECT
-
-SPECIES_INCANDENT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_THUNDER
-- MOVE_FIRE_BLAST
-- MOVE_ENERGY_BALL
-- MOVE_VOLT_SWITCH
-
-SPECIES_RETORTOX @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CURSED_BODY
-- MOVE_SHADOW_BALL
-- MOVE_CORROSIVE_JET
-- MOVE_WILL_O_WISP
-- MOVE_RECOVER
-
-=== TRAINER_GRUNT_AQUA_HIDEOUT_5 ===
-Name: Demo 05
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
 SPECIES_KERFLUFFLE @ ITEM_LIFE_ORB
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_NATURAL_CURE
@@ -1104,6 +601,7 @@ Ability: ABILITY_NATURAL_CURE
 
 SPECIES_ROTOM_WASH @ ITEM_LEFTOVERS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_LEVITATE
@@ -1112,126 +610,9 @@ Ability: ABILITY_LEVITATE
 - MOVE_WILL_O_WISP
 - MOVE_PAIN_SPLIT
 
-SPECIES_GASTRODON_PATINA @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_STORM_DRAIN
-- MOVE_EARTH_POWER
-- MOVE_CORROSIVE_JET
-- MOVE_RECOVER
-- MOVE_PROTECT
-
-SPECIES_KRILOWATT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_MAGIC_GUARD
-- MOVE_THUNDERBOLT
-- MOVE_SURF
-- MOVE_ICE_BEAM
-- MOVE_EARTH_POWER
-
-SPECIES_BEEDRILL_PATINA @ ITEM_BEEDRILLITE
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TECHNICIAN
-- MOVE_FELL_STINGER
-- MOVE_CAUSTIC_RUSH
-- MOVE_SILVER_WIND
-- MOVE_ELECTROWEB
-
-SPECIES_ERODEON @ ITEM_CHOICE_SPECS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_ACIDIFY
-- MOVE_HYPER_VOICE
-- MOVE_SHADOW_BALL
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-
-=== TRAINER_GRUNT_AQUA_HIDEOUT_6 ===
-Name: Demo 06
-Class: Gentleman
-Pic: Gentleman
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-SPECIES_CORROSTORM @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TOX_AIR
-- MOVE_AIR_SLASH
-- MOVE_CORROSIVE_JET
-- MOVE_ROOST
-- MOVE_PROTECT
-
-SPECIES_GASTRODON_PATINA @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_STORM_DRAIN
-- MOVE_EARTH_POWER
-- MOVE_CORROSIVE_JET
-- MOVE_RECOVER
-- MOVE_PROTECT
-
-SPECIES_LUMINEON_PATINA @ ITEM_SITRUS_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_BLIZZARD
-- MOVE_SCALD
-- MOVE_ICY_WIND
-- MOVE_PROTECT
-
-SPECIES_INCANDENT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_THUNDER
-- MOVE_FIRE_BLAST
-- MOVE_ENERGY_BALL
-- MOVE_PROTECT
-
-SPECIES_VATOXIC @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_LEVITATE
-- MOVE_FLASH_CANNON
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_PROTECT
-
-SPECIES_KRILOWATT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_MAGIC_GUARD
-- MOVE_THUNDERBOLT
-- MOVE_SURF
-- MOVE_ICE_BEAM
-- MOVE_PROTECT
-
-=== TRAINER_GRUNT_SPACE_CENTER_2 ===
-Name: Demo 07
-Class: Psychic
-Pic: Psychic M
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
 SPECIES_HYDREIGON @ ITEM_CHOICE_SCARF
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_LEVITATE
@@ -1242,6 +623,7 @@ Ability: ABILITY_LEVITATE
 
 SPECIES_REVENANKH @ ITEM_LEFTOVERS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_TRIAGE
@@ -1250,57 +632,9 @@ Ability: ABILITY_TRIAGE
 - MOVE_BULK_UP
 - MOVE_MOONLIGHT
 
-SPECIES_VATOXIC @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_LEVITATE
-- MOVE_FLASH_CANNON
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_DARK_PULSE
-
-SPECIES_ISOTORE @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CLEAR_BODY
-- MOVE_POWER_GEM
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_FLAMETHROWER
-
-SPECIES_KERFLUFFLE @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_NATURAL_CURE
-- MOVE_MOONBLAST
-- MOVE_CLOSE_COMBAT
-- MOVE_PARTING_SHOT
-- MOVE_AURA_SPHERE
-
-SPECIES_ROTOM_WASH @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_LEVITATE
-- MOVE_HYDRO_PUMP
-- MOVE_VOLT_SWITCH
-- MOVE_WILL_O_WISP
-- MOVE_PAIN_SPLIT
-
-=== TRAINER_GRUNT_MT_CHIMNEY_1 ===
-Name: Demo 08
-Class: Expert
-Pic: Expert F
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
-
 SPECIES_SUMFLAREA @ ITEM_HEAT_ROCK
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_DROUGHT
@@ -1309,28 +643,9 @@ Ability: ABILITY_DROUGHT
 - MOVE_EARTH_POWER
 - MOVE_GROWTH
 
-SPECIES_ASTROLOTL @ ITEM_HEAVY_DUTY_BOOTS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_FIRE_BLAST
-- MOVE_DRAGON_PULSE
-- MOVE_WILL_O_WISP
-- MOVE_SPIKES
-
-SPECIES_FARIGIRAF_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_COMPETITIVE
-- MOVE_PSYCHIC
-- MOVE_CORROSIVE_JET
-- MOVE_SHADOW_BALL
-- MOVE_NASTY_PLOT
-
 SPECIES_FERREON @ ITEM_LEFTOVERS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_CLEAR_BODY
@@ -1341,6 +656,7 @@ Ability: ABILITY_CLEAR_BODY
 
 SPECIES_TOMOHAWK @ ITEM_ROCKY_HELMET
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_INTIMIDATE
@@ -1351,6 +667,7 @@ Ability: ABILITY_INTIMIDATE
 
 SPECIES_SYLVEON @ ITEM_CHOICE_SPECS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_PIXILATE
@@ -1359,37 +676,9 @@ Ability: ABILITY_PIXILATE
 - MOVE_PSYSHOCK
 - MOVE_MYSTICAL_FIRE
 
-=== TRAINER_GRUNT_AQUA_HIDEOUT_7 ===
-Name: Demo 09
-Class: Cooltrainer
-Pic: Cooltrainer M
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_SOLARCENY @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_DARK_AURA
-- MOVE_DARK_PULSE
-- MOVE_THUNDERBOLT
-- MOVE_CRUNCH
-- MOVE_SNARL
-
-SPECIES_CRUCIBELLE @ ITEM_CRUCIBELLITE
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_STONE_EDGE
-- MOVE_GUNK_SHOT
-- MOVE_U_TURN
-- MOVE_WOOD_HAMMER
-
 SPECIES_PLASMANTA @ ITEM_ASSAULT_VEST
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_STORM_DRAIN
@@ -1398,67 +687,9 @@ Ability: ABILITY_STORM_DRAIN
 - MOVE_ENERGY_BALL
 - MOVE_VOLT_SWITCH
 
-SPECIES_HYDREIGON @ ITEM_CHOICE_SCARF
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_LEVITATE
-- MOVE_DRACO_METEOR
-- MOVE_DARK_PULSE
-- MOVE_FLAMETHROWER
-- MOVE_U_TURN
-
-SPECIES_REVENANKH @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TRIAGE
-- MOVE_DRAIN_PUNCH
-- MOVE_SHADOW_SNEAK
-- MOVE_BULK_UP
-- MOVE_MOONLIGHT
-
-SPECIES_VATOXIC @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_LEVITATE
-- MOVE_FLASH_CANNON
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_DARK_PULSE
-
-=== TRAINER_GRUNT_AQUA_HIDEOUT_8 ===
-Name: Demo 10
-Class: Cooltrainer
-Pic: Cooltrainer F
-Gender: Female
-Music: Female
-Double Battle: Yes
-AI: Basic Trainer
-
-SPECIES_CORROSTORM @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TOX_AIR
-- MOVE_AIR_SLASH
-- MOVE_CORROSIVE_JET
-- MOVE_ROOST
-- MOVE_TAILWIND
-
-SPECIES_HOUNDOOM_PATINA @ ITEM_HOUNDOOMINITE
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_FLASH_FIRE
-- MOVE_DARK_PULSE
-- MOVE_CORROSIVE_JET
-- MOVE_NASTY_PLOT
-- MOVE_HYPER_VOICE
-
 SPECIES_METAGROSS @ ITEM_ASSAULT_VEST
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_CLEAR_BODY
@@ -1467,47 +698,9 @@ Ability: ABILITY_CLEAR_BODY
 - MOVE_EARTHQUAKE
 - MOVE_BULLET_PUNCH
 
-SPECIES_SUMFLAREA @ ITEM_HEAT_ROCK
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_DROUGHT
-- MOVE_SOLAR_BEAM
-- MOVE_FIRE_BLAST
-- MOVE_EARTH_POWER
-- MOVE_GROWTH
-
-SPECIES_ASTROLOTL @ ITEM_HEAVY_DUTY_BOOTS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_FIRE_BLAST
-- MOVE_DRAGON_PULSE
-- MOVE_WILL_O_WISP
-- MOVE_SPIKES
-
-SPECIES_FARIGIRAF_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_COMPETITIVE
-- MOVE_PSYCHIC
-- MOVE_CORROSIVE_JET
-- MOVE_SHADOW_BALL
-- MOVE_NASTY_PLOT
-
-=== TRAINER_GRUNT_SEAFLOOR_CAVERN_5 ===
-Name: Demo 11
-Class: Beauty
-Pic: Beauty
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
-
 SPECIES_TOGECHYMIC @ ITEM_LEFTOVERS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_SERENE_GRACE
@@ -1518,6 +711,7 @@ Ability: ABILITY_SERENE_GRACE
 
 SPECIES_DRAKEON @ ITEM_LIFE_ORB
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_SHED_SKIN
@@ -1526,18 +720,9 @@ Ability: ABILITY_SHED_SKIN
 - MOVE_FLAMETHROWER
 - MOVE_EARTHQUAKE
 
-SPECIES_FIDGIT @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_PERSISTENT
-- MOVE_EARTH_POWER
-- MOVE_SLUDGE_BOMB
-- MOVE_STEALTH_ROCK
-- MOVE_TAILWIND
-
 SPECIES_EXCADRILL @ ITEM_FOCUS_SASH
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_MOLD_BREAKER
@@ -1546,37 +731,9 @@ Ability: ABILITY_MOLD_BREAKER
 - MOVE_RAPID_SPIN
 - MOVE_SWORDS_DANCE
 
-SPECIES_SOLARCENY @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_DARK_AURA
-- MOVE_DARK_PULSE
-- MOVE_THUNDERBOLT
-- MOVE_CRUNCH
-- MOVE_SNARL
-
-SPECIES_CRUCIBELLE @ ITEM_CRUCIBELLITE
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_STONE_EDGE
-- MOVE_GUNK_SHOT
-- MOVE_U_TURN
-- MOVE_WOOD_HAMMER
-
-=== TRAINER_GRUNT_UNUSED ===
-Name: Demo 12
-Class: Expert
-Pic: Expert M
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
 SPECIES_ACCUMULACID @ ITEM_ASSAULT_VEST
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_BATTERY
@@ -1587,6 +744,7 @@ Ability: ABILITY_BATTERY
 
 SPECIES_NECTURNA @ ITEM_LEFTOVERS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_FOREWARN
@@ -1597,6 +755,7 @@ Ability: ABILITY_FOREWARN
 
 SPECIES_TOGEKISS @ ITEM_LEFTOVERS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_SERENE_GRACE
@@ -1607,6 +766,7 @@ Ability: ABILITY_SERENE_GRACE
 
 SPECIES_SHOX @ ITEM_ASSAULT_VEST
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_ELECTROMORPHOSIS
@@ -1615,37 +775,9 @@ Ability: ABILITY_ELECTROMORPHOSIS
 - MOVE_VOLT_SWITCH
 - MOVE_SHADOW_BALL
 
-SPECIES_CORROSTORM @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TOX_AIR
-- MOVE_AIR_SLASH
-- MOVE_CORROSIVE_JET
-- MOVE_ROOST
-- MOVE_TAILWIND
-
-SPECIES_HOUNDOOM_PATINA @ ITEM_HOUNDOOMINITE
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_FLASH_FIRE
-- MOVE_DARK_PULSE
-- MOVE_CORROSIVE_JET
-- MOVE_NASTY_PLOT
-- MOVE_HYPER_VOICE
-
-=== TRAINER_GRUNT_MT_PYRE_4 ===
-Name: Demo 13
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
 SPECIES_SPECTREON @ ITEM_CHOICE_SPECS
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_INFILTRATOR
@@ -1654,18 +786,9 @@ Ability: ABILITY_INFILTRATOR
 - MOVE_PSYCHIC
 - MOVE_TRICK
 
-SPECIES_MALACONDA @ ITEM_SITRUS_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_HARVEST
-- MOVE_POWER_WHIP
-- MOVE_KNOCK_OFF
-- MOVE_SYNTHESIS
-- MOVE_U_TURN
-
 SPECIES_GYARADOS @ ITEM_LUM_BERRY
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_INTIMIDATE
@@ -1674,146 +797,9 @@ Ability: ABILITY_INTIMIDATE
 - MOVE_EARTHQUAKE
 - MOVE_DRAGON_DANCE
 
-SPECIES_STARMIE_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_PSYCHIC
-- MOVE_CORROSIVE_JET
-- MOVE_ICE_BEAM
-- MOVE_RECOVER
-
-SPECIES_TOGECHYMIC @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SERENE_GRACE
-- MOVE_MOONBLAST
-- MOVE_CORROSIVE_JET
-- MOVE_AIR_SLASH
-- MOVE_ROOST
-
-SPECIES_DRAKEON @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SHED_SKIN
-- MOVE_DRACO_METEOR
-- MOVE_DRAGON_CLAW
-- MOVE_FLAMETHROWER
-- MOVE_EARTHQUAKE
-
-=== TRAINER_GRUNT_JAGGED_PASS ===
-Name: Demo 14
-Class: Gentleman
-Pic: Gentleman
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_SYCLANT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_COMPOUND_EYES
-- MOVE_BLIZZARD
-- MOVE_BUG_BUZZ
-- MOVE_EARTH_POWER
-- MOVE_U_TURN
-
-SPECIES_INFERNAPE @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BLAZE
-- MOVE_CLOSE_COMBAT
-- MOVE_FLARE_BLITZ
-- MOVE_U_TURN
-- MOVE_MACH_PUNCH
-
-SPECIES_VITRIOL @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TOX_AIR
-- MOVE_CORROSIVE_CLAW
-- MOVE_CORROSIVE_JET
-- MOVE_EARTHQUAKE
-- MOVE_PROTECT
-
-SPECIES_CHARMOTH @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_MAGIC_BOUNCE
-- MOVE_BUG_BUZZ
-- MOVE_MOONBLAST
-- MOVE_QUIVER_DANCE
-- MOVE_ROOST
-
-SPECIES_ACCUMULACID @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BATTERY
-- MOVE_THUNDERBOLT
-- MOVE_CORROSIVE_JET
-- MOVE_VOLT_SWITCH
-- MOVE_FLASH_CANNON
-
-SPECIES_NECTURNA @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_FOREWARN
-- MOVE_POWER_WHIP
-- MOVE_SHADOW_CLAW
-- MOVE_WILL_O_WISP
-- MOVE_PROTECT
-
-=== TRAINER_GRUNT_MT_CHIMNEY_2 ===
-Name: Demo 15
-Class: Psychic
-Pic: Psychic M
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_SCIZOR @ ITEM_CHOICE_BAND
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TECHNICIAN
-- MOVE_BULLET_PUNCH
-- MOVE_U_TURN
-- MOVE_CLOSE_COMBAT
-- MOVE_KNOCK_OFF
-
-SPECIES_LUMINEON_PATINA @ ITEM_SITRUS_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_BLIZZARD
-- MOVE_SCALD
-- MOVE_ICY_WIND
-- MOVE_PROTECT
-
-SPECIES_GARCHOMP @ ITEM_ROCKY_HELMET
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_ROUGH_SKIN
-- MOVE_EARTHQUAKE
-- MOVE_DRAGON_CLAW
-- MOVE_STEALTH_ROCK
-- MOVE_SWORDS_DANCE
-
 SPECIES_SNEASLER_PATINA @ ITEM_LIFE_ORB
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_TOUGH_CLAWS
@@ -1821,1556 +807,10 @@ Ability: ABILITY_TOUGH_CLAWS
 - MOVE_CORROSIVE_CLAW
 - MOVE_KNOCK_OFF
 - MOVE_SWORDS_DANCE
-
-SPECIES_SPECTREON @ ITEM_CHOICE_SPECS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_INFILTRATOR
-- MOVE_SHADOW_BALL
-- MOVE_DARK_PULSE
-- MOVE_PSYCHIC
-- MOVE_TRICK
-
-SPECIES_MALACONDA @ ITEM_SITRUS_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_HARVEST
-- MOVE_POWER_WHIP
-- MOVE_KNOCK_OFF
-- MOVE_SYNTHESIS
-- MOVE_U_TURN
-
-=== TRAINER_GRUNT_SPACE_CENTER_3 ===
-Name: Demo 16
-Class: Expert
-Pic: Expert F
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_SNORLAX @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_THICK_FAT
-- MOVE_BODY_SLAM
-- MOVE_CRUNCH
-- MOVE_CURSE
-- MOVE_REST
-
-SPECIES_CORROSAUR @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_DRAGON_PULSE
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_RECOVER
-
-SPECIES_PICKLEVAT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SWIFT_SWIM
-- MOVE_HYDRO_PUMP
-- MOVE_CORROSIVE_JET
-- MOVE_ICE_BEAM
-- MOVE_RAIN_DANCE
-
-SPECIES_CHAMPEON @ ITEM_FLAME_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_GUTS
-- MOVE_CLOSE_COMBAT
-- MOVE_FACADE
-- MOVE_KNOCK_OFF
-- MOVE_MACH_PUNCH
-
-SPECIES_SYCLANT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_COMPOUND_EYES
-- MOVE_BLIZZARD
-- MOVE_BUG_BUZZ
-- MOVE_EARTH_POWER
-- MOVE_U_TURN
-
-SPECIES_INFERNAPE @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BLAZE
-- MOVE_CLOSE_COMBAT
-- MOVE_FLARE_BLITZ
-- MOVE_U_TURN
-- MOVE_MACH_PUNCH
-
-=== TRAINER_GRUNT_SPACE_CENTER_4 ===
-Name: Demo 17
-Class: Cooltrainer
-Pic: Cooltrainer M
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-SPECIES_WISPFUL @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_FIRE_BLAST
-- MOVE_MOONBLAST
-- MOVE_WILL_O_WISP
-- MOVE_PROTECT
-
-SPECIES_INCANDENT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_THUNDER
-- MOVE_FIRE_BLAST
-- MOVE_ENERGY_BALL
-- MOVE_VOLT_SWITCH
-
-SPECIES_RETORTOX @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CURSED_BODY
-- MOVE_SHADOW_BALL
-- MOVE_CORROSIVE_JET
-- MOVE_WILL_O_WISP
-- MOVE_RECOVER
-
-SPECIES_VOLKRAKEN @ ITEM_CHOICE_SPECS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_ANALYTIC
-- MOVE_HYDRO_PUMP
-- MOVE_FIRE_BLAST
-- MOVE_POWER_GEM
-- MOVE_U_TURN
-
-SPECIES_SCIZOR @ ITEM_CHOICE_BAND
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TECHNICIAN
-- MOVE_BULLET_PUNCH
-- MOVE_U_TURN
-- MOVE_CLOSE_COMBAT
-- MOVE_KNOCK_OFF
-
-SPECIES_LUMINEON_PATINA @ ITEM_SITRUS_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_BLIZZARD
-- MOVE_SCALD
-- MOVE_ICY_WIND
-- MOVE_PROTECT
-
-=== TRAINER_GRUNT_SPACE_CENTER_5 ===
-Name: Demo 18
-Class: Cooltrainer
-Pic: Cooltrainer F
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_KRILOWATT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_MAGIC_GUARD
-- MOVE_THUNDERBOLT
-- MOVE_SURF
-- MOVE_ICE_BEAM
-- MOVE_EARTH_POWER
-
-SPECIES_BEEDRILL_PATINA @ ITEM_BEEDRILLITE
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TECHNICIAN
-- MOVE_FELL_STINGER
-- MOVE_CAUSTIC_RUSH
-- MOVE_SILVER_WIND
-- MOVE_ELECTROWEB
-
-SPECIES_ERODEON @ ITEM_CHOICE_SPECS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_ACIDIFY
-- MOVE_HYPER_VOICE
-- MOVE_SHADOW_BALL
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-
-SPECIES_SMOKOMODO @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TECHNICIAN
-- MOVE_FIRE_PUNCH
-- MOVE_EARTHQUAKE
-- MOVE_MACH_PUNCH
-- MOVE_SWORDS_DANCE
-
-SPECIES_SNORLAX @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_THICK_FAT
-- MOVE_BODY_SLAM
-- MOVE_CRUNCH
-- MOVE_CURSE
-- MOVE_REST
-
-SPECIES_CORROSAUR @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_DRAGON_PULSE
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_RECOVER
-
-=== TRAINER_GRUNT_SPACE_CENTER_6 ===
-Name: Demo 19
-Class: Beauty
-Pic: Beauty
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_HEATMOR_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CONTRARY
-- MOVE_OVERHEAT
-- MOVE_CAUSTIC_BEAM
-- MOVE_GIGA_DRAIN
-- MOVE_FOCUS_BLAST
-
-SPECIES_VAPOREON @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_WATER_ABSORB
-- MOVE_SCALD
-- MOVE_WISH
-- MOVE_PROTECT
-- MOVE_ICE_BEAM
-
-SPECIES_CYCLOHM @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SHIELD_DUST
-- MOVE_THUNDERBOLT
-- MOVE_DRAGON_PULSE
-- MOVE_FLAMETHROWER
-- MOVE_SLACK_OFF
-
-SPECIES_MAMOSWINE @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_THICK_FAT
-- MOVE_EARTHQUAKE
-- MOVE_ICICLE_CRASH
-- MOVE_ICE_SHARD
-- MOVE_KNOCK_OFF
-
-SPECIES_WISPFUL @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_FIRE_BLAST
-- MOVE_MOONBLAST
-- MOVE_WILL_O_WISP
-- MOVE_PROTECT
-
-SPECIES_INCANDENT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_THUNDER
-- MOVE_FIRE_BLAST
-- MOVE_ENERGY_BALL
-- MOVE_VOLT_SWITCH
-
-=== TRAINER_GRUNT_SPACE_CENTER_7 ===
-Name: Demo 20
-Class: Expert
-Pic: Expert M
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_ISOTORE @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CLEAR_BODY
-- MOVE_POWER_GEM
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_FLAMETHROWER
-
-SPECIES_KERFLUFFLE @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_NATURAL_CURE
-- MOVE_MOONBLAST
-- MOVE_CLOSE_COMBAT
-- MOVE_PARTING_SHOT
-- MOVE_AURA_SPHERE
-
-SPECIES_ROTOM_WASH @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_LEVITATE
-- MOVE_HYDRO_PUMP
-- MOVE_VOLT_SWITCH
-- MOVE_WILL_O_WISP
-- MOVE_PAIN_SPLIT
-
-SPECIES_GASTRODON_PATINA @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_STORM_DRAIN
-- MOVE_EARTH_POWER
-- MOVE_CORROSIVE_JET
-- MOVE_RECOVER
-- MOVE_PROTECT
-
-SPECIES_KRILOWATT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_MAGIC_GUARD
-- MOVE_THUNDERBOLT
-- MOVE_SURF
-- MOVE_ICE_BEAM
-- MOVE_EARTH_POWER
-
-SPECIES_BEEDRILL_PATINA @ ITEM_BEEDRILLITE
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TECHNICIAN
-- MOVE_FELL_STINGER
-- MOVE_CAUSTIC_RUSH
-- MOVE_SILVER_WIND
-- MOVE_ELECTROWEB
-
-=== TRAINER_GRUNT_WEATHER_INST_5 ===
-Name: Demo 21
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-SPECIES_FERREON @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CLEAR_BODY
-- MOVE_IRON_HEAD
-- MOVE_BODY_PRESS
-- MOVE_STEALTH_ROCK
-- MOVE_PROTECT
-
-SPECIES_TOMOHAWK @ ITEM_ROCKY_HELMET
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_INTIMIDATE
-- MOVE_HURRICANE
-- MOVE_AURA_SPHERE
-- MOVE_ROOST
-- MOVE_STEALTH_ROCK
-
-SPECIES_SYLVEON @ ITEM_CHOICE_SPECS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_PIXILATE
-- MOVE_HYPER_VOICE
-- MOVE_SHADOW_BALL
-- MOVE_PSYSHOCK
-- MOVE_MYSTICAL_FIRE
-
-SPECIES_CELEBI_PATINA @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_NATURAL_CURE
-- MOVE_GIGA_DRAIN
-- MOVE_CORROSIVE_JET
-- MOVE_RECOVER
-- MOVE_U_TURN
-
-SPECIES_HEATMOR_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CONTRARY
-- MOVE_OVERHEAT
-- MOVE_CAUSTIC_BEAM
-- MOVE_GIGA_DRAIN
-- MOVE_FOCUS_BLAST
-
-SPECIES_VAPOREON @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_WATER_ABSORB
-- MOVE_SCALD
-- MOVE_WISH
-- MOVE_PROTECT
-- MOVE_ICE_BEAM
-
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_1 ===
-Name: Demo 22
-Class: Gentleman
-Pic: Gentleman
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_PLASMANTA @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_STORM_DRAIN
-- MOVE_THUNDERBOLT
-- MOVE_SLUDGE_BOMB
-- MOVE_ENERGY_BALL
-- MOVE_VOLT_SWITCH
-
-SPECIES_HYDREIGON @ ITEM_CHOICE_SCARF
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_LEVITATE
-- MOVE_DRACO_METEOR
-- MOVE_DARK_PULSE
-- MOVE_FLAMETHROWER
-- MOVE_U_TURN
-
-SPECIES_REVENANKH @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TRIAGE
-- MOVE_DRAIN_PUNCH
-- MOVE_SHADOW_SNEAK
-- MOVE_BULK_UP
-- MOVE_MOONLIGHT
-
-SPECIES_VATOXIC @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_LEVITATE
-- MOVE_FLASH_CANNON
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_DARK_PULSE
-
-SPECIES_ISOTORE @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CLEAR_BODY
-- MOVE_POWER_GEM
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_FLAMETHROWER
-
-SPECIES_KERFLUFFLE @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_NATURAL_CURE
-- MOVE_MOONBLAST
-- MOVE_CLOSE_COMBAT
-- MOVE_PARTING_SHOT
-- MOVE_AURA_SPHERE
-
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_2 ===
-Name: Demo 23
-Class: Psychic
-Pic: Psychic M
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_METAGROSS @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CLEAR_BODY
-- MOVE_METEOR_MASH
-- MOVE_ZEN_HEADBUTT
-- MOVE_EARTHQUAKE
-- MOVE_BULLET_PUNCH
-
-SPECIES_SUMFLAREA @ ITEM_HEAT_ROCK
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_DROUGHT
-- MOVE_SOLAR_BEAM
-- MOVE_FIRE_BLAST
-- MOVE_EARTH_POWER
-- MOVE_GROWTH
-
-SPECIES_ASTROLOTL @ ITEM_HEAVY_DUTY_BOOTS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_FIRE_BLAST
-- MOVE_DRAGON_PULSE
-- MOVE_WILL_O_WISP
-- MOVE_SPIKES
-
-SPECIES_FARIGIRAF_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_COMPETITIVE
-- MOVE_PSYCHIC
-- MOVE_CORROSIVE_JET
-- MOVE_SHADOW_BALL
-- MOVE_NASTY_PLOT
-
-SPECIES_FERREON @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CLEAR_BODY
-- MOVE_IRON_HEAD
-- MOVE_BODY_PRESS
-- MOVE_STEALTH_ROCK
-- MOVE_PROTECT
-
-SPECIES_TOMOHAWK @ ITEM_ROCKY_HELMET
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_INTIMIDATE
-- MOVE_HURRICANE
-- MOVE_AURA_SPHERE
-- MOVE_ROOST
-- MOVE_STEALTH_ROCK
-
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_3 ===
-Name: Demo 24
-Class: Expert
-Pic: Expert F
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_EXCADRILL @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_MOLD_BREAKER
-- MOVE_EARTHQUAKE
-- MOVE_IRON_HEAD
-- MOVE_RAPID_SPIN
-- MOVE_SWORDS_DANCE
-
-SPECIES_SOLARCENY @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_DARK_AURA
-- MOVE_DARK_PULSE
-- MOVE_THUNDERBOLT
-- MOVE_CRUNCH
-- MOVE_SNARL
-
-SPECIES_CRUCIBELLE @ ITEM_CRUCIBELLITE
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_STONE_EDGE
-- MOVE_GUNK_SHOT
-- MOVE_U_TURN
-- MOVE_WOOD_HAMMER
-
-SPECIES_PLASMANTA @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_STORM_DRAIN
-- MOVE_THUNDERBOLT
-- MOVE_SLUDGE_BOMB
-- MOVE_ENERGY_BALL
-- MOVE_VOLT_SWITCH
-
-SPECIES_HYDREIGON @ ITEM_CHOICE_SCARF
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_LEVITATE
-- MOVE_DRACO_METEOR
-- MOVE_DARK_PULSE
-- MOVE_FLAMETHROWER
-- MOVE_U_TURN
-
-SPECIES_REVENANKH @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TRIAGE
-- MOVE_DRAIN_PUNCH
-- MOVE_SHADOW_SNEAK
-- MOVE_BULK_UP
-- MOVE_MOONLIGHT
-
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_4 ===
-Name: Demo 25
-Class: Cooltrainer
-Pic: Cooltrainer M
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-SPECIES_SUMFLAREA @ ITEM_HEAT_ROCK
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_DROUGHT
-- MOVE_SOLAR_BEAM
-- MOVE_FIRE_BLAST
-- MOVE_EARTH_POWER
-- MOVE_PROTECT
-
-SPECIES_MALACONDA @ ITEM_SITRUS_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_HARVEST
-- MOVE_POWER_WHIP
-- MOVE_KNOCK_OFF
-- MOVE_SYNTHESIS
-- MOVE_PROTECT
-
-SPECIES_WISPFUL @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_FIRE_BLAST
-- MOVE_MOONBLAST
-- MOVE_WILL_O_WISP
-- MOVE_PROTECT
-
-SPECIES_ASTROLOTL @ ITEM_HEAVY_DUTY_BOOTS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_FIRE_BLAST
-- MOVE_DRAGON_PULSE
-- MOVE_WILL_O_WISP
-- MOVE_PROTECT
-
-SPECIES_TOMOHAWK @ ITEM_ROCKY_HELMET
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_INTIMIDATE
-- MOVE_HURRICANE
-- MOVE_AURA_SPHERE
-- MOVE_ROOST
-- MOVE_PROTECT
-
-SPECIES_FIDGIT @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_PERSISTENT
-- MOVE_EARTH_POWER
-- MOVE_SLUDGE_BOMB
-- MOVE_STEALTH_ROCK
-- MOVE_PROTECT
-
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_5 ===
-Name: Demo 26
-Class: Cooltrainer
-Pic: Cooltrainer F
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_STARMIE_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_PSYCHIC
-- MOVE_CORROSIVE_JET
-- MOVE_ICE_BEAM
-- MOVE_RECOVER
-
-SPECIES_TOGECHYMIC @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SERENE_GRACE
-- MOVE_MOONBLAST
-- MOVE_CORROSIVE_JET
-- MOVE_AIR_SLASH
-- MOVE_ROOST
-
-SPECIES_DRAKEON @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SHED_SKIN
-- MOVE_DRACO_METEOR
-- MOVE_DRAGON_CLAW
-- MOVE_FLAMETHROWER
-- MOVE_EARTHQUAKE
-
-SPECIES_FIDGIT @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_PERSISTENT
-- MOVE_EARTH_POWER
-- MOVE_SLUDGE_BOMB
-- MOVE_STEALTH_ROCK
-- MOVE_TAILWIND
-
-SPECIES_EXCADRILL @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_MOLD_BREAKER
-- MOVE_EARTHQUAKE
-- MOVE_IRON_HEAD
-- MOVE_RAPID_SPIN
-- MOVE_SWORDS_DANCE
-
-SPECIES_SOLARCENY @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_DARK_AURA
-- MOVE_DARK_PULSE
-- MOVE_THUNDERBOLT
-- MOVE_CRUNCH
-- MOVE_SNARL
-
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_6 ===
-Name: Demo 27
-Class: Beauty
-Pic: Beauty
-Gender: Female
-Music: Female
-Double Battle: Yes
-AI: Basic Trainer
-
-SPECIES_CHARMOTH @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_MAGIC_BOUNCE
-- MOVE_BUG_BUZZ
-- MOVE_MOONBLAST
-- MOVE_QUIVER_DANCE
-- MOVE_ROOST
-
-SPECIES_ACCUMULACID @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BATTERY
-- MOVE_THUNDERBOLT
-- MOVE_CORROSIVE_JET
-- MOVE_VOLT_SWITCH
-- MOVE_FLASH_CANNON
-
-SPECIES_NECTURNA @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_FOREWARN
-- MOVE_POWER_WHIP
-- MOVE_SHADOW_CLAW
-- MOVE_WILL_O_WISP
-- MOVE_PROTECT
-
-SPECIES_TOGEKISS @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SERENE_GRACE
-- MOVE_AIR_SLASH
-- MOVE_THUNDER_WAVE
-- MOVE_ROOST
-- MOVE_AURA_SPHERE
-
-SPECIES_SHOX @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_ELECTROMORPHOSIS
-- MOVE_THUNDERBOLT
-- MOVE_HYPER_VOICE
-- MOVE_VOLT_SWITCH
-- MOVE_SHADOW_BALL
-
-SPECIES_CORROSTORM @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TOX_AIR
-- MOVE_AIR_SLASH
-- MOVE_CORROSIVE_JET
-- MOVE_ROOST
-- MOVE_TAILWIND
-
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_7 ===
-Name: Demo 28
-Class: Expert
-Pic: Expert M
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_SNEASLER_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TOUGH_CLAWS
-- MOVE_CLOSE_COMBAT
-- MOVE_CORROSIVE_CLAW
-- MOVE_KNOCK_OFF
-- MOVE_SWORDS_DANCE
-
-SPECIES_SPECTREON @ ITEM_CHOICE_SPECS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_INFILTRATOR
-- MOVE_SHADOW_BALL
-- MOVE_DARK_PULSE
-- MOVE_PSYCHIC
-- MOVE_TRICK
-
-SPECIES_MALACONDA @ ITEM_SITRUS_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_HARVEST
-- MOVE_POWER_WHIP
-- MOVE_KNOCK_OFF
-- MOVE_SYNTHESIS
-- MOVE_U_TURN
-
-SPECIES_GYARADOS @ ITEM_LUM_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_INTIMIDATE
-- MOVE_WATERFALL
-- MOVE_CRUNCH
-- MOVE_EARTHQUAKE
-- MOVE_DRAGON_DANCE
-
-SPECIES_STARMIE_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_PSYCHIC
-- MOVE_CORROSIVE_JET
-- MOVE_ICE_BEAM
-- MOVE_RECOVER
-
-SPECIES_TOGECHYMIC @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SERENE_GRACE
-- MOVE_MOONBLAST
-- MOVE_CORROSIVE_JET
-- MOVE_AIR_SLASH
-- MOVE_ROOST
-
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_8 ===
-Name: Demo 29
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_CHAMPEON @ ITEM_FLAME_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_GUTS
-- MOVE_CLOSE_COMBAT
-- MOVE_FACADE
-- MOVE_KNOCK_OFF
-- MOVE_MACH_PUNCH
-
-SPECIES_SYCLANT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_COMPOUND_EYES
-- MOVE_BLIZZARD
-- MOVE_BUG_BUZZ
-- MOVE_EARTH_POWER
-- MOVE_U_TURN
-
-SPECIES_INFERNAPE @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BLAZE
-- MOVE_CLOSE_COMBAT
-- MOVE_FLARE_BLITZ
-- MOVE_U_TURN
-- MOVE_MACH_PUNCH
-
-SPECIES_VITRIOL @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TOX_AIR
-- MOVE_CORROSIVE_CLAW
-- MOVE_CORROSIVE_JET
-- MOVE_EARTHQUAKE
-- MOVE_PROTECT
-
-SPECIES_CHARMOTH @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_MAGIC_BOUNCE
-- MOVE_BUG_BUZZ
-- MOVE_MOONBLAST
-- MOVE_QUIVER_DANCE
-- MOVE_ROOST
-
-SPECIES_ACCUMULACID @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BATTERY
-- MOVE_THUNDERBOLT
-- MOVE_CORROSIVE_JET
-- MOVE_VOLT_SWITCH
-- MOVE_FLASH_CANNON
-
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_9 ===
-Name: Demo 30
-Class: Gentleman
-Pic: Gentleman
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_VOLKRAKEN @ ITEM_CHOICE_SPECS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_ANALYTIC
-- MOVE_HYDRO_PUMP
-- MOVE_FIRE_BLAST
-- MOVE_POWER_GEM
-- MOVE_U_TURN
-
-SPECIES_SCIZOR @ ITEM_CHOICE_BAND
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TECHNICIAN
-- MOVE_BULLET_PUNCH
-- MOVE_U_TURN
-- MOVE_CLOSE_COMBAT
-- MOVE_KNOCK_OFF
-
-SPECIES_LUMINEON_PATINA @ ITEM_SITRUS_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_BLIZZARD
-- MOVE_SCALD
-- MOVE_ICY_WIND
-- MOVE_PROTECT
-
-SPECIES_GARCHOMP @ ITEM_ROCKY_HELMET
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_ROUGH_SKIN
-- MOVE_EARTHQUAKE
-- MOVE_DRAGON_CLAW
-- MOVE_STEALTH_ROCK
-- MOVE_SWORDS_DANCE
-
-SPECIES_SNEASLER_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TOUGH_CLAWS
-- MOVE_CLOSE_COMBAT
-- MOVE_CORROSIVE_CLAW
-- MOVE_KNOCK_OFF
-- MOVE_SWORDS_DANCE
-
-SPECIES_SPECTREON @ ITEM_CHOICE_SPECS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_INFILTRATOR
-- MOVE_SHADOW_BALL
-- MOVE_DARK_PULSE
-- MOVE_PSYCHIC
-- MOVE_TRICK
-
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_10 ===
-Name: Demo 31
-Class: Psychic
-Pic: Psychic M
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_SMOKOMODO @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TECHNICIAN
-- MOVE_FIRE_PUNCH
-- MOVE_EARTHQUAKE
-- MOVE_MACH_PUNCH
-- MOVE_SWORDS_DANCE
-
-SPECIES_SNORLAX @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_THICK_FAT
-- MOVE_BODY_SLAM
-- MOVE_CRUNCH
-- MOVE_CURSE
-- MOVE_REST
-
-SPECIES_CORROSAUR @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_DRAGON_PULSE
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_RECOVER
-
-SPECIES_PICKLEVAT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SWIFT_SWIM
-- MOVE_HYDRO_PUMP
-- MOVE_CORROSIVE_JET
-- MOVE_ICE_BEAM
-- MOVE_RAIN_DANCE
-
-SPECIES_CHAMPEON @ ITEM_FLAME_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_GUTS
-- MOVE_CLOSE_COMBAT
-- MOVE_FACADE
-- MOVE_KNOCK_OFF
-- MOVE_MACH_PUNCH
-
-SPECIES_SYCLANT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_COMPOUND_EYES
-- MOVE_BLIZZARD
-- MOVE_BUG_BUZZ
-- MOVE_EARTH_POWER
-- MOVE_U_TURN
-
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_11 ===
-Name: Demo 32
-Class: Expert
-Pic: Expert F
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_MAMOSWINE @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_THICK_FAT
-- MOVE_EARTHQUAKE
-- MOVE_ICICLE_CRASH
-- MOVE_ICE_SHARD
-- MOVE_KNOCK_OFF
-
-SPECIES_WISPFUL @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_FIRE_BLAST
-- MOVE_MOONBLAST
-- MOVE_WILL_O_WISP
-- MOVE_PROTECT
-
-SPECIES_INCANDENT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_THUNDER
-- MOVE_FIRE_BLAST
-- MOVE_ENERGY_BALL
-- MOVE_VOLT_SWITCH
-
-SPECIES_RETORTOX @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CURSED_BODY
-- MOVE_SHADOW_BALL
-- MOVE_CORROSIVE_JET
-- MOVE_WILL_O_WISP
-- MOVE_RECOVER
-
-SPECIES_VOLKRAKEN @ ITEM_CHOICE_SPECS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_ANALYTIC
-- MOVE_HYDRO_PUMP
-- MOVE_FIRE_BLAST
-- MOVE_POWER_GEM
-- MOVE_U_TURN
-
-SPECIES_SCIZOR @ ITEM_CHOICE_BAND
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TECHNICIAN
-- MOVE_BULLET_PUNCH
-- MOVE_U_TURN
-- MOVE_CLOSE_COMBAT
-- MOVE_KNOCK_OFF
-
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_12 ===
-Name: Demo 33
-Class: Cooltrainer
-Pic: Cooltrainer M
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-SPECIES_GASTRODON_PATINA @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_STORM_DRAIN
-- MOVE_EARTH_POWER
-- MOVE_CORROSIVE_JET
-- MOVE_RECOVER
-- MOVE_PROTECT
-
-SPECIES_KRILOWATT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_MAGIC_GUARD
-- MOVE_THUNDERBOLT
-- MOVE_SURF
-- MOVE_ICE_BEAM
-- MOVE_EARTH_POWER
-
-SPECIES_BEEDRILL_PATINA @ ITEM_BEEDRILLITE
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TECHNICIAN
-- MOVE_FELL_STINGER
-- MOVE_CAUSTIC_RUSH
-- MOVE_SILVER_WIND
-- MOVE_ELECTROWEB
-
-SPECIES_ERODEON @ ITEM_CHOICE_SPECS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_ACIDIFY
-- MOVE_HYPER_VOICE
-- MOVE_SHADOW_BALL
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-
-SPECIES_SMOKOMODO @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TECHNICIAN
-- MOVE_FIRE_PUNCH
-- MOVE_EARTHQUAKE
-- MOVE_MACH_PUNCH
-- MOVE_SWORDS_DANCE
-
-SPECIES_SNORLAX @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_THICK_FAT
-- MOVE_BODY_SLAM
-- MOVE_CRUNCH
-- MOVE_CURSE
-- MOVE_REST
-
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_13 ===
-Name: Demo 34
-Class: Cooltrainer
-Pic: Cooltrainer F
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_CELEBI_PATINA @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_NATURAL_CURE
-- MOVE_GIGA_DRAIN
-- MOVE_CORROSIVE_JET
-- MOVE_RECOVER
-- MOVE_U_TURN
-
-SPECIES_HEATMOR_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CONTRARY
-- MOVE_OVERHEAT
-- MOVE_CAUSTIC_BEAM
-- MOVE_GIGA_DRAIN
-- MOVE_FOCUS_BLAST
-
-SPECIES_VAPOREON @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_WATER_ABSORB
-- MOVE_SCALD
-- MOVE_WISH
-- MOVE_PROTECT
-- MOVE_ICE_BEAM
-
-SPECIES_CYCLOHM @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SHIELD_DUST
-- MOVE_THUNDERBOLT
-- MOVE_DRAGON_PULSE
-- MOVE_FLAMETHROWER
-- MOVE_SLACK_OFF
-
-SPECIES_MAMOSWINE @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_THICK_FAT
-- MOVE_EARTHQUAKE
-- MOVE_ICICLE_CRASH
-- MOVE_ICE_SHARD
-- MOVE_KNOCK_OFF
-
-SPECIES_WISPFUL @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_FIRE_BLAST
-- MOVE_MOONBLAST
-- MOVE_WILL_O_WISP
-- MOVE_PROTECT
-
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_14 ===
-Name: Demo 35
-Class: Beauty
-Pic: Beauty
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_VATOXIC @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_LEVITATE
-- MOVE_FLASH_CANNON
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_DARK_PULSE
-
-SPECIES_ISOTORE @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CLEAR_BODY
-- MOVE_POWER_GEM
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_FLAMETHROWER
-
-SPECIES_KERFLUFFLE @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_NATURAL_CURE
-- MOVE_MOONBLAST
-- MOVE_CLOSE_COMBAT
-- MOVE_PARTING_SHOT
-- MOVE_AURA_SPHERE
-
-SPECIES_ROTOM_WASH @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_LEVITATE
-- MOVE_HYDRO_PUMP
-- MOVE_VOLT_SWITCH
-- MOVE_WILL_O_WISP
-- MOVE_PAIN_SPLIT
-
-SPECIES_GASTRODON_PATINA @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_STORM_DRAIN
-- MOVE_EARTH_POWER
-- MOVE_CORROSIVE_JET
-- MOVE_RECOVER
-- MOVE_PROTECT
-
-SPECIES_KRILOWATT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_MAGIC_GUARD
-- MOVE_THUNDERBOLT
-- MOVE_SURF
-- MOVE_ICE_BEAM
-- MOVE_EARTH_POWER
-
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_15 ===
-Name: Demo 36
-Class: Expert
-Pic: Expert M
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_FARIGIRAF_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_COMPETITIVE
-- MOVE_PSYCHIC
-- MOVE_CORROSIVE_JET
-- MOVE_SHADOW_BALL
-- MOVE_NASTY_PLOT
-
-SPECIES_FERREON @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CLEAR_BODY
-- MOVE_IRON_HEAD
-- MOVE_BODY_PRESS
-- MOVE_STEALTH_ROCK
-- MOVE_PROTECT
-
-SPECIES_TOMOHAWK @ ITEM_ROCKY_HELMET
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_INTIMIDATE
-- MOVE_HURRICANE
-- MOVE_AURA_SPHERE
-- MOVE_ROOST
-- MOVE_STEALTH_ROCK
-
-SPECIES_SYLVEON @ ITEM_CHOICE_SPECS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_PIXILATE
-- MOVE_HYPER_VOICE
-- MOVE_SHADOW_BALL
-- MOVE_PSYSHOCK
-- MOVE_MYSTICAL_FIRE
-
-SPECIES_CELEBI_PATINA @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_NATURAL_CURE
-- MOVE_GIGA_DRAIN
-- MOVE_CORROSIVE_JET
-- MOVE_RECOVER
-- MOVE_U_TURN
-
-SPECIES_HEATMOR_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CONTRARY
-- MOVE_OVERHEAT
-- MOVE_CAUSTIC_BEAM
-- MOVE_GIGA_DRAIN
-- MOVE_FOCUS_BLAST
-
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_16 ===
-Name: Demo 37
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_JOLTEON @ ITEM_EEVEEITE
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_VOLT_ABSORB
-- MOVE_THUNDER_FANG
-- MOVE_DOUBLE_EDGE
-- MOVE_THUNDERBOLT
-- MOVE_VOLT_SWITCH
-
-SPECIES_PLASMANTA @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_STORM_DRAIN
-- MOVE_THUNDERBOLT
-- MOVE_SLUDGE_BOMB
-- MOVE_ENERGY_BALL
-- MOVE_VOLT_SWITCH
-
-SPECIES_HYDREIGON @ ITEM_CHOICE_SCARF
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_LEVITATE
-- MOVE_DRACO_METEOR
-- MOVE_DARK_PULSE
-- MOVE_FLAMETHROWER
-- MOVE_U_TURN
-
-SPECIES_REVENANKH @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TRIAGE
-- MOVE_DRAIN_PUNCH
-- MOVE_SHADOW_SNEAK
-- MOVE_BULK_UP
-- MOVE_MOONLIGHT
-
-SPECIES_VATOXIC @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_LEVITATE
-- MOVE_FLASH_CANNON
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_DARK_PULSE
-
-SPECIES_ISOTORE @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CLEAR_BODY
-- MOVE_POWER_GEM
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_FLAMETHROWER
-
-=== TRAINER_SAWYER_2 ===
-Name: Demo 38
-Class: Gentleman
-Pic: Gentleman
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
 
 SPECIES_ZEPHYREON @ ITEM_EEVEEITE
 Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Hardy
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: ABILITY_GALE_WINGS
@@ -3379,673 +819,91 @@ Ability: ABILITY_GALE_WINGS
 - MOVE_TAILWIND
 - MOVE_ROOST
 
-SPECIES_METAGROSS @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CLEAR_BODY
-- MOVE_METEOR_MASH
-- MOVE_ZEN_HEADBUTT
-- MOVE_EARTHQUAKE
-- MOVE_BULLET_PUNCH
-
-SPECIES_SUMFLAREA @ ITEM_HEAT_ROCK
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_DROUGHT
-- MOVE_SOLAR_BEAM
-- MOVE_FIRE_BLAST
-- MOVE_EARTH_POWER
-- MOVE_GROWTH
-
-SPECIES_ASTROLOTL @ ITEM_HEAVY_DUTY_BOOTS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_FIRE_BLAST
-- MOVE_DRAGON_PULSE
-- MOVE_WILL_O_WISP
-- MOVE_SPIKES
-
-SPECIES_FARIGIRAF_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_COMPETITIVE
-- MOVE_PSYCHIC
-- MOVE_CORROSIVE_JET
-- MOVE_SHADOW_BALL
-- MOVE_NASTY_PLOT
-
-SPECIES_FERREON @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CLEAR_BODY
-- MOVE_IRON_HEAD
-- MOVE_BODY_PRESS
-- MOVE_STEALTH_ROCK
-- MOVE_PROTECT
-
-=== TRAINER_SAWYER_3 ===
-Name: Demo 39
+=== TRAINER_GRUNT_SPACE_CENTER_2 ===
+Name: Demo 02
 Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Male
 Double Battle: No
 AI: Basic Trainer
+Party Size: 6
+Copy Pool: TRAINER_GRUNT_MT_PYRE_3
 
-SPECIES_FIDGIT @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_PERSISTENT
-- MOVE_EARTH_POWER
-- MOVE_SLUDGE_BOMB
-- MOVE_STEALTH_ROCK
-- MOVE_TAILWIND
-
-SPECIES_EXCADRILL @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_MOLD_BREAKER
-- MOVE_EARTHQUAKE
-- MOVE_IRON_HEAD
-- MOVE_RAPID_SPIN
-- MOVE_SWORDS_DANCE
-
-SPECIES_SOLARCENY @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_DARK_AURA
-- MOVE_DARK_PULSE
-- MOVE_THUNDERBOLT
-- MOVE_CRUNCH
-- MOVE_SNARL
-
-SPECIES_CRUCIBELLE @ ITEM_CRUCIBELLITE
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_STONE_EDGE
-- MOVE_GUNK_SHOT
-- MOVE_U_TURN
-- MOVE_WOOD_HAMMER
-
-SPECIES_PLASMANTA @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_STORM_DRAIN
-- MOVE_THUNDERBOLT
-- MOVE_SLUDGE_BOMB
-- MOVE_ENERGY_BALL
-- MOVE_VOLT_SWITCH
-
-SPECIES_HYDREIGON @ ITEM_CHOICE_SCARF
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_LEVITATE
-- MOVE_DRACO_METEOR
-- MOVE_DARK_PULSE
-- MOVE_FLAMETHROWER
-- MOVE_U_TURN
-
-=== TRAINER_SAWYER_4 ===
-Name: Demo 40
-Class: Expert
-Pic: Expert F
-Gender: Female
-Music: Female
-Double Battle: Yes
-AI: Basic Trainer
-
-SPECIES_TOGEKISS @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SERENE_GRACE
-- MOVE_AIR_SLASH
-- MOVE_THUNDER_WAVE
-- MOVE_ROOST
-- MOVE_AURA_SPHERE
-
-SPECIES_SHOX @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_ELECTROMORPHOSIS
-- MOVE_THUNDERBOLT
-- MOVE_HYPER_VOICE
-- MOVE_VOLT_SWITCH
-- MOVE_SHADOW_BALL
-
-SPECIES_CORROSTORM @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TOX_AIR
-- MOVE_AIR_SLASH
-- MOVE_CORROSIVE_JET
-- MOVE_ROOST
-- MOVE_TAILWIND
-
-SPECIES_HOUNDOOM_PATINA @ ITEM_HOUNDOOMINITE
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_FLASH_FIRE
-- MOVE_DARK_PULSE
-- MOVE_CORROSIVE_JET
-- MOVE_NASTY_PLOT
-- MOVE_HYPER_VOICE
-
-SPECIES_METAGROSS @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CLEAR_BODY
-- MOVE_METEOR_MASH
-- MOVE_ZEN_HEADBUTT
-- MOVE_EARTHQUAKE
-- MOVE_BULLET_PUNCH
-
-SPECIES_SUMFLAREA @ ITEM_HEAT_ROCK
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_DROUGHT
-- MOVE_SOLAR_BEAM
-- MOVE_FIRE_BLAST
-- MOVE_EARTH_POWER
-- MOVE_GROWTH
-
-=== TRAINER_SAWYER_5 ===
-Name: Demo 41
+=== TRAINER_GRUNT_AQUA_HIDEOUT_7 ===
+Name: Demo 03
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
+Party Size: 6
+Copy Pool: TRAINER_GRUNT_MT_PYRE_3
 
-SPECIES_GYARADOS @ ITEM_LUM_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_INTIMIDATE
-- MOVE_WATERFALL
-- MOVE_CRUNCH
-- MOVE_EARTHQUAKE
-- MOVE_DRAGON_DANCE
-
-SPECIES_STARMIE_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_PSYCHIC
-- MOVE_CORROSIVE_JET
-- MOVE_ICE_BEAM
-- MOVE_RECOVER
-
-SPECIES_TOGECHYMIC @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SERENE_GRACE
-- MOVE_MOONBLAST
-- MOVE_CORROSIVE_JET
-- MOVE_AIR_SLASH
-- MOVE_ROOST
-
-SPECIES_DRAKEON @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SHED_SKIN
-- MOVE_DRACO_METEOR
-- MOVE_DRAGON_CLAW
-- MOVE_FLAMETHROWER
-- MOVE_EARTHQUAKE
-
-SPECIES_FIDGIT @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_PERSISTENT
-- MOVE_EARTH_POWER
-- MOVE_SLUDGE_BOMB
-- MOVE_STEALTH_ROCK
-- MOVE_TAILWIND
-
-SPECIES_EXCADRILL @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_MOLD_BREAKER
-- MOVE_EARTHQUAKE
-- MOVE_IRON_HEAD
-- MOVE_RAPID_SPIN
-- MOVE_SWORDS_DANCE
-
-=== TRAINER_GABRIELLE_2 ===
-Name: Demo 42
-Class: Cooltrainer
-Pic: Cooltrainer F
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_VITRIOL @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TOX_AIR
-- MOVE_CORROSIVE_CLAW
-- MOVE_CORROSIVE_JET
-- MOVE_EARTHQUAKE
-- MOVE_PROTECT
-
-SPECIES_CHARMOTH @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_MAGIC_BOUNCE
-- MOVE_BUG_BUZZ
-- MOVE_MOONBLAST
-- MOVE_QUIVER_DANCE
-- MOVE_ROOST
-
-SPECIES_ACCUMULACID @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BATTERY
-- MOVE_THUNDERBOLT
-- MOVE_CORROSIVE_JET
-- MOVE_VOLT_SWITCH
-- MOVE_FLASH_CANNON
-
-SPECIES_NECTURNA @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_FOREWARN
-- MOVE_POWER_WHIP
-- MOVE_SHADOW_CLAW
-- MOVE_WILL_O_WISP
-- MOVE_PROTECT
-
-SPECIES_TOGEKISS @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SERENE_GRACE
-- MOVE_AIR_SLASH
-- MOVE_THUNDER_WAVE
-- MOVE_ROOST
-- MOVE_AURA_SPHERE
-
-SPECIES_SHOX @ ITEM_ASSAULT_VEST
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_ELECTROMORPHOSIS
-- MOVE_THUNDERBOLT
-- MOVE_HYPER_VOICE
-- MOVE_VOLT_SWITCH
-- MOVE_SHADOW_BALL
-
-=== TRAINER_GABRIELLE_3 ===
-Name: Demo 43
-Class: Beauty
-Pic: Beauty
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_GARCHOMP @ ITEM_ROCKY_HELMET
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_ROUGH_SKIN
-- MOVE_EARTHQUAKE
-- MOVE_DRAGON_CLAW
-- MOVE_STEALTH_ROCK
-- MOVE_SWORDS_DANCE
-
-SPECIES_SNEASLER_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TOUGH_CLAWS
-- MOVE_CLOSE_COMBAT
-- MOVE_CORROSIVE_CLAW
-- MOVE_KNOCK_OFF
-- MOVE_SWORDS_DANCE
-
-SPECIES_SPECTREON @ ITEM_CHOICE_SPECS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_INFILTRATOR
-- MOVE_SHADOW_BALL
-- MOVE_DARK_PULSE
-- MOVE_PSYCHIC
-- MOVE_TRICK
-
-SPECIES_MALACONDA @ ITEM_SITRUS_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_HARVEST
-- MOVE_POWER_WHIP
-- MOVE_KNOCK_OFF
-- MOVE_SYNTHESIS
-- MOVE_U_TURN
-
-SPECIES_GYARADOS @ ITEM_LUM_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_INTIMIDATE
-- MOVE_WATERFALL
-- MOVE_CRUNCH
-- MOVE_EARTHQUAKE
-- MOVE_DRAGON_DANCE
-
-SPECIES_STARMIE_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_PSYCHIC
-- MOVE_CORROSIVE_JET
-- MOVE_ICE_BEAM
-- MOVE_RECOVER
-
-=== TRAINER_GABRIELLE_4 ===
-Name: Demo 44
-Class: Expert
-Pic: Expert M
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_PICKLEVAT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SWIFT_SWIM
-- MOVE_HYDRO_PUMP
-- MOVE_CORROSIVE_JET
-- MOVE_ICE_BEAM
-- MOVE_RAIN_DANCE
-
-SPECIES_CHAMPEON @ ITEM_FLAME_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_GUTS
-- MOVE_CLOSE_COMBAT
-- MOVE_FACADE
-- MOVE_KNOCK_OFF
-- MOVE_MACH_PUNCH
-
-SPECIES_SYCLANT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_COMPOUND_EYES
-- MOVE_BLIZZARD
-- MOVE_BUG_BUZZ
-- MOVE_EARTH_POWER
-- MOVE_U_TURN
-
-SPECIES_INFERNAPE @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BLAZE
-- MOVE_CLOSE_COMBAT
-- MOVE_FLARE_BLITZ
-- MOVE_U_TURN
-- MOVE_MACH_PUNCH
-
-SPECIES_VITRIOL @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TOX_AIR
-- MOVE_CORROSIVE_CLAW
-- MOVE_CORROSIVE_JET
-- MOVE_EARTHQUAKE
-- MOVE_PROTECT
-
-SPECIES_CHARMOTH @ ITEM_FOCUS_SASH
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_MAGIC_BOUNCE
-- MOVE_BUG_BUZZ
-- MOVE_MOONBLAST
-- MOVE_QUIVER_DANCE
-- MOVE_ROOST
-
-=== TRAINER_GABRIELLE_5 ===
-Name: Demo 45
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Basic Trainer
-
-SPECIES_RETORTOX @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CURSED_BODY
-- MOVE_SHADOW_BALL
-- MOVE_CORROSIVE_JET
-- MOVE_WILL_O_WISP
-- MOVE_RECOVER
-
-SPECIES_VOLKRAKEN @ ITEM_CHOICE_SPECS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_ANALYTIC
-- MOVE_HYDRO_PUMP
-- MOVE_FIRE_BLAST
-- MOVE_POWER_GEM
-- MOVE_U_TURN
-
-SPECIES_SCIZOR @ ITEM_CHOICE_BAND
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TECHNICIAN
-- MOVE_BULLET_PUNCH
-- MOVE_U_TURN
-- MOVE_CLOSE_COMBAT
-- MOVE_KNOCK_OFF
-
-SPECIES_LUMINEON_PATINA @ ITEM_SITRUS_BERRY
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_BLIZZARD
-- MOVE_SCALD
-- MOVE_ICY_WIND
-- MOVE_PROTECT
-
-SPECIES_GARCHOMP @ ITEM_ROCKY_HELMET
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_ROUGH_SKIN
-- MOVE_EARTHQUAKE
-- MOVE_DRAGON_CLAW
-- MOVE_STEALTH_ROCK
-- MOVE_SWORDS_DANCE
-
-SPECIES_SNEASLER_PATINA @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TOUGH_CLAWS
-- MOVE_CLOSE_COMBAT
-- MOVE_CORROSIVE_CLAW
-- MOVE_KNOCK_OFF
-- MOVE_SWORDS_DANCE
-
-=== TRAINER_THALIA_2 ===
-Name: Demo 46
+=== TRAINER_GRUNT_JAGGED_PASS ===
+Name: Demo 04
 Class: Gentleman
 Pic: Gentleman
 Gender: Male
 Music: Male
 Double Battle: No
 AI: Basic Trainer
+Party Size: 6
+Copy Pool: TRAINER_GRUNT_MT_PYRE_3
 
-SPECIES_ERODEON @ ITEM_CHOICE_SPECS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_ACIDIFY
-- MOVE_HYPER_VOICE
-- MOVE_SHADOW_BALL
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
+=== TRAINER_GRUNT_SPACE_CENTER_3 ===
+Name: Demo 05
+Class: Expert
+Pic: Expert F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+Party Size: 6
+Copy Pool: TRAINER_GRUNT_MT_PYRE_3
 
-SPECIES_SMOKOMODO @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_TECHNICIAN
-- MOVE_FIRE_PUNCH
-- MOVE_EARTHQUAKE
-- MOVE_MACH_PUNCH
-- MOVE_SWORDS_DANCE
-
-SPECIES_SNORLAX @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_THICK_FAT
-- MOVE_BODY_SLAM
-- MOVE_CRUNCH
-- MOVE_CURSE
-- MOVE_REST
-
-SPECIES_CORROSAUR @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_REGENERATOR
-- MOVE_DRAGON_PULSE
-- MOVE_CORROSIVE_JET
-- MOVE_EARTH_POWER
-- MOVE_RECOVER
-
-SPECIES_PICKLEVAT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SWIFT_SWIM
-- MOVE_HYDRO_PUMP
-- MOVE_CORROSIVE_JET
-- MOVE_ICE_BEAM
-- MOVE_RAIN_DANCE
-
-SPECIES_CHAMPEON @ ITEM_FLAME_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_GUTS
-- MOVE_CLOSE_COMBAT
-- MOVE_FACADE
-- MOVE_KNOCK_OFF
-- MOVE_MACH_PUNCH
-
-=== TRAINER_THALIA_3 ===
-Name: Demo 47
+=== TRAINER_GRUNT_MAGMA_HIDEOUT_2 ===
+Name: Demo 06
 Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+Party Size: 6
+Copy Pool: TRAINER_GRUNT_MT_PYRE_3
+
+=== TRAINER_GRUNT_MAGMA_HIDEOUT_6 ===
+Name: Demo 07
+Class: Beauty
+Pic: Beauty
+Gender: Female
+Music: Female
 Double Battle: No
 AI: Basic Trainer
+Party Size: 6
+Copy Pool: TRAINER_GRUNT_MT_PYRE_3
 
-SPECIES_CYCLOHM @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_SHIELD_DUST
-- MOVE_THUNDERBOLT
-- MOVE_DRAGON_PULSE
-- MOVE_FLAMETHROWER
-- MOVE_SLACK_OFF
+=== TRAINER_GRUNT_MAGMA_HIDEOUT_7 ===
+Name: Demo 08
+Class: Expert
+Pic: Expert M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+Party Size: 6
+Copy Pool: TRAINER_GRUNT_MT_PYRE_3
 
-SPECIES_MAMOSWINE @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_THICK_FAT
-- MOVE_EARTHQUAKE
-- MOVE_ICICLE_CRASH
-- MOVE_ICE_SHARD
-- MOVE_KNOCK_OFF
+=== TRAINER_GRUNT_MAGMA_HIDEOUT_8 ===
+Name: Demo 09
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+Party Size: 6
+Copy Pool: TRAINER_GRUNT_MT_PYRE_3
 
-SPECIES_WISPFUL @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_FIRE_BLAST
-- MOVE_MOONBLAST
-- MOVE_WILL_O_WISP
-- MOVE_PROTECT
-
-SPECIES_INCANDENT @ ITEM_LIFE_ORB
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_BURNING_BRIGHTLY
-- MOVE_THUNDER
-- MOVE_FIRE_BLAST
-- MOVE_ENERGY_BALL
-- MOVE_VOLT_SWITCH
-
-SPECIES_RETORTOX @ ITEM_LEFTOVERS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_CURSED_BODY
-- MOVE_SHADOW_BALL
-- MOVE_CORROSIVE_JET
-- MOVE_WILL_O_WISP
-- MOVE_RECOVER
-
-SPECIES_VOLKRAKEN @ ITEM_CHOICE_SPECS
-Level: 50
-Nature: Hardy
-EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_ANALYTIC
-- MOVE_HYDRO_PUMP
-- MOVE_FIRE_BLAST
-- MOVE_POWER_GEM
-- MOVE_U_TURN
