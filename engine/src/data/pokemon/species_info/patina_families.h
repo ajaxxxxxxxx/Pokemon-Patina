@@ -2228,7 +2228,9 @@
         .categoryName = _("Sour Egg"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Acid has broken down its shell, but it\n"
+            "maintains a positive disposition."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2299,7 +2301,10 @@
         .categoryName = _("Alchemy"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Its body converts hazardous compounds\n"
+            "into harmless substances. It protects\n"
+            "smaller Pokémon in contaminated areas."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2369,7 +2374,11 @@
         .categoryName = _("Chemical"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "This modified Porygon simulates\n"
+            "chemical reactions. Its developers\n"
+            "insist unexpected reactions are within\n"
+            "acceptable tolerances."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2439,7 +2448,11 @@
         .categoryName = _("Acid Coral"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It grows where ordinary coral cannot\n"
+            "survive. Its discovery is widely\n"
+            "publicized as evidence of a recovering\n"
+            "marine ecosystem."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2509,7 +2522,11 @@
         .categoryName = _("Sunflower"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Its petals collect sunlight and\n"
+            "concentrate it into intense heat.\n"
+            "Fields containing this Pokémon remain\n"
+            "warm long after sunset."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
