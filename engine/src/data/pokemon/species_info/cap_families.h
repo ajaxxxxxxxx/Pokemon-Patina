@@ -1720,7 +1720,7 @@
         .speciesName = _("Embirch"),
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_EMBIRCH,
-        .categoryName = _("Fire Sapling"),
+        .categoryName = _("Kindling"),
         .height = 6,
         .weight = 150,
         .description = gFallbackPokedexText,
