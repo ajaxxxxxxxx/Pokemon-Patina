@@ -1057,7 +1057,10 @@
         .categoryName = _("Cyclone"),
         .height = 16,
         .weight = 590,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Cyclohm is very temperamental. Its\n"
+            "tumultuous roars are often mistaken\n"
+            "for torrential thunderstorms."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1345,7 +1348,10 @@
         .categoryName = _("Temptation"),
         .height = 55,
         .weight = 1088,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Those who encounter Malaconda become\n"
+            "consumed by greed. It takes pleasure\n"
+            "in the resulting discord."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1704,7 +1710,10 @@
         .categoryName = _("Great Manta"),
         .height = 70,
         .weight = 4600,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Ancient peoples worshipped this\n"
+            "enormous Pokemon as a deity. Its venom\n"
+            "conducts electricity."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2361,7 +2370,10 @@
         .categoryName = _("Pyroclastic"),
         .height = 22,
         .weight = 2050,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Molten rock flows throughout its body.\n"
+            "Smoke escapes through vents in its\n"
+            "back, cooling it down."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2579,7 +2591,10 @@
         .categoryName = _("Reef Guard"),
         .height = 20,
         .weight = 1200,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Entire marine communities inhabit its\n"
+            "back. Its abandoned shell shelters\n"
+            "aquatic Pokemon long after its death."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2722,7 +2737,10 @@
         .categoryName = _("Chieftain"),
         .height = 13,
         .weight = 372,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Legend tells of an ancient desert\n"
+            "civilization that survived with the\n"
+            "aid of Tomohawk's mystical powers."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -3013,7 +3031,10 @@
         .categoryName = _("Frost Mantis"),
         .height = 17,
         .weight = 520,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Solitary and aggressive, Syclant hone\n"
+            "their strength by smashing immense\n"
+            "glaciers."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

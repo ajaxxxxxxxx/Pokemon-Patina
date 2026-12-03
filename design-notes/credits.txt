@@ -1096,3 +1096,14 @@ PROTOWATT: MrDollSteak; Diamond; capitalization normalized; https://www.smogon.c
 KRILOWATT: MrDollSteak; Diamond; capitalization normalized; https://www.smogon.com/forums/threads/cap-prevo-protowatt-pokedex-submissions.3675182/
 PLUFFLE: CAP community (individual author pending); Y/AS adaptation; https://www.smogon.com/forums/threads/pre-encaplopedia-unupdated-mons.3487207/
 CAP POKEDEX TEXT IMPORT END
+
+CAP POKEDEX TEXT IMPORT (PASS 5)
+Source project: https://www.smogon.com/cap/
+CYCLOHM: G-Luke; Diamond; capitalization normalized; https://www.smogon.com/forums/threads/cap-prevos-monohm-duohm-pokedex-submissions.3669759/
+SYCLANT: CAP community; author not verified; historical second entry, adapted; https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+TOMOHAWK: Joeyboy; Black adaptation; https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+PLASMANTA: CAP community; author not verified; X adaptation; https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+MALACONDA: paintseagull; White adaptation; https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+SMOKOMODO: CAP community; author not verified; Sun adaptation; https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+SNAELSTROM: StephXPM; Sun adaptation; https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+CAP POKEDEX TEXT IMPORT END
