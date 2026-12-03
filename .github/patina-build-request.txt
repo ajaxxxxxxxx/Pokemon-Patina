@@ -1,3 +1,4 @@
 Explicit demo build request
 Source commit: 7975fd9ec1236aa79c56d0a2af48f90808cabe68
 Reason: Rebuild after Trainer Hill TM prize replacement
+Build request: compile ROM after regional Pokedex review (2026-12-02).
