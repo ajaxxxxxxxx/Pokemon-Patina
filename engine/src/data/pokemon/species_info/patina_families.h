@@ -1125,7 +1125,11 @@
         .categoryName = _("Waste Barrel"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Its body gradually accumulates\n"
+            "hazardous waste. Despite its\n"
+            "unpleasant smell, it helps clean\n"
+            "contaminated environments."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1195,7 +1199,11 @@
         .categoryName = _("Toxic Vat"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It stores enormous quantities of\n"
+            "industrial refuse. Disposal companies\n"
+            "advertise its services as completely\n"
+            "environmentally friendly."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1265,7 +1273,11 @@
         .categoryName = _("Acid Worm"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Popular as a safe companion in rural\n"
+            "communities, its burrowing is\n"
+            "intolerable to industrial mining and\n"
+            "agriculture."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1335,7 +1347,10 @@
         .categoryName = _("Acid Serpent"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Unlike placid Inchid, this Pokémon has\n"
+            "a fierce temper and requires a high\n"
+            "level of trust to train safely."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1405,7 +1420,11 @@
         .categoryName = _("Acid Dragon"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Acidcoil's need for careful training\n"
+            "makes Corrosaur rare in the wild. It\n"
+            "dominates its habitat, reshaping whole\n"
+            "mountains to suit itself."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
