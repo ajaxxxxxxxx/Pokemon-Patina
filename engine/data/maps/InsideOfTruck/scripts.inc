@@ -183,7 +183,7 @@ InsideOfTruck_EventScript_SetIntroFlags::
 	givemon SPECIES_CRAGRICORN, 50, ITEM_NONE, ITEM_POKE_BALL, NATURE_HARDY, , , 0, 0, 0, 0, 0, 0, 31, 31, 31, 31, 31, 31
 	givemon SPECIES_CAPRIFERN, 50, ITEM_NONE, ITEM_POKE_BALL, NATURE_HARDY, , , 0, 0, 0, 0, 0, 0, 31, 31, 31, 31, 31, 31
 	setvar VAR_LITTLEROOT_INTRO_STATE, 1
-	setdynamicwarp MAP_PATINA_LAB_DEMO, 6, 12
+	setdynamicwarp MAP_PATINA_WILDDEMO, 1, 3
 	releaseall
 	end
 
