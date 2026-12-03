@@ -22,7 +22,7 @@
         .speciesName = _("Crucibelle"),
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_CRUCIBELLE,
-        .categoryName = _("Mimic"),
+        .categoryName = _("Pottery"),
         .height = 13,
         .weight = 236,
         .description = gFallbackPokedexText,
