@@ -97,7 +97,10 @@
         .categoryName = _("Shining Star"),
         .height = 6,
         .weight = 118,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Legends say that Solotl first came to\n"
+            "Galar after falling from space. They\n"
+            "radiate intense heat."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -168,7 +171,11 @@
         .categoryName = _("Shining Star"),
         .height = 19,
         .weight = 500,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Astrolotl illuminate the night sky\n"
+            "with their flight. Groups of Astrolotl\n"
+            "migrating across Galar are frequently\n"
+            "mistaken for meteor showers."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -877,7 +884,10 @@
         .categoryName = _("Cumulus"),
         .height = 6,
         .weight = 41,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "During humid weather, Monohm can be\n"
+            "found wandering about, absorbing\n"
+            "moisture to grow its cloud."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -948,7 +958,10 @@
         .categoryName = _("Nimbus"),
         .height = 11,
         .weight = 192,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Excess electricity creates its second\n"
+            "head. The two heads differ greatly in\n"
+            "personality and frequently quarrel."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2358,7 +2371,10 @@
         .categoryName = _("Tide Pool"),
         .height = 5,
         .weight = 70,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It constantly fusses with the spiral\n"
+            "organ on its head. It uses sticky\n"
+            "mucus to help it maintain its shape."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2429,7 +2445,10 @@
         .categoryName = _("Coral Reef"),
         .height = 14,
         .weight = 245,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Its four strong tentacles secure it to\n"
+            "the seabed. It sways back and forth\n"
+            "with the changing tides."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2852,7 +2871,10 @@
         .categoryName = _("Icicle"),
         .height = 2,
         .weight = 40,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Syclar live at the foot of snowy\n"
+            "mountains. From hatching, they dream\n"
+            "of climbing the highest peaks."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2993,7 +3015,10 @@
         .categoryName = _("Parachute"),
         .height = 4,
         .weight = 6,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "They appear to float with the breeze.\n"
+            "Somehow, they manage to avoid landing\n"
+            "even when the wind is calm."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

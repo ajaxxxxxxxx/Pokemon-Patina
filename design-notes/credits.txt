@@ -1048,3 +1048,16 @@ movepool: X-Act (original)
 Contributor source: https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
 Contributor source: https://www.smogon.com/dex/sv/pokemon/fidgit/
 CAP IMPORT fidgit END
+
+CAP POKEDEX TEXT IMPORT
+Source project: https://www.smogon.com/cap/
+Entries based on finalized community lore; line wrapping and indicated adaptations for GBA display.
+MONOHM: Bice; Diamond; https://www.smogon.com/forums/threads/cap-prevos-monohm-duohm-final-product.3670052/
+DUOHM: Bice; Platinum/Diamond adaptation; https://www.smogon.com/forums/threads/cap-prevos-monohm-duohm-final-product.3670052/
+SWIRLPOOL: StephXPM; Moon; https://www.smogon.com/forums/threads/cap-25w-prevo-swirlpool-coribalis-final-product.3651834/
+CORIBALIS: pokehimon; Ultra Sun adaptation; https://www.smogon.com/forums/threads/cap-25w-prevo-swirlpool-coribalis-final-product.3651834/
+SOLOTL: MrDollSteak; Sword; https://www.smogon.com/forums/threads/cap-27-prevo-final-product.3667708/
+ASTROLOTL: The Metric System; Sword; https://www.smogon.com/forums/threads/cap-27-so-far.3660111/
+BREEZI: CAP community (author not specified in final thread); first entry; https://www.smogon.com/forums/threads/breezi-final-product.3488792/
+SYCLAR: RavensNation; Diamond adaptation; https://www.smogon.com/forums/threads/syclar-final-product.3472554/
+CAP POKEDEX TEXT IMPORT END
