@@ -62,22 +62,22 @@
       "x": 4,
       "y": 1,
       "elevation": 0,
-      "dest_map": "MAP_PATINA_LAB_DEMO",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_PATINA_WILDDEMO",
+      "dest_warp_id": "0"
     },
     {
       "x": 4,
       "y": 2,
       "elevation": 0,
-      "dest_map": "MAP_PATINA_LAB_DEMO",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_PATINA_WILDDEMO",
+      "dest_warp_id": "0"
     },
     {
       "x": 4,
       "y": 3,
       "elevation": 0,
-      "dest_map": "MAP_PATINA_LAB_DEMO",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_PATINA_WILDDEMO",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [
