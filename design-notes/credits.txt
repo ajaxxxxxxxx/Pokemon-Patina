@@ -1089,3 +1089,10 @@ SNUGGLOW: CAP community (individual author pending); X adaptation; https://www.s
 VOLKRITTER: CAP community (individual author pending); X adaptation; https://www.smogon.com/forums/threads/pre-encaplopedia-unupdated-mons.3487207/
 VOLKRAKEN: CAP community (individual author pending); X; https://www.smogon.com/forums/threads/cap-18-final-product.3507516/
 CAP POKEDEX TEXT IMPORT END
+
+CAP POKEDEX TEXT IMPORT (PASS 3 CONTINUED)
+Source project: https://www.smogon.com/cap/
+PROTOWATT: MrDollSteak; Diamond; capitalization normalized; https://www.smogon.com/forums/threads/cap-prevo-protowatt-final-product.3675324/
+KRILOWATT: MrDollSteak; Diamond; capitalization normalized; https://www.smogon.com/forums/threads/cap-prevo-protowatt-pokedex-submissions.3675182/
+PLUFFLE: CAP community (individual author pending); Y/AS adaptation; https://www.smogon.com/forums/threads/pre-encaplopedia-unupdated-mons.3487207/
+CAP POKEDEX TEXT IMPORT END

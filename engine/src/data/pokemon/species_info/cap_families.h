@@ -614,7 +614,10 @@
         .categoryName = _("Plankton"),
         .height = 1,
         .weight = 1,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Protowatt's shell is translucent so\n"
+            "that it can warm its blood with\n"
+            "sunlight even in the iciest waters."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -685,7 +688,10 @@
         .categoryName = _("Current"),
         .height = 7,
         .weight = 106,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Although it looks fragile, a single\n"
+            "Krilowatt can store enough electricity\n"
+            "to stun a Wailord."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1121,7 +1127,10 @@
         .categoryName = _("Pillow"),
         .height = 8,
         .weight = 18,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "People and Pokémon worldwide prize its\n"
+            "soft, cushion-like body. Resting on it\n"
+            "is said to relieve stress."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
