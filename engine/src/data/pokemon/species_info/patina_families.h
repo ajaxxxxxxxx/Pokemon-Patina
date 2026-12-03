@@ -1494,7 +1494,10 @@
         .categoryName = _("Solar"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "This Pokémon evolved from Snorlax\n"
+            "after heavy industry reduced berries'\n"
+            "availability."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1565,7 +1568,11 @@
         .categoryName = _("Primordial"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Traces of it have been found in\n"
+            "ancient rock formations. Some\n"
+            "researchers believe it predates the\n"
+            "region's earliest life."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1635,7 +1642,10 @@
         .categoryName = _("Charming Bug"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It distracts predators with enchanting\n"
+            "movements before escaping into nearby\n"
+            "foliage."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1705,7 +1715,10 @@
         .categoryName = _("Charm Moth"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Its shimmering wings scatter unusual\n"
+            "scales. Their effects sometimes linger\n"
+            "long after the Pokémon has departed."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1775,7 +1788,10 @@
         .categoryName = _("Test Tube"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It collects liquids it finds\n"
+            "interesting, and mixes them into\n"
+            "nourishment or attack energy."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
