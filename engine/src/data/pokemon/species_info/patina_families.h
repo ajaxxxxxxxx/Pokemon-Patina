@@ -4242,7 +4242,9 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Patina researchers see this Pokémon as\n"
+            "proof that acid waste helps Pokémon."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -4321,7 +4323,9 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Patina researchers see this Pokémon as\n"
+            "proof that acid waste helps Pokémon."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -4401,7 +4405,11 @@
         .categoryName = _("Fossil Lamb"),
         .height = 4,
         .weight = 85,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Fossil evidence suggests that it once\n"
+            "grazed along prehistoric coastlines.\n"
+            "Its small shell provides shelter when\n"
+            "danger approaches."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -4494,7 +4502,10 @@
         .categoryName = _("Spiral Shell"),
         .height = 9,
         .weight = 360,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Its enormous spiral shell protects its\n"
+            "body from powerful currents. It moves\n"
+            "surprisingly quickly when disturbed."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -4602,7 +4613,11 @@
         .categoryName = _("Crag Horn"),
         .height = 16,
         .weight = 1280,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Its mineral-encrusted horns allow it\n"
+            "to break through solid rock. Older\n"
+            "individuals carry shells resembling\n"
+            "weathered mountains."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -4718,7 +4733,11 @@
         .categoryName = _("Garden Snail"),
         .height = 15,
         .weight = 960,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Plants take root upon its shell,\n"
+            "forming a miniature ecosystem. Small\n"
+            "Pokémon often shelter among its\n"
+            "vegetation."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
