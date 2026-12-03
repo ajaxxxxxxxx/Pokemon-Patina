@@ -1319,10 +1319,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 4,
         .weight = 101,
         .description = COMPOUND_STRING(
-            "Their deceptively cute act is the\n"
-            "perfect ruse. They steal from people for\n"
-            "fun, but their victims can't help but\n"
-            "forgive them."),
+            "It uses its charming appearance to\n"
+            "coax food from strangers. It considers\n"
+            "successfully deceiving someone a\n"
+            "form of play."),
         .pokemonScale = 491,
         .pokemonOffset = 15,
         .trainerScale = 256,
@@ -1458,10 +1458,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 11,
         .weight = 375,
         .description = COMPOUND_STRING(
-            "Many Trainers are drawn to their\n"
-            "beautiful form and fur. These Pokémon\n"
-            "vanish and appear unexpectedly.\n"
-            "They run silently in the night."),
+            "Its elegant appearance makes it\n"
+            "popular among wealthy executives.\n"
+            "It enjoys playing elaborate tricks\n"
+            "on its owners."),
         .pokemonScale = 320,
         .pokemonOffset = 7,
         .trainerScale = 256,
@@ -12309,10 +12309,9 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 14,
         .weight = 580,
         .description = COMPOUND_STRING(
-            "It draws in air through its tail,\n"
-            "transforms it into fire, and uses it like\n"
-            "a tongue. They burn through Durant's steel\n"
-            "bodies and consume their insides."),
+            "Its combination of heat and corrosion\n"
+            "makes it a potent predator among\n"
+            "volcano-dwelling Pokémon."),
         .pokemonScale = 265,
         .pokemonOffset = 2,
         .trainerScale = 262,
