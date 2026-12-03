@@ -245,7 +245,10 @@
         .categoryName = _("Copper"),
         .height = 5,
         .weight = 48,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It hides in hollow trees. When\n"
+            "startled, its vibrating wings send\n"
+            "tiny metallic fragments flying."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -316,7 +319,10 @@
         .categoryName = _("Free Silver"),
         .height = 13,
         .weight = 3414,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Bored Argalis exercise their intellect\n"
+            "by devising puzzles and engraving them\n"
+            "on tree bark."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -387,7 +393,10 @@
         .categoryName = _("Gold Star"),
         .height = 21,
         .weight = 1930,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Their wings are made of solid gold.\n"
+            "Mysteriously, the gold crumbles into\n"
+            "dust when removed."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -820,7 +829,11 @@
         .categoryName = _("Dracomotive"),
         .height = 62,
         .weight = 2016,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Early civilizations relied on\n"
+            "Chuggalong's strength and ability to\n"
+            "remove toxic compounds from valuable\n"
+            "ores."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1249,7 +1262,10 @@
         .categoryName = _("Mischief"),
         .height = 18,
         .weight = 115,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Its markings camouflage it among\n"
+            "forest litter. The ripening of its\n"
+            "tail fruit signals that it can evolve."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1460,7 +1476,11 @@
         .categoryName = _("Thorn Seed"),
         .height = 3,
         .weight = 18,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Necturine use trees as conduits to\n"
+            "access the spirit world. When they\n"
+            "attach, they are often mistaken for\n"
+            "berries."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1601,7 +1621,10 @@
         .categoryName = _("Baby Manta"),
         .height = 12,
         .weight = 60,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It buries itself in sand and surprises\n"
+            "passing divers by springing out to\n"
+            "embrace them."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2105,7 +2128,11 @@
         .categoryName = _("EleCow"),
         .height = 30,
         .weight = 999,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Some rural communities have this\n"
+            "Pokémon to thank for meeting their\n"
+            "energy needs. Its internal generator\n"
+            "gives it quite the appetite, however."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2613,7 +2640,9 @@
         .categoryName = _("Scratch Cat"),
         .height = 5,
         .weight = 200,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Though playful and restless by nature,\n"
+            "they treat Tomohawk with rare respect."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2754,7 +2783,10 @@
         .categoryName = _("Littoral"),
         .height = 3,
         .weight = 150,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It drifts in shallow coastal waters.\n"
+            "Large groups can raise the temperature\n"
+            "along an entire shore."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2825,7 +2857,10 @@
         .categoryName = _("Abyssopod"),
         .height = 13,
         .weight = 445,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It ignites the chemicals it consumes\n"
+            "from hydrothermal vents as a means of\n"
+            "jet propulsion."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

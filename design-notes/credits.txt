@@ -1073,3 +1073,19 @@ FLOX: Ixkukul; Violet; https://www.smogon.com/forums/threads/cap-35-prevo-final-
 SMOGECKO: G-Luke; Moon; https://www.smogon.com/forums/threads/cap-25f-prevo-smogecko-smoguana-final-product.3651833/
 SMOGUANA: G-Luke; Ultra Sun; https://www.smogon.com/forums/threads/cap-25f-prevo-smogecko-smoguana-final-product.3651833/
 CAP POKEDEX TEXT IMPORT END
+
+CAP POKEDEX TEXT IMPORT (PASS 3)
+Source project: https://www.smogon.com/cap/
+Line wrapping and indicated adaptations for GBA display.
+CHUGGALONG: IronTemplar; Violet adaptation; https://www.smogon.com/forums/threads/cap-34-prevos-pokedex-submissions.3760600/
+SHOX: EnderTrenton; Scarlet; https://www.smogon.com/forums/threads/cap-35-prevo-pokedex-submissions.3777965/
+AURUMOTH: Korski; Black; https://www.smogon.com/forums/threads/cap-4-final-product.3474773/
+NECTURINE: CAP community (individual author pending); Black; https://www.smogon.com/forums/threads/pre-encaplopedia-unupdated-mons.3487207/
+SCRATCHET: CAP community (individual author pending); Black; https://www.smogon.com/forums/threads/pre-encaplopedia-unupdated-mons.3487207/
+CUPRA: CAP community (individual author pending); White adaptation; https://www.smogon.com/forums/threads/pre-encaplopedia-unupdated-mons.3487207/
+ARGALIS: CAP community (individual author pending); White adaptation; https://www.smogon.com/forums/threads/pre-encaplopedia-unupdated-mons.3487207/
+BRATTLER: CAP community (individual author pending); Black adaptation; https://www.smogon.com/forums/threads/pre-encaplopedia-unupdated-mons.3487207/
+SNUGGLOW: CAP community (individual author pending); X adaptation; https://www.smogon.com/forums/threads/pre-encaplopedia-unupdated-mons.3487207/
+VOLKRITTER: CAP community (individual author pending); X adaptation; https://www.smogon.com/forums/threads/pre-encaplopedia-unupdated-mons.3487207/
+VOLKRAKEN: CAP community (individual author pending); X; https://www.smogon.com/forums/threads/cap-18-final-product.3507516/
+CAP POKEDEX TEXT IMPORT END
