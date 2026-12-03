@@ -1861,7 +1861,11 @@
         .categoryName = _("Flask"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It mixes substances inside its\n"
+            "transparent body. Occasionally,\n"
+            "unexpected reactions cause it to\n"
+            "sleep, rampage, or explode."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1931,7 +1935,11 @@
         .categoryName = _("Retort"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It separates valuable chemicals from\n"
+            "contaminated material. Its internal\n"
+            "reactions are difficult to reproduce\n"
+            "artificially."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2001,7 +2009,10 @@
         .categoryName = _("Pickle"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It thrives in highly acidic water. Its\n"
+            "unusually sour scent discourages most\n"
+            "hungry Pokémon."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2071,7 +2082,11 @@
         .categoryName = _("Pickled"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It maintains a balanced mixture of\n"
+            "water and acid. Food manufacturers\n"
+            "have taken considerable interest in\n"
+            "its abilities."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2141,7 +2156,9 @@
         .categoryName = _("Eclipse"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Plants wither and sunlight dims around\n"
+            "this solar predator."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
