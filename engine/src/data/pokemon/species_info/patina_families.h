@@ -2596,7 +2596,11 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It forms exceptional bonds with\n"
+            "trainers and other Pokémon. This\n"
+            "Pokémon makes friends everywhere it\n"
+            "goes."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -2675,7 +2679,11 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It forms exceptional bonds with\n"
+            "trainers and other Pokémon. This\n"
+            "Pokémon makes friends everywhere it\n"
+            "goes."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -2754,7 +2762,11 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It practices fighting techniques with\n"
+            "remarkable discipline. It prefers\n"
+            "challenging opponents to intimidating\n"
+            "weaker Pokémon."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -2833,7 +2845,11 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It practices fighting techniques with\n"
+            "remarkable discipline. It prefers\n"
+            "challenging opponents to intimidating\n"
+            "weaker Pokémon."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -2912,7 +2928,10 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "This Pokémon is dedicated to uplifting\n"
+            "others and helping slower Pokémon get\n"
+            "around."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -2991,7 +3010,10 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "This Pokémon is dedicated to uplifting\n"
+            "others and helping slower Pokémon get\n"
+            "around."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -3070,7 +3092,10 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Its body produces compounds that deter\n"
+            "predators. It carefully controls their\n"
+            "potency around familiar Pokémon."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -3149,7 +3174,10 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Its body produces compounds that deter\n"
+            "predators. It carefully controls their\n"
+            "potency around familiar Pokémon."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -3228,7 +3256,10 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It loosens compacted soil as it\n"
+            "travels underground. Farmers value its\n"
+            "ability to restore neglected fields."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -3307,7 +3338,10 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It loosens compacted soil as it\n"
+            "travels underground. Farmers value its\n"
+            "ability to restore neglected fields."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
