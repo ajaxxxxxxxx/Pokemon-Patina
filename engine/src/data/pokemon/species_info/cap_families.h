@@ -457,7 +457,10 @@
         .categoryName = _("Dwagon"),
         .height = 10,
         .weight = 500,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Chuggon links itself to its evolved\n"
+            "relatives like railway carriages.\n"
+            "Groups travel in long chains."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -528,7 +531,10 @@
         .categoryName = _("Cargo Drake"),
         .height = 25,
         .weight = 1100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It loves coal and pursues Rolycoly and\n"
+            "Carkol at over 60 mph, stopping them\n"
+            "with Dragon Breath."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1736,7 +1742,10 @@
         .categoryName = _("Kindling"),
         .height = 6,
         .weight = 150,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It constantly looks for an opponent to\n"
+            "fight. It is willing to launch\n"
+            "fireballs to provoke them."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1807,7 +1816,10 @@
         .categoryName = _("Torch"),
         .height = 14,
         .weight = 730,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It waits for an opponent to strike\n"
+            "first, then retaliates with a powerful\n"
+            "blast from its arm cannons."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2018,7 +2030,11 @@
         .categoryName = _("EleCalf"),
         .height = 9,
         .weight = 666,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "When Flox and Shox cuddle, static\n"
+            "electricity builds up. The accumulated\n"
+            "charge may leave them stuck together\n"
+            "for several hours."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2159,7 +2175,11 @@
         .categoryName = _("Sizzling"),
         .height = 5,
         .weight = 85,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "They are often found sticking out\n"
+            "their tongues. They do this not only\n"
+            "to help track food, but to also cool\n"
+            "themselves down."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2230,7 +2250,11 @@
         .categoryName = _("Smoldering"),
         .height = 15,
         .weight = 222,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "If they feel threatened, Smoguana will\n"
+            "expel massive volumes of toxic\n"
+            "volcanic gases, then flee in the\n"
+            "confusion."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

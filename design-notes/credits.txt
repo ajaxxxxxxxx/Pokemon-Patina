@@ -1061,3 +1061,15 @@ ASTROLOTL: The Metric System; Sword; https://www.smogon.com/forums/threads/cap-2
 BREEZI: CAP community (author not specified in final thread); first entry; https://www.smogon.com/forums/threads/breezi-final-product.3488792/
 SYCLAR: RavensNation; Diamond adaptation; https://www.smogon.com/forums/threads/syclar-final-product.3472554/
 CAP POKEDEX TEXT IMPORT END
+
+CAP POKEDEX TEXT IMPORT (PASS 2)
+Source project: https://www.smogon.com/cap/
+Line wrapping and indicated adaptations for GBA display.
+CHUGGON: Samirsin; Scarlet adaptation; https://www.smogon.com/forums/threads/cap-34-prevos-final-product.3777065/
+DRAGGALONG: Ayecrusher King; Violet adaptation; https://www.smogon.com/forums/threads/cap-34-prevos-final-product.3777065/
+EMBIRCH: CAP community; individual author not identified; Pearl; https://www.smogon.com/forums/threads/final-product-embirch-and-flarelm.3476066/
+FLARELM: CAP community; individual author not identified; Platinum adaptation; https://www.smogon.com/forums/threads/final-product-embirch-and-flarelm.3476066/
+FLOX: Ixkukul; Violet; https://www.smogon.com/forums/threads/cap-35-prevo-final-product.3776855/
+SMOGECKO: G-Luke; Moon; https://www.smogon.com/forums/threads/cap-25f-prevo-smogecko-smoguana-final-product.3651833/
+SMOGUANA: G-Luke; Ultra Sun; https://www.smogon.com/forums/threads/cap-25f-prevo-smogecko-smoguana-final-product.3651833/
+CAP POKEDEX TEXT IMPORT END
