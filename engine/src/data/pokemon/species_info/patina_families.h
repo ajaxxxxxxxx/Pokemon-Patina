@@ -755,7 +755,11 @@
         .categoryName = _("Wisp"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It is known to prey on lost travelers\n"
+            "with pranks and mischief, but will\n"
+            "guide those with patience and a sense\n"
+            "of humor."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -825,7 +829,11 @@
         .categoryName = _("Battery"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Chemical reactions within its body\n"
+            "generate electricity. It becomes\n"
+            "sluggish when its internal charge is\n"
+            "depleted."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -895,7 +903,11 @@
         .categoryName = _("Power Cell"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It stores considerable electrical\n"
+            "energy within its heavy body.\n"
+            "Industrial workers once used it as a\n"
+            "portable power source."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -965,7 +977,11 @@
         .categoryName = _("Power Bank"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Its internal reservoirs sustain\n"
+            "powerful electrical currents. Damage\n"
+            "to its outer casing can release\n"
+            "corrosive fluid."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1035,7 +1051,11 @@
         .categoryName = _("Waste Drum"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It makes its home among discarded\n"
+            "industrial containers. It feeds on\n"
+            "substances that most Pokémon cannot\n"
+            "safely consume."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
