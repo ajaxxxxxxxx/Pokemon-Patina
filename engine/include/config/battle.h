@@ -282,7 +282,7 @@
 #define B_FLAG_BADGE_BOOST_SPATK    FLAG_BADGE07_GET // If this flag is set and B_BADGE_BOOST == GEN_3, it will increase the Sp. Atk of the player's Pokémon.
 #define B_FLAG_BADGE_BOOST_SPDEF    FLAG_BADGE07_GET // If this flag is set and B_BADGE_BOOST == GEN_3, it will increase the Sp. Def of the player's Pokémon.
 // Other battle flags
-#define B_FLAG_INVERSE_BATTLE       0     // If this flag is set, the battle's type chart inverted. For example, Fire is super effective against Water.
+#define B_FLAG_INVERSE_BATTLE       FLAG_TEMP_10     // If this flag is set, the battle's type chart inverted. For example, Fire is super effective against Water.
 #define B_FLAG_AI_VS_AI_BATTLE      0     // If this flag is set, the player's Pokémon will be controlled by the AI in the next battle.
 #define B_FLAG_DYNAMAX_BATTLE       0     // If this flag is set, the ability to Dynamax in battle is enabled for all Trainers.
 #define B_FLAG_TERA_ORB_CHARGED     0     // If this flag is set, the Tera Orb is charged. It is automatically set upon healing and cleared upon Terastallizing once configured.
@@ -447,11 +447,11 @@
 #define B_POOL_SETTING_CONSISTENT_RNG       FALSE    // If set to TRUE, the same Trainer will always generate the same pool on the same save file.
 #define B_POOL_SETTING_USE_FIXED_SEED       FALSE    // If set to TRUE, RNG will use the fixed seed defined in B_POOL_SETTING_FIXED_SEED.
 #define B_POOL_SETTING_FIXED_SEED           0x1D4127 // "Random" number. Unless a mistake was made, it's へだら in the Emerald charmap, which should spell he-da-ra.
-#define B_POOL_RULE_SPECIES_CLAUSE          FALSE    // Only pick a single Pokémon of a unique National Pokédex number.
-#define B_POOL_RULE_EXCLUDE_FORMS           FALSE    // Exclude different forms from Species Clause.
-#define B_POOL_RULE_ITEM_CLAUSE             FALSE    // Only allow each item to be picked once.
-#define B_POOL_RULES_USE_ITEM_EXCLUSIONS    FALSE    // Exclude items listed in poolItemClauseExclusions.
-#define B_POOL_RULE_MEGA_STONE_CLAUSE       FALSE    // Pick only 1 Pokémon with a Mega Stone.
-#define B_POOL_RULE_Z_CRYSTAL_CLAUSE        FALSE    // Pick only 1 Pokémon with a Z-Crystal.
+#define B_POOL_RULE_SPECIES_CLAUSE          TRUE    // Only pick a single Pokémon of a unique National Pokédex number.
+#define B_POOL_RULE_EXCLUDE_FORMS           TRUE    // Exclude different forms from Species Clause.
+#define B_POOL_RULE_ITEM_CLAUSE             TRUE    // Only allow each item to be picked once.
+#define B_POOL_RULES_USE_ITEM_EXCLUSIONS    TRUE    // Exclude items listed in poolItemClauseExclusions.
+#define B_POOL_RULE_MEGA_STONE_CLAUSE       TRUE    // Pick only 1 Pokémon with a Mega Stone.
+#define B_POOL_RULE_Z_CRYSTAL_CLAUSE        TRUE    // Pick only 1 Pokémon with a Z-Crystal.
 
 #endif // GUARD_CONFIG_BATTLE_H

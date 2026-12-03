@@ -212,7 +212,7 @@ static u32 PickMonFromPool(const struct Trainer *trainer, u8 *poolIndexArray, u3
                 poolIndexArray[currIndex] = POOL_SLOT_DISABLED;
             if (!rules->excludeForms && chosenNatDex == currentNatDex)
                 poolIndexArray[currIndex] = POOL_SLOT_DISABLED;
-            if (rules->itemClause && currentItem != ITEM_NONE)
+            if (rules->itemClause && currentItem != ITEM_NONE && chosenItem == currentItem)
             {
                 if (rules->itemClauseExclusions)
                 {

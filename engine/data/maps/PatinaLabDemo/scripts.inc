@@ -496,3 +496,120 @@ PatinaLabDemo_BerriesItems:
 	.2byte ITEM_NONE
 PatinaLabDemo_BerriesText:
 	.string "BERRIES for 1 each!$"
+
+PatinaLabDemo_DemoDefeat:
+	.string "Experiment complete!$"
+PatinaLabDemo_NeedTwo:
+	.string "Bring two usable POKéMON.$"
+
+PatinaLabDemo_Battle_CORRODED::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_CORRODED, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_CORRODED::
+	msgbox PatinaLabDemo_Sign_CORRODEDText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_CORRODEDText:
+	.string "Corroded lowers a random stat\n"
+	.string "each turn. Acid-type moves\p"
+	.string "often inflict this condition.$"
+
+PatinaLabDemo_Battle_FROSTBITE::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_FROSTBITE, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_FROSTBITE::
+	msgbox PatinaLabDemo_Sign_FROSTBITEText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_FROSTBITEText:
+	.string "Frostbite is Ice's version of\n"
+	.string "Burn. It lowers Sp. Atk and\p"
+	.string "deals damage each turn.$"
+
+PatinaLabDemo_Battle_FROZEN::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_FROZEN, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_FROZEN::
+	msgbox PatinaLabDemo_Sign_FROZENText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_FROZENText:
+	.string "Frozen is Ice's version of\n"
+	.string "Paralysis. It reduces Speed\p"
+	.string "and may prevent a move.$"
+
+PatinaLabDemo_Battle_EEVEE::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_EEVEE, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_EEVEE::
+	msgbox PatinaLabDemo_Sign_EEVEEText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_EEVEEText:
+	.string "Patina has an Eeveelution for\n"
+	.string "every type, including the new\p"
+	.string "Acid type!$"
+
+PatinaLabDemo_Battle_REGIONAL::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_REGIONAL, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_REGIONAL::
+	msgbox PatinaLabDemo_Sign_REGIONALText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_REGIONALText:
+	.string "Pollution and heavy industry\n"
+	.string "have changed Patina's ecology.\p"
+	.string "Many POKéMON now specialize\n"
+	.string "in new environments.$"
+
+PatinaLabDemo_Battle_CAPmon::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_CAPMON, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_CAPmon::
+	msgbox PatinaLabDemo_Sign_CAPmonText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_CAPmonText:
+	.string "Many species once thought to\n"
+	.string "be rumors have recently been\p"
+	.string "discovered in Patina.$"
+
+PatinaLabDemo_Battle_ToxRain::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_TOXRAIN, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_ToxRain::
+	msgbox PatinaLabDemo_Sign_ToxRainText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_ToxRainText:
+	.string "Acid Rain damages POKéMON\n"
+	.string "each turn. Acid, Poison, Water\p"
+	.string "and Ground types are immune.$"
+
+PatinaLabDemo_Battle_TrickRoom::
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_TRICKROOM, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaLabDemo_Sign_TrickRoom::
+	msgbox PatinaLabDemo_Sign_TrickRoomText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_TrickRoomText:
+	.string "Trick Room reverses Speed\n"
+	.string "order within move priority.\p"
+	.string "Slow POKéMON move first!$"
+
+PatinaLabDemo_Battle_Inverse::
+	setflag FLAG_TEMP_10
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_INVERSE, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	clearflag FLAG_TEMP_10
+	release
+	end
+PatinaLabDemo_Sign_Inverse::
+	msgbox PatinaLabDemo_Sign_InverseText, MSGBOX_SIGN
+	end
+PatinaLabDemo_Sign_InverseText:
+	.string "This is an Inverse Battle!\n"
+	.string "Weaknesses become resistances,\p"
+	.string "and resistances and type\n"
+	.string "immunities become weaknesses.$"
