@@ -5,3 +5,4 @@ Build request: compile ROM after regional Pokedex review (2026-12-02).
 Build request: six-trainer wild demo and scientist dialogue (f23c9b6)
 Build request: compile laboratory background sign conversion (8c61389).
 Build request: fresh Patina demo compilation (2026-12-03 11:58 CST).
+Build request: truck exit to Patina Wilds diagnostic (a263de2).
