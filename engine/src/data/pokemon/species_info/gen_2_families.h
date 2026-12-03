@@ -4415,10 +4415,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 15,
         .weight = 415,
         .description = COMPOUND_STRING(
-            "A Girafarig is an herbivore--it eats\n"
-            "grass and tree shoots. While it is eating,\n"
-            "its tail makes chewing and swallowing\n"
-            "motions as if it were also eating."),
+            "Its secondary head produces corrosive\n"
+            "saliva that discourages predators. The\n"
+            "two heads occasionally disagree about\n"
+            "what to eat."),
         .pokemonScale = 281,
         .pokemonOffset = 1,
         .trainerScale = 256,
