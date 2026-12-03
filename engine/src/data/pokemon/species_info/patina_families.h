@@ -390,7 +390,10 @@
         .categoryName = _("Free Radical"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "After shedding its protective rock\n"
+            "shell, Isotore radiates incredible\n"
+            "energy as heat and electricity."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -460,7 +463,9 @@
         .categoryName = _("Filament"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "This Pokémon emits a pleasant, warm\n"
+            "glow at night."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -530,7 +535,11 @@
         .categoryName = _("Lantern"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Its brilliant light and helpful nature\n"
+            "are known to guide lost trainers and\n"
+            "Pokémon to safety through darkness and\n"
+            "inclement weather."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -600,7 +609,10 @@
         .categoryName = _("Wisp"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It resembles a mote of candlelight.\n"
+            "Trainers who mistake it for a helpful\n"
+            "Filamite end up lost and confused."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -670,7 +682,10 @@
         .categoryName = _("Wisp"),
         .height = 5,
         .weight = 100,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It dances around day and night,\n"
+            "seeking dark forests to illuminate\n"
+            "with fun and mischief."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
