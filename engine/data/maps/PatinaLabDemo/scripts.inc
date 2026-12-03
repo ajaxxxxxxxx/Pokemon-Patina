@@ -497,13 +497,41 @@ PatinaLabDemo_BerriesItems:
 PatinaLabDemo_BerriesText:
 	.string "BERRIES for 1 each!$"
 
+PatinaLabDemo_Intro_CORRODED:
+	.string "Let this experiment teach you\n"
+	.string "the effects of corrosion.$"
+PatinaLabDemo_Intro_FROSTBITE:
+	.string "Let this experiment teach you\n"
+	.string "the effects of frostbite.$"
+PatinaLabDemo_Intro_FROZEN:
+	.string "Let this experiment teach you\n"
+	.string "how freezing works.$"
+PatinaLabDemo_Intro_EEVEE:
+	.string "Let this experiment teach you\n"
+	.string "about Eeveelutions.$"
+PatinaLabDemo_Intro_REGIONAL:
+	.string "Let this experiment teach you\n"
+	.string "about regional adaptations.$"
+PatinaLabDemo_Intro_CAPMON:
+	.string "Let this experiment teach you\n"
+	.string "about newly found species.$"
+PatinaLabDemo_Intro_TOXRAIN:
+	.string "Let this experiment teach you\n"
+	.string "about Acid Rain.$"
+PatinaLabDemo_Intro_TRICKROOM:
+	.string "Let this experiment teach you\n"
+	.string "how Trick Room works.$"
+PatinaLabDemo_Intro_INVERSE:
+	.string "Let this experiment teach you\n"
+	.string "about inverse battles.$"
+
 PatinaLabDemo_DemoDefeat:
-	.string "Experiment complete!$"
+	.string "Experiment complete.$"
 PatinaLabDemo_NeedTwo:
 	.string "Bring two usable POKéMON.$"
 
 PatinaLabDemo_Battle_CORRODED::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_CORRODED, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_CORRODED, PatinaLabDemo_Intro_CORRODED, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaLabDemo_Sign_CORRODED::
@@ -515,7 +543,7 @@ PatinaLabDemo_Sign_CORRODEDText:
 	.string "often inflict this condition.$"
 
 PatinaLabDemo_Battle_FROSTBITE::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_FROSTBITE, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_FROSTBITE, PatinaLabDemo_Intro_FROSTBITE, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaLabDemo_Sign_FROSTBITE::
@@ -527,7 +555,7 @@ PatinaLabDemo_Sign_FROSTBITEText:
 	.string "deals damage each turn.$"
 
 PatinaLabDemo_Battle_FROZEN::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_FROZEN, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_FROZEN, PatinaLabDemo_Intro_FROZEN, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaLabDemo_Sign_FROZEN::
@@ -539,7 +567,7 @@ PatinaLabDemo_Sign_FROZENText:
 	.string "and may prevent a move.$"
 
 PatinaLabDemo_Battle_EEVEE::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_EEVEE, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_EEVEE, PatinaLabDemo_Intro_EEVEE, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaLabDemo_Sign_EEVEE::
@@ -551,7 +579,7 @@ PatinaLabDemo_Sign_EEVEEText:
 	.string "Acid type!$"
 
 PatinaLabDemo_Battle_REGIONAL::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_REGIONAL, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_REGIONAL, PatinaLabDemo_Intro_REGIONAL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaLabDemo_Sign_REGIONAL::
@@ -564,7 +592,7 @@ PatinaLabDemo_Sign_REGIONALText:
 	.string "in new environments.$"
 
 PatinaLabDemo_Battle_CAPmon::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_CAPMON, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_CAPMON, PatinaLabDemo_Intro_CAPMON, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaLabDemo_Sign_CAPmon::
@@ -576,7 +604,7 @@ PatinaLabDemo_Sign_CAPmonText:
 	.string "discovered in Patina.$"
 
 PatinaLabDemo_Battle_ToxRain::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_TOXRAIN, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_TOXRAIN, PatinaLabDemo_Intro_TOXRAIN, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaLabDemo_Sign_ToxRain::
@@ -588,7 +616,7 @@ PatinaLabDemo_Sign_ToxRainText:
 	.string "and Ground types are immune.$"
 
 PatinaLabDemo_Battle_TrickRoom::
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_TRICKROOM, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_TRICKROOM, PatinaLabDemo_Intro_TRICKROOM, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaLabDemo_Sign_TrickRoom::
@@ -601,7 +629,7 @@ PatinaLabDemo_Sign_TrickRoomText:
 
 PatinaLabDemo_Battle_Inverse::
 	setflag FLAG_TEMP_10
-	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_INVERSE, NULL, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINA_LAB_INVERSE, PatinaLabDemo_Intro_INVERSE, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	clearflag FLAG_TEMP_10
 	release
 	end
