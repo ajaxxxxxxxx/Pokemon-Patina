@@ -3420,7 +3420,10 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "This Pokémon uses its hardiness to\n"
+            "help trainers and other Pokémon\n"
+            "navigate difficult terrain."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -3499,7 +3502,10 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "This Pokémon uses its hardiness to\n"
+            "help trainers and other Pokémon\n"
+            "navigate difficult terrain."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -3578,7 +3584,10 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "This Pokémon learns the favorite\n"
+            "flowers of its trainer and spreads\n"
+            "their pollen as they travel."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -3657,7 +3666,10 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "This Pokémon learns the favorite\n"
+            "flowers of its trainer and spreads\n"
+            "their pollen as they travel."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -3736,7 +3748,11 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It appears near places associated with\n"
+            "strong memories. Its presence is\n"
+            "particularly comforting to trainers\n"
+            "who have experienced loss."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -3815,7 +3831,11 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It appears near places associated with\n"
+            "strong memories. Its presence is\n"
+            "particularly comforting to trainers\n"
+            "who have experienced loss."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -3894,7 +3914,10 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It frequently brushes against rough\n"
+            "surfaces just to show how tough its\n"
+            "coat is."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -3973,7 +3996,10 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "It frequently brushes against rough\n"
+            "surfaces just to show how tough its\n"
+            "coat is."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -4052,7 +4078,10 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Despite its size, it bravely protects\n"
+            "its friends from any challenger no\n"
+            "matter how strong."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -4131,7 +4160,10 @@
         .categoryName = _("Evolution"),
         .height = 3,
         .weight = 65,
-        .description = gFallbackPokedexText,
+        .description = COMPOUND_STRING(
+            "Despite its size, it bravely protects\n"
+            "its friends from any challenger no\n"
+            "matter how strong."),
         .pokemonScale = 476,
         .pokemonOffset = 18,
         .trainerScale = 256,
