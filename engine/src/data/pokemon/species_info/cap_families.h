@@ -377,7 +377,7 @@
         .speciesName = _("Aurumoth"),
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_AURUMOTH,
-        .categoryName = _("Good Star"),
+        .categoryName = _("Gold Star"),
         .height = 21,
         .weight = 1930,
         .description = gFallbackPokedexText,
