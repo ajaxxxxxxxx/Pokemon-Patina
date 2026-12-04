@@ -3102,6 +3102,14 @@ BattleScript_MoveEffectBurn::
 	destroyitempopup
 	goto BattleScript_UpdateEffectStatusIconRet
 
+BattleScript_ToxicBeakerActivates::
+	call BattleScript_ItemPopUp_Scripting
+BattleScript_MoveEffectCorroded::
+	statusanimation BS_EFFECT_BATTLER, STATUS1_POISON
+	printstring STRINGID_CORRODED_INFLICTED
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_UpdateEffectStatusIconRet
+
 BattleScript_MoveEffectFrostbite::
 	statusanimation BS_EFFECT_BATTLER
 	printfromtable gGotFrostbiteStringIds
