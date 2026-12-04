@@ -20,8 +20,6 @@ InsideOfTruck_EventScript_SetIntroFlags::
 	setflag FLAG_SYS_POKEMON_GET
 	setflag FLAG_SYS_POKEDEX_GET
 	setflag FLAG_SYS_PC_LANETTE
-	setflag FLAG_PATINA_POKE_RIDER
-	setflag FLAG_PATINA_EGG_MOVES
 	setflag FLAG_BADGE01_GET
 	setflag FLAG_BADGE02_GET
 	setflag FLAG_BADGE03_GET
@@ -33,6 +31,7 @@ InsideOfTruck_EventScript_SetIntroFlags::
 	giveitem ITEM_MEGA_RING, 1
 	giveitem ITEM_Z_POWER_RING, 1
 	giveitem ITEM_EXP_SHARE, 1
+	setflag FLAG_PATINA_EXP_SHARE
 	giveitem ITEM_TM_CASE, 1
 	@ Starting party (6)
 	givemon SPECIES_FAMILIEON, 50, ITEM_EEVEEITE, ITEM_POKE_BALL, NATURE_HARDY, , , 0, 0, 0, 0, 0, 0, 31, 31, 31, 31, 31, 31
