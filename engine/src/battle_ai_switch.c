@@ -1009,7 +1009,7 @@ static bool32 ShouldSwitchIfAbilityBenefit(struct SwitchAiContext *switchContext
     {
     case ABILITY_NATURAL_CURE:
         //Attempt to cure bad ailment
-        if (gBattleMons[switchContext->battler].status1 & (STATUS1_SLEEP | STATUS1_FREEZE | STATUS1_TOXIC_POISON)
+        if (gBattleMons[switchContext->battler].status1 & (STATUS1_SLEEP | STATUS1_TOXIC_POISON | STATUS1_CORRODED)
             && gAiLogicData->mostSuitableMonId[switchContext->battler] != PARTY_SLOT_NONE
             && (switchContext->hasStatRaised ? RandomPercentage(RNG_AI_SWITCH_NATURAL_CURE, GetSwitchChance(SHOULD_SWITCH_NATURAL_CURE_STRONG_STATS_RAISED)) : RandomPercentage(RNG_AI_SWITCH_NATURAL_CURE, GetSwitchChance(SHOULD_SWITCH_NATURAL_CURE_STRONG))))
             break;
@@ -1377,6 +1377,8 @@ void GetShouldSwitchMoveData(struct SwitchAiContext *switchContext)
             || nonVolatileStatus == MOVE_EFFECT_SLEEP
             || nonVolatileStatus == MOVE_EFFECT_TOXIC
             || nonVolatileStatus == MOVE_EFFECT_PARALYSIS
+            || nonVolatileStatus == MOVE_EFFECT_FREEZE
+            || nonVolatileStatus == MOVE_EFFECT_CORRODED
             || nonVolatileStatus == MOVE_EFFECT_BURN
             || aiMoveEffect == EFFECT_YAWN
             || aiMoveEffect == EFFECT_TRICK || aiMoveEffect == EFFECT_TRICK_ROOM || aiMoveEffect== EFFECT_WONDER_ROOM || aiMoveEffect ==  EFFECT_PSYCHO_SHIFT || aiMoveEffect == EFFECT_FIRST_TURN_ONLY)
