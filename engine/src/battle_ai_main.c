@@ -3931,6 +3931,14 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 }
                 break;
             case ABILITY_CONTRARY:
+                if (isFriendlyFireOK
+                 && (GetMoveNonVolatileStatus(move) == MOVE_EFFECT_CORRODED
+                  || MoveHasAdditionalEffect(move, MOVE_EFFECT_CORRODED)
+                  || (GetMoveEffect(move) == EFFECT_PSYCHO_SHIFT && (gBattleMons[battlerAtk].status1 & STATUS1_CORRODED) && aiData->abilities[battlerAtk] != ABILITY_CONTRARY))
+                 && CanSetNonVolatileStatus(battlerAtk, battlerAtkPartner, aiData->abilities[battlerAtk], atkPartnerAbility, MOVE_EFFECT_CORRODED, CHECK_TRIGGER)
+                 && !DoesSubstituteBlockMove(battlerAtk, battlerAtkPartner, move)
+                 && aiData->holdEffects[battlerAtkPartner] != HOLD_EFFECT_CURE_STATUS)
+                    RETURN_SCORE_PLUS(GOOD_EFFECT);
                 if (IsStatLoweringMove(move) && isFriendlyFireOK && ShouldTriggerAbility(battlerAtk, battlerAtkPartner, atkPartnerAbility))
                 {
                     if (moveTarget == TARGET_FOES_AND_ALLY)
@@ -4660,8 +4668,17 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
                 else
                     ADJUST_SCORE(-5);
             }
-            else if (!IsBattlerAlly(battlerAtk, battlerDef))
-                ADJUST_SCORE(DECENT_EFFECT);
+            else if (!IsBattlerAlly(battlerAtk, battlerDef) && !CanAIFaintTarget(battlerAtk, battlerDef, 0))
+            {
+                // Corrosion needs time to accumulate: favor healthy, durable opponents.
+                if (aiData->hpPercents[battlerDef] >= 60
+                 && (HasMoveWithEffect(battlerDef, EFFECT_REST)
+                  || HasMoveWithEffect(battlerDef, EFFECT_WISH)
+                  || GetSpeciesBaseDefense(gBattleMons[battlerDef].species) + GetSpeciesBaseSpDefense(gBattleMons[battlerDef].species) >= 200))
+                    ADJUST_SCORE(GOOD_EFFECT);
+                else
+                    ADJUST_SCORE(DECENT_EFFECT);
+            }
         }
         break;
     case MOVE_EFFECT_POISON:
