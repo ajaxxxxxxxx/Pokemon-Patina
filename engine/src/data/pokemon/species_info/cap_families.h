@@ -140,7 +140,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_POUND, 1 }, { MOVE_TAIL_WHIP, 1 }, { MOVE_EMBER, 4 }, { MOVE_DRAGON_BREATH, 8 }, { MOVE_ENCORE, 12 }, { MOVE_FLAME_WHEEL, 16 }, { MOVE_CHARM, 20 }, { MOVE_DRAGON_TAIL, 24 }, { MOVE_COSMIC_POWER, 28 }, { MOVE_SAFEGUARD, 32 }, { MOVE_FIRE_LASH, 36 }, { MOVE_FIRE_LASH, 36 }, { MOVE_DRAGON_PULSE, 40 }, { MOVE_HEALING_WISH, 44 }, { MOVE_DRAGON_RUSH, 48 }, { MOVE_FLARE_BLITZ, 52 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_POUND, 1 }, { MOVE_TAIL_WHIP, 1 }, { MOVE_EMBER, 4 }, { MOVE_DRAGON_BREATH, 8 }, { MOVE_ENCORE, 12 }, { MOVE_FLAME_WHEEL, 16 }, { MOVE_CHARM, 20 }, { MOVE_DRAGON_TAIL, 24 }, { MOVE_COSMIC_POWER, 28 }, { MOVE_SAFEGUARD, 32 }, { MOVE_FIRE_LASH, 36 }, { MOVE_DRAGON_PULSE, 40 }, { MOVE_HEALING_WISH, 44 }, { MOVE_DRAGON_RUSH, 48 }, { MOVE_FLARE_BLITZ, 52 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sSolotlTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_DEFOG, MOVE_LIFE_DEW, MOVE_TWISTER, MOVE_YAWN, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 35, SPECIES_ASTROLOTL}),
