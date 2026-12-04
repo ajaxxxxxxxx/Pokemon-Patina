@@ -1141,7 +1141,8 @@ static bool32 AI_IsMoveEffectInPlus(enum BattlerId battlerAtk, enum BattlerId ba
                     return TRUE;
                 break;
             case MOVE_EFFECT_CORRODED:
-                if (CanSetNonVolatileStatus(battlerAtk, battlerDef, abilityAtk, abilityDef, MOVE_EFFECT_CORRODED, CHECK_TRIGGER))
+                if (((abilityDef == ABILITY_CONTRARY) == IsBattlerAlly(battlerAtk, battlerDef))
+                 && CanSetNonVolatileStatus(battlerAtk, battlerDef, abilityAtk, abilityDef, MOVE_EFFECT_CORRODED, CHECK_TRIGGER))
                     return TRUE;
                 break;
             case MOVE_EFFECT_FREEZE:
