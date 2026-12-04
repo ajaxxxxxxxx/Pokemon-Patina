@@ -221,11 +221,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Ice Punch"),
         .description = COMPOUND_STRING(
             "An icy punch that may\n"
-        #if B_USE_FROSTBITE
             "leave the foe with frostbite."),
-        #else
-            "freeze the foe."),
-        #endif
         .effect = EFFECT_HIT,
         .power = 75,
         .type = TYPE_ICE,
@@ -237,7 +233,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .makesContact = TRUE,
         .punchingMove = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_FREEZE_OR_FROSTBITE,
+            .moveEffect = MOVE_EFFECT_FROSTBITE,
             .chance = 10,
         }),
         .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
@@ -1594,11 +1590,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Ice Beam"),
         .description = COMPOUND_STRING(
             "Blasts the foe with an icy\n"
-        #if B_USE_FROSTBITE
             "beam. May cause frostbite."),
-        #else
-            "beam that may freeze it."),
-        #endif
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 90 : 95,
         .type = TYPE_ICE,
@@ -1608,9 +1600,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            // The following effect is also relevant in src/battle_pike.c
-            // If you cherry-pick this to use something other than the config, make sure to update it there too
-            .moveEffect = MOVE_EFFECT_FREEZE_OR_FROSTBITE,
+
+            .moveEffect = MOVE_EFFECT_FROSTBITE,
             .chance = 10,
         }),
         .contestEffect = C_UPDATED_MOVE_EFFECTS >= GEN_6 ? CONTEST_EFFECT_BADLY_STARTLE_FRONT_MON : CONTEST_EFFECT_STARTLE_MONS_SAME_TYPE_APPEAL,
@@ -1626,11 +1617,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Blizzard"),
         .description = COMPOUND_STRING(
             "Hits the foes with an icy\n"
-        #if B_USE_FROSTBITE
-            "storm. May cause frostbite."),
-        #else
             "storm that may freeze."),
-        #endif
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 110 : 120,
         .type = TYPE_ICE,
@@ -1642,7 +1629,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .windMove = TRUE,
         .alwaysHitsInHailSnow = B_BLIZZARD_HAIL >= GEN_4,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_FREEZE_OR_FROSTBITE,
+            .moveEffect = MOVE_EFFECT_FREEZE,
             .chance = 10,
         }),
         .contestEffect = C_UPDATED_MOVE_EFFECTS >= GEN_6 ? CONTEST_EFFECT_BADLY_STARTLE_PREV_MONS : CONTEST_EFFECT_HIGHLY_APPEALING,
@@ -4510,19 +4497,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Tri Attack"),
     #if B_UPDATED_MOVE_DATA >= GEN_2
-        #if B_USE_FROSTBITE
-        .description = COMPOUND_STRING(
-            "Fires three types of beams.\n"
-            "May burn/parlyz/frostbite."),
-        #else
         .description = COMPOUND_STRING(
             "Fires three types of beams.\n"
             "May burn/paralyze/freeze."),
-        #endif
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_RANDOM_FROM_LIST,
             .chance = 20,
-            .argument.randomMoveEffects = { MOVE_EFFECT_BURN, MOVE_EFFECT_PARALYSIS, MOVE_EFFECT_FREEZE_OR_FROSTBITE },
+            .argument.randomMoveEffects = { MOVE_EFFECT_BURN, MOVE_EFFECT_PARALYSIS, MOVE_EFFECT_FREEZE },
         }),
     #else
         .description = COMPOUND_STRING(
@@ -5100,11 +5081,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Powder Snow"),
         .description = COMPOUND_STRING(
             "Blasts the foes with a snowy\n"
-        #if B_USE_FROSTBITE
             "gust. May cause frostbite."),
-        #else
-            "gust. May cause freezing."),
-        #endif
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_ICE,
@@ -5114,7 +5091,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_FREEZE_OR_FROSTBITE,
+            .moveEffect = MOVE_EFFECT_FROSTBITE,
             .chance = 10,
         }),
         .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
@@ -11816,11 +11793,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Ice Fang"),
         .description = COMPOUND_STRING(
             "May cause flinching or\n"
-        #if B_USE_FROSTBITE
-            "leave the foe with frostbite."),
-        #else
             "leave the foe frozen."),
-        #endif
         .effect = EFFECT_HIT,
         .power = 65,
         .type = TYPE_ICE,
@@ -11832,7 +11805,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .makesContact = TRUE,
         .bitingMove = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_FREEZE_OR_FROSTBITE,
+            .moveEffect = MOVE_EFFECT_FREEZE,
             .chance = 10,
         },
         {
@@ -15237,7 +15210,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Ice Burn"),
         .description = COMPOUND_STRING(
             "A powerful 2-turn move that\n"
-            "may inflict a burn."),
+            "may cause frostbite."),
         .effect = EFFECT_TWO_TURNS_ATTACK,
         .power = 140,
         .type = TYPE_ICE,
@@ -15251,7 +15224,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .instructBanned = TRUE,
         .argument.twoTurnAttack = { .stringId = STRINGID_CLOAKEDINAFREEZINGLIGHT },
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_BURN,
+            .moveEffect = MOVE_EFFECT_FROSTBITE,
             .chance = 30,
         }),
         .contestEffect = CONTEST_EFFECT_AFFECTED_BY_PREV_APPEAL,
@@ -15763,11 +15736,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         #if B_UPDATED_MOVE_DATA < GEN_CHAMPIONS
         .description = COMPOUND_STRING(
             "Super effective on Water-\n"
-            #if B_USE_FROSTBITE == TRUE
-                "types. May cause frostbite."),
-            #else
                 "types. May cause freezing."),
-            #endif
         #else
         .description = COMPOUND_STRING(
             "Super effective on Water-\n"
@@ -15784,7 +15753,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .argument = { .type = TYPE_WATER },
     #if B_UPDATED_MOVE_DATA < GEN_CHAMPIONS
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_FREEZE_OR_FROSTBITE,
+            .moveEffect = MOVE_EFFECT_FREEZE,
             .chance = 10,
         }),
     #endif
@@ -20396,11 +20365,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Freezing Glare"),
         .description = COMPOUND_STRING(
             "Shoots psychic power from\n"
-        #if B_USE_FROSTBITE
-            "the eyes. May frostbite."),
-        #else
             "the eyes. May freeze the foe."),
-        #endif
         .power = 90,
         .effect = EFFECT_HIT,
         .type = TYPE_PSYCHIC,
@@ -20411,7 +20376,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .category = DAMAGE_CATEGORY_SPECIAL,
         .metronomeBanned = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_FREEZE_OR_FROSTBITE,
+            .moveEffect = MOVE_EFFECT_FREEZE,
             .chance = 10,
         }),
         .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
@@ -24401,5 +24366,584 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .ignoresProtect = TRUE,
         .battleAnimScript = gBattleAnimMove_GMaxRapidFlow,
+    },
+
+    [MOVE_CAUSTIC_SPIT] =
+    {
+        .name = COMPOUND_STRING("Caustic Spit"),
+        .description = COMPOUND_STRING(
+            "Spits caustic liquid.\n"
+            "May burn the foe."),
+        .effect = EFFECT_HIT,
+        .power = 30,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 25,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_BURN, .chance = 20 }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_AcidSpray,
+    },
+
+    [MOVE_CORROSIVE_SPIT] =
+    {
+        .name = COMPOUND_STRING("Corrosive Spit"),
+        .description = COMPOUND_STRING(
+            "Spits corrosive liquid.\n"
+            "May poison the foe."),
+        .effect = EFFECT_HIT,
+        .power = 40,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 25,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_POISON, .chance = 10 }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_Sludge,
+    },
+
+    [MOVE_EROSION] =
+    {
+        .name = COMPOUND_STRING("Erosion"),
+        .description = COMPOUND_STRING(
+            "May lower one random\n"
+            "combat stat of the foe."),
+        .effect = EFFECT_HIT,
+        .power = 40,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 25,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_RANDOM_COMBAT_STAT_MINUS, .chance = 30 }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_Acid,
+    },
+
+    [MOVE_CAUSTIC_SPRAY] =
+    {
+        .name = COMPOUND_STRING("Caustic Spray"),
+        .description = COMPOUND_STRING(
+            "Sprays caustic liquid.\n"
+            "May burn the foe."),
+        .effect = EFFECT_HIT,
+        .power = 65,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_BURN, .chance = 10 }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_AcidSpray,
+    },
+
+    [MOVE_CORROSIVE_JET] =
+    {
+        .name = COMPOUND_STRING("Corrosive Jet"),
+        .description = COMPOUND_STRING(
+            "Fires a corrosive jet.\n"
+            "May burn the foe."),
+        .effect = EFFECT_HIT,
+        .power = 90,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_BURN, .chance = 10 }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_Flamethrower,
+    },
+
+    [MOVE_CHEMICAL_TORRENT] =
+    {
+        .name = COMPOUND_STRING("Chemical Torrent"),
+        .description = COMPOUND_STRING(
+            "Unleashes a chemical blast.\n"
+            "May burn the foe."),
+        .effect = EFFECT_HIT,
+        .power = 110,
+        .type = TYPE_ACID,
+        .accuracy = 85,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_BURN, .chance = 10 }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_HydroPump,
+    },
+
+    [MOVE_CAUSTIC_BEAM] =
+    {
+        .name = COMPOUND_STRING("Caustic Beam"),
+        .description = COMPOUND_STRING(
+            "Fires a powerful acid beam.\n"
+            "Harshly lowers user's Sp. Atk."),
+        .effect = EFFECT_HIT,
+        .power = 130,
+        .type = TYPE_ACID,
+        .accuracy = 90,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_STAT_MINUS, .spAtk = 2, .self = TRUE }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_Overheat,
+    },
+
+    [MOVE_ACIDIC_MIST] =
+    {
+        .name = COMPOUND_STRING("Acidic Mist"),
+        .description = COMPOUND_STRING(
+            "Engulfs all adjacent foes\n"
+            "and allies. May poison."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_FOES_AND_ALLY,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_POISON, .chance = 10 }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_SludgeWave,
+    },
+
+    [MOVE_PENETRATING_SOLUTION] =
+    {
+        .name = COMPOUND_STRING("Penetrating Sol."),
+        .description = COMPOUND_STRING(
+            "Special attack that targets\n"
+            "the foe's Defense."),
+        .effect = EFFECT_PSYSHOCK,
+        .power = 80,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_Psyshock,
+    },
+
+    [MOVE_ETCH] =
+    {
+        .name = COMPOUND_STRING("Etch"),
+        .description = COMPOUND_STRING(
+            "Etches the foe with\n"
+            "corrosive contact."),
+        .effect = EFFECT_HIT,
+        .power = 40,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 30,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .battleAnimScript = gBattleAnimMove_Scratch,
+    },
+
+    [MOVE_CAUSTIC_FANG] =
+    {
+        .name = COMPOUND_STRING("Caustic Fang"),
+        .description = COMPOUND_STRING(
+            "A caustic bite. May burn\n"
+            "or make the foe flinch."),
+        .effect = EFFECT_HIT,
+        .power = 65,
+        .type = TYPE_ACID,
+        .accuracy = 95,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_BURN, .chance = 10 }, { .moveEffect = MOVE_EFFECT_FLINCH, .chance = 10 }),
+        .makesContact = TRUE,
+        .bitingMove = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .battleAnimScript = gBattleAnimMove_FireFang,
+    },
+
+    [MOVE_CORROSIVE_PUNCH] =
+    {
+        .name = COMPOUND_STRING("Corrosive Punch"),
+        .description = COMPOUND_STRING(
+            "A corrosive punch that\n"
+            "may burn the foe."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_BURN, .chance = 10 }),
+        .makesContact = TRUE,
+        .punchingMove = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .battleAnimScript = gBattleAnimMove_FirePunch,
+    },
+
+    [MOVE_CAUSTIC_RUSH] =
+    {
+        .name = COMPOUND_STRING("Caustic Rush"),
+        .description = COMPOUND_STRING(
+            "Rushes at the foe with acid.\n"
+            "Usually strikes first."),
+        .effect = EFFECT_HIT,
+        .power = 40,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 1,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .battleAnimScript = gBattleAnimMove_AquaJet,
+    },
+
+    [MOVE_CHEMICAL_BARRAGE] =
+    {
+        .name = COMPOUND_STRING("Chemical Barrage"),
+        .description = COMPOUND_STRING(
+            "Hurls chemicals at the foe\n"
+            "2 to 5 times in a row."),
+        .effect = EFFECT_HIT,
+        .power = 25,
+        .type = TYPE_ACID,
+        .accuracy = 90,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .multiHit = TRUE,
+        .ballisticMove = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .battleAnimScript = gBattleAnimMove_RockBlast,
+    },
+
+    [MOVE_CORROSIVE_CLAW] =
+    {
+        .name = COMPOUND_STRING("Corrosive Claw"),
+        .description = COMPOUND_STRING(
+            "Slashes with corrosive claws.\n"
+            "High critical-hit ratio."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .criticalHitStage = 1,
+        .makesContact = TRUE,
+        .slicingMove = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .battleAnimScript = gBattleAnimMove_ShadowClaw,
+    },
+
+    [MOVE_DISSOLVING_STRIKE] =
+    {
+        .name = COMPOUND_STRING("Dissolving Strk"),
+        .description = COMPOUND_STRING(
+            "A destructive strike that\n"
+            "also hurts the user."),
+        .effect = EFFECT_RECOIL,
+        .power = 120,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .argument = { .recoilPercentage = 33 },
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .battleAnimScript = gBattleAnimMove_DoubleEdge,
+    },
+
+    [MOVE_OSMOTIC_STRIKE] =
+    {
+        .name = COMPOUND_STRING("Osmotic Strike"),
+        .description = COMPOUND_STRING(
+            "Physical attack that targets\n"
+            "the foe's Sp. Def."),
+        .effect = EFFECT_OSMOTIC_STRIKE,
+        .power = 80,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .battleAnimScript = gBattleAnimMove_Psyshock,
+    },
+
+    [MOVE_CAUSTIC_COATING] =
+    {
+        .name = COMPOUND_STRING("Caustic Coating"),
+        .description = COMPOUND_STRING(
+            "Coats the foe in acid\n"
+            "to inflict a burn."),
+        .effect = EFFECT_NON_VOLATILE_STATUS,
+        .power = 0,
+        .type = TYPE_ACID,
+        .accuracy = 85,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .argument = { .nonVolatileStatus = MOVE_EFFECT_BURN },
+        .magicCoatAffected = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_WillOWisp,
+    },
+
+    [MOVE_CHEMICAL_CONTAMINATION] =
+    {
+        .name = COMPOUND_STRING("Chemical Contam."),
+        .description = COMPOUND_STRING(
+            "Contaminates the foe\n"
+            "to badly poison it."),
+        .effect = EFFECT_NON_VOLATILE_STATUS,
+        .power = 0,
+        .type = TYPE_ACID,
+        .accuracy = 90,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .argument = { .nonVolatileStatus = MOVE_EFFECT_TOXIC },
+        .magicCoatAffected = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_Toxic,
+    },
+
+    [MOVE_ARMOR_DISSOLUTION] =
+    {
+        .name = COMPOUND_STRING("Armor Dissolut."),
+        .description = COMPOUND_STRING(
+            "Dissolves the foe's armor.\n"
+            "Harshly lowers Defense."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = STAT_CHANGE_EFFECT_MINUS, .defense = 2 }),
+        .magicCoatAffected = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_GastroAcid,
+    },
+
+    [MOVE_SOLVENT_MIST] =
+    {
+        .name = COMPOUND_STRING("Solvent Mist"),
+        .description = COMPOUND_STRING(
+            "A solvent mist that harshly\n"
+            "lowers the foe's Sp. Def."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = STAT_CHANGE_EFFECT_MINUS, .spDef = 2 }),
+        .magicCoatAffected = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_AcidSpray,
+    },
+
+    [MOVE_CONCENTRATE] =
+    {
+        .name = COMPOUND_STRING("Concentrate"),
+        .description = COMPOUND_STRING(
+            "Concentrates caustic power.\n"
+            "Sharply raises Sp. Atk."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_ACID,
+        .accuracy = 0,
+        .pp = 20,
+        .target = TARGET_USER,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = STAT_CHANGE_EFFECT_PLUS, .spAtk = 2 }),
+        .snatchAffected = TRUE,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_Minimize,
+    },
+
+    [MOVE_RADICAL_BLAST] =
+    {
+        .name = COMPOUND_STRING("Radical Blast"),
+        .description = COMPOUND_STRING(
+            "Hits 2 to 5 times. Each hit\n"
+            "may burn or poison."),
+        .effect = EFFECT_HIT,
+        .power = 20,
+        .type = TYPE_ROCK,
+        .accuracy = 90,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .multiHit = TRUE,
+        .ballisticMove = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_BURN,
+            .chance = 10,
+        }, {
+            .moveEffect = MOVE_EFFECT_POISON,
+            .chance = 10,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .battleAnimScript = gBattleAnimMove_RockBlast,
+    },
+
+    [MOVE_CAUSTIC_SQUALL] =
+    {
+        .name = COMPOUND_STRING("Caustic Squall"),
+        .description = COMPOUND_STRING(
+            "A physical acid gust that\n"
+            "targets the foe's Sp. Def."),
+        .effect = EFFECT_OSMOTIC_STRIKE,
+        .power = 50,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .battleAnimScript = gBattleAnimMove_AquaJet,
+    },
+
+    [MOVE_ACID_DRIZZLE] =
+    {
+        .name = COMPOUND_STRING("Acid Drizzle"),
+        .description = COMPOUND_STRING(
+            "A special acid shower that\n"
+            "targets the foe's Defense."),
+        .effect = EFFECT_PSYSHOCK,
+        .power = 50,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_AcidSpray,
+    },
+
+    [MOVE_ACID_RAIN] =
+    {
+        .name = COMPOUND_STRING("Acid Rain"),
+        .description = COMPOUND_STRING("Caustic rain damages foes\n" "and allies for 5 turns."),
+        .effect = EFFECT_WEATHER,
+        .type = TYPE_ACID,
+        .pp = 5,
+        .target = TARGET_FIELD,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .argument = { .weatherType = BATTLE_WEATHER_ACID_RAIN },
+        .battleAnimScript = gBattleAnimMove_RainDance,
+    },
+
+    [MOVE_CORRODE] =
+    {
+        .name = COMPOUND_STRING("Corrode"),
+        .description = COMPOUND_STRING("Corrodes the foe,\n" "lowering stats each turn."),
+        .effect = EFFECT_NON_VOLATILE_STATUS,
+        .type = TYPE_ACID,
+        .accuracy = 85,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .argument = { .nonVolatileStatus = MOVE_EFFECT_CORRODED },
+        .magicCoatAffected = TRUE,
+        .contestEffect = CONTEST_EFFECT_WORSEN_CONDITION_OF_PREV_MONS,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_GastroAcid,
+    },
+
+    [MOVE_LIGHT_LEVY] =
+    {
+        .name = COMPOUND_STRING("Light Levy"),
+        .description = COMPOUND_STRING(
+            "Drains energy with a bolt\n"
+            "and heals 75% of damage."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_ELECTRIC,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .healingMove = B_HEAL_BLOCKING >= GEN_6,
+        .contestEffect = CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONES,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_ABSORB,
+            .argument.absorbPercentage = 75,
+        }),
+        .battleAnimScript = gBattleAnimMove_Thunder,
     },
 };
