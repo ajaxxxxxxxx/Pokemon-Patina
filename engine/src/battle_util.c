@@ -4032,6 +4032,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
         }
             break;
+        case ABILITY_CAUSTIC_BODY:
         case ABILITY_POISON_POINT:
             if (GetConfig(B_ABILITY_TRIGGER_CHANCE) >= GEN_4 ? RandomPercentage(RNG_POISON_POINT, 30) : RandomChance(RNG_POISON_POINT, 1, 3))
             {
@@ -4055,6 +4056,26 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
             }
             break;
+        case ABILITY_CORROSIVE_BODY:
+        {
+            enum Ability abilityAtk = GetBattlerAbility(gBattlerAttacker);
+            if (IsBattlerAlive(gBattlerAttacker)
+             && !gSpecialStatuses[gBattlerAttacker].attackerInParty
+             && !gBattleStruct->unableToUseMove
+             && IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
+             && CanSetNonVolatileStatus(battler, gBattlerAttacker, gLastUsedAbility, abilityAtk, MOVE_EFFECT_CORRODED, CHECK_TRIGGER)
+             && !CanBattlerAvoidContactEffects(gBattlerAttacker, battler, abilityAtk, GetBattlerHoldEffect(gBattlerAttacker), move)
+             && RandomPercentage(RNG_POISON_POINT, 30))
+            {
+                gEffectBattler = gBattlerAttacker;
+                gBattleScripting.battler = battler;
+                gBattleScripting.moveEffect = MOVE_EFFECT_CORRODED;
+                PREPARE_ABILITY_BUFFER(gBattleTextBuff1, gLastUsedAbility);
+                BattleScriptCall(BattleScript_AbilityStatusEffect);
+                effect++;
+            }
+            break;
+        }
         case ABILITY_STATIC:
             if (GetConfig(B_ABILITY_TRIGGER_CHANCE) >= GEN_4 ? RandomPercentage(RNG_STATIC, 30) : RandomChance(RNG_STATIC, 1, 3))
             {
@@ -4240,6 +4261,22 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
     case ABILITYEFFECT_MOVE_END_ATTACKER: // Same as above, but for attacker. battler should be the target instead of the attacker.
         switch (gLastUsedAbility) // Should always reset battler to gBattlerAttacker to have correct gBattlerAbility at the end
         {
+        case ABILITY_CORROSIVE_TOUCH:
+            if (IsBattlerAlive(battler)
+             && !IsMoveEffectBlockedByTarget(GetBattlerAbility(battler))
+             && CanSetNonVolatileStatus(gBattlerAttacker, battler, gLastUsedAbility, GetBattlerAbility(battler), MOVE_EFFECT_CORRODED, CHECK_TRIGGER)
+             && IsMoveMakingContact(gBattlerAttacker, battler, GetBattlerAbility(gBattlerAttacker), GetBattlerHoldEffect(gBattlerAttacker), move)
+             && IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
+             && RandomPercentage(RNG_POISON_TOUCH, 30))
+            {
+                gEffectBattler = battler;
+                gBattleScripting.battler = gBattlerAttacker;
+                gBattleScripting.moveEffect = MOVE_EFFECT_CORRODED;
+                PREPARE_ABILITY_BUFFER(gBattleTextBuff1, gLastUsedAbility);
+                BattleScriptCall(BattleScript_AbilityStatusEffect);
+                effect++;
+            }
+            break;
         case ABILITY_POISON_TOUCH:
             if (IsBattlerAlive(battler)
              && !IsMoveEffectBlockedByTarget(GetBattlerAbility(battler))
@@ -10774,6 +10811,7 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     case ABILITY_COMPOUND_EYES:
         calc = (calc * 130) / 100; // 1.3 compound eyes boost
         break;
+    case ABILITY_BURNING_BRIGHTLY:
     case ABILITY_VICTORY_STAR:
         calc = (calc * 110) / 100; // 1.1 victory star boost
         break;
@@ -10808,6 +10846,7 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     enum BattlerId atkAlly = GetPartnerBattler(battlerAtk);
     switch (cv->abilities[atkAlly])
     {
+    case ABILITY_BURNING_BRIGHTLY:
     case ABILITY_VICTORY_STAR:
         if (IsBattlerAlive(atkAlly))
             calc = (calc * 110) / 100; // 1.1 ally's victory star boost
@@ -10837,7 +10876,9 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     switch (cv->holdEffects[battlerDef])
     {
     case HOLD_EFFECT_EVASION_UP:
-        calc = (calc * (100 - defParam)) / 100;
+        if (cv->abilities[battlerAtk] != ABILITY_BURNING_BRIGHTLY
+         && !(IsBattlerAlive(atkAlly) && cv->abilities[atkAlly] == ABILITY_BURNING_BRIGHTLY))
+            calc = (calc * (100 - defParam)) / 100;
         break;
     default:
         break;
