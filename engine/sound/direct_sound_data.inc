@@ -1094,11 +1094,6 @@ Cry_SlowbroMega::
 .endif
 .endif @ P_MODIFIED_MEGA_CRIES
 .if P_GALARIAN_FORMS == TRUE
-	.align 2
-Cry_SlowpokeGalar::
-.if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/cries/slowpoke_galar.bin"
-.endif
 
 .endif @ P_GALARIAN_FORMS
 .endif @ P_FAMILY_SLOWPOKE
@@ -1705,56 +1700,16 @@ Cry_Eevee::
 	.incbin "sound/direct_sound_samples/cries/eevee.bin"
 .endif
 
-	.align 2
-Cry_Vaporeon::
-.if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/cries/vaporeon.bin"
-.endif
 
-	.align 2
-Cry_Jolteon::
-.if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/cries/jolteon.bin"
-.endif
 
-	.align 2
-Cry_Flareon::
-.if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/cries/flareon.bin"
-.endif
 
 .if P_GEN_2_CROSS_EVOS == TRUE
-	.align 2
-Cry_Espeon::
-.if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/cries/espeon.bin"
-.endif
 
-	.align 2
-Cry_Umbreon::
-.if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/cries/umbreon.bin"
-.endif
 .endif @ P_GEN_2_CROSS_EVOS
 .if P_GEN_4_CROSS_EVOS == TRUE
-	.align 2
-Cry_Leafeon::
-.if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/cries/leafeon.bin"
-.endif
 
-	.align 2
-Cry_Glaceon::
-.if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/cries/glaceon.bin"
-.endif
 .endif @ P_GEN_4_CROSS_EVOS
 .if P_GEN_6_CROSS_EVOS == TRUE
-	.align 2
-Cry_Sylveon::
-.if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/cries/sylveon.bin"
-.endif
 .endif @ P_GEN_6_CROSS_EVOS
 .endif @ P_FAMILY_EEVEE
 

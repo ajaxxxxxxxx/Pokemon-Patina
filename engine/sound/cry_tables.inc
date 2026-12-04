@@ -204,7 +204,7 @@ gCryTable::
 	cry Cry_SlowbroMega
 .endif @ P_MODIFIED_MEGA_CRIES
 .if P_GALARIAN_FORMS == TRUE
-	cry Cry_SlowpokeGalar
+
 .endif @ P_GALARIAN_FORMS
 .endif @ P_FAMILY_SLOWPOKE
 .if P_FAMILY_MAGNEMITE == TRUE
@@ -408,19 +408,19 @@ gCryTable::
 .endif @ P_FAMILY_DITTO
 .if P_FAMILY_EEVEE == TRUE
 	cry Cry_Eevee
-	cry Cry_Vaporeon
-	cry Cry_Jolteon
-	cry Cry_Flareon
+
+
+
 .if P_GEN_2_CROSS_EVOS == TRUE
-	cry Cry_Espeon
-	cry Cry_Umbreon
+
+
 .endif @ P_GEN_2_CROSS_EVOS
 .if P_GEN_4_CROSS_EVOS == TRUE
-	cry Cry_Leafeon
-	cry Cry_Glaceon
+
+
 .endif @ P_GEN_4_CROSS_EVOS
 .if P_GEN_6_CROSS_EVOS == TRUE
-	cry Cry_Sylveon
+
 .endif @ P_GEN_6_CROSS_EVOS
 .endif @ P_FAMILY_EEVEE
 	cry Cry_Porygon
@@ -2760,7 +2760,7 @@ gCryTable_Reverse::
 	cry_reverse Cry_SlowbroMega
 .endif @ P_MODIFIED_MEGA_CRIES
 .if P_GALARIAN_FORMS == TRUE
-	cry_reverse Cry_SlowpokeGalar
+
 .endif @ P_GALARIAN_FORMS
 .endif @ P_FAMILY_SLOWPOKE
 .if P_FAMILY_MAGNEMITE == TRUE
@@ -2964,19 +2964,19 @@ gCryTable_Reverse::
 .endif @ P_FAMILY_DITTO
 .if P_FAMILY_EEVEE == TRUE
 	cry_reverse Cry_Eevee
-	cry_reverse Cry_Vaporeon
-	cry_reverse Cry_Jolteon
-	cry_reverse Cry_Flareon
+
+
+
 .if P_GEN_2_CROSS_EVOS == TRUE
-	cry_reverse Cry_Espeon
-	cry_reverse Cry_Umbreon
+
+
 .endif @ P_GEN_2_CROSS_EVOS
 .if P_GEN_4_CROSS_EVOS == TRUE
-	cry_reverse Cry_Leafeon
-	cry_reverse Cry_Glaceon
+
+
 .endif @ P_GEN_4_CROSS_EVOS
 .if P_GEN_6_CROSS_EVOS == TRUE
-	cry_reverse Cry_Sylveon
+
 .endif @ P_GEN_6_CROSS_EVOS
 .endif @ P_FAMILY_EEVEE
 	cry_reverse Cry_Porygon
