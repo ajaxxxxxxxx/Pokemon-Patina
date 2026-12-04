@@ -16117,9 +16117,9 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_PokeshiDoll,
         .iconPalette = gItemIconPalette_PokeshiDoll,
     },
-    [ITEM_BUTTERFREEITE] =
+    [ITEM_BUTTERITE] =
     {
-        .name = ITEM_NAME("Butterfreeite"),
+        .name = ITEM_NAME("Butterite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
