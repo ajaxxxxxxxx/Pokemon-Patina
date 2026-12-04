@@ -1140,6 +1140,12 @@ static bool32 AI_IsMoveEffectInPlus(enum BattlerId battlerAtk, enum BattlerId ba
                 if (AI_CanBurn(battlerAtk, battlerDef, abilityDef, GetPartnerBattler(battlerAtk), move, MOVE_NONE))
                     return TRUE;
                 break;
+            case MOVE_EFFECT_CORRODED:
+                if (CanSetNonVolatileStatus(battlerAtk, battlerDef, abilityAtk, abilityDef, MOVE_EFFECT_CORRODED, CHECK_TRIGGER))
+                    return TRUE;
+                break;
+            case MOVE_EFFECT_FREEZE:
+            case MOVE_EFFECT_FROSTBITE:
             case MOVE_EFFECT_FREEZE_OR_FROSTBITE:
                 if (CanBeFrozen(battlerAtk, battlerDef, abilityDef))
                     return TRUE;
@@ -3781,6 +3787,8 @@ static bool32 AI_IsFreezeSpeedControl(enum BattlerId battlerAtk, enum Move move)
 {
     return GetMoveNonVolatileStatus(move) == MOVE_EFFECT_FREEZE
         || MoveHasAdditionalEffect(move, MOVE_EFFECT_FREEZE)
+        || (!B_USE_FROSTBITE && (GetMoveNonVolatileStatus(move) == MOVE_EFFECT_FREEZE_OR_FROSTBITE
+            || MoveHasAdditionalEffect(move, MOVE_EFFECT_FREEZE_OR_FROSTBITE)))
         || (GetMoveEffect(move) == EFFECT_PSYCHO_SHIFT && (gBattleMons[battlerAtk].status1 & STATUS1_FREEZE));
 }
 
@@ -3865,7 +3873,7 @@ bool32 ShouldTryToFlinch(enum BattlerId battlerAtk, enum BattlerId battlerDef, e
         return FALSE;
     }
     else if ((atkAbility == ABILITY_SERENE_GRACE
-      || gBattleMons[battlerDef].status1 & STATUS1_PARALYSIS
+      || gBattleMons[battlerDef].status1 & STATUS1_SPEED_CONTROL
       || gBattleMons[battlerDef].volatiles.infatuation
       || gBattleMons[battlerDef].volatiles.confusionTimer > 0)
       || ((AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)) && CanTargetFaintAi(battlerDef, battlerAtk)))
@@ -5050,7 +5058,12 @@ void IncreaseParalyzeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         u32 atkSpeed = gAiLogicData->speedStats[battlerAtk];
         u32 defSpeed = gAiLogicData->speedStats[battlerDef];
 
-        if ((defSpeed >= atkSpeed && defSpeed / 2 < atkSpeed) // You'll go first after paralyzing foe
+        u32 reducedSpeed = defSpeed / (GetConfig(B_PARALYSIS_SPEED) >= GEN_7 ? 2 : 4);
+        bool32 changesOrder = !(gFieldStatuses & STATUS_FIELD_TRICK_ROOM)
+            && gAiLogicData->abilities[battlerDef] != ABILITY_QUICK_FEET
+            && defSpeed >= atkSpeed && reducedSpeed < atkSpeed;
+
+        if (changesOrder
           || IsPowerBasedOnStatus(battlerAtk, EFFECT_DOUBLE_POWER_ON_ARG_STATUS, AI_IsFreezeSpeedControl(battlerAtk, move) ? STATUS1_FREEZE : STATUS1_PARALYSIS)
           || (HasMoveWithMoveEffectExcept(battlerAtk, MOVE_EFFECT_FLINCH, EFFECT_FIRST_TURN_ONLY)) // filter out Fake Out
           || gBattleMons[battlerDef].volatiles.infatuation
@@ -5103,7 +5116,7 @@ void IncreaseConfusionScore(enum BattlerId battlerAtk, enum BattlerId battlerDef
       && gAiLogicData->holdEffects[battlerDef] != HOLD_EFFECT_CURE_CONFUSION
       && gAiLogicData->holdEffects[battlerDef] != HOLD_EFFECT_CURE_STATUS)
     {
-        if (gBattleMons[battlerDef].status1 & STATUS1_PARALYSIS
+        if (gBattleMons[battlerDef].status1 & STATUS1_SPEED_CONTROL
           || gBattleMons[battlerDef].volatiles.infatuation
           || (gAiLogicData->abilities[battlerAtk] == ABILITY_SERENE_GRACE && HasMoveWithMoveEffectExcept(battlerAtk, MOVE_EFFECT_FLINCH, EFFECT_FIRST_TURN_ONLY)))
             ADJUST_SCORE_PTR(GOOD_EFFECT);
