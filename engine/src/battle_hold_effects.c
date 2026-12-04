@@ -632,6 +632,37 @@ static enum ItemEffect TryLeftovers(enum BattlerId battler, enum HoldEffect hold
     return effect;
 }
 
+static enum ItemEffect TryToxicBeaker(enum BattlerId battler, ActivationTiming timing)
+{
+    enum Ability ability = GetBattlerAbility(battler);
+    bool32 canBeCorroded;
+
+    // The two effects run in their respective native end-of-turn phases.
+    if (IS_BATTLER_OF_TYPE(battler, TYPE_ACID))
+    {
+        if (timing == IsLeftoversActivation)
+            return TryLeftovers(battler, HOLD_EFFECT_TOXIC_BEAKER);
+        return ITEM_NO_EFFECT;
+    }
+
+    if (timing != IsOrbsWhiteHerbActivation && timing != IsOrbsActivation)
+        return ITEM_NO_EFFECT;
+
+    gBattleStruct->ignoreOrbFailure = TRUE;
+    canBeCorroded = CanSetNonVolatileStatus(battler, battler, ability, ability, MOVE_EFFECT_CORRODED, CHECK_TRIGGER);
+    gBattleStruct->ignoreOrbFailure = FALSE;
+
+    if (!canBeCorroded)
+        return ITEM_NO_EFFECT;
+
+    gBattleMons[battler].status1 = STATUS1_CORRODED;
+    gEffectBattler = battler;
+    gBattleScripting.battler = battler;
+    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_STATUSED;
+    BattleScriptCall(BattleScript_ToxicBeakerActivates);
+    return ITEM_STATUS_CHANGE;
+}
+
 static enum ItemEffect TryBlackSludgeDamage(enum BattlerId battler, enum HoldEffect holdEffect)
 {
     enum ItemEffect effect = ITEM_NO_EFFECT;
@@ -1134,6 +1165,9 @@ enum ItemEffect ItemBattleEffects(enum BattlerId itemBattler, enum BattlerId bat
         break;
     case HOLD_EFFECT_LEFTOVERS:
         effect = TryLeftovers(itemBattler, holdEffect);
+        break;
+    case HOLD_EFFECT_TOXIC_BEAKER:
+        effect = TryToxicBeaker(itemBattler, timing);
         break;
     case HOLD_EFFECT_BLACK_SLUDGE:
         if (IS_BATTLER_OF_TYPE(itemBattler, TYPE_POISON))
