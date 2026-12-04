@@ -321,6 +321,17 @@ static void HandleSetEffectWrap(struct BattleCalcValues *cv, struct SetEffect *s
     }
 }
 
+static void HandleSetEffectRandomCombatStatMinus(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    static const enum Stat stats[] = { STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED };
+    enum Stat stat = stats[RandomUniform(RNG_RANDOM_FROM_LIST, 0, ARRAY_COUNT(stats) - 1)];
+
+    if (cv->onlyChecking) return;
+    SetStatChange(se->effectBattler, stat, -1);
+    BattleScriptPush(se->script);
+    gBattlescriptCurrInstr = BattleScript_MoveEffectStatChange;
+}
+
 static void HandleSetEffectStatChange(struct BattleCalcValues *cv, struct SetEffect *se)
 {
     for (enum Stat i = STAT_ATK; i < NUM_BATTLE_STATS; i++)
@@ -4157,6 +4168,7 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_PARALYSIS] = HandleSetEffectNonVolatile,
     [MOVE_EFFECT_TOXIC] = HandleSetEffectNonVolatile,
     [MOVE_EFFECT_FROSTBITE] = HandleSetEffectNonVolatile,
+    [MOVE_EFFECT_CORRODED] = HandleSetEffectNonVolatile,
     [MOVE_EFFECT_CONFUSION] = HandleSetEffectConfusion,
     [MOVE_EFFECT_FLINCH] = HandleSetEffectFlinch,
     [MOVE_EFFECT_ABSORB] = HandleSetEffectAbsorb,
@@ -4166,6 +4178,7 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_WRAP] = HandleSetEffectWrap,
     [MOVE_EFFECT_STAT_PLUS] = HandleSetEffectStatChange,
     [MOVE_EFFECT_STAT_MINUS] = HandleSetEffectStatChange,
+    [MOVE_EFFECT_RANDOM_COMBAT_STAT_MINUS] = HandleSetEffectRandomCombatStatMinus,
     [MOVE_EFFECT_REMOVE_ARG_TYPE] = HandleSetEffectRemoveArgType,
     [MOVE_EFFECT_RECHARGE] = HandleSetEffectRecharge,
     [MOVE_EFFECT_RAGE] = HandleSetEffectRage,
