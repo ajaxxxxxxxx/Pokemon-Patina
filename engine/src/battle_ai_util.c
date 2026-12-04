@@ -583,12 +583,27 @@ static __attribute__((noinline)) ARM_FUNC s32 RandomRollDmg(s32 dmg)
     return dmg;
 }
 
+bool32 AI_IsMoveBlockedByInsistent(enum BattlerId battlerAtk, enum Move move)
+{
+    if (!IsMoveInsistentBanned(move))
+        return FALSE;
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        if (battler != battlerAtk && IsBattlerAlive(battler)
+         && gAiLogicData->abilities[battler] == ABILITY_INSISTENT)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 bool32 IsDamageMoveUnusable(struct DamageContext *ctx)
 {
     enum Ability battlerDefAbility = ctx->abilities[ctx->battlerDef];
     enum Ability partnerDefAbility = ctx->abilities[GetPartnerBattler(ctx->battlerDef)];
     struct AiLogicData *aiData = gAiLogicData;
 
+    if (AI_IsMoveBlockedByInsistent(ctx->battlerAtk, ctx->move))
+        return TRUE;
     if (ctx->typeEffectivenessModifier == UQ_4_12(0.0))
         return TRUE;
     if (gBattleStruct->battlerState[ctx->battlerDef].commandingDondozo)
