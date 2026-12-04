@@ -1258,7 +1258,37 @@ static enum Stat GetSwitchAiAttackStat(enum Move move)
     }
 }
 
-static bool32 ShouldSwitchIfAttackingStatsLowered(struct SwitchAiContext *switchContext)
+// Only count defensive losses that a known, usable opposing attack can exploit.
+static s32 GetRelevantDefensiveStage(enum BattlerId battler)
+{
+    s32 worstStage = DEFAULT_STAT_STAGE;
+    for (enum BattlerId foe = 0; foe < gBattlersCount; foe++)
+    {
+        if (IsBattlerAlly(battler, foe) || !IsBattlerAlive(foe))
+            continue;
+        enum Move *knownMoves = GetMovesArray(foe);
+        for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        {
+            enum Move move = SMART_SWITCHING_OMNISCIENT ? gBattleMons[foe].moves[i] : knownMoves[i];
+            if (move == MOVE_NONE || IsBattleMoveStatus(move) || !gBattleMons[foe].pp[i]
+             || AI_DoesChoiceEffectBlockMove(foe, move)
+             || (GetSwitchAiAttackStat(move) == STAT_HP && GetMoveEffect(move) != EFFECT_FOUL_PLAY))
+                continue;
+            u32 damage = AI_GetDamage(foe, battler, i, AI_DEFENDING, gAiLogicData);
+            if (damage == 0 || damage * 3 < gBattleMons[battler].hp)
+                continue;
+            enum Stat stat = IsBattleMovePhysical(move) || GetMoveEffect(move) == EFFECT_PSYSHOCK ? STAT_DEF : STAT_SPDEF;
+            if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM)
+                stat = stat == STAT_DEF ? STAT_SPDEF : STAT_DEF;
+            s32 stage = gBattleMons[battler].statStages[stat];
+            if (stage < worstStage)
+                worstStage = stage;
+        }
+    }
+    return worstStage;
+}
+
+static bool32 ShouldSwitchIfRelevantStatsLowered(struct SwitchAiContext *switchContext)
 {
     enum BattlerId battler = switchContext->battler;
     s32 bestStage = 0;
@@ -1297,10 +1327,13 @@ static bool32 ShouldSwitchIfAttackingStatsLowered(struct SwitchAiContext *switch
         hasAttack = TRUE;
     }
 
-    if (!hasAttack || bestStage > DEFAULT_STAT_STAGE - 2)
+    s32 relevantStage = GetRelevantDefensiveStage(battler);
+    if (hasAttack && bestStage < relevantStage)
+        relevantStage = bestStage;
+    if (relevantStage > DEFAULT_STAT_STAGE - 2)
         return FALSE;
 
-    if (bestStage == DEFAULT_STAT_STAGE - 2)
+    if (relevantStage == DEFAULT_STAT_STAGE - 2)
     {
         if (RandomPercentage(RNG_AI_SWITCH_STATS_LOWERED, GetSwitchChance(SHOULD_SWITCH_ATTACKING_STAT_MINUS_TWO)) || gAiLogicData->aiPredictionInProgress)
             return SetSwitchinAndSwitch(battler, PARTY_SLOT_NONE);
@@ -1515,7 +1548,7 @@ bool32 ShouldSwitch(enum BattlerId battler)
         return TRUE;
     if (ShouldSwitchIfBadChoiceLock(&switchContext))
         return TRUE;
-    if (ShouldSwitchIfAttackingStatsLowered(&switchContext))
+    if (ShouldSwitchIfRelevantStatsLowered(&switchContext))
         return TRUE;
     if (ShouldSwitchIfLoses1v1(&switchContext))
         return TRUE;
