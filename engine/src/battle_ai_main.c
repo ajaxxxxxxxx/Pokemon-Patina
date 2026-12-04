@@ -2329,7 +2329,9 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             ADJUST_SCORE(-10);
         else if ((gBattleMons[battlerAtk].status1 & STATUS1_CORRODED)
           && (!CanSetNonVolatileStatus(battlerAtk, battlerDef, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], MOVE_EFFECT_CORRODED, CHECK_TRIGGER)
-           || DoesSubstituteBlockMove(battlerAtk, battlerDef, move)))
+           || DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
+           || (aiData->abilities[battlerDef] == ABILITY_CONTRARY && !IsBattlerAlly(battlerAtk, battlerDef))
+           || aiData->abilities[battlerAtk] == ABILITY_CONTRARY))
             ADJUST_SCORE(-10);
         else if (!(gBattleMons[battlerAtk].status1 & STATUS1_ANY))
             ADJUST_SCORE(-10);    // attacker has no status to transmit
@@ -3166,6 +3168,8 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         if (!CanSetNonVolatileStatus(battlerAtk, battlerDef, abilityAtk, abilityDef, MOVE_EFFECT_CORRODED, CHECK_TRIGGER)
          || DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
          || PartnerMoveEffectIsStatusSameTarget(GetPartnerBattler(battlerAtk), battlerDef, aiData->partnerMove))
+            ADJUST_SCORE(-10);
+        else if (abilityDef == ABILITY_CONTRARY && !IsBattlerAlly(battlerAtk, battlerDef))
             ADJUST_SCORE(-10);
         break;
     case MOVE_EFFECT_POISON:
@@ -4648,7 +4652,17 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
          && !PartnerMoveEffectIsStatusSameTarget(GetPartnerBattler(battlerAtk), battlerDef, aiData->partnerMove)
          && aiData->holdEffects[battlerDef] != HOLD_EFFECT_CURE_STATUS
          && aiData->hpPercents[battlerDef] > 20)
-            ADJUST_SCORE(DECENT_EFFECT);
+        {
+            if (aiData->abilities[battlerDef] == ABILITY_CONTRARY)
+            {
+                if (IsBattlerAlly(battlerAtk, battlerDef))
+                    ADJUST_SCORE(GOOD_EFFECT);
+                else
+                    ADJUST_SCORE(-5);
+            }
+            else if (!IsBattlerAlly(battlerAtk, battlerDef))
+                ADJUST_SCORE(DECENT_EFFECT);
+        }
         break;
     case MOVE_EFFECT_POISON:
     case MOVE_EFFECT_TOXIC:
@@ -5539,6 +5553,12 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             IncreaseSleepScore(battlerAtk, battlerDef, move, &score);
         else if (gBattleMons[battlerAtk].status1 & STATUS1_FROSTBITE)
             IncreaseFrostbiteScore(battlerAtk, battlerDef, move, &score);
+        else if ((gBattleMons[battlerAtk].status1 & STATUS1_CORRODED)
+          && aiData->abilities[battlerAtk] != ABILITY_CONTRARY
+          && CanSetNonVolatileStatus(battlerAtk, battlerDef, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], MOVE_EFFECT_CORRODED, CHECK_TRIGGER)
+          && !DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
+          && ((aiData->abilities[battlerDef] == ABILITY_CONTRARY) == IsBattlerAlly(battlerAtk, battlerDef)))
+            ADJUST_SCORE(GOOD_EFFECT);
         break;
     case EFFECT_GRUDGE:
         break;
