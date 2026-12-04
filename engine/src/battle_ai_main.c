@@ -2174,6 +2174,10 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             if (weather & (B_WEATHER_SUN | B_WEATHER_PRIMAL_ANY))
                 ADJUST_SCORE(-8);
             break;
+        case BATTLE_WEATHER_ACID_RAIN:
+            if (weather & (B_WEATHER_ACID_RAIN | B_WEATHER_PRIMAL_ANY))
+                ADJUST_SCORE(-8);
+            break;
         case BATTLE_WEATHER_SANDSTORM:
             if (weather & (B_WEATHER_SANDSTORM | B_WEATHER_PRIMAL_ANY))
                 ADJUST_SCORE(-8);
@@ -6864,6 +6868,10 @@ static s32 AI_PowerfulStatus(enum BattlerId battlerAtk, enum BattlerId battlerDe
             break;
         case BATTLE_WEATHER_SUN:
             if (IsWeatherActive(B_WEATHER_SUN | B_WEATHER_PRIMAL_ANY) == WEATHER_INACTIVE)
+                ADJUST_SCORE(POWERFUL_STATUS_MOVE);
+            break;
+        case BATTLE_WEATHER_ACID_RAIN:
+            if (IsWeatherActive(B_WEATHER_ACID_RAIN | B_WEATHER_PRIMAL_ANY) == WEATHER_INACTIVE && ShouldSetWeather(battlerAtk, B_WEATHER_ACID_RAIN))
                 ADJUST_SCORE(POWERFUL_STATUS_MOVE);
             break;
         case BATTLE_WEATHER_SANDSTORM:
