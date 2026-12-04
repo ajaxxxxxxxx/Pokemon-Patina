@@ -191,24 +191,6 @@ static enum CancelerResult CancelerAsleepOrFrozen(struct BattleCalcValues *cv)
         }
         RequestNonVolatileChange(cv->battlerAtk);
     }
-    else if (gBattleMons[cv->battlerAtk].status1 & STATUS1_FREEZE && !MoveThawsUser(cv->move))
-    {
-        if (!RandomPercentage(RNG_FROZEN, (GetConfig(B_FREEZE_TURNS) >= GEN_CHAMPIONS ? 25 : 20)) && GetBattlerPartyState(cv->battlerAtk)->freezeTurns < 2)
-        {
-            result = CANCELER_RESULT_FAILURE;
-            if (GetConfig(B_FREEZE_TURNS) >= GEN_CHAMPIONS)
-                GetBattlerPartyState(cv->battlerAtk)->freezeTurns++;
-            gBattlescriptCurrInstr = BattleScript_MoveUsedIsFrozen;
-        }
-        else // unfreeze
-        {
-            DefrostBattler(cv->battlerAtk, STATUS1_FREEZE);
-            result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
-            BattleScriptCall(BattleScript_BattlerDefrosted);
-            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_DEFROSTED;
-        }
-    }
-
     return result;
 }
 
@@ -485,12 +467,13 @@ static enum CancelerResult CancelerGhost(struct BattleCalcValues *cv) // GHOST i
 
 static enum CancelerResult CancelerParalyzed(struct BattleCalcValues *cv)
 {
-    if (gBattleMons[cv->battlerAtk].status1 & STATUS1_PARALYSIS
+    if (gBattleMons[cv->battlerAtk].status1 & STATUS1_SPEED_CONTROL
+        && (!(gBattleMons[cv->battlerAtk].status1 & STATUS1_FREEZE) || !MoveThawsUser(cv->move))
         && !(B_MAGIC_GUARD == GEN_4 && IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_MAGIC_GUARD))
         && (RandomWeighted(RNG_PARALYSIS, (GetConfig(B_PARALYSIS_CHANCE) >= GEN_CHAMPIONS ? 7 : 3), 1)))
     {
         CancelMultiTurnMoves(gBattlerAttacker);
-        gBattlescriptCurrInstr = BattleScript_MoveUsedIsParalyzed;
+        gBattlescriptCurrInstr = (gBattleMons[cv->battlerAtk].status1 & STATUS1_FREEZE) ? BattleScript_MoveUsedIsFrozen : BattleScript_MoveUsedIsParalyzed;
         return CANCELER_RESULT_FAILURE;
     }
     return CANCELER_RESULT_SUCCESS;
