@@ -1587,6 +1587,8 @@ static void HandleBattleVariantEndParty(void)
 
 static void CB2_EndTrainerBattle(void)
 {
+    if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_PATINA_LAB_INVERSE)
+        FlagClear(FLAG_TEMP_10);
     HandleBattleVariantEndParty();
 
     gIsDebugBattle = FALSE;

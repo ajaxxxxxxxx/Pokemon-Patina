@@ -36577,6 +36577,75 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_PATINA_WILDDEMO",
+          "base_label": "gPatinaWilddemo1",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_SYCLAR"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_EMBIRCH"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_PYROAK"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_SMOGECKO"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_MOLLUX"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_TOMOHAWK"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_SNAELSTROM"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_NECTURINE"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_MONOHM"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_FLOX"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_FIDGIT"
+              },
+              {
+                "min_level": 40,
+                "max_level": 60,
+                "species": "SPECIES_AURUMOTH"
+              }
+            ]
+          }
         }
       ]
     },

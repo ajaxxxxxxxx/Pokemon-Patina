@@ -860,12 +860,26 @@
 #define TRAINER_BRENDAN_PLACEHOLDER         853
 #define TRAINER_MAY_PLACEHOLDER             854
 
-// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
-//       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
-//       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
+// Patina trainer IDs are appended; reserve additional defeated-trainer flags.
 
-#define TRAINERS_COUNT_EMERALD     855
-#define MAX_TRAINERS_COUNT_EMERALD 864
+#define TRAINER_PATINA_WILD_01                     855
+#define TRAINER_PATINA_WILD_02                     856
+#define TRAINER_PATINA_WILD_03                     857
+#define TRAINER_PATINA_WILD_04                     858
+#define TRAINER_PATINA_WILD_05                     859
+#define TRAINER_PATINA_WILD_06                     860
+#define TRAINER_PATINA_LAB_CORRODED                861
+#define TRAINER_PATINA_LAB_FROSTBITE               862
+#define TRAINER_PATINA_LAB_FROZEN                  863
+#define TRAINER_PATINA_LAB_EEVEE                   864
+#define TRAINER_PATINA_LAB_REGIONAL                865
+#define TRAINER_PATINA_LAB_CAPMON                  866
+#define TRAINER_PATINA_LAB_TOXRAIN                 867
+#define TRAINER_PATINA_LAB_TRICKROOM               868
+#define TRAINER_PATINA_LAB_INVERSE                 869
+
+#define TRAINERS_COUNT_EMERALD     870
+#define MAX_TRAINERS_COUNT_EMERALD 880
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
