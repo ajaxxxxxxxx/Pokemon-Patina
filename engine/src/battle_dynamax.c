@@ -72,6 +72,10 @@ static const struct GMaxMove sGMaxMoveTable[] =
 // Returns whether a battler can Dynamax.
 bool32 CanDynamax(enum BattlerId battler)
 {
+    // A zero enable flag disables Dynamax for both player and AI in Patina.
+    if (!TESTING && B_FLAG_DYNAMAX_BATTLE == 0)
+        return FALSE;
+
     enum Species species = GetBattlerVisualSpecies(battler);
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
 

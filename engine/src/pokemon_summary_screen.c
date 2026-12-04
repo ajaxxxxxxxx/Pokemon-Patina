@@ -927,23 +927,23 @@ static const union AnimCmd sSpriteAnim_TypeStellar[] = {
     ANIMCMD_END
 };
 static const union AnimCmd sSpriteAnim_CategoryCool[] = {
-    ANIMCMD_FRAME((CONTEST_CATEGORY_COOL + NUMBER_OF_MON_TYPES) * 8, 0, FALSE, FALSE),
+    ANIMCMD_FRAME((CONTEST_CATEGORY_COOL + TYPE_ACID) * 8, 0, FALSE, FALSE),
     ANIMCMD_END
 };
 static const union AnimCmd sSpriteAnim_CategoryBeauty[] = {
-    ANIMCMD_FRAME((CONTEST_CATEGORY_BEAUTY + NUMBER_OF_MON_TYPES) * 8, 0, FALSE, FALSE),
+    ANIMCMD_FRAME((CONTEST_CATEGORY_BEAUTY + TYPE_ACID) * 8, 0, FALSE, FALSE),
     ANIMCMD_END
 };
 static const union AnimCmd sSpriteAnim_CategoryCute[] = {
-    ANIMCMD_FRAME((CONTEST_CATEGORY_CUTE + NUMBER_OF_MON_TYPES) * 8, 0, FALSE, FALSE),
+    ANIMCMD_FRAME((CONTEST_CATEGORY_CUTE + TYPE_ACID) * 8, 0, FALSE, FALSE),
     ANIMCMD_END
 };
 static const union AnimCmd sSpriteAnim_CategorySmart[] = {
-    ANIMCMD_FRAME((CONTEST_CATEGORY_SMART + NUMBER_OF_MON_TYPES) * 8, 0, FALSE, FALSE),
+    ANIMCMD_FRAME((CONTEST_CATEGORY_SMART + TYPE_ACID) * 8, 0, FALSE, FALSE),
     ANIMCMD_END
 };
 static const union AnimCmd sSpriteAnim_CategoryTough[] = {
-    ANIMCMD_FRAME((CONTEST_CATEGORY_TOUGH + NUMBER_OF_MON_TYPES) * 8, 0, FALSE, FALSE),
+    ANIMCMD_FRAME((CONTEST_CATEGORY_TOUGH + TYPE_ACID) * 8, 0, FALSE, FALSE),
     ANIMCMD_END
 };
 static const union AnimCmd *const sSpriteAnimTable_MoveTypes[NUMBER_OF_MON_TYPES + CONTEST_CATEGORIES_COUNT] = {
@@ -952,6 +952,7 @@ static const union AnimCmd *const sSpriteAnimTable_MoveTypes[NUMBER_OF_MON_TYPES
     [TYPE_FIGHTING] = sSpriteAnim_TypeFighting,
     [TYPE_FLYING] = sSpriteAnim_TypeFlying,
     [TYPE_POISON] = sSpriteAnim_TypePoison,
+    [TYPE_ACID] = sSpriteAnim_TypePoison,
     [TYPE_GROUND] = sSpriteAnim_TypeGround,
     [TYPE_ROCK] = sSpriteAnim_TypeRock,
     [TYPE_BUG] = sSpriteAnim_TypeBug,
@@ -978,7 +979,7 @@ static const union AnimCmd *const sSpriteAnimTable_MoveTypes[NUMBER_OF_MON_TYPES
 const struct CompressedSpriteSheet gSpriteSheet_MoveTypes =
 {
     .data = gMoveTypes_Gfx,
-    .size = (NUMBER_OF_MON_TYPES + CONTEST_CATEGORIES_COUNT) * 0x100,
+    .size = (TYPE_ACID + CONTEST_CATEGORIES_COUNT) * 0x100,
     .tag = TAG_MOVE_TYPES
 };
 const struct SpriteTemplate gSpriteTemplate_MoveTypes =
@@ -992,7 +993,7 @@ const struct SpriteTemplate gSpriteTemplate_MoveTypes =
 static const struct CompressedSpriteSheet gSpriteSheet_TeraTypes =
 {
     .data = gTeraTypes_Gfx,
-    .size = (NUMBER_OF_MON_TYPES) * 0x100,
+    .size = TYPE_ACID * 0x100,
     .tag = TAG_TERA_TYPES
 };
 static const struct SpriteTemplate gSpriteTemplate_TeraTypes =

@@ -161,6 +161,7 @@ const union AnimCmd *const sSpriteAnimTable_TypeIcons[] =
     [TYPE_FIGHTING] =   sSpriteAnim_TypeIcon_Fighting,
     [TYPE_FLYING] =     sSpriteAnim_TypeIcon_Flying,
     [TYPE_POISON] =     sSpriteAnim_TypeIcon_Poison,
+    [TYPE_ACID] =       sSpriteAnim_TypeIcon_Poison,
     [TYPE_GROUND] =     sSpriteAnim_TypeIcon_Ground,
     [TYPE_ROCK] =       sSpriteAnim_TypeIcon_Rock,
     [TYPE_BUG] =        sSpriteAnim_TypeIcon_Bug,

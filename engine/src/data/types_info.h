@@ -490,12 +490,12 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
     {
         .name = _("Acid"),
         .generic = _("an ACID move"),
-        .palette = 15, // Temporary mystery icon until Acid artwork is added.
+        .palette = 14, // Poison placeholder until Acid artwork is added.
         .zMove = MOVE_NONE,
         .maxMove = MOVE_NONE,
         .teraTypeRGBValue = RGB(24, 28, 4),
         .damageCategory = DAMAGE_CATEGORY_SPECIAL,
-        .paletteTMHM = gItemIconPalette_MysteryTMHM,
+        .paletteTMHM = gItemIconPalette_PoisonTMHM,
         .useSecondTypeIconPalette = FALSE,
         .isSpecialCaseType = FALSE,
         .isHiddenPowerType = FALSE, // Preserve existing Hidden Power distribution.

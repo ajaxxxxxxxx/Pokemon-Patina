@@ -2244,7 +2244,7 @@ static void ResetHPTaskData(u8 taskId, u8 caseId, u32 hp)
 
 u8 GetAilmentFromStatus(u32 status)
 {
-    if (status & STATUS1_PSN_ANY)
+    if (status & (STATUS1_PSN_ANY | STATUS1_CORRODED))
         return AILMENT_PSN;
     if (status & STATUS1_PARALYSIS)
         return AILMENT_PRZ;
