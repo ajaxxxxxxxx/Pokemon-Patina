@@ -229,6 +229,18 @@ const struct BattleWeatherInfo gBattleWeatherInfo[BATTLE_WEATHER_COUNT] = {
         .type = BATTLE_WEATHER_SUN,
     },
 
+    [BATTLE_WEATHER_ACID_RAIN] =
+    {
+        .flag = B_WEATHER_ACID_RAIN,
+        .rock = HOLD_EFFECT_NONE,
+        .abilityStartMessage = B_MSG_STARTED_TOX_AIR,
+        .moveStartMessage = B_MSG_STARTED_ACID_RAIN,
+        .endMessage = B_MSG_WEATHER_END_ACID_RAIN,
+        .continuesMessage = B_MSG_WEATHER_TURN_ACID_RAIN,
+        .animation = B_ANIM_RAIN_CONTINUES,
+        .type = BATTLE_WEATHER_ACID_RAIN,
+    },
+
     [BATTLE_WEATHER_SANDSTORM] =
     {
         .flag = B_WEATHER_SANDSTORM,
@@ -3197,6 +3209,10 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 BattleScriptCall(BattleScript_SwitchInAbilityMsg);
                 effect++;
             }
+            break;
+        case ABILITY_TOX_AIR:
+            if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_ACID_RAIN, gLastUsedAbility))
+                effect++;
             break;
         case ABILITY_DRIZZLE:
             if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_RAIN, gLastUsedAbility))
