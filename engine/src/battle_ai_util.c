@@ -3647,9 +3647,6 @@ bool32 CanKnockOffItem(enum BattlerId fromBattler, enum BattlerId battler, enum 
 // status checks
 bool32 IsBattlerIncapacitated(enum BattlerId battler, enum Ability ability)
 {
-    if ((gBattleMons[battler].status1 & STATUS1_FREEZE) && !HasThawingMove(battler))
-        return TRUE;    // if battler has thawing move we assume they will definitely use it, and thus being frozen should be neglected
-
     if (gBattleMons[battler].status1 & STATUS1_SLEEP && !HasMoveUsableWhileAsleep(battler))
         return TRUE;
 
@@ -3780,9 +3777,16 @@ bool32 AI_CanPoison(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum A
     return TRUE;
 }
 
+static bool32 AI_IsFreezeSpeedControl(enum BattlerId battlerAtk, enum Move move)
+{
+    return GetMoveNonVolatileStatus(move) == MOVE_EFFECT_FREEZE
+        || MoveHasAdditionalEffect(move, MOVE_EFFECT_FREEZE)
+        || (GetMoveEffect(move) == EFFECT_PSYCHO_SHIFT && (gBattleMons[battlerAtk].status1 & STATUS1_FREEZE));
+}
+
 bool32 AI_CanParalyze(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability defAbility, enum Move move, enum Move partnerMove)
 {
-    if (!CanBeParalyzed(battlerAtk, battlerDef, defAbility)
+    if (!(AI_IsFreezeSpeedControl(battlerAtk, move) ? CanBeFrozen(battlerAtk, battlerDef, defAbility) : CanBeParalyzed(battlerAtk, battlerDef, defAbility))
       || gAiLogicData->effectiveness[battlerAtk][battlerDef][gAiThinkingStruct->movesetIndex] == UQ_4_12(0.0)
       || DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
       || PartnerMoveEffectIsStatusSameTarget(GetPartnerBattler(battlerAtk), battlerDef, partnerMove))
@@ -4147,6 +4151,12 @@ static bool32 ShouldCureStatusInternal(enum BattlerId battlerAtk, enum BattlerId
     bool32 targetingAlly = IsTargetingPartner(battlerAtk, battlerDef);
     u32 status = gBattleMons[battlerDef].status1;
 
+    if (status & STATUS1_CORRODED)
+    {
+        bool32 benefits = aiData->abilities[battlerDef] == ABILITY_CONTRARY;
+        return (targetingSelf || targetingAlly) ? !benefits : benefits;
+    }
+
     if (status & STATUS1_SLEEP)
     {
         if (targetingAlly || targetingSelf)
@@ -4155,17 +4165,6 @@ static bool32 ShouldCureStatusInternal(enum BattlerId battlerAtk, enum BattlerId
                 return FALSE;
             else
                 return usingItem || targetingAlly;
-        }
-        return FALSE;
-    }
-
-    if (status & STATUS1_FREEZE)
-    {
-        if (targetingAlly || targetingSelf)
-        {
-            if (HasThawingMove(battlerDef))
-                return FALSE;
-            return usingItem || targetingAlly;
         }
         return FALSE;
     }
@@ -5043,7 +5042,7 @@ void IncreaseBurnScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enu
 void IncreaseParalyzeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 *score)
 {
     if (((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
-            || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_PAR || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_STATUS)
+            || gAiLogicData->holdEffects[battlerDef] == (AI_IsFreezeSpeedControl(battlerAtk, move) ? HOLD_EFFECT_CURE_FRZ : HOLD_EFFECT_CURE_PAR) || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_STATUS)
         return;
 
     if (AI_CanParalyze(battlerAtk, battlerDef, gAiLogicData->abilities[battlerDef], move, gAiLogicData->partnerMove))
@@ -5052,7 +5051,7 @@ void IncreaseParalyzeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         u32 defSpeed = gAiLogicData->speedStats[battlerDef];
 
         if ((defSpeed >= atkSpeed && defSpeed / 2 < atkSpeed) // You'll go first after paralyzing foe
-          || IsPowerBasedOnStatus(battlerAtk, EFFECT_DOUBLE_POWER_ON_ARG_STATUS, STATUS1_PARALYSIS)
+          || IsPowerBasedOnStatus(battlerAtk, EFFECT_DOUBLE_POWER_ON_ARG_STATUS, AI_IsFreezeSpeedControl(battlerAtk, move) ? STATUS1_FREEZE : STATUS1_PARALYSIS)
           || (HasMoveWithMoveEffectExcept(battlerAtk, MOVE_EFFECT_FLINCH, EFFECT_FIRST_TURN_ONLY)) // filter out Fake Out
           || gBattleMons[battlerDef].volatiles.infatuation
           || gBattleMons[battlerDef].volatiles.confusionTimer > 0)
