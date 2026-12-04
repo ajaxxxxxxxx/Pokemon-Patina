@@ -34,6 +34,7 @@ static bool32 HasLightSensitiveMove(enum BattlerId battler);
 // If one Pokémon has a positive result and the other has a negative result, it defaults to the opinion of the battler that may change the weather or field status.
 static enum FieldEffectOutcome BenefitsFromSun(enum BattlerId battler);
 static enum FieldEffectOutcome BenefitsFromSandstorm(enum BattlerId battler);
+static enum FieldEffectOutcome BenefitsFromAcidRain(enum BattlerId battler);
 static enum FieldEffectOutcome BenefitsFromHailOrSnow(enum BattlerId battler, u32 weather);
 static enum FieldEffectOutcome BenefitsFromRain(enum BattlerId battler);
 // The following functions all feed into FieldStatusChecker, which is then called by ShouldSetFieldStatus and ShouldClearFieldStatus.
@@ -81,6 +82,8 @@ bool32 WeatherChecker(enum BattlerId battler, u32 weather, enum FieldEffectOutco
             result[sideBattlers] = BenefitsFromRain(battlerIndex);
         else if (weather & B_WEATHER_SUN)
             result[sideBattlers] = BenefitsFromSun(battlerIndex);
+        else if (weather & B_WEATHER_ACID_RAIN)
+            result[sideBattlers] = BenefitsFromAcidRain(battlerIndex);
         else if (weather & B_WEATHER_SANDSTORM)
             result[sideBattlers] = BenefitsFromSandstorm(battlerIndex);
         else if (weather & B_WEATHER_ICY_ANY)
@@ -264,6 +267,30 @@ static enum FieldEffectOutcome BenefitsFromSun(enum BattlerId battler)
     if (HasMoveWithFlag(battler, MoveHas50AccuracyInSun) || HasDamagingMoveOfType(battler, TYPE_WATER) || gAiLogicData->abilities[battler] == ABILITY_DRY_SKIN)
         return FIELD_EFFECT_NEGATIVE;
 
+    return FIELD_EFFECT_NEUTRAL;
+}
+
+// Acid Rain uses the same protections as end-turn weather damage.
+static bool32 IsAcidRainImmune(enum BattlerId battler)
+{
+    enum Ability ability = gAiLogicData->abilities[battler];
+    return IS_BATTLER_ANY_TYPE(battler, TYPE_ACID, TYPE_POISON, TYPE_GROUND)
+        || IS_BATTLER_OF_TYPE(battler, TYPE_WATER)
+        || ability == ABILITY_OVERCOAT || ability == ABILITY_MAGIC_GUARD
+        || gAiLogicData->holdEffects[battler] == HOLD_EFFECT_SAFETY_GOGGLES;
+}
+
+static enum FieldEffectOutcome BenefitsFromAcidRain(enum BattlerId battler)
+{
+    if (!IsAcidRainImmune(battler))
+        return FIELD_EFFECT_NEGATIVE;
+    if (HasMoveWithEffect(battler, EFFECT_WEATHER_BALL))
+        return FIELD_EFFECT_POSITIVE;
+    for (enum BattlerId foe = 0; foe < gBattlersCount; foe++)
+    {
+        if (IsBattlerAlive(foe) && !IsBattlerAlly(battler, foe) && !IsAcidRainImmune(foe))
+            return FIELD_EFFECT_POSITIVE;
+    }
     return FIELD_EFFECT_NEUTRAL;
 }
 
@@ -564,6 +591,16 @@ s32 CalcWeatherScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
             if (HasMoveWithFlag(battlerDef, MoveHas50AccuracyInSun) || HasMoveWithFlag(GetPartnerBattler(battlerDef), MoveHas50AccuracyInSun))
                 score += WEAK_EFFECT;
         }
+        break;
+    case BATTLE_WEATHER_ACID_RAIN:
+        if (ShouldSetWeather(battlerAtk, B_WEATHER_ACID_RAIN))
+        {
+            score += DECENT_EFFECT;
+            if (HasBattlerSideMoveWithEffect(battlerAtk, EFFECT_WEATHER_BALL))
+                score += WEAK_EFFECT;
+        }
+        if (ShouldClearWeather(battlerAtk, B_WEATHER_ACID_RAIN))
+            score += BAD_EFFECT;
         break;
     case BATTLE_WEATHER_SANDSTORM:
         if (ShouldSetWeather(battlerAtk, B_WEATHER_SANDSTORM))
