@@ -1918,6 +1918,11 @@ static bool32 TryChangeWeatherWithAbility(enum BattlerId battler, u32 battleWeat
     return FALSE;
 }
 
+u32 GetPersistentDuration(enum BattlerId battler, u32 duration)
+{
+    return duration && GetBattlerAbility(battler) == ABILITY_PERSISTENT ? duration + 2 : duration;
+}
+
 enum WeatherFailure TryChangeBattleWeather(enum BattlerId battler, u32 battleWeatherId, enum Ability ability)
 {
     if (gBattleWeather & gBattleWeatherInfo[battleWeatherId].flag)
@@ -1948,9 +1953,9 @@ enum WeatherFailure TryChangeBattleWeather(enum BattlerId battler, u32 battleWea
         if (gBattleWeather & B_WEATHER_PRIMAL_ANY)
             gBattleStruct->weatherDuration = 0;
         else if (rock != 0 && GetBattlerHoldEffect(battler) == rock)
-            gBattleStruct->weatherDuration = 8;
+            gBattleStruct->weatherDuration = GetPersistentDuration(battler, 8);
         else
-            gBattleStruct->weatherDuration = 5;
+            gBattleStruct->weatherDuration = GetPersistentDuration(battler, 5);
         gBattleStruct->weatherDurationTotal = gBattleStruct->weatherDuration;
     }
     gBattleStruct->weatherSide = GetBattlerSide(battler);
@@ -1993,9 +1998,9 @@ bool32 TryChangeBattleTerrain(enum BattlerId battler, enum BattleTerrain terrain
             ResetParadoxTerrainStat(i);
         }
         if (GetBattlerHoldEffect(battler) == HOLD_EFFECT_TERRAIN_EXTENDER)
-            gFieldTimers.terrainTimer = 8;
+            gFieldTimers.terrainTimer = GetPersistentDuration(battler, 8);
         else
-            gFieldTimers.terrainTimer = 5;
+            gFieldTimers.terrainTimer = GetPersistentDuration(battler, 5);
         gFieldTimers.terrainTimerTotal = gFieldTimers.terrainTimer;
         gFieldTimers.terrainSide = GetBattlerSide(battler);
         gBattleScripting.battler = battler;
