@@ -4171,6 +4171,9 @@ static bool32 ShouldCureStatusInternal(enum BattlerId battlerAtk, enum BattlerId
         return (targetingSelf || targetingAlly) ? !benefits : benefits;
     }
 
+    if (!(status & STATUS1_ANY))
+        return FALSE;
+
     if (status & STATUS1_SLEEP)
     {
         if (targetingAlly || targetingSelf)
@@ -4483,7 +4486,12 @@ bool32 PartnerMoveEffectIsStatusSameTarget(enum BattlerId battlerAtkPartner, enu
          || nonVolatileStatus == MOVE_EFFECT_TOXIC
          || nonVolatileStatus == MOVE_EFFECT_SLEEP
          || nonVolatileStatus == MOVE_EFFECT_PARALYSIS
+         || nonVolatileStatus == MOVE_EFFECT_FREEZE
+         || nonVolatileStatus == MOVE_EFFECT_FROSTBITE
+         || nonVolatileStatus == MOVE_EFFECT_FREEZE_OR_FROSTBITE
+         || nonVolatileStatus == MOVE_EFFECT_CORRODED
          || nonVolatileStatus == MOVE_EFFECT_BURN
+         || (partnerEffect == EFFECT_PSYCHO_SHIFT && gBattleMons[battlerAtkPartner].status1 & STATUS1_ANY)
          || partnerEffect == EFFECT_YAWN))
         {
             return TRUE;
