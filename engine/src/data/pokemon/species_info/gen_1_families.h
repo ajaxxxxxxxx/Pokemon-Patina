@@ -21227,8 +21227,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Beedrill,
             gShinyOverworldPalette_Beedrill
         )
-        .levelUpLearnset = sBeedrillLevelUpLearnset,
-        .teachableLearnset = sBeedrillTeachableLearnset,
+        .levelUpLearnset = sBeedrillPatinaLevelUpLearnset,
+        .teachableLearnset = sBeedrillPatinaTeachableLearnset,
         .formSpeciesIdTable = sBeedrillFormSpeciesIdTable,
         .isPatinianForm = TRUE,
         .formChangeTable = sPatinaBEEDRILL_PATINAMegaChange,
@@ -21312,8 +21312,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Beedrill,
             gShinyOverworldPalette_Beedrill
         )
-        .levelUpLearnset = sBeedrillLevelUpLearnset,
-        .teachableLearnset = sBeedrillTeachableLearnset,
+        .levelUpLearnset = sBeedrillPatinaLevelUpLearnset,
+        .teachableLearnset = sBeedrillPatinaTeachableLearnset,
         .formSpeciesIdTable = sBeedrillFormSpeciesIdTable,
         .isPatinianForm = TRUE,
         .formChangeTable = sPatinaBEEDRILL_PATINAMegaChange,
@@ -21386,8 +21386,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Ekans,
             gShinyOverworldPalette_Ekans
         )
-        .levelUpLearnset = sEkansLevelUpLearnset,
-        .teachableLearnset = sEkansTeachableLearnset,
+        .levelUpLearnset = sEkansPatinaLevelUpLearnset,
+        .teachableLearnset = sEkansPatinaTeachableLearnset,
         .eggMoveLearnset = sEkansEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 22, SPECIES_ARBOK_PATINA}),
         .formSpeciesIdTable = sPatinaEKANSForms,
@@ -21463,8 +21463,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Arbok,
             gShinyOverworldPalette_Arbok
         )
-        .levelUpLearnset = sArbokLevelUpLearnset,
-        .teachableLearnset = sArbokTeachableLearnset,
+        .levelUpLearnset = sArbokPatinaLevelUpLearnset,
+        .teachableLearnset = sArbokPatinaTeachableLearnset,
         .formSpeciesIdTable = sPatinaARBOKForms,
         .isPatinianForm = TRUE,
     },
@@ -21535,8 +21535,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Sandshrew,
             gShinyOverworldPalette_Sandshrew
         )
-        .levelUpLearnset = sSandshrewLevelUpLearnset,
-        .teachableLearnset = sSandshrewTeachableLearnset,
+        .levelUpLearnset = sSandshrewPatinaLevelUpLearnset,
+        .teachableLearnset = sSandshrewPatinaTeachableLearnset,
         .eggMoveLearnset = sSandshrewEggMoveLearnset,
         .formSpeciesIdTable = sSandshrewFormSpeciesIdTable,
         .evolutions = EVOLUTION({EVO_LEVEL, 22, SPECIES_SANDSLASH_PATINA}),
@@ -21608,8 +21608,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Sandslash,
             gShinyOverworldPalette_Sandslash
         )
-        .levelUpLearnset = sSandslashLevelUpLearnset,
-        .teachableLearnset = sSandslashTeachableLearnset,
+        .levelUpLearnset = sSandslashPatinaLevelUpLearnset,
+        .teachableLearnset = sSandslashPatinaTeachableLearnset,
         .formSpeciesIdTable = sSandslashFormSpeciesIdTable,
         .isPatinianForm = TRUE,
     },

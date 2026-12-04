@@ -236,6 +236,14 @@ def main():
         for species, moves in json.load(custom_fp).items():
             all_learnables[species] = sorted(set(all_learnables.get(species, [])) | set(moves))
 
+    # Regional forms inherit the merged base pool, then apply explicit overrides.
+    regional_path = SOURCE_LEARNSETS_JSON.with_name("patina_regional_learnsets.json")
+    with open(regional_path, "r") as regional_fp:
+        for species, rule in json.load(regional_fp).items():
+            base = set(all_learnables[rule["base"]])
+            additions = set(rule["add"]) | {move for _, move in rule["level_add"]}
+            all_learnables[species] = sorted((base | additions) - set(rule["remove"]))
+
     with open(SOURCE_TEACHING_TYPES_JSON, "r") as source_fp:
         repo_teaching_types = json.load(source_fp)
 

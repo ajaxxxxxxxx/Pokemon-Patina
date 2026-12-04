@@ -422,6 +422,8 @@ include trainer_rules.mk
 
 # NOTE: Tools must have been built prior (FIXME)
 # so you can't really call this rule directly
+AUTO_GEN_TARGETS += $(DATA_SRC_SUBDIR)/pokemon/patina_regional_level_up.h
+
 generated: $(AUTO_GEN_TARGETS)
 	@: # Silence the "Nothing to be done for `generated'" message, which some people were confusing for an error.
 
@@ -467,7 +469,7 @@ $(C_BUILDDIR)/graphics.o: override CFLAGS += -Wno-missing-braces
 # Dependency rules (for the *.c & *.s sources to .o files)
 # Have to be explicit or else missing files won't be reported.
 $(C_BUILDDIR)/move_relearner.o: $(C_SUBDIR)/move_relearner.c $(DATA_SRC_SUBDIR)/tutor_moves.h
-$(C_BUILDDIR)/pokemon.o: $(C_SUBDIR)/pokemon.c $(DATA_SRC_SUBDIR)/pokemon/teachable_learnsets.h
+$(C_BUILDDIR)/pokemon.o: $(C_SUBDIR)/pokemon.c $(DATA_SRC_SUBDIR)/pokemon/teachable_learnsets.h $(DATA_SRC_SUBDIR)/pokemon/patina_regional_level_up.h
 $(C_SUBDIR)/mining_minigame.c: $(DATA_SRC_SUBDIR)/mining_minigame/enums.h $(DATA_SRC_SUBDIR)/mining_minigame/objects.h $(DATA_SRC_SUBDIR)/mining_minigame/tile_data.h
 
 # As a side effect, they're evaluated immediately instead of when the rule is invoked.
@@ -551,7 +553,10 @@ MINING_4BPPS := $(MINING_PNGS:%.png=%.4bpp)
 
 MINING_DEPS := $(MINING_4BPPS) $(DATA_SRC_SUBDIR)/mining_minigame/object_tables.json $(TOOLS_DIR)/mining_minigame/analyze_sprites.py
 
-TEACHABLE_DEPS := $(ALL_LEARNABLES_JSON) $(DATA_SRC_SUBDIR)/pokemon/patina_learnables.json $(INCLUDE_DIRS)/constants/tms_hms.h $(INCLUDE_DIRS)/config/pokemon.h $(DATA_SRC_SUBDIR)/pokemon/special_movesets.json $(INCLUDE_DIRS)/config/pokedex_plus_hgss.h $(LEARNSET_HELPERS_DIR)/make_teachables.py
+TEACHABLE_DEPS := $(ALL_LEARNABLES_JSON) $(DATA_SRC_SUBDIR)/pokemon/patina_learnables.json $(DATA_SRC_SUBDIR)/pokemon/patina_regional_learnsets.json $(INCLUDE_DIRS)/constants/tms_hms.h $(INCLUDE_DIRS)/config/pokemon.h $(DATA_SRC_SUBDIR)/pokemon/special_movesets.json $(INCLUDE_DIRS)/config/pokedex_plus_hgss.h $(LEARNSET_HELPERS_DIR)/make_teachables.py
+
+$(DATA_SRC_SUBDIR)/pokemon/patina_regional_level_up.h: $(DATA_SRC_SUBDIR)/pokemon/patina_regional_learnsets.json $(wildcard $(DATA_SRC_SUBDIR)/pokemon/level_up_learnsets/gen_*.h) $(LEARNSET_HELPERS_DIR)/make_patina_regional_level_up.py
+	python3 $(LEARNSET_HELPERS_DIR)/make_patina_regional_level_up.py
 
 $(LEARNSET_HELPERS_BUILD_DIR):
 	@mkdir -p $@

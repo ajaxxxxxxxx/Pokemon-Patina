@@ -1,0 +1,183 @@
+{
+  "BEEDRILL_PATINA": {
+    "base": "BEEDRILL",
+    "symbol": "BeedrillPatina",
+    "base_symbol": "Beedrill",
+    "remove": [
+      "MOVE_GIGA_DRAIN",
+      "MOVE_MEGA_DRAIN",
+      "MOVE_SOLAR_BEAM"
+    ],
+    "add": [
+      "MOVE_CAUSTIC_SPIT",
+      "MOVE_CAUSTIC_RUSH",
+      "MOVE_CHEMICAL_BARRAGE",
+      "MOVE_ACIDIC_MIST",
+      "MOVE_CORROSIVE_JET",
+      "MOVE_CHEMICAL_CONTAMINATION"
+    ],
+    "level_add": [
+      [
+        1,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        14,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
+        32,
+        "MOVE_CHEMICAL_BARRAGE"
+      ],
+      [
+        41,
+        "MOVE_ACIDIC_MIST"
+      ]
+    ]
+  },
+  "EKANS_PATINA": {
+    "base": "EKANS",
+    "symbol": "EkansPatina",
+    "base_symbol": "Ekans",
+    "remove": [
+      "MOVE_GIGA_DRAIN",
+      "MOVE_MEGA_DRAIN",
+      "MOVE_SEED_BOMB",
+      "MOVE_TRAILBLAZE"
+    ],
+    "add": [
+      "MOVE_CAUSTIC_SPIT",
+      "MOVE_CAUSTIC_FANG",
+      "MOVE_CAUSTIC_SPRAY",
+      "MOVE_CAUSTIC_COATING",
+      "MOVE_CHEMICAL_CONTAMINATION"
+    ],
+    "level_add": [
+      [
+        4,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        23,
+        "MOVE_CAUSTIC_FANG"
+      ],
+      [
+        30,
+        "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        36,
+        "MOVE_CAUSTIC_COATING"
+      ]
+    ]
+  },
+  "ARBOK_PATINA": {
+    "base": "ARBOK",
+    "symbol": "ArbokPatina",
+    "base_symbol": "Arbok",
+    "remove": [
+      "MOVE_GIGA_DRAIN",
+      "MOVE_MEGA_DRAIN",
+      "MOVE_SEED_BOMB",
+      "MOVE_TRAILBLAZE"
+    ],
+    "add": [
+      "MOVE_CAUSTIC_SPIT",
+      "MOVE_CAUSTIC_FANG",
+      "MOVE_CAUSTIC_SPRAY",
+      "MOVE_CAUSTIC_COATING",
+      "MOVE_CHEMICAL_BARRAGE",
+      "MOVE_CORROSIVE_JET",
+      "MOVE_CHEMICAL_CONTAMINATION"
+    ],
+    "level_add": [
+      [
+        0,
+        "MOVE_CAUSTIC_FANG"
+      ],
+      [
+        1,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        35,
+        "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        44,
+        "MOVE_CAUSTIC_COATING"
+      ],
+      [
+        48,
+        "MOVE_CHEMICAL_BARRAGE"
+      ]
+    ]
+  },
+  "SANDSHREW_PATINA": {
+    "base": "SANDSHREW",
+    "symbol": "SandshrewPatina",
+    "base_symbol": "Sandshrew",
+    "remove": [],
+    "add": [
+      "MOVE_CAUSTIC_SPIT",
+      "MOVE_CAUSTIC_RUSH",
+      "MOVE_CAUSTIC_COATING",
+      "MOVE_CORROSIVE_CLAW",
+      "MOVE_CHEMICAL_CONTAMINATION"
+    ],
+    "level_add": [
+      [
+        3,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        12,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
+        24,
+        "MOVE_CAUSTIC_COATING"
+      ],
+      [
+        30,
+        "MOVE_CORROSIVE_CLAW"
+      ]
+    ]
+  },
+  "SANDSLASH_PATINA": {
+    "base": "SANDSLASH",
+    "symbol": "SandslashPatina",
+    "base_symbol": "Sandslash",
+    "remove": [],
+    "add": [
+      "MOVE_CAUSTIC_SPIT",
+      "MOVE_CAUSTIC_RUSH",
+      "MOVE_CAUSTIC_COATING",
+      "MOVE_CORROSIVE_CLAW",
+      "MOVE_CHEMICAL_BARRAGE",
+      "MOVE_CHEMICAL_CONTAMINATION"
+    ],
+    "level_add": [
+      [
+        0,
+        "MOVE_CORROSIVE_CLAW"
+      ],
+      [
+        1,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        12,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
+        26,
+        "MOVE_CAUSTIC_COATING"
+      ],
+      [
+        41,
+        "MOVE_CHEMICAL_BARRAGE"
+      ]
+    ]
+  }
+}
