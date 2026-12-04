@@ -1519,6 +1519,11 @@ bool32 CanTargetFaintAi(enum BattlerId battlerDef, enum BattlerId battlerAtk)
     enum Move *moves = GetMovesArray(battlerDef);
     u32 moveLimitations = aiData->moveLimitations[battlerDef];
 
+    if ((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_RISKY)
+     && !IsBattlerAlly(battlerAtk, battlerDef)
+     && (gBattleMons[battlerDef].status1 & STATUS1_SPEED_CONTROL))
+        return FALSE;
+
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
         if (IsMoveUnusable(moveIndex, moves[moveIndex], moveLimitations))
@@ -6297,7 +6302,9 @@ bool32 AiExpectsToFaintPlayer(enum BattlerId battler)
 
     if (!IsBattlerAlly(target, battler)
       && CanIndexMoveFaintTarget(battler, target, gAiBattleData->chosenMoveIndex[battler], AI_ATTACKING)
-      && AI_IsFaster(battler, target, GetAIChosenMove(battler), GetIncomingMove(battler, target, gAiLogicData), CONSIDER_PRIORITY))
+      && (AI_IsFaster(battler, target, GetAIChosenMove(battler), GetIncomingMove(battler, target, gAiLogicData), CONSIDER_PRIORITY)
+       || ((gAiThinkingStruct->aiFlags[battler] & AI_FLAG_RISKY)
+        && (gBattleMons[target].status1 & STATUS1_SPEED_CONTROL))))
     {
         // We expect to faint the target and move first -> dont use an item or switch
         return TRUE;
