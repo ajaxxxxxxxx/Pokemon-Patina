@@ -984,13 +984,13 @@ static void HandleSetEffectReflect(struct BattleCalcValues *cv, struct SetEffect
 
         if (cv->holdEffects[se->effectBattler] == HOLD_EFFECT_LIGHT_CLAY)
         {
-            gSideTimers[side].reflectTimer = 8;
-            gSideTimers[side].reflectTimerTotal = 8;
+            gSideTimers[side].reflectTimer = GetPersistentDuration(cv->battlerAtk, 8);
+            gSideTimers[side].reflectTimerTotal = gSideTimers[side].reflectTimer;
         }
         else
         {
-            gSideTimers[side].reflectTimer = 5;
-            gSideTimers[side].reflectTimerTotal = 5;
+            gSideTimers[side].reflectTimer = GetPersistentDuration(cv->battlerAtk, 5);
+            gSideTimers[side].reflectTimerTotal = gSideTimers[side].reflectTimer;
         }
 
         PrepareStringBattleWithWait(STRINGID_PKMNRAISEDDEF, se->effectBattler);
@@ -1012,13 +1012,13 @@ static void HandleSetEffectLightScreen(struct BattleCalcValues *cv, struct SetEf
 
         if (cv->holdEffects[se->effectBattler] == HOLD_EFFECT_LIGHT_CLAY)
         {
-            gSideTimers[side].lightscreenTimer = 8;
-            gSideTimers[side].lightscreenTimerTotal = 8;
+            gSideTimers[side].lightscreenTimer = GetPersistentDuration(cv->battlerAtk, 8);
+            gSideTimers[side].lightscreenTimerTotal = gSideTimers[side].lightscreenTimer;
         }
         else
         {
-            gSideTimers[side].lightscreenTimer = 5;
-            gSideTimers[side].lightscreenTimerTotal = 5;
+            gSideTimers[side].lightscreenTimer = GetPersistentDuration(cv->battlerAtk, 5);
+            gSideTimers[side].lightscreenTimerTotal = gSideTimers[side].lightscreenTimer;
         }
 
         PrepareStringBattleWithWait(STRINGID_PKMNRAISEDSPDEF, se->effectBattler);
@@ -1564,13 +1564,13 @@ static void HandleSetEffectAuroraVeil(struct BattleCalcValues *cv, struct SetEff
 
         if (cv->holdEffects[se->effectBattler] == HOLD_EFFECT_LIGHT_CLAY)
         {
-            gSideTimers[side].auroraVeilTimer = 8;
-            gSideTimers[side].auroraVeilTimerTotal = 8;
+            gSideTimers[side].auroraVeilTimer = GetPersistentDuration(cv->battlerAtk, 8);
+            gSideTimers[side].auroraVeilTimerTotal = gSideTimers[side].auroraVeilTimer;
         }
         else
         {
-            gSideTimers[side].auroraVeilTimer = 5;
-            gSideTimers[side].auroraVeilTimerTotal = 5;
+            gSideTimers[side].auroraVeilTimer = GetPersistentDuration(cv->battlerAtk, 5);
+            gSideTimers[side].auroraVeilTimerTotal = gSideTimers[side].auroraVeilTimer;
         }
 
         PrepareStringBattleWithWait(STRINGID_PKMNAURORAVEIL, se->effectBattler);
@@ -1729,7 +1729,7 @@ static void HandleSetEffectGravity(struct BattleCalcValues *cv, struct SetEffect
     else
     {
         gFieldStatuses |= STATUS_FIELD_GRAVITY;
-        gFieldTimers.gravityTimer = 5;
+        gFieldTimers.gravityTimer = GetPersistentDuration(cv->battlerAtk, 5);
 
         if (ShouldGroundAirborneBattler(se->effectBattler, cv->abilities[se->effectBattler]))
         {
@@ -1935,7 +1935,7 @@ static void HandleSetEffectSafeguard(struct BattleCalcValues *cv, struct SetEffe
     else if (!cv->onlyChecking)
     {
         gSideStatuses[side] |= SIDE_STATUS_SAFEGUARD;
-        gSideTimers[side].safeguardTimer = 5;
+        gSideTimers[side].safeguardTimer = GetPersistentDuration(cv->battlerAtk, 5);
         PrepareStringBattleWithWait(STRINGID_PKMNCOVEREDBYVEIL, se->effectBattler);
         BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
     }
@@ -2225,7 +2225,7 @@ static void HandleSetEffectMist(struct BattleCalcValues *cv, struct SetEffect *s
     }
     else if (!cv->onlyChecking)
     {
-        gSideTimers[side].mistTimer = 5;
+        gSideTimers[side].mistTimer = GetPersistentDuration(cv->battlerAtk, 5);
         gSideStatuses[side] |= SIDE_STATUS_MIST;
         PrepareStringBattleWithWait(STRINGID_PKMNSHROUDEDINMIST, se->effectBattler);
         BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
@@ -2983,11 +2983,11 @@ static void HandleSetEffectTypeHalver(struct BattleCalcValues *cv, struct SetEff
             gFieldStatuses |= halver.statusField;
             if (halver.volatileStatus == VOLATILE_WATER_SPORT)
             {
-                gFieldTimers.waterSportTimer = 5;
+                gFieldTimers.waterSportTimer = GetPersistentDuration(cv->battlerAtk, 5);
             }
             else if (halver.volatileStatus == VOLATILE_MUD_SPORT)
             {
-                gFieldTimers.mudSportTimer = 5;
+                gFieldTimers.mudSportTimer = GetPersistentDuration(cv->battlerAtk, 5);
             }
             PrepareStringBattleWithWait(halver.effectString, se->effectBattler);
             gBattlescriptCurrInstr = se->script;
@@ -3011,7 +3011,7 @@ static void HandleSetEffectTailwind(struct BattleCalcValues *cv, struct SetEffec
     else if (!cv->onlyChecking)
     {
         gSideStatuses[side] |= SIDE_STATUS_TAILWIND;
-        gSideTimers[side].tailwindTimer = (GetConfig(B_TAILWIND_TURNS) >= GEN_5 ? 4 : 3);
+        gSideTimers[side].tailwindTimer = GetPersistentDuration(cv->battlerAtk, GetConfig(B_TAILWIND_TURNS) >= GEN_5 ? 4 : 3);
         gBattlescriptCurrInstr = se->script;
         PrepareStringBattleWithWait(STRINGID_TAILWINDBLEW, se->effectBattler);
         BattleScriptPushAndSet(se->script, BattleScript_TailwindMessageWait);
@@ -3101,7 +3101,7 @@ static void HandleSetEffectLuckyChant(struct BattleCalcValues *cv, struct SetEff
     {
         gSideStatuses[side] |= SIDE_STATUS_LUCKY_CHANT;
         PrepareStringBattleWithWait(STRINGID_SHIELDEDFROMCRITICALHITS, se->effectBattler);
-        gSideTimers[side].luckyChantTimer = 5;
+        gSideTimers[side].luckyChantTimer = GetPersistentDuration(cv->battlerAtk, 5);
         gBattlescriptCurrInstr = se->script;
     }
 }
@@ -3388,7 +3388,7 @@ static void HandleSetEffectSetRoom(struct BattleCalcValues *cv, struct SetEffect
     else
     {
         gFieldStatuses |= roomStatus;
-        *timer = 5;
+        *timer = GetPersistentDuration(cv->battlerAtk, 5);
         PrepareStringBattleWithWait(roomString, se->effectBattler);
     }
 
@@ -3740,7 +3740,7 @@ static void HandleSetEffectFairyLock(struct BattleCalcValues *cv, struct SetEffe
     else if (!cv->onlyChecking)
     {
         gFieldStatuses |= STATUS_FIELD_FAIRY_LOCK;
-        gFieldTimers.fairyLockTimer = 2;
+        gFieldTimers.fairyLockTimer = GetPersistentDuration(cv->battlerAtk, 2);
         PrepareStringBattleWithWait(STRINGID_NOONEWILLBEABLETORUNAWAY, se->effectBattler);
         BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
     }
