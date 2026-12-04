@@ -6440,6 +6440,22 @@ static s32 AI_Risky(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum M
     if (IsTargetingPartner(battlerAtk, battlerDef))
         return score;
 
+    // Risky trainers expect speed-control status to deny enemy actions, not their own.
+    // A predicted knockout is worth attempting even if recoil or residual damage KOs us.
+    if (!IsBattleMoveStatus(move)
+     && CanIndexMoveFaintTarget(battlerAtk, battlerDef, gAiThinkingStruct->movesetIndex, AI_ATTACKING))
+    {
+        if ((gBattleMons[battlerDef].status1 & STATUS1_SPEED_CONTROL)
+         || BattlerWillFaintFromSecondaryDamage(battlerAtk, gAiLogicData->abilities[battlerAtk])
+         || BattlerWillFaintFromWeather(battlerAtk, gAiLogicData->abilities[battlerAtk])
+         || DoesBattlerKOItselfWithRecoil(battlerAtk, battlerDef, move)
+         || gAiLogicData->holdEffects[battlerAtk] == HOLD_EFFECT_LIFE_ORB
+         || (MoveMakesContact(move) && (gAiLogicData->abilities[battlerDef] == ABILITY_ROUGH_SKIN
+             || gAiLogicData->abilities[battlerDef] == ABILITY_IRON_BARBS
+             || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_ROCKY_HELMET)))
+            ADJUST_SCORE(STRONG_RISKY_EFFECT);
+    }
+
     if (GetMoveCriticalHitStage(move) > 0)
         ADJUST_SCORE(DECENT_EFFECT);
 
