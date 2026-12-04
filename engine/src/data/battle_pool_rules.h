@@ -77,4 +77,21 @@ const struct PoolRules gPoolRulesetsList[] = {
         .tagMaxMembers[POOL_TAG_SUPPORT] = 1,
         .tagRequired[POOL_TAG_SUPPORT] = TRUE,
     },
+    // These demo-only rules permit the required repeated held items.
+    [POOL_RULESET_PATINA_MEGA] = {
+        .speciesClause = TRUE,
+        .excludeForms = TRUE,
+        .tagMaxMembers[POOL_TAG_SUPPORT] = 3,
+        .tagRequired[POOL_TAG_SUPPORT] = TRUE,
+    },
+    [POOL_RULESET_PATINA_THREE_SETTERS] = {
+        .speciesClause = TRUE,
+        .excludeForms = TRUE,
+        .tagMaxMembers[POOL_TAG_WEATHER_SETTER] = 1,
+        .tagRequired[POOL_TAG_WEATHER_SETTER] = TRUE,
+        .tagMaxMembers[POOL_TAG_WEATHER_ABUSER] = 1,
+        .tagRequired[POOL_TAG_WEATHER_ABUSER] = TRUE,
+        .tagMaxMembers[POOL_TAG_SUPPORT] = 1,
+        .tagRequired[POOL_TAG_SUPPORT] = TRUE,
+    },
 };

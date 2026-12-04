@@ -19075,6 +19075,7 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer
 Party Size: 6
+Pool Rules: Patina Mega
 
 SPECIES_FAMILIEON @ ITEM_EEVEEITE
 Level: 50
@@ -20025,6 +20026,7 @@ Music: Male
 Double Battle: Yes
 AI: Basic Trainer
 Party Size: 6
+Pool Rules: Patina Three Setters
 
 SPECIES_CORROSTORM @ ITEM_LEFTOVERS
 Level: 50
@@ -20160,6 +20162,7 @@ Music: Male
 Double Battle: Yes
 AI: Basic Trainer
 Party Size: 6
+Pool Rules: Patina Three Setters
 
 SPECIES_FARIGIRAF_PATINA @ ITEM_MENTAL_HERB
 Level: 50
