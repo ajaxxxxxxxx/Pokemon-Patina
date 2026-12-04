@@ -1808,6 +1808,12 @@ static s32 GetSwitchinWeatherImpact(enum BattlerId battler)
             if (weatherImpact == 0)
                 weatherImpact = 1;
         }
+        else if ((weather & B_WEATHER_ACID_RAIN)
+            && !IS_BATTLER_ANY_TYPE(battler, TYPE_ACID, TYPE_POISON, TYPE_GROUND)
+            && !IS_BATTLER_OF_TYPE(battler, TYPE_WATER))
+        {
+            weatherImpact = max(1, maxHP / 16);
+        }
         else if ((weather  & B_WEATHER_SANDSTORM)
             && !IS_BATTLER_ANY_TYPE(battler, TYPE_ROCK, TYPE_GROUND, TYPE_STEEL)
             && ability != ABILITY_SAND_VEIL && ability != ABILITY_SAND_RUSH && ability != ABILITY_SAND_FORCE)
