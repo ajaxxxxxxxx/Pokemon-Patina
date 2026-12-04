@@ -696,6 +696,25 @@ static bool32 IsAbilityBlocked(struct BattleCalcValues *cv, struct StatChange *s
     if (st->certain)
         return FALSE;
 
+    enum BattlerId ally = GetPartnerBattler(cv->battlerDef);
+    if (st->stat == STAT_ACC
+     && (cv->abilities[cv->battlerDef] == ABILITY_BURNING_BRIGHTLY
+      || (IsBattlerAlive(ally) && cv->abilities[ally] == ABILITY_BURNING_BRIGHTLY)))
+    {
+        if (!st->onlyChecking)
+        {
+            enum BattlerId holder = cv->abilities[cv->battlerDef] == ABILITY_BURNING_BRIGHTLY ? cv->battlerDef : ally;
+            MarkStatsAsDone(st, st->stat);
+            PREPARE_STAT_BUFFER(gBattleTextBuff1, st->stat);
+            st->script = BattleScript_AbilityNoSpecificStatLoss;
+            gBattleScripting.battler = cv->battlerDef;
+            gBattlerAbility = holder;
+            gLastUsedAbility = ABILITY_BURNING_BRIGHTLY;
+            RecordAbilityBattle(holder, ABILITY_BURNING_BRIGHTLY);
+        }
+        return TRUE;
+    }
+
     if (CanAbilityPreventStatLoss(cv->abilities[cv->battlerDef]))
     {
         if (!st->onlyChecking)
