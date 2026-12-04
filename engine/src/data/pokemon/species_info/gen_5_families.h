@@ -1290,6 +1290,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .teachableLearnset = sPurrloinTeachableLearnset,
         .eggMoveLearnset = sPurrloinEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_LIEPARD}),
+        .formSpeciesIdTable = sPatinaPURRLOINForms,
     },
 
     [SPECIES_LIEPARD] =
@@ -1357,6 +1358,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         )
         .levelUpLearnset = sLiepardLevelUpLearnset,
         .teachableLearnset = sLiepardTeachableLearnset,
+        .formSpeciesIdTable = sPatinaLIEPARDForms,
     },
 #endif //P_FAMILY_PURRLOIN
 
@@ -12155,6 +12157,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .levelUpLearnset = sHeatmorLevelUpLearnset,
         .teachableLearnset = sHeatmorTeachableLearnset,
         .eggMoveLearnset = sHeatmorEggMoveLearnset,
+        .formSpeciesIdTable = sPatinaHEATMORForms,
     },
 #endif //P_FAMILY_HEATMOR
 
@@ -14081,3 +14084,211 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #ifdef __INTELLISENSE__
 };
 #endif
+
+    [SPECIES_PURRLOIN_PATINA] =
+    {
+        .baseHP        = 41,
+        .baseAttack    = 50,
+        .baseDefense   = 37,
+        .baseSpeed     = 66,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 37,
+        .types = MON_TYPES(TYPE_DARK, TYPE_FAIRY),
+        .catchRate = 255,
+        .expYield = 56,
+        .evYield_Speed = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_LIMBER, ABILITY_UNBURDEN, ABILITY_PRANKSTER },
+        .bodyColor = BODY_COLOR_PURPLE,
+        .speciesName = _("Purrloin"),
+        .cryId = CRY_PURRLOIN,
+        .natDexNum = NATIONAL_DEX_PURRLOIN,
+        .categoryName = _("Devious"),
+        .height = 4,
+        .weight = 101,
+        .description = COMPOUND_STRING(
+            "It uses its charming appearance to\n"
+            "coax food from strangers. It considers\n"
+            "successfully deceiving someone a\n"
+            "form of play."),
+        .pokemonScale = 491,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Purrloin,
+        .frontPicSize = MON_COORDS_SIZE(48, 48),
+        .frontPicYOffset = 11,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 9),
+            ANIMCMD_FRAME(1, 54),
+            ANIMCMD_FRAME(0, 15),
+        ),
+        .frontAnimId = ANIM_GROW_VIBRATE,
+        .backPic = gMonBackPic_Purrloin,
+        .backPicSize = MON_COORDS_SIZE(56, 48),
+        .backPicYOffset = 9,
+        .backAnimId = BACK_ANIM_V_STRETCH,
+        .palette = gMonPalette_Purrloin,
+        .shinyPalette = gMonShinyPalette_Purrloin,
+        .iconSprite = gMonIcon_Purrloin,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(0, 2, SHADOW_SIZE_S)
+        FOOTPRINT(Purrloin)
+        OVERWORLD(
+            sPicTable_Purrloin,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Purrloin,
+            gShinyOverworldPalette_Purrloin
+        )
+        .levelUpLearnset = sPurrloinLevelUpLearnset,
+        .teachableLearnset = sPurrloinTeachableLearnset,
+        .eggMoveLearnset = sPurrloinEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_LIEPARD_PATINA}),
+        .formSpeciesIdTable = sPatinaPURRLOINForms,
+        .isPatinianForm = TRUE,
+    },
+
+    [SPECIES_LIEPARD_PATINA] =
+    {
+        .baseHP = 64,
+        .baseAttack = 50,
+        .baseDefense = 65,
+        .baseSpeed = 112,
+        .baseSpAttack = 85,
+        .baseSpDefense = 70,
+        .types = MON_TYPES(TYPE_DARK, TYPE_FAIRY),
+        .catchRate = 90,
+        .expYield = 156,
+        .evYield_Speed = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_PRANKSTER, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_PURPLE,
+        .speciesName = _("Liepard"),
+        .cryId = CRY_LIEPARD,
+        .natDexNum = NATIONAL_DEX_LIEPARD,
+        .categoryName = _("Cruel"),
+        .height = 11,
+        .weight = 375,
+        .description = COMPOUND_STRING(
+            "Its elegant appearance makes it\n"
+            "popular among wealthy executives.\n"
+            "It enjoys playing elaborate tricks\n"
+            "on its owners."),
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Liepard,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 45),
+            ANIMCMD_FRAME(0, 15),
+        ),
+        .frontAnimId = ANIM_GROW_VIBRATE,
+        .backPic = gMonBackPic_Liepard,
+        .backPicSize = MON_COORDS_SIZE(56, 48),
+        .backPicYOffset = 9,
+        .backAnimId = BACK_ANIM_H_STRETCH,
+        .palette = gMonPalette_Liepard,
+        .shinyPalette = gMonShinyPalette_Liepard,
+        .iconSprite = gMonIcon_Liepard,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-1, 11, SHADOW_SIZE_M)
+        FOOTPRINT(Liepard)
+        OVERWORLD(
+            sPicTable_Liepard,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Liepard,
+            gShinyOverworldPalette_Liepard
+        )
+        .levelUpLearnset = sLiepardLevelUpLearnset,
+        .teachableLearnset = sLiepardTeachableLearnset,
+        .formSpeciesIdTable = sPatinaLIEPARDForms,
+        .isPatinianForm = TRUE,
+    },
+
+    [SPECIES_HEATMOR_PATINA] =
+    {
+        .baseHP = 85,
+        .baseAttack = 75,
+        .baseDefense = 85,
+        .baseSpeed = 39,
+        .baseSpAttack = 115,
+        .baseSpDefense = 85,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_ACID),
+        .catchRate = 90,
+        .expYield = 169,
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_FLASH_FIRE, ABILITY_WHITE_SMOKE, ABILITY_CONTRARY },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("Heatmor"),
+        .cryId = CRY_HEATMOR,
+        .natDexNum = NATIONAL_DEX_HEATMOR,
+        .categoryName = _("Anteater"),
+        .height = 14,
+        .weight = 580,
+        .description = COMPOUND_STRING(
+            "Its combination of heat and corrosion\n"
+            "makes it a potent predator among\n"
+            "volcano-dwelling Pokémon."),
+        .pokemonScale = 265,
+        .pokemonOffset = 2,
+        .trainerScale = 262,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Heatmor,
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
+        .frontPicYOffset = 6,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 40),
+            ANIMCMD_FRAME(0, 5),
+        ),
+        .frontAnimId = ANIM_H_SHAKE,
+        .backPic = gMonBackPic_Heatmor,
+        .backPicSize = MON_COORDS_SIZE(64, 24),
+        .backPicYOffset = 21,
+        .backAnimId = BACK_ANIM_DIP_RIGHT_SIDE,
+        .palette = gMonPalette_Heatmor,
+        .shinyPalette = gMonShinyPalette_Heatmor,
+        .iconSprite = gMonIcon_Heatmor,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(5, 7, SHADOW_SIZE_L)
+        FOOTPRINT(Heatmor)
+        OVERWORLD(
+            sPicTable_Heatmor,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Heatmor,
+            gShinyOverworldPalette_Heatmor
+        )
+        .levelUpLearnset = sHeatmorLevelUpLearnset,
+        .teachableLearnset = sHeatmorTeachableLearnset,
+        .eggMoveLearnset = sHeatmorEggMoveLearnset,
+        .formSpeciesIdTable = sPatinaHEATMORForms,
+        .isPatinianForm = TRUE,
+    },
