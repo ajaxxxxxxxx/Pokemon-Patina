@@ -5497,6 +5497,9 @@ enum Type TrySetAteType(enum Move move, enum BattlerId battlerAtk, enum Ability 
 
     switch (attackerAbility)
     {
+    case ABILITY_ACIDIFY:
+        ateType = TYPE_ACID;
+        break;
     case ABILITY_PIXILATE:
         ateType = TYPE_FAIRY;
         break;
