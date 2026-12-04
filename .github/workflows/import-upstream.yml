@@ -12,12 +12,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Replace only experimental branch with upstream
+      - name: Import upstream source without upstream CI workflows
         shell: bash
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/patina-stability
-          git fetch https://github.com/rh-hideout/pokeemerald-expansion.git master
+          git fetch --depth=1 https://github.com/rh-hideout/pokeemerald-expansion.git master
           upstream=$(git rev-parse FETCH_HEAD)
-          git push --force-with-lease=refs/heads/patina-stability:$GITHUB_SHA origin "$upstream:refs/heads/patina-stability"
-          echo "Imported $upstream"
+          git read-tree --reset -u "$upstream"
+          git rm -r --ignore-unmatch .github/workflows
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Import Emerald Expansion source at $upstream (excluding upstream CI)"
+          git diff --exit-code "$upstream" HEAD -- . ':(exclude).github/workflows'
+          git push origin HEAD:refs/heads/patina-stability
+          echo "Imported source from $upstream"
