@@ -8,4 +8,5 @@ enum MoveEndResult DoMoveEnd(enum MoveEndState endMode, enum MoveEndState endSta
 enum MoveResult DoStatChange(struct BattleCalcValues *cv);
 void SetTargetMoveFailureFlags(enum BattlerId battlerAtk, enum MoveTarget moveTarget);
 
+bool32 IsMoveInsistentBanned(enum Move move);
 #endif // GUARD_BATTLE_MOVE_RESOLUTION_H
