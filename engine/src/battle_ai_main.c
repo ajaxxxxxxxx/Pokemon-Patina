@@ -2323,9 +2323,13 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         else if (gBattleMons[battlerAtk].status1 & STATUS1_FROSTBITE && !AI_CanGiveFrostbite(battlerAtk, battlerDef,
           aiData->abilities[battlerDef], GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
             ADJUST_SCORE(-10);
-        else if (gBattleMons[battlerAtk].status1 & STATUS1_PARALYSIS && !AI_CanParalyze(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
+        else if (gBattleMons[battlerAtk].status1 & STATUS1_SPEED_CONTROL && !AI_CanParalyze(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
             ADJUST_SCORE(-10);
         else if (gBattleMons[battlerAtk].status1 & STATUS1_SLEEP && !AI_CanPutToSleep(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
+            ADJUST_SCORE(-10);
+        else if ((gBattleMons[battlerAtk].status1 & STATUS1_CORRODED)
+          && (!CanSetNonVolatileStatus(battlerAtk, battlerDef, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], MOVE_EFFECT_CORRODED, CHECK_TRIGGER)
+           || DoesSubstituteBlockMove(battlerAtk, battlerDef, move)))
             ADJUST_SCORE(-10);
         else if (!(gBattleMons[battlerAtk].status1 & STATUS1_ANY))
             ADJUST_SCORE(-10);    // attacker has no status to transmit
@@ -3158,6 +3162,12 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     // check non-volatile effects
     switch (nonVolatileStatus)
     {
+    case MOVE_EFFECT_CORRODED:
+        if (!CanSetNonVolatileStatus(battlerAtk, battlerDef, abilityAtk, abilityDef, MOVE_EFFECT_CORRODED, CHECK_TRIGGER)
+         || DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
+         || PartnerMoveEffectIsStatusSameTarget(GetPartnerBattler(battlerAtk), battlerDef, aiData->partnerMove))
+            ADJUST_SCORE(-10);
+        break;
     case MOVE_EFFECT_POISON:
     case MOVE_EFFECT_TOXIC:
         if (!AI_CanPoison(battlerAtk, battlerDef, abilityDef, move, aiData->partnerMove))
@@ -3171,10 +3181,11 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         if (PartnerMoveActivatesSleepClause(aiData->partnerMove))
             ADJUST_SCORE(-20);
         break;
+    case MOVE_EFFECT_FREEZE:
     case MOVE_EFFECT_PARALYSIS:
         if (!AI_CanParalyze(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
             ADJUST_SCORE(-10);
-        if (!ShouldParalyze(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
+        if (nonVolatileStatus == MOVE_EFFECT_PARALYSIS && !ShouldParalyze(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
             ADJUST_SCORE(-5);
         break;
     case MOVE_EFFECT_BURN:
@@ -4631,6 +4642,14 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     // Non-volatile statuses
     switch (GetMoveNonVolatileStatus(move))
     {
+    case MOVE_EFFECT_CORRODED:
+        if (CanSetNonVolatileStatus(battlerAtk, battlerDef, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], MOVE_EFFECT_CORRODED, CHECK_TRIGGER)
+         && !DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
+         && !PartnerMoveEffectIsStatusSameTarget(GetPartnerBattler(battlerAtk), battlerDef, aiData->partnerMove)
+         && aiData->holdEffects[battlerDef] != HOLD_EFFECT_CURE_STATUS
+         && aiData->hpPercents[battlerDef] > 20)
+            ADJUST_SCORE(DECENT_EFFECT);
+        break;
     case MOVE_EFFECT_POISON:
     case MOVE_EFFECT_TOXIC:
         IncreasePoisonScore(battlerAtk, battlerDef, move, &score);
@@ -4638,6 +4657,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     case MOVE_EFFECT_SLEEP:
         IncreaseSleepScore(battlerAtk, battlerDef, move, &score);
         break;
+    case MOVE_EFFECT_FREEZE:
     case MOVE_EFFECT_PARALYSIS:
         IncreaseParalyzeScore(battlerAtk, battlerDef, move, &score);
         break;
@@ -5513,7 +5533,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             IncreasePoisonScore(battlerAtk, battlerDef, move, &score);
         else if (gBattleMons[battlerAtk].status1 & STATUS1_BURN)
             IncreaseBurnScore(battlerAtk, battlerDef, move, &score);
-        else if (gBattleMons[battlerAtk].status1 & STATUS1_PARALYSIS)
+        else if (gBattleMons[battlerAtk].status1 & STATUS1_SPEED_CONTROL)
             IncreaseParalyzeScore(battlerAtk, battlerDef, move, &score);
         else if (gBattleMons[battlerAtk].status1 & STATUS1_SLEEP)
             IncreaseSleepScore(battlerAtk, battlerDef, move, &score);
