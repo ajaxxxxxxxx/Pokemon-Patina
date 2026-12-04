@@ -987,6 +987,14 @@ static void DoAIScoreProcessing(enum BattlerId battlerAtk, enum BattlerId battle
 
     if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_CHECK_VIABILITY)
         AI_CompareDamagingMoves(battlerAtk, battlerDef);
+
+    // Apply after other scoring so no AI strategy can reward a known blocked move.
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = gBattleMons[battlerAtk].moves[i];
+        if (move != MOVE_NONE && move != MOVE_UNAVAILABLE && AI_IsMoveBlockedByInsistent(battlerAtk, move))
+            gAiThinkingStruct->score[i] = 0;
+    }
 }
 
 static struct ChosenAction ChooseMoveOrAction_Singles(enum BattlerId battler)
