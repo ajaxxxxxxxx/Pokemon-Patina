@@ -70,7 +70,7 @@ def extract_tm_litteracy_config() -> bool:
                 config = True
     return config
 
-def prepare_output(all_learnables: dict[str, set[str]], tms: list[str], tutors: list[str], special_movesets, repo_teaching_types, header: str) -> str:
+def prepare_output(all_learnables: dict[str, set[str]], tms: list[str], tutors: list[str], special_movesets, repo_teaching_types, header: str, regional_rules=None) -> str:
     """
     Build the file content for teachable_learnsets.h.
     """
@@ -112,7 +112,8 @@ def prepare_output(all_learnables: dict[str, set[str]], tms: list[str], tutors: 
         if species_upper == "TERAPAGOS":
              repo_species_teachables = filter(lambda m: m != "MOVE_TERA_BLAST", repo_species_teachables)
 
-        repo_species_teachables = list(dict.fromkeys(repo_species_teachables))
+        excluded = set((regional_rules or {}).get(species_upper, {}).get("remove", []))
+        repo_species_teachables = list(dict.fromkeys(m for m in repo_species_teachables if m not in excluded))
         new += "\n".join([
             f"    {joinpat.join(chain(repo_species_teachables, ('MOVE_UNAVAILABLE',)))},",
             "};\n",
@@ -239,7 +240,8 @@ def main():
     # Regional forms inherit the merged base pool, then apply explicit overrides.
     regional_path = SOURCE_LEARNSETS_JSON.with_name("patina_regional_learnsets.json")
     with open(regional_path, "r") as regional_fp:
-        for species, rule in json.load(regional_fp).items():
+        regional_rules = json.load(regional_fp)
+        for species, rule in regional_rules.items():
             base = set(all_learnables[rule["base"]])
             additions = set(rule["add"]) | {move for _, move in rule["level_add"]}
             all_learnables[species] = sorted((base | additions) - set(rule["remove"]))
@@ -247,7 +249,7 @@ def main():
     with open(SOURCE_TEACHING_TYPES_JSON, "r") as source_fp:
         repo_teaching_types = json.load(source_fp)
 
-    content = prepare_output(all_learnables, repo_tms, repo_tutors, special_movesets, repo_teaching_types, header)
+    content = prepare_output(all_learnables, repo_tms, repo_tutors, special_movesets, repo_teaching_types, header, regional_rules)
     with open("./src/data/pokemon/teachable_learnsets.h", "w") as teachables_fp:
         teachables_fp.write(content)
 
