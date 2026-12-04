@@ -230,6 +230,12 @@ def main():
     with open(SOURCE_LEARNSETS_JSON, "r") as source_fp:
         all_learnables = json.load(source_fp)
 
+    # Merge additional potential move pools without replacing upstream compatibility.
+    custom_path = SOURCE_LEARNSETS_JSON.with_name("patina_learnables.json")
+    with open(custom_path, "r") as custom_fp:
+        for species, moves in json.load(custom_fp).items():
+            all_learnables[species] = sorted(set(all_learnables.get(species, [])) | set(moves))
+
     with open(SOURCE_TEACHING_TYPES_JSON, "r") as source_fp:
         repo_teaching_types = json.load(source_fp)
 
