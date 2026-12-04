@@ -1326,7 +1326,7 @@ void SetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId effectBattle
 {
     gEffectBattler = effectBattler;
 
-    if (effect == MOVE_EFFECT_SLEEP || effect == MOVE_EFFECT_FREEZE)
+    if (effect == MOVE_EFFECT_SLEEP)
         CancelMultiTurnMoves(effectBattler);
 
     BattleScriptPush(battleScript);
@@ -1365,6 +1365,10 @@ void SetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId effectBattle
     case MOVE_EFFECT_TOXIC:
         gBattleMons[effectBattler].status1 |= STATUS1_TOXIC_POISON;
         gBattlescriptCurrInstr = BattleScript_MoveEffectToxic;
+        break;
+    case MOVE_EFFECT_CORRODED:
+        gBattleMons[effectBattler].status1 |= STATUS1_CORRODED;
+        gBattlescriptCurrInstr = BattleScript_MoveEffectCorroded;
         break;
     case MOVE_EFFECT_FROSTBITE:
         gBattleMons[effectBattler].status1 |= STATUS1_FROSTBITE;
