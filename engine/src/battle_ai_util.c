@@ -1936,6 +1936,8 @@ u32 AI_GetSwitchinWeather(enum BattlerId battler)
     case ABILITY_DROUGHT:
     case ABILITY_ORICHALCUM_PULSE:
         return B_WEATHER_SUN_NORMAL;
+    case ABILITY_TOX_AIR:
+        return B_WEATHER_ACID_RAIN;
     case ABILITY_SAND_STREAM:
         return B_WEATHER_SANDSTORM;
     case ABILITY_SNOW_WARNING:
@@ -3496,6 +3498,15 @@ static u32 GetWeatherDamage(enum BattlerId battlerId)
     if (!weather)
         return 0;
 
+    if ((weather & B_WEATHER_ACID_RAIN)
+     && !IS_BATTLER_ANY_TYPE(battlerId, TYPE_ACID, TYPE_POISON, TYPE_GROUND)
+     && !IS_BATTLER_OF_TYPE(battlerId, TYPE_WATER)
+     && ability != ABILITY_OVERCOAT && ability != ABILITY_MAGIC_GUARD
+     && holdEffect != HOLD_EFFECT_SAFETY_GOGGLES
+     && gBattleMons[battlerId].volatiles.semiInvulnerable != STATE_UNDERGROUND
+     && gBattleMons[battlerId].volatiles.semiInvulnerable != STATE_UNDERWATER)
+        return max(1, GetNonDynamaxMaxHP(battlerId) / 16);
+
     if (weather & B_WEATHER_SANDSTORM)
     {
         if (DoesBattlerTakeSandstormDamage(battlerId, ability)
@@ -3542,14 +3553,8 @@ u32 GetBattlerSecondaryDamage(enum BattlerId battlerId)
 
 bool32 BattlerWillFaintFromWeather(enum BattlerId battler, enum Ability ability)
 {
-    if (gAiLogicData->holdEffects[battler] == HOLD_EFFECT_SAFETY_GOGGLES)
-        return FALSE;
-
-    if ((DoesBattlerTakeSandstormDamage(battler, ability) || DoesBattlerTakeHailDamage(battler, ability))
-      && gBattleMons[battler].hp <= max(1, GetNonDynamaxMaxHP(battler) / 16))
-        return TRUE;
-
-    return FALSE;
+    u32 damage = GetWeatherDamage(battler);
+    return damage != 0 && gBattleMons[battler].hp <= damage;
 }
 
 bool32 BattlerWillFaintFromSecondaryDamage(enum BattlerId battler, enum Ability ability)
