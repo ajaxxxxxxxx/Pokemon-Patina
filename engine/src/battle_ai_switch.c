@@ -1234,48 +1234,80 @@ static bool32 ShouldSwitchIfBadChoiceLock(struct SwitchAiContext *switchContext)
 }
 
 // AI should switch if it's become setup fodder and has something better to switch to
+// Identify the offensive stat actually used by an available attack.
+// STAT_HP denotes attacks independent of the user's offensive stat stages.
+static enum Stat GetSwitchAiAttackStat(enum Move move)
+{
+    switch (GetMoveEffect(move))
+    {
+    case EFFECT_FOUL_PLAY:
+    case EFFECT_LEVEL_DAMAGE:
+    case EFFECT_PSYWAVE:
+    case EFFECT_FIXED_HP_DAMAGE:
+    case EFFECT_FIXED_PERCENT_DAMAGE:
+    case EFFECT_FINAL_GAMBIT:
+    case EFFECT_REFLECT_DAMAGE:
+    case EFFECT_ENDEAVOR:
+    case EFFECT_OHKO:
+    case EFFECT_BIDE:
+        return STAT_HP;
+    case EFFECT_BODY_PRESS:
+        return IsBattleMovePhysical(move) && !(gFieldStatuses & STATUS_FIELD_WONDER_ROOM) ? STAT_DEF : STAT_SPDEF;
+    default:
+        return IsBattleMovePhysical(move) ? STAT_ATK : STAT_SPATK;
+    }
+}
+
 static bool32 ShouldSwitchIfAttackingStatsLowered(struct SwitchAiContext *switchContext)
 {
-    s8 attackingStage = gBattleMons[switchContext->battler].statStages[STAT_ATK];
-    s8 spAttackingStage = gBattleMons[switchContext->battler].statStages[STAT_SPATK];
+    enum BattlerId battler = switchContext->battler;
+    s32 bestStage = 0;
+    bool32 hasAttack = FALSE;
 
-    // Only use this if AI_FLAG_SMART_SWITCHING is set for the trainer
-    if (!(gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_SMART_SWITCHING))
+    if (!(gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SMART_SWITCHING)
+     || gAiLogicData->mostSuitableMonId[battler] == PARTY_SLOT_NONE
+     || switchContext->canBattlerWin1v1
+     || switchContext->hasImportantStatusMove
+     || switchContext->hasStatRaised)
         return FALSE;
 
-    // Physical attacker
-    if (gBattleMons[switchContext->battler].attack > gBattleMons[switchContext->battler].spAttack)
+    // A mixed attacker can stay if it retains an effective, unaffected attack.
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
     {
-        // Don't switch if attack isn't below -1
-        if (attackingStage > DEFAULT_STAT_STAGE - 2)
-            return FALSE;
-        // 50% chance if attack at -2 and have a good candidate mon
-        else if (attackingStage == DEFAULT_STAT_STAGE - 2)
+        enum Move move = gBattleMons[battler].moves[i];
+        if (move == MOVE_NONE || !gBattleMons[battler].pp[i]
+         || IsBattleMoveStatus(move) || AI_DoesChoiceEffectBlockMove(battler, move))
+            continue;
+
+        bool32 viable = FALSE;
+        for (enum BattlerId target = 0; target < gBattlersCount; target++)
         {
-            if (gAiLogicData->mostSuitableMonId[switchContext->battler] != PARTY_SLOT_NONE && (RandomPercentage(RNG_AI_SWITCH_STATS_LOWERED, GetSwitchChance(SHOULD_SWITCH_ATTACKING_STAT_MINUS_TWO)) || gAiLogicData->aiPredictionInProgress))
-                return SetSwitchinAndSwitch(switchContext->battler, PARTY_SLOT_NONE);
+            if (IsBattlerAlly(battler, target) || !IsBattlerAlive(target))
+                continue;
+            if (gAiLogicData->effectiveness[battler][target][i] >= UQ_4_12(1.0))
+                viable = TRUE;
         }
-        // If at -3 or worse, switch out regardless
-        else if ((attackingStage < DEFAULT_STAT_STAGE - 2) && RandomPercentage(RNG_AI_SWITCH_STATS_LOWERED, GetSwitchChance(SHOULD_SWITCH_ATTACKING_STAT_MINUS_THREE_PLUS)))
-            return SetSwitchinAndSwitch(switchContext->battler, PARTY_SLOT_NONE);
+        if (!viable)
+            continue;
+
+        enum Stat stat = GetSwitchAiAttackStat(move);
+        s32 stage = stat == STAT_HP ? DEFAULT_STAT_STAGE : gBattleMons[battler].statStages[stat];
+        if (stage > bestStage)
+            bestStage = stage;
+        hasAttack = TRUE;
     }
 
-    // Special attacker
-    else
+    if (!hasAttack || bestStage > DEFAULT_STAT_STAGE - 2)
+        return FALSE;
+
+    if (bestStage == DEFAULT_STAT_STAGE - 2)
     {
-        // Don't switch if attack isn't below -1
-        if (spAttackingStage > DEFAULT_STAT_STAGE - 2)
-            return FALSE;
-        // 50% chance if attack at -2 and have a good candidate mon
-        else if (spAttackingStage == DEFAULT_STAT_STAGE - 2)
-        {
-            if (gAiLogicData->mostSuitableMonId[switchContext->battler] != PARTY_SLOT_NONE && (RandomPercentage(RNG_AI_SWITCH_STATS_LOWERED, GetSwitchChance(SHOULD_SWITCH_ATTACKING_STAT_MINUS_TWO)) || gAiLogicData->aiPredictionInProgress))
-                return SetSwitchinAndSwitch(switchContext->battler, PARTY_SLOT_NONE);
-        }
-        // If at -3 or worse, switch out regardless
-        else if ((spAttackingStage < DEFAULT_STAT_STAGE - 2) && RandomPercentage(RNG_AI_SWITCH_STATS_LOWERED, GetSwitchChance(SHOULD_SWITCH_ATTACKING_STAT_MINUS_THREE_PLUS)))
-            return SetSwitchinAndSwitch(switchContext->battler, PARTY_SLOT_NONE);
+        if (RandomPercentage(RNG_AI_SWITCH_STATS_LOWERED, GetSwitchChance(SHOULD_SWITCH_ATTACKING_STAT_MINUS_TWO)) || gAiLogicData->aiPredictionInProgress)
+            return SetSwitchinAndSwitch(battler, PARTY_SLOT_NONE);
     }
+    else if (RandomPercentage(RNG_AI_SWITCH_STATS_LOWERED, GetSwitchChance(SHOULD_SWITCH_ATTACKING_STAT_MINUS_THREE_PLUS)))
+        return SetSwitchinAndSwitch(battler, PARTY_SLOT_NONE);
+
     return FALSE;
 }
 
