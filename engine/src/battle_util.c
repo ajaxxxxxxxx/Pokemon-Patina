@@ -3557,6 +3557,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FREEZE;
                     if (gBattleMons[battler].status1 & STATUS1_FROSTBITE)
                         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FROSTBITE;
+                    if (gBattleMons[battler].status1 & STATUS1_CORRODED)
+                        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_CORRODED;
 
                     gBattleMons[battler].status1 = 0;
                     gBattleMons[battler].volatiles.nightmare = FALSE;
@@ -6603,7 +6605,7 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     switch (moveEffect)
     {
     case EFFECT_FACADE:
-        if (gBattleMons[battlerAtk].status1 & (STATUS1_BURN | STATUS1_PSN_ANY | STATUS1_PARALYSIS | STATUS1_FROSTBITE))
+        if (gBattleMons[battlerAtk].status1 & (STATUS1_BURN | STATUS1_PSN_ANY | STATUS1_SPEED_CONTROL | STATUS1_FROSTBITE | STATUS1_CORRODED))
             modifier = uq4_12_multiply(modifier, UQ_4_12(2.0));
         break;
     case EFFECT_BRINE:
@@ -9093,6 +9095,12 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
         }
         break;
     case ABILITY_LIMBER:
+    case ABILITY_BATTERY:
+    case ABILITY_LIGHTNING_ROD:
+    case ABILITY_VOLT_ABSORB:
+    case ABILITY_MOTOR_DRIVE:
+    case ABILITY_STATIC:
+    case ABILITY_GALVANIZE:
         if (gBattleMons[battler].status1 & STATUS1_PARALYSIS)
         {
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_PARALYSIS;
@@ -9111,14 +9119,36 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
         break;
     case ABILITY_WATER_VEIL:
     case ABILITY_WATER_BUBBLE:
-    case ABILITY_THERMAL_EXCHANGE:
         if (gBattleMons[battler].status1 & STATUS1_BURN)
         {
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_BURN;
             outcome = IMMUNITY_STATUS_CLEARED;
         }
         break;
+    case ABILITY_CLEAR_BODY:
+        if (gBattleMons[battler].status1 & STATUS1_CORRODED)
+        {
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_CORRODED;
+            outcome = IMMUNITY_STATUS_CLEARED;
+        }
+        break;
+    case ABILITY_THICK_BARK:
+    case ABILITY_THICK_FAT:
+    case ABILITY_OVERCOAT:
+    case ABILITY_FLASH_FIRE:
+    case ABILITY_HEATPROOF:
+    case ABILITY_THERMAL_EXCHANGE:
+        if (gBattleMons[battler].status1 & STATUS1_BURN)
+        {
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_BURN;
+            outcome = IMMUNITY_STATUS_CLEARED;
+            break;
+        }
+        // Fall through: these abilities also protect against icy statuses.
     case ABILITY_MAGMA_ARMOR:
+    case ABILITY_FLAME_BODY:
+    case ABILITY_WATER_ABSORB:
+    case ABILITY_STORM_DRAIN:
         if (gBattleMons[battler].status1 & STATUS1_FREEZE)
         {
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FREEZE;
