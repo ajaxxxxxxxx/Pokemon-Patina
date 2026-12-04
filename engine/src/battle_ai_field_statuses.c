@@ -556,6 +556,37 @@ static enum FieldEffectOutcome BenefitsFromTrickRoom(enum BattlerId battler)
 s32 CalcWeatherScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, struct AiLogicData *aiData)
 {
     s32 score = 0;
+    u32 replacementWeather = B_WEATHER_NONE;
+
+    switch (GetMoveWeatherType(move))
+    {
+    case BATTLE_WEATHER_RAIN:
+        replacementWeather = B_WEATHER_RAIN;
+        break;
+    case BATTLE_WEATHER_SUN:
+        replacementWeather = B_WEATHER_SUN;
+        break;
+    case BATTLE_WEATHER_SANDSTORM:
+        replacementWeather = B_WEATHER_SANDSTORM;
+        break;
+    case BATTLE_WEATHER_HAIL:
+        replacementWeather = B_WEATHER_HAIL;
+        break;
+    case BATTLE_WEATHER_SNOW:
+        replacementWeather = B_WEATHER_SNOW;
+        break;
+    default:
+        break;
+    }
+
+    // Removing harmful Acid Rain is useful even if the new weather is neutral.
+    // Do not reward a replacement that harms either ally or is blocked by primal weather.
+    if (replacementWeather != B_WEATHER_NONE
+     && (AI_GetWeather() & B_WEATHER_ACID_RAIN)
+     && !(gBattleWeather & B_WEATHER_PRIMAL_ANY)
+     && ShouldClearWeather(battlerAtk, B_WEATHER_ACID_RAIN)
+     && !ShouldClearWeather(battlerAtk, replacementWeather))
+        score += DECENT_EFFECT;
 
     switch (GetMoveWeatherType(move))
     {
