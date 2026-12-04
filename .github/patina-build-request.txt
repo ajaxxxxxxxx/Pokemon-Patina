@@ -1,0 +1,9 @@
+Explicit demo build request
+Source commit: 7975fd9ec1236aa79c56d0a2af48f90808cabe68
+Reason: Rebuild after Trainer Hill TM prize replacement
+Build request: compile ROM after regional Pokedex review (2026-12-02).
+Build request: six-trainer wild demo and scientist dialogue (f23c9b6)
+Build request: compile laboratory background sign conversion (8c61389).
+Build request: fresh Patina demo compilation (2026-12-03 11:58 CST).
+Build request: truck exit to Patina Wilds diagnostic (a263de2).
+Build request: consolidated lab merchant and disabled map-name popups (7d915c6).

@@ -1,0 +1,37 @@
+name: CAP menu icon import
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/cap_icons/**']
+permissions:
+  contents: write
+concurrency:
+  group: cap-import-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  icons:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python tools/cap_icons/import_icons.py --apply
+      - name: Commit imported icons
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add engine/graphics/pokemon engine/src/data/graphics/cap_pokemon.h engine/src/data/pokemon/species_info/cap_families.h
+          if ! git diff --cached --quiet; then
+            git commit -m "Import authentic Smogon CAP menu icons"
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          include-hidden-files: true
+          name: cap-icon-report
+          path: tools/cap_icons/.work/icon-report.json
