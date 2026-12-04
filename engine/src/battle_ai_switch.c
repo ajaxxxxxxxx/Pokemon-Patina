@@ -1328,6 +1328,25 @@ static bool32 ShouldSwitchIfRelevantStatsLowered(struct SwitchAiContext *switchC
     }
 
     s32 relevantStage = GetRelevantDefensiveStage(battler);
+    // A Speed loss matters only if resetting the stage restores an advantageous
+    // speed order against a threatening opponent. Do not penalize Trick Room.
+    s32 speedStage = gBattleMons[battler].statStages[STAT_SPEED];
+    if (hasAttack && speedStage <= DEFAULT_STAT_STAGE - 2
+     && !(gFieldStatuses & STATUS_FIELD_TRICK_ROOM)
+     && !HasMoveWithEffect(battler, EFFECT_GYRO_BALL))
+    {
+        u32 currentSpeed = gAiLogicData->speedStats[battler];
+        u32 restoredSpeed = currentSpeed * (2 + DEFAULT_STAT_STAGE - speedStage) / 2;
+        for (enum BattlerId foe = 0; foe < gBattlersCount; foe++)
+        {
+            if (IsBattlerAlly(battler, foe) || !IsBattlerAlive(foe))
+                continue;
+            u32 foeSpeed = gAiLogicData->speedStats[foe];
+            if (currentSpeed < foeSpeed && restoredSpeed > foeSpeed
+             && CanTargetFaintAi(foe, battler) && speedStage < relevantStage)
+                relevantStage = speedStage;
+        }
+    }
     if (hasAttack && bestStage < relevantStage)
         relevantStage = bestStage;
     if (relevantStage > DEFAULT_STAT_STAGE - 2)
