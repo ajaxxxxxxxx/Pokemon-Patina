@@ -370,4 +370,5 @@ bool32 AiExpectsToFaintPlayer(enum BattlerId battler);
 // As Aurora Veil should almost never be used alongside the other screens, we save the bit.
 #define AI_EFFECT_AURORA_VEIL          (AI_EFFECT_LIGHT_SCREEN | AI_EFFECT_REFLECT)
 
+bool32 AI_IsMoveBlockedByInsistent(enum BattlerId battlerAtk, enum Move move);
 #endif //GUARD_BATTLE_AI_UTIL_H
