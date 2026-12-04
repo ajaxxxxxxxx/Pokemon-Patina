@@ -5437,6 +5437,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .levelUpLearnset = sCarnivineLevelUpLearnset,
         .teachableLearnset = sCarnivineTeachableLearnset,
         .eggMoveLearnset = sCarnivineEggMoveLearnset,
+        .formSpeciesIdTable = sPatinaCARNIVINEForms,
     },
 #endif //P_FAMILY_CARNIVINE
 
@@ -5526,6 +5527,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .teachableLearnset = sFinneonTeachableLearnset,
         .eggMoveLearnset = sFinneonEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 31, SPECIES_LUMINEON}),
+        .formSpeciesIdTable = sPatinaFINNEONForms,
     },
 
     [SPECIES_LUMINEON] =
@@ -5609,6 +5611,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         )
         .levelUpLearnset = sLumineonLevelUpLearnset,
         .teachableLearnset = sLumineonTeachableLearnset,
+        .formSpeciesIdTable = sPatinaLUMINEONForms,
     },
 #endif //P_FAMILY_FINNEON
 
@@ -7918,3 +7921,389 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
 #ifdef __INTELLISENSE__
 };
 #endif
+
+    [SPECIES_SHELLOS_PATINA] =
+    {
+        .baseHP        = 76,
+        .baseAttack    = 48,
+        .baseDefense   = 48,
+        .baseSpeed     = 34,
+        .baseSpAttack  = 57,
+        .baseSpDefense = 62,
+        .types = MON_TYPES(TYPE_ACID, TYPE_GROUND),
+        .catchRate = 190,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 65 : 73,
+        .evYield_HP = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_STICKY_HOLD, ABILITY_STORM_DRAIN, ABILITY_SAND_FORCE },
+        .bodyColor = BODY_COLOR_PURPLE,
+        .speciesName = _("Shellos"),
+        .cryId = CRY_SHELLOS,
+        .natDexNum = NATIONAL_DEX_SHELLOS,
+        .categoryName = _("Sea Slug"),
+        .height = 3,
+        .weight = 63,
+        .description = COMPOUND_STRING(
+            "It feeds on industrial sediment along\n"
+            "polluted shores. Its corrosive mucus\n"
+            "makes it difficult for predators to\n"
+            "swallow."),
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_ShellosWestSea,
+        .frontPicSize = MON_COORDS_SIZE(40, 40),
+        .frontPicYOffset = 13,
+        .frontAnimFrames = sAnims_Shellos,
+        .frontAnimId = ANIM_V_STRETCH,
+        .backPic = gMonBackPic_ShellosWestSea,
+        .backPicSize = MON_COORDS_SIZE(40, 56),
+        .backPicYOffset = 8,
+        .backAnimId = BACK_ANIM_H_SPRING,
+        .palette = gMonPalette_ShellosWestSea,
+        .shinyPalette = gMonShinyPalette_ShellosWestSea,
+        .iconSprite = gMonIcon_ShellosWestSea,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_SLOW,
+        SHADOW(1, 0, SHADOW_SIZE_S)
+        FOOTPRINT(Shellos)
+        OVERWORLD(
+            sPicTable_ShellosWestSea,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_ShellosWestSea,
+            gShinyOverworldPalette_ShellosWestSea
+        )
+        .levelUpLearnset = sShellosLevelUpLearnset,
+        .teachableLearnset = sShellosTeachableLearnset,
+        .eggMoveLearnset = sShellosEggMoveLearnset,
+        .formSpeciesIdTable = sShellosFormSpeciesIdTable,
+        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_GASTRODON_PATINA}),
+        .isPatinianForm = TRUE,
+    },
+
+    [SPECIES_GASTRODON_PATINA] =
+    {
+        .baseHP        = 111,
+        .baseAttack    = 83,
+        .baseDefense   = 68,
+        .baseSpeed     = 39,
+        .baseSpAttack  = 92,
+        .baseSpDefense = 82,
+        .types = MON_TYPES(TYPE_ACID, TYPE_GROUND),
+        .catchRate = 75,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 166 : 176,
+        .evYield_HP = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_STORM_DRAIN, ABILITY_WATER_ABSORB, ABILITY_SAND_FORCE },
+        .bodyColor = BODY_COLOR_PURPLE,
+        .speciesName = _("Gastrodon"),
+        .cryId = CRY_GASTRODON,
+        .natDexNum = NATIONAL_DEX_GASTRODON,
+        .categoryName = _("Sea Slug"),
+        .height = 9,
+        .weight = 299,
+        .description = COMPOUND_STRING(
+            "It thrives near industrial discharge\n"
+            "pipes. Waste treatment companies have\n"
+            "experimented with keeping colonies\n"
+            "of it."),
+        .pokemonScale = 338,
+        .pokemonOffset = 8,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_GastrodonWestSea,
+        .frontPicSize = MON_COORDS_SIZE(48, 48),
+        .frontPicYOffset = 8,
+        .frontAnimFrames = sAnims_Gastrodon,
+        .frontAnimId = ANIM_CIRCULAR_STRETCH_TWICE,
+        .backPic = gMonBackPic_GastrodonWestSea,
+        .backPicSize = MON_COORDS_SIZE(56, 64),
+        .backPicYOffset = 3,
+        .backAnimId = BACK_ANIM_SHRINK_GROW_VIBRATE,
+        .palette = gMonPalette_GastrodonWestSea,
+        .shinyPalette = gMonShinyPalette_GastrodonWestSea,
+        .iconSprite = gMonIcon_GastrodonWestSea,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(1, 3, SHADOW_SIZE_M)
+        FOOTPRINT(Gastrodon)
+        OVERWORLD(
+            sPicTable_GastrodonWestSea,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_GastrodonWestSea,
+            gShinyOverworldPalette_GastrodonWestSea
+        )
+        .levelUpLearnset = sGastrodonLevelUpLearnset,
+        .teachableLearnset = sGastrodonTeachableLearnset,
+        .formSpeciesIdTable = sGastrodonFormSpeciesIdTable,
+        .isPatinianForm = TRUE,
+    },
+
+    [SPECIES_CARNIVINE_PATINA] =
+    {
+        .baseHP = 74,
+        .baseAttack = 110,
+        .baseDefense = 85,
+        .baseSpeed = 35,
+        .baseSpAttack = 40,
+        .baseSpDefense = 110,
+        .types = MON_TYPES(TYPE_GRASS, TYPE_ACID),
+        .catchRate = 200,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 159 : 164,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 25,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS),
+        .abilities = { ABILITY_LEVITATE, ABILITY_STRONG_JAW, ABILITY_LIQUID_OOZE },
+        .bodyColor = BODY_COLOR_GREEN,
+        .noFlip = TRUE,
+        .speciesName = _("Carnivine"),
+        .cryId = CRY_CARNIVINE,
+        .natDexNum = NATIONAL_DEX_CARNIVINE,
+        .categoryName = _("Bug Catcher"),
+        .height = 14,
+        .weight = 270,
+        .description = COMPOUND_STRING(
+            "Its sweet-smelling saliva contains a\n"
+            "powerful acid. Even Pokémon with\n"
+            "metallic shells are vulnerable to\n"
+            "its bite."),
+        .pokemonScale = 265,
+        .pokemonOffset = 2,
+        .trainerScale = 262,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Carnivine,
+        .frontPicSize = MON_COORDS_SIZE(64, 48),
+        .frontPicYOffset = 10,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+        ),
+        .frontAnimId = ANIM_FIGURE_8,
+        .enemyMonElevation = 8,
+        .backPic = gMonBackPic_Carnivine,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 6,
+        .backAnimId = BACK_ANIM_SHRINK_GROW_VIBRATE,
+        .palette = gMonPalette_Carnivine,
+        .shinyPalette = gMonShinyPalette_Carnivine,
+        .iconSprite = gMonIcon_Carnivine,
+        .iconPalIndex = 1,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 9, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(Carnivine)
+        OVERWORLD(
+            sPicTable_Carnivine,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Carnivine,
+            gShinyOverworldPalette_Carnivine
+        )
+        .levelUpLearnset = sCarnivineLevelUpLearnset,
+        .teachableLearnset = sCarnivineTeachableLearnset,
+        .eggMoveLearnset = sCarnivineEggMoveLearnset,
+        .formSpeciesIdTable = sPatinaCARNIVINEForms,
+        .isPatinianForm = TRUE,
+    },
+
+    [SPECIES_FINNEON_PATINA] =
+    {
+        .baseHP        = 49,
+        .baseAttack    = 49,
+        .baseDefense   = 56,
+        .baseSpeed     = 66,
+        .baseSpAttack  = 49,
+        .baseSpDefense = 61,
+        .types = MON_TYPES(TYPE_WATER, TYPE_ICE),
+        .catchRate = 190,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 66 : 90,
+        .evYield_Speed = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_ERRATIC,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_2),
+        .abilities = { ABILITY_SWIFT_SWIM, ABILITY_STORM_DRAIN, ABILITY_WATER_VEIL },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Finneon"),
+        .cryId = CRY_FINNEON,
+        .natDexNum = NATIONAL_DEX_FINNEON,
+        .categoryName = _("Wing Fish"),
+        .height = 4,
+        .weight = 70,
+        .description = COMPOUND_STRING(
+            "It inhabits cold waters far beneath\n"
+            "the surface. Its luminous fins help\n"
+            "it communicate in almost total\n"
+            "darkness."),
+        .pokemonScale = 491,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Finneon,
+        .frontPicSize = MON_COORDS_SIZE(32, 40),
+        .frontPicYOffset = 14,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 15),
+        ),
+        .frontAnimId = ANIM_V_SLIDE_WOBBLE_SMALL,
+        .backPic = gMonBackPic_Finneon,
+        .backPicSize = MON_COORDS_SIZE(56, 40),
+        .backPicYOffset = 12,
+        .backAnimId = BACK_ANIM_CONVEX_DOUBLE_ARC,
+        .palette = gMonPalette_Finneon,
+        .shinyPalette = gMonShinyPalette_Finneon,
+        .iconSprite = gMonIcon_Finneon,
+        .iconPalIndex = 0,
+#if P_GENDER_DIFFERENCES
+        .frontPicFemale = gMonFrontPic_FinneonF,
+        .frontPicSizeFemale = MON_COORDS_SIZE(32, 40),
+        .backPicFemale = gMonBackPic_FinneonF,
+        .backPicSizeFemale = MON_COORDS_SIZE(56, 40),
+#endif //P_GENDER_DIFFERENCES
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 1, SHADOW_SIZE_S)
+        FOOTPRINT(Finneon)
+        OVERWORLD(
+            sPicTable_Finneon,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Finneon,
+            gShinyOverworldPalette_Finneon
+        )
+        OVERWORLD_FEMALE(
+            sPicTable_FinneonF,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following
+        )
+        .levelUpLearnset = sFinneonLevelUpLearnset,
+        .teachableLearnset = sFinneonTeachableLearnset,
+        .eggMoveLearnset = sFinneonEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 31, SPECIES_LUMINEON_PATINA}),
+        .formSpeciesIdTable = sPatinaFINNEONForms,
+        .isPatinianForm = TRUE,
+    },
+
+    [SPECIES_LUMINEON_PATINA] =
+    {
+        .baseHP = 69,
+        .baseAttack = 31,
+        .baseDefense = 100,
+        .baseSpeed = 55,
+        .baseSpAttack = 95,
+        .baseSpDefense = 110,
+        .types = MON_TYPES(TYPE_WATER, TYPE_ICE),
+        .catchRate = 75,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 161 : 156,
+        .evYield_Speed = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_ERRATIC,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_2),
+        .abilities = { ABILITY_STORM_DRAIN, ABILITY_LIGHTNING_ROD, ABILITY_BURNING_BRIGHTLY },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Lumineon"),
+        .cryId = CRY_LUMINEON,
+        .natDexNum = NATIONAL_DEX_LUMINEON,
+        .categoryName = _("Neon"),
+        .height = 12,
+        .weight = 240,
+        .description = COMPOUND_STRING(
+            "It lures prey toward its glowing fins\n"
+            "before striking. Its beauty is rarely\n"
+            "witnessed outside the ocean depths."),
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Lumineon,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 6,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 40),
+            ANIMCMD_FRAME(0, 8),
+        ),
+        .frontAnimId = ANIM_H_STRETCH,
+        .backPic = gMonBackPic_Lumineon,
+        .backPicSize = MON_COORDS_SIZE(56, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_CONVEX_DOUBLE_ARC,
+        .palette = gMonPalette_Lumineon,
+        .shinyPalette = gMonShinyPalette_Lumineon,
+        .iconSprite = gMonIcon_Lumineon,
+        .iconPalIndex = 0,
+#if P_GENDER_DIFFERENCES
+        .frontPicFemale = gMonFrontPic_LumineonF,
+        .frontPicSizeFemale = MON_COORDS_SIZE(56, 56),
+        .backPicFemale = gMonBackPic_LumineonF,
+        .backPicSizeFemale = MON_COORDS_SIZE(56, 64),
+#endif //P_GENDER_DIFFERENCES
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-1, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Lumineon)
+        OVERWORLD(
+            sPicTable_Lumineon,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Lumineon,
+            gShinyOverworldPalette_Lumineon
+        )
+        OVERWORLD_FEMALE(
+            sPicTable_LumineonF,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following
+        )
+        .levelUpLearnset = sLumineonLevelUpLearnset,
+        .teachableLearnset = sLumineonTeachableLearnset,
+        .formSpeciesIdTable = sPatinaLUMINEONForms,
+        .isPatinianForm = TRUE,
+    },
