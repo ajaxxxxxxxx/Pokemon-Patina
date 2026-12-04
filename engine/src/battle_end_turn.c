@@ -1,3 +1,4 @@
+#include "random.h"
 #include "global.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
@@ -139,6 +140,21 @@ static bool32 HandleEndTurnWeatherDamage(struct BattleCalcValues *cv, enum Battl
         {
             if (AbilityBattleEffects(ABILITYEFFECT_ENDTURN, battler, ability, MOVE_NONE, TRUE))
                 effect = TRUE;
+        }
+        break;
+    case BATTLE_WEATHER_ACID_RAIN:
+        if (ability != ABILITY_OVERCOAT
+         && !IS_BATTLER_ANY_TYPE(battler, TYPE_ACID, TYPE_POISON, TYPE_GROUND)
+         && !IS_BATTLER_OF_TYPE(battler, TYPE_WATER)
+         && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
+         && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
+         && cv->holdEffects[battler] != HOLD_EFFECT_SAFETY_GOGGLES
+         && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
+        {
+            SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_ACID_RAIN;
+            BattleScriptCall(BattleScript_DamagingWeather);
+            effect = TRUE;
         }
         break;
     case BATTLE_WEATHER_SANDSTORM:
@@ -628,6 +644,19 @@ static bool32 HandleEndTurnFrostbite(struct BattleCalcValues *cv, enum BattlerId
     }
 
     return effect;
+}
+
+static bool32 HandleEndTurnCorroded(struct BattleCalcValues *cv, enum BattlerId battler)
+{
+    gBattleStruct->eventState.endTurnBattler++;
+    if (!(gBattleMons[battler].status1 & STATUS1_CORRODED) || !IsBattlerPresent(battler))
+        return FALSE;
+
+    // Select exactly once, including stats at their stage limits.
+    gBattlerAttacker = gBattlerTarget = battler;
+    SetStatChange(battler, RandomUniform(RNG_RANDOM_FROM_LIST, STAT_ATK, STAT_SPDEF), -1);
+    BattleScriptCall(BattleScript_CorrodedTurn);
+    return TRUE;
 }
 
 static bool32 HandleEndTurnNightmare(struct BattleCalcValues *cv, enum BattlerId battler)
@@ -1589,6 +1618,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(struct BattleCalcValues *cv, enu
     [ENDTURN_POISON] = HandleEndTurnPoison,
     [ENDTURN_BURN] = HandleEndTurnBurn,
     [ENDTURN_FROSTBITE] = HandleEndTurnFrostbite,
+    [ENDTURN_CORRODED] = HandleEndTurnCorroded,
     [ENDTURN_NIGHTMARE] = HandleEndTurnNightmare,
     [ENDTURN_CURSE] = HandleEndTurnCurse,
     [ENDTURN_WRAP] = HandleEndTurnWrap,
