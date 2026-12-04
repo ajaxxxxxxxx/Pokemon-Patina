@@ -1628,6 +1628,14 @@ void ModifySwitchAfterMoveScoring(enum BattlerId battler)
     if (switchContext.eligiblePartyMons == 0)
         return;
 
+    // Risky trainers commit to an executable predicted KO rather than switching.
+    if ((gAiThinkingStruct->aiFlags[battler] & AI_FLAG_RISKY)
+     && AiExpectsToFaintPlayer(battler))
+    {
+        gAiLogicData->shouldSwitch &= ~(1u << battler);
+        return;
+    }
+
     if (ShouldSwitchIfAllScoresBad(&switchContext))
         gAiLogicData->shouldSwitch |= (1u << battler);
     else if (ShouldStayInToUseMove(&switchContext))
