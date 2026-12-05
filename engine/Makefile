@@ -553,7 +553,7 @@ MINING_4BPPS := $(MINING_PNGS:%.png=%.4bpp)
 
 MINING_DEPS := $(MINING_4BPPS) $(DATA_SRC_SUBDIR)/mining_minigame/object_tables.json $(TOOLS_DIR)/mining_minigame/analyze_sprites.py
 
-TEACHABLE_DEPS := $(ALL_LEARNABLES_JSON) $(DATA_SRC_SUBDIR)/pokemon/patina_learnables.json $(DATA_SRC_SUBDIR)/pokemon/patina_regional_learnsets.json $(INCLUDE_DIRS)/constants/tms_hms.h $(INCLUDE_DIRS)/config/pokemon.h $(DATA_SRC_SUBDIR)/pokemon/special_movesets.json $(INCLUDE_DIRS)/config/pokedex_plus_hgss.h $(LEARNSET_HELPERS_DIR)/make_teachables.py
+TEACHABLE_DEPS := $(ALL_LEARNABLES_JSON) $(DATA_SRC_SUBDIR)/pokemon/patina_learnables.json $(DATA_SRC_SUBDIR)/pokemon/patina_regional_learnsets.json $(DATA_SRC_SUBDIR)/pokemon/patina_teachable_exclusions.json $(INCLUDE_DIRS)/constants/tms_hms.h $(INCLUDE_DIRS)/config/pokemon.h $(DATA_SRC_SUBDIR)/pokemon/special_movesets.json $(INCLUDE_DIRS)/config/pokedex_plus_hgss.h $(LEARNSET_HELPERS_DIR)/make_teachables.py
 
 $(DATA_SRC_SUBDIR)/pokemon/patina_regional_level_up.h: $(DATA_SRC_SUBDIR)/pokemon/patina_regional_learnsets.json $(wildcard $(DATA_SRC_SUBDIR)/pokemon/level_up_learnsets/gen_*.h) $(LEARNSET_HELPERS_DIR)/make_patina_regional_level_up.py
 	python3 $(LEARNSET_HELPERS_DIR)/make_patina_regional_level_up.py
