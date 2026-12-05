@@ -64,7 +64,7 @@ def choose(colors, counts, rule):
                 any(hue_matches(colors[i],h) for h in rule.get("source_hues",[]))]
     return sorted(candidates)
 
-def recolor(colors, indices, shiny=False):
+def recolor(colors, indices, shiny=False, ramp_override=None):
     out=list(colors)
     if not indices:
         return out
@@ -73,6 +73,8 @@ def recolor(colors, indices, shiny=False):
     lo=min(light(colors[i]) for i in indices)
     hi=max(light(colors[i]) for i in indices)
     ramp=ACID if not shiny else [(65,39,24),(115,61,33),(161,91,45),(205,139,70),(248,202,123)]
+    if ramp_override is not None:
+        ramp = ramp_override
     for i in indices:
         pos=(light(colors[i])-lo)/(hi-lo) if hi>lo else .5
         # Avoid collapsing a one-color accent into the darkest shade.
@@ -82,6 +84,45 @@ def recolor(colors, indices, shiny=False):
         c=tuple(round((a+(b-a)*(x-j))/8)*8 for a,b in zip(ramp[j],ramp[j+1]))
         out[i]=tuple(min(248,max(0,v)) for v in c)
     return out
+
+def apply_groups(colors, groups, shiny=False):
+    out=list(colors)
+    seen=set()
+    for group in groups:
+        indices=group["indices"]
+        if not indices or any(not isinstance(i,int) or not 1<=i<=15 for i in indices) or seen.intersection(indices):
+            raise ValueError("Invalid or overlapping palette groups")
+        seen.update(indices)
+        if "source_indices" in group:
+            sources=group["source_indices"]
+            if len(sources)!=len(indices) or any(not isinstance(i,int) or not 1<=i<=15 for i in sources):
+                raise ValueError("Invalid reciprocal mapping")
+            for i,j in zip(indices,sources):
+                out[i]=colors[j]
+        else:
+            ramp=group.get("shiny_ramp",group.get("ramp")) if shiny else group.get("ramp")
+            if ramp is not None and (len(ramp)<2 or any(len(c)!=3 or any(not isinstance(v,int) or not 0<=v<=255 for v in c) for c in ramp)):
+                raise ValueError("Invalid color ramp")
+            changed=recolor(colors,indices,shiny,ramp)
+            for i in indices:
+                out[i]=changed[i]
+    return out, sorted(seen)
+
+def icon_preview(path, destination, normal, changed):
+    # Icons have their own indexed palette; match each used RGB to the nearest
+    # original battle color, then transfer its color change. Keep index 0 intact.
+    with Image.open(path) as im:
+        if im.mode!="P" or max(im.getdata())>15:
+            raise ValueError(f"Expected indexed icon: {path}")
+        palette=im.getpalette()
+        result=list(palette)
+        for i in set(im.getdata())-{0}:
+            c=palette[3*i:3*i+3]
+            j=min(range(1,16),key=lambda j:sum((a-b)**2 for a,b in zip(c,normal[j])))
+            if normal[j]!=changed[j]:
+                result[3*i:3*i+3]=[max(0,min(248,round((a+b-d)/8)*8)) for a,b,d in zip(c,changed[j],normal[j])]
+        im.putpalette(result)
+        im.save(destination)
 
 def preview(path, palette, destination):
     with Image.open(path) as im:
@@ -105,11 +146,12 @@ def run(root, config, output):
                 counts=usage(paths)
                 n,s=read_pal(normal),read_pal(shiny)
                 rule={**character,**form}
-                indices=choose(n,counts,rule)
+                groups=rule.get("gba_groups" if gba else "groups")
+                indices=choose(n,counts,rule) if groups is None else apply_groups(n,groups)[1]
                 dest=output/character["id"]/form["id"]/("gba" if gba else "standard")
                 dest.mkdir(parents=True,exist_ok=True)
                 for name,colors in (("normal",n),("shiny",s)):
-                    new=recolor(colors,indices,name=="shiny")
+                    new=recolor(colors,indices,name=="shiny") if groups is None else apply_groups(colors,groups,name=="shiny")[0]
                     assert new[0]==colors[0] and len(new)==16
                     assert all(new[i]==colors[i] for i in range(16) if i not in indices)
                     write_pal(dest/f"{name}.pal",new)
@@ -117,6 +159,10 @@ def run(root, config, output):
                         preview(path,new,dest/f"{name}_{path.name}")
                         with Image.open(path) as original, Image.open(dest/f"{name}_{path.name}") as generated:
                             assert original.size==generated.size and list(original.getdata())==list(generated.getdata())
+                icon=folder/f"icon{suffix}.png"
+                if icon.exists():
+                    normal_new=recolor(n,indices) if groups is None else apply_groups(n,groups)[0]
+                    icon_preview(icon,dest/"icon.png",n,normal_new)
                 report.append({"character":character["id"],"form":form["id"],"style":dest.name,
                     "indices":indices,"coverage":sum(counts[i] for i in indices)/max(1,sum(counts.values())),
                     "sprites":[p.name for p in paths],"review_required":True,
