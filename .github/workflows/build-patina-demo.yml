@@ -31,6 +31,7 @@ jobs:
           sha256sum pokeemerald.gba
       - name: Collect crash debugging artifacts
         if: always()
+        continue-on-error: true
         working-directory: engine
         shell: bash
         run: |
@@ -54,17 +55,17 @@ jobs:
             arm-none-eabi-objdump -d -l pokeemerald.elf > debug-artifacts/disassembly.txt || echo "::warning::disassembly failed"
             arm-none-eabi-readelf -h -l -S -A pokeemerald.elf > debug-artifacts/elf-layout.txt || echo "::warning::readelf failed"
             arm-none-eabi-size -A -x pokeemerald.elf > debug-artifacts/memory-sections.txt || echo "::warning::size failed"
-            arm-none-eabi-objdump -t pokeemerald.elf | sort -u | awk '/^0[2389]/ && NF >= 6 {print $1, $2, $(NF-1), $NF}' > debug-artifacts/pokeemerald.sym || echo "::warning::symbol export failed"
+            arm-none-eabi-objdump -t pokeemerald.elf | sort -u | grep -E '^0[2389]' | perl -p -e 's/^(\w{8}) (\w).{6} \S+\t(\w{8}) (\S+)$/$1 $2 $3 $4/g' > debug-artifacts/pokeemerald.sym || echo "::warning::symbol export failed"
           fi
-          find build -type f \( -name map_groups.h -o -name layouts.h -o -name map_event_ids.h -o -name groups.inc -o -name layouts_table.inc -o -name headers.inc -o -name events.inc -o -name connections.inc \) -print0 | while IFS= read -r -d '' f; do
-            mkdir -p "debug-artifacts/generated/$(dirname "$f")"
-            cp "$f" "debug-artifacts/generated/$f"
+          for f in include/constants/{map_groups,layouts,map_event_ids}.h src/data/map_group_count.h data/maps/{groups,headers,events,connections}.inc data/layouts/{layouts,layouts_table}.inc data/maps/{InsideOfTruck,PatinaLabDemo,PatinaWilddemo}/{header,events,connections}.inc; do
+            if [ -f "$f" ]; then
+              mkdir -p "debug-artifacts/generated/$(dirname "$f")"
+              cp "$f" "debug-artifacts/generated/$f"
+            fi
           done
-          if [ -f src/data/map_group_count.h ]; then
-            cp src/data/map_group_count.h debug-artifacts/
-          fi
       - name: Upload crash debugging artifacts
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: patina-debug-artifacts
@@ -78,7 +79,7 @@ jobs:
           name: patina-build-log
           path: engine/build.log
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 30
       - name: Upload compiled ROM
         if: success()
         uses: actions/upload-artifact@v4
@@ -86,4 +87,4 @@ jobs:
           name: Pokemon-Patina-Demo
           path: engine/pokeemerald.gba
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
