@@ -26,3 +26,4 @@ Build with Patina demo map event scripts included (4e7f616).
 Build with Hoenn runtime fallback and expanded debugging artifacts (fbc6b82).
 Build with DWARF 4 diagnostic information (ac01e9a).
 Diagnostic build: disable PC population and standardize Emerald scientist sprites (7a11bdd).
+Test Acid Rain demo battle with normal rain indicator graphics and palette (52f0fab).
