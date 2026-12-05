@@ -264,6 +264,8 @@ def main():
         "TOGECHYMIC": ("TOGEKISS", "TOGECIDIC"),
         "PORYGON_C": ("PORYGON", "PORYGON2", "PORYGON_Z"),
         "CAUSTOLA": ("CORSOLA", "CORSOLA_PATINA"),
+        "HELIOSNORE": ("SNORLAX",),
+        "SOLARCENY": ("HELIOSNORE",),
     }.items():
         moves = set(all_learnables[species])
         for base in bases:

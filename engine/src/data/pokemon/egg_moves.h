@@ -6656,3 +6656,23 @@ static const u16 sGastrewpodEggMoveLearnset[] = {
     MOVE_HORN_ATTACK,
     MOVE_UNAVAILABLE,
 };
+
+static const u16 sHeliosnoreEggMoveLearnset[] = {
+    MOVE_LICK,
+    MOVE_CHARM,
+    MOVE_DOUBLE_EDGE,
+    MOVE_CURSE,
+    MOVE_FISSURE,
+    MOVE_WHIRLWIND,
+    MOVE_PURSUIT,
+    MOVE_COUNTER,
+    MOVE_NATURAL_GIFT,
+    MOVE_AFTER_YOU,
+    MOVE_BELCH,
+    MOVE_POWER_UP_PUNCH,
+    MOVE_ELECTROWEB,
+    MOVE_MORNING_SUN,
+    MOVE_WISH,
+    MOVE_PARABOLIC_CHARGE,
+    MOVE_UNAVAILABLE,
+};

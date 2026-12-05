@@ -1537,9 +1537,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_TACKLE, 1 }, { MOVE_THUNDER_SHOCK, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sHeliosnoreLevelUpLearnset,
+        .teachableLearnset = sHeliosnoreTeachableLearnset,
+        .eggMoveLearnset = sHeliosnoreEggMoveLearnset,
     },
 
     [SPECIES_VITRIOL] =
@@ -1612,8 +1612,8 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_WEATHER_BALL, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
+        .levelUpLearnset = sVitriolLevelUpLearnset,
+        .teachableLearnset = sVitriolTeachableLearnset,
         .eggMoveLearnset = sNoneEggMoveLearnset,
     },
 
@@ -2143,11 +2143,11 @@
         .catchRate = 190,
         .expYield = 65,
         .evYield_SpDefense = 1,
-        .genderRatio = PERCENT_FEMALE(50),
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS),
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
         .abilities = { ABILITY_DARK_AURA, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Solarceny"),
@@ -2198,8 +2198,8 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_THUNDER_SHOCK, 1 }, { MOVE_SNARL, 1 }, { MOVE_LIGHT_LEVY, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
+        .levelUpLearnset = sSolarcenyLevelUpLearnset,
+        .teachableLearnset = sSolarcenyTeachableLearnset,
         .eggMoveLearnset = sNoneEggMoveLearnset,
     },
 
