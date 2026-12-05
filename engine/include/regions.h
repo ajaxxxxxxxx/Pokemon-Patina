@@ -10,7 +10,7 @@ static inline enum Region GetRegionForSectionId(u32 sectionId)
 {
     if (sectionId >= KANTO_MAPSEC_START && sectionId < MAPSEC_SPECIAL_AREA)
         return REGION_KANTO;
-    return REGION_HOENN;
+    return REGION_PATINA;
 }
 
 static inline enum Region GetCurrentRegion(void)
