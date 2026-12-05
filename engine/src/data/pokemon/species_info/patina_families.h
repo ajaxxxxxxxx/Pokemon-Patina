@@ -2270,9 +2270,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_TACKLE, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sTogecidicLevelUpLearnset,
+        .teachableLearnset = sTogecidicTeachableLearnset,
+        .eggMoveLearnset = sTogecidicEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_ITEM, ITEM_SHINY_STONE, SPECIES_TOGECHYMIC}),
     },
 
@@ -2344,9 +2344,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_MOONBLAST, 1 }, { MOVE_TACKLE, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sTogechymicLevelUpLearnset,
+        .teachableLearnset = sTogechymicTeachableLearnset,
+        .eggMoveLearnset = sTogecidicEggMoveLearnset,
     },
 
     [SPECIES_PORYGON_C] =
@@ -2361,11 +2361,11 @@
         .catchRate = 190,
         .expYield = 65,
         .evYield_SpDefense = 1,
-        .genderRatio = PERCENT_FEMALE(50),
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS),
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
         .abilities = { ABILITY_DOWNLOAD, ABILITY_ADAPTABILITY, ABILITY_CONTRARY },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Porygon-C"),
@@ -2418,7 +2418,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_TACKLE, 1 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = sPorygonCLevelUpLearnset,
         .teachableLearnset = sPorygonCTeachableLearnset,
         .eggMoveLearnset = sNoneEggMoveLearnset,
     },
@@ -2492,9 +2492,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_TACKLE, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sCaustolaLevelUpLearnset,
+        .teachableLearnset = sCaustolaTeachableLearnset,
+        .eggMoveLearnset = sCaustolaEggMoveLearnset,
     },
 
     [SPECIES_SUMFLAREA] =
@@ -2566,9 +2566,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_FLAMETHROWER, 1 }, { MOVE_TACKLE, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sSumflareaLevelUpLearnset,
+        .teachableLearnset = sSumflareaTeachableLearnset,
+        .eggMoveLearnset = sSumflareaEggMoveLearnset,
     },
 
     [SPECIES_FAMILIEON] =
@@ -4473,7 +4473,7 @@
             { LEVEL_UP_MOVE_END, 0 }
         },
         .teachableLearnset = sGastrewpodTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .eggMoveLearnset = sGastrewpodEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 25, SPECIES_ESCARGOAT}),
     },
 
@@ -4580,10 +4580,11 @@
             { MOVE_DOUBLE_EDGE, 53 },
             { MOVE_IRON_HEAD, 56 },
             { MOVE_ZEN_HEADBUTT, 59 },
+            { MOVE_SHELL_SMASH, 62 },
             { LEVEL_UP_MOVE_END, 0 }
         },
         .teachableLearnset = sEscargoatTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .eggMoveLearnset = sGastrewpodEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_CRAGRICORN, CONDITIONS({IF_HOLD_ITEM, ITEM_HARD_STONE})},
                                 {EVO_ITEM, ITEM_LEAF_STONE, SPECIES_CAPRIFERN}),
     },
@@ -4702,10 +4703,11 @@
             { MOVE_HEAD_SMASH, 62 },
             { MOVE_CHEMICAL_CONTAMINATION, 64 },
             { MOVE_WAVE_CRASH, 66 },
+            { MOVE_SHELL_SMASH, 68 },
             { LEVEL_UP_MOVE_END, 0 }
         },
         .teachableLearnset = sCragricornTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .eggMoveLearnset = sGastrewpodEggMoveLearnset,
     },
 
     [SPECIES_CAPRIFERN] =
@@ -4826,8 +4828,10 @@
             { MOVE_CORROSIVE_PUNCH, 60 },
             { MOVE_CHEMICAL_CONTAMINATION, 64 },
             { MOVE_LEAF_STORM, 66 },
+            { MOVE_GRASSY_GLIDE, 68 },
+            { MOVE_JUNGLE_HEALING, 70 },
             { LEVEL_UP_MOVE_END, 0 }
         },
         .teachableLearnset = sCaprifernTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .eggMoveLearnset = sGastrewpodEggMoveLearnset,
     },

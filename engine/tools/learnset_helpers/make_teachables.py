@@ -255,6 +255,18 @@ def main():
             own = set(all_learnables.get(species, []))
             all_learnables[species] = sorted((base | own | additions) - exclusions)
 
+    # Related Patina evolutions inherit compatible pools after regional overrides.
+    for species, bases in {
+        "TOGECIDIC": ("TOGETIC",),
+        "TOGECHYMIC": ("TOGEKISS", "TOGECIDIC"),
+        "PORYGON_C": ("PORYGON", "PORYGON2", "PORYGON_Z"),
+        "CAUSTOLA": ("CORSOLA", "CORSOLA_PATINA"),
+    }.items():
+        moves = set(all_learnables[species])
+        for base in bases:
+            moves.update(all_learnables[base])
+        all_learnables[species] = sorted(moves)
+
     # Apply explicit original-species exclusions after universal compatibility is added.
     original_exclusions_path = SOURCE_LEARNSETS_JSON.with_name("patina_teachable_exclusions.json")
     with open(original_exclusions_path, "r") as exclusions_fp:
