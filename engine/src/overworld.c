@@ -133,7 +133,7 @@ static void InitObjectEventsLocal(void);
 static void InitOverworldGraphicsRegisters(void);
 static u8 GetSpriteForLinkedPlayer(u8);
 static u16 KeyInterCB_SendNothing(u32);
-static void ResetSaveBlockPtrsForMapLoad(void);
+static void ResetMirageTowerAndSaveBlockPtrs(void);
 static void ResetScreenForMapLoad(void);
 static void OffsetCameraFocusByLinkPlayerId(void);
 static void SpawnLinkPlayers(void);
@@ -392,10 +392,19 @@ static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, st
 // code
 void DoWhiteOut(void)
 {
-    RunScriptImmediately(EventScript_WhiteOut);
+    if (IS_FRLG)
+        RunScriptImmediately(EventScript_ResetEliteFourEnd);
+    else
+        RunScriptImmediately(EventScript_WhiteOut);
     HealPlayerParty();
     Overworld_ResetStateAfterWhiteOut();
     SetWarpDestinationToLastHealLocation();
+    if (GetSafariZoneFlag())
+    {
+        VarSet(VAR_SAFARI_WARP_STATE, SAFARI_WARP_WHITEOUT);
+        if (ShouldRetireFromSafariOnWhiteout())
+            SetSafariExitWarp();
+    }
     WarpIntoMap();
 }
 
@@ -404,10 +413,9 @@ void Overworld_ResetStateAfterFly(void)
     ResetInitialPlayerAvatarState();
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_CRUISE_MODE);
-    FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
+    ResetSafariZoneFlag();
 }
 
 void Overworld_ResetStateAfterTeleport(void)
@@ -415,10 +423,9 @@ void Overworld_ResetStateAfterTeleport(void)
     ResetInitialPlayerAvatarState();
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_CRUISE_MODE);
-    FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
+    ResetSafariZoneFlag();
     RunScriptImmediately(EventScript_ResetMrBriney);
 }
 
@@ -427,10 +434,9 @@ void Overworld_ResetStateAfterDigEscRope(void)
     ResetInitialPlayerAvatarState();
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_CRUISE_MODE);
-    FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
+    ResetSafariZoneFlag();
 }
 
 #if B_RESET_FLAGS_VARS_AFTER_WHITEOUT == TRUE
@@ -462,8 +468,7 @@ static void Overworld_ResetStateAfterWhiteOut(void)
     ResetInitialPlayerAvatarState();
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_CRUISE_MODE);
-    FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
+    VarSet(VAR_SAFARI_WARP_STATE, 0);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
     if (B_RESET_FLAGS_VARS_AFTER_WHITEOUT == TRUE)
@@ -480,8 +485,6 @@ static void Overworld_ResetStateAfterWhiteOut(void)
 
 static void UpdateMiscOverworldStates(void)
 {
-    FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
     ChooseAmbientCrySpecies();
     ResetCyclingRoadChallengeData();
     UpdateLocationHistoryForRoamer();
@@ -639,7 +642,7 @@ static void SetWarpData(struct WarpData *warp, s8 mapGroup, s8 mapNum, s8 warpId
     warp->y = y;
 }
 
-static bool32 IsDummyWarp(struct WarpData *warp)
+bool32 IsDummyWarp(struct WarpData *warp)
 {
     if (warp->mapGroup != (s8)MAP_GROUP(MAP_UNDEFINED))
         return FALSE;
@@ -712,6 +715,11 @@ void WarpIntoMap(void)
 void SetWarpDestination(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
 {
     SetWarpData(&sWarpDestination, mapGroup, mapNum, warpId, x, y);
+}
+
+void SetWarpDestinationFromWarpData(struct WarpData warp)
+{
+    sWarpDestination = warp;
 }
 
 void SetWarpDestinationToMapWarp(s8 mapGroup, s8 mapNum, s8 warpId)
@@ -1632,17 +1640,11 @@ static void InitOverworldBgs_NoResetHeap(void)
 
 void CleanupOverworldWindowsAndTilemaps(void)
 {
-    // Patina: Mirage Tower is absent; do not run its effect cleanup on menu entry.
-    // ClearMirageTowerPulseBlendEffect();
+    ClearMirageTowerPulseBlendEffect();
     FreeAllOverworldWindowBuffers();
     TRY_FREE_AND_SET_NULL(gOverworldTilemapBuffer_Bg3);
     TRY_FREE_AND_SET_NULL(gOverworldTilemapBuffer_Bg2);
     TRY_FREE_AND_SET_NULL(gOverworldTilemapBuffer_Bg1);
-}
-
-static void ResetSafariZoneFlag_(void)
-{
-    ResetSafariZoneFlag();
 }
 
 bool32 IsOverworldLinkActive(void)
@@ -1933,7 +1935,7 @@ void CB2_NewGame(void)
 {
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
-    ResetSafariZoneFlag_();
+    ResetSafariZoneFlag();
     NewGameInitData();
     ResetInitialPlayerAvatarState();
     PlayTimeCounter_Start();
@@ -1962,15 +1964,19 @@ void CB2_WhiteOut(void)
     {
         FieldClearVBlankHBlankCallbacks();
         StopMapMusic();
-        ResetSafariZoneFlag_();
         DoWhiteOut();
         ResetInitialPlayerAvatarState();
         ScriptContext_Init();
         UnlockPlayerFieldControls();
         if (IsWhiteoutCutscene())
+        {
             gFieldCallback = FieldCB_RushInjuredPokemonToCenter;
+        }
         else
+        {
+            ResetSafariZoneFlag(); // needs to happen after cutscene if there is a cutscene
             gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+        }
         state = 0;
         SetFollowerNPCData(FNPC_DATA_SURF_BLOB, FNPC_SURF_BLOB_NONE);
         DoMapLoadLoop(&state);
@@ -2119,7 +2125,6 @@ void CB2_ContinueSavedGame(void)
 
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
-    ResetSafariZoneFlag_();
     if (gSaveFileStatus == SAVE_STATUS_ERROR)
         ResetWinStreaks();
 
@@ -2227,7 +2232,7 @@ static bool32 LoadMapInStepsLink(u8 *state)
         InitOverworldBgs();
         ScriptContext_Init();
         UnlockPlayerFieldControls();
-        ResetSaveBlockPtrsForMapLoad();
+        ResetMirageTowerAndSaveBlockPtrs();
         ResetScreenForMapLoad();
         (*state)++;
         break;
@@ -2309,7 +2314,7 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
         (*state)++;
         break;
     case 1:
-        ResetSaveBlockPtrsForMapLoad();
+        ResetMirageTowerAndSaveBlockPtrs();
         ResetScreenForMapLoad();
         (*state)++;
         break;
@@ -2381,7 +2386,7 @@ static bool32 ReturnToFieldLocal(u8 *state)
     switch (*state)
     {
     case 0:
-        ResetSaveBlockPtrsForMapLoad();
+        ResetMirageTowerAndSaveBlockPtrs();
         ResetScreenForMapLoad();
         ResumeMap(FALSE);
         InitObjectEventsReturnToField();
@@ -2416,7 +2421,7 @@ static bool32 ReturnToFieldLink(u8 *state)
     {
     case 0:
         FieldClearVBlankHBlankCallbacks();
-        ResetSaveBlockPtrsForMapLoad();
+        ResetMirageTowerAndSaveBlockPtrs();
         ResetScreenForMapLoad();
         (*state)++;
         break;
@@ -2492,10 +2497,9 @@ static void DoMapLoadLoop(u8 *state)
     while (!LoadMapInStepsLocal(state, FALSE));
 }
 
-static void ResetSaveBlockPtrsForMapLoad(void)
+static void ResetMirageTowerAndSaveBlockPtrs(void)
 {
-    // Patina: Mirage Tower is absent; preserve only shared save/heap reset.
-    // ClearMirageTowerPulseBlend();
+    ClearMirageTowerPulseBlend();
     MoveSaveBlocks_ResetHeap();
 }
 
@@ -2602,8 +2606,7 @@ static void ResumeMap(bool32 a1)
     if (!a1)
         SetUpFieldTasks();
     RunOnResumeMapScript();
-    // Patina: do not restart the removed Mirage Tower effect on field resume.
-    // TryStartMirageTowerPulseBlendEffect();
+    TryStartMirageTowerPulseBlendEffect();
 }
 
 static void InitObjectEventsLink(void)
@@ -3077,6 +3080,16 @@ static u16 KeyInterCB_SendNothing(u32 key)
 
 static u16 KeyInterCB_WaitForPlayersToExit(u32 keyOrPlayerId)
 {
+    // keyOrPlayerId could be any keycode. This callback does no sanity checking
+    // on the size of the key. It's assuming that it is being called from
+    // CB1_OverworldLink.
+    if (sPlayerLinkStates[keyOrPlayerId] != PLAYER_LINK_STATE_EXITING_ROOM)
+        CheckRfuKeepAliveTimer();
+    if (AreAllPlayersInLinkState(PLAYER_LINK_STATE_EXITING_ROOM) == TRUE)
+    {
+        ScriptContext_SetupScript(EventScript_DoLinkRoomExit);
+        SetKeyInterceptCallback(KeyInterCB_SendNothing);
+    }
     return LINK_KEY_CODE_EMPTY;
 }
 
@@ -3191,14 +3204,63 @@ static bool32 PlayerIsAtSouthExit(struct CableClubPlayer *player)
 
 static const u8 *TryInteractWithPlayer(struct CableClubPlayer *player)
 {
-    return NULL; // Patina: Cable Club interactions disabled.
+    struct MapPosition otherPlayerPos;
+    u8 linkPlayerId;
+
+    if (player->movementMode != MOVEMENT_MODE_FREE && player->movementMode != MOVEMENT_MODE_SCRIPTED)
+        return FACING_NONE;
+
+    otherPlayerPos = player->pos;
+    otherPlayerPos.x += gDirectionToVectors[player->facing].x;
+    otherPlayerPos.y += gDirectionToVectors[player->facing].y;
+    otherPlayerPos.elevation = ELEVATION_TRANSITION;
+    linkPlayerId = GetLinkPlayerIdAt(otherPlayerPos.x, otherPlayerPos.y);
+
+    if (linkPlayerId != MAX_LINK_PLAYERS)
+    {
+        if (!player->isLocalPlayer)
+            return CableClub_EventScript_TooBusyToNotice;
+        else if (sPlayerLinkStates[linkPlayerId] != PLAYER_LINK_STATE_IDLE)
+            return CableClub_EventScript_TooBusyToNotice;
+        else if (!GetLinkTrainerCardColor(linkPlayerId))
+            return CableClub_EventScript_ReadTrainerCard;
+        else
+            return CableClub_EventScript_ReadTrainerCardColored;
+    }
+
+    return GetInteractedLinkPlayerScript(&otherPlayerPos, player->metatileBehavior, player->facing);
 }
 
 // This returns which direction to force the player to look when one of
 // these event scripts runs.
 static u16 GetDirectionForEventScript(const u8 *script)
 {
-    return FACING_NONE;
+    if (script == EventScript_BattleColosseum_4P_PlayerSpot0)
+        return FACING_FORCED_RIGHT;
+    else if (script == EventScript_BattleColosseum_4P_PlayerSpot1)
+        return FACING_FORCED_LEFT;
+    else if (script == EventScript_BattleColosseum_4P_PlayerSpot2)
+        return FACING_FORCED_RIGHT;
+    else if (script == EventScript_BattleColosseum_4P_PlayerSpot3)
+        return FACING_FORCED_LEFT;
+    else if (script == EventScript_RecordCenter_Spot0)
+        return FACING_FORCED_RIGHT;
+    else if (script == EventScript_RecordCenter_Spot1)
+        return FACING_FORCED_LEFT;
+    else if (script == EventScript_RecordCenter_Spot2)
+        return FACING_FORCED_RIGHT;
+    else if (script == EventScript_RecordCenter_Spot3)
+        return FACING_FORCED_LEFT;
+    else if (script == EventScript_BattleColosseum_2P_PlayerSpot0)
+        return FACING_FORCED_RIGHT;
+    else if (script == EventScript_BattleColosseum_2P_PlayerSpot1)
+        return FACING_FORCED_LEFT;
+    else if (script == EventScript_TradeCenter_Chair0)
+        return FACING_FORCED_RIGHT;
+    else if (script == EventScript_TradeCenter_Chair1)
+        return FACING_FORCED_LEFT;
+    else
+        return FACING_NONE;
 }
 
 static void InitLinkPlayerQueueScript(void)
@@ -3222,7 +3284,9 @@ static void RunInteractLocalPlayerScript(const u8 *script)
 
 static void RunConfirmLeaveCableClubScript(void)
 {
-    // Patina: Cable Club disabled.
+    PlaySE(SE_WIN_OPEN);
+    ScriptContext_SetupScript(EventScript_ConfirmLeaveCableClubRoom);
+    LockPlayerFieldControls();
 }
 
 static void InitMenuBasedScript(const u8 *script)
@@ -3234,7 +3298,8 @@ static void InitMenuBasedScript(const u8 *script)
 
 static void RunTerminateLinkScript(void)
 {
-    // Patina: Cable Club disabled.
+    ScriptContext_SetupScript(EventScript_TerminateLink);
+    LockPlayerFieldControls();
 }
 
 bool32 Overworld_IsRecvQueueAtMax(void)

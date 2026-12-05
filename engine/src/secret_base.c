@@ -379,7 +379,33 @@ void SetPlayerSecretBase(void)
 // Set the 'open' entrance metatile for any occupied secret base on this map
 void SetOccupiedSecretBaseEntranceMetatiles(struct MapEvents const *events)
 {
-    (void)events;
+    u16 bgId;
+    u16 i, j;
+
+    for (bgId = 0; bgId < events->bgEventCount; bgId++)
+    {
+        if (events->bgEvents[bgId].kind == BG_EVENT_SECRET_BASE)
+        {
+            for (j = 0; j < SECRET_BASES_COUNT; j++)
+            {
+                if (gSaveBlock1Ptr->secretBases[j].secretBaseId == events->bgEvents[bgId].bgUnion.secretBaseId)
+                {
+                    s16 x = events->bgEvents[bgId].x + MAP_OFFSET;
+                    s16 y = events->bgEvents[bgId].y + MAP_OFFSET;
+                    s16 tile_id = MapGridGetMetatileIdAt(x, y);
+                    for (i = 0; i < ARRAY_COUNT(sSecretBaseEntranceMetatiles); i++)
+                    {
+                        if (sSecretBaseEntranceMetatiles[i].closedMetatileId == tile_id)
+                        {
+                            MapGridSetMetatileIdAt(x, y, sSecretBaseEntranceMetatiles[i].openMetatileId | MAPGRID_IMPASSABLE);
+                            break;
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+    }
 }
 
 static void SetSecretBaseWarpDestination(void)
@@ -425,6 +451,9 @@ void EnterSecretBase(void)
 
 bool8 SecretBaseMapPopupEnabled(void)
 {
+    if (gMapHeader.mapType == MAP_TYPE_SECRET_BASE && VarGet(VAR_INIT_SECRET_BASE) == 0)
+        return FALSE;
+
     return TRUE;
 }
 
@@ -479,7 +508,11 @@ void EnterNewlyCreatedSecretBase(void)
 
 bool8 CurMapIsSecretBase(void)
 {
-    return FALSE;
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SECRET_BASE_RED_CAVE1)
+     && (u8)gSaveBlock1Ptr->location.mapNum <= MAP_NUM(MAP_SECRET_BASE_SHRUB4))
+        return TRUE;
+    else
+        return FALSE;
 }
 
 void InitSecretBaseAppearance(bool8 hidePC)
@@ -639,13 +672,19 @@ void SetCurSecretBaseIdFromPosition(const struct MapPosition *position, const st
 
 void WarpIntoSecretBase(const struct MapPosition *position, const struct MapEvents *events)
 {
-    (void)position;
-    (void)events;
+    SetCurSecretBaseIdFromPosition(position, events);
+    TrySetCurSecretBaseIndex();
+    ScriptContext_SetupScript(SecretBase_EventScript_Enter);
 }
 
 bool8 TrySetCurSecretBase(void)
 {
-    return FALSE;
+    SetCurSecretBaseId();
+    TrySetCurSecretBaseIndex();
+    if (gSpecialVar_Result == TRUE)
+        return FALSE;
+
+    return TRUE;
 }
 
 static void Task_WarpOutOfSecretBase(u8 taskId)
@@ -1097,9 +1136,27 @@ static u8 GetSecretBaseOwnerType(u8 secretBaseIdx)
 
 const u8 *GetSecretBaseTrainerLoseText(void)
 {
-    // Secret Base battles are disabled in Patina.
-    static const u8 sDisabledSecretBaseText[] = _("Secret Base battles are unavailable.");
-    return sDisabledSecretBaseText;
+    u8 ownerType = GetSecretBaseOwnerType(VarGet(VAR_CURRENT_SECRET_BASE));
+    if (ownerType == 0)
+        return SecretBase_Text_Trainer0Defeated;
+    else if (ownerType == 1)
+        return SecretBase_Text_Trainer1Defeated;
+    else if (ownerType == 2)
+        return SecretBase_Text_Trainer2Defeated;
+    else if (ownerType == 3)
+        return SecretBase_Text_Trainer3Defeated;
+    else if (ownerType == 4)
+        return SecretBase_Text_Trainer4Defeated;
+    else if (ownerType == 5)
+        return SecretBase_Text_Trainer5Defeated;
+    else if (ownerType == 6)
+        return SecretBase_Text_Trainer6Defeated;
+    else if (ownerType == 7)
+        return SecretBase_Text_Trainer7Defeated;
+    else if (ownerType == 8)
+        return SecretBase_Text_Trainer8Defeated;
+    else
+        return SecretBase_Text_Trainer9Defeated;
 }
 
 void PrepSecretBaseBattleFlags(void)

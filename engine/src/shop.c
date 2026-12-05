@@ -382,14 +382,6 @@ static void SetShopMenuCallback(void (*callback)(void))
     sMartInfo.callback = callback;
 }
 
-static u32 GetMartPurchasePrice(enum Item item)
-{
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_PATINA_LAB_DEMO)
-     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_PATINA_LAB_DEMO))
-        return 1;
-    return GetItemPrice(item) >> IsPokeNewsActive(POKENEWS_SLATEPORT);
-}
-
 static void SetShopItemsForSale(const u16 *items)
 {
     u16 i = 0;
@@ -462,7 +454,7 @@ static void Task_HandleShopMenuQuit(u8 taskId)
 {
     ClearStdWindowAndFrameToTransparent(sMartInfo.windowId, 2); // Incorrect use, making it not copy it to vram.
     RemoveWindow(sMartInfo.windowId);
-    // Patina: shopping broadcasts and record-mixing integration disabled.
+    TryPutSmartShopperOnAir();
     UnlockPlayerFieldControls();
     DestroyTask(taskId);
 
@@ -641,6 +633,15 @@ static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, s
 
     FillWindowPixelBuffer(WIN_ITEM_DESCRIPTION, PIXEL_FILL(0));
     BuyMenuPrint(WIN_ITEM_DESCRIPTION, description, 3, 1, 0, COLORID_NORMAL);
+}
+
+// Demo supplies are deliberately affordable without altering other marts.
+static u32 GetMartPurchasePrice(enum Item item)
+{
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_PATINA_LAB_DEMO)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_PATINA_LAB_DEMO))
+        return 1;
+    return GetItemPrice(item) >> IsPokeNewsActive(POKENEWS_SLATEPORT);
 }
 
 static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)

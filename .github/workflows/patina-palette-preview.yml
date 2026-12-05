@@ -1,0 +1,26 @@
+name: Patina palette experiment
+on:
+  workflow_dispatch:
+  push:
+    branches: [patina-stability]
+    paths:
+      - '.github/workflows/patina-palette-preview.yml'
+      - 'tools/patina_palette/experiment.json'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python -m unittest discover -s tools/patina_palette -p 'test_*.py'
+      - run: python tools/patina_palette/generate.py --output palette-preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patina-palette-preview
+          path: palette-preview/
+          if-no-files-found: error

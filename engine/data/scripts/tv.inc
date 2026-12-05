@@ -2,6 +2,9 @@ EventScript_TV::
 	lockall
 	incrementgamestat GAME_STAT_WATCHED_TV
 	special ResetTVShowState
+	specialvar VAR_RESULT, CheckForPlayersHouseNews
+	goto_if_eq VAR_RESULT, PLAYERS_HOUSE_TV_MOVIE, EventScript_PlayersHouseMovie
+	goto_if_eq VAR_RESULT, PLAYERS_HOUSE_TV_LATI, EventScript_PlayersHouseLatiNewsFlash
 	goto_if_unset FLAG_SYS_TV_START, EventScript_MomDadMightLikeThis1
 	goto_if_set FLAG_SYS_TV_WATCH, EventScript_MomDadMightLikeThis1
 	specialvar VAR_RESULT, IsGabbyAndTyShowOnTheAir
@@ -12,8 +15,7 @@ EventScript_TV::
 EventScript_TryDoTVShow::
 	specialvar VAR_0x8004, GetRandomActiveShowIdx
 	goto_if_eq VAR_0x8004, 255, EventScript_MomDadMightLikeThis2
-	specialvar VAR_0x8004, GetSelectedTVShow
-	goto_if_ne VAR_0x8004, 0, EventScript_DoTVShow
+	goto EventScript_DoTVShow
 	end
 
 EventScript_MomDadMightLikeThis1::
@@ -24,13 +26,24 @@ EventScript_MomDadMightLikeThis1::
 	end
 
 EventScript_PlayersHouseMovie::
-	goto EventScript_TurnOffTV
+	msgbox PlayersHouse_1F_Text_TheresAMovieOnTV, MSGBOX_DEFAULT
+	releaseall
 	end
 
+@ special InitRoamer is a junk call. Its input var (VAR_0x8004) hasn't been set, and
+@ It's called again when Mom actually asks for the color, overwriting
+@ whatever it does here.
 EventScript_PlayersHouseLatiNewsFlash::
-	goto EventScript_TurnOffTV
+	msgbox PlayersHouse_1F_Text_LatiEmergencyNewsFlash, MSGBOX_DEFAULT
+	special InitRoamer
+	clearflag FLAG_SYS_TV_LATIAS_LATIOS
+	setflag FLAG_LATIOS_OR_LATIAS_ROAMING
+	special TurnOffTVScreen
+	releaseall
 	end
 
+@ The following is a loop for the TV show messages
+@ VAR_RESULT is set to TRUE when the show has printed its final message
 EventScript_DoTVShow::
 	special DoTVShow
 	waitmessage

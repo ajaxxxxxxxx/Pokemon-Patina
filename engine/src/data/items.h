@@ -887,8 +887,13 @@ const struct ItemInfo gItemsInfo[] =
         .price = 250,
     #endif
         .description = COMPOUND_STRING(
-            "Cures freezing\n"
-            "or frostbite."),
+        #if B_USE_FROSTBITE
+            "Heals Pokémon\n"
+            "of frostbite."),
+        #else
+            "Defrosts a frozen\n"
+            "Pokémon."),
+        #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STATUS_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -11138,9 +11143,13 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CURE_FRZ,
         .description = COMPOUND_STRING(
-            "A held Berry that\n"
-            "cures freezing or\n"
-            "frostbite."),
+            "A held item that\n"
+        #if B_USE_FROSTBITE
+            "heals frostbite\n"
+        #else
+            "defrosts Pokémon\n"
+        #endif
+            "in battle."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
@@ -12332,10 +12341,23 @@ const struct ItemInfo gItemsInfo[] =
 
 // TMs/HMs. They don't have a set flingPower, as that's handled by GetFlingPowerFromItemId.
 
+    [ITEM_TM_FOCUS_PUNCH] =
+    {
+        .name = ITEM_NAME("TM01"),
+        .price = 3000,
+        .description = COMPOUND_STRING(
+            "Powerful, but fails\n"
+            "if the user is\n"
+            "hit by the foe."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
 
     [ITEM_TM_DRAGON_CLAW] =
     {
-        .name = ITEM_NAME("TM01"),
+        .name = ITEM_NAME("TM02"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Hooks and slashes\n"
@@ -12349,7 +12371,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_WATER_PULSE] =
     {
-        .name = ITEM_NAME("TM02"),
+        .name = ITEM_NAME("TM03"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Generates an\n"
@@ -12363,7 +12385,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_CALM_MIND] =
     {
-        .name = ITEM_NAME("TM03"),
+        .name = ITEM_NAME("TM04"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Raises Sp. Atk and\n"
@@ -12375,10 +12397,23 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
+    [ITEM_TM_ROAR] =
+    {
+        .name = ITEM_NAME("TM05"),
+        .price = 1000,
+        .description = COMPOUND_STRING(
+            "A roar that makes\n"
+            "the foe switch or\n"
+            "ends the battle."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
 
     [ITEM_TM_TOXIC] =
     {
-        .name = ITEM_NAME("TM04"),
+        .name = ITEM_NAME("TM06"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Poisons the foe\n"
@@ -12392,7 +12427,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_HAIL] =
     {
-        .name = ITEM_NAME("TM05"),
+        .name = ITEM_NAME("TM07"),
         .price = 3000,
         .description = COMPOUND_STRING(
         #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
@@ -12412,7 +12447,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_BULK_UP] =
     {
-        .name = ITEM_NAME("TM06"),
+        .name = ITEM_NAME("TM08"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Bulks up the body\n"
@@ -12426,7 +12461,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_BULLET_SEED] =
     {
-        .name = ITEM_NAME("TM07"),
+        .name = ITEM_NAME("TM09"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Shoots 2 to 5 seeds\n"
@@ -12440,7 +12475,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_HIDDEN_POWER] =
     {
-        .name = ITEM_NAME("TM08"),
+        .name = ITEM_NAME("TM10"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "The type\n"
@@ -12454,7 +12489,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_SUNNY_DAY] =
     {
-        .name = ITEM_NAME("TM09"),
+        .name = ITEM_NAME("TM11"),
         .price = 2000,
         .description = COMPOUND_STRING(
             "Boosts the power\n"
@@ -12468,7 +12503,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_TAUNT] =
     {
-        .name = ITEM_NAME("TM10"),
+        .name = ITEM_NAME("TM12"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "The foe can only\n"
@@ -12488,12 +12523,16 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_ICE_BEAM] =
     {
-        .name = ITEM_NAME("TM11"),
+        .name = ITEM_NAME("TM13"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Fires an icy cold\n"
             "beam that may\n"
+        #if B_USE_FROSTBITE
             "cause frostbite."),
+        #else
+            "freeze the foe."),
+        #endif
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -12502,12 +12541,18 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_BLIZZARD] =
     {
-        .name = ITEM_NAME("TM12"),
+        .name = ITEM_NAME("TM14"),
         .price = 5500,
         .description = COMPOUND_STRING(
+        #if B_USE_FROSTBITE
+            "A snow-and-wind\n"
+            "attack that may\n"
+            "cause frostbite."),
+        #else
             "A brutal snow-and-\n"
             "wind attack that\n"
             "may freeze the foe."),
+        #endif
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -12516,7 +12561,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_HYPER_BEAM] =
     {
-        .name = ITEM_NAME("TM13"),
+        .name = ITEM_NAME("TM15"),
         .price = 7500,
         .description = COMPOUND_STRING(
         #if B_SKIP_RECHARGE != GEN_1
@@ -12536,7 +12581,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_LIGHT_SCREEN] =
     {
-        .name = ITEM_NAME("TM14"),
+        .name = ITEM_NAME("TM16"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Creates a wall of\n"
@@ -12550,7 +12595,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_PROTECT] =
     {
-        .name = ITEM_NAME("TM15"),
+        .name = ITEM_NAME("TM17"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Negates all damage,\n"
@@ -12564,7 +12609,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_RAIN_DANCE] =
     {
-        .name = ITEM_NAME("TM16"),
+        .name = ITEM_NAME("TM18"),
         .price = 2000,
         .description = COMPOUND_STRING(
             "Boosts the power\n"
@@ -12578,7 +12623,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_GIGA_DRAIN] =
     {
-        .name = ITEM_NAME("TM17"),
+        .name = ITEM_NAME("TM19"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Recovers half the\n"
@@ -12592,7 +12637,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_SAFEGUARD] =
     {
-        .name = ITEM_NAME("TM18"),
+        .name = ITEM_NAME("TM20"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Guards allies from\n"
@@ -12606,7 +12651,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_FRUSTRATION] =
     {
-        .name = ITEM_NAME("TM19"),
+        .name = ITEM_NAME("TM21"),
         .price = 1000,
         .description = COMPOUND_STRING(
             "The less the user\n"
@@ -12618,10 +12663,23 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
+    [ITEM_TM_SOLAR_BEAM] =
+    {
+        .name = ITEM_NAME("TM22"),
+        .price = 3000,
+        .description = COMPOUND_STRING(
+            "Absorbs sunlight in\n"
+            "the 1st turn, then\n"
+            "attacks next turn."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
 
     [ITEM_TM_IRON_TAIL] =
     {
-        .name = ITEM_NAME("TM20"),
+        .name = ITEM_NAME("TM23"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Slams the foe with\n"
@@ -12635,7 +12693,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_THUNDERBOLT] =
     {
-        .name = ITEM_NAME("TM21"),
+        .name = ITEM_NAME("TM24"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "A powerful electric\n"
@@ -12649,7 +12707,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_THUNDER] =
     {
-        .name = ITEM_NAME("TM22"),
+        .name = ITEM_NAME("TM25"),
         .price = 5500,
         .description = COMPOUND_STRING(
             "Strikes the foe\n"
@@ -12663,7 +12721,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_EARTHQUAKE] =
     {
-        .name = ITEM_NAME("TM23"),
+        .name = ITEM_NAME("TM26"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Causes a quake\n"
@@ -12677,7 +12735,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_RETURN] =
     {
-        .name = ITEM_NAME("TM24"),
+        .name = ITEM_NAME("TM27"),
         .price = 1000,
         .description = COMPOUND_STRING(
             "The more the user\n"
@@ -12691,7 +12749,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_DIG] =
     {
-        .name = ITEM_NAME("TM25"),
+        .name = ITEM_NAME("TM28"),
         .price = 2000,
         .description = COMPOUND_STRING(
             "Digs underground\n"
@@ -12705,7 +12763,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_PSYCHIC] =
     {
-        .name = ITEM_NAME("TM26"),
+        .name = ITEM_NAME("TM29"),
         .price = 2000,
         .description = COMPOUND_STRING(
             "A powerful psychic\n"
@@ -12719,7 +12777,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_SHADOW_BALL] =
     {
-        .name = ITEM_NAME("TM27"),
+        .name = ITEM_NAME("TM30"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Hurls a dark lump\n"
@@ -12733,7 +12791,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_BRICK_BREAK] =
     {
-        .name = ITEM_NAME("TM28"),
+        .name = ITEM_NAME("TM31"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Destroys barriers\n"
@@ -12747,7 +12805,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_DOUBLE_TEAM] =
     {
-        .name = ITEM_NAME("TM29"),
+        .name = ITEM_NAME("TM32"),
         .price = 2000,
         .description = COMPOUND_STRING(
             "Creates illusory\n"
@@ -12761,7 +12819,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_REFLECT] =
     {
-        .name = ITEM_NAME("TM30"),
+        .name = ITEM_NAME("TM33"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Creates a wall of\n"
@@ -12775,7 +12833,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_SHOCK_WAVE] =
     {
-        .name = ITEM_NAME("TM31"),
+        .name = ITEM_NAME("TM34"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Zaps the foe with a\n"
@@ -12789,7 +12847,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_FLAMETHROWER] =
     {
-        .name = ITEM_NAME("TM32"),
+        .name = ITEM_NAME("TM35"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Looses a stream of\n"
@@ -12803,7 +12861,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_SLUDGE_BOMB] =
     {
-        .name = ITEM_NAME("TM33"),
+        .name = ITEM_NAME("TM36"),
         .price = 1000,
         .description = COMPOUND_STRING(
             "Hurls sludge at the\n"
@@ -12817,7 +12875,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_SANDSTORM] =
     {
-        .name = ITEM_NAME("TM34"),
+        .name = ITEM_NAME("TM37"),
         .price = 2000,
         .description = COMPOUND_STRING(
             "Causes a sandstorm\n"
@@ -12831,7 +12889,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_FIRE_BLAST] =
     {
-        .name = ITEM_NAME("TM35"),
+        .name = ITEM_NAME("TM38"),
         .price = 5500,
         .description = COMPOUND_STRING(
             "A powerful fire\n"
@@ -12845,7 +12903,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_ROCK_TOMB] =
     {
-        .name = ITEM_NAME("TM36"),
+        .name = ITEM_NAME("TM39"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Stops the foe from\n"
@@ -12859,7 +12917,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_AERIAL_ACE] =
     {
-        .name = ITEM_NAME("TM37"),
+        .name = ITEM_NAME("TM40"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "An extremely fast\n"
@@ -12871,10 +12929,23 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
+    [ITEM_TM_TORMENT] =
+    {
+        .name = ITEM_NAME("TM41"),
+        .price = 3000,
+        .description = COMPOUND_STRING(
+            "Prevents the foe\n"
+            "from using the same\n"
+            "move in a row."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
 
     [ITEM_TM_FACADE] =
     {
-        .name = ITEM_NAME("TM38"),
+        .name = ITEM_NAME("TM42"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Boosts power when\n"
@@ -12888,7 +12959,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_SECRET_POWER] =
     {
-        .name = ITEM_NAME("TM39"),
+        .name = ITEM_NAME("TM43"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Adds an effect to\n"
@@ -12902,7 +12973,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_REST] =
     {
-        .name = ITEM_NAME("TM40"),
+        .name = ITEM_NAME("TM44"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "The user sleeps for\n"
@@ -12914,11 +12985,37 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
+    [ITEM_TM_ATTRACT] =
+    {
+        .name = ITEM_NAME("TM45"),
+        .price = 3000,
+        .description = COMPOUND_STRING(
+            "Makes it tough for\n"
+            "the opposite\n"
+            "gender to attack."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
 
+    [ITEM_TM_THIEF] =
+    {
+        .name = ITEM_NAME("TM46"),
+        .price = 3000,
+        .description = COMPOUND_STRING(
+            "While attacking,\n"
+            "it steals the\n"
+            "foe's held item."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
 
     [ITEM_TM_STEEL_WING] =
     {
-        .name = ITEM_NAME("TM41"),
+        .name = ITEM_NAME("TM47"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Slams into the\n"
@@ -12932,7 +13029,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_SKILL_SWAP] =
     {
-        .name = ITEM_NAME("TM42"),
+        .name = ITEM_NAME("TM48"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Switches Abilities\n"
@@ -12944,10 +13041,23 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
+    [ITEM_TM_SNATCH] =
+    {
+        .name = ITEM_NAME("TM49"),
+        .price = 3000,
+        .description = COMPOUND_STRING(
+            "Steals the next\n"
+            "healing or stat-\n"
+            "changing move."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
 
     [ITEM_TM_OVERHEAT] =
     {
-        .name = ITEM_NAME("TM43"),
+        .name = ITEM_NAME("TM50"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Enables full-power\n"
@@ -12961,11 +13071,11 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_CORROSIVE_JET] =
     {
-        .name = ITEM_NAME("TM44"),
+        .name = ITEM_NAME("TM51"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Fires corrosive acid\n"
-            "that may burn the foe."),
+            "at the target."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -12974,11 +13084,11 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_CHEMICAL_TORRENT] =
     {
-        .name = ITEM_NAME("TM45"),
+        .name = ITEM_NAME("TM52"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "A powerful acid blast\n"
-            "that may burn the foe."),
+            "A powerful torrent\n"
+            "of corrosive acid."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -12987,7 +13097,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_CAUSTIC_BEAM] =
     {
-        .name = ITEM_NAME("TM46"),
+        .name = ITEM_NAME("TM53"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Powerful acid beam.\n"
@@ -13000,7 +13110,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_CHEMICAL_BARRAGE] =
     {
-        .name = ITEM_NAME("TM47"),
+        .name = ITEM_NAME("TM54"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Hurls chemicals at\n"
@@ -13013,11 +13123,11 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_CHEMICAL_CONTAMINATION] =
     {
-        .name = ITEM_NAME("TM48"),
+        .name = ITEM_NAME("TM55"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Badly poisons\n"
-            "the target."),
+            "Inflicts corrosive\n"
+            "contamination."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13026,7 +13136,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TM_ACID_RAIN] =
     {
-        .name = ITEM_NAME("TM49"),
+        .name = ITEM_NAME("TM56"),
         .price = 3000,
         .description = COMPOUND_STRING(
             "Summons damaging\n"
@@ -13037,1834 +13147,488 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM50] =
-    {
-        .name = ITEM_NAME("TM50"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM51] =
-    {
-        .name = ITEM_NAME("TM51"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM52] =
-    {
-        .name = ITEM_NAME("TM52"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM53] =
-    {
-        .name = ITEM_NAME("TM53"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM54] =
-    {
-        .name = ITEM_NAME("TM54"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM55] =
-    {
-        .name = ITEM_NAME("TM55"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM56] =
-    {
-        .name = ITEM_NAME("TM56"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
     [ITEM_TM57] =
     {
         .name = ITEM_NAME("TM57"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("Hot air strikes foes.\nMay cause a burn."),
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM58] =
     {
         .name = ITEM_NAME("TM58"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM59] =
     {
         .name = ITEM_NAME("TM59"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM60] =
     {
         .name = ITEM_NAME("TM60"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM61] =
     {
         .name = ITEM_NAME("TM61"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM62] =
     {
         .name = ITEM_NAME("TM62"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM63] =
     {
         .name = ITEM_NAME("TM63"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM64] =
     {
         .name = ITEM_NAME("TM64"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM65] =
     {
         .name = ITEM_NAME("TM65"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM66] =
     {
         .name = ITEM_NAME("TM66"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM67] =
     {
         .name = ITEM_NAME("TM67"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM68] =
     {
         .name = ITEM_NAME("TM68"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM69] =
     {
         .name = ITEM_NAME("TM69"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM70] =
     {
         .name = ITEM_NAME("TM70"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM71] =
     {
         .name = ITEM_NAME("TM71"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM72] =
     {
         .name = ITEM_NAME("TM72"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM73] =
     {
         .name = ITEM_NAME("TM73"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM74] =
     {
         .name = ITEM_NAME("TM74"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM75] =
     {
         .name = ITEM_NAME("TM75"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM76] =
     {
         .name = ITEM_NAME("TM76"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM77] =
     {
         .name = ITEM_NAME("TM77"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM78] =
     {
         .name = ITEM_NAME("TM78"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM79] =
     {
         .name = ITEM_NAME("TM79"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM80] =
     {
         .name = ITEM_NAME("TM80"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM81] =
     {
         .name = ITEM_NAME("TM81"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM82] =
     {
         .name = ITEM_NAME("TM82"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM83] =
     {
         .name = ITEM_NAME("TM83"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM84] =
     {
         .name = ITEM_NAME("TM84"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM85] =
     {
         .name = ITEM_NAME("TM85"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM86] =
     {
         .name = ITEM_NAME("TM86"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM87] =
     {
         .name = ITEM_NAME("TM87"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM88] =
     {
         .name = ITEM_NAME("TM88"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM89] =
     {
         .name = ITEM_NAME("TM89"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM90] =
     {
         .name = ITEM_NAME("TM90"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM91] =
     {
         .name = ITEM_NAME("TM91"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM92] =
     {
         .name = ITEM_NAME("TM92"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM93] =
     {
         .name = ITEM_NAME("TM93"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM94] =
     {
         .name = ITEM_NAME("TM94"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM95] =
     {
         .name = ITEM_NAME("TM95"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM96] =
     {
         .name = ITEM_NAME("TM96"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM97] =
     {
         .name = ITEM_NAME("TM97"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM98] =
     {
         .name = ITEM_NAME("TM98"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM99] =
     {
         .name = ITEM_NAME("TM99"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_TM100] =
     {
         .name = ITEM_NAME("TM100"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM101] =
-    {
-        .name = ITEM_NAME("TM101"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM102] =
-    {
-        .name = ITEM_NAME("TM102"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM103] =
-    {
-        .name = ITEM_NAME("TM103"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM104] =
-    {
-        .name = ITEM_NAME("TM104"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM105] =
-    {
-        .name = ITEM_NAME("TM105"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM106] =
-    {
-        .name = ITEM_NAME("TM106"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM107] =
-    {
-        .name = ITEM_NAME("TM107"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM108] =
-    {
-        .name = ITEM_NAME("TM108"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM109] =
-    {
-        .name = ITEM_NAME("TM109"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM110] =
-    {
-        .name = ITEM_NAME("TM110"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM111] =
-    {
-        .name = ITEM_NAME("TM111"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM112] =
-    {
-        .name = ITEM_NAME("TM112"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM113] =
-    {
-        .name = ITEM_NAME("TM113"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM114] =
-    {
-        .name = ITEM_NAME("TM114"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM115] =
-    {
-        .name = ITEM_NAME("TM115"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM116] =
-    {
-        .name = ITEM_NAME("TM116"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM117] =
-    {
-        .name = ITEM_NAME("TM117"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM118] =
-    {
-        .name = ITEM_NAME("TM118"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM119] =
-    {
-        .name = ITEM_NAME("TM119"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM120] =
-    {
-        .name = ITEM_NAME("TM120"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM121] =
-    {
-        .name = ITEM_NAME("TM121"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM122] =
-    {
-        .name = ITEM_NAME("TM122"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM123] =
-    {
-        .name = ITEM_NAME("TM123"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM124] =
-    {
-        .name = ITEM_NAME("TM124"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM125] =
-    {
-        .name = ITEM_NAME("TM125"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM126] =
-    {
-        .name = ITEM_NAME("TM126"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM127] =
-    {
-        .name = ITEM_NAME("TM127"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM128] =
-    {
-        .name = ITEM_NAME("TM128"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM129] =
-    {
-        .name = ITEM_NAME("TM129"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM130] =
-    {
-        .name = ITEM_NAME("TM130"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM131] =
-    {
-        .name = ITEM_NAME("TM131"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM132] =
-    {
-        .name = ITEM_NAME("TM132"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM133] =
-    {
-        .name = ITEM_NAME("TM133"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM134] =
-    {
-        .name = ITEM_NAME("TM134"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM135] =
-    {
-        .name = ITEM_NAME("TM135"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM136] =
-    {
-        .name = ITEM_NAME("TM136"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM137] =
-    {
-        .name = ITEM_NAME("TM137"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM138] =
-    {
-        .name = ITEM_NAME("TM138"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM139] =
-    {
-        .name = ITEM_NAME("TM139"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM140] =
-    {
-        .name = ITEM_NAME("TM140"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM141] =
-    {
-        .name = ITEM_NAME("TM141"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM142] =
-    {
-        .name = ITEM_NAME("TM142"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM143] =
-    {
-        .name = ITEM_NAME("TM143"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM144] =
-    {
-        .name = ITEM_NAME("TM144"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM145] =
-    {
-        .name = ITEM_NAME("TM145"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM146] =
-    {
-        .name = ITEM_NAME("TM146"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM147] =
-    {
-        .name = ITEM_NAME("TM147"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM148] =
-    {
-        .name = ITEM_NAME("TM148"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM149] =
-    {
-        .name = ITEM_NAME("TM149"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM150] =
-    {
-        .name = ITEM_NAME("TM150"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM151] =
-    {
-        .name = ITEM_NAME("TM151"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM152] =
-    {
-        .name = ITEM_NAME("TM152"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM153] =
-    {
-        .name = ITEM_NAME("TM153"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM154] =
-    {
-        .name = ITEM_NAME("TM154"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM155] =
-    {
-        .name = ITEM_NAME("TM155"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM156] =
-    {
-        .name = ITEM_NAME("TM156"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM157] =
-    {
-        .name = ITEM_NAME("TM157"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM158] =
-    {
-        .name = ITEM_NAME("TM158"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM159] =
-    {
-        .name = ITEM_NAME("TM159"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM160] =
-    {
-        .name = ITEM_NAME("TM160"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM161] =
-    {
-        .name = ITEM_NAME("TM161"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM162] =
-    {
-        .name = ITEM_NAME("TM162"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM163] =
-    {
-        .name = ITEM_NAME("TM163"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM164] =
-    {
-        .name = ITEM_NAME("TM164"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM165] =
-    {
-        .name = ITEM_NAME("TM165"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM166] =
-    {
-        .name = ITEM_NAME("TM166"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM167] =
-    {
-        .name = ITEM_NAME("TM167"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM168] =
-    {
-        .name = ITEM_NAME("TM168"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM169] =
-    {
-        .name = ITEM_NAME("TM169"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM170] =
-    {
-        .name = ITEM_NAME("TM170"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM171] =
-    {
-        .name = ITEM_NAME("TM171"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM172] =
-    {
-        .name = ITEM_NAME("TM172"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM173] =
-    {
-        .name = ITEM_NAME("TM173"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM174] =
-    {
-        .name = ITEM_NAME("TM174"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM175] =
-    {
-        .name = ITEM_NAME("TM175"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM176] =
-    {
-        .name = ITEM_NAME("TM176"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM177] =
-    {
-        .name = ITEM_NAME("TM177"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM178] =
-    {
-        .name = ITEM_NAME("TM178"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM179] =
-    {
-        .name = ITEM_NAME("TM179"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM180] =
-    {
-        .name = ITEM_NAME("TM180"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM181] =
-    {
-        .name = ITEM_NAME("TM181"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM182] =
-    {
-        .name = ITEM_NAME("TM182"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM183] =
-    {
-        .name = ITEM_NAME("TM183"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM184] =
-    {
-        .name = ITEM_NAME("TM184"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM185] =
-    {
-        .name = ITEM_NAME("TM185"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM186] =
-    {
-        .name = ITEM_NAME("TM186"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM187] =
-    {
-        .name = ITEM_NAME("TM187"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM188] =
-    {
-        .name = ITEM_NAME("TM188"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM189] =
-    {
-        .name = ITEM_NAME("TM189"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM190] =
-    {
-        .name = ITEM_NAME("TM190"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM191] =
-    {
-        .name = ITEM_NAME("TM191"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM192] =
-    {
-        .name = ITEM_NAME("TM192"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM193] =
-    {
-        .name = ITEM_NAME("TM193"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM194] =
-    {
-        .name = ITEM_NAME("TM194"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM195] =
-    {
-        .name = ITEM_NAME("TM195"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM196] =
-    {
-        .name = ITEM_NAME("TM196"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM197] =
-    {
-        .name = ITEM_NAME("TM197"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM198] =
-    {
-        .name = ITEM_NAME("TM198"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM199] =
-    {
-        .name = ITEM_NAME("TM199"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM200] =
-    {
-        .name = ITEM_NAME("TM200"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM201] =
-    {
-        .name = ITEM_NAME("TM201"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM202] =
-    {
-        .name = ITEM_NAME("TM202"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM203] =
-    {
-        .name = ITEM_NAME("TM203"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM204] =
-    {
-        .name = ITEM_NAME("TM204"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM205] =
-    {
-        .name = ITEM_NAME("TM205"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM206] =
-    {
-        .name = ITEM_NAME("TM206"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM207] =
-    {
-        .name = ITEM_NAME("TM207"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM208] =
-    {
-        .name = ITEM_NAME("TM208"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM209] =
-    {
-        .name = ITEM_NAME("TM209"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM210] =
-    {
-        .name = ITEM_NAME("TM210"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM211] =
-    {
-        .name = ITEM_NAME("TM211"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM212] =
-    {
-        .name = ITEM_NAME("TM212"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM213] =
-    {
-        .name = ITEM_NAME("TM213"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM214] =
-    {
-        .name = ITEM_NAME("TM214"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM215] =
-    {
-        .name = ITEM_NAME("TM215"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM216] =
-    {
-        .name = ITEM_NAME("TM216"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM217] =
-    {
-        .name = ITEM_NAME("TM217"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM218] =
-    {
-        .name = ITEM_NAME("TM218"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM219] =
-    {
-        .name = ITEM_NAME("TM219"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM220] =
-    {
-        .name = ITEM_NAME("TM220"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM221] =
-    {
-        .name = ITEM_NAME("TM221"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM222] =
-    {
-        .name = ITEM_NAME("TM222"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM223] =
-    {
-        .name = ITEM_NAME("TM223"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM224] =
-    {
-        .name = ITEM_NAME("TM224"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM225] =
-    {
-        .name = ITEM_NAME("TM225"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM226] =
-    {
-        .name = ITEM_NAME("TM226"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM227] =
-    {
-        .name = ITEM_NAME("TM227"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM228] =
-    {
-        .name = ITEM_NAME("TM228"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM229] =
-    {
-        .name = ITEM_NAME("TM229"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM230] =
-    {
-        .name = ITEM_NAME("TM230"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM231] =
-    {
-        .name = ITEM_NAME("TM231"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    },
-
-    [ITEM_TM232] =
-    {
-        .name = ITEM_NAME("TM232"),
-        .description = COMPOUND_STRING("Unassigned."),
-        .importance = 1,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .price = 3000,
+        .description = COMPOUND_STRING("?????"), // Todo
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
     [ITEM_HM_CUT] =
@@ -17365,9 +16129,9 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_PokeshiDoll,
         .iconPalette = gItemIconPalette_PokeshiDoll,
     },
-    [ITEM_BUTTERFREEITE] =
+    [ITEM_BUTTERITE] =
     {
-        .name = ITEM_NAME("Butterfreeite"),
+        .name = ITEM_NAME("Butterite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
@@ -17415,6 +16179,12 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_Beedrillite,
         .iconPalette = gItemIconPalette_Beedrillite,
     },
+
+
+
+
+
+
 };
 
 #undef ITEM_NAME

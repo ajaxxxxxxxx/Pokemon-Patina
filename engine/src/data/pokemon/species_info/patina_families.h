@@ -60,7 +60,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -68,9 +68,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_GUST, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sCaustloomLevelUpLearnset,
+        .teachableLearnset = sCaustloomTeachableLearnset,
+        .eggMoveLearnset = sCaustloomEggMoveLearnset,
     },
 
     [SPECIES_CORROSTORM] =
@@ -133,7 +133,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -141,9 +141,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_GUST, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sCorrostormLevelUpLearnset,
+        .teachableLearnset = sCorrostormTeachableLearnset,
+        .eggMoveLearnset = sCaustloomEggMoveLearnset,
     },
 
     [SPECIES_SULFLET] =
@@ -205,7 +205,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -213,9 +213,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_EMBER, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sSulfletLevelUpLearnset,
+        .teachableLearnset = sSulfletTeachableLearnset,
+        .eggMoveLearnset = sSulfletEggMoveLearnset,
     },
 
     [SPECIES_SULFURMANDER] =
@@ -279,7 +279,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -287,9 +287,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_EMBER, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sSulfurmanderLevelUpLearnset,
+        .teachableLearnset = sSulfurmanderTeachableLearnset,
+        .eggMoveLearnset = sSulfletEggMoveLearnset,
     },
 
     [SPECIES_RADION] =
@@ -352,7 +352,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -360,9 +360,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_ROCK_THROW, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sRadionLevelUpLearnset,
+        .teachableLearnset = sRadionTeachableLearnset,
+        .eggMoveLearnset = sRadionEggMoveLearnset,
     },
 
     [SPECIES_ISOTORE] =
@@ -425,7 +425,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -433,9 +433,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_ROCK_THROW, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sIsotoreLevelUpLearnset,
+        .teachableLearnset = sIsotoreTeachableLearnset,
+        .eggMoveLearnset = sRadionEggMoveLearnset,
     },
 
     [SPECIES_FILAMITE] =
@@ -497,7 +497,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -505,9 +505,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_EMBER, 1 }, { MOVE_THUNDER_SHOCK, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sFilamiteLevelUpLearnset,
+        .teachableLearnset = sFilamiteTeachableLearnset,
+        .eggMoveLearnset = sFilamiteEggMoveLearnset,
     },
 
     [SPECIES_INCANDENT] =
@@ -571,7 +571,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -579,9 +579,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_EMBER, 1 }, { MOVE_THUNDER_SHOCK, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sIncandentLevelUpLearnset,
+        .teachableLearnset = sIncandentTeachableLearnset,
+        .eggMoveLearnset = sFilamiteEggMoveLearnset,
     },
 
     [SPECIES_WISPY] =
@@ -644,7 +644,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -652,9 +652,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_EMBER, 1 }, { MOVE_FAIRY_WIND, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sWispyLevelUpLearnset,
+        .teachableLearnset = sWispyTeachableLearnset,
+        .eggMoveLearnset = sWispyEggMoveLearnset,
     },
 
     [SPECIES_WISPUR] =
@@ -717,7 +717,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -725,9 +725,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_EMBER, 1 }, { MOVE_FAIRY_WIND, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sWispurLevelUpLearnset,
+        .teachableLearnset = sWispurTeachableLearnset,
+        .eggMoveLearnset = sWispyEggMoveLearnset,
     },
 
     [SPECIES_WISPFUL] =
@@ -791,7 +791,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -799,9 +799,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_EMBER, 1 }, { MOVE_FAIRY_WIND, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sWispfulLevelUpLearnset,
+        .teachableLearnset = sWispfulTeachableLearnset,
+        .eggMoveLearnset = sWispyEggMoveLearnset,
     },
 
     [SPECIES_VOLTACID] =
@@ -865,7 +865,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -873,9 +873,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_THUNDER_SHOCK, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sVoltacidLevelUpLearnset,
+        .teachableLearnset = sVoltacidTeachableLearnset,
+        .eggMoveLearnset = sVoltacidEggMoveLearnset,
     },
 
     [SPECIES_PLUMBOLT] =
@@ -939,7 +939,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -947,9 +947,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_THUNDER_SHOCK, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sPlumboltLevelUpLearnset,
+        .teachableLearnset = sPlumboltTeachableLearnset,
+        .eggMoveLearnset = sVoltacidEggMoveLearnset,
     },
 
     [SPECIES_ACCUMULACID] =
@@ -1013,7 +1013,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -1021,9 +1021,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_THUNDER_SHOCK, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sAccumulacidLevelUpLearnset,
+        .teachableLearnset = sAccumulacidTeachableLearnset,
+        .eggMoveLearnset = sVoltacidEggMoveLearnset,
     },
 
     [SPECIES_DRUMUCK] =
@@ -1087,7 +1087,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -1095,9 +1095,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_METAL_CLAW, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sDrumuckLevelUpLearnset,
+        .teachableLearnset = sDrumuckTeachableLearnset,
+        .eggMoveLearnset = sDrumuckEggMoveLearnset,
     },
 
     [SPECIES_BARROTTEN] =
@@ -1161,7 +1161,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -1169,9 +1169,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_METAL_CLAW, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sBarrottenLevelUpLearnset,
+        .teachableLearnset = sBarrottenTeachableLearnset,
+        .eggMoveLearnset = sDrumuckEggMoveLearnset,
     },
 
     [SPECIES_VATOXIC] =
@@ -1235,7 +1235,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -1243,9 +1243,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_METAL_CLAW, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sVatoxicLevelUpLearnset,
+        .teachableLearnset = sVatoxicTeachableLearnset,
+        .eggMoveLearnset = sDrumuckEggMoveLearnset,
     },
 
     [SPECIES_INCHID] =
@@ -1309,7 +1309,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -1317,9 +1317,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_STRING_SHOT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sInchidLevelUpLearnset,
+        .teachableLearnset = sInchidTeachableLearnset,
+        .eggMoveLearnset = sInchidEggMoveLearnset,
     },
 
     [SPECIES_ACIDCOIL] =
@@ -1382,7 +1382,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -1390,9 +1390,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_DRAGON_BREATH, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sAcidcoilLevelUpLearnset,
+        .teachableLearnset = sAcidcoilTeachableLearnset,
+        .eggMoveLearnset = sInchidEggMoveLearnset,
     },
 
     [SPECIES_CORROSAUR] =
@@ -1456,7 +1456,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -1464,9 +1464,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_DRAGON_BREATH, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sCorrosaurLevelUpLearnset,
+        .teachableLearnset = sCorrosaurTeachableLearnset,
+        .eggMoveLearnset = sInchidEggMoveLearnset,
     },
 
     [SPECIES_HELIOSNORE] =
@@ -1529,7 +1529,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -1537,9 +1537,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_TACKLE, 1 }, { MOVE_THUNDER_SHOCK, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sHeliosnoreLevelUpLearnset,
+        .teachableLearnset = sHeliosnoreTeachableLearnset,
+        .eggMoveLearnset = sHeliosnoreEggMoveLearnset,
     },
 
     [SPECIES_VITRIOL] =
@@ -1604,7 +1604,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -1612,8 +1612,8 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_WEATHER_BALL, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
+        .levelUpLearnset = sVitriolLevelUpLearnset,
+        .teachableLearnset = sVitriolTeachableLearnset,
         .eggMoveLearnset = sNoneEggMoveLearnset,
     },
 
@@ -1677,7 +1677,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -1685,9 +1685,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_STRUGGLE_BUG, 1 }, { MOVE_FAIRY_WIND, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sCharmiteLevelUpLearnset,
+        .teachableLearnset = sCharmiteTeachableLearnset,
+        .eggMoveLearnset = sCharmiteEggMoveLearnset,
     },
 
     [SPECIES_CHARMOTH] =
@@ -1750,7 +1750,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -1758,9 +1758,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_STRUGGLE_BUG, 1 }, { MOVE_FAIRY_WIND, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sCharmothLevelUpLearnset,
+        .teachableLearnset = sCharmothTeachableLearnset,
+        .eggMoveLearnset = sCharmiteEggMoveLearnset,
     },
 
     [SPECIES_VIALIT] =
@@ -1769,8 +1769,8 @@
         .baseAttack = 25,
         .baseDefense = 45,
         .baseSpAttack = 65,
-        .baseSpDefense = 65,
-        .baseSpeed = 45,
+        .baseSpDefense = 45,
+        .baseSpeed = 55,
         .types = MON_TYPES(TYPE_GHOST, TYPE_ACID),
         .catchRate = 190,
         .expYield = 65,
@@ -1823,7 +1823,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -1831,9 +1831,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ASTONISH, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sVialitLevelUpLearnset,
+        .teachableLearnset = sVialitTeachableLearnset,
+        .eggMoveLearnset = sVialitEggMoveLearnset,
     },
 
     [SPECIES_FLASKOR] =
@@ -1842,8 +1842,8 @@
         .baseAttack = 35,
         .baseDefense = 65,
         .baseSpAttack = 90,
-        .baseSpDefense = 90,
-        .baseSpeed = 65,
+        .baseSpDefense = 65,
+        .baseSpeed = 75,
         .types = MON_TYPES(TYPE_GHOST, TYPE_ACID),
         .catchRate = 190,
         .expYield = 65,
@@ -1897,7 +1897,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -1905,9 +1905,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ASTONISH, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sFlaskorLevelUpLearnset,
+        .teachableLearnset = sFlaskorTeachableLearnset,
+        .eggMoveLearnset = sVialitEggMoveLearnset,
     },
 
     [SPECIES_RETORTOX] =
@@ -1916,8 +1916,8 @@
         .baseAttack = 45,
         .baseDefense = 85,
         .baseSpAttack = 125,
-        .baseSpDefense = 115,
-        .baseSpeed = 75,
+        .baseSpDefense = 85,
+        .baseSpeed = 85,
         .types = MON_TYPES(TYPE_GHOST, TYPE_ACID),
         .catchRate = 190,
         .expYield = 65,
@@ -1971,7 +1971,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -1979,9 +1979,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ASTONISH, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sRetortoxLevelUpLearnset,
+        .teachableLearnset = sRetortoxTeachableLearnset,
+        .eggMoveLearnset = sVialitEggMoveLearnset,
     },
 
     [SPECIES_CUCORROSIVE] =
@@ -2044,7 +2044,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -2052,9 +2052,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_WATER_GUN, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sCucorrosiveLevelUpLearnset,
+        .teachableLearnset = sCucorrosiveTeachableLearnset,
+        .eggMoveLearnset = sCucorrosiveEggMoveLearnset,
     },
 
     [SPECIES_PICKLEVAT] =
@@ -2118,7 +2118,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -2126,9 +2126,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_WATER_GUN, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sPicklevatLevelUpLearnset,
+        .teachableLearnset = sPicklevatTeachableLearnset,
+        .eggMoveLearnset = sCucorrosiveEggMoveLearnset,
     },
 
     [SPECIES_SOLARCENY] =
@@ -2143,11 +2143,11 @@
         .catchRate = 190,
         .expYield = 65,
         .evYield_SpDefense = 1,
-        .genderRatio = PERCENT_FEMALE(50),
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS),
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
         .abilities = { ABILITY_DARK_AURA, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Solarceny"),
@@ -2190,7 +2190,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -2198,8 +2198,8 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_THUNDER_SHOCK, 1 }, { MOVE_SNARL, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
+        .levelUpLearnset = sSolarcenyLevelUpLearnset,
+        .teachableLearnset = sSolarcenyTeachableLearnset,
         .eggMoveLearnset = sNoneEggMoveLearnset,
     },
 
@@ -2262,7 +2262,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -2270,9 +2270,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_TACKLE, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sTogecidicLevelUpLearnset,
+        .teachableLearnset = sTogecidicTeachableLearnset,
+        .eggMoveLearnset = sTogecidicEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_ITEM, ITEM_SHINY_STONE, SPECIES_TOGECHYMIC}),
     },
 
@@ -2336,7 +2336,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -2344,9 +2344,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_MOONBLAST, 1 }, { MOVE_TACKLE, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sTogechymicLevelUpLearnset,
+        .teachableLearnset = sTogechymicTeachableLearnset,
+        .eggMoveLearnset = sTogecidicEggMoveLearnset,
     },
 
     [SPECIES_PORYGON_C] =
@@ -2361,11 +2361,11 @@
         .catchRate = 190,
         .expYield = 65,
         .evYield_SpDefense = 1,
-        .genderRatio = PERCENT_FEMALE(50),
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS),
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
         .abilities = { ABILITY_DOWNLOAD, ABILITY_ADAPTABILITY, ABILITY_CONTRARY },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Porygon-C"),
@@ -2410,7 +2410,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -2418,8 +2418,8 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_TACKLE, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
+        .levelUpLearnset = sPorygonCLevelUpLearnset,
+        .teachableLearnset = sPorygonCTeachableLearnset,
         .eggMoveLearnset = sNoneEggMoveLearnset,
     },
 
@@ -2484,7 +2484,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -2492,9 +2492,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_TACKLE, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sCaustolaLevelUpLearnset,
+        .teachableLearnset = sCaustolaTeachableLearnset,
+        .eggMoveLearnset = sCaustolaEggMoveLearnset,
     },
 
     [SPECIES_SUMFLAREA] =
@@ -2558,7 +2558,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -2566,9 +2566,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_FLAMETHROWER, 1 }, { MOVE_TACKLE, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sSumflareaLevelUpLearnset,
+        .teachableLearnset = sSumflareaTeachableLearnset,
+        .eggMoveLearnset = sSumflareaEggMoveLearnset,
     },
 
     [SPECIES_FAMILIEON] =
@@ -2646,8 +2646,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sFamilieonLevelUpLearnset,
+        .teachableLearnset = sFamilieonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaFAMILIEONMegaForms,
         .formChangeTable = sPatinaFAMILIEONMegaChange,
@@ -2729,8 +2729,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sFamilieonLevelUpLearnset,
+        .teachableLearnset = sFamilieonTeachableLearnset,
         .formSpeciesIdTable = sPatinaFAMILIEONMegaForms,
         .formChangeTable = sPatinaFAMILIEONMegaChange,
         .isMegaEvolution = TRUE,
@@ -2812,8 +2812,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sChampeonLevelUpLearnset,
+        .teachableLearnset = sChampeonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaCHAMPEONMegaForms,
         .formChangeTable = sPatinaCHAMPEONMegaChange,
@@ -2895,8 +2895,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sChampeonLevelUpLearnset,
+        .teachableLearnset = sChampeonTeachableLearnset,
         .formSpeciesIdTable = sPatinaCHAMPEONMegaForms,
         .formChangeTable = sPatinaCHAMPEONMegaChange,
         .isMegaEvolution = TRUE,
@@ -2977,8 +2977,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sZephyreonLevelUpLearnset,
+        .teachableLearnset = sZephyreonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaZEPHYREONMegaForms,
         .formChangeTable = sPatinaZEPHYREONMegaChange,
@@ -3059,8 +3059,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sZephyreonLevelUpLearnset,
+        .teachableLearnset = sZephyreonTeachableLearnset,
         .formSpeciesIdTable = sPatinaZEPHYREONMegaForms,
         .formChangeTable = sPatinaZEPHYREONMegaChange,
         .isMegaEvolution = TRUE,
@@ -3141,8 +3141,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sNoxeonLevelUpLearnset,
+        .teachableLearnset = sNoxeonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaNOXEONMegaForms,
         .formChangeTable = sPatinaNOXEONMegaChange,
@@ -3223,8 +3223,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sNoxeonLevelUpLearnset,
+        .teachableLearnset = sNoxeonTeachableLearnset,
         .formSpeciesIdTable = sPatinaNOXEONMegaForms,
         .formChangeTable = sPatinaNOXEONMegaChange,
         .isMegaEvolution = TRUE,
@@ -3305,8 +3305,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sLoameonLevelUpLearnset,
+        .teachableLearnset = sLoameonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaLOAMEONMegaForms,
         .formChangeTable = sPatinaLOAMEONMegaChange,
@@ -3387,8 +3387,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sLoameonLevelUpLearnset,
+        .teachableLearnset = sLoameonTeachableLearnset,
         .formSpeciesIdTable = sPatinaLOAMEONMegaForms,
         .formChangeTable = sPatinaLOAMEONMegaChange,
         .isMegaEvolution = TRUE,
@@ -3469,8 +3469,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sLitheonLevelUpLearnset,
+        .teachableLearnset = sLitheonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaLITHEONMegaForms,
         .formChangeTable = sPatinaLITHEONMegaChange,
@@ -3551,8 +3551,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sLitheonLevelUpLearnset,
+        .teachableLearnset = sLitheonTeachableLearnset,
         .formSpeciesIdTable = sPatinaLITHEONMegaForms,
         .formChangeTable = sPatinaLITHEONMegaChange,
         .isMegaEvolution = TRUE,
@@ -3633,8 +3633,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sPapileonLevelUpLearnset,
+        .teachableLearnset = sPapileonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaPAPILEONMegaForms,
         .formChangeTable = sPatinaPAPILEONMegaChange,
@@ -3715,8 +3715,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sPapileonLevelUpLearnset,
+        .teachableLearnset = sPapileonTeachableLearnset,
         .formSpeciesIdTable = sPatinaPAPILEONMegaForms,
         .formChangeTable = sPatinaPAPILEONMegaChange,
         .isMegaEvolution = TRUE,
@@ -3798,8 +3798,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sSpectreonLevelUpLearnset,
+        .teachableLearnset = sSpectreonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaSPECTREONMegaForms,
         .formChangeTable = sPatinaSPECTREONMegaChange,
@@ -3881,8 +3881,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sSpectreonLevelUpLearnset,
+        .teachableLearnset = sSpectreonTeachableLearnset,
         .formSpeciesIdTable = sPatinaSPECTREONMegaForms,
         .formChangeTable = sPatinaSPECTREONMegaChange,
         .isMegaEvolution = TRUE,
@@ -3963,8 +3963,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sFerreonLevelUpLearnset,
+        .teachableLearnset = sFerreonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaFERREONMegaForms,
         .formChangeTable = sPatinaFERREONMegaChange,
@@ -4045,8 +4045,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sFerreonLevelUpLearnset,
+        .teachableLearnset = sFerreonTeachableLearnset,
         .formSpeciesIdTable = sPatinaFERREONMegaForms,
         .formChangeTable = sPatinaFERREONMegaChange,
         .isMegaEvolution = TRUE,
@@ -4127,8 +4127,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sDrakeonLevelUpLearnset,
+        .teachableLearnset = sDrakeonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaDRAKEONMegaForms,
         .formChangeTable = sPatinaDRAKEONMegaChange,
@@ -4209,8 +4209,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sDrakeonLevelUpLearnset,
+        .teachableLearnset = sDrakeonTeachableLearnset,
         .formSpeciesIdTable = sPatinaDRAKEONMegaForms,
         .formChangeTable = sPatinaDRAKEONMegaChange,
         .isMegaEvolution = TRUE,
@@ -4290,8 +4290,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sErodeonLevelUpLearnset,
+        .teachableLearnset = sErodeonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaERODEONMegaForms,
         .formChangeTable = sPatinaERODEONMegaChange,
@@ -4371,8 +4371,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sErodeonLevelUpLearnset,
+        .teachableLearnset = sErodeonTeachableLearnset,
         .formSpeciesIdTable = sPatinaERODEONMegaForms,
         .formChangeTable = sPatinaERODEONMegaChange,
         .isMegaEvolution = TRUE,
@@ -4441,7 +4441,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -4472,8 +4472,8 @@
             { MOVE_STONE_EDGE, 49 },
             { LEVEL_UP_MOVE_END, 0 }
         },
-        .teachableLearnset = (const u16[]) { MOVE_AQUA_TAIL, MOVE_BODY_SLAM, MOVE_ENDURE, MOVE_HARDEN, MOVE_HEADBUTT, MOVE_MUDDY_WATER, MOVE_MUD_SHOT, MOVE_MUD_SLAP, MOVE_PROTECT, MOVE_RAIN_DANCE, MOVE_REST, MOVE_ROCK_BLAST, MOVE_ROCK_SLIDE, MOVE_ROCK_TOMB, MOVE_SANDSTORM, MOVE_SAND_ATTACK, MOVE_SCALD, MOVE_SLEEP_TALK, MOVE_STEALTH_ROCK, MOVE_STONE_EDGE, MOVE_SUBSTITUTE, MOVE_SURF, MOVE_TAKE_DOWN, MOVE_WATERFALL, MOVE_UNAVAILABLE },
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .teachableLearnset = sGastrewpodTeachableLearnset,
+        .eggMoveLearnset = sGastrewpodEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 25, SPECIES_ESCARGOAT}),
     },
 
@@ -4537,7 +4537,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -4580,10 +4580,11 @@
             { MOVE_DOUBLE_EDGE, 53 },
             { MOVE_IRON_HEAD, 56 },
             { MOVE_ZEN_HEADBUTT, 59 },
+            { MOVE_SHELL_SMASH, 62 },
             { LEVEL_UP_MOVE_END, 0 }
         },
-        .teachableLearnset = (const u16[]) { MOVE_AQUA_RING, MOVE_AQUA_TAIL, MOVE_BODY_PRESS, MOVE_BODY_SLAM, MOVE_BULLDOZE, MOVE_CRUNCH, MOVE_CURSE, MOVE_DIG, MOVE_DOUBLE_EDGE, MOVE_ENDURE, MOVE_FLIP_TURN, MOVE_HARDEN, MOVE_HEADBUTT, MOVE_ICE_FANG, MOVE_IRON_DEFENSE, MOVE_IRON_HEAD, MOVE_LIQUIDATION, MOVE_METAL_SOUND, MOVE_MUDDY_WATER, MOVE_MUD_SHOT, MOVE_MUD_SLAP, MOVE_PROTECT, MOVE_RAIN_DANCE, MOVE_REST, MOVE_ROCK_BLAST, MOVE_ROCK_POLISH, MOVE_ROCK_SLIDE, MOVE_ROCK_TOMB, MOVE_SANDSTORM, MOVE_SAND_ATTACK, MOVE_SCALD, MOVE_SKULL_BASH, MOVE_SLEEP_TALK, MOVE_SMART_STRIKE, MOVE_STEALTH_ROCK, MOVE_STICKY_WEB, MOVE_STONE_EDGE, MOVE_SUBSTITUTE, MOVE_SURF, MOVE_TAKE_DOWN, MOVE_THUNDER_FANG, MOVE_WATERFALL, MOVE_WIDE_GUARD, MOVE_ZEN_HEADBUTT, MOVE_UNAVAILABLE },
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .teachableLearnset = sEscargoatTeachableLearnset,
+        .eggMoveLearnset = sGastrewpodEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_CRAGRICORN, CONDITIONS({IF_HOLD_ITEM, ITEM_HARD_STONE})},
                                 {EVO_ITEM, ITEM_LEAF_STONE, SPECIES_CAPRIFERN}),
     },
@@ -4649,7 +4650,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -4702,10 +4703,11 @@
             { MOVE_HEAD_SMASH, 62 },
             { MOVE_CHEMICAL_CONTAMINATION, 64 },
             { MOVE_WAVE_CRASH, 66 },
+            { MOVE_SHELL_SMASH, 68 },
             { LEVEL_UP_MOVE_END, 0 }
         },
-        .teachableLearnset = (const u16[]) { MOVE_ANCIENT_POWER, MOVE_AQUA_RING, MOVE_AQUA_TAIL, MOVE_BODY_PRESS, MOVE_BODY_SLAM, MOVE_BULLDOZE, MOVE_CAUSTIC_RUSH, MOVE_CHEMICAL_CONTAMINATION, MOVE_CLOSE_COMBAT, MOVE_CORROSIVE_PUNCH, MOVE_CRUNCH, MOVE_CURSE, MOVE_DIG, MOVE_DOUBLE_EDGE, MOVE_DRILL_RUN, MOVE_EARTHQUAKE, MOVE_EARTH_POWER, MOVE_ENDURE, MOVE_FLIP_TURN, MOVE_GIGA_IMPACT, MOVE_HARDEN, MOVE_HEADBUTT, MOVE_HEAD_CHARGE, MOVE_HEAD_SMASH, MOVE_HEAVY_SLAM, MOVE_HIGH_HORSEPOWER, MOVE_HYDRO_PUMP, MOVE_ICE_FANG, MOVE_IRON_DEFENSE, MOVE_IRON_HEAD, MOVE_LIQUIDATION, MOVE_MEGAHORN, MOVE_METAL_SOUND, MOVE_MUDDY_WATER, MOVE_MUD_SHOT, MOVE_MUD_SLAP, MOVE_PROTECT, MOVE_RAIN_DANCE, MOVE_RECOVER, MOVE_REST, MOVE_ROCK_BLAST, MOVE_ROCK_POLISH, MOVE_ROCK_SLIDE, MOVE_ROCK_TOMB, MOVE_ROCK_WRECKER, MOVE_SANDSTORM, MOVE_SAND_ATTACK, MOVE_SCALD, MOVE_SKULL_BASH, MOVE_SLEEP_TALK, MOVE_SMART_STRIKE, MOVE_STEALTH_ROCK, MOVE_STICKY_WEB, MOVE_STOMPING_TANTRUM, MOVE_STONE_EDGE, MOVE_SUBSTITUTE, MOVE_SUPERPOWER, MOVE_SURF, MOVE_SWORDS_DANCE, MOVE_TAKE_DOWN, MOVE_THUNDER_FANG, MOVE_WATERFALL, MOVE_WAVE_CRASH, MOVE_WIDE_GUARD, MOVE_ZEN_HEADBUTT, MOVE_UNAVAILABLE },
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .teachableLearnset = sCragricornTeachableLearnset,
+        .eggMoveLearnset = sGastrewpodEggMoveLearnset,
     },
 
     [SPECIES_CAPRIFERN] =
@@ -4769,7 +4771,7 @@
             .paletteSlot = PALSLOT_NPC_1,
             .shadowSize = SHADOW_SIZE_M,
             .inanimate = FALSE,
-            .compressed = COMP,
+            .compressionMode = COMP,
             .tracks = TRACKS_FOOT,
             .oam = &gObjectEventBaseOam_32x32,
             .subspriteTables = sOamTables_32x32,
@@ -4826,8 +4828,10 @@
             { MOVE_CORROSIVE_PUNCH, 60 },
             { MOVE_CHEMICAL_CONTAMINATION, 64 },
             { MOVE_LEAF_STORM, 66 },
+            { MOVE_GRASSY_GLIDE, 68 },
+            { MOVE_JUNGLE_HEALING, 70 },
             { LEVEL_UP_MOVE_END, 0 }
         },
-        .teachableLearnset = (const u16[]) { MOVE_AQUA_RING, MOVE_AQUA_TAIL, MOVE_AROMATHERAPY, MOVE_BODY_PRESS, MOVE_BODY_SLAM, MOVE_BRINE, MOVE_BULLDOZE, MOVE_CHEMICAL_CONTAMINATION, MOVE_CORROSIVE_PUNCH, MOVE_CROSS_POISON, MOVE_CRUNCH, MOVE_CURSE, MOVE_DIG, MOVE_DOUBLE_EDGE, MOVE_ENDURE, MOVE_ENERGY_BALL, MOVE_FLIP_TURN, MOVE_FURY_CUTTER, MOVE_GIGA_DRAIN, MOVE_GRASSY_TERRAIN, MOVE_GROWTH, MOVE_HARDEN, MOVE_HEADBUTT, MOVE_HEAD_CHARGE, MOVE_HORN_LEECH, MOVE_ICE_FANG, MOVE_INGRAIN, MOVE_IRON_DEFENSE, MOVE_IRON_HEAD, MOVE_LEAF_BLADE, MOVE_LEAF_STORM, MOVE_LIQUIDATION, MOVE_MAGICAL_LEAF, MOVE_MEGAHORN, MOVE_METAL_SOUND, MOVE_MUDDY_WATER, MOVE_MUD_SHOT, MOVE_MUD_SLAP, MOVE_PLAY_ROUGH, MOVE_POISON_JAB, MOVE_POISON_POWDER, MOVE_POLLEN_PUFF, MOVE_POWER_WHIP, MOVE_PROTECT, MOVE_RAIN_DANCE, MOVE_RAZOR_LEAF, MOVE_RECOVER, MOVE_REST, MOVE_ROCK_BLAST, MOVE_ROCK_POLISH, MOVE_ROCK_SLIDE, MOVE_ROCK_TOMB, MOVE_SANDSTORM, MOVE_SAND_ATTACK, MOVE_SCALD, MOVE_SEED_BOMB, MOVE_SKULL_BASH, MOVE_SLEEP_TALK, MOVE_SMART_STRIKE, MOVE_STEALTH_ROCK, MOVE_STICKY_WEB, MOVE_STONE_EDGE, MOVE_SUBSTITUTE, MOVE_SURF, MOVE_SWORDS_DANCE, MOVE_SYNTHESIS, MOVE_TAKE_DOWN, MOVE_THUNDER_FANG, MOVE_TOXIC, MOVE_TRAILBLAZE, MOVE_VENOSHOCK, MOVE_WATERFALL, MOVE_WIDE_GUARD, MOVE_WORRY_SEED, MOVE_X_SCISSOR, MOVE_ZEN_HEADBUTT, MOVE_UNAVAILABLE },
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .teachableLearnset = sCaprifernTeachableLearnset,
+        .eggMoveLearnset = sGastrewpodEggMoveLearnset,
     },

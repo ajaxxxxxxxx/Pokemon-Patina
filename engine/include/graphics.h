@@ -1237,6 +1237,8 @@ extern const u32 gItemIcon_FlameOrb[];
 extern const u16 gItemIconPalette_FlameOrb[];
 extern const u32 gItemIcon_ToxicOrb[];
 extern const u16 gItemIconPalette_ToxicOrb[];
+extern const u32 gItemIcon_ToxicBeaker[];
+extern const u16 gItemIconPalette_ToxicBeaker[];
 // Weather Rocks
 extern const u32 gItemIcon_DampRock[];
 extern const u16 gItemIconPalette_DampRock[];
@@ -1755,8 +1757,6 @@ extern const u32 gItemIcon_FineRemedy[];
 extern const u16 gItemIconPalette_FineRemedy[];
 extern const u32 gItemIcon_SuperbRemedy[];
 extern const u16 gItemIconPalette_SuperbRemedy[];
-extern const u32 gItemIcon_ToxicBeaker[];
-extern const u16 gItemIconPalette_ToxicBeaker[];
 extern const u32 gItemIcon_AuxBottle[];
 extern const u16 gItemIconPalette_AuxEvasion[];
 extern const u16 gItemIconPalette_AuxGuard[];
@@ -2116,6 +2116,7 @@ extern const u32 gBattleArenaJudgmentSymbolsGfx[];
 extern const u16 gBattleArenaJudgmentSymbolsPalette[];
 
 extern const u16 gBattleWindowTextPalette[];
+extern const u16 gBattleInfoTextPalette[];
 
 extern const u16 gContest2Pal[];
 

@@ -212,7 +212,7 @@ static u32 PickMonFromPool(const struct Trainer *trainer, u8 *poolIndexArray, u3
                 poolIndexArray[currIndex] = POOL_SLOT_DISABLED;
             if (!rules->excludeForms && chosenNatDex == currentNatDex)
                 poolIndexArray[currIndex] = POOL_SLOT_DISABLED;
-            if (rules->itemClause && currentItem != ITEM_NONE && chosenItem == currentItem)
+            if (rules->itemClause && currentItem != ITEM_NONE)
             {
                 if (rules->itemClauseExclusions)
                 {
@@ -367,6 +367,70 @@ static void PrunePool(const struct Trainer *trainer, u8 *poolIndexArray, const s
     }
 }
 
+// The generic tagRequired flag represents one member, not a quota.
+// Patina demonstrations reserve three slots before selecting the remaining team.
+static bool32 PickPatinaDemoParty(const struct Trainer *trainer, const u8 *poolIndexArray, u32 *monIndices, u8 monsCount)
+{
+    const u32 setterTags[] = {MON_POOL_TAG_WEATHER_SETTER, MON_POOL_TAG_WEATHER_ABUSER, MON_POOL_TAG_SUPPORT};
+    const u32 allSetterTags = MON_POOL_TAG_WEATHER_SETTER | MON_POOL_TAG_WEATHER_ABUSER | MON_POOL_TAG_SUPPORT;
+    bool32 megaPool = trainer->poolRuleIndex == POOL_RULESET_PATINA_MEGA;
+
+    for (u32 slot = 0; slot < monsCount; slot++)
+    {
+        u32 requiredTag = 0;
+        u32 forbiddenTags = 0;
+        if (megaPool)
+        {
+            if (slot < 3)
+                requiredTag = MON_POOL_TAG_SUPPORT;
+            else
+                forbiddenTags = MON_POOL_TAG_SUPPORT;
+        }
+        else if (slot < ARRAY_COUNT(setterTags))
+            requiredTag = setterTags[slot];
+        else
+            forbiddenTags = allSetterTags;
+
+        u32 chosen = POOL_SLOT_DISABLED;
+        // Prefer different held items where possible, but allow repeated
+        // Eeveeite and Leftovers so the required demonstrations can run.
+        for (u32 pass = 0; pass < 2 && chosen == POOL_SLOT_DISABLED; pass++)
+        {
+            for (u32 i = 0; i < trainer->poolSize; i++)
+            {
+                u32 candidate = poolIndexArray[i];
+                if (candidate == POOL_SLOT_DISABLED)
+                    continue;
+                const struct TrainerMon *mon = &trainer->party[candidate];
+                if ((requiredTag && !(mon->tags & requiredTag)) || (mon->tags & forbiddenTags))
+                    continue;
+                if (megaPool && ((slot < 3) != (mon->heldItem == ITEM_EEVEEITE)))
+                    continue;
+                bool32 duplicate = FALSE;
+                for (u32 j = 0; j < slot; j++)
+                {
+                    const struct TrainerMon *previous = &trainer->party[monIndices[j]];
+                    if (previous->species == mon->species
+                     || (pass == 0 && mon->heldItem != ITEM_NONE && previous->heldItem == mon->heldItem))
+                    {
+                        duplicate = TRUE;
+                        break;
+                    }
+                }
+                if (!duplicate)
+                {
+                    chosen = candidate;
+                    break;
+                }
+            }
+        }
+        if (chosen == POOL_SLOT_DISABLED)
+            return FALSE;
+        monIndices[slot] = chosen;
+    }
+    return TRUE;
+}
+
 void DoTrainerPartyPool(const struct Trainer *trainer, u32 *monIndices, u8 monsCount, u32 battleTypeFlags)
 {
     bool32 usingPool = FALSE;
@@ -385,6 +449,18 @@ void DoTrainerPartyPool(const struct Trainer *trainer, u32 *monIndices, u8 monsC
         rules = gPoolRulesetsList[trainer->poolRuleIndex];
         u8 *poolIndexArray = Alloc(trainer->poolSize);
         RandomizePoolIndices(trainer, poolIndexArray);
+
+        if (trainer->poolRuleIndex == POOL_RULESET_PATINA_MEGA
+         || trainer->poolRuleIndex == POOL_RULESET_PATINA_THREE_SETTERS)
+        {
+            usingPool = PickPatinaDemoParty(trainer, poolIndexArray, monIndices, monsCount);
+            Free(poolIndexArray);
+            if (usingPool)
+                return;
+            for (u32 i = 0; i < monsCount; i++)
+                monIndices[i] = i;
+            return;
+        }
 
         struct PickFunctions pickFunctions = GetPickFunctions(trainer);
 

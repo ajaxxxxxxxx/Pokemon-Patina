@@ -70,7 +70,7 @@ def extract_tm_litteracy_config() -> bool:
                 config = True
     return config
 
-def prepare_output(all_learnables: dict[str, set[str]], tms: list[str], tutors: list[str], special_movesets, repo_teaching_types, header: str) -> str:
+def prepare_output(all_learnables: dict[str, set[str]], tms: list[str], tutors: list[str], special_movesets, repo_teaching_types, header: str, regional_rules=None) -> str:
     """
     Build the file content for teachable_learnsets.h.
     """
@@ -112,7 +112,11 @@ def prepare_output(all_learnables: dict[str, set[str]], tms: list[str], tutors: 
         if species_upper == "TERAPAGOS":
              repo_species_teachables = filter(lambda m: m != "MOVE_TERA_BLAST", repo_species_teachables)
 
-        repo_species_teachables = list(dict.fromkeys(repo_species_teachables))
+        excluded = set((regional_rules or {}).get(species_upper, {}).get("remove", []))
+        # Light Levy is Solarceny-exclusive even if a tutor or TM is added later.
+        if species_upper != "SOLARCENY":
+            excluded.add("MOVE_LIGHT_LEVY")
+        repo_species_teachables = list(dict.fromkeys(m for m in repo_species_teachables if m not in excluded))
         new += "\n".join([
             f"    {joinpat.join(chain(repo_species_teachables, ('MOVE_UNAVAILABLE',)))},",
             "};\n",
@@ -230,10 +234,55 @@ def main():
     with open(SOURCE_LEARNSETS_JSON, "r") as source_fp:
         all_learnables = json.load(source_fp)
 
+    # Merge additional potential move pools without replacing upstream compatibility.
+    custom_path = SOURCE_LEARNSETS_JSON.with_name("patina_learnables.json")
+    with open(custom_path, "r") as custom_fp:
+        for species, moves in json.load(custom_fp).items():
+            all_learnables[species] = sorted(set(all_learnables.get(species, [])) | set(moves))
+
+    # Teachable-only inheritance preserves existing shared compatibility.
+    for species in ["FAMILIEON","CHAMPEON","ZEPHYREON","NOXEON","LOAMEON","LITHEON","PAPILEON","SPECTREON","FERREON","DRAKEON","ERODEON"]:
+        all_learnables[species] = sorted(set(all_learnables["EEVEE"]) | set(all_learnables[species]))
+    all_learnables["ROTOM_FAN"] = sorted(set(all_learnables["ROTOM"]) | set(all_learnables["ROTOM_FAN"]))
+
+    # Regional forms inherit the merged base pool, then apply explicit overrides.
+    regional_path = SOURCE_LEARNSETS_JSON.with_name("patina_regional_learnsets.json")
+    with open(regional_path, "r") as regional_fp:
+        regional_rules = json.load(regional_fp)
+        for species, rule in regional_rules.items():
+            base = set(all_learnables[rule["base"]])
+            additions = set(rule["add"]) | {move for _, move in rule["level_add"]}
+            exclusions = set(rule["remove"])
+            if additions & exclusions:
+                raise ValueError(f"{species}: conflicting regional additions and exclusions: {sorted(additions & exclusions)}")
+            own = set(all_learnables.get(species, []))
+            all_learnables[species] = sorted((base | own | additions) - exclusions)
+
+    # Related Patina evolutions inherit compatible pools after regional overrides.
+    for species, bases in {
+        "TOGECIDIC": ("TOGETIC",),
+        "TOGECHYMIC": ("TOGEKISS", "TOGECIDIC"),
+        "PORYGON_C": ("PORYGON", "PORYGON2", "PORYGON_Z"),
+        "CAUSTOLA": ("CORSOLA", "CORSOLA_PATINA"),
+        "HELIOSNORE": ("SNORLAX",),
+        "SOLARCENY": ("HELIOSNORE",),
+    }.items():
+        moves = set(all_learnables[species])
+        for base in bases:
+            moves.update(all_learnables[base])
+        all_learnables[species] = sorted(moves)
+
+    # Apply explicit original-species exclusions after universal compatibility is added.
+    original_exclusions_path = SOURCE_LEARNSETS_JSON.with_name("patina_teachable_exclusions.json")
+    with open(original_exclusions_path, "r") as exclusions_fp:
+        for species, moves in json.load(exclusions_fp).items():
+            rule = regional_rules.setdefault(species, {})
+            rule["remove"] = sorted(set(rule.get("remove", [])) | set(moves))
+
     with open(SOURCE_TEACHING_TYPES_JSON, "r") as source_fp:
         repo_teaching_types = json.load(source_fp)
 
-    content = prepare_output(all_learnables, repo_tms, repo_tutors, special_movesets, repo_teaching_types, header)
+    content = prepare_output(all_learnables, repo_tms, repo_tutors, special_movesets, repo_teaching_types, header, regional_rules)
     with open("./src/data/pokemon/teachable_learnsets.h", "w") as teachables_fp:
         teachables_fp.write(content)
 

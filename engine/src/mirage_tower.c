@@ -60,6 +60,7 @@ struct FallAnim_Fossil
 #define MIRAGE_TOWER_GFX_LENGTH (sizeof(sMirageTower_Gfx))
 #define FOSSIL_DISINTEGRATE_LENGTH 0x100
 
+static void PlayerDescendMirageTower(u8);
 static void DoScreenShake(u8);
 static void IncrementCeilingCrumbleFinishedCount(void);
 static void WaitCeilingCrumble(u8);
@@ -319,6 +320,31 @@ void SetMirageTowerVisibility(void)
     }
 
     FlagClear(FLAG_MIRAGE_TOWER_VISIBLE);
+}
+
+void StartPlayerDescendMirageTower(void)
+{
+    CreateTask(PlayerDescendMirageTower, 8);
+}
+
+// As the tower disintegrates, a duplicate object event of the player
+// is created at the top of the tower and moved down to show the player falling
+static void PlayerDescendMirageTower(u8 taskId)
+{
+    u8 objectEventId;
+    struct ObjectEvent *fallingPlayer;
+    struct ObjectEvent *player;
+
+    TryGetObjectEventIdByLocalIdAndMap(LOCALID_ROUTE111_PLAYER_FALLING, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objectEventId);
+    fallingPlayer = &gObjectEvents[objectEventId];
+    gSprites[fallingPlayer->spriteId].y2 += 4;
+    player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    if ((gSprites[fallingPlayer->spriteId].y + gSprites[fallingPlayer->spriteId].y2) >=
+        (gSprites[player->spriteId].y + gSprites[player->spriteId].y2))
+    {
+        DestroyTask(taskId);
+        ScriptContext_Enable();
+    }
 }
 
 #define tXShakeOffset data[0]
@@ -650,6 +676,7 @@ static void Task_FossilFallAndSink(u8 taskId)
             gSprites[sFallingFossil->spriteId].data[0] = gSprites[sFallingFossil->spriteId].x;
             gSprites[sFallingFossil->spriteId].data[1] = 1;
         }
+        [[fallthrough]];
     case 5:
         // Initialize disintegration pattern
         for (i = 0; i < FOSSIL_DISINTEGRATE_LENGTH; i++)

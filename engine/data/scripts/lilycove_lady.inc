@@ -378,15 +378,31 @@ LilycoveCity_PokemonCenter_1F_EventScript_GivePokeblock::
 
 @ VAR_0x8004 here is the return value from GivePokeblockToContestLady
 LilycoveCity_PokemonCenter_1F_EventScript_FeedPokeblock::
-	release
+	applymovement LOCALID_LILYCOVE_LADY, LilycoveCity_PokemonCenter_1F_Movement_LadyFaceMon
+	waitmovement 0
+	delay 60
+	applymovement LOCALID_LILYCOVE_LADYS_MON, LilycoveCity_PokemonCenter_1F_Movement_MonFaceLady
+	waitmovement 0
+	delay 60
+	waitse
+	playmoncry VAR_0x8005, CRY_MODE_NORMAL
+	delay 120
+	waitmoncry
+	goto_if_eq VAR_0x8004, 1, LilycoveCity_PokemonCenter_1F_EventScript_MonEnjoyPokeblock
+	goto LilycoveCity_PokemonCenter_1F_EventScript_FinishFeedPokeblock
 	end
 
+@ VAR_0x8004 here is the return value from GivePokeblockToContestLady
 LilycoveCity_PokemonCenter_1F_EventScript_MonEnjoyPokeblock::
-	release
-	end
-
+	applymovement LOCALID_LILYCOVE_LADYS_MON, LilycoveCity_PokemonCenter_1F_Movement_MonJump
+	waitmovement 0
+	delay 60
 LilycoveCity_PokemonCenter_1F_EventScript_FinishFeedPokeblock::
-	release
+	applymovement LOCALID_LILYCOVE_LADY, LilycoveCity_PokemonCenter_1F_Movement_LadyFacePlayer
+	waitmovement 0
+	delay 60
+	goto_if_eq VAR_0x8004, 0, LilycoveCity_PokemonCenter_1F_EventScript_MonDislikedPokeblock
+	goto_if_eq VAR_0x8004, 1, LilycoveCity_PokemonCenter_1F_EventScript_MonLikedPokeblock
 	end
 
 LilycoveCity_PokemonCenter_1F_EventScript_MonDislikedPokeblock::

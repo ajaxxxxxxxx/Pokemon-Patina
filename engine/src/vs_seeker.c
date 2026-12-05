@@ -209,8 +209,8 @@ void VsSeekerResetObjectMovementAfterChargeComplete(void)
 
     for (i = 0; i < gMapHeader.events->objectEventCount; i++)
     {
-        if (templates[i].trainerType != TRAINER_TYPE_NORMAL
-        && templates[i].trainerType != TRAINER_TYPE_BURIED)
+        if (!IsNormalTypeTrainer(templates[i].trainerType)
+          && templates[i].trainerType != TRAINER_TYPE_BURIED)
             continue;
 
         if (templates[i].movementType != MOVEMENT_TYPE_ROTATE_CLOCKWISE)
@@ -230,7 +230,6 @@ void VsSeekerResetObjectMovementAfterChargeComplete(void)
 
 bool8 UpdateVsSeekerStepCounter(void)
 {
-#if 0 // Patina demo: retained for future restoration.
 #if FREE_MATCH_CALL == FALSE
     u8 x = 0;
 
@@ -262,8 +261,6 @@ bool8 UpdateVsSeekerStepCounter(void)
     }
 #endif //FREE_MATCH_CALL
 
-    return FALSE;
-#endif
     return FALSE;
 }
 
@@ -511,7 +508,7 @@ static u8 GetVsSeekerResponseInArea(void)
 
 static bool32 ShouldChangeMovementForTrainerType(u32 trainerType)
 {
-    if (trainerType == TRAINER_TYPE_NORMAL)
+    if (IsNormalTypeTrainer(trainerType))
         return TRUE;
     return (trainerType == TRAINER_TYPE_BURIED);
 }
@@ -594,13 +591,10 @@ u16 GetRematchTrainerIdVSSeeker(u16 trainerId)
 
 bool32 IsVsSeekerEnabled(void)
 {
-#if 0 // Patina demo: retained for future restoration.
     if (I_VS_SEEKER_CHARGING == 0)
         return FALSE;
 
     return (CheckBagHasItem(ITEM_VS_SEEKER, 1));
-#endif
-    return FALSE;
 }
 
 static bool8 ObjectEventIdIsSane(u8 objectEventId)

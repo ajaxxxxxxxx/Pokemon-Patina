@@ -1,0 +1,59 @@
+{
+  "characters": [
+    {
+      "id": "tentacruel",
+      "mode": "ACCENT",
+      "source_hues": [
+        "RED"
+      ],
+      "forms": [
+        {
+          "id": "regional",
+          "source": "tentacruel"
+        }
+      ]
+    },
+    {
+      "id": "gastrodon",
+      "mode": "AUTO",
+      "source_hues": [
+        "BLUE",
+        "CYAN"
+      ],
+      "forms": [
+        {
+          "id": "east",
+          "source": "gastrodon/east"
+        }
+      ]
+    },
+    {
+      "id": "houndoom",
+      "mode": "ACCENT",
+      "source_hues": [
+        "RED",
+        "ORANGE"
+      ],
+      "forms": [
+        {
+          "id": "regional",
+          "source": "houndoom"
+        },
+        {
+          "id": "mega",
+          "source": "houndoom/mega"
+        }
+      ]
+    },
+    {
+      "id": "girafarig",
+      "mode": "INHERIT",
+      "forms": [
+        {
+          "id": "regional",
+          "source": "girafarig"
+        }
+      ]
+    }
+  ]
+}

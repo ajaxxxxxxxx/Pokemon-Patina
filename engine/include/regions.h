@@ -10,6 +10,7 @@ static inline enum Region GetRegionForSectionId(u32 sectionId)
 {
     if (sectionId >= KANTO_MAPSEC_START && sectionId < MAPSEC_SPECIAL_AREA)
         return REGION_KANTO;
+    // Patina maps currently use Hoenn-compatible runtime map behavior.
     return REGION_HOENN;
 }
 

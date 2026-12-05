@@ -2,7 +2,7 @@ name: Build Patina Demo
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, patina-stability]
     paths: ['.github/patina-build-request.txt']
 permissions:
   contents: read
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/patina-stability'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -26,9 +26,52 @@ jobs:
         run: |
           set -o pipefail
           arm-none-eabi-gcc --version
-          make -j2 -O all 2>&1 | tee build.log
+          make -j2 -O DINFO=1 CFLAGS="-gdwarf-4" all 2>&1 | tee build.log
           test -s pokeemerald.gba
           sha256sum pokeemerald.gba
+      - name: Collect crash debugging artifacts
+        if: always()
+        continue-on-error: true
+        working-directory: engine
+        shell: bash
+        run: |
+          mkdir -p debug-artifacts
+          {
+            git rev-parse HEAD
+            git status --short
+            arm-none-eabi-gcc --version
+            arm-none-eabi-ld --version
+          } > debug-artifacts/build-metadata.txt 2>&1
+          for f in pokeemerald.elf pokeemerald.map; do
+            if [ -s "$f" ]; then cp "$f" debug-artifacts/; fi
+          done
+          if [ -s pokeemerald.gba ]; then
+            sha256sum pokeemerald.gba > debug-artifacts/rom-sha256.txt
+          fi
+          if [ -s pokeemerald.elf ]; then
+            arm-none-eabi-nm -n -S -l pokeemerald.elf > debug-artifacts/symbols-by-address.txt || echo "::warning::nm failed"
+            arm-none-eabi-nm --size-sort -S pokeemerald.elf > debug-artifacts/symbols-by-size.txt || echo "::warning::nm size report failed"
+            arm-none-eabi-objdump -h pokeemerald.elf > debug-artifacts/elf-sections.txt || echo "::warning::objdump sections failed"
+            arm-none-eabi-objdump -d -l pokeemerald.elf > debug-artifacts/disassembly.txt || echo "::warning::disassembly failed"
+            arm-none-eabi-readelf -h -l -S -A pokeemerald.elf > debug-artifacts/elf-layout.txt || echo "::warning::readelf failed"
+            arm-none-eabi-size -A -x pokeemerald.elf > debug-artifacts/memory-sections.txt || echo "::warning::size failed"
+            arm-none-eabi-objdump -t pokeemerald.elf | sort -u | grep -E '^0[2389]' | perl -p -e 's/^(\w{8}) (\w).{6} \S+\t(\w{8}) (\S+)$/$1 $2 $3 $4/g' > debug-artifacts/pokeemerald.sym || echo "::warning::symbol export failed"
+          fi
+          for f in include/constants/{map_groups,layouts,map_event_ids}.h src/data/map_group_count.h data/maps/{groups,headers,events,connections}.inc data/layouts/{layouts,layouts_table}.inc data/maps/{InsideOfTruck,PatinaLabDemo,PatinaWilddemo}/{header,events,connections}.inc; do
+            if [ -f "$f" ]; then
+              mkdir -p "debug-artifacts/generated/$(dirname "$f")"
+              cp "$f" "debug-artifacts/generated/$f"
+            fi
+          done
+      - name: Upload crash debugging artifacts
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: patina-debug-artifacts
+          path: engine/debug-artifacts/
+          if-no-files-found: warn
+          retention-days: 30
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4
@@ -36,7 +79,7 @@ jobs:
           name: patina-build-log
           path: engine/build.log
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 30
       - name: Upload compiled ROM
         if: success()
         uses: actions/upload-artifact@v4
@@ -44,4 +87,4 @@ jobs:
           name: Pokemon-Patina-Demo
           path: engine/pokeemerald.gba
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30

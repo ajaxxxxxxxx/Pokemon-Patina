@@ -138,7 +138,7 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
     [HOLD_EFFECT_MENTAL_HERB] =
     {
         .onTargetAfterHit = TRUE,
-        .onAttackerAfterHit = TRUE,
+        .mentalHerb = TRUE,
         .onFling = TRUE,
     },
 
@@ -326,13 +326,6 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
     {
     },
 
-    [HOLD_EFFECT_TOXIC_BEAKER] =
-    {
-        .leftovers = TRUE,
-        .orbs = TRUE,
-        .orbsWhiteHerbActivation = TRUE,
-    },
-
     [HOLD_EFFECT_BLACK_SLUDGE] =
     {
         .leftovers = TRUE,
@@ -393,12 +386,12 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
 
     [HOLD_EFFECT_JABOCA_BERRY] =
     {
-        .onTargetAfterHit = TRUE,
+        .jabocaRowap = TRUE,
     },
 
     [HOLD_EFFECT_ROWAP_BERRY] =
     {
-        .onTargetAfterHit = TRUE,
+        .jabocaRowap = TRUE,
     },
 
     [HOLD_EFFECT_KEE_BERRY] =
@@ -591,5 +584,12 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
     [HOLD_EFFECT_BERSERK_GENE] =
     {
         .onSwitchIn = TRUE,
+    },
+
+    [HOLD_EFFECT_TOXIC_BEAKER] =
+    {
+        .leftovers = TRUE,
+        .orbs = TRUE,
+        .orbsWhiteHerbActivation = TRUE,
     },
 };

@@ -807,12 +807,6 @@ void TurnOnTVScreen(void)
     DrawWholeMapView();
 }
 
-// gSpecialVar_0x8004 here is set from GetRandomActiveShowIdx in EventScript_TryDoTVShow
-u8 GetSelectedTVShow(void)
-{
-    return gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004].common.kind;
-}
-
 // IN SEARCH OF TRAINERS
 
 void ResetGabbyAndTy(void)
@@ -930,6 +924,45 @@ u8 GabbyAndTyGetLastBattleTrivia(void)
     return 0;
 }
 
+// See gabby_and_ty.inc for details
+void GetGabbyAndTyLocalIds(void)
+{
+    switch (GabbyAndTyGetBattleNum())
+    {
+    case 1:
+        gSpecialVar_0x8004 = LOCALID_ROUTE111_GABBY_1;
+        gSpecialVar_0x8005 = LOCALID_ROUTE111_TY_1;
+        break;
+    case 2:
+        gSpecialVar_0x8004 = LOCALID_ROUTE118_GABBY_1;
+        gSpecialVar_0x8005 = LOCALID_ROUTE118_TY_1;
+        break;
+    case 3:
+        gSpecialVar_0x8004 = LOCALID_ROUTE120_GABBY_1;
+        gSpecialVar_0x8005 = LOCALID_ROUTE120_TY_1;
+        break;
+    case 4:
+        gSpecialVar_0x8004 = LOCALID_ROUTE111_GABBY_2;
+        gSpecialVar_0x8005 = LOCALID_ROUTE111_TY_2;
+        break;
+    case 5:
+        gSpecialVar_0x8004 = LOCALID_ROUTE118_GABBY_2;
+        gSpecialVar_0x8005 = LOCALID_ROUTE118_TY_2;
+        break;
+    case 6:
+        gSpecialVar_0x8004 = LOCALID_ROUTE120_GABBY_2;
+        gSpecialVar_0x8005 = LOCALID_ROUTE120_TY_2;
+        break;
+    case 7:
+        gSpecialVar_0x8004 = LOCALID_ROUTE111_GABBY_3;
+        gSpecialVar_0x8005 = LOCALID_ROUTE111_TY_3;
+        break;
+    case 8:
+        gSpecialVar_0x8004 = LOCALID_ROUTE118_GABBY_3;
+        gSpecialVar_0x8005 = LOCALID_ROUTE118_TY_3;
+        break;
+    }
+}
 
 void InterviewAfter(void)
 {
@@ -1125,7 +1158,7 @@ void PutBattleUpdateOnTheAir(u8 opponentLinkPlayerId, enum Move move, enum Speci
             show->battleUpdate.active = TRUE;
             StringCopy(show->battleUpdate.playerName, gSaveBlock2Ptr->playerName);
 
-            if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+            if (HasAnyBattleFlags(BATTLE_TYPE_MULTI))
                 show->battleUpdate.battleType = 2;
             else if (IsDoubleBattle())
                 show->battleUpdate.battleType = 1;
@@ -1846,7 +1879,7 @@ static void SecretBaseVisit_CalculatePartyData(TVShow *show)
     } secretBaseVisitMonsTemp[PARTY_SIZE] = {0};
 
     u8 numPokemon = 0;
-    for (u32 i = 0; i < PARTY_SIZE; i++)
+    for (enum PartySlot i = 0; i < PARTY_SIZE; i++)
     {
         if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
         {
@@ -1980,7 +2013,7 @@ void TryPutLotteryWinnerReportOnAir(void)
     }
 }
 
-void TryPutBattleSeminarOnAir(enum Species foeSpecies, enum Species species, u8 moveIndex, const u16 *movePtr, enum Move betterMove)
+void TryPutBattleSeminarOnAir(enum Species foeSpecies, enum Species species, enum MoveSlot moveIndex, const u16 *movePtr, enum Move betterMove)
 {
     TVShow *show;
     u8 i;
@@ -2042,7 +2075,7 @@ void TryPutSpotTheCutiesOnAir(struct Pokemon *pokemon, u8 ribbonMonDataIdx)
         StringCopy(show->cuties.playerName, gSaveBlock2Ptr->playerName);
         GetMonData(pokemon, MON_DATA_NICKNAME10, show->cuties.nickname);
         StripExtCtrlCodes(show->cuties.nickname);
-        show->cuties.nRibbons = GetRibbonCount(pokemon);
+        show->cuties.nRibbons = GetMonData(pokemon, MON_DATA_RIBBON_COUNT);
         show->cuties.selectedRibbon = MonDataIdxToRibbon(ribbonMonDataIdx);
         StorePlayerIdInRecordMixShow(show);
         show->cuties.language = gGameLanguage;
@@ -2051,31 +2084,6 @@ void TryPutSpotTheCutiesOnAir(struct Pokemon *pokemon, u8 ribbonMonDataIdx)
         else
             show->cuties.pokemonNameLanguage = GetMonData(pokemon, MON_DATA_LANGUAGE);
     }
-}
-
-u8 GetRibbonCount(struct Pokemon *pokemon)
-{
-    u8 nRibbons;
-
-    nRibbons = 0;
-    nRibbons += GetMonData(pokemon, MON_DATA_COOL_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_BEAUTY_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_CUTE_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_SMART_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_TOUGH_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_CHAMPION_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_WINNING_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_VICTORY_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_ARTIST_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_EFFORT_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_MARINE_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_LAND_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_SKY_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_COUNTRY_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_NATIONAL_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_EARTH_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_WORLD_RIBBON);
-    return nRibbons;
 }
 
 static u8 MonDataIdxToRibbon(u8 monDataIdx)
@@ -2452,10 +2460,27 @@ bool8 IsPokeNewsActive(u8 newsKind)
     return FALSE;
 }
 
-// Hoenn-specific sales events are unavailable in Patina.
+// Returns TRUE if the effects of the given PokeNews should be applied.
+// For POKENEWS_SLATEPORT / POKENEWS_LILYCOVE, only apply the effect if
+// the player is talking to the Energy Guru / at the Dept Store Rooftop.
+// For any other type of PokeNews this is always TRUE.
 static bool8 ShouldApplyPokeNewsEffect(u8 newsKind)
 {
-    return newsKind != POKENEWS_SLATEPORT && newsKind != POKENEWS_LILYCOVE;
+    switch (newsKind)
+    {
+    case POKENEWS_SLATEPORT:
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SLATEPORT_CITY)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SLATEPORT_CITY)
+         && gSpecialVar_LastTalked == LOCALID_SLATEPORT_ENERGY_GURU)
+            return TRUE;
+        return FALSE;
+    case POKENEWS_LILYCOVE:
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_ROOFTOP)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_ROOFTOP))
+            return TRUE;
+        return FALSE;
+    }
+    return TRUE;
 }
 
 static bool8 IsAddingPokeNewsDisallowed(u8 newsKind)
@@ -3170,6 +3195,7 @@ void GetMomOrDadStringForTVMessage(void)
 void HideBattleTowerReporter(void)
 {
     VarSet(VAR_BRAVO_TRAINER_BATTLE_TOWER_ON, 0);
+    RemoveObjectEventByLocalIdAndMap(LOCALID_TOWER_LOBBY_REPORTER, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
     FlagSet(FLAG_HIDE_BATTLE_TOWER_REPORTER);
 }
 
@@ -3925,107 +3951,113 @@ void SanitizeTVShowLocationsForRuby(TVShow *shows)
 // gSpecialVar_0x8004 here is set from GetRandomActiveShowIdx in EventScript_TryDoTVShow
 void DoTVShow(void)
 {
-    if (gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004].common.active)
+    assertf(gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004].common.active, "Trying to start inactive tv show")
     {
-        switch (gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004].common.kind)
-        {
-        case TVSHOW_FAN_CLUB_LETTER:
-            DoTVShowPokemonFanClubLetter();
-            break;
-        case TVSHOW_RECENT_HAPPENINGS:
-            DoTVShowRecentHappenings();
-            break;
-        case TVSHOW_PKMN_FAN_CLUB_OPINIONS:
-            DoTVShowPokemonFanClubOpinions();
-            break;
-        case TVSHOW_DUMMY:
-            DoTVShowDummiedOut();
-            break;
-        case TVSHOW_MASS_OUTBREAK:
-            DoTVShowPokemonNewsMassOutbreak();
-            break;
-        case TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE:
-            DoTVShowBravoTrainerPokemonProfile();
-            break;
-        case TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE:
-            DoTVShowBravoTrainerBattleTower();
-            break;
-        case TVSHOW_POKEMON_TODAY_CAUGHT:
-            DoTVShowPokemonTodaySuccessfulCapture();
-            break;
-        case TVSHOW_SMART_SHOPPER:
-            DoTVShowTodaysSmartShopper();
-            break;
-        case TVSHOW_NAME_RATER_SHOW:
-            DoTVShowTheNameRaterShow();
-            break;
-        case TVSHOW_CONTEST_LIVE_UPDATES:
-            DoTVShowPokemonContestLiveUpdates();
-            break;
-        case TVSHOW_BATTLE_UPDATE:
-            DoTVShowPokemonBattleUpdate();
-            break;
-        case TVSHOW_3_CHEERS_FOR_POKEBLOCKS:
-            DoTVShow3CheersForPokeblocks();
-            break;
-        case TVSHOW_POKEMON_TODAY_FAILED:
-            DoTVShowPokemonTodayFailedCapture();
-            break;
-        case TVSHOW_FISHING_ADVICE:
-            DoTVShowPokemonAngler();
-            break;
-        case TVSHOW_WORLD_OF_MASTERS:
-            DoTVShowTheWorldOfMasters();
-            break;
-        case TVSHOW_TODAYS_RIVAL_TRAINER:
-            DoTVShowTodaysRivalTrainer();
-            break;
-        case TVSHOW_TREND_WATCHER:
-            DoTVShowDewfordTrendWatcherNetwork();
-            break;
-        case TVSHOW_TREASURE_INVESTIGATORS:
-            DoTVShowHoennTreasureInvestigators();
-            break;
-        case TVSHOW_FIND_THAT_GAMER:
-            DoTVShowFindThatGamer();
-            break;
-        case TVSHOW_BREAKING_NEWS:
-            DoTVShowBreakingNewsTV();
-            break;
-        case TVSHOW_SECRET_BASE_VISIT:
-            DoTVShowSecretBaseVisit();
-            break;
-        case TVSHOW_LOTTO_WINNER:
-            DoTVShowPokemonLotteryWinnerFlashReport();
-            break;
-        case TVSHOW_BATTLE_SEMINAR:
-            DoTVShowThePokemonBattleSeminar();
-            break;
-        case TVSHOW_FAN_CLUB_SPECIAL:
-            DoTVShowTrainerFanClubSpecial();
-            break;
-        case TVSHOW_TRAINER_FAN_CLUB:
-            DoTVShowTrainerFanClub();
-            break;
-        case TVSHOW_CUTIES:
-            DoTVShowSpotTheCuties();
-            break;
-        case TVSHOW_FRONTIER:
-            DoTVShowPokemonNewsBattleFrontier();
-            break;
-        case TVSHOW_NUMBER_ONE:
-            DoTVShowWhatsNo1InHoennToday();
-            break;
-        case TVSHOW_SECRET_BASE_SECRETS:
-            DoTVShowSecretBaseSecrets();
-            break;
-        case TVSHOW_SAFARI_FAN_CLUB:
-            DoTVShowSafariFanClub();
-            break;
-        case TVSHOW_LILYCOVE_CONTEST_LADY:
-            DoTVShowLilycoveContestLady();
-            break;
-        }
+        TVShowDone();
+        return;
+    }
+    switch (gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004].common.kind)
+    {
+    case TVSHOW_FAN_CLUB_LETTER:
+        DoTVShowPokemonFanClubLetter();
+        break;
+    case TVSHOW_RECENT_HAPPENINGS:
+        DoTVShowRecentHappenings();
+        break;
+    case TVSHOW_PKMN_FAN_CLUB_OPINIONS:
+        DoTVShowPokemonFanClubOpinions();
+        break;
+    case TVSHOW_DUMMY:
+        DoTVShowDummiedOut();
+        break;
+    case TVSHOW_MASS_OUTBREAK:
+        DoTVShowPokemonNewsMassOutbreak();
+        break;
+    case TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE:
+        DoTVShowBravoTrainerPokemonProfile();
+        break;
+    case TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE:
+        DoTVShowBravoTrainerBattleTower();
+        break;
+    case TVSHOW_POKEMON_TODAY_CAUGHT:
+        DoTVShowPokemonTodaySuccessfulCapture();
+        break;
+    case TVSHOW_SMART_SHOPPER:
+        DoTVShowTodaysSmartShopper();
+        break;
+    case TVSHOW_NAME_RATER_SHOW:
+        DoTVShowTheNameRaterShow();
+        break;
+    case TVSHOW_CONTEST_LIVE_UPDATES:
+        DoTVShowPokemonContestLiveUpdates();
+        break;
+    case TVSHOW_BATTLE_UPDATE:
+        DoTVShowPokemonBattleUpdate();
+        break;
+    case TVSHOW_3_CHEERS_FOR_POKEBLOCKS:
+        DoTVShow3CheersForPokeblocks();
+        break;
+    case TVSHOW_POKEMON_TODAY_FAILED:
+        DoTVShowPokemonTodayFailedCapture();
+        break;
+    case TVSHOW_FISHING_ADVICE:
+        DoTVShowPokemonAngler();
+        break;
+    case TVSHOW_WORLD_OF_MASTERS:
+        DoTVShowTheWorldOfMasters();
+        break;
+    case TVSHOW_TODAYS_RIVAL_TRAINER:
+        DoTVShowTodaysRivalTrainer();
+        break;
+    case TVSHOW_TREND_WATCHER:
+        DoTVShowDewfordTrendWatcherNetwork();
+        break;
+    case TVSHOW_TREASURE_INVESTIGATORS:
+        DoTVShowHoennTreasureInvestigators();
+        break;
+    case TVSHOW_FIND_THAT_GAMER:
+        DoTVShowFindThatGamer();
+        break;
+    case TVSHOW_BREAKING_NEWS:
+        DoTVShowBreakingNewsTV();
+        break;
+    case TVSHOW_SECRET_BASE_VISIT:
+        DoTVShowSecretBaseVisit();
+        break;
+    case TVSHOW_LOTTO_WINNER:
+        DoTVShowPokemonLotteryWinnerFlashReport();
+        break;
+    case TVSHOW_BATTLE_SEMINAR:
+        DoTVShowThePokemonBattleSeminar();
+        break;
+    case TVSHOW_FAN_CLUB_SPECIAL:
+        DoTVShowTrainerFanClubSpecial();
+        break;
+    case TVSHOW_TRAINER_FAN_CLUB:
+        DoTVShowTrainerFanClub();
+        break;
+    case TVSHOW_CUTIES:
+        DoTVShowSpotTheCuties();
+        break;
+    case TVSHOW_FRONTIER:
+        DoTVShowPokemonNewsBattleFrontier();
+        break;
+    case TVSHOW_NUMBER_ONE:
+        DoTVShowWhatsNo1InHoennToday();
+        break;
+    case TVSHOW_SECRET_BASE_SECRETS:
+        DoTVShowSecretBaseSecrets();
+        break;
+    case TVSHOW_SAFARI_FAN_CLUB:
+        DoTVShowSafariFanClub();
+        break;
+    case TVSHOW_LILYCOVE_CONTEST_LADY:
+        DoTVShowLilycoveContestLady();
+        break;
+    default:
+        errorf("Trying to start unknown tv show %d", gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004].common.kind);
+        TVShowDone();
+        break;
     }
 }
 
@@ -4373,6 +4405,7 @@ static void DoTVShowTheNameRaterShow(void)
     case 12:
         state = 18;
         sTVShowState = 18;
+        [[fallthrough]];
     case 18:
         TVShowConvertInternationalString(gStringVar1, show->nameRaterShow.pokemonName, show->nameRaterShow.pokemonNameLanguage);
         TVShowDone();
@@ -5239,7 +5272,17 @@ static void DoTVShowTodaysRivalTrainer(void)
             sTVShowState = 8;
             break;
         case MAPSEC_DYNAMIC:
-            sTVShowState = 9;
+            switch (show->rivalTrainer.mapLayoutId)
+            {
+            case LAYOUT_SS_TIDAL_CORRIDOR:
+            case LAYOUT_SS_TIDAL_LOWER_DECK:
+            case LAYOUT_SS_TIDAL_ROOMS:
+                sTVShowState = 10;
+                break;
+            default:
+                sTVShowState = 9;
+                break;
+            }
             break;
         }
         break;
@@ -5388,7 +5431,24 @@ static void DoTVShowHoennTreasureInvestigators(void)
     {
     case 0:
         StringCopy(gStringVar1, GetItemName(show->treasureInvestigators.item));
-        sTVShowState = 1;
+        if (show->treasureInvestigators.location == MAPSEC_DYNAMIC)
+        {
+            switch (show->treasureInvestigators.mapLayoutId)
+            {
+            case LAYOUT_SS_TIDAL_CORRIDOR:
+            case LAYOUT_SS_TIDAL_LOWER_DECK:
+            case LAYOUT_SS_TIDAL_ROOMS:
+                sTVShowState = 2;
+                break;
+            default:
+                sTVShowState = 1;
+                break;
+            }
+        }
+        else
+        {
+            sTVShowState = 1;
+        }
         break;
     case 1:
         StringCopy(gStringVar1, GetItemName(show->treasureInvestigators.item));
@@ -6464,6 +6524,7 @@ static void DoTVShowLilycoveContestLady(void)
     case CONTESTLADYLIVE_STATE_WON:
     case CONTESTLADYLIVE_STATE_LOST:
         TVShowConvertInternationalString(gStringVar3, show->contestLady.playerName, show->contestLady.language);
+        [[fallthrough]];
     case CONTESTLADYLIVE_STATE_LOST_BADLY:
         TVShowConvertInternationalString(gStringVar2, show->contestLady.nickname, show->contestLady.pokemonNameLanguage);
         TVShowDone();

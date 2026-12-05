@@ -1,14 +1,10 @@
 ProfBirch_EventScript_UpdateLocation::
 	goto_if_eq VAR_PETALBURG_GYM_STATE, 0, Common_EventScript_NopReturn
 	goto_if_set FLAG_SYS_GAME_CLEAR, ProfBirch_EventScript_MoveToLab
-	call_if_eq VAR_BIRCH_STATE, 0, ProfBirch_EventScript_MoveToLab
-	call_if_eq VAR_BIRCH_STATE, 1, ProfBirch_EventScript_MoveToLab
-	call_if_eq VAR_BIRCH_STATE, 2, ProfBirch_EventScript_MoveToRoute101
-	call_if_eq VAR_BIRCH_STATE, 3, ProfBirch_EventScript_MoveToRoute101
-	call_if_eq VAR_BIRCH_STATE, 4, ProfBirch_EventScript_MoveToRoute103
-	call_if_eq VAR_BIRCH_STATE, 5, ProfBirch_EventScript_MoveToRoute103
-	call_if_eq VAR_BIRCH_STATE, 6, ProfBirch_EventScript_MoveToLab
-	call_if_eq VAR_BIRCH_STATE, 7, ProfBirch_EventScript_MoveToLab
+	call_if_between VAR_BIRCH_STATE, 0, 1, ProfBirch_EventScript_MoveToLab
+	call_if_between VAR_BIRCH_STATE, 2, 3, ProfBirch_EventScript_MoveToRoute101
+	call_if_between VAR_BIRCH_STATE, 4, 5, ProfBirch_EventScript_MoveToRoute103
+	call_if_between VAR_BIRCH_STATE, 6, 7,ProfBirch_EventScript_MoveToLab
 	return
 
 ProfBirch_EventScript_MoveToLab::
@@ -36,7 +32,7 @@ ProfBirch_EventScript_RatePokedexOrRegister::
 	lock
 	faceplayer
 	goto_if_unset FLAG_HAS_MATCH_CALL, ProfBirch_EventScript_AskRatePokedex
-@ Patina: Match Call registration disabled.
+	goto_if_unset FLAG_ENABLE_PROF_BIRCH_MATCH_CALL, EventScript_RegisterProfBirch
 
 ProfBirch_EventScript_AskRatePokedex::
 	msgbox gBirchDexRatingText_AreYouCurious, MSGBOX_YESNO
