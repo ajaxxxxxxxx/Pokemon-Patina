@@ -21,3 +21,4 @@ Build request: retry after fixing all 25 trainer pool tag placements (51d8f7f).
 Build request: retry after INFO_ACID_RAIN implementation and vanilla sprite integrity audit (429270e).
 Build after animation placeholder and Patina region integration (c2a531e).
 Build after correcting Toxic Beaker item popup reference (e6a6f1e).
+Build with Patina map generation enabled alongside Hoenn (22dd03c).
