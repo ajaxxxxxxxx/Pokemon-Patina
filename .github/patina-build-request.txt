@@ -18,3 +18,4 @@ Build request: retry after status immunity fallthrough annotation (b5de29c).
 Build request: retry after restoring Toxic Beaker graphics declarations (750e6b4).
 Build request: fresh stability demo compilation (2026-12-05, 08:09 CST).
 Build request: retry after fixing all 25 trainer pool tag placements (51d8f7f).
+Build request: retry after INFO_ACID_RAIN implementation and vanilla sprite integrity audit (429270e).
