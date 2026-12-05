@@ -1,5 +1,5 @@
-#include "random.h"
 #include "global.h"
+#include "random.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
 #include "battle_setup.h"
