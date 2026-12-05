@@ -57,7 +57,8 @@
     F(CAUSTIC_BEAM) \
     F(CHEMICAL_BARRAGE) \
     F(CHEMICAL_CONTAMINATION) \
-    F(ACID_RAIN)
+    F(ACID_RAIN) \
+    F(HEAT_WAVE)
 
 #define FOREACH_HM(F) \
     F(CUT) \

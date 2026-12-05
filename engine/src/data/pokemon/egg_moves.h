@@ -3789,6 +3789,25 @@ static const u16 sShellosEggMoveLearnset[] = {
     MOVE_ACID_ARMOR,
     MOVE_UNAVAILABLE,
 };
+
+static const u16 sShellosPatinaEggMoveLearnset[] = {
+    MOVE_COUNTER,
+    MOVE_MIRROR_COAT,
+    MOVE_STOCKPILE,
+    MOVE_SWALLOW,
+    MOVE_SPIT_UP,
+    MOVE_YAWN,
+    MOVE_MEMENTO,
+    MOVE_CURSE,
+    MOVE_AMNESIA,
+    MOVE_FISSURE,
+    MOVE_TRUMP_CARD,
+    MOVE_SLUDGE,
+    MOVE_CLEAR_SMOG,
+    MOVE_MIST,
+    MOVE_ACID_ARMOR,
+    MOVE_UNAVAILABLE,
+};
 #endif //P_FAMILY_SHELLOS
 
 #if P_FAMILY_DRIFLOON
@@ -4026,6 +4045,21 @@ static const u16 sFinneonEggMoveLearnset[] = {
     MOVE_BRINE,
     MOVE_AURORA_BEAM,
     MOVE_SIGNAL_BEAM,
+    MOVE_CONFUSE_RAY,
+    MOVE_UNAVAILABLE,
+};
+
+static const u16 sFinneonPatinaEggMoveLearnset[] = {
+    MOVE_SWEET_KISS,
+    MOVE_CHARM,
+    MOVE_FLAIL,
+    MOVE_AQUA_TAIL,
+    MOVE_SPLASH,
+    MOVE_PSYBEAM,
+    MOVE_TICKLE,
+    MOVE_AGILITY,
+    MOVE_BRINE,
+    MOVE_AURORA_BEAM,
     MOVE_CONFUSE_RAY,
     MOVE_UNAVAILABLE,
 };

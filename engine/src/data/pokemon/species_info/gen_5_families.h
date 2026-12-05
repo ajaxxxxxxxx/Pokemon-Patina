@@ -14148,8 +14148,8 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             gOverworldPalette_Purrloin,
             gShinyOverworldPalette_Purrloin
         )
-        .levelUpLearnset = sPurrloinLevelUpLearnset,
-        .teachableLearnset = sPurrloinTeachableLearnset,
+        .levelUpLearnset = sPurrloinPatinaLevelUpLearnset,
+        .teachableLearnset = sPurrloinPatinaTeachableLearnset,
         .eggMoveLearnset = sPurrloinEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_LIEPARD_PATINA}),
         .formSpeciesIdTable = sPatinaPURRLOINForms,
@@ -14219,8 +14219,8 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             gOverworldPalette_Liepard,
             gShinyOverworldPalette_Liepard
         )
-        .levelUpLearnset = sLiepardLevelUpLearnset,
-        .teachableLearnset = sLiepardTeachableLearnset,
+        .levelUpLearnset = sLiepardPatinaLevelUpLearnset,
+        .teachableLearnset = sLiepardPatinaTeachableLearnset,
         .formSpeciesIdTable = sPatinaLIEPARDForms,
         .isPatinianForm = TRUE,
     },
@@ -14286,8 +14286,8 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             gOverworldPalette_Heatmor,
             gShinyOverworldPalette_Heatmor
         )
-        .levelUpLearnset = sHeatmorLevelUpLearnset,
-        .teachableLearnset = sHeatmorTeachableLearnset,
+        .levelUpLearnset = sHeatmorPatinaLevelUpLearnset,
+        .teachableLearnset = sHeatmorPatinaTeachableLearnset,
         .eggMoveLearnset = sHeatmorEggMoveLearnset,
         .formSpeciesIdTable = sPatinaHEATMORForms,
         .isPatinianForm = TRUE,

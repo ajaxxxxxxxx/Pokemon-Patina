@@ -7981,9 +7981,9 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
             gOverworldPalette_ShellosWestSea,
             gShinyOverworldPalette_ShellosWestSea
         )
-        .levelUpLearnset = sShellosLevelUpLearnset,
-        .teachableLearnset = sShellosTeachableLearnset,
-        .eggMoveLearnset = sShellosEggMoveLearnset,
+        .levelUpLearnset = sShellosPatinaLevelUpLearnset,
+        .teachableLearnset = sShellosPatinaTeachableLearnset,
+        .eggMoveLearnset = sShellosPatinaEggMoveLearnset,
         .formSpeciesIdTable = sShellosFormSpeciesIdTable,
         .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_GASTRODON_PATINA}),
         .isPatinianForm = TRUE,
@@ -8048,8 +8048,8 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
             gOverworldPalette_GastrodonWestSea,
             gShinyOverworldPalette_GastrodonWestSea
         )
-        .levelUpLearnset = sGastrodonLevelUpLearnset,
-        .teachableLearnset = sGastrodonTeachableLearnset,
+        .levelUpLearnset = sGastrodonPatinaLevelUpLearnset,
+        .teachableLearnset = sGastrodonPatinaTeachableLearnset,
         .formSpeciesIdTable = sGastrodonFormSpeciesIdTable,
         .isPatinianForm = TRUE,
     },
@@ -8128,8 +8128,8 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
             gOverworldPalette_Carnivine,
             gShinyOverworldPalette_Carnivine
         )
-        .levelUpLearnset = sCarnivineLevelUpLearnset,
-        .teachableLearnset = sCarnivineTeachableLearnset,
+        .levelUpLearnset = sCarnivinePatinaLevelUpLearnset,
+        .teachableLearnset = sCarnivinePatinaTeachableLearnset,
         .eggMoveLearnset = sCarnivineEggMoveLearnset,
         .formSpeciesIdTable = sPatinaCARNIVINEForms,
         .isPatinianForm = TRUE,
@@ -8216,9 +8216,9 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sFinneonLevelUpLearnset,
-        .teachableLearnset = sFinneonTeachableLearnset,
-        .eggMoveLearnset = sFinneonEggMoveLearnset,
+        .levelUpLearnset = sFinneonPatinaLevelUpLearnset,
+        .teachableLearnset = sFinneonPatinaTeachableLearnset,
+        .eggMoveLearnset = sFinneonPatinaEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 31, SPECIES_LUMINEON_PATINA}),
         .formSpeciesIdTable = sPatinaFINNEONForms,
         .isPatinianForm = TRUE,
@@ -8241,7 +8241,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_ERRATIC,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_2),
-        .abilities = { ABILITY_STORM_DRAIN, ABILITY_LIGHTNING_ROD, ABILITY_BURNING_BRIGHTLY },
+        .abilities = { ABILITY_LIGHTNING_ROD, ABILITY_STORM_DRAIN, ABILITY_BURNING_BRIGHTLY },
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Lumineon"),
         .cryId = CRY_LUMINEON,
@@ -8302,8 +8302,8 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sLumineonLevelUpLearnset,
-        .teachableLearnset = sLumineonTeachableLearnset,
+        .levelUpLearnset = sLumineonPatinaLevelUpLearnset,
+        .teachableLearnset = sLumineonPatinaTeachableLearnset,
         .formSpeciesIdTable = sPatinaLUMINEONForms,
         .isPatinianForm = TRUE,
     },
