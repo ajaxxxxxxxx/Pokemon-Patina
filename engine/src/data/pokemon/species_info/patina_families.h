@@ -873,9 +873,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_THUNDER_SHOCK, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sVoltacidLevelUpLearnset,
+        .teachableLearnset = sVoltacidTeachableLearnset,
+        .eggMoveLearnset = sVoltacidEggMoveLearnset,
     },
 
     [SPECIES_PLUMBOLT] =
@@ -947,9 +947,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_THUNDER_SHOCK, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sPlumboltLevelUpLearnset,
+        .teachableLearnset = sPlumboltTeachableLearnset,
+        .eggMoveLearnset = sVoltacidEggMoveLearnset,
     },
 
     [SPECIES_ACCUMULACID] =
@@ -1021,9 +1021,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_THUNDER_SHOCK, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sAccumulacidLevelUpLearnset,
+        .teachableLearnset = sAccumulacidTeachableLearnset,
+        .eggMoveLearnset = sVoltacidEggMoveLearnset,
     },
 
     [SPECIES_DRUMUCK] =
@@ -1095,9 +1095,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_METAL_CLAW, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sDrumuckLevelUpLearnset,
+        .teachableLearnset = sDrumuckTeachableLearnset,
+        .eggMoveLearnset = sDrumuckEggMoveLearnset,
     },
 
     [SPECIES_BARROTTEN] =
@@ -1169,9 +1169,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_METAL_CLAW, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sBarrottenLevelUpLearnset,
+        .teachableLearnset = sBarrottenTeachableLearnset,
+        .eggMoveLearnset = sDrumuckEggMoveLearnset,
     },
 
     [SPECIES_VATOXIC] =
@@ -1243,9 +1243,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_METAL_CLAW, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sVatoxicLevelUpLearnset,
+        .teachableLearnset = sVatoxicTeachableLearnset,
+        .eggMoveLearnset = sDrumuckEggMoveLearnset,
     },
 
     [SPECIES_INCHID] =
@@ -1317,9 +1317,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_STRING_SHOT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sInchidLevelUpLearnset,
+        .teachableLearnset = sInchidTeachableLearnset,
+        .eggMoveLearnset = sInchidEggMoveLearnset,
     },
 
     [SPECIES_ACIDCOIL] =
@@ -1390,9 +1390,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_DRAGON_BREATH, 1 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = sAcidcoilLevelUpLearnset,
         .teachableLearnset = sAcidcoilTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .eggMoveLearnset = sInchidEggMoveLearnset,
     },
 
     [SPECIES_CORROSAUR] =
@@ -1464,9 +1464,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CAUSTIC_SPIT, 1 }, { MOVE_DRAGON_BREATH, 1 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = sCorrosaurLevelUpLearnset,
         .teachableLearnset = sCorrosaurTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .eggMoveLearnset = sInchidEggMoveLearnset,
     },
 
     [SPECIES_HELIOSNORE] =
@@ -1685,9 +1685,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_STRUGGLE_BUG, 1 }, { MOVE_FAIRY_WIND, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sCharmiteLevelUpLearnset,
+        .teachableLearnset = sCharmiteTeachableLearnset,
+        .eggMoveLearnset = sCharmiteEggMoveLearnset,
     },
 
     [SPECIES_CHARMOTH] =
@@ -1758,9 +1758,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_STRUGGLE_BUG, 1 }, { MOVE_FAIRY_WIND, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sCharmothLevelUpLearnset,
+        .teachableLearnset = sCharmothTeachableLearnset,
+        .eggMoveLearnset = sCharmiteEggMoveLearnset,
     },
 
     [SPECIES_VIALIT] =
@@ -1769,8 +1769,8 @@
         .baseAttack = 25,
         .baseDefense = 45,
         .baseSpAttack = 65,
-        .baseSpDefense = 65,
-        .baseSpeed = 45,
+        .baseSpDefense = 45,
+        .baseSpeed = 55,
         .types = MON_TYPES(TYPE_GHOST, TYPE_ACID),
         .catchRate = 190,
         .expYield = 65,
@@ -1831,9 +1831,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ASTONISH, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sVialitLevelUpLearnset,
+        .teachableLearnset = sVialitTeachableLearnset,
+        .eggMoveLearnset = sVialitEggMoveLearnset,
     },
 
     [SPECIES_FLASKOR] =
@@ -1842,8 +1842,8 @@
         .baseAttack = 35,
         .baseDefense = 65,
         .baseSpAttack = 90,
-        .baseSpDefense = 90,
-        .baseSpeed = 65,
+        .baseSpDefense = 65,
+        .baseSpeed = 75,
         .types = MON_TYPES(TYPE_GHOST, TYPE_ACID),
         .catchRate = 190,
         .expYield = 65,
@@ -1905,9 +1905,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ASTONISH, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sFlaskorLevelUpLearnset,
+        .teachableLearnset = sFlaskorTeachableLearnset,
+        .eggMoveLearnset = sVialitEggMoveLearnset,
     },
 
     [SPECIES_RETORTOX] =
@@ -1916,8 +1916,8 @@
         .baseAttack = 45,
         .baseDefense = 85,
         .baseSpAttack = 125,
-        .baseSpDefense = 115,
-        .baseSpeed = 75,
+        .baseSpDefense = 85,
+        .baseSpeed = 85,
         .types = MON_TYPES(TYPE_GHOST, TYPE_ACID),
         .catchRate = 190,
         .expYield = 65,
@@ -1979,9 +1979,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ASTONISH, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sRetortoxLevelUpLearnset,
+        .teachableLearnset = sRetortoxTeachableLearnset,
+        .eggMoveLearnset = sVialitEggMoveLearnset,
     },
 
     [SPECIES_CUCORROSIVE] =
@@ -2052,9 +2052,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_WATER_GUN, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sCucorrosiveLevelUpLearnset,
+        .teachableLearnset = sCucorrosiveTeachableLearnset,
+        .eggMoveLearnset = sCucorrosiveEggMoveLearnset,
     },
 
     [SPECIES_PICKLEVAT] =
@@ -2126,9 +2126,9 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_WATER_GUN, 1 }, { MOVE_CAUSTIC_SPIT, 1 }, { LEVEL_UP_MOVE_END, 0 } },
-        .teachableLearnset = sNoneTeachableLearnset,
-        .eggMoveLearnset = sNoneEggMoveLearnset,
+        .levelUpLearnset = sPicklevatLevelUpLearnset,
+        .teachableLearnset = sPicklevatTeachableLearnset,
+        .eggMoveLearnset = sCucorrosiveEggMoveLearnset,
     },
 
     [SPECIES_SOLARCENY] =

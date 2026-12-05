@@ -255,6 +255,13 @@ def main():
             own = set(all_learnables.get(species, []))
             all_learnables[species] = sorted((base | own | additions) - exclusions)
 
+    # Apply explicit original-species exclusions after universal compatibility is added.
+    original_exclusions_path = SOURCE_LEARNSETS_JSON.with_name("patina_teachable_exclusions.json")
+    with open(original_exclusions_path, "r") as exclusions_fp:
+        for species, moves in json.load(exclusions_fp).items():
+            rule = regional_rules.setdefault(species, {})
+            rule["remove"] = sorted(set(rule.get("remove", [])) | set(moves))
+
     with open(SOURCE_TEACHING_TYPES_JSON, "r") as source_fp:
         repo_teaching_types = json.load(source_fp)
 

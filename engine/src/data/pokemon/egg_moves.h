@@ -6536,3 +6536,58 @@ static const u16 sWispyEggMoveLearnset[] = {
     MOVE_DISABLE,
     MOVE_UNAVAILABLE,
 };
+
+static const u16 sVoltacidEggMoveLearnset[] = {
+    MOVE_PARABOLIC_CHARGE,
+    MOVE_ZAP_CANNON,
+    MOVE_WIDE_GUARD,
+    MOVE_MAGNETIC_FLUX,
+    MOVE_ACID_ARMOR,
+    MOVE_UNAVAILABLE,
+};
+
+static const u16 sDrumuckEggMoveLearnset[] = {
+    MOVE_COUNTER,
+    MOVE_WIDE_GUARD,
+    MOVE_CLEAR_SMOG,
+    MOVE_SWALLOW,
+    MOVE_SPIT_UP,
+    MOVE_UNAVAILABLE,
+};
+
+static const u16 sCharmiteEggMoveLearnset[] = {
+    MOVE_RAGE_POWDER,
+    MOVE_AROMATHERAPY,
+    MOVE_MORNING_SUN,
+    MOVE_BATON_PASS,
+    MOVE_DISABLE,
+    MOVE_POWDER,
+    MOVE_UNAVAILABLE,
+};
+
+static const u16 sVialitEggMoveLearnset[] = {
+    MOVE_MEMENTO,
+    MOVE_PERISH_SONG,
+    MOVE_IMPRISON,
+    MOVE_ACID_ARMOR,
+    MOVE_STORED_POWER,
+    MOVE_UNAVAILABLE,
+};
+
+static const u16 sCucorrosiveEggMoveLearnset[] = {
+    MOVE_BELCH,
+    MOVE_CLEAR_SMOG,
+    MOVE_WRING_OUT,
+    MOVE_SOAK,
+    MOVE_WHIRLPOOL,
+    MOVE_UNAVAILABLE,
+};
+
+static const u16 sInchidEggMoveLearnset[] = {
+    MOVE_DRAGON_RUSH,
+    MOVE_GLARE,
+    MOVE_COUNTER,
+    MOVE_ANCIENT_POWER,
+    MOVE_FIRE_FANG,
+    MOVE_UNAVAILABLE,
+};
