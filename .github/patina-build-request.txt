@@ -14,3 +14,4 @@ Build request: stability demo with corrected branch trigger and regional palette
 Build request: retry stability demo after Corroded AI HP API fix (e11dd18).
 Build request: retry after AI utility declaration and freeze alias correction (731a1ae).
 Build request: retry after end-turn RNG header ordering fix (d4c2a61).
+Build request: retry after status immunity fallthrough annotation (b5de29c).
