@@ -24,3 +24,4 @@ Build after correcting Toxic Beaker item popup reference (e6a6f1e).
 Build with Patina map generation enabled alongside Hoenn (22dd03c).
 Build with Patina demo map event scripts included (4e7f616).
 Build with Hoenn runtime fallback and expanded debugging artifacts (fbc6b82).
+Build with DWARF 4 diagnostic information (ac01e9a).
