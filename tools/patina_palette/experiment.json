@@ -1,57 +1,257 @@
 {
   "characters": [
     {
-      "id": "tentacruel",
-      "mode": "ACCENT",
-      "source_hues": [
-        "RED"
-      ],
-      "forms": [
+      "id": "ekans",
+      "groups": [
         {
-          "id": "regional",
-          "source": "tentacruel"
-        }
-      ]
-    },
-    {
-      "id": "gastrodon",
-      "mode": "AUTO",
-      "source_hues": [
-        "BLUE",
-        "CYAN"
-      ],
-      "forms": [
-        {
-          "id": "east",
-          "source": "gastrodon/east"
-        }
-      ]
-    },
-    {
-      "id": "houndoom",
-      "mode": "ACCENT",
-      "source_hues": [
-        "RED",
-        "ORANGE"
-      ],
-      "forms": [
-        {
-          "id": "regional",
-          "source": "houndoom"
+          "indices": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "source_indices": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
         },
         {
-          "id": "mega",
-          "source": "houndoom/mega"
+          "indices": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "source_indices": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "gba_groups": [
+        {
+          "indices": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "source_indices": [
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "indices": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "source_indices": [
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "forms": [
+        {
+          "id": "regional",
+          "source": "ekans"
         }
       ]
     },
     {
-      "id": "girafarig",
-      "mode": "INHERIT",
+      "id": "arbok",
+      "groups": [
+        {
+          "indices": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "ramp": [
+            [
+              73,
+              55,
+              21
+            ],
+            [
+              128,
+              96,
+              30
+            ],
+            [
+              177,
+              138,
+              41
+            ],
+            [
+              215,
+              182,
+              78
+            ],
+            [
+              240,
+              215,
+              139
+            ]
+          ]
+        },
+        {
+          "indices": [
+            1,
+            2
+          ],
+          "ramp": [
+            [
+              24,
+              72,
+              56
+            ],
+            [
+              48,
+              168,
+              112
+            ],
+            [
+              144,
+              232,
+              160
+            ]
+          ]
+        },
+        {
+          "indices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            13
+          ],
+          "ramp": [
+            [
+              96,
+              24,
+              80
+            ],
+            [
+              200,
+              64,
+              144
+            ],
+            [
+              248,
+              152,
+              192
+            ]
+          ]
+        }
+      ],
+      "gba_groups": [
+        {
+          "indices": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "ramp": [
+            [
+              73,
+              55,
+              21
+            ],
+            [
+              128,
+              96,
+              30
+            ],
+            [
+              177,
+              138,
+              41
+            ],
+            [
+              215,
+              182,
+              78
+            ],
+            [
+              240,
+              215,
+              139
+            ]
+          ]
+        },
+        {
+          "indices": [
+            1,
+            2,
+            3
+          ],
+          "ramp": [
+            [
+              24,
+              72,
+              56
+            ],
+            [
+              48,
+              168,
+              112
+            ],
+            [
+              144,
+              232,
+              160
+            ]
+          ]
+        },
+        {
+          "indices": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "ramp": [
+            [
+              96,
+              24,
+              80
+            ],
+            [
+              200,
+              64,
+              144
+            ],
+            [
+              248,
+              152,
+              192
+            ]
+          ]
+        }
+      ],
       "forms": [
         {
           "id": "regional",
-          "source": "girafarig"
+          "source": "arbok"
         }
       ]
     }
