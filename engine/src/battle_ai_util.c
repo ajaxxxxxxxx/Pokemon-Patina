@@ -6,6 +6,7 @@
 #include "battle_ai_field_statuses.h"
 #include "battle_ai_util.h"
 #include "battle_ai_main.h"
+#include "battle_move_resolution.h"
 #include "battle_ai_record.h"
 #include "battle_stat_change.h"
 #include "battle_controllers.h"
@@ -1162,7 +1163,6 @@ static bool32 AI_IsMoveEffectInPlus(enum BattlerId battlerAtk, enum BattlerId ba
                 break;
             case MOVE_EFFECT_FREEZE:
             case MOVE_EFFECT_FROSTBITE:
-            case MOVE_EFFECT_FREEZE_OR_FROSTBITE:
                 if (CanBeFrozen(battlerAtk, battlerDef, abilityDef))
                     return TRUE;
                 break;
