@@ -3464,6 +3464,7 @@ static const u16 sStrongWindIndicatorPal[] = INCGFX_U16("graphics/battle_interfa
 static const struct CompressedSpriteSheet sSpriteSheet_WeatherIndicators[] =
 {
     [BATTLE_WEATHER_RAIN - 1]          = {sRainIndicatorGfx,       0x200, TAG_WEATHER_INDICATOR_GFX},
+    [BATTLE_WEATHER_ACID_RAIN - 1]     = {sRainIndicatorGfx,       0x200, TAG_WEATHER_INDICATOR_GFX},
     [BATTLE_WEATHER_RAIN_PRIMAL - 1]   = {sHeavyRainIndicatorGfx,  0x200, TAG_WEATHER_INDICATOR_GFX},
     [BATTLE_WEATHER_RAIN_DOWNPOUR - 1] = {sRainIndicatorGfx,       0x200, TAG_WEATHER_INDICATOR_GFX},
     [BATTLE_WEATHER_SUN - 1]           = {sSunIndicatorGfx,        0x200, TAG_WEATHER_INDICATOR_GFX},
@@ -3478,6 +3479,7 @@ static const struct CompressedSpriteSheet sSpriteSheet_WeatherIndicators[] =
 static const struct SpritePalette sSpritePalette_WeatherIndicators[] =
 {
     [BATTLE_WEATHER_RAIN - 1]          = {sRainIndicatorPal,       TAG_WEATHER_INDICATOR_PAL},
+    [BATTLE_WEATHER_ACID_RAIN - 1]     = {sRainIndicatorPal,       TAG_WEATHER_INDICATOR_PAL},
     [BATTLE_WEATHER_RAIN_PRIMAL - 1]   = {sHeavyRainIndicatorPal,  TAG_WEATHER_INDICATOR_PAL},
     [BATTLE_WEATHER_RAIN_DOWNPOUR - 1] = {sRainIndicatorPal,       TAG_WEATHER_INDICATOR_PAL},
     [BATTLE_WEATHER_SUN - 1]           = {sSunIndicatorPal,        TAG_WEATHER_INDICATOR_PAL},
