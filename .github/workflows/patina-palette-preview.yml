@@ -44,3 +44,16 @@ jobs:
             git commit -m "Import reviewed Patinian battle palettes and party icons"
             git push origin HEAD:PatinaRegionColors
           fi
+      - name: Import approved family recipes
+        if: github.event_name == 'push'
+        run: |
+          git reset --hard HEAD
+          python tools/patina_palette/generate.py --config tools/patina_palette/approved.json --output approved-preview
+          python tools/patina_palette/import_generated.py --config tools/patina_palette/approved.json --preview approved-preview
+          git add engine/graphics/pokemon engine/src/data/graphics/pokemon.h engine/src/data/pokemon/species_info
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git commit -m "Integrate approved Ekans and Bellsprout regional families"
+            git push origin HEAD:PatinaRegionColors
+          fi
