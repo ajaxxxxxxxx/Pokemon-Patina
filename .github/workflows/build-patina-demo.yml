@@ -26,7 +26,7 @@ jobs:
         run: |
           set -o pipefail
           arm-none-eabi-gcc --version
-          make -j2 -O DINFO=1 all 2>&1 | tee build.log
+          make -j2 -O DINFO=1 CFLAGS="-gdwarf-4" all 2>&1 | tee build.log
           test -s pokeemerald.gba
           sha256sum pokeemerald.gba
       - name: Collect crash debugging artifacts
