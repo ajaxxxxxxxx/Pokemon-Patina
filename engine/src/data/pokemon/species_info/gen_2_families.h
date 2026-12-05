@@ -9167,9 +9167,9 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             gOverworldPalette_Shuckle,
             gShinyOverworldPalette_Shuckle
         )
-        .levelUpLearnset = sShuckleLevelUpLearnset,
-        .teachableLearnset = sShuckleTeachableLearnset,
-        .eggMoveLearnset = sShuckleEggMoveLearnset,
+        .levelUpLearnset = sShucklePatinaLevelUpLearnset,
+        .teachableLearnset = sShucklePatinaTeachableLearnset,
+        .eggMoveLearnset = sShucklePatinaEggMoveLearnset,
         .formSpeciesIdTable = sPatinaSHUCKLEForms,
         .isPatinianForm = TRUE,
     },

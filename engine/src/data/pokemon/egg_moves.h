@@ -856,6 +856,22 @@ static const u16 sGrimerEggMoveLearnset[] = {
     MOVE_POWER_UP_PUNCH,
     MOVE_UNAVAILABLE,
 };
+
+static const u16 sGrimerPatinaEggMoveLearnset[] = {
+    MOVE_HAZE,
+    MOVE_MEAN_LOOK,
+    MOVE_LICK,
+    MOVE_IMPRISON,
+    MOVE_CURSE,
+    MOVE_SHADOW_PUNCH,
+    MOVE_STOCKPILE,
+    MOVE_SWALLOW,
+    MOVE_SPIT_UP,
+    MOVE_SCARY_FACE,
+    MOVE_ACID_SPRAY,
+    MOVE_POWER_UP_PUNCH,
+    MOVE_UNAVAILABLE,
+};
 #if P_ALOLAN_FORMS
 static const u16 sGrimerAlolaEggMoveLearnset[] = {
     MOVE_ASSURANCE,
@@ -887,6 +903,20 @@ static const u16 sShellderEggMoveLearnset[] = {
     MOVE_MUD_SHOT,
     MOVE_ROCK_BLAST,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_RING,
+    MOVE_AVALANCHE,
+    MOVE_TWINEEDLE,
+    MOVE_UNAVAILABLE,
+};
+
+static const u16 sShellderPatinaEggMoveLearnset[] = {
+    MOVE_TAKE_DOWN,
+    MOVE_BARRIER,
+    MOVE_RAPID_SPIN,
+    MOVE_SCREECH,
+    MOVE_ICICLE_SPEAR,
+    MOVE_MUD_SHOT,
+    MOVE_ROCK_BLAST,
     MOVE_AQUA_RING,
     MOVE_AVALANCHE,
     MOVE_TWINEEDLE,
@@ -1167,6 +1197,19 @@ static const u16 sHorseaEggMoveLearnset[] = {
     MOVE_RAZOR_WIND,
     MOVE_MUDDY_WATER,
     MOVE_WATER_PULSE,
+    MOVE_CLEAR_SMOG,
+    MOVE_OUTRAGE,
+    MOVE_UNAVAILABLE,
+};
+
+static const u16 sHorseaPatinaEggMoveLearnset[] = {
+    MOVE_FLAIL,
+    MOVE_DISABLE,
+    MOVE_SPLASH,
+    MOVE_DRAGON_RAGE,
+    MOVE_DRAGON_BREATH,
+    MOVE_SIGNAL_BEAM,
+    MOVE_RAZOR_WIND,
     MOVE_CLEAR_SMOG,
     MOVE_OUTRAGE,
     MOVE_UNAVAILABLE,
@@ -2066,6 +2109,18 @@ static const u16 sShuckleEggMoveLearnset[] = {
     MOVE_MUD_SLAP,
     MOVE_ACID,
     MOVE_ROCK_BLAST,
+    MOVE_FINAL_GAMBIT,
+    MOVE_UNAVAILABLE,
+};
+
+static const u16 sShucklePatinaEggMoveLearnset[] = {
+    MOVE_SWEET_SCENT,
+    MOVE_KNOCK_OFF,
+    MOVE_HELPING_HAND,
+    MOVE_ACUPRESSURE,
+    MOVE_SAND_TOMB,
+    MOVE_MUD_SLAP,
+    MOVE_ACID,
     MOVE_FINAL_GAMBIT,
     MOVE_UNAVAILABLE,
 };

@@ -22054,9 +22054,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Grimer,
             gShinyOverworldPalette_Grimer
         )
-        .levelUpLearnset = sGrimerLevelUpLearnset,
-        .teachableLearnset = sGrimerTeachableLearnset,
-        .eggMoveLearnset = sGrimerEggMoveLearnset,
+        .levelUpLearnset = sGrimerPatinaLevelUpLearnset,
+        .teachableLearnset = sGrimerPatinaTeachableLearnset,
+        .eggMoveLearnset = sGrimerPatinaEggMoveLearnset,
         .formSpeciesIdTable = sGrimerFormSpeciesIdTable,
         .evolutions = EVOLUTION({EVO_LEVEL, 38, SPECIES_MUK_PATINA}),
         .isPatinianForm = TRUE,
@@ -22130,8 +22130,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Muk,
             gShinyOverworldPalette_Muk
         )
-        .levelUpLearnset = sMukLevelUpLearnset,
-        .teachableLearnset = sMukTeachableLearnset,
+        .levelUpLearnset = sMukPatinaLevelUpLearnset,
+        .teachableLearnset = sMukPatinaTeachableLearnset,
         .formSpeciesIdTable = sMukFormSpeciesIdTable,
         .isPatinianForm = TRUE,
     },
@@ -22207,9 +22207,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Shellder,
             gShinyOverworldPalette_Shellder
         )
-        .levelUpLearnset = sShellderLevelUpLearnset,
-        .teachableLearnset = sShellderTeachableLearnset,
-        .eggMoveLearnset = sShellderEggMoveLearnset,
+        .levelUpLearnset = sShellderPatinaLevelUpLearnset,
+        .teachableLearnset = sShellderPatinaTeachableLearnset,
+        .eggMoveLearnset = sShellderPatinaEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_ITEM, ITEM_WATER_STONE, SPECIES_CLOYSTER_PATINA}),
         .formSpeciesIdTable = sPatinaSHELLDERForms,
         .isPatinianForm = TRUE,
@@ -22285,8 +22285,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Cloyster,
             gShinyOverworldPalette_Cloyster
         )
-        .levelUpLearnset = sCloysterLevelUpLearnset,
-        .teachableLearnset = sCloysterTeachableLearnset,
+        .levelUpLearnset = sCloysterPatinaLevelUpLearnset,
+        .teachableLearnset = sCloysterPatinaTeachableLearnset,
         .formSpeciesIdTable = sPatinaCLOYSTERForms,
         .isPatinianForm = TRUE,
     },
@@ -22361,9 +22361,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Horsea,
             gShinyOverworldPalette_Horsea
         )
-        .levelUpLearnset = sHorseaLevelUpLearnset,
-        .teachableLearnset = sHorseaTeachableLearnset,
-        .eggMoveLearnset = sHorseaEggMoveLearnset,
+        .levelUpLearnset = sHorseaPatinaLevelUpLearnset,
+        .teachableLearnset = sHorseaPatinaTeachableLearnset,
+        .eggMoveLearnset = sHorseaPatinaEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 32, SPECIES_SEADRA_PATINA}),
         .formSpeciesIdTable = sPatinaHORSEAForms,
         .isPatinianForm = TRUE,
@@ -22440,8 +22440,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Seadra,
             gShinyOverworldPalette_Seadra
         )
-        .levelUpLearnset = sSeadraLevelUpLearnset,
-        .teachableLearnset = sSeadraTeachableLearnset,
+        .levelUpLearnset = sSeadraPatinaLevelUpLearnset,
+        .teachableLearnset = sSeadraPatinaTeachableLearnset,
     #if P_GEN_2_CROSS_EVOS
         .evolutions = EVOLUTION({EVO_TRADE, 0, SPECIES_KINGDRA_PATINA, CONDITIONS({IF_HOLD_ITEM, ITEM_DRAGON_SCALE})},
                                 {EVO_ITEM, ITEM_DRAGON_SCALE, SPECIES_KINGDRA_PATINA}),
@@ -22528,8 +22528,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Kingdra,
             gShinyOverworldPalette_Kingdra
         )
-        .levelUpLearnset = sKingdraLevelUpLearnset,
-        .teachableLearnset = sKingdraTeachableLearnset,
+        .levelUpLearnset = sKingdraPatinaLevelUpLearnset,
+        .teachableLearnset = sKingdraPatinaTeachableLearnset,
         .formSpeciesIdTable = sPatinaKINGDRAForms,
         .isPatinianForm = TRUE,
     },
@@ -22602,8 +22602,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Staryu,
             gShinyOverworldPalette_Staryu
         )
-        .levelUpLearnset = sStaryuLevelUpLearnset,
-        .teachableLearnset = sStaryuTeachableLearnset,
+        .levelUpLearnset = sStaryuPatinaLevelUpLearnset,
+        .teachableLearnset = sStaryuPatinaTeachableLearnset,
         .evolutions = EVOLUTION({EVO_ITEM, ITEM_WATER_STONE, SPECIES_STARMIE_PATINA}),
         .formSpeciesIdTable = sPatinaSTARYUForms,
         .isPatinianForm = TRUE,
@@ -22676,8 +22676,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Starmie,
             gShinyOverworldPalette_Starmie
         )
-        .levelUpLearnset = sStarmieLevelUpLearnset,
-        .teachableLearnset = sStarmieTeachableLearnset,
+        .levelUpLearnset = sStarmiePatinaLevelUpLearnset,
+        .teachableLearnset = sStarmiePatinaTeachableLearnset,
         .formSpeciesIdTable = sStarmieFormSpeciesIdTable,
         .isPatinianForm = TRUE,
     },
