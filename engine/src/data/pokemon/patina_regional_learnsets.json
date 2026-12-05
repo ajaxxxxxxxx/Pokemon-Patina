@@ -117,7 +117,12 @@
     "base": "SANDSHREW",
     "symbol": "SandshrewPatina",
     "base_symbol": "Sandshrew",
-    "remove": [],
+    "remove": [
+      "MOVE_GYRO_BALL",
+      "MOVE_IRON_TAIL",
+      "MOVE_METAL_CLAW",
+      "MOVE_IRON_HEAD"
+    ],
     "add": [
       "MOVE_CAUSTIC_SPIT",
       "MOVE_CAUSTIC_RUSH",
@@ -148,7 +153,12 @@
     "base": "SANDSLASH",
     "symbol": "SandslashPatina",
     "base_symbol": "Sandslash",
-    "remove": [],
+    "remove": [
+      "MOVE_GYRO_BALL",
+      "MOVE_IRON_TAIL",
+      "MOVE_METAL_CLAW",
+      "MOVE_IRON_HEAD"
+    ],
     "add": [
       "MOVE_CAUSTIC_SPIT",
       "MOVE_CAUSTIC_RUSH",

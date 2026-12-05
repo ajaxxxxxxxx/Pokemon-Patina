@@ -21537,7 +21537,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sSandshrewPatinaLevelUpLearnset,
         .teachableLearnset = sSandshrewPatinaTeachableLearnset,
-        .eggMoveLearnset = sSandshrewEggMoveLearnset,
+        .eggMoveLearnset = sSandshrewPatinaEggMoveLearnset,
         .formSpeciesIdTable = sSandshrewFormSpeciesIdTable,
         .evolutions = EVOLUTION({EVO_LEVEL, 22, SPECIES_SANDSLASH_PATINA}),
         .isPatinianForm = TRUE,

@@ -191,6 +191,21 @@ static const u16 sSandshrewEggMoveLearnset[] = {
     MOVE_HONE_CLAWS,
     MOVE_UNAVAILABLE,
 };
+
+static const u16 sSandshrewPatinaEggMoveLearnset[] = {
+    MOVE_FLAIL,
+    MOVE_COUNTER,
+    MOVE_RAPID_SPIN,
+    MOVE_CRUSH_CLAW,
+    MOVE_NIGHT_SLASH,
+    MOVE_MUD_SHOT,
+    MOVE_ENDURE,
+    MOVE_CHIP_AWAY,
+    MOVE_ROCK_CLIMB,
+    MOVE_ROTOTILLER,
+    MOVE_HONE_CLAWS,
+    MOVE_UNAVAILABLE,
+};
 #if P_ALOLAN_FORMS
 static const u16 sSandshrewAlolaEggMoveLearnset[] = {
     MOVE_AMNESIA,
