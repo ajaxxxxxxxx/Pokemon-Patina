@@ -189,5 +189,182 @@
         "MOVE_CHEMICAL_BARRAGE"
       ]
     ]
+  },
+  "BELLSPROUT_PATINA": {
+    "base": "BELLSPROUT",
+    "symbol": "BellsproutPatina",
+    "base_symbol": "Bellsprout",
+    "remove": [
+      "MOVE_SLEEP_POWDER",
+      "MOVE_STUN_SPORE",
+      "MOVE_POISON_POWDER"
+    ],
+    "add": [
+      "MOVE_CORROSIVE_JET",
+      "MOVE_CHEMICAL_CONTAMINATION",
+      "MOVE_ACID_RAIN"
+    ],
+    "level_add": [
+      [
+        7,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        17,
+        "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        25,
+        "MOVE_CAUSTIC_COATING"
+      ]
+    ]
+  },
+  "WEEPINBELL_PATINA": {
+    "base": "WEEPINBELL",
+    "symbol": "WeepinbellPatina",
+    "base_symbol": "Weepinbell",
+    "remove": [
+      "MOVE_SLEEP_POWDER",
+      "MOVE_STUN_SPORE",
+      "MOVE_POISON_POWDER"
+    ],
+    "add": [
+      "MOVE_CORROSIVE_JET",
+      "MOVE_CHEMICAL_BARRAGE",
+      "MOVE_CHEMICAL_CONTAMINATION",
+      "MOVE_ACID_RAIN"
+    ],
+    "level_add": [
+      [
+        7,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        17,
+        "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        29,
+        "MOVE_CAUSTIC_COATING"
+      ],
+      [
+        35,
+        "MOVE_ACID_RAIN"
+      ],
+      [
+        39,
+        "MOVE_CORROSIVE_JET"
+      ]
+    ]
+  },
+  "VICTREEBEL_PATINA": {
+    "base": "VICTREEBEL",
+    "symbol": "VictreebelPatina",
+    "base_symbol": "Victreebel",
+    "remove": [
+      "MOVE_SLEEP_POWDER",
+      "MOVE_STUN_SPORE",
+      "MOVE_POISON_POWDER"
+    ],
+    "add": [
+      "MOVE_CORROSIVE_JET",
+      "MOVE_CHEMICAL_BARRAGE",
+      "MOVE_CAUSTIC_BEAM",
+      "MOVE_CHEMICAL_CONTAMINATION",
+      "MOVE_ACID_RAIN"
+    ],
+    "level_add": [
+      [
+        1,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        1,
+        "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        1,
+        "MOVE_CAUSTIC_COATING"
+      ],
+      [
+        1,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
+        1,
+        "MOVE_CORROSIVE_JET"
+      ],
+      [
+        1,
+        "MOVE_CHEMICAL_BARRAGE"
+      ],
+      [
+        1,
+        "MOVE_ACID_RAIN"
+      ]
+    ]
+  },
+  "TENTACOOL_PATINA": {
+    "base": "TENTACOOL",
+    "symbol": "TentacoolPatina",
+    "base_symbol": "Tentacool",
+    "remove": [],
+    "add": [
+      "MOVE_CORROSIVE_JET",
+      "MOVE_CHEMICAL_CONTAMINATION"
+    ],
+    "level_add": [
+      [
+        4,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        16,
+        "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        24,
+        "MOVE_ACIDIC_MIST"
+      ],
+      [
+        36,
+        "MOVE_CORROSIVE_JET"
+      ]
+    ]
+  },
+  "TENTACRUEL_PATINA": {
+    "base": "TENTACRUEL",
+    "symbol": "TentacruelPatina",
+    "base_symbol": "Tentacruel",
+    "remove": [],
+    "add": [
+      "MOVE_CORROSIVE_JET",
+      "MOVE_CHEMICAL_BARRAGE",
+      "MOVE_CAUSTIC_BEAM",
+      "MOVE_CHEMICAL_CONTAMINATION",
+      "MOVE_ACID_RAIN"
+    ],
+    "level_add": [
+      [
+        1,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        16,
+        "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        24,
+        "MOVE_ACIDIC_MIST"
+      ],
+      [
+        40,
+        "MOVE_CORROSIVE_JET"
+      ],
+      [
+        48,
+        "MOVE_CHEMICAL_BARRAGE"
+      ]
+    ]
   }
 }

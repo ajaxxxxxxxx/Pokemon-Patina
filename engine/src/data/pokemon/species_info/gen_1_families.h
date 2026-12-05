@@ -21677,8 +21677,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Bellsprout,
             gShinyOverworldPalette_Bellsprout
         )
-        .levelUpLearnset = sBellsproutLevelUpLearnset,
-        .teachableLearnset = sBellsproutTeachableLearnset,
+        .levelUpLearnset = sBellsproutPatinaLevelUpLearnset,
+        .teachableLearnset = sBellsproutPatinaTeachableLearnset,
         .eggMoveLearnset = sBellsproutEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 21, SPECIES_WEEPINBELL_PATINA}),
         .formSpeciesIdTable = sPatinaBELLSPROUTForms,
@@ -21753,8 +21753,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Weepinbell,
             gShinyOverworldPalette_Weepinbell
         )
-        .levelUpLearnset = sWeepinbellLevelUpLearnset,
-        .teachableLearnset = sWeepinbellTeachableLearnset,
+        .levelUpLearnset = sWeepinbellPatinaLevelUpLearnset,
+        .teachableLearnset = sWeepinbellPatinaTeachableLearnset,
         .evolutions = EVOLUTION({EVO_ITEM, ITEM_LEAF_STONE, SPECIES_VICTREEBEL_PATINA}),
         .formSpeciesIdTable = sPatinaWEEPINBELLForms,
         .isPatinianForm = TRUE,
@@ -21836,8 +21836,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Victreebel,
             gShinyOverworldPalette_Victreebel
         )
-        .levelUpLearnset = sVictreebelLevelUpLearnset,
-        .teachableLearnset = sVictreebelTeachableLearnset,
+        .levelUpLearnset = sVictreebelPatinaLevelUpLearnset,
+        .teachableLearnset = sVictreebelPatinaTeachableLearnset,
         .formSpeciesIdTable = sVictreebelFormSpeciesIdTable,
         .isPatinianForm = TRUE,
     },
@@ -21908,8 +21908,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Tentacool,
             gShinyOverworldPalette_Tentacool
         )
-        .levelUpLearnset = sTentacoolLevelUpLearnset,
-        .teachableLearnset = sTentacoolTeachableLearnset,
+        .levelUpLearnset = sTentacoolPatinaLevelUpLearnset,
+        .teachableLearnset = sTentacoolPatinaTeachableLearnset,
         .eggMoveLearnset = sTentacoolEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_TENTACRUEL_PATINA}),
         .formSpeciesIdTable = sPatinaTENTACOOLForms,
@@ -21982,8 +21982,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Tentacruel,
             gShinyOverworldPalette_Tentacruel
         )
-        .levelUpLearnset = sTentacruelLevelUpLearnset,
-        .teachableLearnset = sTentacruelTeachableLearnset,
+        .levelUpLearnset = sTentacruelPatinaLevelUpLearnset,
+        .teachableLearnset = sTentacruelPatinaTeachableLearnset,
         .formSpeciesIdTable = sPatinaTENTACRUELForms,
         .isPatinianForm = TRUE,
     },
