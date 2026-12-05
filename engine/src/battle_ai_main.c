@@ -4671,7 +4671,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
          && !DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
          && !PartnerMoveEffectIsStatusSameTarget(GetPartnerBattler(battlerAtk), battlerDef, aiData->partnerMove)
          && aiData->holdEffects[battlerDef] != HOLD_EFFECT_CURE_STATUS
-         && aiData->hpPercents[battlerDef] > 20)
+         && GetHealthPercentage(battlerDef) > 20)
         {
             if (aiData->abilities[battlerDef] == ABILITY_CONTRARY)
             {
@@ -4683,7 +4683,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             else if (!IsBattlerAlly(battlerAtk, battlerDef) && !CanAIFaintTarget(battlerAtk, battlerDef, 0))
             {
                 // Corrosion needs time to accumulate: favor healthy, durable opponents.
-                if (aiData->hpPercents[battlerDef] >= 60
+                if (GetHealthPercentage(battlerDef) >= 60
                  && (HasMoveWithEffect(battlerDef, EFFECT_REST)
                   || HasMoveWithEffect(battlerDef, EFFECT_WISH)
                   || GetSpeciesBaseDefense(gBattleMons[battlerDef].species) + GetSpeciesBaseSpDefense(gBattleMons[battlerDef].species) >= 200))
