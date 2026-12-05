@@ -3103,7 +3103,7 @@ BattleScript_MoveEffectBurn::
 	goto BattleScript_UpdateEffectStatusIconRet
 
 BattleScript_ToxicBeakerActivates::
-	call BattleScript_ItemPopUp_Scripting
+	call BattleScript_ItemPopUpScripting
 BattleScript_MoveEffectCorroded::
 	statusanimation BS_EFFECT_BATTLER, STATUS1_POISON
 	printstring STRINGID_CORRODED_INFLICTED
