@@ -836,18 +836,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Ekans[] = INCGFX_U32("graphics/pokemon/ekans/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Ekans[] = INCGFX_U16("graphics/pokemon/ekans/normal.pal", ".gbapal");
+    const u16 gMonPalette_EkansPatina[] = INCGFX_U16("graphics/pokemon/ekans/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Ekans[] = INCGFX_U32("graphics/pokemon/ekans/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Ekans[] = INCGFX_U16("graphics/pokemon/ekans/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_EkansPatina[] = INCGFX_U16("graphics/pokemon/ekans/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Ekans[] = INCGFX_U32("graphics/pokemon/ekans/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Ekans[] = INCGFX_U16("graphics/pokemon/ekans/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_EkansPatina[] = INCGFX_U16("graphics/pokemon/ekans/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Ekans[] = INCGFX_U32("graphics/pokemon/ekans/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Ekans[] = INCGFX_U16("graphics/pokemon/ekans/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_EkansPatina[] = INCGFX_U16("graphics/pokemon/ekans/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Ekans[] = INCGFX_U8("graphics/pokemon/ekans/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_EkansPatina[] = INCGFX_U8("graphics/pokemon/ekans/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Ekans[] = INCGFX_U8("graphics/pokemon/ekans/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_EkansPatina[] = INCGFX_U8("graphics/pokemon/ekans/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Ekans[] = INCGFX_U8("graphics/pokemon/ekans/footprint.png", ".1bpp");
@@ -863,18 +869,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Arbok[] = INCGFX_U32("graphics/pokemon/arbok/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Arbok[] = INCGFX_U16("graphics/pokemon/arbok/normal.pal", ".gbapal");
+    const u16 gMonPalette_ArbokPatina[] = INCGFX_U16("graphics/pokemon/arbok/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Arbok[] = INCGFX_U32("graphics/pokemon/arbok/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Arbok[] = INCGFX_U16("graphics/pokemon/arbok/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_ArbokPatina[] = INCGFX_U16("graphics/pokemon/arbok/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Arbok[] = INCGFX_U32("graphics/pokemon/arbok/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Arbok[] = INCGFX_U16("graphics/pokemon/arbok/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_ArbokPatina[] = INCGFX_U16("graphics/pokemon/arbok/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Arbok[] = INCGFX_U32("graphics/pokemon/arbok/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Arbok[] = INCGFX_U16("graphics/pokemon/arbok/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_ArbokPatina[] = INCGFX_U16("graphics/pokemon/arbok/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Arbok[] = INCGFX_U8("graphics/pokemon/arbok/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_ArbokPatina[] = INCGFX_U8("graphics/pokemon/arbok/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Arbok[] = INCGFX_U8("graphics/pokemon/arbok/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_ArbokPatina[] = INCGFX_U8("graphics/pokemon/arbok/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Arbok[] = INCGFX_U8("graphics/pokemon/arbok/footprint.png", ".1bpp");
@@ -2845,18 +2857,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Bellsprout[] = INCGFX_U32("graphics/pokemon/bellsprout/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Bellsprout[] = INCGFX_U16("graphics/pokemon/bellsprout/normal.pal", ".gbapal");
+    const u16 gMonPalette_BellsproutPatina[] = INCGFX_U16("graphics/pokemon/bellsprout/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Bellsprout[] = INCGFX_U32("graphics/pokemon/bellsprout/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Bellsprout[] = INCGFX_U16("graphics/pokemon/bellsprout/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_BellsproutPatina[] = INCGFX_U16("graphics/pokemon/bellsprout/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Bellsprout[] = INCGFX_U32("graphics/pokemon/bellsprout/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Bellsprout[] = INCGFX_U16("graphics/pokemon/bellsprout/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_BellsproutPatina[] = INCGFX_U16("graphics/pokemon/bellsprout/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Bellsprout[] = INCGFX_U32("graphics/pokemon/bellsprout/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Bellsprout[] = INCGFX_U16("graphics/pokemon/bellsprout/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_BellsproutPatina[] = INCGFX_U16("graphics/pokemon/bellsprout/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Bellsprout[] = INCGFX_U8("graphics/pokemon/bellsprout/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_BellsproutPatina[] = INCGFX_U8("graphics/pokemon/bellsprout/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Bellsprout[] = INCGFX_U8("graphics/pokemon/bellsprout/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_BellsproutPatina[] = INCGFX_U8("graphics/pokemon/bellsprout/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Bellsprout[] = INCGFX_U8("graphics/pokemon/bellsprout/footprint.png", ".1bpp");
@@ -2872,18 +2890,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Weepinbell[] = INCGFX_U32("graphics/pokemon/weepinbell/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Weepinbell[] = INCGFX_U16("graphics/pokemon/weepinbell/normal.pal", ".gbapal");
+    const u16 gMonPalette_WeepinbellPatina[] = INCGFX_U16("graphics/pokemon/weepinbell/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Weepinbell[] = INCGFX_U32("graphics/pokemon/weepinbell/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Weepinbell[] = INCGFX_U16("graphics/pokemon/weepinbell/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_WeepinbellPatina[] = INCGFX_U16("graphics/pokemon/weepinbell/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Weepinbell[] = INCGFX_U32("graphics/pokemon/weepinbell/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Weepinbell[] = INCGFX_U16("graphics/pokemon/weepinbell/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_WeepinbellPatina[] = INCGFX_U16("graphics/pokemon/weepinbell/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Weepinbell[] = INCGFX_U32("graphics/pokemon/weepinbell/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Weepinbell[] = INCGFX_U16("graphics/pokemon/weepinbell/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_WeepinbellPatina[] = INCGFX_U16("graphics/pokemon/weepinbell/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Weepinbell[] = INCGFX_U8("graphics/pokemon/weepinbell/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_WeepinbellPatina[] = INCGFX_U8("graphics/pokemon/weepinbell/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Weepinbell[] = INCGFX_U8("graphics/pokemon/weepinbell/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_WeepinbellPatina[] = INCGFX_U8("graphics/pokemon/weepinbell/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Weepinbell[] = INCGFX_U8("graphics/pokemon/weepinbell/footprint.png", ".1bpp");
@@ -2899,18 +2923,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Victreebel[] = INCGFX_U32("graphics/pokemon/victreebel/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Victreebel[] = INCGFX_U16("graphics/pokemon/victreebel/normal.pal", ".gbapal");
+    const u16 gMonPalette_VictreebelPatina[] = INCGFX_U16("graphics/pokemon/victreebel/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Victreebel[] = INCGFX_U32("graphics/pokemon/victreebel/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Victreebel[] = INCGFX_U16("graphics/pokemon/victreebel/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_VictreebelPatina[] = INCGFX_U16("graphics/pokemon/victreebel/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Victreebel[] = INCGFX_U32("graphics/pokemon/victreebel/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Victreebel[] = INCGFX_U16("graphics/pokemon/victreebel/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_VictreebelPatina[] = INCGFX_U16("graphics/pokemon/victreebel/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Victreebel[] = INCGFX_U32("graphics/pokemon/victreebel/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Victreebel[] = INCGFX_U16("graphics/pokemon/victreebel/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_VictreebelPatina[] = INCGFX_U16("graphics/pokemon/victreebel/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Victreebel[] = INCGFX_U8("graphics/pokemon/victreebel/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_VictreebelPatina[] = INCGFX_U8("graphics/pokemon/victreebel/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Victreebel[] = INCGFX_U8("graphics/pokemon/victreebel/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_VictreebelPatina[] = INCGFX_U8("graphics/pokemon/victreebel/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Victreebel[] = INCGFX_U8("graphics/pokemon/victreebel/footprint.png", ".1bpp");
