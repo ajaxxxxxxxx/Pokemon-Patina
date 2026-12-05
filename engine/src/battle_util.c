@@ -9194,7 +9194,8 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
             outcome = IMMUNITY_STATUS_CLEARED;
             break;
         }
-        // Fall through: these abilities also protect against icy statuses.
+        // These abilities also protect against icy statuses.
+        [[fallthrough]];
     case ABILITY_MAGMA_ARMOR:
     case ABILITY_FLAME_BODY:
     case ABILITY_WATER_ABSORB:
