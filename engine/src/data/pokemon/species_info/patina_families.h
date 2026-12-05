@@ -2198,7 +2198,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_THUNDER_SHOCK, 1 }, { MOVE_SNARL, 1 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_THUNDER_SHOCK, 1 }, { MOVE_SNARL, 1 }, { MOVE_LIGHT_LEVY, 1 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sNoneTeachableLearnset,
         .eggMoveLearnset = sNoneEggMoveLearnset,
     },
@@ -2646,7 +2646,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sFamilieonLevelUpLearnset,
         .teachableLearnset = sFamilieonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaFAMILIEONMegaForms,
@@ -2729,7 +2729,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sFamilieonLevelUpLearnset,
         .teachableLearnset = sFamilieonTeachableLearnset,
         .formSpeciesIdTable = sPatinaFAMILIEONMegaForms,
         .formChangeTable = sPatinaFAMILIEONMegaChange,
@@ -2812,7 +2812,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sChampeonLevelUpLearnset,
         .teachableLearnset = sChampeonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaCHAMPEONMegaForms,
@@ -2895,7 +2895,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sChampeonLevelUpLearnset,
         .teachableLearnset = sChampeonTeachableLearnset,
         .formSpeciesIdTable = sPatinaCHAMPEONMegaForms,
         .formChangeTable = sPatinaCHAMPEONMegaChange,
@@ -2977,7 +2977,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sZephyreonLevelUpLearnset,
         .teachableLearnset = sZephyreonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaZEPHYREONMegaForms,
@@ -3059,7 +3059,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sZephyreonLevelUpLearnset,
         .teachableLearnset = sZephyreonTeachableLearnset,
         .formSpeciesIdTable = sPatinaZEPHYREONMegaForms,
         .formChangeTable = sPatinaZEPHYREONMegaChange,
@@ -3141,7 +3141,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sNoxeonLevelUpLearnset,
         .teachableLearnset = sNoxeonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaNOXEONMegaForms,
@@ -3223,7 +3223,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sNoxeonLevelUpLearnset,
         .teachableLearnset = sNoxeonTeachableLearnset,
         .formSpeciesIdTable = sPatinaNOXEONMegaForms,
         .formChangeTable = sPatinaNOXEONMegaChange,
@@ -3305,7 +3305,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sLoameonLevelUpLearnset,
         .teachableLearnset = sLoameonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaLOAMEONMegaForms,
@@ -3387,7 +3387,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sLoameonLevelUpLearnset,
         .teachableLearnset = sLoameonTeachableLearnset,
         .formSpeciesIdTable = sPatinaLOAMEONMegaForms,
         .formChangeTable = sPatinaLOAMEONMegaChange,
@@ -3469,7 +3469,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sLitheonLevelUpLearnset,
         .teachableLearnset = sLitheonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaLITHEONMegaForms,
@@ -3551,7 +3551,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sLitheonLevelUpLearnset,
         .teachableLearnset = sLitheonTeachableLearnset,
         .formSpeciesIdTable = sPatinaLITHEONMegaForms,
         .formChangeTable = sPatinaLITHEONMegaChange,
@@ -3633,8 +3633,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sPapileonLevelUpLearnset,
+        .teachableLearnset = sPapileonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaPAPILEONMegaForms,
         .formChangeTable = sPatinaPAPILEONMegaChange,
@@ -3715,8 +3715,8 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
-        .teachableLearnset = sEeveeTeachableLearnset,
+        .levelUpLearnset = sPapileonLevelUpLearnset,
+        .teachableLearnset = sPapileonTeachableLearnset,
         .formSpeciesIdTable = sPatinaPAPILEONMegaForms,
         .formChangeTable = sPatinaPAPILEONMegaChange,
         .isMegaEvolution = TRUE,
@@ -3798,7 +3798,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sSpectreonLevelUpLearnset,
         .teachableLearnset = sSpectreonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaSPECTREONMegaForms,
@@ -3881,7 +3881,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sSpectreonLevelUpLearnset,
         .teachableLearnset = sSpectreonTeachableLearnset,
         .formSpeciesIdTable = sPatinaSPECTREONMegaForms,
         .formChangeTable = sPatinaSPECTREONMegaChange,
@@ -3963,7 +3963,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sFerreonLevelUpLearnset,
         .teachableLearnset = sFerreonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaFERREONMegaForms,
@@ -4045,7 +4045,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sFerreonLevelUpLearnset,
         .teachableLearnset = sFerreonTeachableLearnset,
         .formSpeciesIdTable = sPatinaFERREONMegaForms,
         .formChangeTable = sPatinaFERREONMegaChange,
@@ -4127,7 +4127,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sDrakeonLevelUpLearnset,
         .teachableLearnset = sDrakeonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaDRAKEONMegaForms,
@@ -4209,7 +4209,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sDrakeonLevelUpLearnset,
         .teachableLearnset = sDrakeonTeachableLearnset,
         .formSpeciesIdTable = sPatinaDRAKEONMegaForms,
         .formChangeTable = sPatinaDRAKEONMegaChange,
@@ -4290,7 +4290,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sErodeonLevelUpLearnset,
         .teachableLearnset = sErodeonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sPatinaERODEONMegaForms,
@@ -4371,7 +4371,7 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sEeveeLevelUpLearnset,
+        .levelUpLearnset = sErodeonLevelUpLearnset,
         .teachableLearnset = sErodeonTeachableLearnset,
         .formSpeciesIdTable = sPatinaERODEONMegaForms,
         .formChangeTable = sPatinaERODEONMegaChange,

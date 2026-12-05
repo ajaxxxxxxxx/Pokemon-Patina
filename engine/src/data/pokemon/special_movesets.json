@@ -21,6 +21,7 @@
       "MOVE_FLOATY_FALL",
       "MOVE_FREEZY_FROST",
       "MOVE_GLITZY_GLOW",
+      "MOVE_LIGHT_LEVY",
       "MOVE_RELIC_SONG",
       "MOVE_SAPPY_SEED",
       "MOVE_SECRET_SWORD",

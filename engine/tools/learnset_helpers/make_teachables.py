@@ -113,6 +113,9 @@ def prepare_output(all_learnables: dict[str, set[str]], tms: list[str], tutors: 
              repo_species_teachables = filter(lambda m: m != "MOVE_TERA_BLAST", repo_species_teachables)
 
         excluded = set((regional_rules or {}).get(species_upper, {}).get("remove", []))
+        # Light Levy is Solarceny-exclusive even if a tutor or TM is added later.
+        if species_upper != "SOLARCENY":
+            excluded.add("MOVE_LIGHT_LEVY")
         repo_species_teachables = list(dict.fromkeys(m for m in repo_species_teachables if m not in excluded))
         new += "\n".join([
             f"    {joinpat.join(chain(repo_species_teachables, ('MOVE_UNAVAILABLE',)))},",
@@ -238,7 +241,7 @@ def main():
             all_learnables[species] = sorted(set(all_learnables.get(species, [])) | set(moves))
 
     # Teachable-only inheritance preserves existing shared compatibility.
-    for species in ["FAMILIEON","CHAMPEON","ZEPHYREON","NOXEON","LOAMEON","LITHEON","SPECTREON","FERREON","DRAKEON","ERODEON"]:
+    for species in ["FAMILIEON","CHAMPEON","ZEPHYREON","NOXEON","LOAMEON","LITHEON","PAPILEON","SPECTREON","FERREON","DRAKEON","ERODEON"]:
         all_learnables[species] = sorted(set(all_learnables["EEVEE"]) | set(all_learnables[species]))
     all_learnables["ROTOM_FAN"] = sorted(set(all_learnables["ROTOM"]) | set(all_learnables["ROTOM_FAN"]))
 
