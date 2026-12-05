@@ -8,3 +8,4 @@ Build request: fresh Patina demo compilation (2026-12-03 11:58 CST).
 Build request: truck exit to Patina Wilds diagnostic (a263de2).
 Build request: consolidated lab merchant and disabled map-name popups (7d915c6).
 2026-12-04: Batch 7A — initial stability branch compilation.
+Build request: stability demo after original learnset completion (d02caba).
