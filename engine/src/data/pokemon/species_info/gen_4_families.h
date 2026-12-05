@@ -8023,30 +8023,30 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .pokemonOffset = 8,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_GastrodonWestSea,
-        .frontPicSize = MON_COORDS_SIZE(48, 48),
+        .frontPic = gMonFrontPic_GastrodonEast,
+        .frontPicSize = MON_COORDS_SIZE(56, 48),
         .frontPicYOffset = 8,
         .frontAnimFrames = sAnims_Gastrodon,
         .frontAnimId = ANIM_CIRCULAR_STRETCH_TWICE,
-        .backPic = gMonBackPic_GastrodonWestSea,
+        .backPic = gMonBackPic_GastrodonEast,
         .backPicSize = MON_COORDS_SIZE(56, 64),
         .backPicYOffset = 3,
         .backAnimId = BACK_ANIM_SHRINK_GROW_VIBRATE,
-        .palette = gMonPalette_GastrodonWestSea,
-        .shinyPalette = gMonShinyPalette_GastrodonWestSea,
-        .iconSprite = gMonIcon_GastrodonWestSea,
+        .palette = gMonPalette_GastrodonPatina,
+        .shinyPalette = gMonShinyPalette_GastrodonPatina,
+        .iconSprite = gMonIcon_GastrodonEast,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(1, 3, SHADOW_SIZE_M)
+        SHADOW(2, 4, SHADOW_SIZE_M)
         FOOTPRINT(Gastrodon)
         OVERWORLD(
-            sPicTable_GastrodonWestSea,
+            sPicTable_GastrodonEast,
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
-            gOverworldPalette_GastrodonWestSea,
-            gShinyOverworldPalette_GastrodonWestSea
+            gOverworldPalette_GastrodonEast,
+            gShinyOverworldPalette_GastrodonEast
         )
         .levelUpLearnset = sGastrodonPatinaLevelUpLearnset,
         .teachableLearnset = sGastrodonPatinaTeachableLearnset,
