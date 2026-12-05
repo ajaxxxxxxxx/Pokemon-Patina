@@ -482,6 +482,7 @@ const struct NatureInfo gNaturesInfo[NUM_NATURES] =
 #endif
 
 #include "data/pokemon/patina_regional_level_up.h"
+#include "data/pokemon/level_up_learnsets/patina.h"
 #include "data/pokemon/teachable_learnsets.h"
 #include "data/pokemon/egg_moves.h"
 #include "data/pokemon/form_species_tables.h"

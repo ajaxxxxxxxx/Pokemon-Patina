@@ -6495,3 +6495,44 @@ static const u16 sFrigibaxEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_FRIGIBAX
+
+static const u16 sCaustloomEggMoveLearnset[] = {
+    MOVE_HAZE,
+    MOVE_CLEAR_SMOG,
+    MOVE_FEATHER_DANCE,
+    MOVE_MEMENTO,
+    MOVE_UNAVAILABLE,
+};
+
+static const u16 sSulfletEggMoveLearnset[] = {
+    MOVE_ACID_ARMOR,
+    MOVE_BELCH,
+    MOVE_MORNING_SUN,
+    MOVE_DRAGON_BREATH,
+    MOVE_UNAVAILABLE,
+};
+
+static const u16 sRadionEggMoveLearnset[] = {
+    MOVE_CURSE,
+    MOVE_WIDE_GUARD,
+    MOVE_ACID_SPRAY,
+    MOVE_MEMENTO,
+    MOVE_UNAVAILABLE,
+};
+
+static const u16 sFilamiteEggMoveLearnset[] = {
+    MOVE_EERIE_IMPULSE,
+    MOVE_ELECTROWEB,
+    MOVE_MORNING_SUN,
+    MOVE_ZAP_CANNON,
+    MOVE_INFERNO,
+    MOVE_UNAVAILABLE,
+};
+
+static const u16 sWispyEggMoveLearnset[] = {
+    MOVE_MEMENTO,
+    MOVE_WISH,
+    MOVE_HEAL_BELL,
+    MOVE_DISABLE,
+    MOVE_UNAVAILABLE,
+};
