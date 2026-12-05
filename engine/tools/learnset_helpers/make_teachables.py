@@ -237,6 +237,11 @@ def main():
         for species, moves in json.load(custom_fp).items():
             all_learnables[species] = sorted(set(all_learnables.get(species, [])) | set(moves))
 
+    # Teachable-only inheritance preserves existing shared compatibility.
+    for species in ["FAMILIEON","CHAMPEON","ZEPHYREON","NOXEON","LOAMEON","LITHEON","SPECTREON","FERREON","DRAKEON","ERODEON"]:
+        all_learnables[species] = sorted(set(all_learnables["EEVEE"]) | set(all_learnables[species]))
+    all_learnables["ROTOM_FAN"] = sorted(set(all_learnables["ROTOM"]) | set(all_learnables["ROTOM_FAN"]))
+
     # Regional forms inherit the merged base pool, then apply explicit overrides.
     regional_path = SOURCE_LEARNSETS_JSON.with_name("patina_regional_learnsets.json")
     with open(regional_path, "r") as regional_fp:
@@ -244,7 +249,11 @@ def main():
         for species, rule in regional_rules.items():
             base = set(all_learnables[rule["base"]])
             additions = set(rule["add"]) | {move for _, move in rule["level_add"]}
-            all_learnables[species] = sorted((base | additions) - set(rule["remove"]))
+            exclusions = set(rule["remove"])
+            if additions & exclusions:
+                raise ValueError(f"{species}: conflicting regional additions and exclusions: {sorted(additions & exclusions)}")
+            own = set(all_learnables.get(species, []))
+            all_learnables[species] = sorted((base | own | additions) - exclusions)
 
     with open(SOURCE_TEACHING_TYPES_JSON, "r") as source_fp:
         repo_teaching_types = json.load(source_fp)

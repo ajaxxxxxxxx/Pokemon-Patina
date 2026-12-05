@@ -3193,5 +3193,77 @@
     "MOVE_U_TURN",
     "MOVE_VENOSHOCK",
     "MOVE_WONDER_ROOM"
+  ],
+  "FAMILIEON": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "CHAMPEON": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "ZEPHYREON": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "NOXEON": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "LOAMEON": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "LITHEON": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "SPECTREON": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "FERREON": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "DRAKEON": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "ERODEON": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "CORROSTORM": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "SULFURMANDER": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "ISOTORE": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "ACIDCOIL": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "CORROSAUR": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "PORYGON_C": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "ROTOM_FAN": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "ORICORIO": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "RAYQUAZA": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "THUNDURUS": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "JOLTEON": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "FLAREON": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "ESPEON": [
+    "MOVE_HEAT_WAVE"
+  ],
+  "UMBREON": [
+    "MOVE_HEAT_WAVE"
   ]
 }
