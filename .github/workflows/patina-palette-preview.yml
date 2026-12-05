@@ -1,6 +1,11 @@
 name: Patina palette experiment
 on:
   workflow_dispatch:
+  push:
+    branches: [patina-stability]
+    paths:
+      - '.github/workflows/patina-palette-preview.yml'
+      - 'tools/patina_palette/experiment.json'
 permissions:
   contents: read
 jobs:
