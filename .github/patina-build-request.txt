@@ -22,3 +22,4 @@ Build request: retry after INFO_ACID_RAIN implementation and vanilla sprite inte
 Build after animation placeholder and Patina region integration (c2a531e).
 Build after correcting Toxic Beaker item popup reference (e6a6f1e).
 Build with Patina map generation enabled alongside Hoenn (22dd03c).
+Build with Patina demo map event scripts included (4e7f616).
