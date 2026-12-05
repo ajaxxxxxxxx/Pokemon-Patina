@@ -13,3 +13,4 @@ Build request: test imported regional battle palettes (9a7a190).
 Build request: stability demo with corrected branch trigger and regional palettes (2026-12-05).
 Build request: retry stability demo after Corroded AI HP API fix (e11dd18).
 Build request: retry after AI utility declaration and freeze alias correction (731a1ae).
+Build request: retry after end-turn RNG header ordering fix (d4c2a61).
