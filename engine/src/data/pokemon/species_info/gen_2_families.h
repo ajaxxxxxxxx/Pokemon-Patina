@@ -8875,8 +8875,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sGirafarigLevelUpLearnset,
-        .teachableLearnset = sGirafarigTeachableLearnset,
+        .levelUpLearnset = sGirafarigPatinaLevelUpLearnset,
+        .teachableLearnset = sGirafarigPatinaTeachableLearnset,
         .eggMoveLearnset = sGirafarigEggMoveLearnset,
     #if P_GEN_9_CROSS_EVOS
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_FARIGIRAF_PATINA, CONDITIONS({IF_KNOWS_MOVE, MOVE_TWIN_BEAM})}),
@@ -8944,8 +8944,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             gOverworldPalette_Farigiraf,
             gShinyOverworldPalette_Farigiraf
         )
-        .levelUpLearnset = sFarigirafLevelUpLearnset,
-        .teachableLearnset = sFarigirafTeachableLearnset,
+        .levelUpLearnset = sFarigirafPatinaLevelUpLearnset,
+        .teachableLearnset = sFarigirafPatinaTeachableLearnset,
         .formSpeciesIdTable = sPatinaFARIGIRAFForms,
         .isPatinianForm = TRUE,
     },
@@ -9021,8 +9021,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             gOverworldPalette_Dunsparce,
             gShinyOverworldPalette_Dunsparce
         )
-        .levelUpLearnset = sDunsparceLevelUpLearnset,
-        .teachableLearnset = sDunsparceTeachableLearnset,
+        .levelUpLearnset = sDunsparcePatinaLevelUpLearnset,
+        .teachableLearnset = sDunsparcePatinaTeachableLearnset,
         .eggMoveLearnset = sDunsparceEggMoveLearnset,
     #if P_GEN_9_CROSS_EVOS
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_DUDUNSPARCE_PATINA, CONDITIONS({IF_KNOWS_MOVE, MOVE_HYPER_DRILL}, {IF_PID_MODULO_100_GT, 0})},
@@ -9091,8 +9091,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             gOverworldPalette_Dudunsparce,
             gShinyOverworldPalette_Dudunsparce
         )
-        .levelUpLearnset = sDudunsparceLevelUpLearnset,
-        .teachableLearnset = sDudunsparceTeachableLearnset,
+        .levelUpLearnset = sDudunsparcePatinaLevelUpLearnset,
+        .teachableLearnset = sDudunsparcePatinaTeachableLearnset,
         .formSpeciesIdTable = sDudunsparceFormSpeciesIdTable,
         .isPatinianForm = TRUE,
     },
@@ -9255,9 +9255,9 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             TRACKS_FOOT,
             sAnimTable_Following_Asym
         )
-        .levelUpLearnset = sSneaselLevelUpLearnset,
-        .teachableLearnset = sSneaselTeachableLearnset,
-        .eggMoveLearnset = sSneaselEggMoveLearnset,
+        .levelUpLearnset = sSneaselPatinaLevelUpLearnset,
+        .teachableLearnset = sSneaselPatinaTeachableLearnset,
+        .eggMoveLearnset = sSneaselPatinaEggMoveLearnset,
         .formSpeciesIdTable = sSneaselFormSpeciesIdTable,
     #if P_GEN_4_CROSS_EVOS
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_SNEASLER_PATINA, CONDITIONS({IF_HOLD_ITEM, ITEM_RAZOR_CLAW}, {IF_TIME, TIME_DAY})}),
@@ -9325,8 +9325,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             gOverworldPalette_Sneasler,
             gShinyOverworldPalette_Sneasler
         )
-        .levelUpLearnset = sSneaslerLevelUpLearnset,
-        .teachableLearnset = sSneaslerTeachableLearnset,
+        .levelUpLearnset = sSneaslerPatinaLevelUpLearnset,
+        .teachableLearnset = sSneaslerPatinaTeachableLearnset,
         .formSpeciesIdTable = sPatinaSNEASLERForms,
         .isPatinianForm = TRUE,
     },
@@ -9403,9 +9403,9 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             gOverworldPalette_Corsola,
             gShinyOverworldPalette_Corsola
         )
-        .levelUpLearnset = sCorsolaLevelUpLearnset,
-        .teachableLearnset = sCorsolaTeachableLearnset,
-        .eggMoveLearnset = sCorsolaEggMoveLearnset,
+        .levelUpLearnset = sCorsolaPatinaLevelUpLearnset,
+        .teachableLearnset = sCorsolaPatinaTeachableLearnset,
+        .eggMoveLearnset = sCorsolaPatinaEggMoveLearnset,
         .formSpeciesIdTable = sCorsolaFormSpeciesIdTable,
         .isPatinianForm = TRUE,
     },
@@ -9472,8 +9472,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             gOverworldPalette_Houndour,
             gShinyOverworldPalette_Houndour
         )
-        .levelUpLearnset = sHoundourLevelUpLearnset,
-        .teachableLearnset = sHoundourTeachableLearnset,
+        .levelUpLearnset = sHoundourPatinaLevelUpLearnset,
+        .teachableLearnset = sHoundourPatinaTeachableLearnset,
         .eggMoveLearnset = sHoundourEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 24, SPECIES_HOUNDOOM_PATINA}),
         .formSpeciesIdTable = sPatinaHOUNDOURForms,
@@ -9555,8 +9555,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sHoundoomLevelUpLearnset,
-        .teachableLearnset = sHoundoomTeachableLearnset,
+        .levelUpLearnset = sHoundoomPatinaLevelUpLearnset,
+        .teachableLearnset = sHoundoomPatinaTeachableLearnset,
         .formSpeciesIdTable = sHoundoomFormSpeciesIdTable,
         .isPatinianForm = TRUE,
         .formChangeTable = sHoundoomPatinaFormChangeTable,
@@ -9624,8 +9624,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
     #endif //OW_BATTLE_ONLY_FORMS
         .isMegaEvolution = TRUE,
         .isPatinianForm = TRUE,
-        .levelUpLearnset = sHoundoomLevelUpLearnset,
-        .teachableLearnset = sHoundoomTeachableLearnset,
+        .levelUpLearnset = sHoundoomPatinaLevelUpLearnset,
+        .teachableLearnset = sHoundoomPatinaTeachableLearnset,
         .formSpeciesIdTable = sHoundoomFormSpeciesIdTable,
         .formChangeTable = sHoundoomPatinaFormChangeTable,
     },
@@ -9706,8 +9706,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .isMythical = TRUE,
         .isFrontierBanned = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
-        .levelUpLearnset = sCelebiLevelUpLearnset,
-        .teachableLearnset = sCelebiTeachableLearnset,
+        .levelUpLearnset = sCelebiPatinaLevelUpLearnset,
+        .teachableLearnset = sCelebiPatinaTeachableLearnset,
         .formSpeciesIdTable = sPatinaCELEBIForms,
         .isPatinianForm = TRUE,
     },

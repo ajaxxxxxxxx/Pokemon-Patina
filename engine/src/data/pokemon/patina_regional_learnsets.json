@@ -965,5 +965,766 @@
         "MOVE_ACID_RAIN"
       ]
     ]
+  },
+  "GIRAFARIG_PATINA": {
+    "base": "GIRAFARIG",
+    "symbol": "GirafarigPatina",
+    "base_symbol": "Girafarig",
+    "remove": [
+      "MOVE_ALLY_SWITCH",
+      "MOVE_AMNESIA",
+      "MOVE_CALM_MIND",
+      "MOVE_CONFUSION",
+      "MOVE_DAZZLING_GLEAM",
+      "MOVE_DREAM_EATER",
+      "MOVE_EXPANDING_FORCE",
+      "MOVE_FUTURE_SIGHT",
+      "MOVE_GRAVITY",
+      "MOVE_GUARD_SWAP",
+      "MOVE_IMPRISON",
+      "MOVE_LIGHT_SCREEN",
+      "MOVE_MAGIC_COAT",
+      "MOVE_MIRROR_COAT",
+      "MOVE_POWER_SWAP",
+      "MOVE_PSYBEAM",
+      "MOVE_PSYCHIC",
+      "MOVE_PSYCHIC_FANGS",
+      "MOVE_PSYCHIC_NOISE",
+      "MOVE_PSYCHIC_TERRAIN",
+      "MOVE_PSYSHOCK",
+      "MOVE_REFLECT",
+      "MOVE_REST",
+      "MOVE_SKILL_SWAP",
+      "MOVE_STORED_POWER",
+      "MOVE_TELEKINESIS",
+      "MOVE_TRICK",
+      "MOVE_ZEN_HEADBUTT"
+    ],
+    "add": [
+      "MOVE_CORROSIVE_JET",
+      "MOVE_ACIDIC_MIST",
+      "MOVE_CAUSTIC_BEAM",
+      "MOVE_TRICK_ROOM",
+      "MOVE_AGILITY",
+      "MOVE_TWIN_BEAM"
+    ],
+    "level_add": [
+      [
+        1,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        10,
+        "MOVE_CORROSIVE_SPIT"
+      ],
+      [
+        20,
+        "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        23,
+        "MOVE_AGILITY"
+      ],
+      [
+        30,
+        "MOVE_ACIDIC_MIST"
+      ],
+      [
+        32,
+        "MOVE_TWIN_BEAM"
+      ],
+      [
+        40,
+        "MOVE_CORROSIVE_JET"
+      ],
+      [
+        45,
+        "MOVE_TRICK_ROOM"
+      ]
+    ]
+  },
+  "FARIGIRAF_PATINA": {
+    "base": "FARIGIRAF",
+    "symbol": "FarigirafPatina",
+    "base_symbol": "Farigiraf",
+    "remove": [
+      "MOVE_ALLY_SWITCH",
+      "MOVE_AMNESIA",
+      "MOVE_CALM_MIND",
+      "MOVE_CONFUSION",
+      "MOVE_DAZZLING_GLEAM",
+      "MOVE_DREAM_EATER",
+      "MOVE_EXPANDING_FORCE",
+      "MOVE_FUTURE_SIGHT",
+      "MOVE_GRAVITY",
+      "MOVE_GUARD_SWAP",
+      "MOVE_IMPRISON",
+      "MOVE_LIGHT_SCREEN",
+      "MOVE_MAGIC_COAT",
+      "MOVE_MIRROR_COAT",
+      "MOVE_POWER_SWAP",
+      "MOVE_PSYBEAM",
+      "MOVE_PSYCHIC",
+      "MOVE_PSYCHIC_FANGS",
+      "MOVE_PSYCHIC_NOISE",
+      "MOVE_PSYCHIC_TERRAIN",
+      "MOVE_PSYSHOCK",
+      "MOVE_REFLECT",
+      "MOVE_REST",
+      "MOVE_SKILL_SWAP",
+      "MOVE_STORED_POWER",
+      "MOVE_TELEKINESIS",
+      "MOVE_TRICK",
+      "MOVE_ZEN_HEADBUTT"
+    ],
+    "add": [
+      "MOVE_CORROSIVE_JET",
+      "MOVE_ACIDIC_MIST",
+      "MOVE_CAUSTIC_BEAM",
+      "MOVE_CHEMICAL_CONTAMINATION",
+      "MOVE_TRI_ATTACK",
+      "MOVE_TRICK_ROOM",
+      "MOVE_AGILITY",
+      "MOVE_TWIN_BEAM"
+    ],
+    "level_add": [
+      [
+        0,
+        "MOVE_TRI_ATTACK"
+      ],
+      [
+        1,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        1,
+        "MOVE_CORROSIVE_SPIT"
+      ],
+      [
+        20,
+        "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        23,
+        "MOVE_AGILITY"
+      ],
+      [
+        30,
+        "MOVE_ACIDIC_MIST"
+      ],
+      [
+        32,
+        "MOVE_TWIN_BEAM"
+      ],
+      [
+        40,
+        "MOVE_CORROSIVE_JET"
+      ],
+      [
+        45,
+        "MOVE_TRICK_ROOM"
+      ],
+      [
+        55,
+        "MOVE_CAUSTIC_BEAM"
+      ]
+    ]
+  },
+  "DUNSPARCE_PATINA": {
+    "base": "DUNSPARCE",
+    "symbol": "DunsparcePatina",
+    "base_symbol": "Dunsparce",
+    "remove": [
+      "MOVE_AQUA_TAIL",
+      "MOVE_BLIZZARD",
+      "MOVE_ICE_BEAM",
+      "MOVE_ICE_SPINNER"
+    ],
+    "add": [
+      "MOVE_CAUSTIC_FANG",
+      "MOVE_CAUSTIC_SPRAY",
+      "MOVE_CORROSIVE_JET",
+      "MOVE_CHEMICAL_CONTAMINATION",
+      "MOVE_CALM_MIND",
+      "MOVE_NASTY_PLOT",
+      "MOVE_COIL",
+      "MOVE_CURSE",
+      "MOVE_AMNESIA",
+      "MOVE_IRON_DEFENSE",
+      "MOVE_AGILITY"
+    ],
+    "level_add": [
+      [
+        4,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        12,
+        "MOVE_CORROSIVE_SPIT"
+      ],
+      [
+        16,
+        "MOVE_CURSE"
+      ],
+      [
+        20,
+        "MOVE_CAUSTIC_FANG"
+      ],
+      [
+        22,
+        "MOVE_AMNESIA"
+      ],
+      [
+        26,
+        "MOVE_IRON_DEFENSE"
+      ],
+      [
+        28,
+        "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        30,
+        "MOVE_AGILITY"
+      ],
+      [
+        32,
+        "MOVE_HYPER_DRILL"
+      ],
+      [
+        34,
+        "MOVE_NASTY_PLOT"
+      ],
+      [
+        36,
+        "MOVE_CHEMICAL_CONTAMINATION"
+      ],
+      [
+        44,
+        "MOVE_CORROSIVE_JET"
+      ],
+      [
+        44,
+        "MOVE_COIL"
+      ]
+    ]
+  },
+  "DUDUNSPARCE_PATINA": {
+    "base": "DUDUNSPARCE",
+    "symbol": "DudunsparcePatina",
+    "base_symbol": "Dudunsparce",
+    "remove": [
+      "MOVE_AQUA_TAIL",
+      "MOVE_BLIZZARD",
+      "MOVE_ICE_BEAM",
+      "MOVE_ICE_SPINNER"
+    ],
+    "add": [
+      "MOVE_CAUSTIC_FANG",
+      "MOVE_CAUSTIC_SPRAY",
+      "MOVE_CORROSIVE_JET",
+      "MOVE_CHEMICAL_CONTAMINATION",
+      "MOVE_CORROSIVE_CLAW",
+      "MOVE_ACID_RAIN",
+      "MOVE_CALM_MIND",
+      "MOVE_NASTY_PLOT",
+      "MOVE_COIL",
+      "MOVE_CURSE",
+      "MOVE_AMNESIA",
+      "MOVE_IRON_DEFENSE",
+      "MOVE_AGILITY",
+      "MOVE_SWORDS_DANCE",
+      "MOVE_DRAGON_DANCE"
+    ],
+    "level_add": [
+      [
+        1,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        12,
+        "MOVE_CORROSIVE_SPIT"
+      ],
+      [
+        16,
+        "MOVE_CURSE"
+      ],
+      [
+        20,
+        "MOVE_CAUSTIC_FANG"
+      ],
+      [
+        22,
+        "MOVE_AMNESIA"
+      ],
+      [
+        26,
+        "MOVE_IRON_DEFENSE"
+      ],
+      [
+        28,
+        "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        30,
+        "MOVE_AGILITY"
+      ],
+      [
+        32,
+        "MOVE_HYPER_DRILL"
+      ],
+      [
+        34,
+        "MOVE_NASTY_PLOT"
+      ],
+      [
+        36,
+        "MOVE_CHEMICAL_CONTAMINATION"
+      ],
+      [
+        40,
+        "MOVE_SWORDS_DANCE"
+      ],
+      [
+        44,
+        "MOVE_CORROSIVE_JET"
+      ],
+      [
+        44,
+        "MOVE_COIL"
+      ],
+      [
+        48,
+        "MOVE_CORROSIVE_CLAW"
+      ],
+      [
+        52,
+        "MOVE_DRAGON_DANCE"
+      ],
+      [
+        56,
+        "MOVE_ACID_RAIN"
+      ]
+    ]
+  },
+  "SNEASEL_PATINA": {
+    "base": "SNEASEL",
+    "symbol": "SneaselPatina",
+    "base_symbol": "Sneasel",
+    "remove": [
+      "MOVE_AVALANCHE",
+      "MOVE_BLIZZARD",
+      "MOVE_ICE_BEAM",
+      "MOVE_ICE_PUNCH",
+      "MOVE_ICE_SHARD",
+      "MOVE_ICICLE_CRASH",
+      "MOVE_ICICLE_SPEAR",
+      "MOVE_ICY_WIND",
+      "MOVE_TRIPLE_AXEL"
+    ],
+    "add": [
+      "MOVE_CORROSIVE_PUNCH",
+      "MOVE_CORROSIVE_CLAW",
+      "MOVE_CAUSTIC_FANG",
+      "MOVE_CAUSTIC_RUSH",
+      "MOVE_BRICK_BREAK"
+    ],
+    "level_add": [
+      [
+        1,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        8,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
+        16,
+        "MOVE_CAUSTIC_FANG"
+      ],
+      [
+        24,
+        "MOVE_CORROSIVE_PUNCH"
+      ],
+      [
+        30,
+        "MOVE_BRICK_BREAK"
+      ],
+      [
+        32,
+        "MOVE_CORROSIVE_CLAW"
+      ]
+    ]
+  },
+  "SNEASLER_PATINA": {
+    "base": "SNEASLER",
+    "symbol": "SneaslerPatina",
+    "base_symbol": "Sneasler",
+    "remove": [
+      "MOVE_AVALANCHE",
+      "MOVE_BLIZZARD",
+      "MOVE_ICE_BEAM",
+      "MOVE_ICE_PUNCH",
+      "MOVE_ICE_SHARD",
+      "MOVE_ICICLE_CRASH",
+      "MOVE_ICICLE_SPEAR",
+      "MOVE_ICY_WIND",
+      "MOVE_TRIPLE_AXEL"
+    ],
+    "add": [
+      "MOVE_CORROSIVE_PUNCH",
+      "MOVE_CORROSIVE_CLAW",
+      "MOVE_CAUSTIC_FANG",
+      "MOVE_CAUSTIC_RUSH"
+    ],
+    "level_add": [
+      [
+        0,
+        "MOVE_CORROSIVE_CLAW"
+      ],
+      [
+        1,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        1,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
+        16,
+        "MOVE_CAUSTIC_FANG"
+      ],
+      [
+        24,
+        "MOVE_CORROSIVE_PUNCH"
+      ],
+      [
+        48,
+        "MOVE_CLOSE_COMBAT"
+      ]
+    ]
+  },
+  "CORSOLA_PATINA": {
+    "base": "CORSOLA",
+    "symbol": "CorsolaPatina",
+    "base_symbol": "Corsola",
+    "remove": [
+      "MOVE_BLIZZARD",
+      "MOVE_BRINE",
+      "MOVE_BUBBLE",
+      "MOVE_BUBBLE_BEAM",
+      "MOVE_HYDRO_PUMP",
+      "MOVE_ICE_BEAM",
+      "MOVE_ICICLE_SPEAR",
+      "MOVE_ICY_WIND",
+      "MOVE_LIQUIDATION",
+      "MOVE_SCALD",
+      "MOVE_SURF",
+      "MOVE_WATER_GUN",
+      "MOVE_WATER_PULSE",
+      "MOVE_WHIRLPOOL"
+    ],
+    "add": [
+      "MOVE_RADICAL_BLAST",
+      "MOVE_CORROSIVE_JET",
+      "MOVE_CHEMICAL_CONTAMINATION",
+      "MOVE_CAUSTIC_COATING",
+      "MOVE_ACID_RAIN"
+    ],
+    "level_add": [
+      [
+        5,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        15,
+        "MOVE_CAUSTIC_COATING"
+      ],
+      [
+        20,
+        "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        25,
+        "MOVE_RADICAL_BLAST"
+      ],
+      [
+        35,
+        "MOVE_CHEMICAL_CONTAMINATION"
+      ],
+      [
+        40,
+        "MOVE_ACID_RAIN"
+      ],
+      [
+        45,
+        "MOVE_CORROSIVE_JET"
+      ]
+    ]
+  },
+  "HOUNDOUR_PATINA": {
+    "base": "HOUNDOUR",
+    "symbol": "HoundourPatina",
+    "base_symbol": "Houndour",
+    "remove": [
+      "MOVE_BURNING_JEALOUSY",
+      "MOVE_EMBER",
+      "MOVE_FIRE_BLAST",
+      "MOVE_FIRE_FANG",
+      "MOVE_FIRE_SPIN",
+      "MOVE_FLAMETHROWER",
+      "MOVE_FLAME_CHARGE",
+      "MOVE_FLARE_BLITZ",
+      "MOVE_HEAT_WAVE",
+      "MOVE_INCINERATE",
+      "MOVE_INFERNO",
+      "MOVE_OVERHEAT",
+      "MOVE_SUNNY_DAY",
+      "MOVE_TEMPER_FLARE",
+      "MOVE_WILL_O_WISP"
+    ],
+    "add": [
+      "MOVE_CORROSIVE_JET",
+      "MOVE_ACIDIC_MIST",
+      "MOVE_CAUSTIC_FANG",
+      "MOVE_ACID",
+      "MOVE_ACID_SPRAY",
+      "MOVE_POISON_FANG",
+      "MOVE_CLEAR_SMOG"
+    ],
+    "level_add": [
+      [
+        1,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        7,
+        "MOVE_CORROSIVE_SPIT"
+      ],
+      [
+        10,
+        "MOVE_ACID"
+      ],
+      [
+        13,
+        "MOVE_CAUSTIC_FANG"
+      ],
+      [
+        15,
+        "MOVE_ACID_SPRAY"
+      ],
+      [
+        19,
+        "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        22,
+        "MOVE_POISON_FANG"
+      ],
+      [
+        25,
+        "MOVE_ACIDIC_MIST"
+      ],
+      [
+        30,
+        "MOVE_CLEAR_SMOG"
+      ],
+      [
+        37,
+        "MOVE_CORROSIVE_JET"
+      ]
+    ]
+  },
+  "HOUNDOOM_PATINA": {
+    "base": "HOUNDOOM",
+    "symbol": "HoundoomPatina",
+    "base_symbol": "Houndoom",
+    "remove": [
+      "MOVE_BURNING_JEALOUSY",
+      "MOVE_EMBER",
+      "MOVE_FIRE_BLAST",
+      "MOVE_FIRE_FANG",
+      "MOVE_FIRE_SPIN",
+      "MOVE_FLAMETHROWER",
+      "MOVE_FLAME_CHARGE",
+      "MOVE_FLARE_BLITZ",
+      "MOVE_HEAT_WAVE",
+      "MOVE_INCINERATE",
+      "MOVE_INFERNO",
+      "MOVE_OVERHEAT",
+      "MOVE_SUNNY_DAY",
+      "MOVE_TEMPER_FLARE",
+      "MOVE_WILL_O_WISP"
+    ],
+    "add": [
+      "MOVE_CORROSIVE_JET",
+      "MOVE_ACIDIC_MIST",
+      "MOVE_CAUSTIC_FANG",
+      "MOVE_CAUSTIC_BEAM",
+      "MOVE_CHEMICAL_CONTAMINATION",
+      "MOVE_ACID",
+      "MOVE_ACID_SPRAY",
+      "MOVE_POISON_FANG",
+      "MOVE_CLEAR_SMOG",
+      "MOVE_VENOSHOCK"
+    ],
+    "level_add": [
+      [
+        1,
+        "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        7,
+        "MOVE_CORROSIVE_SPIT"
+      ],
+      [
+        10,
+        "MOVE_ACID"
+      ],
+      [
+        13,
+        "MOVE_CAUSTIC_FANG"
+      ],
+      [
+        15,
+        "MOVE_ACID_SPRAY"
+      ],
+      [
+        19,
+        "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        22,
+        "MOVE_POISON_FANG"
+      ],
+      [
+        28,
+        "MOVE_ACIDIC_MIST"
+      ],
+      [
+        30,
+        "MOVE_CLEAR_SMOG"
+      ],
+      [
+        34,
+        "MOVE_VENOSHOCK"
+      ],
+      [
+        40,
+        "MOVE_CORROSIVE_JET"
+      ],
+      [
+        52,
+        "MOVE_CAUSTIC_BEAM"
+      ]
+    ]
+  },
+  "CELEBI_PATINA": {
+    "base": "CELEBI",
+    "symbol": "CelebiPatina",
+    "base_symbol": "Celebi",
+    "remove": [
+      "MOVE_CONFUSION",
+      "MOVE_DAZZLING_GLEAM",
+      "MOVE_EXPANDING_FORCE",
+      "MOVE_FUTURE_SIGHT",
+      "MOVE_HEALING_WISH",
+      "MOVE_HEAL_BELL",
+      "MOVE_LIFE_DEW",
+      "MOVE_PSYCHIC",
+      "MOVE_PSYCHO_CUT",
+      "MOVE_ZEN_HEADBUTT"
+    ],
+    "add": [
+      "MOVE_CORROSIVE_SPIT",
+      "MOVE_CAUSTIC_SPRAY",
+      "MOVE_CAUSTIC_COATING",
+      "MOVE_CHEMICAL_CONTAMINATION",
+      "MOVE_ACIDIC_MIST",
+      "MOVE_CORROSIVE_JET",
+      "MOVE_ACID_RAIN",
+      "MOVE_CHEMICAL_TORRENT",
+      "MOVE_CAUSTIC_BEAM",
+      "MOVE_SNARL",
+      "MOVE_DARK_PULSE",
+      "MOVE_FOUL_PLAY",
+      "MOVE_OMINOUS_WIND",
+      "MOVE_HEX",
+      "MOVE_SHADOW_BALL",
+      "MOVE_TRI_ATTACK",
+      "MOVE_WEATHER_BALL",
+      "MOVE_STRENGTH_SAP",
+      "MOVE_SUNNY_DAY",
+      "MOVE_RAIN_DANCE"
+    ],
+    "level_add": [
+      [
+        1,
+        "MOVE_CORROSIVE_SPIT"
+      ],
+      [
+        10,
+        "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        12,
+        "MOVE_SNARL"
+      ],
+      [
+        15,
+        "MOVE_OMINOUS_WIND"
+      ],
+      [
+        20,
+        "MOVE_CAUSTIC_COATING"
+      ],
+      [
+        25,
+        "MOVE_HEX"
+      ],
+      [
+        30,
+        "MOVE_CHEMICAL_CONTAMINATION"
+      ],
+      [
+        35,
+        "MOVE_WEATHER_BALL"
+      ],
+      [
+        40,
+        "MOVE_ACIDIC_MIST"
+      ],
+      [
+        42,
+        "MOVE_FOUL_PLAY"
+      ],
+      [
+        45,
+        "MOVE_STRENGTH_SAP"
+      ],
+      [
+        50,
+        "MOVE_CORROSIVE_JET"
+      ],
+      [
+        55,
+        "MOVE_TRI_ATTACK"
+      ],
+      [
+        60,
+        "MOVE_ACID_RAIN"
+      ],
+      [
+        65,
+        "MOVE_DARK_PULSE"
+      ],
+      [
+        70,
+        "MOVE_CHEMICAL_TORRENT"
+      ],
+      [
+        80,
+        "MOVE_CAUSTIC_BEAM"
+      ]
+    ]
   }
 }

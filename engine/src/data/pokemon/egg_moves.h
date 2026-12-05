@@ -2163,6 +2163,22 @@ static const u16 sSneaselEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 
+static const u16 sSneaselPatinaEggMoveLearnset[] = {
+    MOVE_COUNTER,
+    MOVE_SPITE,
+    MOVE_FORESIGHT,
+    MOVE_BITE,
+    MOVE_CRUSH_CLAW,
+    MOVE_FAKE_OUT,
+    MOVE_DOUBLE_HIT,
+    MOVE_PUNISHMENT,
+    MOVE_PURSUIT,
+    MOVE_ASSIST,
+    MOVE_FEINT,
+    MOVE_THROAT_CHOP,
+    MOVE_UNAVAILABLE,
+};
+
 #if P_HISUIAN_FORMS
 static const u16 sSneaselHisuiEggMoveLearnset[] = {
     MOVE_COUNTER,
@@ -2253,6 +2269,22 @@ static const u16 sCorsolaEggMoveLearnset[] = {
     MOVE_HEAD_SMASH,
     MOVE_CAMOUFLAGE,
     MOVE_LIQUIDATION,
+    MOVE_UNAVAILABLE,
+};
+
+static const u16 sCorsolaPatinaEggMoveLearnset[] = {
+    MOVE_SCREECH,
+    MOVE_MIST,
+    MOVE_AMNESIA,
+    MOVE_BARRIER,
+    MOVE_INGRAIN,
+    MOVE_CONFUSE_RAY,
+    MOVE_NATURE_POWER,
+    MOVE_AQUA_RING,
+    MOVE_CURSE,
+    MOVE_BIDE,
+    MOVE_HEAD_SMASH,
+    MOVE_CAMOUFLAGE,
     MOVE_UNAVAILABLE,
 };
 #if P_GALARIAN_FORMS
