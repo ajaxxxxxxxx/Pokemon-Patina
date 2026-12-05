@@ -1,15 +1,21 @@
 name: Patina palette experiment
 on:
   workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Commit reviewed regional palettes and icons to working branch'
+        type: boolean
+        default: false
   push:
     branches: [PatinaRegionColors]
     paths:
       - '.github/workflows/patina-palette-preview.yml'
       - 'tools/patina_palette/**'
 permissions:
-  contents: read
+  contents: write
 jobs:
   preview:
+    if: github.ref == 'refs/heads/PatinaRegionColors'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,8 +25,22 @@ jobs:
       - run: python -m pip install Pillow==11.3.0
       - run: python -m unittest discover -s tools/patina_palette -p 'test_*.py'
       - run: python tools/patina_palette/generate.py --output palette-preview
+      - name: Stage engine integration and export review patch
+        run: |
+          python tools/patina_palette/import_generated.py --preview palette-preview
+          git add engine/graphics/pokemon engine/src/data/graphics/pokemon.h engine/src/data/pokemon/species_info
+          git diff --cached --binary > palette-preview/engine-integration.patch
       - uses: actions/upload-artifact@v4
         with:
           name: patina-palette-preview
           path: palette-preview/
           if-no-files-found: error
+      - name: Apply reviewed regional assets
+        if: github.event_name == 'workflow_dispatch' && inputs.apply
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git commit -m "Import reviewed Patinian battle palettes and party icons"
+            git push origin HEAD:PatinaRegionColors
+          fi
