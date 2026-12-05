@@ -51,7 +51,7 @@ def integrate(engine, config, preview):
             source=root/form["source"]
             base=rule.get("base_symbol",symbol.removesuffix("Patina"))
             original=family.read_text()
-            match=re.search(r"(?ms)^    \\["+re.escape(species)+r"\\] =\\s*\\{.*?^    \\},",original)
+            match=re.search(r"(?ms)^    \["+re.escape(species)+r"\] =\s*\{.*?^    \},",original)
             if not match:
                 raise ValueError("Missing species block: "+species)
             block=match.group()
@@ -68,28 +68,31 @@ def integrate(engine, config, preview):
                     old=f'const u16 {prefix}{base}[] = INCGFX_U16("graphics/pokemon/{form["source"]}/{kind}{suffix}.pal", ".gbapal");'
                     new=f'const u16 {prefix}{symbol}[] = INCGFX_U16("graphics/pokemon/{form["source"]}/{name}", ".gbapal");'
                     if new not in gfx:
-                        gfx=replace_once(gfx,old,old+"\\n    "+new)
+                        gfx=replace_once(gfx,old,old+"\n    "+new)
                 if (dest/"icon.png").exists():
                     name=f"patina_icon{suffix}.png"
                     idx,error=remap_icon(dest/"icon.png",source/name,palettes)
                     icon_indices[style]=idx
+                    (dest/"icon.png").replace(dest/"icon_ideal.png")
+                    from shutil import copyfile
+                    copyfile(source/name,dest/"icon.png")
                     old=f'const u8 gMonIcon_{base}[] = INCGFX_U8("graphics/pokemon/{form["source"]}/icon{suffix}.png", ".4bpp.rlfast");'
                     new=f'const u8 gMonIcon_{symbol}[] = INCGFX_U8("graphics/pokemon/{form["source"]}/{name}", ".4bpp.rlfast");'
                     if new not in gfx:
-                        gfx=replace_once(gfx,old,old+"\\n    "+new)
+                        gfx=replace_once(gfx,old,old+"\n    "+new)
                     reports.append({"species":species,"style":style,"icon_palette":idx,"icon_squared_error":error})
             for field,prefix in (("palette","gMonPalette_"),("shinyPalette","gMonShinyPalette_")):
-                block=re.sub(r"(\\."+field+r" = )"+prefix+re.escape(base)+r"(?=,)",r"\\g<1>"+prefix+symbol,block)
+                block=re.sub(r"(\."+field+r" = )"+prefix+re.escape(base)+r"(?=,)",r"\g<1>"+prefix+symbol,block)
                 if f".{field} = {prefix}{symbol}," not in block:
                     raise ValueError("Unexpected palette reference "+species)
             if icon_indices:
                 if set(icon_indices)!={"standard","gba"}:
                     raise ValueError("Both icon styles required for this integration")
-                block=re.sub(r"\\.iconSprite = [^,]+,",f".iconSprite = gMonIcon_{symbol},",block,count=1)
-                block=re.sub(r"\\.iconPalIndex = [^,]+,",f'.iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? {icon_indices["gba"]} : {icon_indices["standard"]},',block,count=1)
+                block=re.sub(r"\.iconSprite = [^,]+,",f".iconSprite = gMonIcon_{symbol},",block,count=1)
+                block=re.sub(r"\.iconPalIndex = [^,]+,",f'.iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? {icon_indices["gba"]} : {icon_indices["standard"]},',block,count=1)
             family.write_text(original[:match.start()]+block+original[match.end():])
     graphics.write_text(gfx)
-    (preview/"integration-report.json").write_text(json.dumps(reports,indent=2)+"\\n")
+    (preview/"integration-report.json").write_text(json.dumps(reports,indent=2)+"\n")
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
