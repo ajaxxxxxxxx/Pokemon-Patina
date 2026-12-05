@@ -71,7 +71,10 @@
           "id": "regional",
           "source": "ekans"
         }
-      ]
+      ],
+      "species": "SPECIES_EKANS_PATINA",
+      "symbol": "EkansPatina",
+      "species_file": "gen_1_families.h"
     },
     {
       "id": "arbok",
@@ -253,7 +256,10 @@
           "id": "regional",
           "source": "arbok"
         }
-      ]
+      ],
+      "species": "SPECIES_ARBOK_PATINA",
+      "symbol": "ArbokPatina",
+      "species_file": "gen_1_families.h"
     }
   ]
 }
