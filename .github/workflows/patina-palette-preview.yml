@@ -2,10 +2,10 @@ name: Patina palette experiment
 on:
   workflow_dispatch:
   push:
-    branches: [patina-stability]
+    branches: [PatinaRegionColors]
     paths:
       - '.github/workflows/patina-palette-preview.yml'
-      - 'tools/patina_palette/experiment.json'
+      - 'tools/patina_palette/**'
 permissions:
   contents: read
 jobs:
