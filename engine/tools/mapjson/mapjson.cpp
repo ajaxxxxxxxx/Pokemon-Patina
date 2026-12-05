@@ -761,7 +761,8 @@ void process_groups(string groups_filepath, vector<string> &map_filepaths, strin
         }
         string map_name = json_to_string(map_data, "name");
 
-        if ((version == "emerald" && region != "REGION_HOENN")
+        // Patina maps use the Emerald engine and must participate in all generated map tables.
+        if ((version == "emerald" && region != "REGION_HOENN" && region != "REGION_PATINA")
          || (version == "firered" && region != "REGION_KANTO")) {
             invalid_maps.push_back(map_name);
         }
