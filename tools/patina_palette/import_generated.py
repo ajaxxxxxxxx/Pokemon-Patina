@@ -60,7 +60,10 @@ def integrate(engine, config, preview):
             if ".isPatinianForm = TRUE" not in block and not (species == "SPECIES_CAUSTOLA" and symbol == "Caustola" and form["source"] == "corsola" and rule.get("asset_prefix") == "caustola"):
                 raise ValueError("Refusing nonregional species: "+species)
             asset_prefix = rule.get("asset_prefix", "patina")
-            if asset_prefix not in ("patina", "caustola") or (asset_prefix == "caustola" and species != "SPECIES_CAUSTOLA"):
+            female = rule.get("gender") == "female"
+            if female and (species != "SPECIES_SHUCKLE_PATINA" or symbol != "ShucklePatinaF" or form["source"] != "shuckle" or asset_prefix != "patina_female"):
+                raise ValueError("Unexpected female graphics target")
+            if asset_prefix not in ("patina", "caustola", "patina_female") or (asset_prefix == "caustola" and species != "SPECIES_CAUSTOLA") or (asset_prefix == "patina_female" and not female):
                 raise ValueError("Invalid asset prefix")
             icon_indices={}
             for style,suffix in (("standard",""),("gba","_gba")):
@@ -86,6 +89,26 @@ def integrate(engine, config, preview):
                     if new not in gfx:
                         gfx=replace_once(gfx,old,old+"\n    "+new)
                     reports.append({"species":species,"style":style,"icon_palette":idx,"icon_squared_error":error})
+            if female:
+                if set(icon_indices) != {"standard","gba"}:
+                    raise ValueError("Missing female Shuckle icon styles")
+                female_fields = (
+                    "    #if P_GENDER_DIFFERENCES\n"
+                    f"        .paletteFemale = gMonPalette_{symbol},\n"
+                    f"        .shinyPaletteFemale = gMonShinyPalette_{symbol},\n"
+                    f"        .iconSpriteFemale = gMonIcon_{symbol},\n"
+                    f"        .iconPalIndexFemale = P_GBA_STYLE_SPECIES_ICONS ? {icon_indices['gba']} : {icon_indices['standard']},\n"
+                    "    #endif //P_GENDER_DIFFERENCES\n"
+                )
+                pattern = r"(?ms)^    #if P_GENDER_DIFFERENCES\n        \.paletteFemale = gMonPalette_ShucklePatinaF,\n.*?^    #endif //P_GENDER_DIFFERENCES\n"
+                if ".paletteFemale = " in block:
+                    block, count = re.subn(pattern, female_fields, block)
+                    if count != 1:
+                        raise ValueError("Unexpected existing female graphics")
+                else:
+                    block=block.replace("        .pokemonJumpType", female_fields+"        .pokemonJumpType",1)
+                family.write_text(original[:match.start()]+block+original[match.end():])
+                continue
             for field,prefix in (("palette","gMonPalette_"),("shinyPalette","gMonShinyPalette_")):
                 block=re.sub(r"(\."+field+r" = )"+prefix+re.escape(base)+r"(?=,)",r"\g<1>"+prefix+symbol,block)
                 if f".{field} = {prefix}{symbol}," not in block:

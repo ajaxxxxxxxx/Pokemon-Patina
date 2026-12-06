@@ -153,6 +153,11 @@ def run(root, config, output):
                 generated_palettes={}
                 for name,colors in (("normal",n),("shiny",s)):
                     new=recolor(colors,indices,name=="shiny") if groups is None else apply_groups(colors,groups,name=="shiny")[0]
+                    if name=="shiny" and groups is not None:
+                        for group in groups:
+                            if group.get("shiny_from_normal", False):
+                                for i in group["indices"]:
+                                    new[i]=generated_palettes["normal"][i]
                     assert new[0]==colors[0] and len(new)==16
                     assert all(new[i]==colors[i] for i in range(16) if i not in indices)
                     generated_palettes[name]=new
