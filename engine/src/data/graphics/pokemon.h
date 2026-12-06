@@ -15154,18 +15154,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if P_FAMILY_SHELLOS
     const u32 gMonFrontPic_ShellosWestSea[] = INCGFX_U32("graphics/pokemon/shellos/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_ShellosWestSea[] = INCGFX_U16("graphics/pokemon/shellos/normal.pal", ".gbapal");
+    const u16 gMonPalette_ShellosPatinaWest[] = INCGFX_U16("graphics/pokemon/shellos/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_ShellosWestSea[] = INCGFX_U32("graphics/pokemon/shellos/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_ShellosWestSea[] = INCGFX_U16("graphics/pokemon/shellos/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_ShellosPatinaWest[] = INCGFX_U16("graphics/pokemon/shellos/patina_shiny.pal", ".gbapal");
     const u8 gMonIcon_ShellosWestSea[] = INCGFX_U8("graphics/pokemon/shellos/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_ShellosPatinaWest[] = INCGFX_U8("graphics/pokemon/shellos/patina_icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Shellos[] = INCGFX_U8("graphics/pokemon/shellos/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 
     const u32 gMonFrontPic_ShellosEast[] = INCGFX_U32("graphics/pokemon/shellos/east/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_ShellosEast[] = INCGFX_U16("graphics/pokemon/shellos/east/normal.pal", ".gbapal");
+    const u16 gMonPalette_ShellosPatinaEast[] = INCGFX_U16("graphics/pokemon/shellos/east/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_ShellosEast[] = INCGFX_U32("graphics/pokemon/shellos/east/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_ShellosEast[] = INCGFX_U16("graphics/pokemon/shellos/east/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_ShellosPatinaEast[] = INCGFX_U16("graphics/pokemon/shellos/east/patina_shiny.pal", ".gbapal");
     const u8 gMonIcon_ShellosEast[] = INCGFX_U8("graphics/pokemon/shellos/east/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_ShellosPatinaEast[] = INCGFX_U8("graphics/pokemon/shellos/east/patina_icon.png", ".4bpp.rlfast");
 
 #if OW_POKEMON_OBJECT_EVENTS
     const u32 gObjectEventPic_ShellosWestSea[] = INCGFX_COMP("graphics/pokemon/shellos/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
@@ -15180,20 +15186,26 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 
     const u32 gMonFrontPic_GastrodonWestSea[] = INCGFX_U32("graphics/pokemon/gastrodon/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_GastrodonWestSea[] = INCGFX_U16("graphics/pokemon/gastrodon/normal.pal", ".gbapal");
+    const u16 gMonPalette_GastrodonPatinaWest[] = INCGFX_U16("graphics/pokemon/gastrodon/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_GastrodonWestSea[] = INCGFX_U32("graphics/pokemon/gastrodon/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_GastrodonWestSea[] = INCGFX_U16("graphics/pokemon/gastrodon/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_GastrodonPatinaWest[] = INCGFX_U16("graphics/pokemon/gastrodon/patina_shiny.pal", ".gbapal");
     const u8 gMonIcon_GastrodonWestSea[] = INCGFX_U8("graphics/pokemon/gastrodon/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_GastrodonPatinaWest[] = INCGFX_U8("graphics/pokemon/gastrodon/patina_icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Gastrodon[] = INCGFX_U8("graphics/pokemon/gastrodon/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 
     const u32 gMonFrontPic_GastrodonEast[] = INCGFX_U32("graphics/pokemon/gastrodon/east/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_GastrodonEast[] = INCGFX_U16("graphics/pokemon/gastrodon/east/normal.pal", ".gbapal");
+    const u16 gMonPalette_GastrodonPatinaEast[] = INCGFX_U16("graphics/pokemon/gastrodon/east/patina_normal.pal", ".gbapal");
     const u16 gMonPalette_GastrodonPatina[] = INCGFX_U16("graphics/pokemon/gastrodon/east/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_GastrodonEast[] = INCGFX_U32("graphics/pokemon/gastrodon/east/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_GastrodonEast[] = INCGFX_U16("graphics/pokemon/gastrodon/east/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_GastrodonPatinaEast[] = INCGFX_U16("graphics/pokemon/gastrodon/east/patina_shiny.pal", ".gbapal");
     const u16 gMonShinyPalette_GastrodonPatina[] = INCGFX_U16("graphics/pokemon/gastrodon/east/patina_shiny.pal", ".gbapal");
     const u8 gMonIcon_GastrodonEast[] = INCGFX_U8("graphics/pokemon/gastrodon/east/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_GastrodonPatinaEast[] = INCGFX_U8("graphics/pokemon/gastrodon/east/patina_icon.png", ".4bpp.rlfast");
 #if OW_POKEMON_OBJECT_EVENTS
     const u32 gObjectEventPic_GastrodonWestSea[] = INCGFX_COMP("graphics/pokemon/gastrodon/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
     const u32 gObjectEventPic_GastrodonEast[] = INCGFX_COMP("graphics/pokemon/gastrodon/east/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
