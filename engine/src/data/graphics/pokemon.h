@@ -8745,18 +8745,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Sneasel[] = INCGFX_U32("graphics/pokemon/sneasel/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Sneasel[] = INCGFX_U16("graphics/pokemon/sneasel/normal.pal", ".gbapal");
+    const u16 gMonPalette_SneaselPatina[] = INCGFX_U16("graphics/pokemon/sneasel/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Sneasel[] = INCGFX_U32("graphics/pokemon/sneasel/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Sneasel[] = INCGFX_U16("graphics/pokemon/sneasel/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_SneaselPatina[] = INCGFX_U16("graphics/pokemon/sneasel/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Sneasel[] = INCGFX_U32("graphics/pokemon/sneasel/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Sneasel[] = INCGFX_U16("graphics/pokemon/sneasel/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_SneaselPatina[] = INCGFX_U16("graphics/pokemon/sneasel/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Sneasel[] = INCGFX_U32("graphics/pokemon/sneasel/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Sneasel[] = INCGFX_U16("graphics/pokemon/sneasel/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_SneaselPatina[] = INCGFX_U16("graphics/pokemon/sneasel/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Sneasel[] = INCGFX_U8("graphics/pokemon/sneasel/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_SneaselPatina[] = INCGFX_U8("graphics/pokemon/sneasel/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Sneasel[] = INCGFX_U8("graphics/pokemon/sneasel/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_SneaselPatina[] = INCGFX_U8("graphics/pokemon/sneasel/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Sneasel[] = INCGFX_U8("graphics/pokemon/sneasel/footprint.png", ".1bpp");
@@ -8827,9 +8833,12 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 
     const u32 gMonFrontPic_Sneasler[] = INCGFX_U32("graphics/pokemon/sneasler/front.png", ".4bpp.smol");
     const u16 gMonPalette_Sneasler[] = INCGFX_U16("graphics/pokemon/sneasler/normal.pal", ".gbapal");
+    const u16 gMonPalette_SneaslerPatina[] = INCGFX_U16("graphics/pokemon/sneasler/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Sneasler[] = INCGFX_U32("graphics/pokemon/sneasler/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Sneasler[] = INCGFX_U16("graphics/pokemon/sneasler/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_SneaslerPatina[] = INCGFX_U16("graphics/pokemon/sneasler/patina_shiny.pal", ".gbapal");
     const u8 gMonIcon_Sneasler[] = INCGFX_U8("graphics/pokemon/sneasler/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_SneaslerPatina[] = INCGFX_U8("graphics/pokemon/sneasler/patina_icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Sneasler[] = INCGFX_U8("graphics/pokemon/sneasler/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
