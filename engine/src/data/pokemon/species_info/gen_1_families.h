@@ -21278,9 +21278,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .pokemonOffset = 2,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Beedrill,
-        .frontPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(64, 48) : MON_COORDS_SIZE(64, 56),
-        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 9 : 5,
+        .frontPic = gMonFrontPic_BeedrillMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 2,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 5),
             ANIMCMD_FRAME(1, 35),
@@ -21290,28 +21290,30 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             ANIMCMD_FRAME(1, 20),
             ANIMCMD_FRAME(0, 10),
         ),
-        .frontAnimId = P_GBA_STYLE_SPECIES_GFX ? ANIM_H_VIBRATE : ANIM_ZIGZAG_SLOW,
-        .enemyMonElevation = P_GBA_STYLE_SPECIES_GFX ? 8 : 9,
-        .backPic = gMonBackPic_Beedrill,
-        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(64, 48) : MON_COORDS_SIZE(64, 56),
-        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 9 : 5,
+        .frontAnimId = ANIM_H_VIBRATE,
+        .enemyMonElevation = 5,
+        .backPic = gMonBackPic_BeedrillMega,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 5,
         .backAnimId = BACK_ANIM_H_VIBRATE,
-        .palette = gMonPalette_Beedrill,
-        .shinyPalette = gMonShinyPalette_Beedrill,
-        .iconSprite = gMonIcon_Beedrill,
+        .palette = gMonPalette_BeedrillMega,
+        .shinyPalette = gMonShinyPalette_BeedrillMega,
+        .iconSprite = gMonIcon_BeedrillMega,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(4, 15, SHADOW_SIZE_M)
+        SHADOW(1, 14, SHADOW_SIZE_S)
         FOOTPRINT(Beedrill)
+    #if OW_BATTLE_ONLY_FORMS
         OVERWORLD(
-            sPicTable_Beedrill,
+            sPicTable_BeedrillMega,
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
-            gOverworldPalette_Beedrill,
-            gShinyOverworldPalette_Beedrill
+            gOverworldPalette_BeedrillMega,
+            gShinyOverworldPalette_BeedrillMega
         )
+    #endif //OW_BATTLE_ONLY_FORMS
         .levelUpLearnset = sBeedrillPatinaLevelUpLearnset,
         .teachableLearnset = sBeedrillPatinaTeachableLearnset,
         .formSpeciesIdTable = sBeedrillFormSpeciesIdTable,
