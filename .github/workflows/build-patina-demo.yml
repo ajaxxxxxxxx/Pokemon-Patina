@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/patina-stability'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/patina-stability' || github.ref == 'refs/heads/TrainerSpriteLibrary'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
