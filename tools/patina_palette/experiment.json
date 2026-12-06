@@ -3,7 +3,7 @@
     {
       "id": "shellos-west",
       "species": "SPECIES_SHELLOS_PATINA",
-      "symbol": "ShellosPatina",
+      "symbol": "ShellosPatinaWest",
       "base_symbol": "ShellosWestSea",
       "groups": [
         {
@@ -153,7 +153,9 @@
         }
       ],
       "species_file": "gen_4_families.h",
-      "preview_only": true
+      "species": "SPECIES_GASTRODON_PATINA",
+      "symbol": "GastrodonPatinaWest",
+      "base_symbol": "GastrodonWestSea"
     },
     {
       "id": "shellos-east",
@@ -324,12 +326,14 @@
         }
       ],
       "species_file": "gen_4_families.h",
-      "preview_only": true
+      "species": "SPECIES_SHELLOS_PATINA_EAST",
+      "symbol": "ShellosPatinaEast",
+      "base_symbol": "ShellosEast"
     },
     {
       "id": "gastrodon-east",
-      "species": "SPECIES_GASTRODON_PATINA",
-      "symbol": "GastrodonPatina",
+      "species": "SPECIES_GASTRODON_PATINA_EAST",
+      "symbol": "GastrodonPatinaEast",
       "base_symbol": "GastrodonEast",
       "groups": [
         {
