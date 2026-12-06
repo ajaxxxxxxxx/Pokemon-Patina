@@ -438,9 +438,11 @@ generated: $(AUTO_GEN_TARGETS)
 %.wav: ;
 %.pory: ;
 
-data/%.inc: data/%.pory tools/poryscript/font_config.json tools/poryscript/command_config.json
+ifneq ($(strip $(PORYSCRIPT_SOURCES)),)
+$(PORYSCRIPT_SOURCES:.pory=.inc): %.inc: %.pory tools/poryscript/font_config.json tools/poryscript/command_config.json
 	@test -x "$(PORYSCRIPT)" || { echo 'Install Poryscript: python3 ../tools/pory/install.py poryscript' >&2; exit 1; }
 	$(PORYSCRIPT) -i $< -o $@ -fc tools/poryscript/font_config.json -cc tools/poryscript/command_config.json
+endif
 
 %.1bpp:     %.png  ; $(GFX) $< $@
 %.4bpp:     %.png  ; $(GFX) $< $@
