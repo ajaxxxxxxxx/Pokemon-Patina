@@ -1134,3 +1134,12 @@ Modifications: Battle and presentation canvas adaptation, overworld frame orderi
 Location: assets/trainer_library/converted/professor_mangrove/ and assets/item_library/converted/mangrove_lab/
 
 See assets/PROVENANCE.md and assets/catalog.json for individual records. These entries document library availability, not in-game use. The Patina CC0 dedication does not override external source terms.
+
+
+ACTIVE ENGINE FONT
+Asset: FireRed/LeafGreen normal Latin font with RSE spacing
+Author: PurrfectDoodle (spacing adaptation of original Pokémon font)
+Source: https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/main/User%20Interface/Fonts/PurrfectDoodle
+Source terms: community free-to-use asset repository; no independent CC0 claim.
+Installation: replace engine/graphics/fonts/latin_normal.png only, as documented by author; existing glyph widths retained.
+Source blob: 47ebe62c1998ce239a0d80e958b7db6f226d0802
