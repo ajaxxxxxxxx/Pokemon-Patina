@@ -9005,10 +9005,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(64, 40) : MON_COORDS_SIZE(56, 32),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 15 : 17,
         .backAnimId = BACK_ANIM_TRIANGLE_DOWN,
-        .palette = gMonPalette_Dunsparce,
-        .shinyPalette = gMonShinyPalette_Dunsparce,
-        .iconSprite = gMonIcon_Dunsparce,
-        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 2 : 0,
+        .palette = gMonPalette_DunsparcePatina,
+        .shinyPalette = gMonShinyPalette_DunsparcePatina,
+        .iconSprite = gMonIcon_DunsparcePatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 4 : 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, -4, SHADOW_SIZE_M)
         FOOTPRINT(Dunsparce)
@@ -9075,10 +9075,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 11,
         //.backAnimId = BACK_ANIM_NONE,
-        .palette = gMonPalette_Dudunsparce,
-        .shinyPalette = gMonShinyPalette_Dudunsparce,
-        .iconSprite = gMonIcon_Dudunsparce,
-        .iconPalIndex = 0,
+        .palette = gMonPalette_DudunsparcePatina,
+        .shinyPalette = gMonShinyPalette_DudunsparcePatina,
+        .iconSprite = gMonIcon_DudunsparcePatina,
+        .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 5, SHADOW_SIZE_L)
         FOOTPRINT(Dudunsparce)

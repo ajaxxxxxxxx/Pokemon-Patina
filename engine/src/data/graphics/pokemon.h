@@ -8430,18 +8430,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Dunsparce[] = INCGFX_U32("graphics/pokemon/dunsparce/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Dunsparce[] = INCGFX_U16("graphics/pokemon/dunsparce/normal.pal", ".gbapal");
+    const u16 gMonPalette_DunsparcePatina[] = INCGFX_U16("graphics/pokemon/dunsparce/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Dunsparce[] = INCGFX_U32("graphics/pokemon/dunsparce/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Dunsparce[] = INCGFX_U16("graphics/pokemon/dunsparce/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_DunsparcePatina[] = INCGFX_U16("graphics/pokemon/dunsparce/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Dunsparce[] = INCGFX_U32("graphics/pokemon/dunsparce/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Dunsparce[] = INCGFX_U16("graphics/pokemon/dunsparce/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_DunsparcePatina[] = INCGFX_U16("graphics/pokemon/dunsparce/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Dunsparce[] = INCGFX_U32("graphics/pokemon/dunsparce/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Dunsparce[] = INCGFX_U16("graphics/pokemon/dunsparce/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_DunsparcePatina[] = INCGFX_U16("graphics/pokemon/dunsparce/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Dunsparce[] = INCGFX_U8("graphics/pokemon/dunsparce/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_DunsparcePatina[] = INCGFX_U8("graphics/pokemon/dunsparce/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Dunsparce[] = INCGFX_U8("graphics/pokemon/dunsparce/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_DunsparcePatina[] = INCGFX_U8("graphics/pokemon/dunsparce/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Dunsparce[] = INCGFX_U8("graphics/pokemon/dunsparce/footprint.png", ".1bpp");
@@ -8456,8 +8462,11 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 
 #if P_GEN_9_CROSS_EVOS
     const u16 gMonPalette_Dudunsparce[] = INCGFX_U16("graphics/pokemon/dudunsparce/normal.pal", ".gbapal");
+    const u16 gMonPalette_DudunsparcePatina[] = INCGFX_U16("graphics/pokemon/dudunsparce/patina_normal.pal", ".gbapal");
     const u16 gMonShinyPalette_Dudunsparce[] = INCGFX_U16("graphics/pokemon/dudunsparce/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_DudunsparcePatina[] = INCGFX_U16("graphics/pokemon/dudunsparce/patina_shiny.pal", ".gbapal");
     const u8 gMonIcon_Dudunsparce[] = INCGFX_U8("graphics/pokemon/dudunsparce/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_DudunsparcePatina[] = INCGFX_U8("graphics/pokemon/dudunsparce/patina_icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Dudunsparce[] = INCGFX_U8("graphics/pokemon/dudunsparce/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
