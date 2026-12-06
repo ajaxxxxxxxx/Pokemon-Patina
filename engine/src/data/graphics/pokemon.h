@@ -9313,18 +9313,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Houndour[] = INCGFX_U32("graphics/pokemon/houndour/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Houndour[] = INCGFX_U16("graphics/pokemon/houndour/normal.pal", ".gbapal");
+    const u16 gMonPalette_HoundourPatina[] = INCGFX_U16("graphics/pokemon/houndour/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Houndour[] = INCGFX_U32("graphics/pokemon/houndour/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Houndour[] = INCGFX_U16("graphics/pokemon/houndour/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_HoundourPatina[] = INCGFX_U16("graphics/pokemon/houndour/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Houndour[] = INCGFX_U32("graphics/pokemon/houndour/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Houndour[] = INCGFX_U16("graphics/pokemon/houndour/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_HoundourPatina[] = INCGFX_U16("graphics/pokemon/houndour/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Houndour[] = INCGFX_U32("graphics/pokemon/houndour/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Houndour[] = INCGFX_U16("graphics/pokemon/houndour/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_HoundourPatina[] = INCGFX_U16("graphics/pokemon/houndour/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Houndour[] = INCGFX_U8("graphics/pokemon/houndour/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_HoundourPatina[] = INCGFX_U8("graphics/pokemon/houndour/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Houndour[] = INCGFX_U8("graphics/pokemon/houndour/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_HoundourPatina[] = INCGFX_U8("graphics/pokemon/houndour/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Houndour[] = INCGFX_U8("graphics/pokemon/houndour/footprint.png", ".1bpp");
@@ -9354,8 +9360,10 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Houndoom[] = INCGFX_U8("graphics/pokemon/houndoom/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_HoundoomPatina[] = INCGFX_U8("graphics/pokemon/houndoom/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Houndoom[] = INCGFX_U8("graphics/pokemon/houndoom/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_HoundoomPatina[] = INCGFX_U8("graphics/pokemon/houndoom/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Houndoom[] = INCGFX_U8("graphics/pokemon/houndoom/footprint.png", ".1bpp");
@@ -9384,6 +9392,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonShinyPalette_HoundoomMega[] = INCGFX_U16("graphics/pokemon/houndoom/mega/shiny.pal", ".gbapal");
     const u16 gMonShinyPalette_HoundoomPatinaMega[] = INCGFX_U16("graphics/pokemon/houndoom/mega/patina_shiny.pal", ".gbapal");
     const u8 gMonIcon_HoundoomMega[] = INCGFX_U8("graphics/pokemon/houndoom/mega/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_HoundoomPatinaMega[] = INCGFX_U8("graphics/pokemon/houndoom/mega/patina_icon.png", ".4bpp.rlfast");
 #if OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
     const u32 gObjectEventPic_HoundoomMega[] = INCGFX_COMP("graphics/pokemon/houndoom/mega/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE

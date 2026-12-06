@@ -9456,10 +9456,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(40, 40) : MON_COORDS_SIZE(40, 48),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 12 : 10,
         .backAnimId = BACK_ANIM_V_SHAKE,
-        .palette = gMonPalette_Houndour,
-        .shinyPalette = gMonShinyPalette_Houndour,
-        .iconSprite = gMonIcon_Houndour,
-        .iconPalIndex = 0,
+        .palette = gMonPalette_HoundourPatina,
+        .shinyPalette = gMonShinyPalette_HoundourPatina,
+        .iconSprite = gMonIcon_HoundourPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 3 : 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
         SHADOW(0, 4, SHADOW_SIZE_M)
         FOOTPRINT(Houndour)
@@ -9528,8 +9528,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .backAnimId = BACK_ANIM_V_SHAKE,
         .palette = gMonPalette_HoundoomPatina,
         .shinyPalette = gMonShinyPalette_HoundoomPatina,
-        .iconSprite = gMonIcon_Houndoom,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_HoundoomPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 3 : 3,
 #if P_GENDER_DIFFERENCES && !P_GBA_STYLE_SPECIES_GFX
         .frontPicFemale = gMonFrontPic_HoundoomF,
         .frontPicSizeFemale = MON_COORDS_SIZE(64, 64),
@@ -9606,8 +9606,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .backAnimId = BACK_ANIM_V_SHAKE,
         .palette = gMonPalette_HoundoomPatinaMega,
         .shinyPalette = gMonShinyPalette_HoundoomPatinaMega,
-        .iconSprite = gMonIcon_HoundoomMega,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_HoundoomPatinaMega,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(-5, 13, SHADOW_SIZE_L)
         FOOTPRINT(Houndoom)
