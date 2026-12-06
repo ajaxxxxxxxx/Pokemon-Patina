@@ -1109,3 +1109,28 @@ MALACONDA: paintseagull; White adaptation; https://www.smogon.com/forums/threads
 SMOKOMODO: CAP community; author not verified; Sun adaptation; https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
 SNAELSTROM: StephXPM; Sun adaptation; https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
 CAP POKEDEX TEXT IMPORT END
+
+DEVELOPER-ONLY ASSET LIBRARY (not active engine registrations)
+
+Asset: Screen Smith Forest NPCs, Miners & Construction, Townspeople, Townspeople 2, Water NPCs — 80 character sets
+Author / publisher: Screen Smith
+URL: https://screensmith.itch.io/
+License: CC0 per reviewed source notices; preserve requested AI-generation disclosure. Artwork generated using Retro Diffusion.
+Modifications: Individual portrait extraction, indexed GBA palette reduction, frame extraction, padding and animation ordering.
+Location: assets/trainer_library/converted/screensmith_*
+
+Asset: Openmon Item Icons — 100 individual icons
+Publisher: Screen Smith; commissioned artwork, individual illustrator not identified in supplied material.
+URL: https://screensmith.itch.io/
+License: CC0 per reviewed source notice.
+Modifications: Individual icon extraction, canvas fitting and indexed palette conversion.
+Location: assets/item_library/converted/openmon/
+
+Asset: Mad Professor v4.0 — Professor Mangrove and 40 laboratory props
+Author: Ian Skelskey
+URL: https://ianskelskey.itch.io/mad-professor
+License: Source-specific game-use terms; unchanged redistribution prohibited. Original archive not included. Verify applicable terms before downstream reuse.
+Modifications: Battle and presentation canvas adaptation, overworld frame ordering, laboratory prop extraction and indexed palette conversion.
+Location: assets/trainer_library/converted/professor_mangrove/ and assets/item_library/converted/mangrove_lab/
+
+See assets/PROVENANCE.md and assets/catalog.json for individual records. These entries document library availability, not in-game use. The Patina CC0 dedication does not override external source terms.
