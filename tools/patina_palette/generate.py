@@ -150,10 +150,15 @@ def run(root, config, output):
                 indices=choose(n,counts,rule) if groups is None else apply_groups(n,groups)[1]
                 dest=output/character["id"]/form["id"]/("gba" if gba else "standard")
                 dest.mkdir(parents=True,exist_ok=True)
+                generated_palettes={}
                 for name,colors in (("normal",n),("shiny",s)):
                     new=recolor(colors,indices,name=="shiny") if groups is None else apply_groups(colors,groups,name=="shiny")[0]
                     assert new[0]==colors[0] and len(new)==16
                     assert all(new[i]==colors[i] for i in range(16) if i not in indices)
+                    generated_palettes[name]=new
+                if rule.get("swap_normal_shiny",False):
+                    generated_palettes["normal"],generated_palettes["shiny"]=generated_palettes["shiny"],generated_palettes["normal"]
+                for name,new in generated_palettes.items():
                     write_pal(dest/f"{name}.pal",new)
                     for path in paths:
                         preview(path,new,dest/f"{name}_{path.name}")
@@ -161,7 +166,7 @@ def run(root, config, output):
                             assert original.size==generated.size and list(original.getdata())==list(generated.getdata())
                 icon=folder/f"icon{suffix}.png"
                 if icon.exists():
-                    normal_new=recolor(n,indices) if groups is None else apply_groups(n,groups)[0]
+                    normal_new=generated_palettes["normal"]
                     icon_preview(icon,dest/"icon.png",n,normal_new)
                 report.append({"character":character["id"],"form":form["id"],"style":dest.name,
                     "indices":indices,"coverage":sum(counts[i] for i in indices)/max(1,sum(counts.values())),
