@@ -3746,18 +3746,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Shellder[] = INCGFX_U32("graphics/pokemon/shellder/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Shellder[] = INCGFX_U16("graphics/pokemon/shellder/normal.pal", ".gbapal");
+    const u16 gMonPalette_ShellderPatina[] = INCGFX_U16("graphics/pokemon/shellder/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Shellder[] = INCGFX_U32("graphics/pokemon/shellder/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Shellder[] = INCGFX_U16("graphics/pokemon/shellder/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_ShellderPatina[] = INCGFX_U16("graphics/pokemon/shellder/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Shellder[] = INCGFX_U32("graphics/pokemon/shellder/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Shellder[] = INCGFX_U16("graphics/pokemon/shellder/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_ShellderPatina[] = INCGFX_U16("graphics/pokemon/shellder/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Shellder[] = INCGFX_U32("graphics/pokemon/shellder/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Shellder[] = INCGFX_U16("graphics/pokemon/shellder/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_ShellderPatina[] = INCGFX_U16("graphics/pokemon/shellder/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Shellder[] = INCGFX_U8("graphics/pokemon/shellder/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_ShellderPatina[] = INCGFX_U8("graphics/pokemon/shellder/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Shellder[] = INCGFX_U8("graphics/pokemon/shellder/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_ShellderPatina[] = INCGFX_U8("graphics/pokemon/shellder/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Shellder[] = INCGFX_U8("graphics/pokemon/shellder/footprint.png", ".1bpp");
@@ -3773,18 +3779,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Cloyster[] = INCGFX_U32("graphics/pokemon/cloyster/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Cloyster[] = INCGFX_U16("graphics/pokemon/cloyster/normal.pal", ".gbapal");
+    const u16 gMonPalette_CloysterPatina[] = INCGFX_U16("graphics/pokemon/cloyster/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Cloyster[] = INCGFX_U32("graphics/pokemon/cloyster/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Cloyster[] = INCGFX_U16("graphics/pokemon/cloyster/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_CloysterPatina[] = INCGFX_U16("graphics/pokemon/cloyster/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Cloyster[] = INCGFX_U32("graphics/pokemon/cloyster/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Cloyster[] = INCGFX_U16("graphics/pokemon/cloyster/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_CloysterPatina[] = INCGFX_U16("graphics/pokemon/cloyster/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Cloyster[] = INCGFX_U32("graphics/pokemon/cloyster/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Cloyster[] = INCGFX_U16("graphics/pokemon/cloyster/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_CloysterPatina[] = INCGFX_U16("graphics/pokemon/cloyster/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Cloyster[] = INCGFX_U8("graphics/pokemon/cloyster/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_CloysterPatina[] = INCGFX_U8("graphics/pokemon/cloyster/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Cloyster[] = INCGFX_U8("graphics/pokemon/cloyster/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_CloysterPatina[] = INCGFX_U8("graphics/pokemon/cloyster/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Cloyster[] = INCGFX_U8("graphics/pokemon/cloyster/footprint.png", ".1bpp");

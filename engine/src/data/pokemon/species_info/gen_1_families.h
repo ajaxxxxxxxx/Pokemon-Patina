@@ -22191,10 +22191,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(56, 48) : MON_COORDS_SIZE(48, 24),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 11 : 21,
         .backAnimId = BACK_ANIM_DIP_RIGHT_SIDE,
-        .palette = gMonPalette_Shellder,
-        .shinyPalette = gMonShinyPalette_Shellder,
-        .iconSprite = gMonIcon_Shellder,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_ShellderPatina,
+        .shinyPalette = gMonShinyPalette_ShellderPatina,
+        .iconSprite = gMonIcon_ShellderPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 1 : 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
         SHADOW(0, -4, SHADOW_SIZE_S)
         FOOTPRINT(Shellder)
@@ -22269,10 +22269,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 6 : 7,
         .backAnimId = BACK_ANIM_TRIANGLE_DOWN,
-        .palette = gMonPalette_Cloyster,
-        .shinyPalette = gMonShinyPalette_Cloyster,
-        .iconSprite = gMonIcon_Cloyster,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_CloysterPatina,
+        .shinyPalette = gMonShinyPalette_CloysterPatina,
+        .iconSprite = gMonIcon_CloysterPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 0 : 4,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(4, 8, SHADOW_SIZE_M)
         FOOTPRINT(Cloyster)
