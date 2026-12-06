@@ -8310,18 +8310,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Girafarig[] = INCGFX_U32("graphics/pokemon/girafarig/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Girafarig[] = INCGFX_U16("graphics/pokemon/girafarig/normal.pal", ".gbapal");
+    const u16 gMonPalette_GirafarigPatina[] = INCGFX_U16("graphics/pokemon/girafarig/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Girafarig[] = INCGFX_U32("graphics/pokemon/girafarig/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Girafarig[] = INCGFX_U16("graphics/pokemon/girafarig/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_GirafarigPatina[] = INCGFX_U16("graphics/pokemon/girafarig/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Girafarig[] = INCGFX_U32("graphics/pokemon/girafarig/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Girafarig[] = INCGFX_U16("graphics/pokemon/girafarig/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_GirafarigPatina[] = INCGFX_U16("graphics/pokemon/girafarig/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Girafarig[] = INCGFX_U32("graphics/pokemon/girafarig/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Girafarig[] = INCGFX_U16("graphics/pokemon/girafarig/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_GirafarigPatina[] = INCGFX_U16("graphics/pokemon/girafarig/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Girafarig[] = INCGFX_U8("graphics/pokemon/girafarig/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_GirafarigPatina[] = INCGFX_U8("graphics/pokemon/girafarig/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Girafarig[] = INCGFX_U8("graphics/pokemon/girafarig/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_GirafarigPatina[] = INCGFX_U8("graphics/pokemon/girafarig/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Girafarig[] = INCGFX_U8("graphics/pokemon/girafarig/footprint.png", ".1bpp");
@@ -8345,9 +8351,12 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if P_GEN_9_CROSS_EVOS
     const u32 gMonFrontPic_Farigiraf[] = INCGFX_U32("graphics/pokemon/farigiraf/front.png", ".4bpp.smol");
     const u16 gMonPalette_Farigiraf[] = INCGFX_U16("graphics/pokemon/farigiraf/normal.pal", ".gbapal");
+    const u16 gMonPalette_FarigirafPatina[] = INCGFX_U16("graphics/pokemon/farigiraf/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Farigiraf[] = INCGFX_U32("graphics/pokemon/farigiraf/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Farigiraf[] = INCGFX_U16("graphics/pokemon/farigiraf/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_FarigirafPatina[] = INCGFX_U16("graphics/pokemon/farigiraf/patina_shiny.pal", ".gbapal");
     const u8 gMonIcon_Farigiraf[] = INCGFX_U8("graphics/pokemon/farigiraf/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_FarigirafPatina[] = INCGFX_U8("graphics/pokemon/farigiraf/patina_icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Farigiraf[] = INCGFX_U8("graphics/pokemon/farigiraf/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
