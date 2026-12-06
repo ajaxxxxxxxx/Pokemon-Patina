@@ -57,22 +57,25 @@ def integrate(engine, config, preview):
             if not match:
                 raise ValueError("Missing species block: "+species)
             block=match.group()
-            if ".isPatinianForm = TRUE" not in block:
+            if ".isPatinianForm = TRUE" not in block and not (species == "SPECIES_CAUSTOLA" and symbol == "Caustola" and form["source"] == "corsola" and rule.get("asset_prefix") == "caustola"):
                 raise ValueError("Refusing nonregional species: "+species)
+            asset_prefix = rule.get("asset_prefix", "patina")
+            if asset_prefix not in ("patina", "caustola") or (asset_prefix == "caustola" and species != "SPECIES_CAUSTOLA"):
+                raise ValueError("Invalid asset prefix")
             icon_indices={}
             for style,suffix in (("standard",""),("gba","_gba")):
                 dest=preview/character["id"]/form["id"]/style
                 if not dest.exists():
                     continue
                 for kind,prefix in (("normal","gMonPalette_"),("shiny","gMonShinyPalette_")):
-                    name=f"patina_{kind}{suffix}.pal"
+                    name=f"{asset_prefix}_{kind}{suffix}.pal"
                     write_pal(source/name,read_pal(dest/f"{kind}.pal"))
                     old=f'const u16 {prefix}{base}[] = INCGFX_U16("graphics/pokemon/{form["source"]}/{kind}{suffix}.pal", ".gbapal");'
                     new=f'const u16 {prefix}{symbol}[] = INCGFX_U16("graphics/pokemon/{form["source"]}/{name}", ".gbapal");'
                     if new not in gfx:
                         gfx=replace_once(gfx,old,old+"\n    "+new)
                 if (dest/"icon.png").exists():
-                    name=f"patina_icon{suffix}.png"
+                    name=f"{asset_prefix}_icon{suffix}.png"
                     idx,error=remap_icon(dest/"icon.png",source/name,palettes)
                     icon_indices[style]=idx
                     (dest/"icon.png").replace(dest/"icon_ideal.png")
