@@ -19,3 +19,7 @@ Engine target: [pokeemerald-expansion 1.17.2](https://github.com/rh-hideout/poke
 Independently original Pokémon Patina content is dedicated to the public domain under **CC0 1.0 Universal**, to the extent the project has authority to dedicate it. This is not a repository-wide license: all inherited, imported, copied, adapted, reused, or modified third-party content remains subject to its applicable source terms. Permissions do not automatically extend to downstream projects.
 
 Read the [full scope and exclusions](LICENSE-PATINA.md), [third-party credits](design-notes/credits.txt), and [upstream credits](engine/CREDITS.md) before reusing material.
+
+## Development tools
+
+[Install Porytiles and Poryscript](tools/pory/README.md) for automated tileset and event script development.

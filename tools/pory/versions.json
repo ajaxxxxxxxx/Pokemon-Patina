@@ -1,0 +1,12 @@
+{
+  "porytiles": {
+    "version": "v2.0.0",
+    "url": "https://github.com/grunt-lucas/porytiles/releases/download/v2.0.0/porytiles-linux-amd64.zip",
+    "sha256": "68c904c3ff707ed2d6de0372073f165e627ec3ee7855eedbb3363184cc9212a4"
+  },
+  "poryscript": {
+    "version": "3.6.1",
+    "url": "https://github.com/huderlem/poryscript/releases/download/3.6.1/poryscript-linux.zip",
+    "sha256": "249f9adeb3b6d7f2e33347c1d0bce5f3ff8fb06e914c75b81d08187f8404c4ff"
+  }
+}

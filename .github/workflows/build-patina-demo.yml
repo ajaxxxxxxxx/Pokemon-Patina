@@ -20,6 +20,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3
+      - name: Install Poryscript if needed
+        run: |
+          if find engine/data -name '*.pory' -type f -print -quit | grep -q .; then
+            python3 tools/pory/install.py poryscript
+          fi
       - name: Compile Emerald demo
         working-directory: engine
         shell: bash

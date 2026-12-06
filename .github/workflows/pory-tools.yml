@@ -1,0 +1,27 @@
+name: Verify Pory development tools
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/pory/**'
+      - 'engine/tools/poryscript/*.json'
+      - '.github/workflows/pory-tools.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned tools
+        run: python3 tools/pory/install.py
+      - name: Check tools and compile a sample script
+        run: |
+          set -eu
+          engine/tools/porytiles/porytiles --help
+          engine/tools/porytiles/porytiles-legacy --help
+          engine/tools/poryscript/poryscript -v
+          printf 'script PatinaToolSmoke {\n    end\n}\n' > /tmp/patina-smoke.pory
+          engine/tools/poryscript/poryscript -i /tmp/patina-smoke.pory -o /tmp/patina-smoke.inc -fc engine/tools/poryscript/font_config.json -cc engine/tools/poryscript/command_config.json
+          grep -q PatinaToolSmoke /tmp/patina-smoke.inc
+          cat /tmp/patina-smoke.inc

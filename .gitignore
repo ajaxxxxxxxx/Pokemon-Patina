@@ -78,3 +78,8 @@ __pycache__
 /tools/cap_import/.work/
 /tools/cap_import/.venv/
 /tools/cap_import/__pycache__/
+
+# Local Pory development binaries
+/engine/tools/porytiles/
+/engine/tools/poryscript/poryscript
+/engine/tools/poryscript/poryscript.exe

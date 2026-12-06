@@ -228,6 +228,7 @@ RAMSCRGEN    := $(TOOLS_DIR)/ramscrgen/ramscrgen$(EXE)
 FIX          := $(TOOLS_DIR)/gbafix/gbafix$(EXE)
 MAPJSON      := $(TOOLS_DIR)/mapjson/mapjson$(EXE)
 JSONPROC     := $(TOOLS_DIR)/jsonproc/jsonproc$(EXE)
+PORYSCRIPT   ?= $(TOOLS_DIR)/poryscript/poryscript$(EXE)
 TRAINERPROC  := $(TOOLS_DIR)/trainerproc/trainerproc$(EXE)
 PATCHELF     := $(TOOLS_DIR)/patchelf/patchelf$(EXE)
 ifeq ($(shell uname),Darwin)
@@ -424,6 +425,9 @@ include trainer_rules.mk
 # so you can't really call this rule directly
 AUTO_GEN_TARGETS += $(DATA_SRC_SUBDIR)/pokemon/patina_regional_level_up.h
 
+PORYSCRIPT_SOURCES := $(shell find data/ -type f -name '*.pory')
+AUTO_GEN_TARGETS += $(PORYSCRIPT_SOURCES:.pory=.inc)
+
 generated: $(AUTO_GEN_TARGETS)
 	@: # Silence the "Nothing to be done for `generated'" message, which some people were confusing for an error.
 
@@ -432,6 +436,11 @@ generated: $(AUTO_GEN_TARGETS)
 %.png: ;
 %.pal: ;
 %.wav: ;
+%.pory: ;
+
+data/%.inc: data/%.pory tools/poryscript/font_config.json tools/poryscript/command_config.json
+	@test -x "$(PORYSCRIPT)" || { echo 'Install Poryscript: python3 ../tools/pory/install.py poryscript' >&2; exit 1; }
+	$(PORYSCRIPT) -i $< -o $@ -fc tools/poryscript/font_config.json -cc tools/poryscript/command_config.json
 
 %.1bpp:     %.png  ; $(GFX) $< $@
 %.4bpp:     %.png  ; $(GFX) $< $@
