@@ -8673,18 +8673,30 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Shuckle[] = INCGFX_U32("graphics/pokemon/shuckle/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Shuckle[] = INCGFX_U16("graphics/pokemon/shuckle/normal.pal", ".gbapal");
+    const u16 gMonPalette_ShucklePatinaF[] = INCGFX_U16("graphics/pokemon/shuckle/patina_female_normal.pal", ".gbapal");
+    const u16 gMonPalette_ShucklePatina[] = INCGFX_U16("graphics/pokemon/shuckle/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Shuckle[] = INCGFX_U32("graphics/pokemon/shuckle/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Shuckle[] = INCGFX_U16("graphics/pokemon/shuckle/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_ShucklePatinaF[] = INCGFX_U16("graphics/pokemon/shuckle/patina_female_shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_ShucklePatina[] = INCGFX_U16("graphics/pokemon/shuckle/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Shuckle[] = INCGFX_U32("graphics/pokemon/shuckle/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Shuckle[] = INCGFX_U16("graphics/pokemon/shuckle/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_ShucklePatinaF[] = INCGFX_U16("graphics/pokemon/shuckle/patina_female_normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_ShucklePatina[] = INCGFX_U16("graphics/pokemon/shuckle/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Shuckle[] = INCGFX_U32("graphics/pokemon/shuckle/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Shuckle[] = INCGFX_U16("graphics/pokemon/shuckle/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_ShucklePatinaF[] = INCGFX_U16("graphics/pokemon/shuckle/patina_female_shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_ShucklePatina[] = INCGFX_U16("graphics/pokemon/shuckle/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Shuckle[] = INCGFX_U8("graphics/pokemon/shuckle/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_ShucklePatinaF[] = INCGFX_U8("graphics/pokemon/shuckle/patina_female_icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_ShucklePatina[] = INCGFX_U8("graphics/pokemon/shuckle/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Shuckle[] = INCGFX_U8("graphics/pokemon/shuckle/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_ShucklePatinaF[] = INCGFX_U8("graphics/pokemon/shuckle/patina_female_icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_ShucklePatina[] = INCGFX_U8("graphics/pokemon/shuckle/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Shuckle[] = INCGFX_U8("graphics/pokemon/shuckle/footprint.png", ".1bpp");

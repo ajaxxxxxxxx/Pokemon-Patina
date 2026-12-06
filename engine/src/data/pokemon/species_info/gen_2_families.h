@@ -9151,10 +9151,16 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(40, 48) : MON_COORDS_SIZE(48, 48),
         .backPicYOffset = 11,
         .backAnimId = BACK_ANIM_DIP_RIGHT_SIDE,
-        .palette = gMonPalette_Shuckle,
-        .shinyPalette = gMonShinyPalette_Shuckle,
-        .iconSprite = gMonIcon_Shuckle,
-        .iconPalIndex = 1,
+        .palette = gMonPalette_ShucklePatina,
+        .shinyPalette = gMonShinyPalette_ShucklePatina,
+        .iconSprite = gMonIcon_ShucklePatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 5 : 3,
+    #if P_GENDER_DIFFERENCES
+        .paletteFemale = gMonPalette_ShucklePatinaF,
+        .shinyPaletteFemale = gMonShinyPalette_ShucklePatinaF,
+        .iconSpriteFemale = gMonIcon_ShucklePatinaF,
+        .iconPalIndexFemale = P_GBA_STYLE_SPECIES_ICONS ? 5 : 1,
+    #endif //P_GENDER_DIFFERENCES
         .pokemonJumpType = PKMN_JUMP_TYPE_SLOW,
         SHADOW(1, 3, SHADOW_SIZE_M)
         FOOTPRINT(Shuckle)
