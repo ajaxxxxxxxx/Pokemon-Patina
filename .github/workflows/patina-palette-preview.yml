@@ -57,3 +57,13 @@ jobs:
             git commit -m "Integrate approved Ekans and Bellsprout regional families"
             git push origin HEAD:PatinaRegionColors
           fi
+
+      - name: Export regional battle sprite catalog
+        if: github.event_name == 'push'
+        run: python tools/patina_palette/catalog.py
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: patina-regional-catalog
+          path: regional-catalog/
+          if-no-files-found: error
