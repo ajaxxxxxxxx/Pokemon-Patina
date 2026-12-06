@@ -8244,10 +8244,10 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = 6,
         .backAnimId = BACK_ANIM_SHRINK_GROW_VIBRATE,
-        .palette = gMonPalette_Carnivine,
-        .shinyPalette = gMonShinyPalette_Carnivine,
-        .iconSprite = gMonIcon_Carnivine,
-        .iconPalIndex = 1,
+        .palette = gMonPalette_CarnivinePatina,
+        .shinyPalette = gMonShinyPalette_CarnivinePatina,
+        .iconSprite = gMonIcon_CarnivinePatina,
+        .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 9, SHADOW_SIZE_XL_BATTLE_ONLY)
         FOOTPRINT(Carnivine)

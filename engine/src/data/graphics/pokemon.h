@@ -15776,9 +15776,12 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if P_FAMILY_CARNIVINE
     const u32 gMonFrontPic_Carnivine[] = INCGFX_U32("graphics/pokemon/carnivine/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Carnivine[] = INCGFX_U16("graphics/pokemon/carnivine/normal.pal", ".gbapal");
+    const u16 gMonPalette_CarnivinePatina[] = INCGFX_U16("graphics/pokemon/carnivine/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Carnivine[] = INCGFX_U32("graphics/pokemon/carnivine/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Carnivine[] = INCGFX_U16("graphics/pokemon/carnivine/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_CarnivinePatina[] = INCGFX_U16("graphics/pokemon/carnivine/patina_shiny.pal", ".gbapal");
     const u8 gMonIcon_Carnivine[] = INCGFX_U8("graphics/pokemon/carnivine/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_CarnivinePatina[] = INCGFX_U8("graphics/pokemon/carnivine/patina_icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Carnivine[] = INCGFX_U8("graphics/pokemon/carnivine/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
