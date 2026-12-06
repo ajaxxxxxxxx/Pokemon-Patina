@@ -22345,10 +22345,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 48) : MON_COORDS_SIZE(48, 40),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 9 : 14,
         .backAnimId = BACK_ANIM_DIP_RIGHT_SIDE,
-        .palette = gMonPalette_Horsea,
-        .shinyPalette = gMonShinyPalette_Horsea,
-        .iconSprite = gMonIcon_Horsea,
-        .iconPalIndex = 0,
+        .palette = gMonPalette_HorseaPatina,
+        .shinyPalette = gMonShinyPalette_HorseaPatina,
+        .iconSprite = gMonIcon_HorseaPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 2 : 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 0, SHADOW_SIZE_S)
         FOOTPRINT(Horsea)
@@ -22424,10 +22424,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 48) : MON_COORDS_SIZE(64, 56),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 8 : 6,
         .backAnimId = BACK_ANIM_CONVEX_DOUBLE_ARC,
-        .palette = gMonPalette_Seadra,
-        .shinyPalette = gMonShinyPalette_Seadra,
-        .iconSprite = gMonIcon_Seadra,
-        .iconPalIndex = 0,
+        .palette = gMonPalette_SeadraPatina,
+        .shinyPalette = gMonShinyPalette_SeadraPatina,
+        .iconSprite = gMonIcon_SeadraPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 2 : 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(-2, 7, SHADOW_SIZE_M)
         FOOTPRINT(Seadra)
@@ -22512,10 +22512,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 6 : 7,
         .backAnimId = BACK_ANIM_SHAKE_GLOW_BLUE,
-        .palette = gMonPalette_Kingdra,
-        .shinyPalette = gMonShinyPalette_Kingdra,
-        .iconSprite = gMonIcon_Kingdra,
-        .iconPalIndex = 0,
+        .palette = gMonPalette_KingdraPatina,
+        .shinyPalette = gMonShinyPalette_KingdraPatina,
+        .iconSprite = gMonIcon_KingdraPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 1 : 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(3, 12, SHADOW_SIZE_M)
         FOOTPRINT(Kingdra)
