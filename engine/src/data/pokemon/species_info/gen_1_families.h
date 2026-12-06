@@ -22038,10 +22038,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(56, 40) : MON_COORDS_SIZE(64, 40),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 12 : 13,
         .backAnimId = BACK_ANIM_V_STRETCH,
-        .palette = gMonPalette_Grimer,
-        .shinyPalette = gMonShinyPalette_Grimer,
-        .iconSprite = gMonIcon_Grimer,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_GrimerPatina,
+        .shinyPalette = gMonShinyPalette_GrimerPatina,
+        .iconSprite = gMonIcon_GrimerPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 2 : 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(2, 3, SHADOW_SIZE_M)
         FOOTPRINT(Grimer)
@@ -22114,10 +22114,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 5 : 9,
         .backAnimId = BACK_ANIM_H_STRETCH,
-        .palette = gMonPalette_Muk,
-        .shinyPalette = gMonShinyPalette_Muk,
-        .iconSprite = gMonIcon_Muk,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_MukPatina,
+        .shinyPalette = gMonShinyPalette_MukPatina,
+        .iconSprite = gMonIcon_MukPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 2 : 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(-1, 6, SHADOW_SIZE_XL_BATTLE_ONLY)
         FOOTPRINT(Muk)

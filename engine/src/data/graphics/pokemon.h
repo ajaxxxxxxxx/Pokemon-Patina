@@ -3662,18 +3662,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Grimer[] = INCGFX_U32("graphics/pokemon/grimer/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Grimer[] = INCGFX_U16("graphics/pokemon/grimer/normal.pal", ".gbapal");
+    const u16 gMonPalette_GrimerPatina[] = INCGFX_U16("graphics/pokemon/grimer/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Grimer[] = INCGFX_U32("graphics/pokemon/grimer/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Grimer[] = INCGFX_U16("graphics/pokemon/grimer/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_GrimerPatina[] = INCGFX_U16("graphics/pokemon/grimer/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Grimer[] = INCGFX_U32("graphics/pokemon/grimer/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Grimer[] = INCGFX_U16("graphics/pokemon/grimer/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_GrimerPatina[] = INCGFX_U16("graphics/pokemon/grimer/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Grimer[] = INCGFX_U32("graphics/pokemon/grimer/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Grimer[] = INCGFX_U16("graphics/pokemon/grimer/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_GrimerPatina[] = INCGFX_U16("graphics/pokemon/grimer/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Grimer[] = INCGFX_U8("graphics/pokemon/grimer/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_GrimerPatina[] = INCGFX_U8("graphics/pokemon/grimer/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Grimer[] = INCGFX_U8("graphics/pokemon/grimer/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_GrimerPatina[] = INCGFX_U8("graphics/pokemon/grimer/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Grimer[] = INCGFX_U8("graphics/pokemon/grimer/footprint.png", ".1bpp");
@@ -3689,18 +3695,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Muk[] = INCGFX_U32("graphics/pokemon/muk/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Muk[] = INCGFX_U16("graphics/pokemon/muk/normal.pal", ".gbapal");
+    const u16 gMonPalette_MukPatina[] = INCGFX_U16("graphics/pokemon/muk/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Muk[] = INCGFX_U32("graphics/pokemon/muk/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Muk[] = INCGFX_U16("graphics/pokemon/muk/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_MukPatina[] = INCGFX_U16("graphics/pokemon/muk/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Muk[] = INCGFX_U32("graphics/pokemon/muk/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Muk[] = INCGFX_U16("graphics/pokemon/muk/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_MukPatina[] = INCGFX_U16("graphics/pokemon/muk/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Muk[] = INCGFX_U32("graphics/pokemon/muk/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Muk[] = INCGFX_U16("graphics/pokemon/muk/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_MukPatina[] = INCGFX_U16("graphics/pokemon/muk/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Muk[] = INCGFX_U8("graphics/pokemon/muk/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_MukPatina[] = INCGFX_U8("graphics/pokemon/muk/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Muk[] = INCGFX_U8("graphics/pokemon/muk/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_MukPatina[] = INCGFX_U8("graphics/pokemon/muk/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Muk[] = INCGFX_U8("graphics/pokemon/muk/footprint.png", ".1bpp");
