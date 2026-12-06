@@ -16645,9 +16645,12 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if P_FAMILY_PURRLOIN
     const u32 gMonFrontPic_Purrloin[] = INCGFX_U32("graphics/pokemon/purrloin/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Purrloin[] = INCGFX_U16("graphics/pokemon/purrloin/normal.pal", ".gbapal");
+    const u16 gMonPalette_PurrloinPatina[] = INCGFX_U16("graphics/pokemon/purrloin/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Purrloin[] = INCGFX_U32("graphics/pokemon/purrloin/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Purrloin[] = INCGFX_U16("graphics/pokemon/purrloin/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_PurrloinPatina[] = INCGFX_U16("graphics/pokemon/purrloin/patina_shiny.pal", ".gbapal");
     const u8 gMonIcon_Purrloin[] = INCGFX_U8("graphics/pokemon/purrloin/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_PurrloinPatina[] = INCGFX_U8("graphics/pokemon/purrloin/patina_icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Purrloin[] = INCGFX_U8("graphics/pokemon/purrloin/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
@@ -16661,9 +16664,12 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 
     const u32 gMonFrontPic_Liepard[] = INCGFX_U32("graphics/pokemon/liepard/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Liepard[] = INCGFX_U16("graphics/pokemon/liepard/normal.pal", ".gbapal");
+    const u16 gMonPalette_LiepardPatina[] = INCGFX_U16("graphics/pokemon/liepard/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Liepard[] = INCGFX_U32("graphics/pokemon/liepard/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Liepard[] = INCGFX_U16("graphics/pokemon/liepard/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_LiepardPatina[] = INCGFX_U16("graphics/pokemon/liepard/patina_shiny.pal", ".gbapal");
     const u8 gMonIcon_Liepard[] = INCGFX_U8("graphics/pokemon/liepard/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_LiepardPatina[] = INCGFX_U8("graphics/pokemon/liepard/patina_icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Liepard[] = INCGFX_U8("graphics/pokemon/liepard/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
