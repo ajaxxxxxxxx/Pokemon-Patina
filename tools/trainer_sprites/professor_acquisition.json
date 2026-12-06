@@ -1,0 +1,42 @@
+{
+  "professors": [
+    {
+      "id": "professor_mangrove",
+      "display_name": "Professor Mangrove",
+      "role": "Future antagonist",
+      "owner_approved": true,
+      "source": "https://ianskelskey.itch.io/mad-professor",
+      "artist": "Ian Skelskey",
+      "source_version": "4.0",
+      "permission": "Game use and modification allowed; as-is redistribution prohibited",
+      "status": "pending_download_and_game_specific_adaptation",
+      "planned_files": [
+        "professor_mangrove_front.png",
+        "professor_mangrove_overworld.png",
+        "professor_mangrove_vs.png",
+        "professor_mangrove_intro.png"
+      ],
+      "notes": "No battle back sprite in v4.0. Do not publish original pack or unmodified extracted files."
+    },
+    {
+      "id": "professor_hemlock",
+      "display_name": "Professor Hemlock",
+      "role": "Future antagonist; temporary demo intro presenter",
+      "owner_approved": true,
+      "source": "https://www.pokengine.org/trainers/01fpe18l/Bellis",
+      "terms": "https://beta.pokengine.org/legal/public-use-policy",
+      "artists": {
+        "battle": "Kyledove",
+        "overworld": "DiegoWT"
+      },
+      "commissioner": "Gavin Torem",
+      "permission": "Noncommercial use with credit; new-character repurposing and asset-library redistribution restricted; AI use prohibited",
+      "status": "blocked_pending_explicit_creator_permission",
+      "planned_files": [
+        "professor_hemlock_front.png",
+        "professor_hemlock_overworld.png"
+      ],
+      "notes": "No artwork acquired or committed. Obtain permission covering new character identity, public source repository, and intended workflow before import."
+    }
+  ]
+}
