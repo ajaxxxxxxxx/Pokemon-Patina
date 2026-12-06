@@ -639,7 +639,8 @@
           "id": "regional",
           "source": "beedrill/mega"
         }
-      ]
+      ],
+      "review_note": "Uses corrected vanilla Mega Beedrill graphics references"
     }
   ]
 }
