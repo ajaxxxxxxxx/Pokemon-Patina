@@ -21211,10 +21211,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(64, 48) : MON_COORDS_SIZE(64, 56),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 9 : 5,
         .backAnimId = BACK_ANIM_H_VIBRATE,
-        .palette = gMonPalette_Beedrill,
-        .shinyPalette = gMonShinyPalette_Beedrill,
-        .iconSprite = gMonIcon_Beedrill,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_BeedrillPatina,
+        .shinyPalette = gMonShinyPalette_BeedrillPatina,
+        .iconSprite = gMonIcon_BeedrillPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 1 : 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(4, 15, SHADOW_SIZE_M)
         FOOTPRINT(Beedrill)
@@ -21278,9 +21278,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .pokemonOffset = 2,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Beedrill,
-        .frontPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(64, 48) : MON_COORDS_SIZE(64, 56),
-        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 9 : 5,
+        .frontPic = gMonFrontPic_BeedrillMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 2,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 5),
             ANIMCMD_FRAME(1, 35),
@@ -21290,28 +21290,30 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             ANIMCMD_FRAME(1, 20),
             ANIMCMD_FRAME(0, 10),
         ),
-        .frontAnimId = P_GBA_STYLE_SPECIES_GFX ? ANIM_H_VIBRATE : ANIM_ZIGZAG_SLOW,
-        .enemyMonElevation = P_GBA_STYLE_SPECIES_GFX ? 8 : 9,
-        .backPic = gMonBackPic_Beedrill,
-        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(64, 48) : MON_COORDS_SIZE(64, 56),
-        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 9 : 5,
+        .frontAnimId = ANIM_H_VIBRATE,
+        .enemyMonElevation = 5,
+        .backPic = gMonBackPic_BeedrillMega,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 5,
         .backAnimId = BACK_ANIM_H_VIBRATE,
-        .palette = gMonPalette_Beedrill,
-        .shinyPalette = gMonShinyPalette_Beedrill,
-        .iconSprite = gMonIcon_Beedrill,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_BeedrillPatinaMega,
+        .shinyPalette = gMonShinyPalette_BeedrillPatinaMega,
+        .iconSprite = gMonIcon_BeedrillPatinaMega,
+        .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(4, 15, SHADOW_SIZE_M)
+        SHADOW(1, 14, SHADOW_SIZE_S)
         FOOTPRINT(Beedrill)
+    #if OW_BATTLE_ONLY_FORMS
         OVERWORLD(
-            sPicTable_Beedrill,
+            sPicTable_BeedrillMega,
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
-            gOverworldPalette_Beedrill,
-            gShinyOverworldPalette_Beedrill
+            gOverworldPalette_BeedrillMega,
+            gShinyOverworldPalette_BeedrillMega
         )
+    #endif //OW_BATTLE_ONLY_FORMS
         .levelUpLearnset = sBeedrillPatinaLevelUpLearnset,
         .teachableLearnset = sBeedrillPatinaTeachableLearnset,
         .formSpeciesIdTable = sBeedrillFormSpeciesIdTable,
@@ -21370,10 +21372,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 48) : MON_COORDS_SIZE(56, 48),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 9 : 10,
         .backAnimId = BACK_ANIM_TRIANGLE_DOWN,
-        .palette = gMonPalette_Ekans,
-        .shinyPalette = gMonShinyPalette_Ekans,
-        .iconSprite = gMonIcon_Ekans,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_EkansPatina,
+        .shinyPalette = gMonShinyPalette_EkansPatina,
+        .iconSprite = gMonIcon_EkansPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 1 : 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Ekans)
@@ -21447,10 +21449,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(56, 56) : MON_COORDS_SIZE(64, 64),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 4 : 1,
         .backAnimId = BACK_ANIM_V_SHAKE,
-        .palette = gMonPalette_Arbok,
-        .shinyPalette = gMonShinyPalette_Arbok,
-        .iconSprite = gMonIcon_Arbok,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_ArbokPatina,
+        .shinyPalette = gMonShinyPalette_ArbokPatina,
+        .iconSprite = gMonIcon_ArbokPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 1 : 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(1, 11, SHADOW_SIZE_L)
         FOOTPRINT(Arbok)
@@ -21519,10 +21521,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = MON_COORDS_SIZE(48, 40),
         .backPicYOffset = 13,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
-        .palette = gMonPalette_Sandshrew,
-        .shinyPalette = gMonShinyPalette_Sandshrew,
-        .iconSprite = gMonIcon_Sandshrew,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_SandshrewPatina,
+        .shinyPalette = gMonShinyPalette_SandshrewPatina,
+        .iconSprite = gMonIcon_SandshrewPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 2 : 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 1, SHADOW_SIZE_M)
         FOOTPRINT(Sandshrew)
@@ -21592,10 +21594,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = MON_COORDS_SIZE(64, 48),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 9 : 11,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_LARGE,
-        .palette = gMonPalette_Sandslash,
-        .shinyPalette = gMonShinyPalette_Sandslash,
-        .iconSprite = gMonIcon_Sandslash,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_SandslashPatina,
+        .shinyPalette = gMonShinyPalette_SandslashPatina,
+        .iconSprite = gMonIcon_SandslashPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 3 : 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(4, 4, SHADOW_SIZE_L)
         FOOTPRINT(Sandslash)
@@ -21661,10 +21663,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 48) : MON_COORDS_SIZE(40, 48),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 10 : 11,
         .backAnimId = BACK_ANIM_V_STRETCH,
-        .palette = gMonPalette_Bellsprout,
-        .shinyPalette = gMonShinyPalette_Bellsprout,
-        .iconSprite = gMonIcon_Bellsprout,
-        .iconPalIndex = 1,
+        .palette = gMonPalette_BellsproutPatina,
+        .shinyPalette = gMonShinyPalette_BellsproutPatina,
+        .iconSprite = gMonIcon_BellsproutPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 5 : 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_SLOW,
         SHADOW(-2, 3, SHADOW_SIZE_S)
         FOOTPRINT(Bellsprout)
@@ -21737,10 +21739,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 48) : MON_COORDS_SIZE(64, 48),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 9 : 11,
         .backAnimId = BACK_ANIM_V_STRETCH,
-        .palette = gMonPalette_Weepinbell,
-        .shinyPalette = gMonShinyPalette_Weepinbell,
-        .iconSprite = gMonIcon_Weepinbell,
-        .iconPalIndex = 1,
+        .palette = gMonPalette_WeepinbellPatina,
+        .shinyPalette = gMonShinyPalette_WeepinbellPatina,
+        .iconSprite = gMonIcon_WeepinbellPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 3 : 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(-3, 3, SHADOW_SIZE_M)
         FOOTPRINT(Weepinbell)
@@ -21820,10 +21822,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = 6,
         .backAnimId = BACK_ANIM_V_STRETCH,
-        .palette = gMonPalette_Victreebel,
-        .shinyPalette = gMonShinyPalette_Victreebel,
-        .iconSprite = gMonIcon_Victreebel,
-        .iconPalIndex = 1,
+        .palette = gMonPalette_VictreebelPatina,
+        .shinyPalette = gMonShinyPalette_VictreebelPatina,
+        .iconSprite = gMonIcon_VictreebelPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 5 : 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(3, 8, SHADOW_SIZE_M)
         FOOTPRINT(Victreebel)
@@ -22038,10 +22040,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(56, 40) : MON_COORDS_SIZE(64, 40),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 12 : 13,
         .backAnimId = BACK_ANIM_V_STRETCH,
-        .palette = gMonPalette_Grimer,
-        .shinyPalette = gMonShinyPalette_Grimer,
-        .iconSprite = gMonIcon_Grimer,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_GrimerPatina,
+        .shinyPalette = gMonShinyPalette_GrimerPatina,
+        .iconSprite = gMonIcon_GrimerPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 2 : 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(2, 3, SHADOW_SIZE_M)
         FOOTPRINT(Grimer)
@@ -22114,10 +22116,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 5 : 9,
         .backAnimId = BACK_ANIM_H_STRETCH,
-        .palette = gMonPalette_Muk,
-        .shinyPalette = gMonShinyPalette_Muk,
-        .iconSprite = gMonIcon_Muk,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_MukPatina,
+        .shinyPalette = gMonShinyPalette_MukPatina,
+        .iconSprite = gMonIcon_MukPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 2 : 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(-1, 6, SHADOW_SIZE_XL_BATTLE_ONLY)
         FOOTPRINT(Muk)
@@ -22191,10 +22193,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(56, 48) : MON_COORDS_SIZE(48, 24),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 11 : 21,
         .backAnimId = BACK_ANIM_DIP_RIGHT_SIDE,
-        .palette = gMonPalette_Shellder,
-        .shinyPalette = gMonShinyPalette_Shellder,
-        .iconSprite = gMonIcon_Shellder,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_ShellderPatina,
+        .shinyPalette = gMonShinyPalette_ShellderPatina,
+        .iconSprite = gMonIcon_ShellderPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 1 : 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
         SHADOW(0, -4, SHADOW_SIZE_S)
         FOOTPRINT(Shellder)
@@ -22269,10 +22271,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 6 : 7,
         .backAnimId = BACK_ANIM_TRIANGLE_DOWN,
-        .palette = gMonPalette_Cloyster,
-        .shinyPalette = gMonShinyPalette_Cloyster,
-        .iconSprite = gMonIcon_Cloyster,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_CloysterPatina,
+        .shinyPalette = gMonShinyPalette_CloysterPatina,
+        .iconSprite = gMonIcon_CloysterPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 0 : 4,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(4, 8, SHADOW_SIZE_M)
         FOOTPRINT(Cloyster)
@@ -22345,10 +22347,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 48) : MON_COORDS_SIZE(48, 40),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 9 : 14,
         .backAnimId = BACK_ANIM_DIP_RIGHT_SIDE,
-        .palette = gMonPalette_Horsea,
-        .shinyPalette = gMonShinyPalette_Horsea,
-        .iconSprite = gMonIcon_Horsea,
-        .iconPalIndex = 0,
+        .palette = gMonPalette_HorseaPatina,
+        .shinyPalette = gMonShinyPalette_HorseaPatina,
+        .iconSprite = gMonIcon_HorseaPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 2 : 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 0, SHADOW_SIZE_S)
         FOOTPRINT(Horsea)
@@ -22424,10 +22426,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 48) : MON_COORDS_SIZE(64, 56),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 8 : 6,
         .backAnimId = BACK_ANIM_CONVEX_DOUBLE_ARC,
-        .palette = gMonPalette_Seadra,
-        .shinyPalette = gMonShinyPalette_Seadra,
-        .iconSprite = gMonIcon_Seadra,
-        .iconPalIndex = 0,
+        .palette = gMonPalette_SeadraPatina,
+        .shinyPalette = gMonShinyPalette_SeadraPatina,
+        .iconSprite = gMonIcon_SeadraPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 2 : 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(-2, 7, SHADOW_SIZE_M)
         FOOTPRINT(Seadra)
@@ -22512,10 +22514,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 6 : 7,
         .backAnimId = BACK_ANIM_SHAKE_GLOW_BLUE,
-        .palette = gMonPalette_Kingdra,
-        .shinyPalette = gMonShinyPalette_Kingdra,
-        .iconSprite = gMonIcon_Kingdra,
-        .iconPalIndex = 0,
+        .palette = gMonPalette_KingdraPatina,
+        .shinyPalette = gMonShinyPalette_KingdraPatina,
+        .iconSprite = gMonIcon_KingdraPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 1 : 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(3, 12, SHADOW_SIZE_M)
         FOOTPRINT(Kingdra)
@@ -22586,10 +22588,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 40) : MON_COORDS_SIZE(56, 56),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 13 : 6,
         .backAnimId = BACK_ANIM_DIP_RIGHT_SIDE,
-        .palette = gMonPalette_Staryu,
-        .shinyPalette = gMonShinyPalette_Staryu,
-        .iconSprite = gMonIcon_Staryu,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_StaryuPatina,
+        .shinyPalette = gMonShinyPalette_StaryuPatina,
+        .iconSprite = gMonIcon_StaryuPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 2 : 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(-1, 2, SHADOW_SIZE_M)
         FOOTPRINT(Staryu)
@@ -22660,10 +22662,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(64, 40) : MON_COORDS_SIZE(64, 64),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 14 : 4,
         .backAnimId = BACK_ANIM_SHAKE_GLOW_BLUE,
-        .palette = gMonPalette_Starmie,
-        .shinyPalette = gMonShinyPalette_Starmie,
-        .iconSprite = gMonIcon_Starmie,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_StarmiePatina,
+        .shinyPalette = gMonShinyPalette_StarmiePatina,
+        .iconSprite = gMonIcon_StarmiePatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 3 : 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 7, SHADOW_SIZE_L)
         FOOTPRINT(Starmie)

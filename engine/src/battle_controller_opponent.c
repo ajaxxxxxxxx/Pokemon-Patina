@@ -364,6 +364,11 @@ static u32 OpponentGetTrainerPicId(enum BattlerId battlerId)
         trainerPicId = GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentA);
     }
 
+    // Legacy Emerald special-format opponents use the safe placeholder portrait.
+    // Ordinary Patina battles retain their own party-defined artwork.
+    if (!IS_FRLG && HasAnyBattleFlags(BATTLE_TYPE_SECRET_BASE | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_EREADER_TRAINER))
+        return TRAINER_PIC_BRENDAN;
+
     return trainerPicId;
 }
 
