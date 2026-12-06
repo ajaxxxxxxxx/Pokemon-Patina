@@ -1,0 +1,36 @@
+name: Trainer sprite import validation
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: Tracked import manifest path
+        required: true
+      inputs:
+        description: Tracked approved input directory
+        required: true
+  push:
+    branches: [TrainerSpriteLibrary]
+    paths: ['tools/trainer_sprites/**', '.github/workflows/trainer-sprite-import.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r tools/trainer_sprites/requirements.txt
+      - run: python -m unittest discover -s tools/trainer_sprites -p 'test_*.py'
+      - if: github.event_name == 'workflow_dispatch'
+        env:
+          CONFIG: ${{ inputs.config }}
+          INPUT_DIR: ${{ inputs.inputs }}
+        run: python tools/trainer_sprites/library.py import "$CONFIG" --inputs "$INPUT_DIR" --output trainer-preview
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: trainer-import-preview
+          path: trainer-preview/
+          if-no-files-found: error

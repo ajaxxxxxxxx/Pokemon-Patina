@@ -1,0 +1,32 @@
+name: Trainer sprite customization preview
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: Tracked variant recipe path
+        required: true
+  push:
+    branches: [TrainerSpriteLibrary]
+    paths: ['tools/trainer_sprites/**', '.github/workflows/trainer-sprite-preview.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r tools/trainer_sprites/requirements.txt
+      - run: python -m unittest discover -s tools/trainer_sprites -p 'test_*.py'
+      - if: github.event_name == 'workflow_dispatch'
+        env:
+          CONFIG: ${{ inputs.config }}
+        run: python tools/trainer_sprites/library.py variant "$CONFIG" --output trainer-preview
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: trainer-variant-preview
+          path: trainer-preview/
+          if-no-files-found: error
