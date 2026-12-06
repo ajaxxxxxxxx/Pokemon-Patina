@@ -1,5 +1,7 @@
 POKEMON PATINA — THIRD-PARTY ASSET CREDITS
 
+LICENSING SCOPE: Independently original Patina content is dedicated under CC0 1.0 Universal only to the extent the project has authority to dedicate it. All inherited, adapted, copied, imported, used/reused or modified third-party material remains subject to source rights and terms. Permission for Patina is not automatically permission for downstream reuse. See ../LICENSE-PATINA.md. Existing source-specific notices remain applicable; missing permission information is not permission.
+
 Obtain project owner approval before importing external assets. Record the in-game asset, source, author, URL, and license. Include Modifications only when changes are made. Preserve required license notices.
 
 
