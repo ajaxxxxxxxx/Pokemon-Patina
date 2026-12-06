@@ -14270,10 +14270,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .backPicSize = MON_COORDS_SIZE(64, 24),
         .backPicYOffset = 21,
         .backAnimId = BACK_ANIM_DIP_RIGHT_SIDE,
-        .palette = gMonPalette_Heatmor,
-        .shinyPalette = gMonShinyPalette_Heatmor,
-        .iconSprite = gMonIcon_Heatmor,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_HeatmorPatina,
+        .shinyPalette = gMonShinyPalette_HeatmorPatina,
+        .iconSprite = gMonIcon_HeatmorPatina,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(5, 7, SHADOW_SIZE_L)
         FOOTPRINT(Heatmor)

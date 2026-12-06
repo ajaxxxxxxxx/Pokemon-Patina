@@ -19248,9 +19248,12 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if P_FAMILY_HEATMOR
     const u32 gMonFrontPic_Heatmor[] = INCGFX_U32("graphics/pokemon/heatmor/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Heatmor[] = INCGFX_U16("graphics/pokemon/heatmor/normal.pal", ".gbapal");
+    const u16 gMonPalette_HeatmorPatina[] = INCGFX_U16("graphics/pokemon/heatmor/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Heatmor[] = INCGFX_U32("graphics/pokemon/heatmor/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Heatmor[] = INCGFX_U16("graphics/pokemon/heatmor/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_HeatmorPatina[] = INCGFX_U16("graphics/pokemon/heatmor/patina_shiny.pal", ".gbapal");
     const u8 gMonIcon_Heatmor[] = INCGFX_U8("graphics/pokemon/heatmor/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_HeatmorPatina[] = INCGFX_U8("graphics/pokemon/heatmor/patina_icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Heatmor[] = INCGFX_U8("graphics/pokemon/heatmor/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
