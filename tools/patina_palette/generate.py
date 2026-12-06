@@ -93,7 +93,7 @@ def apply_groups(colors, groups, shiny=False):
         if not indices or any(not isinstance(i,int) or not 1<=i<=15 for i in indices) or seen.intersection(indices):
             raise ValueError("Invalid or overlapping palette groups")
         seen.update(indices)
-        if "source_indices" in group:
+        if "source_indices" in group and not (shiny and "shiny_ramp" in group):
             sources=group["source_indices"]
             if len(sources)!=len(indices) or any(not isinstance(i,int) or not 1<=i<=15 for i in sources):
                 raise ValueError("Invalid reciprocal mapping")
