@@ -22586,10 +22586,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 40) : MON_COORDS_SIZE(56, 56),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 13 : 6,
         .backAnimId = BACK_ANIM_DIP_RIGHT_SIDE,
-        .palette = gMonPalette_Staryu,
-        .shinyPalette = gMonShinyPalette_Staryu,
-        .iconSprite = gMonIcon_Staryu,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_StaryuPatina,
+        .shinyPalette = gMonShinyPalette_StaryuPatina,
+        .iconSprite = gMonIcon_StaryuPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 2 : 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(-1, 2, SHADOW_SIZE_M)
         FOOTPRINT(Staryu)

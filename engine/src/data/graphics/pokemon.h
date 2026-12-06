@@ -5060,18 +5060,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Staryu[] = INCGFX_U32("graphics/pokemon/staryu/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Staryu[] = INCGFX_U16("graphics/pokemon/staryu/normal.pal", ".gbapal");
+    const u16 gMonPalette_StaryuPatina[] = INCGFX_U16("graphics/pokemon/staryu/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Staryu[] = INCGFX_U32("graphics/pokemon/staryu/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Staryu[] = INCGFX_U16("graphics/pokemon/staryu/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_StaryuPatina[] = INCGFX_U16("graphics/pokemon/staryu/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Staryu[] = INCGFX_U32("graphics/pokemon/staryu/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Staryu[] = INCGFX_U16("graphics/pokemon/staryu/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_StaryuPatina[] = INCGFX_U16("graphics/pokemon/staryu/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Staryu[] = INCGFX_U32("graphics/pokemon/staryu/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Staryu[] = INCGFX_U16("graphics/pokemon/staryu/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_StaryuPatina[] = INCGFX_U16("graphics/pokemon/staryu/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Staryu[] = INCGFX_U8("graphics/pokemon/staryu/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_StaryuPatina[] = INCGFX_U8("graphics/pokemon/staryu/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Staryu[] = INCGFX_U8("graphics/pokemon/staryu/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_StaryuPatina[] = INCGFX_U8("graphics/pokemon/staryu/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Staryu[] = INCGFX_U8("graphics/pokemon/staryu/footprint.png", ".1bpp");
