@@ -43,6 +43,7 @@ class LibraryTests(unittest.TestCase):
     def test_frames(self):
         for kind,frame,grid in [("front",[64,64],[1,1]),("back",[64,64],[4,1]),("overworld",[16,32],[9,1])]:
             im=Image.new("P",(frame[0]*grid[0],frame[1]*grid[1]),1)
+            im.putpalette([0,0,0,80,80,80]+[0]*762)
             im.info["transparency"]=0
             library.validate(im,dict(frame=frame,grid=grid),kind)
             im.putpixel((0,0),16)
