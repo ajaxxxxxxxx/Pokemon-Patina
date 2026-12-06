@@ -5093,18 +5093,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Starmie[] = INCGFX_U32("graphics/pokemon/starmie/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Starmie[] = INCGFX_U16("graphics/pokemon/starmie/normal.pal", ".gbapal");
+    const u16 gMonPalette_StarmiePatina[] = INCGFX_U16("graphics/pokemon/starmie/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Starmie[] = INCGFX_U32("graphics/pokemon/starmie/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Starmie[] = INCGFX_U16("graphics/pokemon/starmie/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_StarmiePatina[] = INCGFX_U16("graphics/pokemon/starmie/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Starmie[] = INCGFX_U32("graphics/pokemon/starmie/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Starmie[] = INCGFX_U16("graphics/pokemon/starmie/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_StarmiePatina[] = INCGFX_U16("graphics/pokemon/starmie/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Starmie[] = INCGFX_U32("graphics/pokemon/starmie/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Starmie[] = INCGFX_U16("graphics/pokemon/starmie/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_StarmiePatina[] = INCGFX_U16("graphics/pokemon/starmie/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Starmie[] = INCGFX_U8("graphics/pokemon/starmie/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_StarmiePatina[] = INCGFX_U8("graphics/pokemon/starmie/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Starmie[] = INCGFX_U8("graphics/pokemon/starmie/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_StarmiePatina[] = INCGFX_U8("graphics/pokemon/starmie/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Starmie[] = INCGFX_U8("graphics/pokemon/starmie/footprint.png", ".1bpp");

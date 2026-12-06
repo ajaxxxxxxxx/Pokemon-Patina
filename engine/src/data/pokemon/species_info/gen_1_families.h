@@ -22660,10 +22660,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(64, 40) : MON_COORDS_SIZE(64, 64),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 14 : 4,
         .backAnimId = BACK_ANIM_SHAKE_GLOW_BLUE,
-        .palette = gMonPalette_Starmie,
-        .shinyPalette = gMonShinyPalette_Starmie,
-        .iconSprite = gMonIcon_Starmie,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_StarmiePatina,
+        .shinyPalette = gMonShinyPalette_StarmiePatina,
+        .iconSprite = gMonIcon_StarmiePatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 3 : 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 7, SHADOW_SIZE_L)
         FOOTPRINT(Starmie)
