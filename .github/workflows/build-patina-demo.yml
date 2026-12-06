@@ -2,7 +2,7 @@ name: Build Patina Demo
 on:
   workflow_dispatch:
   push:
-    branches: [main, patina-stability]
+    branches: [main, patina-stability, TrainerSpriteLibrary]
     paths: ['.github/patina-build-request.txt']
 permissions:
   contents: read

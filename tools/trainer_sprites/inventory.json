@@ -1,0 +1,2498 @@
+[
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/aqua_admin_f.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/aqua_admin_m.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 6,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/aqua_grunt_f.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 6,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/aqua_grunt_m.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/aqua_leader_archie.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/arena_tycoon_greta.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/aroma_lady.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/aroma_lady_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 8,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/battle_girl.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/beauty.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/beauty_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 6,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/biker_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/bird_keeper.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/bird_keeper_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 8,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/black_belt.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 8,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/black_belt_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/brendan.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/brendan_rs.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/bug_catcher.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/bug_catcher_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/bug_maniac.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 6,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/burglar_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/camper.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/camper_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/champion_rival_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/champion_steven_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/champion_wallace.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/channeler_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/collector.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/collector_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 8,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/cool_couple_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 8,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/cool_trainer_f_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 8,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/cool_trainer_m_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 8,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/cooltrainer_f.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 8,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/cooltrainer_m.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 8,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/crush_girl_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 8,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/crush_kin_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 6,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/cue_ball_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/cycling_triathlete_f.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/cycling_triathlete_f_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/cycling_triathlete_m.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/cycling_triathlete_m_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/dome_ace_tucker.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 8,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/dragon_tamer.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 8,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/dragon_tamer_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/elite_four_agatha_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/elite_four_bruno_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/elite_four_drake.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/elite_four_glacia.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/elite_four_lance_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/elite_four_lorelei_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/elite_four_phoebe.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/elite_four_sidney.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 5,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/engineer_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 8,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/expert_f.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 8,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/expert_f_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 8,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/expert_m.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 8,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/expert_m_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/factory_head_noland.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/fisherman.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/fisherman_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/gamer_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/gentleman.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/gentleman_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/guitarist.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/guitarist_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/hex_maniac.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/hex_maniac_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/hiker.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/hiker_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 4,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/interviewer.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 4,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/interviewer_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/juggler_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/kindler.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/kindler_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/lady.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/lady_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/lass.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/lass_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/leader_blaine_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/leader_brawly.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/leader_brock_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/leader_erika_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/leader_flannery.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/leader_giovanni_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/leader_juan.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/leader_koga_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/leader_lt_surge_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/leader_misty_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/leader_norman.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/leader_roxanne.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/leader_sabrina_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/leader_tate_and_liza.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/leader_wattson.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/leader_winona.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/leaf.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/magma_admin.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 6,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/magma_grunt_f.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 6,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/magma_grunt_m.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/magma_leader_maxie.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/may.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/may_rs.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/ninja_boy.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 3,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/none.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 3,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/old_couple.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/painter_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/palace_maven_spenser.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/parasol_lady.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/parasol_lady_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/picnicker.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/picnicker_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/pike_queen_lucy.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/pokefan_f.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/pokefan_f_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/pokefan_m.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/pokefan_m_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/pokemaniac.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/pokemaniac_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/pokemon_breeder_f.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/pokemon_breeder_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/pokemon_breeder_m.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 4,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/pokemon_ranger_f.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 4,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/pokemon_ranger_f_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 4,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/pokemon_ranger_m.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 4,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/pokemon_ranger_m_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 5,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/professor_oak_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/psychic_f.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/psychic_f_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/psychic_m.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/psychic_m_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/pyramid_king_brandon.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/red.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/rich_boy.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/rich_boy_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/rival_early_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/rival_late_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/rocker_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 6,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/rocket_grunt_f_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 6,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/rocket_grunt_m_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/ruin_maniac.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/ruin_maniac_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/running_triathlete_f.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/running_triathlete_f_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/running_triathlete_m.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/running_triathlete_m_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/sailor.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/sailor_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/salon_maiden_anabel.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/school_kid_f.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/school_kid_f_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/school_kid_m.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/school_kid_m_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 5,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/scientist_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/sis_and_bro.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/sis_and_bro_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/sr_and_jr.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/sr_and_jr_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 7,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/steven.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 5,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/super_nerd_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/swimmer_f.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/swimmer_f_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/swimmer_m.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/swimmer_m_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/swimming_triathlete_f.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/swimming_triathlete_f_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/swimming_triathlete_m.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/swimming_triathlete_m_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 8,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/tamer_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/tuber_f.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/tuber_f_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/tuber_m.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/tuber_m_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/twins.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/twins_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/wally.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/wally_frlg.png",
+    "registration": "no direct graphics declaration found"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/young_couple.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 2,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/young_couple_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/youngster.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "front",
+    "path": "engine/graphics/trainers/front_pics/youngster_frlg.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "back",
+    "path": "engine/graphics/trainers/back_pics/brendan.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "back",
+    "path": "engine/graphics/trainers/back_pics/brendan_rs.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "back",
+    "path": "engine/graphics/trainers/back_pics/leaf.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "back",
+    "path": "engine/graphics/trainers/back_pics/may.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "back",
+    "path": "engine/graphics/trainers/back_pics/may_rs.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 3,
+    "kind": "back",
+    "path": "engine/graphics/trainers/back_pics/none.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 3,
+    "kind": "back",
+    "path": "engine/graphics/trainers/back_pics/old_man.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 3,
+    "kind": "back",
+    "path": "engine/graphics/trainers/back_pics/pokedude.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "back",
+    "path": "engine/graphics/trainers/back_pics/red.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "back",
+    "path": "engine/graphics/trainers/back_pics/steven.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 1,
+    "kind": "back",
+    "path": "engine/graphics/trainers/back_pics/wally.png",
+    "registration": "referenced by graphics declarations"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/agatha.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/artist.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/balding_man.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/beauty.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/beauty_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 6,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/biker.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 5,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/bill.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 8,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/black_belt.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 8,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/black_belt_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/blaine.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/blue.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/boy.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/boy_1.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/boy_2.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/boy_3.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/brock.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/bruno.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/bug_catcher.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/bug_catcher_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/cable_club_receptionist.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/cameraman.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/camper.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/camper_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/captain.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 5,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/celio.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/channeler.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/chef.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/clerk.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/contest_judge.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/cook.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 8,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/cooltrainer_f.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 8,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/cooltrainer_m.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 8,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/crush_girl.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/cycling_triathlete_f.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/cycling_triathlete_m.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/daisy.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 5,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/devon_employee.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/erika.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 8,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/expert_f.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 8,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/expert_m.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/fat_man.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/fat_man_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/fisher.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/fisherman.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/gameboy_kid.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/gba_kid.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/gentleman.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/gentleman_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/giovanni.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/girl_1.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/girl_2.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/girl_3.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/gym_guy.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/hex_maniac.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/hiker.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/hiker_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/hot_springs_old_woman.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/koga.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/lance.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/lass.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/lass_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/leaf.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/link_receptionist.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/little_boy.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/little_boy_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/little_girl.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/little_girl_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/lorelei.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/lt_surge.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/man.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/man_1.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/man_2.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/man_3.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/man_4.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/man_5.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/maniac.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/mart_employee.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/mauville_old_man_1.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/mauville_old_man_2.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/mg_deliveryman.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/misty.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/mom.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/mom_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/mr_fuji.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/mystery_event_deliveryman.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/ninja_boy.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/nurse.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/nurse_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/old_man.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/old_man_1.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/old_man_2.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/old_man_lying_down.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/old_woman.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/old_woman_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/picnicker.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/picnicker_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/poke_maniac_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/pokefan_f.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/pokefan_m.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/policeman.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 5,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/prof_birch.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 5,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/prof_oak.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/psychic_m.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/quinty_plump.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/red.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/reporter_f.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/reporter_m.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/rich_boy.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/rich_boy_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/rocker.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 6,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/rocket_f.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 6,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/rocket_m.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/rooftop_sale_woman.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/rs_brendan.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/rs_little_boy.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/rs_may.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/running_triathlete_f.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/running_triathlete_m.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/sabrina.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/sailor.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/sailor_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/school_kid_m.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 5,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/scientist.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 5,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/scientist_1.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 5,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/scientist_2.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/scott.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/sitting_boy.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/steven.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/swimmer_f.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/swimmer_f_land.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/swimmer_f_water.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/swimmer_m.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/swimmer_m_land.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 2,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/swimmer_m_water.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/teachy_tv_host.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/teala.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/trainer_tower_dude.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/tuber_f.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/tuber_f_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/tuber_m.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/tuber_m_land.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/tuber_m_swimming.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/tuber_m_water.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/twin.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/union_room_attendant.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 4,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/union_room_receptionist.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/unused_woman.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/wallace.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/wally.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/woman_1.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/woman_1_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/woman_2.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/woman_2_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/woman_3.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/woman_3_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/woman_4.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 3,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/woman_5.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 5,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/worker_f.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 5,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/worker_m.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/youngster.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/youngster_frlg.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/brendan/acro_bike.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/brendan/decorating.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/brendan/field_move.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/brendan/fishing.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/brendan/mach_bike.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/brendan/running.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/brendan/surfing.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/brendan/underwater.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/brendan/walking.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/brendan/watering.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/elite_four/drake.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/elite_four/glacia.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/elite_four/phoebe.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/elite_four/sidney.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/frontier_brains/anabel.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/frontier_brains/brandon.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/frontier_brains/greta.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/frontier_brains/lucy.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/frontier_brains/noland.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/frontier_brains/spenser.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/frontier_brains/tucker.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/gym_leaders/brawly.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/gym_leaders/flannery.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/gym_leaders/juan.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/gym_leaders/liza.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/gym_leaders/norman.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/gym_leaders/roxanne.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/gym_leaders/tate.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/gym_leaders/wattson.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/gym_leaders/winona.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/leaf/green_bike.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/leaf/green_fish.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/leaf/green_item.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/leaf/green_normal.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/leaf/green_surf.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/leaf/green_surf_run.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/leaf/green_vs_seeker_bike.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/may/acro_bike.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/may/decorating.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/may/field_move.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/may/fishing.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/may/mach_bike.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/may/running.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/may/surfing.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/may/underwater.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/may/walking.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/may/watering.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/red/red_bike.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/red/red_fish.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/red/red_item.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/red/red_normal.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/red/red_surf.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/red/red_surf_run.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/red/red_vs_seeker_bike.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/ruby_sapphire_brendan/running.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/ruby_sapphire_brendan/walking.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/ruby_sapphire_may/running.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 1,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/ruby_sapphire_may/walking.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 6,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/team_aqua/aqua_member_f.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 6,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/team_aqua/aqua_member_m.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/team_aqua/archie.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 6,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/team_magma/magma_member_f.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 6,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/team_magma/magma_member_m.png",
+    "registration": "not individually checked"
+  },
+  {
+    "category": 7,
+    "kind": "overworld",
+    "path": "engine/graphics/object_events/pics/people/team_magma/maxie.png",
+    "registration": "not individually checked"
+  }
+]
