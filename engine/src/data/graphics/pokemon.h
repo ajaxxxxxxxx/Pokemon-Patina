@@ -538,18 +538,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Beedrill[] = INCGFX_U32("graphics/pokemon/beedrill/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Beedrill[] = INCGFX_U16("graphics/pokemon/beedrill/normal.pal", ".gbapal");
+    const u16 gMonPalette_BeedrillPatina[] = INCGFX_U16("graphics/pokemon/beedrill/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Beedrill[] = INCGFX_U32("graphics/pokemon/beedrill/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Beedrill[] = INCGFX_U16("graphics/pokemon/beedrill/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_BeedrillPatina[] = INCGFX_U16("graphics/pokemon/beedrill/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Beedrill[] = INCGFX_U32("graphics/pokemon/beedrill/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Beedrill[] = INCGFX_U16("graphics/pokemon/beedrill/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_BeedrillPatina[] = INCGFX_U16("graphics/pokemon/beedrill/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Beedrill[] = INCGFX_U32("graphics/pokemon/beedrill/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Beedrill[] = INCGFX_U16("graphics/pokemon/beedrill/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_BeedrillPatina[] = INCGFX_U16("graphics/pokemon/beedrill/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Beedrill[] = INCGFX_U8("graphics/pokemon/beedrill/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_BeedrillPatina[] = INCGFX_U8("graphics/pokemon/beedrill/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Beedrill[] = INCGFX_U8("graphics/pokemon/beedrill/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_BeedrillPatina[] = INCGFX_U8("graphics/pokemon/beedrill/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Beedrill[] = INCGFX_U8("graphics/pokemon/beedrill/footprint.png", ".1bpp");
@@ -565,9 +571,12 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if P_MEGA_EVOLUTIONS
     const u32 gMonFrontPic_BeedrillMega[] = INCGFX_U32("graphics/pokemon/beedrill/mega/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_BeedrillMega[] = INCGFX_U16("graphics/pokemon/beedrill/mega/normal.pal", ".gbapal");
+    const u16 gMonPalette_BeedrillPatinaMega[] = INCGFX_U16("graphics/pokemon/beedrill/mega/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_BeedrillMega[] = INCGFX_U32("graphics/pokemon/beedrill/mega/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_BeedrillMega[] = INCGFX_U16("graphics/pokemon/beedrill/mega/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_BeedrillPatinaMega[] = INCGFX_U16("graphics/pokemon/beedrill/mega/patina_shiny.pal", ".gbapal");
     const u8 gMonIcon_BeedrillMega[] = INCGFX_U8("graphics/pokemon/beedrill/mega/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_BeedrillPatinaMega[] = INCGFX_U8("graphics/pokemon/beedrill/mega/patina_icon.png", ".4bpp.rlfast");
 #if OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
     const u32 gObjectEventPic_BeedrillMega[] = INCGFX_COMP("graphics/pokemon/beedrill/mega/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
