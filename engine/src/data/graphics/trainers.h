@@ -583,8 +583,15 @@ const union AnimCmd *const sBackAnims_OldManPokedude[] = {
         .animation = anim,                                                                   \
     }}
 
+const u32 gTrainerFrontPic_Hemlock[] = INCGFX_U32("graphics/trainers/front_pics/professor_hemlock.png", ".4bpp.smol");
+const u16 gTrainerPalette_Hemlock[] = INCGFX_U16("graphics/trainers/front_pics/professor_hemlock.png", ".gbapal");
+const u32 gTrainerFrontPic_Mangrove[] = INCGFX_U32("graphics/trainers/front_pics/professor_mangrove.png", ".4bpp.smol");
+const u16 gTrainerPalette_Mangrove[] = INCGFX_U16("graphics/trainers/front_pics/professor_mangrove.png", ".gbapal");
+
 const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
 {
+    [TRAINER_PIC_PROFESSOR_HEMLOCK] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Hemlock, gTrainerPalette_Hemlock) },
+    [TRAINER_PIC_PROFESSOR_MANGROVE] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Mangrove, gTrainerPalette_Mangrove) },
     [TRAINER_PIC_NONE] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_None, gTrainerPalette_None),

@@ -171,10 +171,10 @@
 
 // Static RAM declarations
 
-static EWRAM_DATA bool8 sStartedPokeBallTask = 0;
 static EWRAM_DATA u16 sCurrItemAndOptionMenuCheck = 0;
 
-static u8 sBirchSpeechMainTaskId;
+static void Task_PatinaIntroAfterName(u8);
+static void PatinaIntroFreeObjects(u8);
 
 // Static ROM declarations
 
@@ -200,10 +200,6 @@ static void NewGameBirchSpeech_StartFadePlatformOut(u8, u8);
 static void Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome(u8);
 static void NewGameBirchSpeech_ClearWindow(u8);
 static void Task_NewGameBirchSpeech_ThisIsAPokemon(u8);
-static void Task_NewGameBirchSpeech_MainSpeech(u8);
-static void NewGameBirchSpeech_WaitForThisIsPokemonText(struct TextPrinterTemplate *, u16);
-static void Task_NewGameBirchSpeech_AndYouAre(u8);
-static void Task_NewGameBirchSpeechSub_WaitForLotad(u8);
 static void Task_NewGameBirchSpeech_StartBirchLotadPlatformFade(u8);
 static void NewGameBirchSpeech_StartFadeOutTarget1InTarget2(u8, u8);
 static void NewGameBirchSpeech_StartFadePlatformIn(u8, u8);
@@ -231,7 +227,6 @@ static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8);
 void CreateYesNoMenuParameterized(u8, u8, u16, u16, u8, u8);
 static void Task_NewGameBirchSpeech_SlidePlatformAway2(u8);
 static void Task_NewGameBirchSpeech_ReshowBirchLotad(u8);
-static void Task_NewGameBirchSpeech_WaitForSpriteFadeInAndTextPrinter(u8);
 static void Task_NewGameBirchSpeech_AreYouReady(u8);
 static void Task_NewGameBirchSpeech_ShrinkPlayer(u8);
 static void SpriteCB_MovePlayerDownWhileShrinking(struct Sprite *);
@@ -1293,6 +1288,27 @@ static void HighlightSelectedMainMenuItem(enum PartyMenuType menuType, u8 select
 #define tLotadSpriteId data[9]
 #define tBrendanSpriteId data[10]
 #define tMaySpriteId data[11]
+#define tMangroveSpriteId data[12]
+#define tMaleShuckleSpriteId data[13]
+#define tIntroStep data[14]
+#define tRecallBallId data[15]
+
+static const u8 sPatinaWelcome[] = _("HEMLOCK: Welcome! I'm Professor\nHemlock.\pThank you for being brave and smart\nenough to travel to Patina\lto assist with my research.\p");
+static const u8 sPatinaInterrupt[] = _("MANGROVE: This is who you're\nreplacing me with? A child?\p");
+static const u8 sPatinaGender[] = _("HEMLOCK: They aren't just a child.\nThey are a...");
+static const u8 sPatinaName[] = _("HEMLOCK: And you will learn\nto respect their name.");
+static const u8 sPatinaExpert[] = _("HEMLOCK: {PLAYER} has all the\npotential of a lab assistant.\pThey're already an expert on the\nPokémon of their home region!\p");
+static const u8 sPatinaWarning[] = _("MANGROVE: Pah! Home region!\pThis is Patina, with a deep history\nand a shining future!\pNot a playground! How can a kid\nbe prepared for the challenges of\lPoké-science in a region this dangerous?\p");
+static const u8 sPatinaPresent[] = _("HEMLOCK: The past and future are\ndefined by the present, Professor.\p");
+static const u8 sPatinaDismiss[] = _("HEMLOCK: Now get out of the way.\pMy future Poké-scientist is about\nto arrive at the demo lab.\p");
+static const u8 sPatinaFarewell[] = _("HEMLOCK: Welcome to Patina,\n{PLAYER}!\pThe lab is prepared to teach you\neverything you need to know for\lthe adventures to come.\pTrainers have gathered outside\nif you feel like showing off.\p");
+
+static void PatinaIntroPrint(const u8 *text)
+{
+    NewGameBirchSpeech_ClearWindow(0);
+    StringExpandPlaceholders(gStringVar4, text);
+    AddTextPrinterForMessage(TRUE);
+}
 
 static void Task_NewGameBirchSpeech_Init(u8 taskId)
 {
@@ -1338,8 +1354,8 @@ static void Task_NewGameBirchSpeech_WaitToShowBirch(u8 taskId)
     else
     {
         spriteId = gTasks[taskId].tBirchSpriteId;
-        gSprites[spriteId].x = 136;
-        gSprites[spriteId].y = 60;
+        gSprites[spriteId].x = 45;
+        gSprites[spriteId].y = 48;
         gSprites[spriteId].invisible = FALSE;
         gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
         NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 10);
@@ -1367,7 +1383,7 @@ static void Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome(u8 taskId)
             PutWindowTilemap(0);
             CopyWindowToVram(0, COPYWIN_GFX);
             NewGameBirchSpeech_ClearWindow(0);
-            StringExpandPlaceholders(gStringVar4, gText_Birch_Welcome);
+            StringExpandPlaceholders(gStringVar4, sPatinaWelcome);
             AddTextPrinterForMessage(TRUE);
             gTasks[taskId].func = Task_NewGameBirchSpeech_ThisIsAPokemon;
         }
@@ -1376,77 +1392,27 @@ static void Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome(u8 taskId)
 
 static void Task_NewGameBirchSpeech_ThisIsAPokemon(u8 taskId)
 {
-    if (!gPaletteFade.active && !RunTextPrintersAndIsPrinter0Active())
-    {
-        gTasks[taskId].func = Task_NewGameBirchSpeech_MainSpeech;
-        StringExpandPlaceholders(gStringVar4, gText_ThisIsAPokemon);
-        AddTextPrinterWithCallbackForMessage(TRUE, NewGameBirchSpeech_WaitForThisIsPokemonText);
-        sBirchSpeechMainTaskId = taskId;
-    }
-}
-
-static void Task_NewGameBirchSpeech_MainSpeech(u8 taskId)
-{
-    if (!RunTextPrintersAndIsPrinter0Active())
-    {
-        StringExpandPlaceholders(gStringVar4, gText_Birch_MainSpeech);
-        AddTextPrinterForMessage(TRUE);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_AndYouAre;
-    }
-}
-
-#define tState data[0]
-
-static void Task_NewGameBirchSpeechSub_InitPokeBall(u8 taskId)
-{
-    u8 spriteId = gTasks[sBirchSpeechMainTaskId].tLotadSpriteId;
-
-    gSprites[spriteId].x = 100;
-    gSprites[spriteId].y = 75;
-    gSprites[spriteId].invisible = FALSE;
-    gSprites[spriteId].data[0] = 0;
-
-    CreatePokeballSpriteToReleaseMon(spriteId, gSprites[spriteId].oam.paletteNum, 112, 58, 0, 0, 32, PALETTES_BG, SPECIES_LOTAD);
-    gTasks[taskId].func = Task_NewGameBirchSpeechSub_WaitForLotad;
-    gTasks[sBirchSpeechMainTaskId].tTimer = 0;
-}
-
-static void Task_NewGameBirchSpeechSub_WaitForLotad(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-    struct Sprite *sprite = &gSprites[gTasks[sBirchSpeechMainTaskId].tLotadSpriteId];
-
-    switch (tState)
+    struct Sprite *mangrove = &gSprites[gTasks[taskId].tMangroveSpriteId];
+    if (RunTextPrintersAndIsPrinter0Active())
+        return;
+    switch (gTasks[taskId].tIntroStep)
     {
     case 0:
-        if (sprite->callback != SpriteCallbackDummy)
-            return;
-        sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
+        mangrove->invisible = FALSE;
+        mangrove->oam.objMode = ST_OAM_OBJ_BLEND;
+        NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 2);
+        gTasks[taskId].tIntroStep++;
         break;
     case 1:
-        if (gTasks[sBirchSpeechMainTaskId].tTimer >= 96)
-        {
-            DestroyTask(taskId);
-            if (gTasks[sBirchSpeechMainTaskId].tTimer < 0x4000)
-                gTasks[sBirchSpeechMainTaskId].tTimer++;
-        }
-        return;
-    }
-    tState++;
-    if (gTasks[sBirchSpeechMainTaskId].tTimer < 0x4000)
-        gTasks[sBirchSpeechMainTaskId].tTimer++;
-}
-
-#undef tState
-
-static void Task_NewGameBirchSpeech_AndYouAre(u8 taskId)
-{
-    if (!RunTextPrintersAndIsPrinter0Active())
-    {
-        sStartedPokeBallTask = FALSE;
-        StringExpandPlaceholders(gStringVar4, gText_Birch_AndYouAre);
-        AddTextPrinterForMessage(TRUE);
+        if (!gTasks[taskId].tIsDoneFadingSprites)
+            return;
+        mangrove->oam.objMode = ST_OAM_OBJ_NORMAL;
+        PatinaIntroPrint(sPatinaInterrupt);
+        gTasks[taskId].tIntroStep++;
+        break;
+    case 2:
         gTasks[taskId].func = Task_NewGameBirchSpeech_StartBirchLotadPlatformFade;
+        break;
     }
 }
 
@@ -1455,7 +1421,7 @@ static void Task_NewGameBirchSpeech_StartBirchLotadPlatformFade(u8 taskId)
     if (!RunTextPrintersAndIsPrinter0Active())
     {
         gSprites[gTasks[taskId].tBirchSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-        gSprites[gTasks[taskId].tLotadSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
+        gSprites[gTasks[taskId].tMangroveSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
         NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
         NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
         gTasks[taskId].tTimer = 64;
@@ -1482,7 +1448,7 @@ static void Task_NewGameBirchSpeech_StartPlayerFadeIn(u8 taskId)
     if (gTasks[taskId].tIsDoneFadingSprites)
     {
         gSprites[gTasks[taskId].tBirchSpriteId].invisible = TRUE;
-        gSprites[gTasks[taskId].tLotadSpriteId].invisible = TRUE;
+        gSprites[gTasks[taskId].tMangroveSpriteId].invisible = TRUE;
         if (gTasks[taskId].tTimer)
         {
             gTasks[taskId].tTimer--;
@@ -1516,7 +1482,7 @@ static void Task_NewGameBirchSpeech_WaitForPlayerFadeIn(u8 taskId)
 static void Task_NewGameBirchSpeech_BoyOrGirl(u8 taskId)
 {
     NewGameBirchSpeech_ClearWindow(0);
-    StringExpandPlaceholders(gStringVar4, gText_Birch_BoyOrGirl);
+    StringExpandPlaceholders(gStringVar4, sPatinaGender);
     AddTextPrinterForMessage(TRUE);
     gTasks[taskId].func = Task_NewGameBirchSpeech_WaitToShowGenderMenu;
 }
@@ -1608,7 +1574,7 @@ static void Task_NewGameBirchSpeech_SlideInNewGenderSprite(u8 taskId)
 static void Task_NewGameBirchSpeech_WhatsYourName(u8 taskId)
 {
     NewGameBirchSpeech_ClearWindow(0);
-    StringExpandPlaceholders(gStringVar4, gText_Birch_WhatsYourName);
+    StringExpandPlaceholders(gStringVar4, sPatinaName);
     AddTextPrinterForMessage(TRUE);
     gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForWhatsYourNameToPrint;
 }
@@ -1633,7 +1599,7 @@ static void Task_NewGameBirchSpeech_StartNamingScreen(u8 taskId)
     if (!gPaletteFade.active)
     {
         FreeAllWindowBuffers();
-        FreeAndDestroyMonPicSprite(gTasks[taskId].tLotadSpriteId);
+        PatinaIntroFreeObjects(taskId);
         NewGameBirchSpeech_SetDefaultPlayerName(Random() % NUM_PRESET_NAMES);
         DestroyTask(taskId);
         DoNamingScreen(NAMING_SCREEN_PLAYER, gSaveBlock2Ptr->playerName, gSaveBlock2Ptr->playerGender, 0, 0, CB2_NewGameBirchSpeech_ReturnFromNamingScreen);
@@ -1690,47 +1656,98 @@ static void Task_NewGameBirchSpeech_SlidePlatformAway2(u8 taskId)
 
 static void Task_NewGameBirchSpeech_ReshowBirchLotad(u8 taskId)
 {
-    u8 spriteId;
-
-    if (gTasks[taskId].tIsDoneFadingSprites)
-    {
-        gSprites[gTasks[taskId].tBrendanSpriteId].invisible = TRUE;
-        gSprites[gTasks[taskId].tMaySpriteId].invisible = TRUE;
-        spriteId = gTasks[taskId].tBirchSpriteId;
-        gSprites[spriteId].x = 136;
-        gSprites[spriteId].y = 60;
-        gSprites[spriteId].invisible = FALSE;
-        gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-        spriteId = gTasks[taskId].tLotadSpriteId;
-        gSprites[spriteId].x = 100;
-        gSprites[spriteId].y = 75;
-        gSprites[spriteId].invisible = FALSE;
-        gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-        NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 2);
-        NewGameBirchSpeech_StartFadePlatformOut(taskId, 1);
-        NewGameBirchSpeech_ClearWindow(0);
-        StringExpandPlaceholders(gStringVar4, gText_Birch_YourePlayer);
-        AddTextPrinterForMessage(TRUE);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForSpriteFadeInAndTextPrinter;
-    }
+    if (!gTasks[taskId].tIsDoneFadingSprites)
+        return;
+    gSprites[gTasks[taskId].tBrendanSpriteId].invisible = TRUE;
+    gSprites[gTasks[taskId].tMaySpriteId].invisible = TRUE;
+    gSprites[gTasks[taskId].tBirchSpriteId].invisible = FALSE;
+    gSprites[gTasks[taskId].tMangroveSpriteId].invisible = FALSE;
+    gSprites[gTasks[taskId].tBirchSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
+    gSprites[gTasks[taskId].tMangroveSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
+    NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 2);
+    NewGameBirchSpeech_StartFadePlatformOut(taskId, 1);
+    gTasks[taskId].tIntroStep = 0;
+    gTasks[taskId].func = Task_PatinaIntroAfterName;
 }
 
-static void Task_NewGameBirchSpeech_WaitForSpriteFadeInAndTextPrinter(u8 taskId)
+static void Task_PatinaIntroAfterName(u8 taskId)
 {
-    if (gTasks[taskId].tIsDoneFadingSprites)
+    struct Task *task = &gTasks[taskId];
+    struct Sprite *hemlock = &gSprites[task->tBirchSpriteId];
+    struct Sprite *mangrove = &gSprites[task->tMangroveSpriteId];
+    struct Sprite *female = &gSprites[task->tLotadSpriteId];
+    struct Sprite *male = &gSprites[task->tMaleShuckleSpriteId];
+
+    if (RunTextPrintersAndIsPrinter0Active())
+        return;
+    switch (task->tIntroStep)
     {
-        gSprites[gTasks[taskId].tBirchSpriteId].oam.objMode = ST_OAM_OBJ_NORMAL;
-        gSprites[gTasks[taskId].tLotadSpriteId].oam.objMode = ST_OAM_OBJ_NORMAL;
-        if (!RunTextPrintersAndIsPrinter0Active())
+    case 0:
+        if (!task->tIsDoneFadingSprites)
+            return;
+        hemlock->oam.objMode = ST_OAM_OBJ_NORMAL;
+        mangrove->oam.objMode = ST_OAM_OBJ_NORMAL;
+        PatinaIntroPrint(sPatinaExpert);
+        break;
+    case 1:
+        PatinaIntroPrint(sPatinaWarning);
+        break;
+    case 2:
+        CreatePokeballSpriteToReleaseMon(task->tMaleShuckleSpriteId, male->oam.paletteNum, 195, 60, 0, 0, 12, PALETTES_BG, SPECIES_SHUCKLE_PATINA);
+        task->tTimer = 120;
+        break;
+    case 3:
+        if (task->tTimer > 0)
         {
-            gSprites[gTasks[taskId].tBirchSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-            gSprites[gTasks[taskId].tLotadSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-            NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
-            NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
-            gTasks[taskId].tTimer = 64;
-            gTasks[taskId].func = Task_NewGameBirchSpeech_AreYouReady;
+            task->tTimer--;
+            return;
         }
+        if (male->callback != SpriteCallbackDummy)
+            return;
+        PatinaIntroPrint(sPatinaPresent);
+        break;
+    case 4:
+        CreatePokeballSpriteToReleaseMon(task->tLotadSpriteId, female->oam.paletteNum, 45, 60, 0, 0, 12, PALETTES_BG, SPECIES_SHUCKLE_PATINA);
+        task->tTimer = 120;
+        break;
+    case 5:
+        if (task->tTimer > 0)
+        {
+            task->tTimer--;
+            return;
+        }
+        if (female->callback != SpriteCallbackDummy)
+            return;
+        PatinaIntroPrint(sPatinaDismiss);
+        break;
+    case 6:
+        mangrove->oam.objMode = ST_OAM_OBJ_BLEND;
+        male->oam.objMode = ST_OAM_OBJ_BLEND;
+        NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
+        break;
+    case 7:
+        if (!task->tIsDoneFadingSprites)
+            return;
+        mangrove->invisible = TRUE;
+        male->invisible = TRUE;
+        female->affineAnimPaused = FALSE;
+        task->tRecallBallId = CreateTradePokeballSprite(task->tLotadSpriteId, female->oam.paletteNum, female->x, female->y, 0, 0, 0, PALETTES_BG);
+        break;
+    case 8:
+        if (gSprites[task->tRecallBallId].callback != SpriteCallbackDummy)
+            return;
+        DestroySpriteAndFreeResources(&gSprites[task->tRecallBallId]);
+        PatinaIntroPrint(sPatinaFarewell);
+        break;
+    case 9:
+        hemlock->oam.objMode = ST_OAM_OBJ_BLEND;
+        NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
+        NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
+        task->tTimer = 32;
+        task->func = Task_NewGameBirchSpeech_AreYouReady;
+        break;
     }
+    task->tIntroStep++;
 }
 
 static void Task_NewGameBirchSpeech_AreYouReady(u8 taskId)
@@ -1757,8 +1774,7 @@ static void Task_NewGameBirchSpeech_AreYouReady(u8 taskId)
         gTasks[taskId].tPlayerSpriteId = spriteId;
         NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 2);
         NewGameBirchSpeech_StartFadePlatformOut(taskId, 1);
-        StringExpandPlaceholders(gStringVar4, gText_Birch_AreYouReady);
-        AddTextPrinterForMessage(TRUE);
+        NewGameBirchSpeech_ClearWindow(0);
         gTasks[taskId].func = Task_NewGameBirchSpeech_ShrinkPlayer;
     }
 }
@@ -1812,7 +1828,7 @@ static void Task_NewGameBirchSpeech_Cleanup(u8 taskId)
     if (!gPaletteFade.active)
     {
         FreeAllWindowBuffers();
-        FreeAndDestroyMonPicSprite(gTasks[taskId].tLotadSpriteId);
+        PatinaIntroFreeObjects(taskId);
         ResetAllPicSprites();
         SetMainCallback2(CB2_NewGame);
         DestroyTask(taskId);
@@ -1904,38 +1920,35 @@ static void SpriteCB_MovePlayerDownWhileShrinking(struct Sprite *sprite)
     sprite->data[0] = y;
 }
 
-static u8 NewGameBirchSpeech_CreateLotadSprite(u8 x, u8 y)
+static u8 PatinaIntroHideSprite(u8 spriteId)
 {
-    return CreateMonPicSprite_Affine(SPECIES_LOTAD, FALSE, 0, MON_PIC_AFFINE_FRONT, x, y, 14, TAG_NONE);
+    gSprites[spriteId].callback = SpriteCB_Null;
+    gSprites[spriteId].invisible = TRUE;
+    gSprites[spriteId].oam.priority = 0;
+    return spriteId;
 }
 
 static void AddBirchSpeechObjects(u8 taskId)
 {
-    u8 birchSpriteId;
-    u8 lotadSpriteId;
-    u8 brendanSpriteId;
-    u8 maySpriteId;
+    struct Task *task = &gTasks[taskId];
+    // Explicit palette slots keep the professors and Shuckle independent.
+    task->tBirchSpriteId = PatinaIntroHideSprite(CreateTrainerPicSprite(TRAINER_PIC_PROFESSOR_HEMLOCK, TRUE, 45, 48, 8, TAG_NONE));
+    task->tMangroveSpriteId = PatinaIntroHideSprite(CreateTrainerPicSprite(TRAINER_PIC_PROFESSOR_MANGROVE, TRUE, 195, 48, 9, TAG_NONE));
+    task->tLotadSpriteId = PatinaIntroHideSprite(CreateMonPicSprite_Affine(SPECIES_SHUCKLE_PATINA, FALSE, 0, MON_PIC_AFFINE_FRONT, 88, 78, 14, TAG_NONE));
+    task->tMaleShuckleSpriteId = PatinaIntroHideSprite(CreateMonPicSprite_Affine(SPECIES_SHUCKLE_PATINA, FALSE, 255, MON_PIC_AFFINE_FRONT, 152, 78, 13, TAG_NONE));
+    task->tBrendanSpriteId = PatinaIntroHideSprite(CreateTrainerPicSprite(FacilityClassToPicIndex(FACILITY_CLASS_BRENDAN), TRUE, 120, 60, 10, TAG_NONE));
+    task->tMaySpriteId = PatinaIntroHideSprite(CreateTrainerPicSprite(FacilityClassToPicIndex(FACILITY_CLASS_MAY), TRUE, 120, 60, 11, TAG_NONE));
+}
 
-    birchSpriteId = AddNewGameBirchObject(0x88, 0x3C, 1);
-    gSprites[birchSpriteId].callback = SpriteCB_Null;
-    gSprites[birchSpriteId].oam.priority = 0;
-    gSprites[birchSpriteId].invisible = TRUE;
-    gTasks[taskId].tBirchSpriteId = birchSpriteId;
-    lotadSpriteId = NewGameBirchSpeech_CreateLotadSprite(100, 0x4B);
-    gSprites[lotadSpriteId].callback = SpriteCB_Null;
-    gSprites[lotadSpriteId].oam.priority = 0;
-    gSprites[lotadSpriteId].invisible = TRUE;
-    gTasks[taskId].tLotadSpriteId = lotadSpriteId;
-    brendanSpriteId = CreateTrainerSprite(FacilityClassToPicIndex(FACILITY_CLASS_BRENDAN), 120, 60, 0, NULL);
-    gSprites[brendanSpriteId].callback = SpriteCB_Null;
-    gSprites[brendanSpriteId].invisible = TRUE;
-    gSprites[brendanSpriteId].oam.priority = 0;
-    gTasks[taskId].tBrendanSpriteId = brendanSpriteId;
-    maySpriteId = CreateTrainerSprite(FacilityClassToPicIndex(FACILITY_CLASS_MAY), 120, 60, 0, NULL);
-    gSprites[maySpriteId].callback = SpriteCB_Null;
-    gSprites[maySpriteId].invisible = TRUE;
-    gSprites[maySpriteId].oam.priority = 0;
-    gTasks[taskId].tMaySpriteId = maySpriteId;
+static void PatinaIntroFreeObjects(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+    FreeAndDestroyTrainerPicSprite(task->tBirchSpriteId);
+    FreeAndDestroyTrainerPicSprite(task->tMangroveSpriteId);
+    FreeAndDestroyMonPicSprite(task->tLotadSpriteId);
+    FreeAndDestroyMonPicSprite(task->tMaleShuckleSpriteId);
+    FreeAndDestroyTrainerPicSprite(task->tBrendanSpriteId);
+    FreeAndDestroyTrainerPicSprite(task->tMaySpriteId);
 }
 
 #undef tPlayerSpriteId
@@ -2278,17 +2291,6 @@ static void NewGameBirchSpeech_ClearWindow(u8 windowId)
 
     FillWindowPixelRect(windowId, bgColor, 0, 0, maxCharWidth * winWidth, maxCharHeight * winHeight);
     CopyWindowToVram(windowId, COPYWIN_GFX);
-}
-
-static void NewGameBirchSpeech_WaitForThisIsPokemonText(struct TextPrinterTemplate *printer, u16 renderCmd)
-{
-    // Wait for Birch's "This is a Pokémon" text to reach the pause
-    // Then start the PokéBall release (if it hasn't been started already)
-    if (*(printer->currentChar - 2) == EXT_CTRL_CODE_PAUSE && !sStartedPokeBallTask)
-    {
-        sStartedPokeBallTask = TRUE;
-        CreateTask(Task_NewGameBirchSpeechSub_InitPokeBall, 0);
-    }
 }
 
 void CreateYesNoMenuParameterized(u8 x, u8 y, u16 baseTileNum, u16 baseBlock, u8 yesNoPalNum, u8 winPalNum)
