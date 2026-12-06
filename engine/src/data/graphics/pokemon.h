@@ -15758,9 +15758,12 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if P_FAMILY_FINNEON
     const u32 gMonFrontPic_Finneon[] = INCGFX_U32("graphics/pokemon/finneon/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Finneon[] = INCGFX_U16("graphics/pokemon/finneon/normal.pal", ".gbapal");
+    const u16 gMonPalette_FinneonPatina[] = INCGFX_U16("graphics/pokemon/finneon/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Finneon[] = INCGFX_U32("graphics/pokemon/finneon/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Finneon[] = INCGFX_U16("graphics/pokemon/finneon/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_FinneonPatina[] = INCGFX_U16("graphics/pokemon/finneon/patina_shiny.pal", ".gbapal");
     const u8 gMonIcon_Finneon[] = INCGFX_U8("graphics/pokemon/finneon/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_FinneonPatina[] = INCGFX_U8("graphics/pokemon/finneon/patina_icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Finneon[] = INCGFX_U8("graphics/pokemon/finneon/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
@@ -15782,9 +15785,12 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 
     const u32 gMonFrontPic_Lumineon[] = INCGFX_U32("graphics/pokemon/lumineon/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Lumineon[] = INCGFX_U16("graphics/pokemon/lumineon/normal.pal", ".gbapal");
+    const u16 gMonPalette_LumineonPatina[] = INCGFX_U16("graphics/pokemon/lumineon/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Lumineon[] = INCGFX_U32("graphics/pokemon/lumineon/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Lumineon[] = INCGFX_U16("graphics/pokemon/lumineon/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_LumineonPatina[] = INCGFX_U16("graphics/pokemon/lumineon/patina_shiny.pal", ".gbapal");
     const u8 gMonIcon_Lumineon[] = INCGFX_U8("graphics/pokemon/lumineon/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_LumineonPatina[] = INCGFX_U8("graphics/pokemon/lumineon/patina_icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Lumineon[] = INCGFX_U8("graphics/pokemon/lumineon/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
