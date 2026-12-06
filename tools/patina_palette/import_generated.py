@@ -45,6 +45,8 @@ def integrate(engine, config, preview):
     for character in config["characters"]:
         for form in character["forms"]:
             rule={**character,**form}
+            if rule.get("preview_only", False):
+                continue
             species=rule["species"]
             symbol=rule["symbol"]
             family=engine/"src/data/pokemon/species_info"/rule["species_file"]
