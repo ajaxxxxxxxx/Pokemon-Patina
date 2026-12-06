@@ -1239,18 +1239,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Sandshrew[] = INCGFX_U32("graphics/pokemon/sandshrew/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Sandshrew[] = INCGFX_U16("graphics/pokemon/sandshrew/normal.pal", ".gbapal");
+    const u16 gMonPalette_SandshrewPatina[] = INCGFX_U16("graphics/pokemon/sandshrew/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Sandshrew[] = INCGFX_U32("graphics/pokemon/sandshrew/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Sandshrew[] = INCGFX_U16("graphics/pokemon/sandshrew/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_SandshrewPatina[] = INCGFX_U16("graphics/pokemon/sandshrew/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Sandshrew[] = INCGFX_U32("graphics/pokemon/sandshrew/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Sandshrew[] = INCGFX_U16("graphics/pokemon/sandshrew/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_SandshrewPatina[] = INCGFX_U16("graphics/pokemon/sandshrew/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Sandshrew[] = INCGFX_U32("graphics/pokemon/sandshrew/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Sandshrew[] = INCGFX_U16("graphics/pokemon/sandshrew/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_SandshrewPatina[] = INCGFX_U16("graphics/pokemon/sandshrew/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Sandshrew[] = INCGFX_U8("graphics/pokemon/sandshrew/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_SandshrewPatina[] = INCGFX_U8("graphics/pokemon/sandshrew/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Sandshrew[] = INCGFX_U8("graphics/pokemon/sandshrew/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_SandshrewPatina[] = INCGFX_U8("graphics/pokemon/sandshrew/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Sandshrew[] = INCGFX_U8("graphics/pokemon/sandshrew/footprint.png", ".1bpp");
@@ -1266,18 +1272,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Sandslash[] = INCGFX_U32("graphics/pokemon/sandslash/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Sandslash[] = INCGFX_U16("graphics/pokemon/sandslash/normal.pal", ".gbapal");
+    const u16 gMonPalette_SandslashPatina[] = INCGFX_U16("graphics/pokemon/sandslash/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Sandslash[] = INCGFX_U32("graphics/pokemon/sandslash/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Sandslash[] = INCGFX_U16("graphics/pokemon/sandslash/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_SandslashPatina[] = INCGFX_U16("graphics/pokemon/sandslash/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Sandslash[] = INCGFX_U32("graphics/pokemon/sandslash/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Sandslash[] = INCGFX_U16("graphics/pokemon/sandslash/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_SandslashPatina[] = INCGFX_U16("graphics/pokemon/sandslash/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Sandslash[] = INCGFX_U32("graphics/pokemon/sandslash/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Sandslash[] = INCGFX_U16("graphics/pokemon/sandslash/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_SandslashPatina[] = INCGFX_U16("graphics/pokemon/sandslash/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Sandslash[] = INCGFX_U8("graphics/pokemon/sandslash/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_SandslashPatina[] = INCGFX_U8("graphics/pokemon/sandslash/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Sandslash[] = INCGFX_U8("graphics/pokemon/sandslash/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_SandslashPatina[] = INCGFX_U8("graphics/pokemon/sandslash/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Sandslash[] = INCGFX_U8("graphics/pokemon/sandslash/footprint.png", ".1bpp");

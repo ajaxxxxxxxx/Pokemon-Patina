@@ -21519,10 +21519,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = MON_COORDS_SIZE(48, 40),
         .backPicYOffset = 13,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
-        .palette = gMonPalette_Sandshrew,
-        .shinyPalette = gMonShinyPalette_Sandshrew,
-        .iconSprite = gMonIcon_Sandshrew,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_SandshrewPatina,
+        .shinyPalette = gMonShinyPalette_SandshrewPatina,
+        .iconSprite = gMonIcon_SandshrewPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 2 : 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 1, SHADOW_SIZE_M)
         FOOTPRINT(Sandshrew)
@@ -21592,10 +21592,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = MON_COORDS_SIZE(64, 48),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 9 : 11,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_LARGE,
-        .palette = gMonPalette_Sandslash,
-        .shinyPalette = gMonShinyPalette_Sandslash,
-        .iconSprite = gMonIcon_Sandslash,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_SandslashPatina,
+        .shinyPalette = gMonShinyPalette_SandslashPatina,
+        .iconSprite = gMonIcon_SandslashPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 3 : 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(4, 4, SHADOW_SIZE_L)
         FOOTPRINT(Sandslash)
