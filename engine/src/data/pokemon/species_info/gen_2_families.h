@@ -9387,10 +9387,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 40) : MON_COORDS_SIZE(56, 48),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 12 : 8,
         .backAnimId = BACK_ANIM_H_SLIDE,
-        .palette = gMonPalette_Corsola,
-        .shinyPalette = gMonShinyPalette_Corsola,
-        .iconSprite = gMonIcon_Corsola,
-        .iconPalIndex = 0,
+        .palette = gMonPalette_CorsolaPatina,
+        .shinyPalette = gMonShinyPalette_CorsolaPatina,
+        .iconSprite = gMonIcon_CorsolaPatina,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 1 : 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 1, SHADOW_SIZE_M)
         FOOTPRINT(Corsola)

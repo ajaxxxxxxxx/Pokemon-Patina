@@ -9105,18 +9105,30 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Corsola[] = INCGFX_U32("graphics/pokemon/corsola/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Corsola[] = INCGFX_U16("graphics/pokemon/corsola/normal.pal", ".gbapal");
+    const u16 gMonPalette_Caustola[] = INCGFX_U16("graphics/pokemon/corsola/caustola_normal.pal", ".gbapal");
+    const u16 gMonPalette_CorsolaPatina[] = INCGFX_U16("graphics/pokemon/corsola/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Corsola[] = INCGFX_U32("graphics/pokemon/corsola/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Corsola[] = INCGFX_U16("graphics/pokemon/corsola/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_Caustola[] = INCGFX_U16("graphics/pokemon/corsola/caustola_shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_CorsolaPatina[] = INCGFX_U16("graphics/pokemon/corsola/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Corsola[] = INCGFX_U32("graphics/pokemon/corsola/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Corsola[] = INCGFX_U16("graphics/pokemon/corsola/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_Caustola[] = INCGFX_U16("graphics/pokemon/corsola/caustola_normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_CorsolaPatina[] = INCGFX_U16("graphics/pokemon/corsola/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Corsola[] = INCGFX_U32("graphics/pokemon/corsola/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Corsola[] = INCGFX_U16("graphics/pokemon/corsola/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_Caustola[] = INCGFX_U16("graphics/pokemon/corsola/caustola_shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_CorsolaPatina[] = INCGFX_U16("graphics/pokemon/corsola/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Corsola[] = INCGFX_U8("graphics/pokemon/corsola/icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_Caustola[] = INCGFX_U8("graphics/pokemon/corsola/caustola_icon.png", ".4bpp.rlfast");
+    const u8 gMonIcon_CorsolaPatina[] = INCGFX_U8("graphics/pokemon/corsola/patina_icon.png", ".4bpp.rlfast");
 #else
     const u8 gMonIcon_Corsola[] = INCGFX_U8("graphics/pokemon/corsola/icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_Caustola[] = INCGFX_U8("graphics/pokemon/corsola/caustola_icon_gba.png", ".4bpp.rlfast");
+    const u8 gMonIcon_CorsolaPatina[] = INCGFX_U8("graphics/pokemon/corsola/patina_icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Corsola[] = INCGFX_U8("graphics/pokemon/corsola/footprint.png", ".1bpp");

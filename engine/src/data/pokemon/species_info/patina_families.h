@@ -2472,10 +2472,10 @@
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 40) : MON_COORDS_SIZE(56, 48),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 12 : 8,
         .backAnimId = BACK_ANIM_H_SLIDE,
-        .palette = gMonPalette_Corsola,
-        .shinyPalette = gMonShinyPalette_Corsola,
-        .iconSprite = gMonIcon_Corsola,
-        .iconPalIndex = 0,
+        .palette = gMonPalette_Caustola,
+        .shinyPalette = gMonShinyPalette_Caustola,
+        .iconSprite = gMonIcon_Caustola,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 5 : 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
