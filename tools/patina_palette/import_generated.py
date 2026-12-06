@@ -86,10 +86,14 @@ def integrate(engine, config, preview):
                 if f".{field} = {prefix}{symbol}," not in block:
                     raise ValueError("Unexpected palette reference "+species)
             if icon_indices:
-                if set(icon_indices)!={"standard","gba"}:
-                    raise ValueError("Both icon styles required for this integration")
+                if set(icon_indices)=={"standard","gba"}:
+                    icon_index = f'P_GBA_STYLE_SPECIES_ICONS ? {icon_indices["gba"]} : {icon_indices["standard"]}'
+                elif set(icon_indices)=={"standard"} and not (source/"icon_gba.png").exists() and not (source/"normal_gba.pal").exists() and not (source/"shiny_gba.pal").exists():
+                    icon_index = str(icon_indices["standard"])
+                else:
+                    raise ValueError("Missing required icon style")
                 block=re.sub(r"\.iconSprite = [^,]+,",f".iconSprite = gMonIcon_{symbol},",block,count=1)
-                block=re.sub(r"\.iconPalIndex = [^,]+,",f'.iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? {icon_indices["gba"]} : {icon_indices["standard"]},',block,count=1)
+                block=re.sub(r"\.iconPalIndex = [^,]+,",f'.iconPalIndex = {icon_index},',block,count=1)
             family.write_text(original[:match.start()]+block+original[match.end():])
     graphics.write_text(gfx)
     (preview/"integration-report.json").write_text(json.dumps(reports,indent=2)+"\n")
