@@ -31,3 +31,4 @@ Test Acid Rain demo battle with normal rain indicator graphics and palette (52f0
 2026-12-06: Retry demo after restricting Poryscript rules to actual sources.
 2026-12-06: Rebuild with full intro dialogue buffer clearing.
 2026-12-06: Rebuild with inverse battle flag enabled.
+2026-12-06: Rebuild with diagnostic Wilds trainer graphics fallback.
