@@ -70,7 +70,7 @@ Use normal terrain/weather duration and replacement rules as initial defaults; c
 
 ## Spell candidate secondary-effect audit
 
-Source: engine/src/data/moves_info.h on PatinaExpandedTypes. Modern-generation values assumed; generation-dependent entries noted. Spell membership remains unapproved.
+Source: engine/src/data/moves_info.h on PatinaExpandedTypes. Modern-generation values assumed; generation-dependent entries noted. Initial Spell membership is approved in the section below; other candidates remain unapproved.
 
 Chance-based effects: Ancient Power and Ominous Wind (10% all five combat stats +1); Tri Attack (20% random burn/paralysis/freeze); Energy Ball, Psychic, Focus Blast, Earth Power (10% target Sp. Def -1); Shadow Ball (20% target Sp. Def -1); Psybeam (10% confusion); Moonblast (30% target Sp. Atk -1, 10% in GEN_CHAMPIONS); Fire Blast and Flamethrower (10% burn); Scald (30% burn); Blizzard (10% freeze); Ice Beam (10% Frostbite, Patina-specific); Thunder and Discharge (30% paralysis); Thunderbolt (10% paralysis); Relic Song (10% sleep, plus species form mechanic). Dark Pulse (20% flinch) and Extrasensory (10% flinch) explicitly excluded from Enchanted doubling. Secret Power is context-dependent and needs separate resolver review.
 
@@ -78,9 +78,41 @@ Guaranteed additional effects: Mystical Fire (target Sp. Atk -1), Mystical Power
 
 Other damaging candidates have no random secondary effect; conditional power/type/targeting, delayed damage, charging, perfect accuracy and defense-selection are primary mechanics. Status candidates have primary effects rather than chance-based damaging-move secondary effects; accuracy is separate. Heal Pulse is the correct name (not Healing Pulse). No changes to flags or move definitions.
 
+## Approved initial Spell flags and Magic move retyping
+
+User-approved design selections; implementation deferred. The Spell flag and Magic typing are independent. Only Trick appears in both lists. Other candidates remain undecided, not automatically rejected.
+
+| Move | Existing type | Add Spell flag | Retype to Magic |
+|---|---|---|---|
+| Mystical Fire | Fire | Yes | No |
+| Ominous Wind | Ghost | Yes | No |
+| Spirit Shackle | Ghost | Yes | No |
+| Magical Leaf | Grass | Yes | No |
+| Hex | Ghost | Yes | No |
+| Dazzling Gleam | Fairy | Yes | No |
+| Curse | Ghost | Yes | No |
+| Destiny Bond | Ghost | Yes | No |
+| Will-O-Wisp | Fire | Yes | No |
+| Confuse Ray | Ghost | Yes | No |
+| Hypnosis | Psychic | Yes | No |
+| Magic Powder | Psychic | Yes | No |
+| Forest's Curse | Grass | Yes | No |
+| Trick | Psychic | Yes | Yes |
+| Eerie Spell | Psychic | No | Yes |
+| Magic Room | Psychic | No | Yes |
+| Trick Room | Psychic | No | Yes |
+| Wonder Room | Psychic | No | Yes |
+| Magic Coat | Psychic | No | Yes |
+| Reflect | Psychic | No | Yes |
+| Light Screen | Psychic | No | Yes |
+| Power Split | Psychic | No | Yes |
+| Guard Split | Psychic | No | Yes |
+
+Totals: 14 Spell flags (6 damaging, 8 status); 10 Magic retypes (1 damaging, 9 status); 23 distinct moves. Eerie Spell retains its existing soundMove flag. No changes to effects, accuracy, power, PP, targeting, learnsets, Z-Move behavior, or the effect of Magic Powder are approved by this classification alone. Individual Magic-user specialization effects remain to be designed.
+
 ## Next decisions
 
-- Approve/refine spell inventory and sound flag additions.
+- Review additional Spell candidates and sound flag additions; initial Spell and Magic retyping selections recorded above.
 - Resolve expanded field mechanics parameters and interactions above.
 - Resolve remaining matchups and produce a single validated 23x23 matrix, explicit neutral entries and matchup counts.
 - Approve species reclassification and move retyping separately.
