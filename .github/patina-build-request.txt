@@ -34,3 +34,4 @@ Test Acid Rain demo battle with normal rain indicator graphics and palette (52f0
 2026-12-06: Rebuild with diagnostic Wilds trainer graphics fallback.
 2026-12-06: Compile demo with all remaining Eeveelutions in PC storage.
 Build demo branch with revised battle coverage and type visibility.
+Demo build request: compile latest demo coverage changes.
