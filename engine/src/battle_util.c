@@ -3537,9 +3537,10 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     goto ABILITY_HEAL_MON_STATUS;
                 }
                 break;
+            case ABILITY_FAMILIAL_BOND:
             case ABILITY_SHED_SKIN:
                 if ((gBattleMons[battler].status1 & STATUS1_ANY)
-                 && (GetConfig(B_ABILITY_TRIGGER_CHANCE) == GEN_4 ? RandomPercentage(RNG_SHED_SKIN, 30) : RandomChance(RNG_SHED_SKIN, 1, 3)))
+                 && (gLastUsedAbility != ABILITY_FAMILIAL_BOND && GetConfig(B_ABILITY_TRIGGER_CHANCE) == GEN_4 ? RandomPercentage(RNG_SHED_SKIN, 30) : RandomChance(RNG_SHED_SKIN, 1, 3)))
                 {
                 ABILITY_HEAL_MON_STATUS:
                     if (gBattleMons[battler].status1 & (STATUS1_POISON | STATUS1_TOXIC_POISON))
@@ -7492,11 +7493,11 @@ static inline uq4_12_t GetTargetDamageModifier(struct DamageContext *ctx)
     return UQ_4_12(1.0);
 }
 
-static inline uq4_12_t GetParentalBondModifier(enum BattlerId battlerAtk)
+static inline uq4_12_t GetParentalBondModifier(struct DamageContext *ctx)
 {
-    if (gSpecialStatuses[battlerAtk].parentalBondState != PARENTAL_BOND_2ND_HIT)
+    if (gSpecialStatuses[ctx->battlerAtk].parentalBondState != PARENTAL_BOND_2ND_HIT)
         return UQ_4_12(1.0);
-    return B_PARENTAL_BOND_DMG >= GEN_7 ? UQ_4_12(0.25) : UQ_4_12(0.5);
+    return (ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND || B_PARENTAL_BOND_DMG >= GEN_7) ? UQ_4_12(0.25) : UQ_4_12(0.5);
 }
 
 uq4_12_t GetSameTypeAttackBonusModifier(struct DamageContext *ctx)
@@ -7508,6 +7509,9 @@ uq4_12_t GetSameTypeAttackBonusModifier(struct DamageContext *ctx)
         {
             return ctx->abilities[ctx->battlerAtk] == ABILITY_ADAPTABILITY ? UQ_4_12(2.0) : UQ_4_12(1.5);
         }
+        // Familial Bond grants weaker STAB to coverage, never stacking with real STAB.
+        if (ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND && ctx->move != MOVE_STRUGGLE)
+            return UQ_4_12(1.25);
     }
 
     return UQ_4_12(1.0);
@@ -7877,7 +7881,7 @@ static inline s32 DoMoveDamageCalcVars(struct DamageContext *ctx)
 
     dmg = CalculateBaseDamage(gBattleMovePower, userFinalAttack, gBattleMons[ctx->battlerAtk].level, targetFinalDefense);
     DAMAGE_APPLY_MODIFIER(GetTargetDamageModifier(ctx));
-    DAMAGE_APPLY_MODIFIER(GetParentalBondModifier(ctx->battlerAtk));
+    DAMAGE_APPLY_MODIFIER(GetParentalBondModifier(ctx));
     DAMAGE_APPLY_MODIFIER(GetWeatherDamageModifier(ctx));
     DAMAGE_APPLY_MODIFIER(GetCriticalModifier(ctx->isCrit));
     DAMAGE_APPLY_MODIFIER(GetGlaiveRushModifier(ctx->battlerDef));

@@ -353,6 +353,7 @@ enum __attribute__((packed)) Ability
     ABILITY_PERSISTENT,
     ABILITY_INSISTENT,
     ABILITY_CORROSIVE_TOUCH,
+    ABILITY_FAMILIAL_BOND,
     ABILITIES_COUNT,
 };
 

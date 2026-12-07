@@ -3360,7 +3360,7 @@ BattleScript_ShedSkinActivates::
 	call BattleScript_AbilityPopUp
 	printfromtable gCureStatusStringIds
 	waitmessage B_WAIT_TIME_LONG
-	updatestatusicon BS_ATTACKER
+	updatestatusicon BS_SCRIPTING
 	return
 
 BattleScript_ActivateWeatherAbilities:

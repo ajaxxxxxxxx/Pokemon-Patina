@@ -811,14 +811,19 @@ static inline void CalcDynamicMoveDamage(struct DamageContext *ctx, struct Simul
             random *= RandomUniform(RNG_AI_DMG_ROLL_RANDOM, 2, 5);
         }
     }
-    else if (ctx->abilities[ctx->battlerAtk] == ABILITY_PARENTAL_BOND
+    else if ((ctx->abilities[ctx->battlerAtk] == ABILITY_PARENTAL_BOND
+           || ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND)
           && strikeCount == 0
+          && !IsMoveParentalBondBanned(ctx->move)
+          && !gBattleMoveEffects[effect].twoTurnEffect
+          && effect != EFFECT_OHKO
+          && ctx->move != MOVE_STRUGGLE
           && !AI_IsDoubleSpreadMove(ctx->battlerAtk, ctx->move))
     {
-        median  += median  / (B_PARENTAL_BOND_DMG >= GEN_7 ? 4 : 2);
-        minimum += minimum / (B_PARENTAL_BOND_DMG >= GEN_7 ? 4 : 2);
-        maximum += maximum / (B_PARENTAL_BOND_DMG >= GEN_7 ? 4 : 2);
-        random  += random  / (B_PARENTAL_BOND_DMG >= GEN_7 ? 4 : 2);
+        median  += median  / ((ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND || B_PARENTAL_BOND_DMG >= GEN_7) ? 4 : 2);
+        minimum += minimum / ((ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND || B_PARENTAL_BOND_DMG >= GEN_7) ? 4 : 2);
+        maximum += maximum / ((ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND || B_PARENTAL_BOND_DMG >= GEN_7) ? 4 : 2);
+        random  += random  / ((ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND || B_PARENTAL_BOND_DMG >= GEN_7) ? 4 : 2);
     }
 
     if (median == 0)
@@ -1504,7 +1509,13 @@ bool32 CanEndureHit(enum BattlerId battler, enum BattlerId battlerTarget, enum M
     if (!IsBattlerAtMaxHp(battlerTarget) || IsMultiHitMove(move))
         return FALSE;
 
-    if (gAiLogicData->abilities[battler] == ABILITY_PARENTAL_BOND && AI_IsDoubleSpreadMove(battler, move))
+    if ((gAiLogicData->abilities[battler] == ABILITY_PARENTAL_BOND || gAiLogicData->abilities[battler] == ABILITY_FAMILIAL_BOND)
+        && !AI_IsDoubleSpreadMove(battler, move)
+        && !IsMoveParentalBondBanned(move)
+        && !gBattleMoveEffects[GetMoveEffect(move)].twoTurnEffect
+        && GetMoveEffect(move) != EFFECT_OHKO
+        && move != MOVE_STRUGGLE
+        && GetActiveGimmick(battler) != GIMMICK_Z_MOVE)
         return FALSE;
 
     if (GetMoveStrikeCount(move) > 1 && !DragonDartsHitsBothTargets(battler, battlerTarget, move))

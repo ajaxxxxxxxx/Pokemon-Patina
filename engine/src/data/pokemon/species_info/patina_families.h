@@ -2677,7 +2677,7 @@
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_ADAPTABILITY, ABILITY_ADAPTABILITY, ABILITY_ADAPTABILITY },
+        .abilities = { ABILITY_FAMILIAL_BOND, ABILITY_FAMILIAL_BOND, ABILITY_FAMILIAL_BOND },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Familieon"),
         .cryId = CRY_EEVEE,

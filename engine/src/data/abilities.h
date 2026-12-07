@@ -2594,6 +2594,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Protects allies' accuracy."),
     },
 
+    [ABILITY_FAMILIAL_BOND] =
+    {
+        .name = _("Familial Bond"),
+        .description = COMPOUND_STRING("Strikes twice, empowers all move types, and sheds status ailments."),
+        .aiRating = 10,
+    },
+
     [ABILITY_CORROSIVE_TOUCH] =
     {
         .name = _("Corrosive Touch"),
