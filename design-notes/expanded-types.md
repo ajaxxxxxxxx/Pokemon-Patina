@@ -34,7 +34,7 @@ Engine enum BattleTerrain: NONE, GRASSY, MISTY, ELECTRIC, PSYCHIC. Four actual t
 
 ## Prospective Spell inventory (review required)
 
-Core: Mystical Fire, Magical Leaf, Mystical Power, Curse, Hex, Magic Powder, Magic Coat, Magic Room, Trick Room, Wonder Room, Trick, Switcheroo, Imprison, Wish, Healing Wish, Lunar Dance, Heal Block, Destiny Bond, Grudge, Nightmare, Spite, Will-O-Wisp, Ominous Wind, Ancient Power, Future Sight, Doom Desire, Teleport, Ally Switch, Skill Swap, Role Play, Entrainment, Power Swap, Guard Swap, Speed Swap, Power Split, Guard Split, Topsy-Turvy, Disable, Encore, Hypnosis, Confuse Ray, Miracle Eye, Foresight, Odor Sleuth (borderline), Reflect, Light Screen, Safeguard, Lucky Chant, Crafty Shield, Mat Block (borderline), Aromatherapy, Purify, Life Dew, Lunar Blessing, Moonlight, Morning Sun, Synthesis, Recover (borderline), Strength Sap, Ingrain (borderline), Forest's Curse, Trick-or-Treat, Conversion, Conversion 2, Reflect Type, Gravity, Telekinesis, Magnet Rise, Embargo, Recycle, Instruct, After You, Quash, Follow Me, Rage Powder (borderline), Helping Hand (borderline), Healing Pulse.
+Core: Mystical Fire, Magical Leaf, Mystical Power, Curse, Hex, Magic Powder, Magic Coat, Magic Room, Trick Room, Wonder Room, Trick, Switcheroo, Imprison, Wish, Healing Wish, Lunar Dance, Heal Block, Destiny Bond, Grudge, Nightmare, Spite, Will-O-Wisp, Ominous Wind, Ancient Power, Future Sight, Doom Desire, Teleport, Ally Switch, Skill Swap, Role Play, Entrainment, Power Swap, Guard Swap, Speed Swap, Power Split, Guard Split, Topsy-Turvy, Disable, Encore, Hypnosis, Confuse Ray, Miracle Eye, Foresight, Odor Sleuth (borderline), Reflect, Light Screen, Safeguard, Lucky Chant, Crafty Shield, Mat Block (borderline), Aromatherapy, Purify, Life Dew, Lunar Blessing, Moonlight, Morning Sun, Synthesis, Recover (borderline), Strength Sap, Ingrain (borderline), Forest's Curse, Trick-or-Treat, Conversion, Conversion 2, Reflect Type, Gravity, Telekinesis, Magnet Rise, Embargo, Recycle, Instruct, After You, Quash, Follow Me, Rage Powder (borderline), Helping Hand (borderline), Heal Pulse.
 Elemental/offensive candidates: Weather Ball, Terrain Pulse, Nature Power, Secret Power, Hidden Power, Tri Attack, Energy Ball, Shadow Ball, Dark Pulse, Psychic, Psyshock, Psybeam, Extrasensory, Stored Power, Power Trip (borderline), Dazzling Gleam, Moonblast, Draining Kiss, Aura Sphere, Focus Blast, Power Gem, Mystical Fire, Magical Leaf, Fire Blast, Blizzard, Thunder, Earth Power, Solar Beam, Solar Blade (borderline), Scald (borderline), Ice Beam, Thunderbolt, Flamethrower, Surf (borderline), Hydro Pump (borderline), Discharge (borderline), Eerie Spell, Spirit Shackle (borderline), Astral Barrage, Glacial Lance (borderline), Expanding Force, Psystrike, Photon Geyser, Prismatic Laser, Judgment, Multi-Attack (borderline), Revelation Dance, Relic Song, Sparkly Swirl. Prefer narrower core list first; generic elemental attacks are optional and need a reason beyond learnset coverage. Spell classification does not change move type.
 
 ## Existing Sound flags (verified engine/src/data/moves_info.h)
@@ -46,7 +46,7 @@ Prospective additional sound flags (not currently flagged): Howl, Yawn, Chilling
 
 ### Enchanted Terrain (proposed)
 - Grounded Magic-type Pokemon gain 10% accuracy. Consider extending all type-specific benefits to Crystal Pokemon; Magic/Crystal must qualify only once.
-- Double secondary-effect chances from abilities, described as field-wide Serene Grace. Clarify whether this means ability-triggered effects (e.g. Static, Flame Body, Poison Touch, Corrosive Touch), move secondary effects, or both; also clarify whether the chance bonus applies to all grounded Pokemon or only eligible types, and stacking with Serene Grace/Precision Sting. Cap probabilities at 100%. Accuracy multiplier versus percentage-point addition remains to be confirmed.
+- Double chance-based secondary effects intrinsic to moves only (e.g. burns, paralysis, frostbite/freeze, stat changes, confusion). Exclude flinch entirely and exclude King's Rock/Razor Fang item effects and independent ability triggers such as Static, Flame Body, Poison Touch and Corrosive Touch. Do not stack with other secondary-chance doubling systems (Serene Grace, Precision Sting, etc.); apply at most one 2x multiplier, capped at 100%. Scope of eligible grounded users (all vs Magic/Crystal only) remains open. Accuracy multiplier versus percentage-point addition remains to be confirmed.
 - Optional: Magic attacks treat the Normal defensive type as neutral rather than resistant while the Normal target is grounded. Preserve other type factors and Normal's offensive advantage over Magic. No blanket Magic damage boost proposed.
 - Grounding required; no duplicate benefits for dual eligible types.
 
@@ -55,18 +55,28 @@ Prospective additional sound flags (not currently flagged): Howl, Yawn, Chilling
 - No residual damage or offensive bonus proposed. Serves as endurance weather and an ordinary weather replacement/disruption tool. Respect existing primordial-weather restrictions and weather suppression. No grounding requirement.
 
 ### Crystal and Sandstorm
-- No Crystalline Terrain planned. Add Crystal to the existing Rock/Ground/Steel immunity to Sandstorm residual damage. Do not assume Crystal receives Rock's special-defense bonus; that is a separate decision.
+- No Crystalline Terrain planned. Crystal gains both Sandstorm residual-damage immunity and the same 1.5x Sp. Def modifier as Rock. Rock/Crystal qualifies once; no double benefit.
 
 ### Sound and weather
 - No Resonant Terrain planned. Sandstorm, heavy rain (primordial), and strong winds should reduce damage from Sound-type attacks, not all moves carrying the soundMove flag. Reduction magnitude remains TBD (suggest 25% for initial testing). Ordinary rain is not included in this proposal. Resolve final move type before checking modifier; test weather suppression and whether any other weather merits inclusion.
 
 ### Corrosive Terrain (proposed)
 - Grounded Acid Pokemon cannot acquire new nonvolatile status conditions; existing statuses are not cured or suppressed. Clarify volatile confusion and other volatile effects separately. Non-Acid Pokemon receive no special punishment or benefit.
-- Increase healing received by grounded Acid Pokemon from Leftovers, healing berries, Wish and comparable healing moves/items. Exact multiplier and eligible sources TBD (suggest 1.25x initially; consider Toxic Beaker, Black Sludge where appropriate, direct recovery, draining moves, passive healing and ally healing separately). Check recipient eligibility at heal resolution, including delayed Wish. Do not increase HP costs or revival effects.
+- Grounded Acid Pokemon receive 1.25x healing from Leftovers, healing berries, Wish and comparable healing moves/items. Check recipient eligibility at heal resolution, including delayed Wish. Exact source whitelist remains open (Toxic Beaker, draining, passive recovery, etc.). Do not increase HP costs or revival effects. Rest fails for protected grounded Acid Pokemon because new sleep is prevented; do not grant free full healing.
 - Defensive home turf rather than offensive damage terrain. May coexist with Acid Rain under ordinary weather/terrain rules.
 
 ### Shared implementation considerations (not approved implementation)
 Use normal terrain/weather duration and replacement rules as initial defaults; consider Terrain Extender, weather rocks, Persistent, Insistent, grounding, Terrain Pulse, Nature Power, Weather Ball, AI, UI, and battle messages. Avoid changes to engine until approved. No new field setters, items, names beyond those above, or numerical values beyond user proposals are finalized.
+
+## Spell candidate secondary-effect audit
+
+Source: engine/src/data/moves_info.h on PatinaExpandedTypes. Modern-generation values assumed; generation-dependent entries noted. Spell membership remains unapproved.
+
+Chance-based effects: Ancient Power and Ominous Wind (10% all five combat stats +1); Tri Attack (20% random burn/paralysis/freeze); Energy Ball, Psychic, Focus Blast, Earth Power (10% target Sp. Def -1); Shadow Ball (20% target Sp. Def -1); Psybeam (10% confusion); Moonblast (30% target Sp. Atk -1, 10% in GEN_CHAMPIONS); Fire Blast and Flamethrower (10% burn); Scald (30% burn); Blizzard (10% freeze); Ice Beam (10% Frostbite, Patina-specific); Thunder and Discharge (30% paralysis); Thunderbolt (10% paralysis); Relic Song (10% sleep, plus species form mechanic). Dark Pulse (20% flinch) and Extrasensory (10% flinch) explicitly excluded from Enchanted doubling. Secret Power is context-dependent and needs separate resolver review.
+
+Guaranteed additional effects: Mystical Fire (target Sp. Atk -1), Mystical Power (user Sp. Atk +1), Eerie Spell (last move PP reduction), Spirit Shackle (trap), Sparkly Swirl (party status cure), Draining Kiss (75% damage recovery), Prismatic Laser (recharge). No chance increase applicable.
+
+Other damaging candidates have no random secondary effect; conditional power/type/targeting, delayed damage, charging, perfect accuracy and defense-selection are primary mechanics. Status candidates have primary effects rather than chance-based damaging-move secondary effects; accuracy is separate. Heal Pulse is the correct name (not Healing Pulse). No changes to flags or move definitions.
 
 ## Next decisions
 
