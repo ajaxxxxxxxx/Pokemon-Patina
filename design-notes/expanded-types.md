@@ -42,10 +42,36 @@ Elemental/offensive candidates: Weather Ball, Terrain Pulse, Nature Power, Secre
 32 entries: Growl, Roar, Sing, Supersonic, Screech, Snore, Perish Song, Heal Bell, Uproar, Hyper Voice, Metal Sound, Grass Whistle, Bug Buzz, Chatter, Round, Echoed Voice, Relic Song, Snarl, Noble Roar, Disarming Voice, Parting Shot, Boomburst, Confide, Sparkling Aria, Clanging Scales, Clangorous Soul, Overdrive, Eerie Spell, Torch Song, Alluring Voice, Psychic Noise, Clangorous Soulblaze (Z-Move).
 Prospective additional sound flags (not currently flagged): Howl, Yawn, Chilling Water (not recommended unless acoustic justification), Coaching, Helping Hand, Instruct, Encore, Taunt, Torment, Quash, Noble Roar already flagged. Prefer Howl and explicit vocal/communication moves only after checking Soundproof implications; do not automatically flag generic support moves. Sound moves can retain elemental types (Bug Buzz, Overdrive, Torch Song, Sparkling Aria, Snarl, etc.). Distinguish flag membership, move retyping and special effects as separate decisions.
 
+## Expanded field mechanics — user design pass
+
+### Enchanted Terrain (proposed)
+- Grounded Magic-type Pokemon gain 10% accuracy. Consider extending all type-specific benefits to Crystal Pokemon; Magic/Crystal must qualify only once.
+- Double secondary-effect chances from abilities, described as field-wide Serene Grace. Clarify whether this means ability-triggered effects (e.g. Static, Flame Body, Poison Touch, Corrosive Touch), move secondary effects, or both; also clarify whether the chance bonus applies to all grounded Pokemon or only eligible types, and stacking with Serene Grace/Precision Sting. Cap probabilities at 100%. Accuracy multiplier versus percentage-point addition remains to be confirmed.
+- Optional: Magic attacks treat the Normal defensive type as neutral rather than resistant while the Normal target is grounded. Preserve other type factors and Normal's offensive advantage over Magic. No blanket Magic damage boost proposed.
+- Grounding required; no duplicate benefits for dual eligible types.
+
+### Meteor Shower (proposed weather, replaces Astral Terrain concept)
+- Cosmic Pokemon receive +1 stage-equivalent Defense and Special Defense while active. Recommended implementation is a temporary 1.5x modifier to each defense, not actual stat-stage changes, to prevent reentry/reapplication stacking and remove benefits immediately when weather ends. Exact interaction with critical hits, Unaware and other modifiers remains open.
+- No residual damage or offensive bonus proposed. Serves as endurance weather and an ordinary weather replacement/disruption tool. Respect existing primordial-weather restrictions and weather suppression. No grounding requirement.
+
+### Crystal and Sandstorm
+- No Crystalline Terrain planned. Add Crystal to the existing Rock/Ground/Steel immunity to Sandstorm residual damage. Do not assume Crystal receives Rock's special-defense bonus; that is a separate decision.
+
+### Sound and weather
+- No Resonant Terrain planned. Sandstorm, heavy rain (primordial), and strong winds should reduce damage from Sound-type attacks, not all moves carrying the soundMove flag. Reduction magnitude remains TBD (suggest 25% for initial testing). Ordinary rain is not included in this proposal. Resolve final move type before checking modifier; test weather suppression and whether any other weather merits inclusion.
+
+### Corrosive Terrain (proposed)
+- Grounded Acid Pokemon cannot acquire new nonvolatile status conditions; existing statuses are not cured or suppressed. Clarify volatile confusion and other volatile effects separately. Non-Acid Pokemon receive no special punishment or benefit.
+- Increase healing received by grounded Acid Pokemon from Leftovers, healing berries, Wish and comparable healing moves/items. Exact multiplier and eligible sources TBD (suggest 1.25x initially; consider Toxic Beaker, Black Sludge where appropriate, direct recovery, draining moves, passive healing and ally healing separately). Check recipient eligibility at heal resolution, including delayed Wish. Do not increase HP costs or revival effects.
+- Defensive home turf rather than offensive damage terrain. May coexist with Acid Rain under ordinary weather/terrain rules.
+
+### Shared implementation considerations (not approved implementation)
+Use normal terrain/weather duration and replacement rules as initial defaults; consider Terrain Extender, weather rocks, Persistent, Insistent, grounding, Terrain Pulse, Nature Power, Weather Ball, AI, UI, and battle messages. Avoid changes to engine until approved. No new field setters, items, names beyond those above, or numerical values beyond user proposals are finalized.
+
 ## Next decisions
 
 - Approve/refine spell inventory and sound flag additions.
-- Decide terrain additions, if any.
+- Resolve expanded field mechanics parameters and interactions above.
 - Resolve remaining matchups and produce a single validated 23x23 matrix, explicit neutral entries and matchup counts.
 - Approve species reclassification and move retyping separately.
 - Define individual enhanced move/Z-Move effects and tests before engine changes.
