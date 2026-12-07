@@ -108,7 +108,36 @@ User-approved design selections; implementation deferred. The Spell flag and Mag
 | Power Split | Psychic | No | Yes |
 | Guard Split | Psychic | No | Yes |
 
-Totals: 14 Spell flags (6 damaging, 8 status); 10 Magic retypes (1 damaging, 9 status); 23 distinct moves. Eerie Spell retains its existing soundMove flag. No changes to effects, accuracy, power, PP, targeting, learnsets, Z-Move behavior, or the effect of Magic Powder are approved by this classification alone. Individual Magic-user specialization effects remain to be designed.
+Totals: 14 Spell flags (6 damaging, 8 status); 10 Magic retypes (1 damaging, 9 status); 23 distinct moves. Eerie Spell retains its existing soundMove flag. No changes to effects, accuracy, power, PP, targeting, learnsets, Z-Move behavior, or the effect of Magic Powder are approved by this classification alone. Initial Magic-user specialization effects are recorded below.
+
+## Initial Magic-user Spell specializations
+
+These are user-directed design rules for the approved Spell moves. Unless specified otherwise, ordinary users retain their normal effects, and Magic-user additions supplement those effects. The user's current Magic typing qualifies; unresolved cases are not implementation authorization.
+
+| Move | Magic-user behavior | Status |
+|---|---|---|
+| Mystical Fire | Removes opposing screens like Brick Break, retaining the normal Sp. Atk drop. | Specified |
+| Ominous Wind | 10% chance to lower a random target stat. | Specified; clarify whether this replaces or supplements the existing self-omniboost, whether rolls are independent, and eligible stats. |
+| Spirit Shackle | Undecided. | Open |
+| Magical Leaf | Undecided. | Open |
+| Hex | 20% chance to inflict a random status on a target that currently has no nonvolatile status. | Specified; eligible status pool and immunity selection remain open. |
+| Dazzling Gleam | No spread-damage reduction when used by Magic types. | Specified |
+| Curse | Consider lowering target Defense and Sp. Def. | Tentative; magnitude, cost, targeting, and Ghost/Magic precedence open. |
+| Destiny Bond | Normal effect when used against an opponent. When targeting an ally, establishes reciprocal bond: if caster faints, ally heals by 50% of caster HP; if ally faints, caster heals by 50% of ally HP. Clears when either participant switches, with Destiny Bond-style clearing. | Specified concept; maximum HP basis recommended, duration/expiry, faint causes and simultaneous fainting open. |
+| Will-O-Wisp | Perfect accuracy like Poison-type Toxic. If target is immune to Burn, inflict frostburn instead; fail if immune to both. | Specified; interpret frostburn as existing Patina Frostbite pending confirmation. Existing nonvolatile status rules still apply. |
+| Confuse Ray | Confuses and applies Disable to target's last used move. | Specified; independent success/failure of effects remains open. |
+| Hypnosis | No additional effect. | Specified |
+| Magic Powder | No Magic-user bonus decided. Base move now changes target to pure Magic instead of Psychic for every user. | Base change specified; bonus open. |
+| Forest's Curse | Also grounds target. | Specified; duration and interaction with airborne effects open. |
+| Trick | Swaps items and traps target while the caster remains in battle. | Specified; successful swap requirement and normal trapping exceptions open. |
+
+### Retyped move global changes
+
+- Magic Room: Magic-type Pokemon are immune to the room's held-item suppression, regardless of who establishes it. Non-Magic Pokemon retain ordinary Magic Room behavior. Check current typing when evaluating held-item effects. Does not imply immunity to other held-item suppression mechanics.
+
+### Implementation review (recommendations, not additional approvals)
+
+Use normal move-defined secondary-effect probability hooks for Ominous Wind and Hex so Enchanted Terrain/Serene Grace follow established nonstacking rules. Recommend random combat stats only (Attack, Defense, Sp. Atk, Sp. Def, Speed), excluding accuracy/evasion, as in Corroded. Consider status immunity handling without rerolling unless explicitly chosen. Dazzling Gleam bypasses the spread damage multiplier only, not other damage modifiers. Will-O-Wisp perfect accuracy does not bypass Protect or ordinary status immunity; check whether semi-invulnerable targeting should follow Poison-type Toxic precedent. Consider retaining original Ghost Curse behavior for Ghost/Magic until precedence is decided. For Destiny Bond ally healing, recommend fallen partner maximum HP as basis, one resolution then clear, no revival, no healing a fainted partner. For Trick, recommend normal trapping exceptions (Ghost, Shed Shell and permitted pivot moves) and require successful item swap; no indefinite trapping after caster leaves. Z-Move enhancements and detailed testing remain open.
 
 ## Next decisions
 
@@ -116,4 +145,4 @@ Totals: 14 Spell flags (6 damaging, 8 status); 10 Magic retypes (1 damaging, 9 s
 - Resolve expanded field mechanics parameters and interactions above.
 - Resolve remaining matchups and produce a single validated 23x23 matrix, explicit neutral entries and matchup counts.
 - Approve species reclassification and move retyping separately.
-- Define individual enhanced move/Z-Move effects and tests before engine changes.
+- Resolve remaining Spell effects, Z-Move effects, and detailed tests before engine changes.
