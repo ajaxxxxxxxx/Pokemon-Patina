@@ -1143,3 +1143,161 @@ Source: https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/main/User
 Source terms: community free-to-use asset repository; no independent CC0 claim.
 Installation: replace engine/graphics/fonts/latin_normal.png only, as documented by author; existing glyph widths retained.
 Source blob: 47ebe62c1998ce239a0d80e958b7db6f226d0802
+
+POKEMON SPRITE LIBRARY — DEVELOPER-ONLY CANDIDATES
+Source notices reproduced below; inclusion does not imply ROM use or blanket redistribution permission. Verify asset-specific terms before integration. No modifications to source artwork.
+
+---
+Source notice: assets/pokemon_library/Earthretha/Credits.txt
+https://eeveeexpo.com/resources/1039/
+NanaelJustice
+
+Most of the sprites are made from scratch by NanaelJustice. 
+Some icons (Venonat, Oddish, Gloom, Vileplume, Mimiegg and Eggvour) are edits from the official gen 6 game sprites. Oddish front sprite is also an edit from it's gen 4 sprite.
+Earthrethian Incineroar's colors comes from leParagon (Gen7 Sprite Project)'s Incinerorar front sprite. Animon's colors also comes from LunaMaddalena (FireRed extravaganza 2.0 beta alpha prerelease)'s Animon front sprite.
+Gorochu's design interpretation was made by Foxeaf.
+Free to use with credits. Remember to add Earthretha Fakemon Pack somewhere in there too!
+
+https://nanaeljustice.carrd.co/#
+https://nanaeljustice.tumblr.com/
+https://www.pixiv.net/en/users/45663759
+https://twitter.com/NanaelJustice
+https://www.facebook.com/nanaeljustice
+
+---
+Source notice: assets/pokemon_library/Fakemon Festival Pack/Altaira/Credits.txt
+All sprites in this folder are currently credited to Lucrain on DA.
+
+Credits for icons and gen 4 backs goes to KajiAtsui
+
+---
+Source notice: assets/pokemon_library/Fakemon Festival Pack/Atsui/Credits.txt
+All fakemon in this folder were sprited by KajiAtsui, asside from Blackened Rotom-View which was sprited by BiggusWeeabus
+
+Axolava, Carva, Cryscross, Gryphlit, Hotung, Ladrake, Lapod, Loamix, Luvdisc, Mega Goodra, Quagsire, Rotom-View, Scruffalo, Shorelorn, Sproutrap, Tropetite, UB Puddlick, and Wooper were all designed by JWNutz
+
+All other designs are by KajiAtsui themself
+
+All Terminian Forms are credited to KajiAtsui
+
+Backsprites by John Willow
+
+---
+Source notice: assets/pokemon_library/Fakemon Festival Pack/BiggusWeeabus/Credits.txt
+All sprites in this folder were done by BiggusWeeabus
+
+Barbacle's redesign concept was drawn by Possum
+
+Designer of Mega Staraptor remains anon.
+
+All other designs were done by BiggusWeeabus
+
+---
+Source notice: assets/pokemon_library/Fakemon Festival Pack/Lumio/Credits.txt
+Luminian Hoothoot/Spinarak line Battle Sprites, OWs, and icons: cubeR & KajiAtsui
+
+Tormine: Design by WaterTrainer, sprites by KajiAtsui
+
+Pasturlo: Designed by ZombiePikachu, sprited by KajiAtsui
+
+Brambull & Maizotaur: Designed by Axolollipop, sprited by KajiAtsui
+
+Regional Archen/Archeops: Designed by JorgeBurgos, sprited by KajiAtsui
+
+Mindow & Slugnami: Designed by Jorgeburgos, sprited by KajiAtsui
+
+PBS: HauntedDitto & NocTurn
+
+---
+Source notice: assets/pokemon_library/Fakemon Festival Pack/Magiscarf/Credits.txt.txt
+Credits for this folder go entirely to Magiscarf on DA and their large free use fakemon dex.
+
+Gen 4 Battlers & Gen 8 Icons were done by KajiAtsui
+
+Gen 4 Impurp Follower done by AiurJordan
+
+---
+Source notice: assets/pokemon_library/Fakemon Festival Pack/Misc/Credits.txt
+Mechamudskipper: Capricorn, Crusect, Tarantima
+
+Xapling was created by JWNutz and sprited by mechanicalape464
+
+Mega Arcanine, Mismagius, Scrafty, and corrupted Uxie were all made by AnonAlpaca for the Pokemon Parallax project
+
+Mega Machamp: Leparagon & PurpleZaffre for administration 
+
+Mega Barbacle & Pansimi: Nuclear Omega & PurpleZaffre for administration 
+
+Pilfetch & Criminalis: AceTrainerAvery 
+
+Sandy Castform, Kanga, and Rotom Camera belong to the Splice team. I.e. Thundaga, Voltseon, TristantineTheGreat, Kristiano100
+
+Baulder, Crator, Deember, Dredrock, Lavare, Lavee, Nymbi,Tekagon: SmileyFakemon for designs, TheGreatZeKro for the spritework
+
+Regional Mawile & Sableye by Voltseon
+
+PBS: HauntedDitto & Voltseon (for regional Sableye & Mawile)
+
+---
+Source notice: assets/pokemon_library/Fakemon Festival Pack/Odisea/Credits.txt
+Emiery/Idilio: Voenian Persian, Kudo, Voenian Luxray
+KajiAtsui: Doechi, EarthBeetle, Dusclops, Duskerrif
+
+PBS: HauntedDitto
+
+---
+Source notice: assets/pokemon_library/Fakemon Festival Pack/PansyGum/Credits.txt
+I'm PansyGum, and I can be contacted on Discord at PansyGum#9029 or on DeviantArt at PansyGumPKMN
+
+I based a lot of these sprites off of art created by other artists, if you use any of them please be sure to credit the correct people accordingly!
+
+Jess Jackdaw (Twitter: https://twitter.com/jessjackdaw?lang=en , Patreon: https://www.patreon.com/JessJackdaw/) designed and drew the following Pokemon:
+	- Amacorala
+	- Solacor
+	- Dunymph
+	- Dunrago
+	- Gireamer
+	- Nitemarig
+	- Egoelk
+	- Moosid
+	- Suprago
+	
+Travis on the PokeCommunity forums did the excellent backsprites for Nitemarig and Gireamer, because I find backspriting to be a generally miserable endeavor.
+
+WolfPP on the PokeCommunity Discord did ALL of the beautiful overworld sprites!!
+
+Nimbeon and Titaneon came from an anonymous "leak" of new Eeveelutions that were supposedly going to be in Sword+Shield. Of course, it was a hoax, but still great designs. If anyone knows who the artist is, please let me know so I can credit them accordingly!
+
+The non-fakemon sprites are either ones I did for practice or because I felt like the original sprites were boring. They're mostly inspired by art from Pokemon cards.
+
+WolfPP, Travis, Wednesday, and many others on the PokeCommunity Discord provided helpful feedback and criticism to help a lot of these sprites be great.
+
+---
+Source notice: assets/pokemon_library/Fakemon Festival Pack/Piacarrot/Credits.txt
+Sprites by Justin Nuggets with some slight modifications by Piacarrot.
+
+---
+Source notice: assets/pokemon_library/Fakemon Festival Pack/PrincessPhoenix/Credits.txt
+All sprites and designs in this folder belong to PrincessPhoenix
+
+Credit for gen 8 icons goes to KajiAtsui
+
+Drashimi follower sprite by NedCarr21
+
+Merlicun follower sprite by Pantastic
+
+---
+Source notice: assets/pokemon_library/Fakemon Festival Pack/Scotsman/Credits.txt.txt
+anonscribbler: Regional Diglett/Dugtrio Designs
+Scotsman333: All other sprites/designs in this folder
+
+---
+Source notice: assets/pokemon_library/Fakemon Festival Pack/credits.txt
+https://eeveeexpo.com/resources/654/
+NocTurn
+Individual artists.
+
+---
+Source notice: assets/pokemon_library/Fakemon Pack/credits.txt
+https://eeveeexpo.com/resources/1517/
+Mikitari
