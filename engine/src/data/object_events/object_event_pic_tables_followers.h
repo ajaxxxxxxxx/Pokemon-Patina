@@ -6694,3 +6694,14 @@ static const struct SpriteFrameImage sPicTable_Pecharunt[] = {
 #endif //P_FAMILY_PECHARUNT
 
 #endif //OW_POKEMON_OBJECT_EVENTS
+
+// PATINA PANSYGUM FOLLOWERS BEGIN
+#if OW_POKEMON_OBJECT_EVENTS
+static const struct SpriteFrameImage sPicTable_Zephyreon[] = {
+    overworld_ascending_frames(gObjectEventPic_Zephyreon, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Ferreon[] = {
+    overworld_ascending_frames(gObjectEventPic_Ferreon, 4, 4),
+};
+#endif
+// PATINA PANSYGUM FOLLOWERS END

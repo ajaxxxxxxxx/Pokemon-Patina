@@ -1301,3 +1301,10 @@ Individual artists.
 Source notice: assets/pokemon_library/Fakemon Pack/credits.txt
 https://eeveeexpo.com/resources/1517/
 Mikitari
+
+PANSYGUM EEVEELUTIONS BEGIN
+Assets: Nimbeon (Zephyreon), Titaneon (Ferreon), front/back battle sprites and overworld frames.
+Battle sprites: PansyGum (PansyGumPKMN); original designs anonymous, sourced from a purported Sword/Shield leak (hoax). Overworld sprites: WolfPP.
+Source: Fakemon Festival Pack, https://eeveeexpo.com/resources/654/ ; assets/pokemon_library/Fakemon Festival Pack/PansyGum/Credits.txt
+Modifications: crop, nearest-neighbor fit, shared indexed GBA palettes, new shiny recolors, static front frame duplication, overworld frame rearrangement, party icons derived from overworld sprites. No blanket redistribution license asserted.
+PANSYGUM EEVEELUTIONS END

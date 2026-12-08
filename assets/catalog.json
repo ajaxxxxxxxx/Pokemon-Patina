@@ -45009,7 +45009,7 @@
       "possible_type:normal",
       "possible_type:water"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "Fakemon Festival Pack",
     "artist": "PansyGum",
     "license": "See source credits; verify specific permissions before integration",
@@ -45043,7 +45043,8 @@
           "teal": 0.2674
         }
       }
-    ]
+    ],
+    "used_for": "Zephyreon"
   },
   {
     "id": "pokemon_library_fakemon_festival_pack_pansygum_eevee_titaneon",
@@ -45066,7 +45067,7 @@
       "possible_type:normal",
       "possible_type:water"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "Fakemon Festival Pack",
     "artist": "PansyGum",
     "license": "See source credits; verify specific permissions before integration",
@@ -45102,7 +45103,8 @@
           "black": 0.1113
         }
       }
-    ]
+    ],
+    "used_for": "Ferreon"
   },
   {
     "id": "pokemon_library_fakemon_festival_pack_pansygum_eevee_titaneonb",
@@ -45122,7 +45124,7 @@
       "possible_type:normal",
       "possible_type:water"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "Fakemon Festival Pack",
     "artist": "PansyGum",
     "license": "See source credits; verify specific permissions before integration",
@@ -45155,7 +45157,8 @@
           "white": 0.1931
         }
       }
-    ]
+    ],
+    "used_for": "Ferreon"
   },
   {
     "id": "pokemon_library_fakemon_festival_pack_pansygum_eevee_nimbeon",
@@ -45179,7 +45182,7 @@
       "possible_type:steel",
       "possible_type:water"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "Fakemon Festival Pack",
     "artist": "PansyGum",
     "license": "See source credits; verify specific permissions before integration",
@@ -45216,7 +45219,8 @@
           "gray": 0.1343
         }
       }
-    ]
+    ],
+    "used_for": "Zephyreon"
   },
   {
     "id": "pokemon_library_fakemon_festival_pack_pansygum_girafarig_gireamer",
@@ -46861,7 +46865,7 @@
       "direction_unidentified",
       "color_review_pending"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "Fakemon Festival Pack",
     "artist": "PansyGum",
     "license": "See source credits; verify specific permissions before integration",
@@ -46880,7 +46884,8 @@
     "pairing_status": "direction_unidentified",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Filename and folder classification only; not visually verified. No engine registration."
+    "notes": "Filename and folder classification only; not visually verified. No engine registration.",
+    "used_for": "Zephyreon"
   },
   {
     "id": "pokemon_library_fakemon_festival_pack_pansygum_ow_nitemarig",
@@ -47099,7 +47104,7 @@
       "direction_unidentified",
       "color_review_pending"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "Fakemon Festival Pack",
     "artist": "PansyGum",
     "license": "See source credits; verify specific permissions before integration",
@@ -47118,7 +47123,8 @@
     "pairing_status": "direction_unidentified",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Filename and folder classification only; not visually verified. No engine registration."
+    "notes": "Filename and folder classification only; not visually verified. No engine registration.",
+    "used_for": "Ferreon"
   },
   {
     "id": "pokemon_library_fakemon_festival_pack_pansygum_ow_warwolf",

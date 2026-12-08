@@ -27896,3 +27896,30 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp.rlfast");
+
+// PATINA PANSYGUM ASSETS BEGIN
+const u32 gMonFrontPic_Zephyreon[] = INCGFX_U32("graphics/pokemon/zephyreon/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_Zephyreon[] = INCGFX_U32("graphics/pokemon/zephyreon/back.png", ".4bpp.smol");
+const u16 gMonPalette_Zephyreon[] = INCGFX_U16("graphics/pokemon/zephyreon/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Zephyreon[] = INCGFX_U16("graphics/pokemon/zephyreon/shiny.pal", ".gbapal");
+const u8 gMonIcon_Zephyreon[] = INCGFX_U8("graphics/pokemon/zephyreon/icon.png", ".4bpp.rlfast");
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Zephyreon[] = INCGFX_COMP("graphics/pokemon/zephyreon/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Zephyreon[] = INCGFX_U16("graphics/pokemon/zephyreon/overworld_normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Zephyreon[] = INCGFX_U16("graphics/pokemon/zephyreon/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+const u32 gMonFrontPic_Ferreon[] = INCGFX_U32("graphics/pokemon/ferreon/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_Ferreon[] = INCGFX_U32("graphics/pokemon/ferreon/back.png", ".4bpp.smol");
+const u16 gMonPalette_Ferreon[] = INCGFX_U16("graphics/pokemon/ferreon/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Ferreon[] = INCGFX_U16("graphics/pokemon/ferreon/shiny.pal", ".gbapal");
+const u8 gMonIcon_Ferreon[] = INCGFX_U8("graphics/pokemon/ferreon/icon.png", ".4bpp.rlfast");
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Ferreon[] = INCGFX_COMP("graphics/pokemon/ferreon/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Ferreon[] = INCGFX_U16("graphics/pokemon/ferreon/overworld_normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Ferreon[] = INCGFX_U16("graphics/pokemon/ferreon/overworld_shiny.pal", ".gbapal");
+#endif
+#endif
+// PATINA PANSYGUM ASSETS END
