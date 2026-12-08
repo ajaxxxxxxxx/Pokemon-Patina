@@ -4093,7 +4093,6 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
     u16 upperPersonality = personality >> 16;
     u32 weather = GetCurrentWeather();
     u32 nature = GetNature(mon);
-    bool32 removeHoldItem = FALSE;
     enum Item removeBagItem = ITEM_NONE;
     u32 removeBagItemCount = 0;
     u32 evolutionTracker = GetMonData(mon, MON_DATA_EVOLUTION_TRACKER, 0);
@@ -4158,10 +4157,7 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
             break;
         case IF_HOLD_ITEM:
             if (heldItem == params[i].arg1)
-            {
                 currentCondition = TRUE;
-                removeHoldItem = TRUE;
-            }
             break;
         // Gen 3
         case IF_PID_UPPER_MODULO_10_GT:
@@ -4386,15 +4382,9 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
             break;
         }
 
-        // check if an evolution is about to happen and items should be removed
+        // Consume required bag items only; held evolution items are retained.
         if (evoState == DO_EVO)
         {
-            if (removeHoldItem)
-            {
-                enum Item heldItem = ITEM_NONE;
-                SetMonData(mon, MON_DATA_HELD_ITEM, &heldItem);
-            }
-
             if (removeBagItem != ITEM_NONE)
                 RemoveBagItem(removeBagItem, removeBagItemCount);
         }
