@@ -1,24 +1,36 @@
 # Patina Expanded Types (Mega Patina)
 
-Status: exploratory design only. No engine changes authorized by this document. Branch: PatinaExpandedTypes, based on main. Preserve base Patina and demo separately. Unmentioned matchups are not approved or rejected.
+Status: type chart v1.1 implemented; other proposals remain exploratory unless separately approved. Branch: PatinaExpandedTypes, based on main. Preserve base Patina and demo separately. Unmentioned matchups are not approved or rejected.
 
 ## Design direction
 
 Add Magic, Cosmic, Crystal and Sound alongside the existing Acid type (23 ordinary types; Stellar remains special-case). Unlike Acid, retroactively reclassify existing species and selected moves where conceptually appropriate. Keep vanilla-versus-vanilla interactions and current Acid engine baseline unless explicitly revisited. Offense and defense are independent; asymmetric matchups are desirable. Magic is a utility and coverage specialist like Psychic/Fairy, Cosmic a primarily special Dragon-like type, Crystal an alternative to Rock, Sound a low-interaction type with acoustic move diversity.
 
-## Working chart v0.3 (draft, not final)
+## Implemented chart v1.1 (approved for playtesting)
 
-Each row describes attacks by that type and attacks received. All omitted interactions are neutral; no added immunities. Existing Acid data verified in engine/src/data/types_info.h, including Fighting resistance (older acid-type.md is stale on that detail).
+The engine implements the following chart in `engine/src/data/types_info.h`. All omitted relationships are neutral. Vanilla-versus-vanilla relationships and special-case types remain unchanged. This supersedes v0.3 and all earlier matchup proposals, but not unrelated field, move or species design work.
 
-| Type | Deals 2x | Deals 0.5x | Receives 2x | Receives 0.5x | Immunity |
-|---|---|---|---|---|---|
-| Acid | Grass, Rock, Bug, Steel, Crystal | Normal, Fire, Water, Poison, Ground, Dragon, Cosmic | Water, Ground | Fighting, Poison, Grass, Bug, Rock, Steel | Acid both directions |
-| Magic | Poison, Dragon, Crystal | Normal, Steel, Ground, Rock, Ghost, Dark, Psychic, Fairy, Magic | Normal, Cosmic | Ghost, Dark, Psychic, Fairy, Magic | None |
-| Cosmic | Magic, Psychic, Dark | Ice, Crystal, Cosmic | Ghost, Bug, Poison, Crystal | Fire, Water, Electric, Grass, Acid, Sound, Cosmic | None |
-| Crystal | Flying, Fairy, Cosmic | Ice, Rock, Steel | Grass, Fighting, Acid, Magic, Sound | Normal, Fire, Electric, Flying, Cosmic | None |
-| Sound | Rock, Ice, Crystal | Steel, Ghost, Dark, Ground, Sound, Cosmic | None | Sound | None |
+| Type | Deals 2x | Deals 0.5x | Deals 0x | Receives 2x | Receives 0.5x | Receives 0x |
+|---|---|---|---|---|---|---|
+| Acid | Grass, Bug, Rock, Steel | Normal, Water, Ground, Dragon, Ghost, Cosmic, Poison | Acid | Water, Ground | Rock, Steel, Poison, Fighting | Acid |
+| Sound | Crystal, Ice, Rock, Psychic | Sound, Cosmic, Dark, Bug, Ground | Ghost | None | Fighting, Sound, Ground | None |
+| Crystal | Magic, Dark, Ghost, Psychic | Fire, Water, Grass, Steel | None | Magic, Dark, Ghost, Psychic, Sound | Fire, Flying, Bug, Ice, Normal | Poison |
+| Cosmic | Cosmic, Dragon | Normal, Steel | None | Cosmic, Bug, Poison | Normal, Fire, Electric, Ice, Sound, Acid | None |
+| Magic | Crystal, Dragon | Normal, Psychic, Ghost, Dark, Fairy, Steel | None | Crystal | Normal, Psychic, Ghost, Dark, Fairy | None |
 
-User-directed revisions: Magic and Acid mutually neutral; Magic and elemental attacks neutral (coverage via learnsets rather than chart); mutual Magic resistance with Ghost/Dark/Psychic/Fairy; Normal resists and beats Magic; Steel/Ground/Rock resist Magic; Magic beats Poison/Dragon/Crystal. Cosmic beats Magic/Psychic/Dark, weak to Ghost/Bug/Poison, resists five elements and Sound. Crystal attacks Fire neutrally, resists Electric. Sound neutral to incoming Psychic/Flying, resists itself. Other entries are provisional, notably Crystal vs Cosmic/Fairy/Grass, Ice resistance to Cosmic/Crystal, Cosmic self-resistance, Sound's zero weaknesses and Magic's nine offensive obstacles.
+Sound and Ground mutually resist. Ghost attacks Sound neutrally; Sound attacks Ghost for zero damage. Sound has no natural weaknesses. Acid and Fire, Acid and Fairy, Crystal and Electric, and Fighting attacking Cosmic are neutral in the relevant revised directions.
+
+Modern-generation 23x23 matrix totals: 74 super effective, 105 resisted, 11 immune, 339 neutral (529 cells). Engine commit: 89743ec346db9f9cc9057c135275c94cfb17f15f.
+
+### Conceptual identities
+
+- Acid: natural corrosive forces, industrial pollution, erosion and decay.
+- Sound: instructive, destructive, beneficial and harmful noise, including communication and structure-shattering vibration.
+- Crystal: gems and naturally ordered crystalline structures, distinct from sedimentary Rock and industrial Steel.
+- Cosmic: space, other dimensions, other times and guardians of natural law.
+- Magic: supernatural forces not adequately represented by Fairy, Ghost, Dark or Psychic.
+
+These identities do not prescribe offensive or defensive roles. Species, move and field-mechanic changes require separate approval.
 
 ## Species reclassification candidates (not approved individually)
 
@@ -47,7 +59,7 @@ Prospective additional sound flags (not currently flagged): Howl, Yawn, Chilling
 ### Enchanted Terrain (proposed)
 - Grounded Magic-type Pokemon gain 10% accuracy. Consider extending all type-specific benefits to Crystal Pokemon; Magic/Crystal must qualify only once.
 - Double chance-based secondary effects intrinsic to moves only (e.g. burns, paralysis, frostbite/freeze, stat changes, confusion). Exclude flinch entirely and exclude King's Rock/Razor Fang item effects and independent ability triggers such as Static, Flame Body, Poison Touch and Corrosive Touch. Do not stack with other secondary-chance doubling systems (Serene Grace, Precision Sting, etc.); apply at most one 2x multiplier, capped at 100%. Scope of eligible grounded users (all vs Magic/Crystal only) remains open. Accuracy multiplier versus percentage-point addition remains to be confirmed.
-- Optional: Magic attacks treat the Normal defensive type as neutral rather than resistant while the Normal target is grounded. Preserve other type factors and Normal's offensive advantage over Magic. No blanket Magic damage boost proposed.
+- Optional: Magic attacks treat the Normal defensive type as neutral rather than resistant while the Normal target is grounded. Preserve other type factors and Normal's neutral offensive matchup against Magic. No blanket Magic damage boost proposed.
 - Grounding required; no duplicate benefits for dual eligible types.
 
 ### Meteor Shower (proposed weather, replaces Astral Terrain concept)
@@ -143,6 +155,6 @@ Use normal move-defined secondary-effect probability hooks for Ominous Wind and 
 
 - Review additional Spell candidates and sound flag additions; initial Spell and Magic retyping selections recorded above.
 - Resolve expanded field mechanics parameters and interactions above.
-- Resolve remaining matchups and produce a single validated 23x23 matrix, explicit neutral entries and matchup counts.
+- Playtest the implemented v1.1 chart and review matchup balance.
 - Approve species reclassification and move retyping separately.
 - Resolve remaining Spell effects, Z-Move effects, and detailed tests before engine changes.
