@@ -1404,7 +1404,7 @@
         .levelUpLearnset = sAcidcoilLevelUpLearnset,
         .teachableLearnset = sAcidcoilTeachableLearnset,
         .eggMoveLearnset = sInchidEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 55, SPECIES_CORROSAUR}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 55, SPECIES_CORROSAUR, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}),
     },
 
     [SPECIES_CORROSAUR] =
