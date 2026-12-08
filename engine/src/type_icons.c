@@ -154,6 +154,36 @@ const union AnimCmd sSpriteAnim_TypeIcon_Fairy[] =
     ANIMCMD_END
 };
 
+const union AnimCmd sSpriteAnim_TypeIcon_Acid[] =
+{
+    ANIMCMD_FRAME(10 * 2, 0),
+    ANIMCMD_END
+};
+
+const union AnimCmd sSpriteAnim_TypeIcon_Magic[] =
+{
+    ANIMCMD_FRAME(10 * 2, 0),
+    ANIMCMD_END
+};
+
+const union AnimCmd sSpriteAnim_TypeIcon_Sound[] =
+{
+    ANIMCMD_FRAME(11 * 2, 0),
+    ANIMCMD_END
+};
+
+const union AnimCmd sSpriteAnim_TypeIcon_Crystal[] =
+{
+    ANIMCMD_FRAME(12 * 2, 0),
+    ANIMCMD_END
+};
+
+const union AnimCmd sSpriteAnim_TypeIcon_Cosmic[] =
+{
+    ANIMCMD_FRAME(11 * 2, 0),
+    ANIMCMD_END
+};
+
 const union AnimCmd *const sSpriteAnimTable_TypeIcons[] =
 {
     [TYPE_NONE] =       sSpriteAnim_TypeIcon_Mystery,
@@ -161,7 +191,11 @@ const union AnimCmd *const sSpriteAnimTable_TypeIcons[] =
     [TYPE_FIGHTING] =   sSpriteAnim_TypeIcon_Fighting,
     [TYPE_FLYING] =     sSpriteAnim_TypeIcon_Flying,
     [TYPE_POISON] =     sSpriteAnim_TypeIcon_Poison,
-    [TYPE_ACID] =       sSpriteAnim_TypeIcon_Poison,
+    [TYPE_ACID] = sSpriteAnim_TypeIcon_Acid,
+    [TYPE_MAGIC] = sSpriteAnim_TypeIcon_Magic,
+    [TYPE_SOUND] = sSpriteAnim_TypeIcon_Sound,
+    [TYPE_CRYSTAL] = sSpriteAnim_TypeIcon_Crystal,
+    [TYPE_COSMIC] = sSpriteAnim_TypeIcon_Cosmic,
     [TYPE_GROUND] =     sSpriteAnim_TypeIcon_Ground,
     [TYPE_ROCK] =       sSpriteAnim_TypeIcon_Rock,
     [TYPE_BUG] =        sSpriteAnim_TypeIcon_Bug,
@@ -204,14 +238,14 @@ const struct OamData sOamData_TypeIcons =
 const struct CompressedSpriteSheet sSpriteSheet_TypeIcons2 =
 {
     .data = gBattleIcons_Gfx2,
-    .size = (8*16) * 9,
+    .size = (8*16/2) * 12,
     .tag = TYPE_ICON_TAG_2,
 };
 
 const struct CompressedSpriteSheet sSpriteSheet_TypeIcons1 =
 {
     .data = gBattleIcons_Gfx1,
-    .size = (8*16) * 10,
+    .size = (8*16/2) * 13,
     .tag = TYPE_ICON_TAG,
 };
 

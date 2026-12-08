@@ -11,7 +11,7 @@ WALLPAPERGFXDIR := graphics/pokemon_storage/wallpapers
 JPCONTESTGFXDIR := graphics/contest/japanese
 TITLESCREENGFXDIR := graphics/title_screen
 
-types := none normal fight flying poison ground rock bug ghost steel mystery fire water grass electric psychic ice dragon dark fairy stellar
+types := none normal fight flying poison ground rock bug ghost steel mystery fire water grass electric psychic ice dragon dark fairy stellar acid magic sound crystal cosmic
 contest_types := cool beauty cute smart tough
 
 ### Miscellaneous ###
@@ -313,4 +313,11 @@ $(PKNAVOPTIONSGFXDIR)/options.4bpp: $(PKNAVOPTIONSGFXDIR)/hoenn_map.4bpp \
                                     $(PKNAVOPTIONSGFXDIR)/smart.4bpp \
                                     $(PKNAVOPTIONSGFXDIR)/tough.4bpp \
                                     $(PKNAVOPTIONSGFXDIR)/cancel.4bpp
+	@cat $^ >$@
+
+# Existing battle sheets contain ten 8x16 frames each; append custom symbols.
+$(TYPESGFXDIR)/battle_icons1_patina.4bpp: $(TYPESGFXDIR)/battle_icons1.4bpp $(TYPESGFXDIR)/battle/acid.4bpp $(TYPESGFXDIR)/battle/sound.4bpp $(TYPESGFXDIR)/battle/crystal.4bpp
+	@cat $^ >$@
+
+$(TYPESGFXDIR)/battle_icons2_patina.4bpp: $(TYPESGFXDIR)/battle_icons2.4bpp $(TYPESGFXDIR)/battle/magic.4bpp $(TYPESGFXDIR)/battle/cosmic.4bpp
 	@cat $^ >$@
