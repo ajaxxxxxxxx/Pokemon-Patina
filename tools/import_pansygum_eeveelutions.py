@@ -13,10 +13,38 @@ def load(p):
         raise ValueError(f"Missing source transparency: {p}")
     return im
 def fit(im,size=64):
-    im=im.crop(im.getchannel("A").getbbox())
-    im.thumbnail((size,size),Image.Resampling.NEAREST)
+    # Original artwork is sometimes integer-upscaled. Recover its pixel grid
+    # before fitting rather than sampling an arbitrarily cropped high-res sprite.
+    from math import gcd
+    from functools import reduce
+    alpha=im.getchannel("A").point(lambda a: 255 if a>=128 else 0)
+    im.putalpha(alpha)
+    # Transparent RGB values are irrelevant to grid detection.
+    clean=Image.new("RGBA",im.size)
+    clean.paste(im,mask=alpha)
+    im=clean
+    bounds=alpha.getbbox()
+    assert bounds, "Empty source sprite"
+    im=im.crop(bounds)
+    runs=[]
+    for horizontal in (True,False):
+        a,b=im.size if horizontal else im.size[::-1]
+        for j in range(b):
+            row=[im.getpixel((i,j) if horizontal else (j,i)) for i in range(a)]
+            starts=[0]+[i for i in range(1,a) if row[i]!=row[i-1]]+[a]
+            runs.extend(y-x for x,y in zip(starts,starts[1:]))
+    factor=reduce(gcd,runs)
+    original=im.size
+    if factor>1:
+        im=im.resize((im.width//factor,im.height//factor),Image.Resampling.NEAREST)
+    # At least two transparent pixels on every battle-frame edge.
+    margin=2 if size==64 else 1
+    im.thumbnail((size-2*margin,size-2*margin),Image.Resampling.NEAREST)
     out=Image.new("RGBA",(size,size))
-    out.paste(im,((size-im.width)//2,size-im.height))
+    out.paste(im,((size-im.width)//2,size-margin-im.height))
+    l,t,r,b=out.getchannel("A").getbbox()
+    assert min(l,t,size-r,size-b)>=margin
+    print(f"fit: source bounds={original}, pixel grid={factor}, output bounds={(l,t,r,b)}")
     return out
 def gba(c): return tuple(round(round(v*31/255)*255/31) for v in c)
 def palette(images, preserve_outline=False):
@@ -28,7 +56,13 @@ def palette(images, preserve_outline=False):
         dark=min(pixels,key=lambda c:sum(c))
         rest=[c for c in pixels if c!=dark]
         sample=Image.new('RGB',(len(rest),1));sample.putdata(rest)
-    q=sample.quantize(colors=14 if preserve_outline else 15,dither=Image.Dither.NONE)
+    # Keep original GBA-rounded colors exactly when they already fit.
+    unique=list(dict.fromkeys(sample.getdata()))
+    budget=14 if preserve_outline else 15
+    if len(unique)<=budget:
+        colors=([dark] if preserve_outline else [])+unique
+        return [(0,0,0)]+colors+[(0,0,0)]*(15-len(colors))
+    q=sample.quantize(colors=budget,dither=Image.Dither.NONE)
     p=q.getpalette()
     colors=[gba(tuple(p[i*3:i*3+3])) for i in sorted(set(q.getdata()))]
     if preserve_outline: colors=[dark]+colors
@@ -78,7 +112,7 @@ def main():
     for name,original,frontfile in [("Zephyreon","Nimbeon","(eevee)Nimbeon.png"),("Ferreon","Titaneon","(eevee) Titaneon.png")]:
         folder=E/"graphics/pokemon"/name.lower();folder.mkdir(parents=True,exist_ok=True)
         front=fit(load(SRC/"Battlers"/frontfile));back=fit(load(SRC/"Battlers"/f"(eevee) {original}B.png"))
-        p=palette([front,back],preserve_outline=(name=='Ferreon'));sh=shiny(p,name)
+        p=palette([front,back],preserve_outline=True);sh=shiny(p,name)
         fr=indexed(front,p);out=Image.new("P",(64,128));out.putpalette(fr.getpalette());out.paste(fr,(0,0));out.paste(fr,(0,64))
         save(out,folder/"anim_front.png");save(indexed(back,p),folder/"back.png")
         palfile(folder/"normal.pal",p);palfile(folder/"shiny.pal",sh)
