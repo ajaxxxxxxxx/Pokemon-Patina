@@ -135,7 +135,7 @@ User-approved design selections; implementation deferred. Spell membership, move
 | After You | Normal | Not decided | Sound |
 | Follow Me | Normal | Not decided | Sound |
 
-Totals: 12 approved Spell flags (6 damaging, 6 status), 13 Magic retypes, 7 Cosmic retypes, 4 Sound retypes. Eerie Spell retains its existing soundMove flag. Explicitly removed Spell flags: Forest's Curse, Hypnosis, Trick. Their former Spell-specific effects are withdrawn from the active Spell plan; whether to retain Trick's previously proposed trapping as a separate Magic-type specialization remains undecided. Forest's Curse grounding is no longer an active Spell specialization. No new flag approvals are inferred from retyping.
+Totals: 12 approved Spell flags (6 damaging, 6 status), 13 Magic retypes, 7 Cosmic retypes, 4 Sound retypes. Eerie Spell retains its existing soundMove flag. Explicitly removed Spell flags: Forest's Curse, Hypnosis, Trick. Their former Spell-specific effects are withdrawn from the active Spell plan; Trick's previously proposed trapping effect is explicitly rejected; retain ordinary held-item swapping with no Magic-user specialization. Forest's Curse grounding is no longer an active Spell specialization. No new flag approvals are inferred from retyping.
 
 ## Initial Magic-user Spell specializations
 
