@@ -3924,7 +3924,7 @@
         .palette = gMonPalette_Ferreon,
         .shinyPalette = gMonShinyPalette_Ferreon,
         .iconSprite = gMonIcon_Ferreon,
-        .iconPalIndex = 3,
+        .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
         FOOTPRINT(Eevee)
