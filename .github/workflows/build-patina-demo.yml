@@ -2,7 +2,7 @@ name: Build Patina Demo
 on:
   workflow_dispatch:
   push:
-    branches: [main, patina-stability, PatinaRegionColors, TrainerSpriteLibrary]
+    branches: [main, patina-stability, PatinaRegionColors, TrainerSpriteLibrary, PatinaExpandedTypes]
     paths: ['.github/patina-build-request.txt']
 permissions:
   contents: read
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/patina-stability' || github.ref == 'refs/heads/PatinaRegionColors' || github.ref == 'refs/heads/TrainerSpriteLibrary'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/patina-stability' || github.ref == 'refs/heads/PatinaRegionColors' || github.ref == 'refs/heads/TrainerSpriteLibrary' || github.ref == 'refs/heads/PatinaExpandedTypes'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
