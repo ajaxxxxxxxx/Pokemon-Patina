@@ -19,13 +19,19 @@ def fit(im,size=64):
     out.paste(im,((size-im.width)//2,size-im.height))
     return out
 def gba(c): return tuple(round(round(v*31/255)*255/31) for v in c)
-def palette(images):
+def palette(images, preserve_outline=False):
     pixels=[gba(p[:3]) for im in images for p in im.getdata() if p[3]>=128]
     assert pixels
     sample=Image.new("RGB",(len(pixels),1));sample.putdata(pixels)
-    q=sample.quantize(colors=15,dither=Image.Dither.NONE)
+    if preserve_outline:
+        # Keep the darkest source outline separate from adjacent blue-gray shadows.
+        dark=min(pixels,key=lambda c:sum(c))
+        rest=[c for c in pixels if c!=dark]
+        sample=Image.new('RGB',(len(rest),1));sample.putdata(rest)
+    q=sample.quantize(colors=14 if preserve_outline else 15,dither=Image.Dither.NONE)
     p=q.getpalette()
     colors=[gba(tuple(p[i*3:i*3+3])) for i in sorted(set(q.getdata()))]
+    if preserve_outline: colors=[dark]+colors
     return [(0,0,0)]+colors+[(0,0,0)]*(15-len(colors))
 def indexed(im,pal):
     out=Image.new("P",im.size);out.putpalette([v for c in pal for v in c])
@@ -44,6 +50,7 @@ def shiny(pal,name):
         h,s,v=colorsys.rgb_to_hsv(*(x/255 for x in c))
         if name=="Zephyreon":
             if s>.18 and .30<h<.62: h=.80; s=min(s,.55)
+            elif s<=.18 and v>.55: h=.76; s=max(s,.16 if v>.85 else .23)
         else:
             if .48<h<.78 and s>.09: h=.08;s=min(.65,s+.20)
         result.append(gba(tuple(round(x*255) for x in colorsys.hsv_to_rgb(h,s,v))))
@@ -71,7 +78,7 @@ def main():
     for name,original,frontfile in [("Zephyreon","Nimbeon","(eevee)Nimbeon.png"),("Ferreon","Titaneon","(eevee) Titaneon.png")]:
         folder=E/"graphics/pokemon"/name.lower();folder.mkdir(parents=True,exist_ok=True)
         front=fit(load(SRC/"Battlers"/frontfile));back=fit(load(SRC/"Battlers"/f"(eevee) {original}B.png"))
-        p=palette([front,back]);sh=shiny(p,name)
+        p=palette([front,back],preserve_outline=(name=='Ferreon'));sh=shiny(p,name)
         fr=indexed(front,p);out=Image.new("P",(64,128));out.putpalette(fr.getpalette());out.paste(fr,(0,0));out.paste(fr,(0,64))
         save(out,folder/"anim_front.png");save(indexed(back,p),folder/"back.png")
         palfile(folder/"normal.pal",p);palfile(folder/"shiny.pal",sh)
