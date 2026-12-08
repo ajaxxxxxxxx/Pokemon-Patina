@@ -71,6 +71,7 @@
         .levelUpLearnset = sCaustloomLevelUpLearnset,
         .teachableLearnset = sCaustloomTeachableLearnset,
         .eggMoveLearnset = sCaustloomEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 35, SPECIES_CORROSTORM}),
     },
 
     [SPECIES_CORROSTORM] =
@@ -216,6 +217,7 @@
         .levelUpLearnset = sSulfletLevelUpLearnset,
         .teachableLearnset = sSulfletTeachableLearnset,
         .eggMoveLearnset = sSulfletEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 26, SPECIES_SULFURMANDER}),
     },
 
     [SPECIES_SULFURMANDER] =
@@ -363,6 +365,7 @@
         .levelUpLearnset = sRadionLevelUpLearnset,
         .teachableLearnset = sRadionTeachableLearnset,
         .eggMoveLearnset = sRadionEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 27, SPECIES_ISOTORE}),
     },
 
     [SPECIES_ISOTORE] =
@@ -508,6 +511,7 @@
         .levelUpLearnset = sFilamiteLevelUpLearnset,
         .teachableLearnset = sFilamiteTeachableLearnset,
         .eggMoveLearnset = sFilamiteEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 41, SPECIES_INCANDENT}),
     },
 
     [SPECIES_INCANDENT] =
@@ -655,6 +659,7 @@
         .levelUpLearnset = sWispyLevelUpLearnset,
         .teachableLearnset = sWispyTeachableLearnset,
         .eggMoveLearnset = sWispyEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 15, SPECIES_WISPUR}),
     },
 
     [SPECIES_WISPUR] =
@@ -728,6 +733,7 @@
         .levelUpLearnset = sWispurLevelUpLearnset,
         .teachableLearnset = sWispurTeachableLearnset,
         .eggMoveLearnset = sWispyEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_WISPFUL}),
     },
 
     [SPECIES_WISPFUL] =
@@ -876,6 +882,7 @@
         .levelUpLearnset = sVoltacidLevelUpLearnset,
         .teachableLearnset = sVoltacidTeachableLearnset,
         .eggMoveLearnset = sVoltacidEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 32, SPECIES_PLUMBOLT}),
     },
 
     [SPECIES_PLUMBOLT] =
@@ -950,6 +957,7 @@
         .levelUpLearnset = sPlumboltLevelUpLearnset,
         .teachableLearnset = sPlumboltTeachableLearnset,
         .eggMoveLearnset = sVoltacidEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 42, SPECIES_ACCUMULACID}),
     },
 
     [SPECIES_ACCUMULACID] =
@@ -1098,6 +1106,7 @@
         .levelUpLearnset = sDrumuckLevelUpLearnset,
         .teachableLearnset = sDrumuckTeachableLearnset,
         .eggMoveLearnset = sDrumuckEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 32, SPECIES_BARROTTEN}),
     },
 
     [SPECIES_BARROTTEN] =
@@ -1172,6 +1181,7 @@
         .levelUpLearnset = sBarrottenLevelUpLearnset,
         .teachableLearnset = sBarrottenTeachableLearnset,
         .eggMoveLearnset = sDrumuckEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 42, SPECIES_VATOXIC}),
     },
 
     [SPECIES_VATOXIC] =
@@ -1320,6 +1330,7 @@
         .levelUpLearnset = sInchidLevelUpLearnset,
         .teachableLearnset = sInchidTeachableLearnset,
         .eggMoveLearnset = sInchidEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_ACIDCOIL}),
     },
 
     [SPECIES_ACIDCOIL] =
@@ -1393,6 +1404,7 @@
         .levelUpLearnset = sAcidcoilLevelUpLearnset,
         .teachableLearnset = sAcidcoilTeachableLearnset,
         .eggMoveLearnset = sInchidEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 55, SPECIES_CORROSAUR}),
     },
 
     [SPECIES_CORROSAUR] =
@@ -1688,6 +1700,7 @@
         .levelUpLearnset = sCharmiteLevelUpLearnset,
         .teachableLearnset = sCharmiteTeachableLearnset,
         .eggMoveLearnset = sCharmiteEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 31, SPECIES_CHARMOTH}),
     },
 
     [SPECIES_CHARMOTH] =
@@ -1834,6 +1847,7 @@
         .levelUpLearnset = sVialitLevelUpLearnset,
         .teachableLearnset = sVialitTeachableLearnset,
         .eggMoveLearnset = sVialitEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 16, SPECIES_FLASKOR}),
     },
 
     [SPECIES_FLASKOR] =
@@ -1908,6 +1922,7 @@
         .levelUpLearnset = sFlaskorLevelUpLearnset,
         .teachableLearnset = sFlaskorTeachableLearnset,
         .eggMoveLearnset = sVialitEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_RETORTOX}),
     },
 
     [SPECIES_RETORTOX] =
@@ -2055,6 +2070,7 @@
         .levelUpLearnset = sCucorrosiveLevelUpLearnset,
         .teachableLearnset = sCucorrosiveTeachableLearnset,
         .eggMoveLearnset = sCucorrosiveEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_PICKLEVAT}),
     },
 
     [SPECIES_PICKLEVAT] =
