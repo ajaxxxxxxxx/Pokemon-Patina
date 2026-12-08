@@ -90,37 +90,52 @@ Guaranteed additional effects: Mystical Fire (target Sp. Atk -1), Mystical Power
 
 Other damaging candidates have no random secondary effect; conditional power/type/targeting, delayed damage, charging, perfect accuracy and defense-selection are primary mechanics. Status candidates have primary effects rather than chance-based damaging-move secondary effects; accuracy is separate. Heal Pulse is the correct name (not Healing Pulse). No changes to flags or move definitions.
 
-## Approved initial Spell flags and Magic move retyping
+## Approved Spell flags and expanded move retyping
 
-User-approved design selections; implementation deferred. The Spell flag and Magic typing are independent. Only Trick appears in both lists. Other candidates remain undecided, not automatically rejected.
+User-approved design selections; implementation deferred. Spell membership, move typing and special effects are independent. Other candidates remain undecided, not automatically rejected. Retyping alone does not add a Spell or soundMove flag.
 
-| Move | Existing type | Add Spell flag | Retype to Magic |
+| Move | Existing type | Add Spell flag | Approved new type |
 |---|---|---|---|
-| Mystical Fire | Fire | Yes | No |
-| Ominous Wind | Ghost | Yes | No |
-| Spirit Shackle | Ghost | Yes | No |
-| Magical Leaf | Grass | Yes | No |
-| Hex | Ghost | Yes | No |
-| Dazzling Gleam | Fairy | Yes | No |
-| Curse | Ghost | Yes | No |
-| Destiny Bond | Ghost | Yes | No |
-| Will-O-Wisp | Fire | Yes | No |
-| Confuse Ray | Ghost | Yes | No |
-| Hypnosis | Psychic | Yes | No |
-| Magic Powder | Psychic | Yes | No |
-| Forest's Curse | Grass | Yes | No |
-| Trick | Psychic | Yes | Yes |
-| Eerie Spell | Psychic | No | Yes |
-| Magic Room | Psychic | No | Yes |
-| Trick Room | Psychic | No | Yes |
-| Wonder Room | Psychic | No | Yes |
-| Magic Coat | Psychic | No | Yes |
-| Reflect | Psychic | No | Yes |
-| Light Screen | Psychic | No | Yes |
-| Power Split | Psychic | No | Yes |
-| Guard Split | Psychic | No | Yes |
+| Mystical Fire | Fire | Yes | Unchanged |
+| Ominous Wind | Ghost | Yes | Unchanged |
+| Spirit Shackle | Ghost | Yes | Unchanged |
+| Magical Leaf | Grass | Yes | Unchanged |
+| Hex | Ghost | Yes | Unchanged |
+| Dazzling Gleam | Fairy | Yes | Unchanged |
+| Curse | Ghost | Yes | Unchanged |
+| Destiny Bond | Ghost | Yes | Unchanged |
+| Will-O-Wisp | Fire | Yes | Unchanged |
+| Confuse Ray | Ghost | Yes | Unchanged |
+| Magic Powder | Psychic | Yes | Unchanged |
+| Aromatherapy | Grass | Yes | Unchanged |
+| Hypnosis | Psychic | No | Unchanged |
+| Forest's Curse | Grass | No | Unchanged |
+| Trick | Psychic | No | Magic |
+| Eerie Spell | Psychic | No | Magic |
+| Magic Room | Psychic | No | Magic |
+| Trick Room | Psychic | No | Magic |
+| Wonder Room | Psychic | No | Magic |
+| Magic Coat | Psychic | No | Magic |
+| Reflect | Psychic | No | Magic |
+| Light Screen | Psychic | No | Magic |
+| Power Split | Psychic | No | Magic |
+| Guard Split | Psychic | No | Magic |
+| Wish | Normal | Not decided | Magic |
+| Safeguard | Normal | Not decided | Magic |
+| Lucky Chant | Normal | Not decided | Magic |
+| Gravity | Psychic | No | Cosmic |
+| Future Sight | Psychic | No | Cosmic |
+| Doom Desire | Steel | No | Cosmic |
+| Healing Wish | Psychic | Not decided | Cosmic |
+| Lunar Dance | Psychic | Not decided | Cosmic |
+| Lunar Blessing | Psychic | Not decided | Cosmic |
+| Moonlight | Fairy | Not decided | Cosmic |
+| Encore | Normal | Not decided | Sound |
+| Instruct | Psychic | Not decided | Sound |
+| After You | Normal | Not decided | Sound |
+| Follow Me | Normal | Not decided | Sound |
 
-Totals: 14 Spell flags (6 damaging, 8 status); 10 Magic retypes (1 damaging, 9 status); 23 distinct moves. Eerie Spell retains its existing soundMove flag. No changes to effects, accuracy, power, PP, targeting, learnsets, Z-Move behavior, or the effect of Magic Powder are approved by this classification alone. Initial Magic-user specialization effects are recorded below.
+Totals: 12 approved Spell flags (6 damaging, 6 status), 13 Magic retypes, 7 Cosmic retypes, 4 Sound retypes. Eerie Spell retains its existing soundMove flag. Explicitly removed Spell flags: Forest's Curse, Hypnosis, Trick. Their former Spell-specific effects are withdrawn from the active Spell plan; whether to retain Trick's previously proposed trapping as a separate Magic-type specialization remains undecided. Forest's Curse grounding is no longer an active Spell specialization. No new flag approvals are inferred from retyping.
 
 ## Initial Magic-user Spell specializations
 
@@ -138,10 +153,9 @@ These are user-directed design rules for the approved Spell moves. Unless specif
 | Destiny Bond | Normal effect when used against an opponent. When targeting an ally, establishes reciprocal bond: if caster faints, ally heals by 50% of caster HP; if ally faints, caster heals by 50% of ally HP. Clears when either participant switches, with Destiny Bond-style clearing. | Specified concept; maximum HP basis recommended, duration/expiry, faint causes and simultaneous fainting open. |
 | Will-O-Wisp | Perfect accuracy like Poison-type Toxic. If target is immune to Burn, inflict frostburn instead; fail if immune to both. | Specified; interpret frostburn as existing Patina Frostbite pending confirmation. Existing nonvolatile status rules still apply. |
 | Confuse Ray | Confuses and applies Disable to target's last used move. | Specified; independent success/failure of effects remains open. |
-| Hypnosis | No additional effect. | Specified |
 | Magic Powder | For Magic users, bypasses Substitute and resets all target stat changes (positive and negative). Base move changes target to pure Magic instead of Psychic for every user. | Specified; existing powder immunities and whether reset requires successful type change remain open. |
-| Forest's Curse | Also grounds target. | Specified; duration and interaction with airborne effects open. |
-| Trick | Swaps items and traps target for at most three turns, ending early if caster leaves battle. | Specified; successful swap requirement, turn counting, refresh and normal trapping exceptions open. |
+
+| Aromatherapy | Retains normal party status cure; when used by a Magic-type Pokemon, grants the user's team status immunity for two turns. | Specified; recommend side-wide protection against new nonvolatile statuses including Patina custom statuses, with exact volatile scope, turn counting, refresh and bypass rules to be confirmed. |
 
 ### Retyped move global changes
 
@@ -149,11 +163,11 @@ These are user-directed design rules for the approved Spell moves. Unless specif
 
 ### Implementation review (recommendations, not additional approvals)
 
-Use normal move-defined secondary-effect probability hooks for Ominous Wind and Hex so Enchanted Terrain/Serene Grace follow established nonstacking rules. Recommend random combat stats only (Attack, Defense, Sp. Atk, Sp. Def, Speed), excluding accuracy/evasion, as in Corroded. Consider status immunity handling without rerolling unless explicitly chosen. Dazzling Gleam bypasses the spread damage multiplier only, not other damage modifiers. Will-O-Wisp perfect accuracy does not bypass Protect or ordinary status immunity; check whether semi-invulnerable targeting should follow Poison-type Toxic precedent. Consider retaining original Ghost Curse behavior for Ghost/Magic until precedence is decided. For Destiny Bond ally healing, recommend fallen partner maximum HP as basis, one resolution then clear, no revival, no healing a fainted partner. For Trick, recommend normal trapping exceptions (Ghost, Shed Shell and permitted pivot moves) and require successful item swap; duration capped at three turns and ends early when caster leaves. Recommend not refreshing an existing trap, to avoid indefinite lock loops. Magical Leaf is verified single-target (TARGET_SELECTED in moves_info.h); retain targeting for all users and formats. Magic users bypass Protect and positive target Sp. Def stages, not negative stages or non-stage defensive modifiers. Protect bypass does not automatically bypass Substitute or other special protections. For Spirit Shackle, recommend clearing positive Speed stages only, preserving existing drops, and tying prevention to the caster's presence; assess separately from normal trapping immunity. Magic Curse's ability pool is uniform; recommend normal ability replacement restrictions and restoration on switching, with no reroll for an unchanged ability. These are recommendations, not finalized rules. Z-Move enhancements and detailed testing remain open.
+Use normal move-defined secondary-effect probability hooks for Ominous Wind and Hex so Enchanted Terrain/Serene Grace follow established nonstacking rules. Recommend random combat stats only (Attack, Defense, Sp. Atk, Sp. Def, Speed), excluding accuracy/evasion, as in Corroded. Consider status immunity handling without rerolling unless explicitly chosen. Dazzling Gleam bypasses the spread damage multiplier only, not other damage modifiers. Will-O-Wisp perfect accuracy does not bypass Protect or ordinary status immunity; check whether semi-invulnerable targeting should follow Poison-type Toxic precedent. Consider retaining original Ghost Curse behavior for Ghost/Magic until precedence is decided. For Destiny Bond ally healing, recommend fallen partner maximum HP as basis, one resolution then clear, no revival, no healing a fainted partner. Magical Leaf is verified single-target (TARGET_SELECTED in moves_info.h); retain targeting for all users and formats. Magic users bypass Protect and positive target Sp. Def stages, not negative stages or non-stage defensive modifiers. Protect bypass does not automatically bypass Substitute or other special protections. For Spirit Shackle, recommend clearing positive Speed stages only, preserving existing drops, and tying prevention to the caster's presence; assess separately from normal trapping immunity. Magic Curse's ability pool is uniform; recommend normal ability replacement restrictions and restoration on switching, with no reroll for an unchanged ability. These are recommendations, not finalized rules. Z-Move enhancements and detailed testing remain open.
 
 ## Next decisions
 
-- Review additional Spell candidates and sound flag additions; initial Spell and Magic retyping selections recorded above.
+- Review additional Spell candidates and sound flag additions; current Spell and Magic/Cosmic/Sound retyping selections recorded above.
 - Resolve expanded field mechanics parameters and interactions above.
 - Playtest the implemented v1.1 chart and review matchup balance.
 - Approve species reclassification and move retyping separately.
