@@ -158,6 +158,7 @@ struct MoveInfo
     bool32 bitingMove:1;
     bool32 pulseMove:1;
     bool32 soundMove:1;
+    bool32 spellMove:1;
     bool32 ballisticMove:1;
     bool32 powderMove:1;
     bool32 danceMove:1;
@@ -418,6 +419,11 @@ static inline bool32 IsBitingMove(enum Move moveId)
 static inline bool32 IsPulseMove(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].pulseMove;
+}
+
+static inline bool32 IsSpellMove(enum Move moveId)
+{
+    return gMovesInfo[SanitizeMoveId(moveId)].spellMove;
 }
 
 static inline bool32 IsSoundMove(enum Move moveId)

@@ -335,7 +335,7 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
     [INFO_METEOR_SHOWER] =
     {
         COMPOUND_STRING("Meteor Shower"),
-        COMPOUND_STRING("Cosmic- and Magic-type Pokémon gain 50% Sp. Def and receive 25% more HP healing.")
+        COMPOUND_STRING("Cosmic and Magic gain 50% Sp. Def. Cosmic receives 12.5% more healing. Moonlight heals 12.5% more.")
     },
     [INFO_ACID_RAIN] =
     {
@@ -671,6 +671,14 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
     {
         COMPOUND_STRING("Strong Winds"),
         COMPOUND_STRING("The power of moves that are super effective against Flying-type Pokémon is decreased.")
+    },
+    [INFO_CORROSIVE_TERRAIN] = {
+        COMPOUND_STRING("Corrosive Terrain"),
+        COMPOUND_STRING("Grounded Acid Pokémon recover HP each turn. Grounded Pokémon cannot raise stats.")
+    },
+    [INFO_ENCHANTED_TERRAIN] = {
+        COMPOUND_STRING("Enchanted Terrain"),
+        COMPOUND_STRING("Grounded users gain Magic and spell accuracy and doubled eligible secondary chances.")
     },
     [INFO_PSYCHIC_TERRAIN] =
     {
@@ -2501,6 +2509,8 @@ static enum BattleInfoLabels GetStatusEffectFromTerrain(void)
     case B_TERRAIN_GRASSY:   return INFO_GRASSY_TERRAIN;
     case B_TERRAIN_MISTY:    return INFO_MISTY_TERRAIN;
     case B_TERRAIN_PSYCHIC:  return INFO_PSYCHIC_TERRAIN;
+    case B_TERRAIN_CORROSIVE: return INFO_CORROSIVE_TERRAIN;
+    case B_TERRAIN_ENCHANTED: return INFO_ENCHANTED_TERRAIN;
     case B_TERRAIN_NONE:     return INFO_NONE;
     case B_TERRAIN_COUNT:    return INFO_NONE;
     }

@@ -378,6 +378,24 @@ const struct TerrainInfo gBattleTerrainInfo[B_TERRAIN_COUNT] = {
         .startMessage = B_MSG_TERRAIN_SET_PSYCHIC,
         .endMessage = B_MSG_TERRAIN_END_PSYCHIC,
     },
+    [B_TERRAIN_CORROSIVE] = {
+        .type = TYPE_ACID,
+        .secretPowerAnimation = gBattleAnimMove_NeedleArm,
+        .secretPowerEffect = SECRET_POWER_SPD_MINUS_1,
+        .naturePowerMove = MOVE_CORROSIVE_JET,
+        .battleBackground = BG_GRASSY_TERRAIN,
+        .startMessage = B_MSG_TERRAIN_SET_CORROSIVE,
+        .endMessage = B_MSG_TERRAIN_END_CORROSIVE,
+    },
+    [B_TERRAIN_ENCHANTED] = {
+        .type = TYPE_MAGIC,
+        .secretPowerAnimation = gBattleAnimMove_Confusion,
+        .secretPowerEffect = SECRET_POWER_SPD_MINUS_1,
+        .naturePowerMove = MOVE_EERIE_SPELL,
+        .battleBackground = BG_PSYCHIC_TERRAIN,
+        .startMessage = B_MSG_TERRAIN_SET_ENCHANTED,
+        .endMessage = B_MSG_TERRAIN_END_ENCHANTED,
+    },
 };
 
 bool32 EndOrContinueWeather(void)
@@ -7471,7 +7489,7 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
     // sandstorm sp.def boost for rock types
     if (GetConfig(B_SANDSTORM_SPDEF_BOOST) >= GEN_4
 	 && attackerWeather & B_WEATHER_SANDSTORM
-	 && IS_BATTLER_OF_TYPE(battlerDef, TYPE_ROCK)
+	 && (IS_BATTLER_OF_TYPE(battlerDef, TYPE_ROCK) || IS_BATTLER_OF_TYPE(battlerDef, TYPE_CRYSTAL))
 	 && !usesDefStat)
         modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
     // Meteor Shower boosts special defense, not physical defense or stat stages.
@@ -7536,6 +7554,8 @@ static uq4_12_t GetWeatherDamageModifier(struct DamageContext *ctx)
     u32 attackerWeather = GetAttackerWeather(ctx->holdEffects[ctx->battlerAtk], ctx->abilities[ctx->battlerAtk], ctx->weather);
     if ((attackerWeather | ctx->weather) == B_WEATHER_NONE)
         return UQ_4_12(1.0);// This early exit helps limit AI thinking time
+    if (ctx->moveType == TYPE_SOUND && (ctx->weather & (B_WEATHER_RAIN | B_WEATHER_SANDSTORM | B_WEATHER_STRONG_WINDS)))
+        return UQ_4_12(0.9);
     if (GetMoveEffect(ctx->move) == EFFECT_HYDRO_STEAM && (attackerWeather & B_WEATHER_SUN))
         return UQ_4_12(1.5);
     if (ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_UTILITY_UMBRELLA)
@@ -9874,6 +9894,10 @@ u32 CalcSecondaryEffectChance(enum BattlerId battler, enum Ability battlerAbilit
     if (IsMaxMove(move)) // G-Max Replenish / Snooze
         return secondaryEffectChance;
 
+    if (additionalEffect->moveEffect != MOVE_EFFECT_FLINCH
+     && IsBattlerTerrainAffected(battler, battlerAbility, GetBattlerHoldEffect(battler), B_TERRAIN_ENCHANTED, gFieldTimers.terrain))
+        return min(100, secondaryEffectChance * 2);
+
     if (hasRainbow && hasSereneGrace && additionalEffect->moveEffect == MOVE_EFFECT_FLINCH)
         return secondaryEffectChance * 2;
 
@@ -10822,6 +10846,10 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
 
     u32 calc = gAccuracyStageRatios[buff].dividend * moveAcc;
     calc /= gAccuracyStageRatios[buff].divisor;
+
+    if ((GetBattleMoveType(cv->move) == TYPE_MAGIC || IsSpellMove(cv->move))
+     && IsBattlerTerrainAffected(battlerAtk, cv->abilities[battlerAtk], cv->holdEffects[battlerAtk], B_TERRAIN_ENCHANTED, gFieldTimers.terrain))
+        calc = calc * 110 / 100;
 
     // Attacker's ability
     switch (cv->abilities[battlerAtk])

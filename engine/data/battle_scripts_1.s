@@ -3687,6 +3687,14 @@ BattleScript_MoveUsedPsychicTerrainPrevents::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_CorrosiveTerrainHeals::
+	playanimation BS_ATTACKER, B_ANIM_SIMPLE_HEAL
+	printstring STRINGID_CORROSIVE_TERRAIN_HEAL
+	waitmessage B_WAIT_TIME_LONG
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
+	return
+
 BattleScript_GrassyTerrainHeals::
 	playanimation BS_ATTACKER, B_ANIM_SIMPLE_HEAL
 	printstring STRINGID_GRASSYTERRAINHEALS

@@ -3009,6 +3009,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CONFUSE_RAY] =
     {
+        .spellMove = TRUE,
         .name = COMPOUND_STRING("Confuse Ray"),
         .description = COMPOUND_STRING(
             "A sinister ray that\n"
@@ -4876,6 +4877,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CURSE] =
     {
+        .spellMove = TRUE,
         .name = COMPOUND_STRING("Curse"),
         .description = COMPOUND_STRING(
             "A move that functions\n"
@@ -5441,6 +5443,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DESTINY_BOND] =
     {
+        .spellMove = TRUE,
         .name = COMPOUND_STRING("Destiny Bond"),
         .description = COMPOUND_STRING(
             "If the user faints, the foe\n"
@@ -7363,6 +7366,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WILL_O_WISP] =
     {
+        .spellMove = TRUE,
         .name = COMPOUND_STRING("Will-O-Wisp"),
         .description = COMPOUND_STRING(
             "Inflicts a burn on the foe\n"
@@ -8840,6 +8844,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AROMATHERAPY] =
     {
+        .spellMove = TRUE,
         .name = COMPOUND_STRING("Aromatherapy"),
         .description = COMPOUND_STRING(
             "Heals all status problems\n"
@@ -9765,6 +9770,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAGICAL_LEAF] =
     {
+        .spellMove = TRUE,
         .name = COMPOUND_STRING("Magical Leaf"),
         .description = COMPOUND_STRING(
             "Attacks with a strange leaf\n"
@@ -12907,6 +12913,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_OMINOUS_WIND] =
     {
+        .spellMove = TRUE,
         .name = COMPOUND_STRING("Ominous Wind"),
         .description = COMPOUND_STRING(
             "A repulsive attack that may\n"
@@ -13972,6 +13979,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HEX] =
     {
+        .spellMove = TRUE,
         .name = COMPOUND_STRING("Hex"),
         .description = COMPOUND_STRING(
             "Does double damage if the\n"
@@ -16343,6 +16351,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MYSTICAL_FIRE] =
     {
+        .spellMove = TRUE,
         .name = COMPOUND_STRING("Mystical Fire"),
         .description = COMPOUND_STRING(
             "Breathes a special, hot\n"
@@ -16632,6 +16641,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DAZZLING_GLEAM] =
     {
+        .spellMove = TRUE,
         .name = COMPOUND_STRING("Dazzling Gleam"),
         .description = COMPOUND_STRING(
             "Damages foes by emitting\n"
@@ -17161,6 +17171,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPIRIT_SHACKLE] =
     {
+        .spellMove = TRUE,
         .name = COMPOUND_STRING("Spirit Shackle"),
         .description = COMPOUND_STRING(
             "After being hit, a foe can\n"
@@ -18991,6 +19002,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAGIC_POWDER] =
     {
+        .spellMove = TRUE,
         .name = COMPOUND_STRING("Magic Powder"),
         .description = COMPOUND_STRING(
             "Magic powder changes the\n"
@@ -25063,6 +25075,46 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestEffect = CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED,
         .contestCategory = CONTEST_CATEGORY_BEAUTY,
         .battleAnimScript = gBattleAnimGeneral_MeteorShower,
+    },
+
+    [MOVE_CORROSIVE_TERRAIN] =
+    {
+        .name = COMPOUND_STRING("Corrosive Terrain"),
+        .description = COMPOUND_STRING("Heals grounded Acid types.\n"
+            "Blocks grounded stat gains."),
+        .effect = EFFECT_TERRAIN,
+        .type = TYPE_ACID,
+        .pp = 10,
+        .target = TARGET_FIELD,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .argument = { .terrainType = B_TERRAIN_CORROSIVE },
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .skyBattleBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_CORROSIVE_TERRAIN }),
+        .contestEffect = CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .battleAnimScript = gBattleAnimMove_GrassyTerrain,
+    },
+
+    [MOVE_ENCHANTED_TERRAIN] =
+    {
+        .name = COMPOUND_STRING("Enchanted Terrain"),
+        .description = COMPOUND_STRING("Boosts spell accuracy and\n"
+            "secondary effect chances."),
+        .effect = EFFECT_TERRAIN,
+        .type = TYPE_MAGIC,
+        .pp = 10,
+        .target = TARGET_FIELD,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .argument = { .terrainType = B_TERRAIN_ENCHANTED },
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .skyBattleBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_ENCHANTED_TERRAIN }),
+        .contestEffect = CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .battleAnimScript = gBattleAnimMove_PsychicTerrain,
     },
 
 };

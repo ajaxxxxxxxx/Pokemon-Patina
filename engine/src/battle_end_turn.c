@@ -164,6 +164,7 @@ static bool32 HandleEndTurnWeatherDamage(struct BattleCalcValues *cv, enum Battl
          && ability != ABILITY_SAND_RUSH
          && ability != ABILITY_OVERCOAT
          && !IS_BATTLER_ANY_TYPE(battler, TYPE_ROCK, TYPE_GROUND, TYPE_STEEL)
+         && !IS_BATTLER_OF_TYPE(battler, TYPE_CRYSTAL)
          && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
          && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
          && cv->holdEffects[battler] != HOLD_EFFECT_SAFETY_GOGGLES
@@ -427,14 +428,15 @@ static bool32 HandleEndTurnFirstEventBlock(struct BattleCalcValues *cv, enum Bat
         gBattleStruct->eventState.endTurnBlock++;
         break;
     case FIRST_EVENT_BLOCK_GRASSY_TERRAIN_HEAL:
-        if (gFieldTimers.terrain == B_TERRAIN_GRASSY
+        if ((gFieldTimers.terrain == B_TERRAIN_GRASSY
+          || (gFieldTimers.terrain == B_TERRAIN_CORROSIVE && IS_BATTLER_OF_TYPE(battler, TYPE_ACID)))
          && !IsBattlerAtMaxHp(battler)
          && !gBattleMons[battler].volatiles.healBlockTimer
          && !IsSemiInvulnerable(battler, CHECK_ALL)
          && IsBattlerGrounded(battler, cv->abilities[battler], cv->holdEffects[battler]))
         {
             SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
-            BattleScriptCall(BattleScript_GrassyTerrainHeals);
+            BattleScriptCall(gFieldTimers.terrain == B_TERRAIN_CORROSIVE ? BattleScript_CorrosiveTerrainHeals : BattleScript_GrassyTerrainHeals);
             effect = TRUE;
         }
         gBattleStruct->eventState.endTurnBlock++;

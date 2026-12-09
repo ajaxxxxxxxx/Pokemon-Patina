@@ -56,28 +56,23 @@ Prospective additional sound flags (not currently flagged): Howl, Yawn, Chilling
 
 ## Expanded field mechanics — user design pass
 
-### Enchanted Terrain (proposed)
-- Grounded Magic-type Pokemon gain 10% accuracy. Consider extending all type-specific benefits to Crystal Pokemon; Magic/Crystal must qualify only once.
-- Double chance-based secondary effects intrinsic to moves only (e.g. burns, paralysis, frostbite/freeze, stat changes, confusion). Exclude flinch entirely and exclude King's Rock/Razor Fang item effects and independent ability triggers such as Static, Flame Body, Poison Touch and Corrosive Touch. Do not stack with other secondary-chance doubling systems (Serene Grace, Precision Sting, etc.); apply at most one 2x multiplier, capped at 100%. Scope of eligible grounded users (all vs Magic/Crystal only) remains open. Accuracy multiplier versus percentage-point addition remains to be confirmed.
-- Optional: Magic attacks treat the Normal defensive type as neutral rather than resistant while the Normal target is grounded. Preserve other type factors and Normal's neutral offensive matchup against Magic. No blanket Magic damage boost proposed.
-- Grounding required; no duplicate benefits for dual eligible types.
+### Enchanted Terrain (implemented, testing pending)
+- Grounded users gain 1.1x accuracy for Magic-type or Spell-flagged moves (once), and double intrinsic secondary chances except flinch, item or independent ability triggers; no stacking with other doubling effects, cap 100%.
 
 ### Meteor Shower (registered weather, replaces Astral Terrain concept)
-- Cosmic and Magic Pokémon receive a temporary 1.5x Special Defense modifier and 1.25x received HP healing (rounded down, capped at missing HP). Dual eligible types qualify once. No physical Defense boost, actual stat-stage changes, residual damage or automatic recovery.
+- Cosmic and Magic Pokémon receive a temporary 1.5x Special Defense modifier and Cosmic alone receives 1.125x HP healing (rounded down, capped at missing HP). Dual eligible types qualify once. No physical Defense boost, actual stat-stage changes, residual damage or automatic recovery.
 - Five turns; Persistent extends to seven. No dedicated weather rock or automatic setter ability yet. Ordinary weather replacement, primordial weather restrictions and weather suppression apply. No grounding requirement.
-- Cosmic status move Meteor Shower (5 PP) sets weather; learnset distribution deferred. Weather Ball becomes Cosmic and doubles in power. Moonlight, Synthesis and Morning Sun retain their neutral-weather base recovery under this weather, before the recipient bonus.
+- Cosmic status move Meteor Shower (5 PP) sets weather; learnset distribution deferred. Weather Ball becomes Cosmic and doubles in power. Moonlight receives a separate 1.125x recovery multiplier; Synthesis and Morning Sun retain neutral-weather recovery.
 - Moonlight-derived animation; existing moon and sparkle assets, three diagonal stars, no additional scripted delays. Battle information menu describes the weather.
 
 ### Crystal and Sandstorm
 - No Crystalline Terrain planned. Crystal gains both Sandstorm residual-damage immunity and the same 1.5x Sp. Def modifier as Rock. Rock/Crystal qualifies once; no double benefit.
 
 ### Sound and weather
-- No Resonant Terrain planned. Sandstorm, heavy rain (primordial), and strong winds should reduce damage from Sound-type attacks, not all moves carrying the soundMove flag. Reduction magnitude remains TBD (suggest 25% for initial testing). Ordinary rain is not included in this proposal. Resolve final move type before checking modifier; test weather suppression and whether any other weather merits inclusion.
+- Sound-type damage is multiplied by 0.9 in ordinary rain, heavy rain, Sandstorm and Strong Winds, but not Acid Rain. Uses resolved move type, not soundMove flag.
 
-### Corrosive Terrain (proposed)
-- Grounded Acid Pokemon cannot acquire new nonvolatile status conditions; existing statuses are not cured or suppressed. Clarify volatile confusion and other volatile effects separately. Non-Acid Pokemon receive no special punishment or benefit.
-- Grounded Acid Pokemon receive 1.25x healing from Leftovers, healing berries, Wish and comparable healing moves/items. Check recipient eligibility at heal resolution, including delayed Wish. Exact source whitelist remains open (Toxic Beaker, draining, passive recovery, etc.). Do not increase HP costs or revival effects. Rest fails for protected grounded Acid Pokemon because new sleep is prevented; do not grant free full healing.
-- Defensive home turf rather than offensive damage terrain. May coexist with Acid Rain under ordinary weather/terrain rules.
+### Corrosive Terrain (implemented, testing pending)
+- Grounded Acid Pokemon heal 1/16 max HP each turn. Grounded Pokemon on both sides cannot gain stat stages, including Contrary-adjusted increases; existing stages remain. Airborne Pokemon are unaffected. No status immunity or healing multiplier.
 
 ### Shared implementation considerations (not approved implementation)
 Use normal terrain/weather duration and replacement rules as initial defaults; consider Terrain Extender, weather rocks, Persistent, Insistent, grounding, Terrain Pulse, Nature Power, Weather Ball, AI, UI, and battle messages. Avoid changes to engine until approved. No new field setters, items, names beyond those above, or numerical values beyond user proposals are finalized.

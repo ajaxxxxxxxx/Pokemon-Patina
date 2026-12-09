@@ -213,6 +213,9 @@ bool32 CanAnyStatChange(struct BattleCalcValues *cv, struct StatChange *st)
             if (statChangeBlockedOnBattler) // Still need to collect stats for proper failure
                 continue;
 
+            if (st->stage > 0 && IsBattlerTerrainAffected(cv->battlerDef, cv->abilities[cv->battlerDef], cv->holdEffects[cv->battlerDef], B_TERRAIN_CORROSIVE, gFieldTimers.terrain))
+                continue;
+
             // Workaround for contrary
             if (cv->moveEffect == EFFECT_BELLY_DRUM && !CompareStat(cv->battlerDef, st->stat, MAX_STAT_STAGE, CMP_EQUAL, ABILITY_NONE))
             {
@@ -368,6 +371,9 @@ static enum StatChangeResult DecreaseStat(struct BattleCalcValues *cv, struct St
 
 static enum StatChangeResult IncreaseStat(struct BattleCalcValues *cv, struct StatChange *st)
 {
+    if (IsBattlerTerrainAffected(cv->battlerDef, cv->abilities[cv->battlerDef], cv->holdEffects[cv->battlerDef], B_TERRAIN_CORROSIVE, gFieldTimers.terrain))
+        return STAT_CHANGE_DIDNT_WORK;
+
     u32 currStage = gBattleMons[cv->battlerDef].statStages[st->stat];
     bool32 isMaxStage = st->stage >= 12;
 
