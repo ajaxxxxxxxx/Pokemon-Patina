@@ -3254,6 +3254,10 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_STARFALL:
+            if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_METEOR_SHOWER, gLastUsedAbility))
+                effect++;
+            break;
         case ABILITY_TOX_AIR:
             if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_ACID_RAIN, gLastUsedAbility))
                 effect++;
@@ -3295,6 +3299,20 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             else if (TryChangeBattleTerrain(battler, B_TERRAIN_ELECTRIC))
             {
                 BattleScriptCall(BattleScript_HadronEngineActivates);
+                effect++;
+            }
+            break;
+        case ABILITY_CORROSIVE_SURGE:
+            if (shouldAbilityTrigger && TryChangeBattleTerrain(battler, B_TERRAIN_CORROSIVE))
+            {
+                BattleScriptCall(BattleScript_CorrosiveSurgeActivates);
+                effect++;
+            }
+            break;
+        case ABILITY_ENCHANTED_SURGE:
+            if (shouldAbilityTrigger && TryChangeBattleTerrain(battler, B_TERRAIN_ENCHANTED))
+            {
+                BattleScriptCall(BattleScript_EnchantedSurgeActivates);
                 effect++;
             }
             break;

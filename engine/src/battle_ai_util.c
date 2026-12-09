@@ -1951,6 +1951,8 @@ u32 AI_GetSwitchinWeather(enum BattlerId battler)
     case ABILITY_DROUGHT:
     case ABILITY_ORICHALCUM_PULSE:
         return B_WEATHER_SUN_NORMAL;
+    case ABILITY_STARFALL:
+        return B_WEATHER_METEOR_SHOWER;
     case ABILITY_TOX_AIR:
         return B_WEATHER_ACID_RAIN;
     case ABILITY_SAND_STREAM:
@@ -1975,6 +1977,12 @@ u32 AI_GetSwitchinTerrain(enum BattlerId battler)
     case ABILITY_ELECTRIC_SURGE:
     case ABILITY_HADRON_ENGINE:
         newTerrain = B_TERRAIN_ELECTRIC;
+        break;
+    case ABILITY_CORROSIVE_SURGE:
+        newTerrain = B_TERRAIN_CORROSIVE;
+        break;
+    case ABILITY_ENCHANTED_SURGE:
+        newTerrain = B_TERRAIN_ENCHANTED;
         break;
     case ABILITY_GRASSY_SURGE:
         newTerrain = B_TERRAIN_GRASSY;

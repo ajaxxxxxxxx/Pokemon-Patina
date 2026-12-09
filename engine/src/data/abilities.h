@@ -2615,6 +2615,27 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 6,
     },
 
+    [ABILITY_STARFALL] =
+    {
+        .name = _("Starfall"),
+        .description = COMPOUND_STRING("Summons a meteor shower."),
+        .aiRating = 8,
+    },
+
+    [ABILITY_CORROSIVE_SURGE] =
+    {
+        .name = _("Corrosive Surge"),
+        .description = COMPOUND_STRING("Makes the field corrosive."),
+        .aiRating = 8,
+    },
+
+    [ABILITY_ENCHANTED_SURGE] =
+    {
+        .name = _("Enchanted Surge"),
+        .description = COMPOUND_STRING("Makes the field enchanted."),
+        .aiRating = 8,
+    },
+
     [ABILITY_TOX_AIR] =
     {
         .name = _("Acid Rain"),
