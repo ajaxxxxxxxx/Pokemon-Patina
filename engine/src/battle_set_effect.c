@@ -1372,6 +1372,10 @@ static void HandleSetEffectRestoreHpOnWeather(struct BattleCalcValues *cv, struc
             }
         }
 
+        // Moonlight has its own 12.5% bonus, independent of the recipient's type.
+        if (cv->moveEffect == EFFECT_MOONLIGHT && (weather & B_WEATHER_METEOR_SHOWER))
+            recoverAmount += recoverAmount / 8;
+
         SetHealAmount(se->effectBattler, recoverAmount);
         if (megaSolActivates)
         {

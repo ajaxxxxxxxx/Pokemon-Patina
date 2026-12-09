@@ -1080,10 +1080,10 @@ static void Cmd_healthbarupdate(void)
     // Apply once, immediately before the HP bar and matching data update.
     if (gBattleStruct->passiveHpUpdate[battler] < 0
      && (GetWeather() & B_WEATHER_METEOR_SHOWER)
-     && (IS_BATTLER_OF_TYPE(battler, TYPE_COSMIC) || IS_BATTLER_OF_TYPE(battler, TYPE_MAGIC)))
+     && IS_BATTLER_OF_TYPE(battler, TYPE_COSMIC))
     {
         s32 healing = -gBattleStruct->passiveHpUpdate[battler];
-        gBattleStruct->passiveHpUpdate[battler] = -min(healing + healing / 4, (s32)(gBattleMons[battler].maxHP - gBattleMons[battler].hp));
+        gBattleStruct->passiveHpUpdate[battler] = -min(healing + healing / 8, (s32)(gBattleMons[battler].maxHP - gBattleMons[battler].hp));
     }
     BtlController_EmitHealthBarUpdate(battler, B_COMM_TO_CONTROLLER, min(gBattleStruct->passiveHpUpdate[battler], 10000));
     MarkBattlerForControllerExec(battler);

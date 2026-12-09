@@ -6646,7 +6646,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "varies with the weather."),
         .effect = EFFECT_MOONLIGHT,
         .power = 0,
-        .type = B_UPDATED_MOVE_TYPES >= GEN_6 ? TYPE_FAIRY : TYPE_NORMAL,
+        .type = TYPE_COSMIC,
         .accuracy = 0,
         .pp = 5,
         .target = TARGET_USER,
@@ -25047,8 +25047,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Meteor Shower"),
         .description = COMPOUND_STRING(
-            "Boosts Sp. Def and healing\n"
-            "for Cosmic and Magic types."),
+            "Boosts Cosmic/Magic Sp. Def\n"
+            "and Cosmic HP recovery."),
         .effect = EFFECT_WEATHER,
         .type = TYPE_COSMIC,
         .pp = 5,
