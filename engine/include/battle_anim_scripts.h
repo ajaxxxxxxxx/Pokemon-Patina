@@ -988,6 +988,7 @@ extern const u8 gBattleAnimGeneral_ShellTrapSetUp[];
 extern const u8 gBattleAnimGeneral_ZMoveActivate[];
 extern const u8 gBattleAnimGeneral_AffectionHangedOn[];
 extern const u8 gBattleAnimGeneral_Snow[];
+extern const u8 gBattleAnimGeneral_MeteorShower[];
 extern const u8 gBattleAnimGeneral_UltraBurst[];
 extern const u8 gBattleAnimGeneral_SaltCureDamage[];
 extern const u8 gBattleAnimGeneral_DynamaxGrowth[];

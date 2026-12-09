@@ -21887,6 +21887,28 @@ gBattleAnimMove_Moonlight::
 	waitforvisualfinish
 	end
 
+gBattleAnimGeneral_MeteorShower::
+	setalpha 0, 16
+	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=0, target_blend_y=16, color=RGB_BLACK
+	waitforvisualfinish
+	createsprite gMoonSpriteTemplate, ANIM_ATTACKER, 2, 120, 56
+	createvisualtask AnimTask_AlphaFadeIn, 3, 0, 16, 16, 0, 1
+	playsewithpan SE_M_MOONLIGHT, SOUND_PAN_MIDDLE
+	delay 30
+	createsprite gMeteorShowerStarSpriteTemplate, ANIM_ATTACKER, 40, 30, 0
+	delay 30
+	createsprite gMeteorShowerStarSpriteTemplate, ANIM_ATTACKER, 40, 160, 0
+	delay 30
+	createsprite gMeteorShowerStarSpriteTemplate, ANIM_ATTACKER, 40, 85, 0
+	delay 30
+	createsprite gMoonlightSparkleSpriteTemplate, ANIM_ATTACKER, 40, 0, 0
+	delay 30
+	createsprite gMoonlightSparkleSpriteTemplate, ANIM_ATTACKER, 40, 10, 0
+	delay 20
+	createvisualtask AnimTask_MoonlightEndFade, 2
+	waitforvisualfinish
+	end
+
 gBattleAnimMove_ExtremeSpeed::
 	call SetHighSpeedBg
 	createvisualtask AnimTask_AttackerStretchAndDisappear, 2

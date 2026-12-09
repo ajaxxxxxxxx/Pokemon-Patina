@@ -1974,6 +1974,32 @@ const union AnimCmd *const gMoonlightSparkleAnimTable[] =
     gMoonlightSparkleAnimCmds,
 };
 
+static void AnimMeteorShowerStarStep(struct Sprite *sprite)
+{
+    sprite->x += 2;
+    sprite->y += 2;
+    if (++sprite->data[0] >= 24)
+        DestroyAnimSprite(sprite);
+}
+
+static void AnimMeteorShowerStar(struct Sprite *sprite)
+{
+    CMD_ARGS(x, y);
+    sprite->x = cmd->x;
+    sprite->y = cmd->y;
+    sprite->data[0] = 0;
+    sprite->callback = AnimMeteorShowerStarStep;
+}
+
+const struct SpriteTemplate gMeteorShowerStarSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_GREEN_SPARKLE,
+    .paletteTag = ANIM_TAG_GREEN_SPARKLE,
+    .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = gMoonlightSparkleAnimTable,
+    .callback = AnimMeteorShowerStar,
+};
+
 const struct SpriteTemplate gMoonlightSparkleSpriteTemplate =
 {
     .tileTag = ANIM_TAG_GREEN_SPARKLE,
