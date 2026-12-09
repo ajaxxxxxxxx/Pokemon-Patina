@@ -62,9 +62,11 @@ Prospective additional sound flags (not currently flagged): Howl, Yawn, Chilling
 - Optional: Magic attacks treat the Normal defensive type as neutral rather than resistant while the Normal target is grounded. Preserve other type factors and Normal's neutral offensive matchup against Magic. No blanket Magic damage boost proposed.
 - Grounding required; no duplicate benefits for dual eligible types.
 
-### Meteor Shower (proposed weather, replaces Astral Terrain concept)
-- Cosmic Pokemon receive +1 stage-equivalent Defense and Special Defense while active. Recommended implementation is a temporary 1.5x modifier to each defense, not actual stat-stage changes, to prevent reentry/reapplication stacking and remove benefits immediately when weather ends. Exact interaction with critical hits, Unaware and other modifiers remains open.
-- No residual damage or offensive bonus proposed. Serves as endurance weather and an ordinary weather replacement/disruption tool. Respect existing primordial-weather restrictions and weather suppression. No grounding requirement.
+### Meteor Shower (registered weather, replaces Astral Terrain concept)
+- Cosmic and Magic Pokémon receive a temporary 1.5x Special Defense modifier and 1.25x received HP healing (rounded down, capped at missing HP). Dual eligible types qualify once. No physical Defense boost, actual stat-stage changes, residual damage or automatic recovery.
+- Five turns; Persistent extends to seven. No dedicated weather rock or automatic setter ability yet. Ordinary weather replacement, primordial weather restrictions and weather suppression apply. No grounding requirement.
+- Cosmic status move Meteor Shower (5 PP) sets weather; learnset distribution deferred. Weather Ball becomes Cosmic and doubles in power. Moonlight, Synthesis and Morning Sun retain their neutral-weather base recovery under this weather, before the recipient bonus.
+- Moonlight-derived animation; existing moon and sparkle assets, three diagonal stars, no additional scripted delays. Battle information menu describes the weather.
 
 ### Crystal and Sandstorm
 - No Crystalline Terrain planned. Crystal gains both Sandstorm residual-damage immunity and the same 1.5x Sp. Def modifier as Rock. Rock/Crystal qualifies once; no double benefit.

@@ -25043,4 +25043,26 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestCategory = CONTEST_CATEGORY_COOL,
         .battleAnimScript = gBattleAnimMove_Boomburst,
     },
+    [MOVE_METEOR_SHOWER] =
+    {
+        .name = COMPOUND_STRING("Meteor Shower"),
+        .description = COMPOUND_STRING(
+            "Boosts Sp. Def and healing\n"
+            "for Cosmic and Magic types."),
+        .effect = EFFECT_WEATHER,
+        .type = TYPE_COSMIC,
+        .pp = 5,
+        .target = TARGET_FIELD,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .argument = { .weatherType = BATTLE_WEATHER_METEOR_SHOWER },
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_METEOR_SHOWER,
+        }),
+        .contestEffect = CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .battleAnimScript = gBattleAnimGeneral_MeteorShower,
+    },
+
 };

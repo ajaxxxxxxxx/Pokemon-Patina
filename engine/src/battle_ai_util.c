@@ -4422,6 +4422,7 @@ static u32 GetAIEffectGroupFromMove(enum BattlerId battler, enum Move move)
         case MOVE_EFFECT_SUN:
         case MOVE_EFFECT_RAIN:
         case MOVE_EFFECT_SANDSTORM:
+        case MOVE_EFFECT_METEOR_SHOWER:
         case MOVE_EFFECT_HAIL:
             aiEffect |= AI_EFFECT_WEATHER;
             break;

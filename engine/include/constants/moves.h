@@ -939,6 +939,7 @@ enum __attribute__((packed)) Move
     MOVE_EAR_SPLITTER,
     MOVE_RESONANT_PUNCH,
     MOVE_POWER_CHORD,
+    MOVE_METEOR_SHOWER,
 
     MOVES_COUNT,
 

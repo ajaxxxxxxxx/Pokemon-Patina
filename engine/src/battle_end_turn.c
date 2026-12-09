@@ -122,6 +122,7 @@ static bool32 HandleEndTurnWeatherDamage(struct BattleCalcValues *cv, enum Battl
 
     switch (currBattleWeather)
     {
+    case BATTLE_WEATHER_METEOR_SHOWER:
     case BATTLE_WEATHER_FOG:
     case BATTLE_WEATHER_STRONG_WINDS:
         break;

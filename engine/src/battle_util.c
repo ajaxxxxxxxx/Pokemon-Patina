@@ -229,6 +229,18 @@ const struct BattleWeatherInfo gBattleWeatherInfo[BATTLE_WEATHER_COUNT] = {
         .type = BATTLE_WEATHER_SUN,
     },
 
+    [BATTLE_WEATHER_METEOR_SHOWER] =
+    {
+        .flag = B_WEATHER_METEOR_SHOWER,
+        .rock = HOLD_EFFECT_NONE,
+        .abilityStartMessage = B_MSG_STARTED_METEOR_SHOWER_ABILITY,
+        .moveStartMessage = B_MSG_STARTED_METEOR_SHOWER,
+        .endMessage = B_MSG_WEATHER_END_METEOR_SHOWER,
+        .continuesMessage = B_MSG_WEATHER_TURN_METEOR_SHOWER,
+        .animation = B_ANIM_METEOR_SHOWER_CONTINUES,
+        .type = BATTLE_WEATHER_METEOR_SHOWER,
+    },
+
     [BATTLE_WEATHER_ACID_RAIN] =
     {
         .flag = B_WEATHER_ACID_RAIN,
@@ -7461,6 +7473,11 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
 	 && attackerWeather & B_WEATHER_SANDSTORM
 	 && IS_BATTLER_OF_TYPE(battlerDef, TYPE_ROCK)
 	 && !usesDefStat)
+        modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+    // Meteor Shower boosts special defense, not physical defense or stat stages.
+    if ((ctx->weather & B_WEATHER_METEOR_SHOWER)
+     && !usesDefStat
+     && (IS_BATTLER_OF_TYPE(battlerDef, TYPE_COSMIC) || IS_BATTLER_OF_TYPE(battlerDef, TYPE_MAGIC)))
         modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
     // snow def boost for ice types
     if (attackerWeather  & B_WEATHER_SNOW

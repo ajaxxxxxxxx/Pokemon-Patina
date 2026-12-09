@@ -203,6 +203,7 @@ enum __attribute__((packed)) MoveEffect
 
     MOVE_EFFECT_RANDOM_COMBAT_STAT_MINUS,
     MOVE_EFFECT_CORRODED,
+    MOVE_EFFECT_METEOR_SHOWER,
     NUM_MOVE_EFFECTS
 };
 

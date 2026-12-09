@@ -332,6 +332,11 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
         COMPOUND_STRING("Rain"),
         COMPOUND_STRING("Boosts the damage dealt by Water-type moves by 50% and halves the damage dealt by Fire-type moves.")
     },
+    [INFO_METEOR_SHOWER] =
+    {
+        COMPOUND_STRING("Meteor Shower"),
+        COMPOUND_STRING("Cosmic- and Magic-type Pokémon gain 50% Sp. Def and receive 25% more HP healing.")
+    },
     [INFO_ACID_RAIN] =
     {
         COMPOUND_STRING("Acid Rain"),
@@ -2481,6 +2486,7 @@ static enum BattleInfoLabels GetStatusEffectFromWeather(void)
     case BATTLE_WEATHER_FOG:           return INFO_FOG;
     case BATTLE_WEATHER_STRONG_WINDS:  return INFO_STRONG_WINDS;
     case BATTLE_WEATHER_ACID_RAIN:     return INFO_ACID_RAIN;
+    case BATTLE_WEATHER_METEOR_SHOWER: return INFO_METEOR_SHOWER;
     case BATTLE_WEATHER_COUNT:         return INFO_NONE;
     }
 

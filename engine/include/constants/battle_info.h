@@ -315,6 +315,7 @@ enum BattleInfoLabels
     INFO_FLASH_FIRE,
     INFO_MICLE_BERRY,
     INFO_ACID_RAIN,
+    INFO_METEOR_SHOWER,
     INFO_COUNT
 };
 

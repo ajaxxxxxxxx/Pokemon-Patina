@@ -5567,6 +5567,8 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
                 return TYPE_WATER;
             else if (weather & B_WEATHER_ACID_RAIN)
                 return TYPE_ACID;
+            else if (weather & B_WEATHER_METEOR_SHOWER)
+                return TYPE_COSMIC;
             else if (weather & B_WEATHER_SANDSTORM)
                 return TYPE_ROCK;
             else if (weather & B_WEATHER_ICY_ANY)

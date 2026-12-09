@@ -82,6 +82,8 @@ bool32 WeatherChecker(enum BattlerId battler, u32 weather, enum FieldEffectOutco
             result[sideBattlers] = BenefitsFromRain(battlerIndex);
         else if (weather & B_WEATHER_SUN)
             result[sideBattlers] = BenefitsFromSun(battlerIndex);
+        else if (weather & B_WEATHER_METEOR_SHOWER)
+            result[sideBattlers] = (IS_BATTLER_OF_TYPE(battlerIndex, TYPE_COSMIC) || IS_BATTLER_OF_TYPE(battlerIndex, TYPE_MAGIC) || HasMoveWithEffect(battlerIndex, EFFECT_WEATHER_BALL)) ? FIELD_EFFECT_POSITIVE : FIELD_EFFECT_NEUTRAL;
         else if (weather & B_WEATHER_ACID_RAIN)
             result[sideBattlers] = BenefitsFromAcidRain(battlerIndex);
         else if (weather & B_WEATHER_SANDSTORM)
@@ -560,6 +562,9 @@ s32 CalcWeatherScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
 
     switch (GetMoveWeatherType(move))
     {
+    case BATTLE_WEATHER_METEOR_SHOWER:
+        replacementWeather = B_WEATHER_METEOR_SHOWER;
+        break;
     case BATTLE_WEATHER_RAIN:
         replacementWeather = B_WEATHER_RAIN;
         break;
@@ -622,6 +627,12 @@ s32 CalcWeatherScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
             if (HasMoveWithFlag(battlerDef, MoveHas50AccuracyInSun) || HasMoveWithFlag(GetPartnerBattler(battlerDef), MoveHas50AccuracyInSun))
                 score += WEAK_EFFECT;
         }
+        break;
+    case BATTLE_WEATHER_METEOR_SHOWER:
+        if (ShouldSetWeather(battlerAtk, B_WEATHER_METEOR_SHOWER))
+            score += DECENT_EFFECT;
+        if (ShouldSetWeather(battlerDef, B_WEATHER_METEOR_SHOWER))
+            score += BAD_EFFECT;
         break;
     case BATTLE_WEATHER_ACID_RAIN:
         if (ShouldSetWeather(battlerAtk, B_WEATHER_ACID_RAIN))

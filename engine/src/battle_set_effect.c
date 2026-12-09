@@ -1325,7 +1325,7 @@ static void HandleSetEffectRestoreHpOnWeather(struct BattleCalcValues *cv, struc
         s32 recoverAmount = 0;
         u32 weather = GetWeather();
         u32 attackerWeather = GetAttackerWeather(cv->holdEffects[cv->battlerAtk], cv->abilities[cv->battlerAtk], weather);
-        u32 healingWeather = attackerWeather & ~B_WEATHER_STRONG_WINDS;
+        u32 healingWeather = attackerWeather & ~(B_WEATHER_STRONG_WINDS | B_WEATHER_METEOR_SHOWER);
         bool32 isAffectedByMegaSol = cv->abilities[cv->battlerAtk] == ABILITY_MEGA_SOL && !(weather & B_WEATHER_SUN);
         bool32 megaSolActivates = FALSE;
         bool32 isUnaffectedByWeather = !(healingWeather & B_WEATHER_ANY) || cv->holdEffects[se->effectBattler] == HOLD_EFFECT_UTILITY_UMBRELLA;
@@ -1457,6 +1457,9 @@ static void HandleSetEffectWeather(struct BattleCalcValues *cv, struct SetEffect
         break;
     case MOVE_EFFECT_HAIL:
         weather = BATTLE_WEATHER_HAIL;
+        break;
+    case MOVE_EFFECT_METEOR_SHOWER:
+        weather = BATTLE_WEATHER_METEOR_SHOWER;
         break;
     case MOVE_EFFECT_SNOW:
         weather = BATTLE_WEATHER_SNOW;
@@ -4312,6 +4315,7 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_SANDSTORM] = HandleSetEffectWeather,
     [MOVE_EFFECT_HAIL] = HandleSetEffectWeather,
     [MOVE_EFFECT_SNOW] = HandleSetEffectWeather,
+    [MOVE_EFFECT_METEOR_SHOWER] = HandleSetEffectWeather,
     [MOVE_EFFECT_MISTY_TERRAIN] = HandleSetEffectTerrain,
     [MOVE_EFFECT_GRASSY_TERRAIN] = HandleSetEffectTerrain,
     [MOVE_EFFECT_ELECTRIC_TERRAIN] = HandleSetEffectTerrain,
@@ -4428,6 +4432,7 @@ static inline bool32 IgnoreTargetingForMoveEffect(enum MoveEffect moveEffect) //
     case MOVE_EFFECT_FLAME_BURST:
     case MOVE_EFFECT_STEALTH_ROCK:
     case MOVE_EFFECT_STEELSURGE:
+    case MOVE_EFFECT_METEOR_SHOWER:
     case MOVE_EFFECT_SUN:
     case MOVE_EFFECT_RAIN:
     case MOVE_EFFECT_SANDSTORM:
