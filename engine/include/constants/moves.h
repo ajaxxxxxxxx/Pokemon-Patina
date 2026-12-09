@@ -943,6 +943,7 @@ enum __attribute__((packed)) Move
     MOVE_CORROSIVE_TERRAIN,
     MOVE_ENCHANTED_TERRAIN,
     MOVE_FOCUSING_LENS,
+    MOVE_SPOOKY_TERRAIN,
 
     MOVES_COUNT,
 

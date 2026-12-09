@@ -3563,6 +3563,10 @@ u32 GetBattlerSecondaryDamage(enum BattlerId battlerId)
      + GetPoisonDamage(battlerId)
      + GetWeatherDamage(battlerId);
 
+    if (IsBattlerTerrainAffected(battlerId, gAiLogicData->abilities[battlerId], gAiLogicData->holdEffects[battlerId], B_TERRAIN_SPOOKY, gFieldTimers.terrain)
+     && IsAsleepOrComatose(battlerId, gAiLogicData->abilities[battlerId]))
+        secondaryDamage += max(1, GetNonDynamaxMaxHP(battlerId) / 8);
+
     return secondaryDamage;
 }
 

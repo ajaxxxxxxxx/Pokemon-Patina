@@ -3005,6 +3005,12 @@ BattleScript_MoveUsedIsInLoveCantAttack::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 
+BattleScript_SpookyTerrainDamage::
+	printstring STRINGID_SPOOKY_TERRAIN_DAMAGE
+	waitmessage B_WAIT_TIME_LONG
+	volatileanimation BS_ATTACKER, VOLATILE_NIGHTMARE
+	goto BattleScript_DoTurnDmg
+
 BattleScript_NightmareTurnDmg::
 	printstring STRINGID_PKMNLOCKEDINNIGHTMARE
 	waitmessage B_WAIT_TIME_LONG

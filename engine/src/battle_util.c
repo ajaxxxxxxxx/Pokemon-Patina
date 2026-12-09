@@ -396,6 +396,15 @@ const struct TerrainInfo gBattleTerrainInfo[B_TERRAIN_COUNT] = {
         .startMessage = B_MSG_TERRAIN_SET_ENCHANTED,
         .endMessage = B_MSG_TERRAIN_END_ENCHANTED,
     },
+    [B_TERRAIN_SPOOKY] = {
+        .type = TYPE_GHOST,
+        .secretPowerAnimation = gBattleAnimMove_Confusion,
+        .secretPowerEffect = SECRET_POWER_SPD_MINUS_1,
+        .naturePowerMove = MOVE_SHADOW_BALL,
+        .battleBackground = BG_PSYCHIC_TERRAIN,
+        .startMessage = B_MSG_TERRAIN_SET_SPOOKY,
+        .endMessage = B_MSG_TERRAIN_END_SPOOKY,
+    },
 };
 
 bool32 EndOrContinueWeather(void)
@@ -8367,6 +8376,10 @@ s32 CalculateMoveDamageVars(struct DamageContext *ctx)
 static inline void MulByTypeEffectiveness(struct DamageContext *ctx, uq4_12_t *modifier, enum Type defType)
 {
     uq4_12_t mod = GetTypeModifier(ctx->moveType, defType);
+
+    if (ctx->moveType == TYPE_GHOST && defType == TYPE_NORMAL
+     && IsBattlerTerrainAffected(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef], B_TERRAIN_SPOOKY, ctx->terrain))
+        mod = UQ_4_12(1.0);
 
     if (mod == UQ_4_12(0.0) && ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_RING_TARGET)
     {

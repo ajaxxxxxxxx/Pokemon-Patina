@@ -172,3 +172,6 @@ Use normal move-defined secondary-effect probability hooks for Ominous Wind and 
 
 ### Focusing Lens
 - Crystal status move, 10 PP, self-targeting. Default +1 Defense and Sp. Def; sun (ordinary or primal) +1 Sp. Atk and Speed; Meteor Shower +1 Sp. Def and cures the user's nonvolatile status, including Corroded. Modes replace each other; suppressed weather uses default. Cosmic Power animation reused. Learnset distribution deferred.
+
+### Spooky Terrain (implemented, testing pending)
+- Ghost status setter, 10 PP. Standard terrain duration and replacement. Grounded sleeping or Comatose Pokemon on either side lose 1/8 maximum HP per turn (minimum 1), independently of Bad Dreams, Nightmare and weather; Magic Guard prevents damage, Overcoat and Safety Goggles do not. Rest remains usable. Grounded Normal defensive type component is neutral against Ghost, including inverse battles; other type factors are preserved. No blanket Ghost damage boost or Fighting/Normal immunity bypass. Reuses Psychic Terrain visuals; Nature Power becomes Shadow Ball, Terrain Pulse becomes Ghost, Secret Power lowers Sp. Def. No dedicated seed or learnset distribution yet.

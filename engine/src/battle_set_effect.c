@@ -1520,6 +1520,9 @@ static void HandleSetEffectTerrain(struct BattleCalcValues *cv, struct SetEffect
     case MOVE_EFFECT_ENCHANTED_TERRAIN:
         terrain = B_TERRAIN_ENCHANTED;
         break;
+    case MOVE_EFFECT_SPOOKY_TERRAIN:
+        terrain = B_TERRAIN_SPOOKY;
+        break;
     default:
         break;
     }
@@ -4332,6 +4335,7 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_PSYCHIC_TERRAIN] = HandleSetEffectTerrain,
     [MOVE_EFFECT_CORROSIVE_TERRAIN] = HandleSetEffectTerrain,
     [MOVE_EFFECT_ENCHANTED_TERRAIN] = HandleSetEffectTerrain,
+    [MOVE_EFFECT_SPOOKY_TERRAIN] = HandleSetEffectTerrain,
     [MOVE_EFFECT_VOLCALITH] = HandleSetEffectGmaxNonTypeDamage,
     [MOVE_EFFECT_VINE_LASH] = HandleSetEffectGmaxNonTypeDamage,
     [MOVE_EFFECT_WILDFIRE] = HandleSetEffectGmaxNonTypeDamage,

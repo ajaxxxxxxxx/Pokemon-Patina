@@ -687,6 +687,21 @@ static bool32 HandleEndTurnNightmare(struct BattleCalcValues *cv, enum BattlerId
     return effect;
 }
 
+static bool32 HandleEndTurnSpookyTerrain(struct BattleCalcValues *cv, enum BattlerId battler)
+{
+    gBattleStruct->eventState.endTurnBattler++;
+    if (IsBattlerPresent(battler)
+     && IsBattlerTerrainAffected(battler, cv->abilities[battler], cv->holdEffects[battler], B_TERRAIN_SPOOKY, gFieldTimers.terrain)
+     && IsAsleepOrComatose(battler, cv->abilities[battler])
+     && !IsAbilityAndRecord(battler, cv->abilities[battler], ABILITY_MAGIC_GUARD))
+    {
+        SetPassiveDamageAmount(battler, max(1, GetNonDynamaxMaxHP(battler) / 8));
+        BattleScriptCall(BattleScript_SpookyTerrainDamage);
+        return TRUE;
+    }
+    return FALSE;
+}
+
 static bool32 HandleEndTurnCurse(struct BattleCalcValues *cv, enum BattlerId battler)
 {
     bool32 effect = FALSE;
@@ -1623,6 +1638,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(struct BattleCalcValues *cv, enu
     [ENDTURN_FROSTBITE] = HandleEndTurnFrostbite,
     [ENDTURN_CORRODED] = HandleEndTurnCorroded,
     [ENDTURN_NIGHTMARE] = HandleEndTurnNightmare,
+    [ENDTURN_SPOOKY_TERRAIN] = HandleEndTurnSpookyTerrain,
     [ENDTURN_CURSE] = HandleEndTurnCurse,
     [ENDTURN_WRAP] = HandleEndTurnWrap,
     [ENDTURN_SALT_CURE] = HandleEndTurnSaltCure,

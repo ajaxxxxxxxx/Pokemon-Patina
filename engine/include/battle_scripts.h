@@ -323,6 +323,7 @@ extern const u8 BattleScript_HadronEngineActivatesInTerrain[];
 extern const u8 BattleScript_PowderMoveNoEffect[];
 extern const u8 BattleScript_GrassyTerrainHeals[];
 extern const u8 BattleScript_CorrosiveTerrainHeals[];
+extern const u8 BattleScript_SpookyTerrainDamage[];
 extern const u8 BattleScript_SpikyShieldEffect[];
 extern const u8 BattleScript_KingsShieldEffect[];
 extern const u8 BattleScript_BanefulBunkerEffect[];

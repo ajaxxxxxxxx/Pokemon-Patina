@@ -25141,4 +25141,25 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_CosmicPower,
     },
 
+    [MOVE_SPOOKY_TERRAIN] =
+    {
+        .name = COMPOUND_STRING("Spooky Terrain"),
+        .description = COMPOUND_STRING(
+            "Hurts grounded sleepers.\n"
+            "Ghost hits grounded Normal."),
+        .effect = EFFECT_TERRAIN,
+        .type = TYPE_GHOST,
+        .pp = 10,
+        .target = TARGET_FIELD,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .argument = { .terrainType = B_TERRAIN_SPOOKY },
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .skyBattleBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_SPOOKY_TERRAIN }),
+        .contestEffect = CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .battleAnimScript = gBattleAnimMove_PsychicTerrain,
+    },
+
 };

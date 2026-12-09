@@ -676,6 +676,10 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
         COMPOUND_STRING("Corrosive Terrain"),
         COMPOUND_STRING("Grounded Acid Pokémon recover HP each turn. Grounded Pokémon cannot raise stats.")
     },
+    [INFO_SPOOKY_TERRAIN] = {
+        COMPOUND_STRING("Spooky Terrain"),
+        COMPOUND_STRING("Grounded sleeping Pokémon lose 1/8 HP each turn. Grounded Normal types lose Ghost immunity.")
+    },
     [INFO_ENCHANTED_TERRAIN] = {
         COMPOUND_STRING("Enchanted Terrain"),
         COMPOUND_STRING("Grounded users gain Magic and spell accuracy and doubled eligible secondary chances.")
@@ -2511,6 +2515,7 @@ static enum BattleInfoLabels GetStatusEffectFromTerrain(void)
     case B_TERRAIN_PSYCHIC:  return INFO_PSYCHIC_TERRAIN;
     case B_TERRAIN_CORROSIVE: return INFO_CORROSIVE_TERRAIN;
     case B_TERRAIN_ENCHANTED: return INFO_ENCHANTED_TERRAIN;
+    case B_TERRAIN_SPOOKY: return INFO_SPOOKY_TERRAIN;
     case B_TERRAIN_NONE:     return INFO_NONE;
     case B_TERRAIN_COUNT:    return INFO_NONE;
     }
