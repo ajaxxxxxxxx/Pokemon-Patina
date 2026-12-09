@@ -5381,6 +5381,13 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         }
         break;
     case EFFECT_DEFOG:
+        if (gFieldTimers.terrain != B_TERRAIN_NONE && GetConfig(B_DEFOG_EFFECT_CLEARING) >= GEN_8)
+        {
+            if (ShouldClearTerrain(battlerAtk, gFieldTimers.terrain) || ShouldSetTerrain(battlerDef, gFieldTimers.terrain))
+                ADJUST_SCORE(DECENT_EFFECT);
+            else if (ShouldSetTerrain(battlerAtk, gFieldTimers.terrain))
+                ADJUST_SCORE(BAD_EFFECT);
+        }
         if ((AreAnyHazardsOnSide(GetBattlerSide(battlerAtk)) && CountUsablePartyMons(battlerAtk) != 0)
             || (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_GOOD_FOG))
         {
@@ -5716,6 +5723,10 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     {
         enum BattleTerrain terrain = GetMoveTerrainType(move);
 
+        if (terrain != gFieldTimers.terrain && ShouldClearTerrain(battlerAtk, gFieldTimers.terrain) && !ShouldClearTerrain(battlerAtk, terrain))
+            ADJUST_SCORE(DECENT_EFFECT);
+        if (ShouldClearTerrain(battlerAtk, terrain))
+            ADJUST_SCORE(BAD_EFFECT);
         if (ShouldSetTerrain(battlerAtk, terrain))
         {
             ADJUST_SCORE(GOOD_EFFECT);
@@ -5735,6 +5746,8 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
                 ADJUST_SCORE(GOOD_EFFECT);
             if (ShouldSetTerrain(battlerDef, terrain))
                 ADJUST_SCORE(DECENT_EFFECT);
+            else if (ShouldSetTerrain(battlerAtk, terrain))
+                ADJUST_SCORE(BAD_EFFECT);
         }
         break;
     case EFFECT_ICE_SPINNER:
@@ -5744,6 +5757,8 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
                 ADJUST_SCORE(GOOD_EFFECT);
             if (ShouldSetTerrain(battlerDef, terrain))
                 ADJUST_SCORE(DECENT_EFFECT);
+            else if (ShouldSetTerrain(battlerAtk, terrain))
+                ADJUST_SCORE(BAD_EFFECT);
         }
         break;
         break;
