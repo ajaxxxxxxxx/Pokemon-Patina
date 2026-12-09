@@ -4015,7 +4015,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "become a copy of the foe."),
         .effect = EFFECT_TRANSFORM,
         .power = 0,
-        .type = TYPE_NORMAL,
+        .type = TYPE_MAGIC,
         .accuracy = 0,
         .pp = 10,
         .target = TARGET_SELECTED,
