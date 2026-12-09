@@ -6522,7 +6522,7 @@ s32 GetSelfStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 
         for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
         {
-            s32 stage = GetStatStage(stat, effect);
+            s32 stage = move == MOVE_FOCUSING_LENS ? GetFocusingLensStatStage(stat, AI_GetWeather()) : GetStatStage(stat, effect);
 
             if (stage == 0)
                 continue;
@@ -6531,6 +6531,9 @@ s32 GetSelfStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 stage = -1 * stage;
 
             stage = AI_GetAdjustedStatStage(battlerAtk, move, stage);
+
+            if (stage > 0 && IsBattlerTerrainAffected(battlerAtk, gAiLogicData->abilities[battlerAtk], gAiLogicData->holdEffects[battlerAtk], B_TERRAIN_CORROSIVE, gFieldTimers.terrain))
+                continue;
 
             if (stage > 0)
             {
@@ -6763,7 +6766,7 @@ bool32 AI_CanAnyStatChange(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
         {
             st.stat = stat;
-            st.stage = GetStatStage(stat, effect);
+            st.stage = move == MOVE_FOCUSING_LENS ? GetFocusingLensStatStage(stat, AI_GetWeather()) : GetStatStage(stat, effect);
 
             if (st.stage == 0)
                 continue;
@@ -6773,6 +6776,8 @@ bool32 AI_CanAnyStatChange(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 
             st.stage = AI_GetAdjustedStatStage(battlerDef, move, st.stage);
 
+            if (st.stage > 0 && IsBattlerTerrainAffected(battlerDef, cv.abilities[battlerDef], cv.holdEffects[battlerDef], B_TERRAIN_CORROSIVE, gFieldTimers.terrain))
+                continue;
             if (CanStatChange(&cv, &st))
                 return TRUE;
         }

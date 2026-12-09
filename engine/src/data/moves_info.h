@@ -25117,4 +25117,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_PsychicTerrain,
     },
 
+    [MOVE_FOCUSING_LENS] =
+    {
+        .name = COMPOUND_STRING("Focusing Lens"),
+        .description = COMPOUND_STRING(
+            "Raises stats; the effect\n"
+            "changes with the weather."),
+        .effect = EFFECT_TAKE_HEART,
+        .type = TYPE_CRYSTAL,
+        .pp = 10,
+        .target = TARGET_USER,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .snatchAffected = TRUE,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
+            .defense = 1,
+            .spDef = 1,
+        }),
+        .contestEffect = CONTEST_EFFECT_IMPROVE_CONDITION_PREVENT_NERVOUSNESS,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .battleAnimScript = gBattleAnimMove_CosmicPower,
+    },
+
 };

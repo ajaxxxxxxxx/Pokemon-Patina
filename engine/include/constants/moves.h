@@ -942,6 +942,7 @@ enum __attribute__((packed)) Move
     MOVE_METEOR_SHOWER,
     MOVE_CORROSIVE_TERRAIN,
     MOVE_ENCHANTED_TERRAIN,
+    MOVE_FOCUSING_LENS,
 
     MOVES_COUNT,
 

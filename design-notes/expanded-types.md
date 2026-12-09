@@ -169,3 +169,6 @@ Use normal move-defined secondary-effect probability hooks for Ominous Wind and 
 - Playtest the implemented v1.1 chart and review matchup balance.
 - Approve species reclassification and move retyping separately.
 - Resolve remaining Spell effects, Z-Move effects, and detailed tests before engine changes.
+
+### Focusing Lens
+- Crystal status move, 10 PP, self-targeting. Default +1 Defense and Sp. Def; sun (ordinary or primal) +1 Sp. Atk and Speed; Meteor Shower +1 Sp. Def and cures the user's nonvolatile status, including Corroded. Modes replace each other; suppressed weather uses default. Cosmic Power animation reused. Learnset distribution deferred.

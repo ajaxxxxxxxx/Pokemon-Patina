@@ -199,7 +199,9 @@ bool32 CanAnyStatChange(struct BattleCalcValues *cv, struct StatChange *st)
         for (enum Stat j = STAT_ATK; j < NUM_BATTLE_STATS; j++)
         {
             st->stat = sAccurateStatOrder[j];
-            st->stage = GetStatStage(st->stat, additionalEffect);
+            st->stage = cv->move == MOVE_FOCUSING_LENS
+                ? GetFocusingLensStatStage(st->stat, GetWeather())
+                : GetStatStage(st->stat, additionalEffect);
 
             if (st->stage == 0)
                 continue;
@@ -895,6 +897,15 @@ bool32 ShouldDefiantCompetitiveActivate(enum BattlerId battler, enum Ability abi
 
     // only activate Defiant/Competitive if Web was setup by foe
     return gSideTimers[side].stickyWebBattlerSide != side;
+}
+
+u32 GetFocusingLensStatStage(enum Stat stat, u32 weather)
+{
+    if (weather & B_WEATHER_SUN)
+        return stat == STAT_SPATK || stat == STAT_SPEED;
+    if (weather & B_WEATHER_METEOR_SHOWER)
+        return stat == STAT_SPDEF;
+    return stat == STAT_DEF || stat == STAT_SPDEF;
 }
 
 u32 GetStatStage(enum Stat stat, const struct AdditionalEffect *additionalEffect)

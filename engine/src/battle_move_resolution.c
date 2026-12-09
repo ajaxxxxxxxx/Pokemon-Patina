@@ -6557,6 +6557,17 @@ static enum MoveResult StatChangeBeforeChange(struct BattleCalcValues *cv)
         }
         break;
     case EFFECT_TAKE_HEART:
+        if (cv->move == MOVE_FOCUSING_LENS
+         && (!(GetWeather() & B_WEATHER_METEOR_SHOWER) || !gBattleMons[cv->battlerAtk].status1))
+        {
+            if (WillAnyStatChange())
+            {
+                BattleScriptCall(BattleScript_PlayMoveAnim);
+                return MOVE_RESULT_RUN_SCRIPT_INCREMENT;
+            }
+            gBattlescriptCurrInstr = BattleScript_ButItFailed;
+            return MOVE_RESULT_FAILURE;
+        }
         if (WillAnyStatChange() || gBattleMons[cv->battlerAtk].status1 != 0)
         {
             u32 status = gBattleMons[cv->battlerAtk].status1;
@@ -6575,7 +6586,11 @@ static enum MoveResult StatChangeBeforeChange(struct BattleCalcValues *cv)
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FREEZE;
             else if (status & STATUS1_FROSTBITE)
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FROSTBITE;
+            else if (status & STATUS1_CORRODED)
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_CORRODED;
 
+            if (cv->move == MOVE_FOCUSING_LENS)
+                gBattleStruct->moveResultFlags[cv->battlerAtk] = MOVE_RESULT_ATTEMPT_STAT_CHANGE;
             gBattleScripting.battler = cv->battlerAtk;
             gBattleMons[gBattlerAttacker].status1 = 0;
             BtlController_EmitSetMonData(cv->battlerAtk, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0, sizeof(gBattleMons[cv->battlerAtk].status1), &gBattleMons[cv->battlerAtk].status1);

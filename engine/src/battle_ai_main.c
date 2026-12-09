@@ -3143,6 +3143,13 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         break;
     }
     case EFFECT_TAKE_HEART:
+        if (move == MOVE_FOCUSING_LENS)
+        {
+            if (!AI_CanAnyStatChange(battlerAtk, battlerAtk, move)
+             && !((AI_GetWeather() & B_WEATHER_METEOR_SHOWER) && gBattleMons[battlerAtk].status1))
+                ADJUST_SCORE(-10);
+            break;
+        }
         if ((!(gBattleMons[battlerAtk].status1 & STATUS1_ANY)
          || PartnerMoveEffectIs(GetPartnerBattler(battlerAtk), EFFECT_JUNGLE_HEALING)
          || PartnerMoveEffectIs(GetPartnerBattler(battlerAtk), EFFECT_HEAL_BELL))
@@ -5570,6 +5577,13 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_TAKE_HEART:
+        if (move == MOVE_FOCUSING_LENS)
+        {
+            ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+            if ((AI_GetWeather() & B_WEATHER_METEOR_SHOWER) && gBattleMons[battlerAtk].status1 && ShouldCureStatus(battlerAtk, battlerAtk, aiData))
+                ADJUST_SCORE(DECENT_EFFECT);
+            break;
+        }
         if (gBattleMons[battlerAtk].status1 & STATUS1_ANY
          || BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPATK)
          || BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPDEF))
