@@ -24946,4 +24946,101 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         }),
         .battleAnimScript = gBattleAnimMove_Thunder,
     },
+
+    [MOVE_ECHO_STRIKE] =
+    {
+        .name = COMPOUND_STRING("Echo Strike"),
+        .description = COMPOUND_STRING(
+            "A reverberating strike that\n"
+            "hits the foe twice."),
+        .effect = EFFECT_HIT,
+        .power = 30,
+        .type = TYPE_SOUND,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .strikeCount = 2,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .battleAnimScript = gBattleAnimMove_DoubleKick,
+    },
+
+    [MOVE_EAR_SPLITTER] =
+    {
+        .name = COMPOUND_STRING("Ear Splitter"),
+        .description = COMPOUND_STRING(
+            "A piercing burst of sound\n"
+            "that may cause flinching."),
+        .effect = EFFECT_HIT,
+        .power = 60,
+        .type = TYPE_SOUND,
+        .accuracy = 100,
+        .pp = 25,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .soundMove = TRUE,
+        .ignoresSubstitute = B_UPDATED_MOVE_FLAGS >= GEN_6,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 30,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .battleAnimScript = gBattleAnimMove_HyperVoice,
+    },
+
+    [MOVE_RESONANT_PUNCH] =
+    {
+        .name = COMPOUND_STRING("Resonant Punch"),
+        .description = COMPOUND_STRING(
+            "A vibrating punch that\n"
+            "may confuse the foe."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_SOUND,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .punchingMove = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_CONFUSION,
+            .chance = 10,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .battleAnimScript = gBattleAnimMove_DizzyPunch,
+    },
+
+    [MOVE_POWER_CHORD] =
+    {
+        .name = COMPOUND_STRING("Power Chord"),
+        .description = COMPOUND_STRING(
+            "A devastating chord that\n"
+            "harshly lowers Sp. Atk."),
+        .effect = EFFECT_HIT,
+        .power = 130,
+        .type = TYPE_SOUND,
+        .accuracy = 90,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .soundMove = TRUE,
+        .ignoresSubstitute = B_UPDATED_MOVE_FLAGS >= GEN_6,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .spAtk = 2,
+            .self = TRUE,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .battleAnimScript = gBattleAnimMove_Boomburst,
+    },
 };

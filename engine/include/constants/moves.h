@@ -935,6 +935,10 @@ enum __attribute__((packed)) Move
     MOVE_LIGHT_LEVY,
     MOVE_CORRODE,
     MOVE_ACID_RAIN,
+    MOVE_ECHO_STRIKE,
+    MOVE_EAR_SPLITTER,
+    MOVE_RESONANT_PUNCH,
+    MOVE_POWER_CHORD,
 
     MOVES_COUNT,
 
