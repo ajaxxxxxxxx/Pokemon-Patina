@@ -3761,53 +3761,27 @@ bool32 ShouldBurn(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Abi
         return TRUE;
 }
 
+// Freeze and paralysis share strategic speed-control checks, but not immunities.
+static bool32 ShouldInflictSpeedControl(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityDef, bool32 canInflict)
+{
+    if (!canInflict)
+        return FALSE;
+    if (DoesBattlerBenefitFromAllVolatileStatus(battlerDef, abilityDef)
+     && (abilityDef != ABILITY_MAGIC_GUARD
+      || HasMoveWithEffect(battlerDef, EFFECT_FACADE)
+      || HasMoveWithEffect(battlerDef, EFFECT_PSYCHO_SHIFT)))
+        return battlerAtk == battlerDef;
+    return battlerAtk != battlerDef;
+}
+
 bool32 ShouldFreezeOrFrostbite(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityDef)
 {
-    if (!B_USE_FROSTBITE)
-    {
-        if (CanBeFrozen(battlerAtk, battlerDef, abilityDef))
-        {
-            if (battlerAtk == battlerDef) // Targeting self
-                return FALSE;
-            else
-                return TRUE;
-        }
-        return FALSE;
-    }
-    else
-    {
-        // Battler can be frostbitten and has move/ability that synergizes with being frostbitten
-        if (CanBeFrozen(battlerAtk, battlerDef, abilityDef)
-            && DoesBattlerBenefitFromAllVolatileStatus(battlerDef, abilityDef))
-        {
-            if (battlerAtk == battlerDef) // Targeting self
-                return TRUE;
-            else
-                return FALSE;
-        }
-
-        if (battlerAtk == battlerDef)
-            return FALSE;
-        else
-            return TRUE;
-    }
+    return ShouldInflictSpeedControl(battlerAtk, battlerDef, abilityDef, CanBeFrozen(battlerAtk, battlerDef, abilityDef));
 }
 
 bool32 ShouldParalyze(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityDef)
 {
-    // Battler can be paralyzed and has move/ability that synergizes with being paralyzed
-    if (CanBeParalyzed(battlerAtk, battlerDef, abilityDef) && (
-        DoesBattlerBenefitFromAllVolatileStatus(battlerDef, abilityDef)))
-    {
-        if (battlerAtk == battlerDef) // Targeting self
-            return TRUE;
-        else
-            return FALSE;
-    }
-    if (battlerAtk == battlerDef)
-        return FALSE;
-    else
-        return TRUE;
+    return ShouldInflictSpeedControl(battlerAtk, battlerDef, abilityDef, CanBeParalyzed(battlerAtk, battlerDef, abilityDef));
 }
 
 bool32 AI_CanPoison(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability defAbility, enum Move move, enum Move partnerMove)
@@ -4254,10 +4228,24 @@ static bool32 ShouldCureStatusInternal(enum BattlerId battlerAtk, enum BattlerId
         }
     }
 
-/*
-    if (status & STATUS1_PARALYSIS)
+    // Magic Guard prevents residual damage, not speed loss or skipped turns.
+    if (status & STATUS1_SPEED_CONTROL)
+    {
+        if (aiData->abilities[battlerDef] == ABILITY_MAGIC_GUARD)
+            isHarmless = HasMoveWithEffect(battlerDef, EFFECT_FACADE)
+                      || HasMoveWithEffect(battlerDef, EFFECT_PSYCHO_SHIFT);
+    }
+
+    // Frostbite still halves special damage through Magic Guard.
     if (status & STATUS1_FROSTBITE)
-*/
+    {
+        if (HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_SPECIAL))
+            isHarmless = FALSE;
+        else if (aiData->abilities[battlerDef] == ABILITY_MAGIC_GUARD)
+            isHarmless = TRUE;
+        else if (gBattleMons[battlerDef].hp <= max(1, gBattleMons[battlerDef].maxHP / ((GetConfig(B_BURN_DAMAGE) >= GEN_7 || GetConfig(B_BURN_DAMAGE) == GEN_1) ? 16 : 8)))
+            isHarmless = FALSE;
+    }
 
     if (isHarmless)
     {
@@ -5174,7 +5162,9 @@ void IncreaseConfusionScore(enum BattlerId battlerAtk, enum BattlerId battlerDef
 
 void IncreaseFrostbiteScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 *score)
 {
-    if ((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
+    if (((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
+     || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_FRZ
+     || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_STATUS)
         return;
 
     if (AI_CanGiveFrostbite(battlerAtk, battlerDef, gAiLogicData->abilities[battlerDef], GetPartnerBattler(battlerAtk), move, gAiLogicData->partnerMove))
@@ -5205,6 +5195,9 @@ void IncreaseFrostbiteScore(enum BattlerId battlerAtk, enum BattlerId battlerDef
             else
                 ADJUST_SCORE_PTR(WEAK_EFFECT);
         }
+
+        else if (gAiLogicData->abilities[battlerDef] != ABILITY_MAGIC_GUARD)
+            ADJUST_SCORE_PTR(WEAK_EFFECT); // Residual damage even against physical attackers.
 
         if (IsPowerBasedOnStatus(battlerAtk, EFFECT_DOUBLE_POWER_ON_ARG_STATUS, STATUS1_FROSTBITE)
           || IsPowerBasedOnStatus(GetPartnerBattler(battlerAtk), EFFECT_DOUBLE_POWER_ON_ARG_STATUS, STATUS1_FROSTBITE))

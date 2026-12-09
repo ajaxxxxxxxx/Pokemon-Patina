@@ -1462,6 +1462,7 @@ void GetShouldSwitchMoveData(struct SwitchAiContext *switchContext)
             || nonVolatileStatus == MOVE_EFFECT_TOXIC
             || nonVolatileStatus == MOVE_EFFECT_PARALYSIS
             || nonVolatileStatus == MOVE_EFFECT_FREEZE
+            || nonVolatileStatus == MOVE_EFFECT_FROSTBITE
             || nonVolatileStatus == MOVE_EFFECT_CORRODED
             || nonVolatileStatus == MOVE_EFFECT_BURN
             || aiMoveEffect == EFFECT_YAWN

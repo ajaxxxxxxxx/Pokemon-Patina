@@ -3212,8 +3212,14 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     case MOVE_EFFECT_PARALYSIS:
         if (!AI_CanParalyze(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
             ADJUST_SCORE(-10);
-        if (nonVolatileStatus == MOVE_EFFECT_PARALYSIS && !ShouldParalyze(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
+        if (!(nonVolatileStatus == MOVE_EFFECT_FREEZE
+            ? ShouldFreezeOrFrostbite(battlerAtk, battlerDef, abilityDef)
+            : ShouldParalyze(battlerAtk, battlerDef, abilityDef)))
             ADJUST_SCORE(-5);
+        break;
+    case MOVE_EFFECT_FROSTBITE:
+        if (!AI_CanGiveFrostbite(battlerAtk, battlerDef, abilityDef, GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
+            ADJUST_SCORE(-10);
         break;
     case MOVE_EFFECT_BURN:
         if (!AI_CanBurn(battlerAtk, battlerDef, aiData->abilities[battlerDef], GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
@@ -4714,6 +4720,9 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     case MOVE_EFFECT_FREEZE:
     case MOVE_EFFECT_PARALYSIS:
         IncreaseParalyzeScore(battlerAtk, battlerDef, move, &score);
+        break;
+    case MOVE_EFFECT_FROSTBITE:
+        IncreaseFrostbiteScore(battlerAtk, battlerDef, move, &score);
         break;
     case MOVE_EFFECT_BURN:
         IncreaseBurnScore(battlerAtk, battlerDef, move, &score);
