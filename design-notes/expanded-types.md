@@ -185,3 +185,10 @@ Use normal move-defined secondary-effect probability hooks for Ominous Wind and 
 ## Approved Generation II roster audit
 
 Feraligatr Water/Dark (Totodile and Croconaw remain Water; Mega remains Water/Dragon); Noctowl Magic/Flying (Hoothoot unchanged); Raikou Electric/Sound; Entei Fire/Ground; Suicune Water/Cosmic. Preserve existing species stats, abilities, egg groups and all other typings. Ledian retains Bug/Flying with comprehensive punches, priority and setup. Lugia gains Cosmic coverage; Ho-Oh gains Magic and Cosmic coverage. Sunflora remains Grass pending Sumflarea. Level-up and potential teachable additions are additive; no new Torch Song or Boomburst recipients.
+
+
+## Approved Generation V roster audit and Parasect revisit
+
+Elgyem and Beheeyem become Cosmic/Psychic; Woobat and Swoobat Psychic/Sound with Flying coverage retained; Cryogonal Ice/Crystal with Levitate unchanged. No other Gen V retypes. Preserve Escavalier coverage limits, Trubbish/Garbodor Poison, existing regional forms, stats, abilities and egg groups. Expand curated coverage including Zebstrika and Klinklang Sound moves; no new Torch Song or Boomburst recipients. Preserve mono-Ice identity; Crystal is reserved for compelling crystalline designs rather than generic ice bodies.
+
+Parasect replaces hidden Damp with Wonder Guard; Paras retains its existing abilities. Both gain Leech Seed, Spikes, Toxic Spikes and Sticky Web, not Stealth Rock. No stat changes or additional recovery expansion. Playtest Wonder Guard redirection and hazard stacking.
