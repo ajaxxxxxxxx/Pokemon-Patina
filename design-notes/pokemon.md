@@ -201,7 +201,9 @@ Paralysis immunity: Limber, Battery, Lightning Rod, Volt Absorb, Motor Drive, St
 
 ## Castform — Weather Goggles
 
-Approved design; battle implementation pending. Castform has 85 in each base stat (510 BST). Its normal Forecast provides weather forms and weather-dependent bonuses. The assembled Weather Goggles are a Castform-specific held item alternative that converts it into an anti-weather wall:
+Approved design; battle implementation pending.
+
+Approved wording for the deliberately understated quest-clue item description: "These goggles allow users to ignore inclement weather." Fit to the GBA item text layout at implementation without adding an explicit Castform puzzle solution. Castform has 85 in each base stat (510 BST). Its normal Forecast provides weather forms and weather-dependent bonuses. The assembled Weather Goggles are a Castform-specific held item alternative that converts it into an anti-weather wall:
 
 - Prevent normal Forecast transformations and associated weather-dependent bonuses; Castform remains or reverts to its Normal form.
 - While Forecast is active and the item is effective, substitute an Air Lock-equivalent field-wide suppression of weather effects. Weather itself is not erased; ordinary weather duration and replacement rules remain in effect, and suppression ends when the source leaves or is disabled.
