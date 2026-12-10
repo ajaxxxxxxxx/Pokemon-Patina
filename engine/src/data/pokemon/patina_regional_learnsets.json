@@ -26,8 +26,16 @@
         "MOVE_CAUSTIC_RUSH"
       ],
       [
+        20,
+        "MOVE_CAUSTIC_FANG"
+      ],
+      [
         32,
         "MOVE_CHEMICAL_BARRAGE"
+      ],
+      [
+        36,
+        "MOVE_CORROSIVE_CLAW"
       ],
       [
         41,
@@ -56,6 +64,10 @@
       [
         4,
         "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        12,
+        "MOVE_CAUSTIC_RUSH"
       ],
       [
         23,
@@ -100,6 +112,10 @@
         "MOVE_CAUSTIC_SPIT"
       ],
       [
+        12,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
         35,
         "MOVE_CAUSTIC_SPRAY"
       ],
@@ -138,6 +154,10 @@
       [
         12,
         "MOVE_CAUSTIC_RUSH"
+      ],
+      [
+        16,
+        "MOVE_ETCH"
       ],
       [
         24,
@@ -181,6 +201,10 @@
         "MOVE_CAUSTIC_RUSH"
       ],
       [
+        16,
+        "MOVE_ETCH"
+      ],
+      [
         26,
         "MOVE_CAUSTIC_COATING"
       ],
@@ -210,8 +234,16 @@
         "MOVE_CAUSTIC_SPIT"
       ],
       [
+        13,
+        "MOVE_EROSION"
+      ],
+      [
         17,
         "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        21,
+        "MOVE_INGRAIN"
       ],
       [
         25,
@@ -240,8 +272,16 @@
         "MOVE_CAUSTIC_SPIT"
       ],
       [
+        13,
+        "MOVE_EROSION"
+      ],
+      [
         17,
         "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        21,
+        "MOVE_INGRAIN"
       ],
       [
         29,
@@ -301,6 +341,14 @@
       [
         1,
         "MOVE_ACID_RAIN"
+      ],
+      [
+        1,
+        "MOVE_EROSION"
+      ],
+      [
+        1,
+        "MOVE_INGRAIN"
       ]
     ]
   },
@@ -317,6 +365,10 @@
       [
         4,
         "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        12,
+        "MOVE_CORROSIVE_SPIT"
       ],
       [
         16,
@@ -348,6 +400,10 @@
       [
         1,
         "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        12,
+        "MOVE_CORROSIVE_SPIT"
       ],
       [
         16,
@@ -399,6 +455,10 @@
         "MOVE_CAUSTIC_COATING"
       ],
       [
+        16,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
         20,
         "MOVE_CORROSIVE_PUNCH"
       ],
@@ -441,6 +501,10 @@
       [
         12,
         "MOVE_CAUSTIC_COATING"
+      ],
+      [
+        16,
+        "MOVE_CAUSTIC_RUSH"
       ],
       [
         20,
@@ -499,12 +563,20 @@
         "MOVE_CAUSTIC_SPIT"
       ],
       [
+        12,
+        "MOVE_ETCH"
+      ],
+      [
         16,
         "MOVE_CAUSTIC_RUSH"
       ],
       [
         24,
         "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        30,
+        "MOVE_CAUSTIC_COATING"
       ],
       [
         36,
@@ -559,6 +631,14 @@
       [
         1,
         "MOVE_RADICAL_BLAST"
+      ],
+      [
+        1,
+        "MOVE_ETCH"
+      ],
+      [
+        1,
+        "MOVE_CAUSTIC_COATING"
       ]
     ]
   },
@@ -808,6 +888,10 @@
         "MOVE_CORROSIVE_SPIT"
       ],
       [
+        9,
+        "MOVE_CONFUSION"
+      ],
+      [
         12,
         "MOVE_THUNDER_WAVE"
       ],
@@ -822,6 +906,10 @@
       [
         24,
         "MOVE_OMINOUS_WIND"
+      ],
+      [
+        28,
+        "MOVE_PSYCHIC_NOISE"
       ],
       [
         32,
@@ -922,6 +1010,10 @@
       [
         1,
         "MOVE_CORROSIVE_JET"
+      ],
+      [
+        1,
+        "MOVE_CONFUSION"
       ]
     ]
   },
@@ -957,8 +1049,16 @@
         "MOVE_CAUSTIC_COATING"
       ],
       [
+        20,
+        "MOVE_INFESTATION"
+      ],
+      [
         25,
         "MOVE_CHEMICAL_CONTAMINATION"
+      ],
+      [
+        30,
+        "MOVE_ENDURE"
       ],
       [
         35,
@@ -1024,6 +1124,10 @@
       [
         23,
         "MOVE_AGILITY"
+      ],
+      [
+        27,
+        "MOVE_HEADBUTT"
       ],
       [
         30,
@@ -1107,6 +1211,10 @@
       [
         23,
         "MOVE_AGILITY"
+      ],
+      [
+        27,
+        "MOVE_HEADBUTT"
       ],
       [
         30,
@@ -1334,8 +1442,16 @@
         "MOVE_CAUSTIC_SPIT"
       ],
       [
+        6,
+        "MOVE_ROCK_SMASH"
+      ],
+      [
         8,
         "MOVE_CAUSTIC_RUSH"
+      ],
+      [
+        12,
+        "MOVE_DOUBLE_KICK"
       ],
       [
         16,
@@ -1390,6 +1506,10 @@
         "MOVE_CAUSTIC_RUSH"
       ],
       [
+        12,
+        "MOVE_DOUBLE_KICK"
+      ],
+      [
         16,
         "MOVE_CAUSTIC_FANG"
       ],
@@ -1434,6 +1554,10 @@
       [
         5,
         "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        10,
+        "MOVE_EROSION"
       ],
       [
         15,
@@ -1513,6 +1637,10 @@
         "MOVE_ACID_SPRAY"
       ],
       [
+        16,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
         19,
         "MOVE_CAUSTIC_SPRAY"
       ],
@@ -1587,6 +1715,10 @@
       [
         15,
         "MOVE_ACID_SPRAY"
+      ],
+      [
+        16,
+        "MOVE_CAUSTIC_RUSH"
       ],
       [
         19,
@@ -1690,6 +1822,10 @@
         "MOVE_WEATHER_BALL"
       ],
       [
+        35,
+        "MOVE_GRAVITY"
+      ],
+      [
         40,
         "MOVE_ACIDIC_MIST"
       ],
@@ -1765,6 +1901,10 @@
         "MOVE_CORROSIVE_SPIT"
       ],
       [
+        12,
+        "MOVE_MUD_SHOT"
+      ],
+      [
         15,
         "MOVE_CAUSTIC_SPRAY"
       ],
@@ -1829,6 +1969,10 @@
       [
         7,
         "MOVE_CORROSIVE_SPIT"
+      ],
+      [
+        12,
+        "MOVE_MUD_SHOT"
       ],
       [
         15,
@@ -1909,6 +2053,10 @@
       [
         18,
         "MOVE_CAUSTIC_FANG"
+      ],
+      [
+        20,
+        "MOVE_RAZOR_LEAF"
       ],
       [
         24,
@@ -2117,12 +2265,20 @@
         "MOVE_CORROSIVE_SPIT"
       ],
       [
+        14,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
         18,
         "MOVE_CAUSTIC_SPRAY"
       ],
       [
         26,
         "MOVE_CORROSIVE_PUNCH"
+      ],
+      [
+        30,
+        "MOVE_CORROSIVE_CLAW"
       ],
       [
         34,
