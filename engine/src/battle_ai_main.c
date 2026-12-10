@@ -3307,6 +3307,8 @@ static bool32 ShouldTriggerPartnerAbility(enum BattlerId battlerAtk, enum Move m
 
     switch (ability)
     {
+    case ABILITY_FORECAST:
+        return (weather & (B_WEATHER_SUN | B_WEATHER_RAIN | B_WEATHER_SANDSTORM | B_WEATHER_ICY_ANY | B_WEATHER_ACID_RAIN | B_WEATHER_METEOR_SHOWER));
     case ABILITY_DRY_SKIN:
     case ABILITY_EARTH_EATER:
     case ABILITY_VOLT_ABSORB:

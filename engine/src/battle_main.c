@@ -4398,6 +4398,11 @@ u32 GetBattlerTotalSpeedStat(enum BattlerId battler, enum Ability ability, enum 
     else if (ability == ABILITY_SLUSH_RUSH  && weather & B_WEATHER_ICY_ANY)
         speed *= 2;
 
+    else if (ability == ABILITY_FORECAST
+          && ((holdEffect != HOLD_EFFECT_UTILITY_UMBRELLA && (weather & B_WEATHER_RAIN))
+           || (weather & (B_WEATHER_SANDSTORM | B_WEATHER_ICY_ANY))))
+        speed *= 2;
+
     // other abilities
     if (ability == ABILITY_QUICK_FEET && gBattleMons[battler].status1 & STATUS1_ANY)
         speed = (speed * 150) / 100;

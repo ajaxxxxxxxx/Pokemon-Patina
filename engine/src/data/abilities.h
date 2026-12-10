@@ -472,8 +472,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_FORECAST] =
     {
         .name = _("Forecast"),
-        .description = COMPOUND_STRING("Changes with the weather."),
-        .aiRating = 6,
+        .description = COMPOUND_STRING("Changes form and gains\nweather-based boosts."),
+        .aiRating = 8,
         .cantBeCopied = TRUE,
         .cantBeTraced = B_UPDATED_ABILITY_DATA >= GEN_4,
         .failsOnImposter = B_UPDATED_ABILITY_DATA >= GEN_5,
