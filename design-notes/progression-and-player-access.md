@@ -18,6 +18,10 @@ Hard cap = min(100, 20 + 10 * badge count). Stop experience at the exact thresho
 
 Use these bands to plan route encounters, trainer levels, gym teams and resource availability. Suggested common wild encounters per gym: 3–12, then 13–22, 23–32, 33–42, 43–52, 53–62, 63–72, 73–82; ordinary trainer ranges 5–13, then 15–23, 25–33, 35–43, 45–53, 55–63, 65–73, 75–83. These are guidelines, not mandatory restrictions.
 
+## Early weather gym access — Hemlock's research assignment
+
+The environmental-control gym is Gym 1 or Gym 2 (exact placement TBD). Professor Hemlock sends the player to investigate the district's persistent weather anomalies as a research assistant. Recovering and delivering all three corporate weather-control apparatus components is required to reopen the gym. Team Gild's subsequent theft of Castform does not revoke access. Rescue and the clue-driven environmental restoration are optional parallel objectives, never mandatory gates for League progression. See [Castform narrative arc](narrative-outline.md#early-environmental-plot--castform-and-the-weather-gym).
+
 ## Adaptive party-wide Exp. Share
 
 Award catch-up XP individually based on the recipient's level gap below the current badge cap, not simply relative to the defeated opponent. No held item required. Preserve ordinary participation/shared XP rules as the baseline, then multiply each eligible recipient's award by the following factor:

@@ -33,7 +33,29 @@ Team Gild openly intends to seize Castform and weaponize weather control to hold
 
 Suggested dramatic contrast (draft dialogue): "We're going to hold towns hostage with the weather. At least we're honest about it. They promised to fix this place, and look at it. Can't spare their Castform, can they? The Elite Four needs its gym, and the gym needs its customers."
 
-Catalyst Industries is the provisional corporate sponsor, consistent with its existing environmental-control gym assignment. The exact town, badge order, industrial damage, custody arrangements, encounter sequence, player choices and Castform's eventual fate remain TBD. The incident should occur early in the criminal plot and establish weather control as a commercially and politically valuable resource before the Vitriol climax. See [Catalyst gym](factions-groups-gyms.md#catalyst--environmental-control-draft).
+Catalyst Industries is the provisional corporate sponsor, consistent with its existing environmental-control gym assignment. The exact town, industrial damage, custody arrangements, encounter details and Castform's eventual fate remain TBD; the weather gym is Gym 1 or Gym 2, with the final choice open. The incident should occur early in the criminal plot and establish weather control as a commercially and politically valuable resource before the Vitriol climax. See [Catalyst gym](factions-groups-gyms.md#catalyst--environmental-control-draft).
+
+### Hemlock's field assignment and the three weather zones
+
+Early in the main quest, Professor Hemlock sends the player, acting as her research assistant, to investigate a nearby district suffering severe and inexplicable persistent weather. She casually notes that one of the first two gyms is in the district, so the player may as well challenge it during the assignment. The weather gym is initially closed because its corporate weather-control apparatus is broken. This assignment connects the research, League, corporate and criminal plots without making all of their resolutions mandatory.
+
+Three accessible areas are afflicted by persistent Acid Rain, hail/blizzard conditions, and sandstorm respectively. Each contains one missing component needed to repair the gym's weather-control apparatus, and a separate clue to the means of actually resolving the local weather anomalies with Castform. Team Gild is actively pursuing the same components. Recovering the three parts and returning them to the corporation is the mandatory gym-access objective; the company repairs its gym infrastructure but does not intend to use the repaired apparatus to remediate the affected areas.
+
+| Area | Mandatory objective | Optional restoration clue |
+|---|---|---|
+| Acid Rain zone | Recover one apparatus component before Team Gild | Discover one part of the Castform restoration method |
+| Hail / blizzard zone | Recover one apparatus component before Team Gild | Discover one part of the Castform restoration method |
+| Sandstorm zone | Recover one apparatus component before Team Gild | Discover one part of the Castform restoration method |
+
+The three clues must collectively explain what the player needs to do with Castform to end the persistent weather in the affected areas. Clues should be discoverable during the initial component hunt and remain accessible on revisits; simply returning the components is not equivalent to learning or carrying out the restoration method. Exact clue content, puzzle mechanics, component names, encounter order, map layouts and route-specific conditions TBD.
+
+### Reopening, theft and optional resolution
+
+Once all three components are delivered, the gym reopens. Team Gild successfully breaks into corporate custody and steals Castform despite the player's success recovering the components. This theft is a fixed story event, not a failure condition for the fetch quest. The player can proceed with the gym and the main League journey without pursuing Team Gild.
+
+The player may instead (or later, subject to final quest timing) investigate Team Gild, rescue Castform, and apply the method revealed by the three environmental clues to end the permanent local weather. Rescue and restoration are separate optional accomplishments: rescuing Castform alone does not automatically clear the weather, and reopening the gym does neither. The corporation's restored gym remains accessible after the theft and optional restoration; the exact technical explanation for its continued operation without Castform is TBD (e.g. stored calibration or independent operation after repair). Castform's custody, whether it joins the player, and the exact consequences for later plots/endings are TBD.
+
+Track component delivery/gym access, Castform theft, rescue, clue discovery and environmental restoration separately. Persistent weather is a map-level condition, not simply a normal five-turn battle weather effect. Successful restoration should visibly remove the permanent Acid Rain, hail/blizzard and sandstorm from the respective areas. Preserve later access to weather-dependent evolutions and other required environmental mechanics through alternate habitats or other established means. No rescue, restoration or sponsorship requirement may block ordinary League progression.
 
 ## Pre-Gym-6 road closure — fugitive former Gym Leader
 
