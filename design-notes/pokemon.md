@@ -197,3 +197,16 @@ Frozen shares Paralysis's 50% Speed penalty and 25% action-failure roll, never t
 
 ### Expanded status immunity
 Paralysis immunity: Limber, Battery, Lightning Rod, Volt Absorb, Motor Drive, Static, Galvanize. Frozen/Frostbite immunity: Magma Armor, Flame Body, Flash Fire, Heatproof, Thermal Exchange. Immunity abilities also cure the respective status when active. Thermal Exchange retains Burn immunity. Synchronize reflects Frozen, respecting recipient immunities. Additional Corroded immunities are pending design approval.
+
+
+## Castform — Weather Goggles
+
+Approved design; battle implementation pending. Castform has 85 in each base stat (510 BST). Its normal Forecast provides weather forms and weather-dependent bonuses. The assembled Weather Goggles are a Castform-specific held item alternative that converts it into an anti-weather wall:
+
+- Prevent normal Forecast transformations and associated weather-dependent bonuses; Castform remains or reverts to its Normal form.
+- While Forecast is active and the item is effective, substitute an Air Lock-equivalent field-wide suppression of weather effects. Weather itself is not erased; ordinary weather duration and replacement rules remain in effect, and suppression ends when the source leaves or is disabled.
+- Multiply the holder's Speed by 0.5 and Defense and Special Defense by 2.0, as direct stat modifiers, not stat stages. These are item-dependent effects, not contingent on active weather. Other species do not receive this Castform-specific effect (proposed implementation boundary).
+- The held-item slot is occupied, preventing simultaneous Leftovers, Heavy-Duty Boots or another held item. No additional recovery or immunity effect is established.
+- Proposed implementation: use existing ability and item suppression checks, avoid recursion in weather lookup, reconcile forms when the item is gained/lost or suppressed, and test switch-in/out, Knock Off, Trick, Magic Room, Embargo, Klutz, Gastro Acid, Neutralizing Gas and other Air Lock sources. Exact behavior under ability suppression versus item stat modifiers should follow the separation above; verify against engine conventions.
+
+Quest interaction: returning to the offending facility device with rescued Castform wearing the Weather Goggles allows it to permanently neutralize the device and clear the three persistent overworld weather anomalies. This scripted restoration is distinct from temporary battle suppression. See [narrative outline](narrative-outline.md#early-environmental-plot--castform-and-the-weather-gym).
