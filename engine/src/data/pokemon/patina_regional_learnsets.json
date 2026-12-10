@@ -144,7 +144,8 @@
       "MOVE_CAUSTIC_RUSH",
       "MOVE_CAUSTIC_COATING",
       "MOVE_CORROSIVE_CLAW",
-      "MOVE_CHEMICAL_CONTAMINATION"
+      "MOVE_CHEMICAL_CONTAMINATION",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
       [
@@ -158,6 +159,10 @@
       [
         16,
         "MOVE_ETCH"
+      ],
+      [
+        22,
+        "MOVE_TAR_PIT"
       ],
       [
         24,
@@ -185,7 +190,8 @@
       "MOVE_CAUSTIC_COATING",
       "MOVE_CORROSIVE_CLAW",
       "MOVE_CHEMICAL_BARRAGE",
-      "MOVE_CHEMICAL_CONTAMINATION"
+      "MOVE_CHEMICAL_CONTAMINATION",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
       [
@@ -203,6 +209,10 @@
       [
         16,
         "MOVE_ETCH"
+      ],
+      [
+        22,
+        "MOVE_TAR_PIT"
       ],
       [
         26,
@@ -439,7 +449,8 @@
       "MOVE_CHEMICAL_CONTAMINATION",
       "MOVE_THUNDER_FANG",
       "MOVE_FIRE_PUNCH",
-      "MOVE_SUCKER_PUNCH"
+      "MOVE_SUCKER_PUNCH",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
       [
@@ -461,6 +472,10 @@
       [
         20,
         "MOVE_CORROSIVE_PUNCH"
+      ],
+      [
+        22,
+        "MOVE_TAR_PIT"
       ],
       [
         32,
@@ -487,7 +502,8 @@
       "MOVE_ACID_RAIN",
       "MOVE_THUNDER_FANG",
       "MOVE_FIRE_PUNCH",
-      "MOVE_SUCKER_PUNCH"
+      "MOVE_SUCKER_PUNCH",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
       [
@@ -509,6 +525,10 @@
       [
         20,
         "MOVE_CORROSIVE_PUNCH"
+      ],
+      [
+        22,
+        "MOVE_TAR_PIT"
       ],
       [
         28,
@@ -555,7 +575,8 @@
     "add": [
       "MOVE_CHEMICAL_BARRAGE",
       "MOVE_CAUSTIC_COATING",
-      "MOVE_RADICAL_BLAST"
+      "MOVE_RADICAL_BLAST",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
       [
@@ -569,6 +590,10 @@
       [
         16,
         "MOVE_CAUSTIC_RUSH"
+      ],
+      [
+        22,
+        "MOVE_TAR_PIT"
       ],
       [
         24,
@@ -609,7 +634,8 @@
       "MOVE_CORROSIVE_JET",
       "MOVE_ACIDIC_MIST",
       "MOVE_CAUSTIC_COATING",
-      "MOVE_RADICAL_BLAST"
+      "MOVE_RADICAL_BLAST",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
       [
@@ -639,6 +665,10 @@
       [
         1,
         "MOVE_CAUSTIC_COATING"
+      ],
+      [
+        22,
+        "MOVE_TAR_PIT"
       ]
     ]
   },
@@ -1889,7 +1919,8 @@
       "MOVE_CHEMICAL_CONTAMINATION",
       "MOVE_ACID_RAIN",
       "MOVE_RAIN_DANCE",
-      "MOVE_SANDSTORM"
+      "MOVE_SANDSTORM",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
       [
@@ -1911,6 +1942,10 @@
       [
         22,
         "MOVE_CAUSTIC_COATING"
+      ],
+      [
+        22,
+        "MOVE_TAR_PIT"
       ],
       [
         28,
@@ -1959,7 +1994,8 @@
       "MOVE_RAIN_DANCE",
       "MOVE_SANDSTORM",
       "MOVE_OVERHEAT",
-      "MOVE_HEAT_WAVE"
+      "MOVE_HEAT_WAVE",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
       [
@@ -1981,6 +2017,10 @@
       [
         22,
         "MOVE_CAUSTIC_COATING"
+      ],
+      [
+        22,
+        "MOVE_TAR_PIT"
       ],
       [
         28,

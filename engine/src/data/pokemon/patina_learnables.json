@@ -5422,6 +5422,7 @@
     "MOVE_LUCKY_CHANT",
     "MOVE_MAGICAL_LEAF",
     "MOVE_MAGIC_COAT",
+    "MOVE_TWIN_BEAM",
     "MOVE_WISH"
   ],
   "RAPIDASH_GALAR": [
@@ -5437,13 +5438,24 @@
     "MOVE_MAGIC_POWDER",
     "MOVE_MYSTICAL_FIRE",
     "MOVE_PLAY_ROUGH",
+    "MOVE_TWIN_BEAM",
     "MOVE_WISH"
   ],
   "SANDSHREW_ALOLA": [
-    "MOVE_FOCUSING_LENS"
+    "MOVE_CRYSTAL_EDGE",
+    "MOVE_DIAMOND_EDGE",
+    "MOVE_FOCUSING_LENS",
+    "MOVE_GLEAM",
+    "MOVE_ROLLOUT",
+    "MOVE_TWIN_BEAM"
   ],
   "SANDSLASH_ALOLA": [
-    "MOVE_FOCUSING_LENS"
+    "MOVE_CRYSTAL_EDGE",
+    "MOVE_DIAMOND_EDGE",
+    "MOVE_FOCUSING_LENS",
+    "MOVE_GLEAM",
+    "MOVE_ROLLOUT",
+    "MOVE_TWIN_BEAM"
   ],
   "BUTTERFREE": [
     "MOVE_MAGICAL_LEAF",
@@ -5616,11 +5628,13 @@
     "MOVE_WATER_PULSE"
   ],
   "GRIMER": [
-    "MOVE_CAUSTIC_SPIT"
+    "MOVE_CAUSTIC_SPIT",
+    "MOVE_TAR_PIT"
   ],
   "MUK": [
     "MOVE_CAUSTIC_SPIT",
-    "MOVE_CORROSIVE_PUNCH"
+    "MOVE_CORROSIVE_PUNCH",
+    "MOVE_TAR_PIT"
   ],
   "ONIX": [
     "MOVE_BODY_PRESS",
@@ -5672,11 +5686,13 @@
     "MOVE_ECHOED_VOICE"
   ],
   "KOFFING": [
-    "MOVE_CAUSTIC_SPIT"
+    "MOVE_CAUSTIC_SPIT",
+    "MOVE_TAR_PIT"
   ],
   "WEEZING": [
     "MOVE_CAUSTIC_SPIT",
-    "MOVE_CAUSTIC_SPRAY"
+    "MOVE_CAUSTIC_SPRAY",
+    "MOVE_TAR_PIT"
   ],
   "TANGELA": [
     "MOVE_MAGICAL_LEAF"
@@ -5703,7 +5719,8 @@
     "MOVE_PSYCHIC_NOISE"
   ],
   "MR_MIME": [
-    "MOVE_PSYCHIC_NOISE"
+    "MOVE_PSYCHIC_NOISE",
+    "MOVE_TWIN_BEAM"
   ],
   "JYNX": [
     "MOVE_ECHOED_VOICE",
@@ -5756,5 +5773,79 @@
   ],
   "MOLTRES": [
     "MOVE_MYSTICAL_FIRE"
+  ],
+  "CARBINK": [
+    "MOVE_CRYSTAL_EDGE",
+    "MOVE_DIAMOND_EDGE",
+    "MOVE_GLEAM",
+    "MOVE_ROLLOUT",
+    "MOVE_TWIN_BEAM"
+  ],
+  "DIANCIE": [
+    "MOVE_CRYSTAL_EDGE",
+    "MOVE_DIAMOND_EDGE",
+    "MOVE_GLEAM",
+    "MOVE_ROLLOUT",
+    "MOVE_TWIN_BEAM"
+  ],
+  "VULPIX": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "NINETALES": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "MIME_JR": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "MR_MIME_GALAR": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "MR_RIME": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "NATU": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "XATU": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "MISDREAVUS": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "MISMAGIUS": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "BANETTE": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "SIGILYPH": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "COFAGRIGUS": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "ZORUA": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "ZOROARK": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "BRAIXEN": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "DELPHOX": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "HOOPA_CONFINED": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "HATENNA": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "HATTREM": [
+    "MOVE_TWIN_BEAM"
+  ],
+  "HATTERENE": [
+    "MOVE_TWIN_BEAM"
   ]
 }
