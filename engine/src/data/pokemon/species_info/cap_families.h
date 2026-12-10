@@ -65,7 +65,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ASTONISH, 1 }, { MOVE_COIL, 1 }, { MOVE_ENDURE, 1 }, { MOVE_PROTECT, 1 }, { MOVE_WITHDRAW, 1 }, { MOVE_ROCK_THROW, 4 }, { MOVE_CONFUSE_RAY, 8 }, { MOVE_ROCK_BLAST, 12 }, { MOVE_CONFUSION, 16 }, { MOVE_TORMENT, 20 }, { MOVE_SMACK_DOWN, 24 }, { MOVE_FAKE_TEARS, 28 }, { MOVE_PSYBEAM, 32 }, { MOVE_TOXIC_SPIKES, 36 }, { MOVE_ACID_ARMOR, 40 }, { MOVE_SLUDGE, 44 }, { MOVE_HEX, 48 }, { MOVE_ROCK_SLIDE, 52 }, { MOVE_TOXIC, 56 }, { MOVE_GUNK_SHOT, 64 }, { MOVE_EXPLOSION, 68 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ASTONISH, 1 }, { MOVE_COIL, 1 }, { MOVE_ENDURE, 1 }, { MOVE_PROTECT, 1 }, { MOVE_WITHDRAW, 1 }, { MOVE_POISON_STING, 1 }, { MOVE_ROCK_THROW, 4 }, { MOVE_CONFUSE_RAY, 8 }, { MOVE_ROCK_BLAST, 12 }, { MOVE_CONFUSION, 16 }, { MOVE_SLUDGE, 18 }, { MOVE_TORMENT, 20 }, { MOVE_SMACK_DOWN, 24 }, { MOVE_ROCK_TOMB, 26 }, { MOVE_FAKE_TEARS, 28 }, { MOVE_PSYBEAM, 32 }, { MOVE_TOXIC_SPIKES, 36 }, { MOVE_POISON_JAB, 38 }, { MOVE_ACID_ARMOR, 40 }, { MOVE_HEX, 48 }, { MOVE_ROCK_SLIDE, 52 }, { MOVE_TOXIC, 56 }, { MOVE_GUNK_SHOT, 64 }, { MOVE_EXPLOSION, 68 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sCrucibelleTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_BLOCK, MOVE_COIL, MOVE_DEFENSE_CURL, MOVE_KNOCK_OFF, MOVE_ROCK_POLISH, MOVE_ROLLOUT, MOVE_WOOD_HAMMER, MOVE_UNAVAILABLE },
         .formSpeciesIdTable = sCapCrucibelleForms,
@@ -140,7 +140,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_POUND, 1 }, { MOVE_TAIL_WHIP, 1 }, { MOVE_EMBER, 4 }, { MOVE_DRAGON_BREATH, 8 }, { MOVE_ENCORE, 12 }, { MOVE_FLAME_WHEEL, 16 }, { MOVE_CHARM, 20 }, { MOVE_DRAGON_TAIL, 24 }, { MOVE_COSMIC_POWER, 28 }, { MOVE_SAFEGUARD, 32 }, { MOVE_FIRE_LASH, 36 }, { MOVE_DRAGON_PULSE, 40 }, { MOVE_HEALING_WISH, 44 }, { MOVE_DRAGON_RUSH, 48 }, { MOVE_FLARE_BLITZ, 52 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_POUND, 1 }, { MOVE_TAIL_WHIP, 1 }, { MOVE_EMBER, 4 }, { MOVE_DRAGON_BREATH, 8 }, { MOVE_SWIFT, 10 }, { MOVE_ENCORE, 12 }, { MOVE_FLAME_WHEEL, 16 }, { MOVE_FIRE_SPIN, 18 }, { MOVE_CHARM, 20 }, { MOVE_DRAGON_TAIL, 24 }, { MOVE_FLAME_CHARGE, 26 }, { MOVE_COSMIC_POWER, 28 }, { MOVE_HELPING_HAND, 30 }, { MOVE_SAFEGUARD, 32 }, { MOVE_FIRE_LASH, 36 }, { MOVE_DRAGON_PULSE, 40 }, { MOVE_HEALING_WISH, 44 }, { MOVE_DRAGON_RUSH, 48 }, { MOVE_FLARE_BLITZ, 52 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sSolotlTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_DEFOG, MOVE_LIFE_DEW, MOVE_TWISTER, MOVE_YAWN, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 35, SPECIES_ASTROLOTL}),
@@ -215,7 +215,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_MYSTICAL_FIRE, 0 }, { MOVE_BATON_PASS, 1 }, { MOVE_DRAGON_BREATH, 1 }, { MOVE_EMBER, 1 }, { MOVE_POUND, 1 }, { MOVE_TAIL_WHIP, 1 }, { MOVE_ENCORE, 12 }, { MOVE_FLAME_WHEEL, 16 }, { MOVE_CHARM, 20 }, { MOVE_DRAGON_TAIL, 24 }, { MOVE_COSMIC_POWER, 28 }, { MOVE_SAFEGUARD, 32 }, { MOVE_FIRE_LASH, 38 }, { MOVE_DRAGON_PULSE, 44 }, { MOVE_HEALING_WISH, 50 }, { MOVE_DRAGON_RUSH, 56 }, { MOVE_FLARE_BLITZ, 62 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_MYSTICAL_FIRE, 0 }, { MOVE_BATON_PASS, 1 }, { MOVE_DRAGON_BREATH, 1 }, { MOVE_EMBER, 1 }, { MOVE_POUND, 1 }, { MOVE_TAIL_WHIP, 1 }, { MOVE_SWIFT, 10 }, { MOVE_ENCORE, 12 }, { MOVE_FLAME_WHEEL, 16 }, { MOVE_FIRE_SPIN, 18 }, { MOVE_CHARM, 20 }, { MOVE_DRAGON_TAIL, 24 }, { MOVE_FLAME_CHARGE, 26 }, { MOVE_COSMIC_POWER, 28 }, { MOVE_HELPING_HAND, 30 }, { MOVE_SAFEGUARD, 32 }, { MOVE_FIRE_LASH, 38 }, { MOVE_DRAGON_PULSE, 44 }, { MOVE_HEALING_WISH, 50 }, { MOVE_DRAGON_RUSH, 56 }, { MOVE_FLARE_BLITZ, 62 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sAstrolotlTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
     },
@@ -288,7 +288,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_STRING_SHOT, 1 }, { MOVE_TACKLE, 1 }, { MOVE_SUNNY_DAY, 3 }, { MOVE_STRUGGLE_BUG, 6 }, { MOVE_DOUBLE_TEAM, 9 }, { MOVE_IMPRISON, 12 }, { MOVE_BUG_BITE, 15 }, { MOVE_HEAL_PULSE, 18 }, { MOVE_ANCIENT_POWER, 21 }, { MOVE_WILL_O_WISP, 24 }, { MOVE_ZEN_HEADBUTT, 27 }, { MOVE_WISH, 31 }, { MOVE_PSYCHIC, 33 }, { MOVE_FINAL_GAMBIT, 36 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_STRING_SHOT, 1 }, { MOVE_TACKLE, 1 }, { MOVE_SUNNY_DAY, 3 }, { MOVE_CONFUSION, 4 }, { MOVE_STRUGGLE_BUG, 6 }, { MOVE_DOUBLE_TEAM, 9 }, { MOVE_IMPRISON, 12 }, { MOVE_BUG_BITE, 15 }, { MOVE_HEAL_PULSE, 18 }, { MOVE_PSYBEAM, 19 }, { MOVE_ANCIENT_POWER, 21 }, { MOVE_WILL_O_WISP, 24 }, { MOVE_POUNCE, 25 }, { MOVE_ZEN_HEADBUTT, 27 }, { MOVE_WISH, 31 }, { MOVE_PSYCHIC, 33 }, { MOVE_FINAL_GAMBIT, 36 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sCupraTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_BUG_BUZZ, MOVE_CLOSE_COMBAT, MOVE_COUNTER, MOVE_DISABLE, MOVE_FEINT, MOVE_HYDRO_PUMP, MOVE_MEGAHORN, MOVE_PSYCH_UP, MOVE_SAFEGUARD, MOVE_TAIL_GLOW, MOVE_WING_ATTACK, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_ARGALIS}),
@@ -362,7 +362,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_STRING_SHOT, 1 }, { MOVE_STRUGGLE_BUG, 1 }, { MOVE_SUNNY_DAY, 1 }, { MOVE_TACKLE, 1 }, { MOVE_DOUBLE_TEAM, 9 }, { MOVE_IMPRISON, 12 }, { MOVE_BUG_BITE, 15 }, { MOVE_HEAL_PULSE, 18 }, { MOVE_ANCIENT_POWER, 21 }, { MOVE_WILL_O_WISP, 24 }, { MOVE_ZEN_HEADBUTT, 27 }, { MOVE_WISH, 33 }, { MOVE_LIGHT_SCREEN, 37 }, { MOVE_REFLECT, 37 }, { MOVE_NASTY_PLOT, 42 }, { MOVE_PSYCHIC, 47 }, { MOVE_FINAL_GAMBIT, 52 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_STRING_SHOT, 1 }, { MOVE_STRUGGLE_BUG, 1 }, { MOVE_SUNNY_DAY, 1 }, { MOVE_TACKLE, 1 }, { MOVE_CONFUSION, 4 }, { MOVE_DOUBLE_TEAM, 9 }, { MOVE_IMPRISON, 12 }, { MOVE_BUG_BITE, 15 }, { MOVE_HEAL_PULSE, 18 }, { MOVE_PSYBEAM, 19 }, { MOVE_ANCIENT_POWER, 21 }, { MOVE_WILL_O_WISP, 24 }, { MOVE_POUNCE, 25 }, { MOVE_ZEN_HEADBUTT, 27 }, { MOVE_WISH, 33 }, { MOVE_LIGHT_SCREEN, 37 }, { MOVE_REFLECT, 37 }, { MOVE_NASTY_PLOT, 42 }, { MOVE_PSYCHIC, 47 }, { MOVE_FINAL_GAMBIT, 52 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sArgalisTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 50, SPECIES_AURUMOTH}),
@@ -436,7 +436,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_PSYCHIC_TERRAIN, 0 }, { MOVE_DRAGON_DANCE, 1 }, { MOVE_STRING_SHOT, 1 }, { MOVE_STRUGGLE_BUG, 1 }, { MOVE_SUNNY_DAY, 1 }, { MOVE_TACKLE, 1 }, { MOVE_DOUBLE_TEAM, 9 }, { MOVE_IMPRISON, 12 }, { MOVE_BUG_BITE, 15 }, { MOVE_HEAL_PULSE, 18 }, { MOVE_ANCIENT_POWER, 21 }, { MOVE_WILL_O_WISP, 24 }, { MOVE_ZEN_HEADBUTT, 27 }, { MOVE_WISH, 33 }, { MOVE_LIGHT_SCREEN, 37 }, { MOVE_REFLECT, 37 }, { MOVE_NASTY_PLOT, 42 }, { MOVE_PSYCHIC, 47 }, { MOVE_HEALING_WISH, 54 }, { MOVE_FINAL_GAMBIT, 61 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_PSYCHIC_TERRAIN, 0 }, { MOVE_DRAGON_DANCE, 1 }, { MOVE_STRING_SHOT, 1 }, { MOVE_STRUGGLE_BUG, 1 }, { MOVE_SUNNY_DAY, 1 }, { MOVE_TACKLE, 1 }, { MOVE_CONFUSION, 4 }, { MOVE_DOUBLE_TEAM, 9 }, { MOVE_IMPRISON, 12 }, { MOVE_BUG_BITE, 15 }, { MOVE_HEAL_PULSE, 18 }, { MOVE_PSYBEAM, 19 }, { MOVE_ANCIENT_POWER, 21 }, { MOVE_WILL_O_WISP, 24 }, { MOVE_POUNCE, 25 }, { MOVE_ZEN_HEADBUTT, 27 }, { MOVE_WISH, 33 }, { MOVE_LIGHT_SCREEN, 37 }, { MOVE_REFLECT, 37 }, { MOVE_NASTY_PLOT, 42 }, { MOVE_PSYCHIC, 47 }, { MOVE_HEALING_WISH, 54 }, { MOVE_FINAL_GAMBIT, 61 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sAurumothTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
     },
@@ -509,7 +509,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_POISON_GAS, 1 }, { MOVE_TACKLE, 1 }, { MOVE_SMOG, 4 }, { MOVE_BITE, 8 }, { MOVE_DRAGON_BREATH, 12 }, { MOVE_TAUNT, 16 }, { MOVE_SLUDGE, 20 }, { MOVE_PROTECT, 24 }, { MOVE_ROAR, 28 }, { MOVE_CRUNCH, 32 }, { MOVE_DRAGON_PULSE, 36 }, { MOVE_SLUDGE_BOMB, 40 }, { MOVE_IRON_DEFENSE, 44 }, { MOVE_CLANGING_SCALES, 48 }, { MOVE_GUNK_SHOT, 52 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_POISON_GAS, 1 }, { MOVE_TACKLE, 1 }, { MOVE_HARDEN, 1 }, { MOVE_SMOG, 4 }, { MOVE_POISON_STING, 6 }, { MOVE_BITE, 8 }, { MOVE_DRAGON_BREATH, 12 }, { MOVE_TAUNT, 16 }, { MOVE_SLUDGE, 20 }, { MOVE_POISON_TAIL, 22 }, { MOVE_PROTECT, 24 }, { MOVE_ROAR, 28 }, { MOVE_CRUNCH, 32 }, { MOVE_BODY_SLAM, 34 }, { MOVE_DRAGON_PULSE, 36 }, { MOVE_SLUDGE_BOMB, 40 }, { MOVE_IRON_DEFENSE, 44 }, { MOVE_CLANGING_SCALES, 48 }, { MOVE_GUNK_SHOT, 52 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sChuggonTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_DESTINY_BOND, MOVE_DRAGON_RUSH, MOVE_ENTRAINMENT, MOVE_HEAL_BELL, MOVE_LAST_RESORT, MOVE_NOBLE_ROAR, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_DRAGGALONG}),
@@ -583,7 +583,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_BITE, 1 }, { MOVE_POISON_GAS, 1 }, { MOVE_SMOG, 1 }, { MOVE_TACKLE, 1 }, { MOVE_DRAGON_BREATH, 12 }, { MOVE_TAUNT, 16 }, { MOVE_SLUDGE, 20 }, { MOVE_PROTECT, 24 }, { MOVE_ROAR, 28 }, { MOVE_CRUNCH, 32 }, { MOVE_DRAGON_PULSE, 36 }, { MOVE_SLUDGE_BOMB, 41 }, { MOVE_IRON_DEFENSE, 46 }, { MOVE_CLANGING_SCALES, 51 }, { MOVE_GUNK_SHOT, 56 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_BITE, 1 }, { MOVE_POISON_GAS, 1 }, { MOVE_SMOG, 1 }, { MOVE_TACKLE, 1 }, { MOVE_HARDEN, 1 }, { MOVE_POISON_STING, 6 }, { MOVE_DRAGON_BREATH, 12 }, { MOVE_TAUNT, 16 }, { MOVE_SLUDGE, 20 }, { MOVE_POISON_TAIL, 22 }, { MOVE_PROTECT, 24 }, { MOVE_ROAR, 28 }, { MOVE_CRUNCH, 32 }, { MOVE_BODY_SLAM, 34 }, { MOVE_DRAGON_PULSE, 36 }, { MOVE_SLUDGE_BOMB, 41 }, { MOVE_IRON_DEFENSE, 46 }, { MOVE_CLANGING_SCALES, 51 }, { MOVE_GUNK_SHOT, 56 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sDraggalongTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_DESTINY_BOND, MOVE_DRAGON_RUSH, MOVE_ENTRAINMENT, MOVE_HEAL_BELL, MOVE_LAST_RESORT, MOVE_NOBLE_ROAR, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 46, SPECIES_CHUGGALONG}),
@@ -657,7 +657,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CHARGE, 1 }, { MOVE_WATER_GUN, 1 }, { MOVE_THUNDER_SHOCK, 5 }, { MOVE_CONFUSE_RAY, 10 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CHARGE, 1 }, { MOVE_WATER_GUN, 1 }, { MOVE_THUNDER_SHOCK, 5 }, { MOVE_SWIFT, 8 }, { MOVE_CONFUSE_RAY, 10 }, { MOVE_SPARK, 12 }, { MOVE_BUBBLE_BEAM, 15 }, { MOVE_WATER_PULSE, 19 }, { MOVE_SHOCK_WAVE, 23 }, { MOVE_THUNDER_WAVE, 27 }, { MOVE_ENDURE, 31 }, { MOVE_ELECTROWEB, 35 }, { MOVE_RAIN_DANCE, 39 }, { MOVE_PROTECT, 43 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sProtowattTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_COUNTER, MOVE_ENTRAINMENT, MOVE_FOLLOW_ME, MOVE_METRONOME, MOVE_ME_FIRST, MOVE_MIND_READER, MOVE_MIRROR_COAT, MOVE_SHEER_COLD, MOVE_SPEED_SWAP, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 15, SPECIES_KRILOWATT}),
@@ -731,7 +731,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_BUBBLE_BEAM, 0 }, { MOVE_CHARGE, 1 }, { MOVE_CONFUSE_RAY, 1 }, { MOVE_ICE_SHARD, 1 }, { MOVE_MAGNETIC_FLUX, 1 }, { MOVE_THUNDER_SHOCK, 1 }, { MOVE_WATER_GUN, 1 }, { MOVE_IMPRISON, 20 }, { MOVE_COPYCAT, 25 }, { MOVE_DISCHARGE, 30 }, { MOVE_WHIRLPOOL, 35 }, { MOVE_MUDDY_WATER, 40 }, { MOVE_WILD_CHARGE, 45 }, { MOVE_AQUA_TAIL, 50 }, { MOVE_THUNDER, 55 }, { MOVE_GUILLOTINE, 60 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_BUBBLE_BEAM, 0 }, { MOVE_CHARGE, 1 }, { MOVE_CONFUSE_RAY, 1 }, { MOVE_ICE_SHARD, 1 }, { MOVE_MAGNETIC_FLUX, 1 }, { MOVE_THUNDER_SHOCK, 1 }, { MOVE_WATER_GUN, 1 }, { MOVE_SWIFT, 8 }, { MOVE_SPARK, 12 }, { MOVE_WATER_PULSE, 17 }, { MOVE_IMPRISON, 20 }, { MOVE_SHOCK_WAVE, 22 }, { MOVE_COPYCAT, 25 }, { MOVE_THUNDER_WAVE, 27 }, { MOVE_DISCHARGE, 30 }, { MOVE_ELECTROWEB, 32 }, { MOVE_WHIRLPOOL, 35 }, { MOVE_MUDDY_WATER, 40 }, { MOVE_WILD_CHARGE, 45 }, { MOVE_AQUA_TAIL, 50 }, { MOVE_THUNDER, 55 }, { MOVE_GUILLOTINE, 60 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sKrilowattTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
     },
@@ -802,7 +802,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ASTONISH, 1 }, { MOVE_COIL, 1 }, { MOVE_ENDURE, 1 }, { MOVE_PROTECT, 1 }, { MOVE_WITHDRAW, 1 }, { MOVE_ROCK_THROW, 4 }, { MOVE_CONFUSE_RAY, 8 }, { MOVE_ROCK_BLAST, 12 }, { MOVE_CONFUSION, 16 }, { MOVE_TORMENT, 20 }, { MOVE_SMACK_DOWN, 24 }, { MOVE_FAKE_TEARS, 28 }, { MOVE_PSYBEAM, 32 }, { MOVE_TOXIC_SPIKES, 36 }, { MOVE_ACID_ARMOR, 40 }, { MOVE_SLUDGE, 44 }, { MOVE_HEX, 48 }, { MOVE_ROCK_SLIDE, 52 }, { MOVE_TOXIC, 56 }, { MOVE_GUNK_SHOT, 64 }, { MOVE_EXPLOSION, 68 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ASTONISH, 1 }, { MOVE_COIL, 1 }, { MOVE_ENDURE, 1 }, { MOVE_PROTECT, 1 }, { MOVE_WITHDRAW, 1 }, { MOVE_POISON_STING, 1 }, { MOVE_ROCK_THROW, 4 }, { MOVE_CONFUSE_RAY, 8 }, { MOVE_ROCK_BLAST, 12 }, { MOVE_CONFUSION, 16 }, { MOVE_SLUDGE, 18 }, { MOVE_TORMENT, 20 }, { MOVE_SMACK_DOWN, 24 }, { MOVE_ROCK_TOMB, 26 }, { MOVE_FAKE_TEARS, 28 }, { MOVE_PSYBEAM, 32 }, { MOVE_TOXIC_SPIKES, 36 }, { MOVE_POISON_JAB, 38 }, { MOVE_ACID_ARMOR, 40 }, { MOVE_HEX, 48 }, { MOVE_ROCK_SLIDE, 52 }, { MOVE_TOXIC, 56 }, { MOVE_GUNK_SHOT, 64 }, { MOVE_EXPLOSION, 68 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sCrucibelleMegaTeachableLearnset,
         .formSpeciesIdTable = sCapCrucibelleForms,
         .formChangeTable = sCapCrucibelleChange,
@@ -879,7 +879,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_BITE, 1 }, { MOVE_DRAGON_DANCE, 1 }, { MOVE_DRAGON_TAIL, 1 }, { MOVE_POISON_GAS, 1 }, { MOVE_SMOG, 1 }, { MOVE_TACKLE, 1 }, { MOVE_DRAGON_BREATH, 12 }, { MOVE_TAUNT, 16 }, { MOVE_SLUDGE, 20 }, { MOVE_PROTECT, 24 }, { MOVE_ROAR, 28 }, { MOVE_CRUNCH, 32 }, { MOVE_DRAGON_PULSE, 36 }, { MOVE_SLUDGE_BOMB, 41 }, { MOVE_IRON_DEFENSE, 46 }, { MOVE_CLANGING_SCALES, 52 }, { MOVE_GUNK_SHOT, 58 }, { MOVE_CLANGOROUS_SOUL, 64 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_BITE, 1 }, { MOVE_DRAGON_DANCE, 1 }, { MOVE_DRAGON_TAIL, 1 }, { MOVE_POISON_GAS, 1 }, { MOVE_SMOG, 1 }, { MOVE_TACKLE, 1 }, { MOVE_HARDEN, 1 }, { MOVE_POISON_STING, 6 }, { MOVE_DRAGON_BREATH, 12 }, { MOVE_TAUNT, 16 }, { MOVE_SLUDGE, 20 }, { MOVE_POISON_TAIL, 22 }, { MOVE_PROTECT, 24 }, { MOVE_ROAR, 28 }, { MOVE_CRUNCH, 32 }, { MOVE_BODY_SLAM, 34 }, { MOVE_DRAGON_PULSE, 36 }, { MOVE_SLUDGE_BOMB, 41 }, { MOVE_IRON_DEFENSE, 46 }, { MOVE_CLANGING_SCALES, 52 }, { MOVE_GUNK_SHOT, 58 }, { MOVE_CLANGOROUS_SOUL, 64 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sChuggalongTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_DESTINY_BOND, MOVE_DRAGON_RUSH, MOVE_ENTRAINMENT, MOVE_HEAL_BELL, MOVE_LAST_RESORT, MOVE_NOBLE_ROAR, MOVE_UNAVAILABLE },
     },
@@ -952,7 +952,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ELECTRIC_TERRAIN, 1 }, { MOVE_GROWL, 1 }, { MOVE_TACKLE, 1 }, { MOVE_THUNDER_SHOCK, 4 }, { MOVE_TWISTER, 8 }, { MOVE_CHARGE, 12 }, { MOVE_WHIRLWIND, 16 }, { MOVE_DRAGON_BREATH, 20 }, { MOVE_THUNDER_WAVE, 24 }, { MOVE_DRAGON_TAIL, 28 }, { MOVE_DISCHARGE, 33 }, { MOVE_RAIN_DANCE, 36 }, { MOVE_SLACK_OFF, 40 }, { MOVE_LOCK_ON, 44 }, { MOVE_ZAP_CANNON, 44 }, { MOVE_THRASH, 48 }, { MOVE_THUNDER, 52 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ELECTRIC_TERRAIN, 1 }, { MOVE_GROWL, 1 }, { MOVE_TACKLE, 1 }, { MOVE_THUNDER_SHOCK, 4 }, { MOVE_TWISTER, 8 }, { MOVE_HEADBUTT, 10 }, { MOVE_CHARGE, 12 }, { MOVE_WHIRLWIND, 16 }, { MOVE_SHOCK_WAVE, 18 }, { MOVE_DRAGON_BREATH, 20 }, { MOVE_THUNDER_WAVE, 24 }, { MOVE_CHARGE_BEAM, 26 }, { MOVE_DRAGON_TAIL, 28 }, { MOVE_DISCHARGE, 33 }, { MOVE_RAIN_DANCE, 36 }, { MOVE_SLACK_OFF, 40 }, { MOVE_LOCK_ON, 44 }, { MOVE_ZAP_CANNON, 44 }, { MOVE_THRASH, 48 }, { MOVE_THUNDER, 52 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sMonohmTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_AQUA_TAIL, MOVE_DEFOG, MOVE_DRAGON_BREATH, MOVE_HEADBUTT, MOVE_HEAL_BELL, MOVE_HYDRO_PUMP, MOVE_MUD_SLAP, MOVE_POWDER_SNOW, MOVE_POWER_GEM, MOVE_ROAR, MOVE_WEATHER_BALL, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 32, SPECIES_DUOHM}),
@@ -1026,7 +1026,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_DOUBLE_HIT, 0 }, { MOVE_ELECTRIC_TERRAIN, 1 }, { MOVE_GROWL, 1 }, { MOVE_TACKLE, 1 }, { MOVE_THUNDER_SHOCK, 1 }, { MOVE_TWISTER, 1 }, { MOVE_CHARGE, 12 }, { MOVE_WHIRLWIND, 16 }, { MOVE_DRAGON_BREATH, 20 }, { MOVE_THUNDER_WAVE, 24 }, { MOVE_DRAGON_TAIL, 28 }, { MOVE_DISCHARGE, 35 }, { MOVE_RAIN_DANCE, 40 }, { MOVE_SLACK_OFF, 46 }, { MOVE_LOCK_ON, 52 }, { MOVE_ZAP_CANNON, 52 }, { MOVE_THRASH, 58 }, { MOVE_THUNDER, 64 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_DOUBLE_HIT, 0 }, { MOVE_ELECTRIC_TERRAIN, 1 }, { MOVE_GROWL, 1 }, { MOVE_TACKLE, 1 }, { MOVE_THUNDER_SHOCK, 1 }, { MOVE_TWISTER, 1 }, { MOVE_HEADBUTT, 10 }, { MOVE_CHARGE, 12 }, { MOVE_WHIRLWIND, 16 }, { MOVE_SHOCK_WAVE, 18 }, { MOVE_DRAGON_BREATH, 20 }, { MOVE_THUNDER_WAVE, 24 }, { MOVE_CHARGE_BEAM, 26 }, { MOVE_DRAGON_TAIL, 28 }, { MOVE_DISCHARGE, 35 }, { MOVE_RAIN_DANCE, 40 }, { MOVE_DRAGON_PULSE, 42 }, { MOVE_SLACK_OFF, 46 }, { MOVE_LOCK_ON, 52 }, { MOVE_ZAP_CANNON, 52 }, { MOVE_THRASH, 58 }, { MOVE_THUNDER, 64 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sDuohmTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 43, SPECIES_CYCLOHM}),
@@ -1100,7 +1100,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_TRI_ATTACK, 0 }, { MOVE_BREAKING_SWIPE, 1 }, { MOVE_DOUBLE_HIT, 1 }, { MOVE_ELECTRIC_TERRAIN, 1 }, { MOVE_GROWL, 1 }, { MOVE_TACKLE, 1 }, { MOVE_THUNDER_SHOCK, 1 }, { MOVE_TWISTER, 1 }, { MOVE_CHARGE, 12 }, { MOVE_WHIRLWIND, 16 }, { MOVE_DRAGON_BREATH, 20 }, { MOVE_THUNDER_WAVE, 24 }, { MOVE_DRAGON_TAIL, 28 }, { MOVE_DISCHARGE, 35 }, { MOVE_RAIN_DANCE, 40 }, { MOVE_SLACK_OFF, 48 }, { MOVE_LOCK_ON, 56 }, { MOVE_ZAP_CANNON, 56 }, { MOVE_THRASH, 64 }, { MOVE_THUNDER, 72 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_TRI_ATTACK, 0 }, { MOVE_BREAKING_SWIPE, 1 }, { MOVE_DOUBLE_HIT, 1 }, { MOVE_ELECTRIC_TERRAIN, 1 }, { MOVE_GROWL, 1 }, { MOVE_TACKLE, 1 }, { MOVE_THUNDER_SHOCK, 1 }, { MOVE_TWISTER, 1 }, { MOVE_HEADBUTT, 10 }, { MOVE_CHARGE, 12 }, { MOVE_WHIRLWIND, 16 }, { MOVE_SHOCK_WAVE, 18 }, { MOVE_DRAGON_BREATH, 20 }, { MOVE_THUNDER_WAVE, 24 }, { MOVE_CHARGE_BEAM, 26 }, { MOVE_DRAGON_TAIL, 28 }, { MOVE_DISCHARGE, 35 }, { MOVE_RAIN_DANCE, 40 }, { MOVE_DRAGON_PULSE, 42 }, { MOVE_SLACK_OFF, 48 }, { MOVE_LOCK_ON, 56 }, { MOVE_ZAP_CANNON, 56 }, { MOVE_THRASH, 64 }, { MOVE_THUNDER, 72 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sCyclohmTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
     },
@@ -1173,7 +1173,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_FEATHER_DANCE, 1 }, { MOVE_SCRATCH, 1 }, { MOVE_FAIRY_WIND, 3 }, { MOVE_YAWN, 6 }, { MOVE_CHARM, 9 }, { MOVE_DRAINING_KISS, 12 }, { MOVE_ENCORE, 15 }, { MOVE_SCARY_FACE, 18 }, { MOVE_PARTING_SHOT, 21 }, { MOVE_PLAY_ROUGH, 24 }, { MOVE_REST, 27 }, { MOVE_SNORE, 27 }, { MOVE_MOONBLAST, 30 }, { MOVE_TORMENT, 33 }, { MOVE_DREAM_EATER, 36 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_FEATHER_DANCE, 1 }, { MOVE_SCRATCH, 1 }, { MOVE_FAIRY_WIND, 3 }, { MOVE_YAWN, 6 }, { MOVE_HELPING_HAND, 7 }, { MOVE_CHARM, 9 }, { MOVE_DRAINING_KISS, 12 }, { MOVE_ENCORE, 15 }, { MOVE_SCARY_FACE, 18 }, { MOVE_ROUND, 19 }, { MOVE_PARTING_SHOT, 21 }, { MOVE_PLAY_ROUGH, 24 }, { MOVE_REST, 27 }, { MOVE_SNORE, 27 }, { MOVE_BODY_SLAM, 29 }, { MOVE_MOONBLAST, 30 }, { MOVE_TORMENT, 33 }, { MOVE_DREAM_EATER, 36 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sPluffleTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_BEAT_UP, MOVE_CHARM, MOVE_ENCORE, MOVE_QUICK_GUARD, MOVE_WIDE_GUARD, MOVE_WISH, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_KERFLUFFLE, CONDITIONS({IF_KNOWS_MOVE, MOVE_PLAY_ROUGH})}),
@@ -1244,7 +1244,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CRUSH_CLAW, 0 }, { MOVE_ENCORE, 1 }, { MOVE_FAIRY_WIND, 1 }, { MOVE_FEATHER_DANCE, 1 }, { MOVE_SCRATCH, 1 }, { MOVE_SWAGGER, 1 }, { MOVE_YAWN, 1 }, { MOVE_CHARM, 9 }, { MOVE_DRAINING_KISS, 12 }, { MOVE_ENDURE, 15 }, { MOVE_SCARY_FACE, 18 }, { MOVE_PARTING_SHOT, 21 }, { MOVE_PLAY_ROUGH, 24 }, { MOVE_REST, 27 }, { MOVE_SNORE, 27 }, { MOVE_AURA_SPHERE, 30 }, { MOVE_MOONBLAST, 33 }, { MOVE_TORMENT, 36 }, { MOVE_DREAM_EATER, 39 }, { MOVE_CLOSE_COMBAT, 42 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CRUSH_CLAW, 0 }, { MOVE_ENCORE, 1 }, { MOVE_FAIRY_WIND, 1 }, { MOVE_FEATHER_DANCE, 1 }, { MOVE_SCRATCH, 1 }, { MOVE_SWAGGER, 1 }, { MOVE_YAWN, 1 }, { MOVE_HELPING_HAND, 7 }, { MOVE_CHARM, 9 }, { MOVE_DRAINING_KISS, 12 }, { MOVE_ENDURE, 15 }, { MOVE_SCARY_FACE, 18 }, { MOVE_ROUND, 19 }, { MOVE_PARTING_SHOT, 21 }, { MOVE_PLAY_ROUGH, 24 }, { MOVE_LOW_KICK, 25 }, { MOVE_REST, 27 }, { MOVE_SNORE, 27 }, { MOVE_BODY_SLAM, 29 }, { MOVE_AURA_SPHERE, 30 }, { MOVE_MOONBLAST, 33 }, { MOVE_BRICK_BREAK, 35 }, { MOVE_TORMENT, 36 }, { MOVE_DREAM_EATER, 39 }, { MOVE_CLOSE_COMBAT, 42 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sKerfluffleTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
     },
@@ -1317,7 +1317,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_LEER, 1 }, { MOVE_WRAP, 1 }, { MOVE_VINE_WHIP, 4 }, { MOVE_PAYBACK, 8 }, { MOVE_SCARY_FACE, 12 }, { MOVE_GRASS_KNOT, 16 }, { MOVE_SUCKER_PUNCH, 20 }, { MOVE_SLAM, 24 }, { MOVE_CRUNCH, 28 }, { MOVE_GLARE, 32 }, { MOVE_LEAF_BLADE, 36 }, { MOVE_SPIKY_SHIELD, 40 }, { MOVE_FOUL_PLAY, 44 }, { MOVE_PARTING_SHOT, 48 }, { MOVE_POWER_WHIP, 52 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_LEER, 1 }, { MOVE_WRAP, 1 }, { MOVE_VINE_WHIP, 4 }, { MOVE_BITE, 6 }, { MOVE_PAYBACK, 8 }, { MOVE_SCARY_FACE, 12 }, { MOVE_GRASS_KNOT, 16 }, { MOVE_SEED_BOMB, 18 }, { MOVE_SUCKER_PUNCH, 20 }, { MOVE_SLAM, 24 }, { MOVE_CRUNCH, 28 }, { MOVE_RECYCLE, 30 }, { MOVE_GLARE, 32 }, { MOVE_LEAF_BLADE, 36 }, { MOVE_SPIKY_SHIELD, 40 }, { MOVE_FOUL_PLAY, 44 }, { MOVE_PARTING_SHOT, 48 }, { MOVE_POWER_WHIP, 52 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sBrattlerTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_AROMATHERAPY, MOVE_BEAT_UP, MOVE_BELCH, MOVE_FEINT, MOVE_GLARE, MOVE_HAZE, MOVE_ICE_FANG, MOVE_KNOCK_OFF, MOVE_NIGHT_SLASH, MOVE_POISON_POWDER, MOVE_POISON_TAIL, MOVE_RECYCLE, MOVE_SCARY_FACE, MOVE_SCREECH, MOVE_SPITE, MOVE_STUN_SPORE, MOVE_SWEET_SCENT, MOVE_SYNTHESIS, MOVE_THUNDER_FANG, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 33, SPECIES_MALACONDA}),
@@ -1391,7 +1391,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_GRAV_APPLE, 0 }, { MOVE_FOLLOW_ME, 1 }, { MOVE_LEER, 1 }, { MOVE_PAYBACK, 1 }, { MOVE_POWER_WHIP, 1 }, { MOVE_RAPID_SPIN, 1 }, { MOVE_VINE_WHIP, 1 }, { MOVE_WRAP, 1 }, { MOVE_SCARY_FACE, 12 }, { MOVE_GRASS_KNOT, 16 }, { MOVE_SUCKER_PUNCH, 20 }, { MOVE_SLAM, 24 }, { MOVE_CRUNCH, 28 }, { MOVE_GLARE, 32 }, { MOVE_LEAF_BLADE, 38 }, { MOVE_SPIKY_SHIELD, 44 }, { MOVE_FOUL_PLAY, 50 }, { MOVE_PARTING_SHOT, 56 }, { MOVE_SOLAR_BLADE, 62 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_GRAV_APPLE, 0 }, { MOVE_FOLLOW_ME, 1 }, { MOVE_LEER, 1 }, { MOVE_PAYBACK, 1 }, { MOVE_POWER_WHIP, 1 }, { MOVE_RAPID_SPIN, 1 }, { MOVE_VINE_WHIP, 1 }, { MOVE_WRAP, 1 }, { MOVE_BITE, 6 }, { MOVE_SCARY_FACE, 12 }, { MOVE_GRASS_KNOT, 16 }, { MOVE_SEED_BOMB, 18 }, { MOVE_SUCKER_PUNCH, 20 }, { MOVE_SLAM, 24 }, { MOVE_CRUNCH, 28 }, { MOVE_RECYCLE, 30 }, { MOVE_GLARE, 32 }, { MOVE_LEAF_BLADE, 38 }, { MOVE_SPIKY_SHIELD, 44 }, { MOVE_FOUL_PLAY, 50 }, { MOVE_PARTING_SHOT, 56 }, { MOVE_SOLAR_BLADE, 62 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sMalacondaTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
     },
@@ -1461,7 +1461,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_EMBER, 1 }, { MOVE_WITHDRAW, 1 }, { MOVE_ACID, 4 }, { MOVE_CONFUSE_RAY, 8 }, { MOVE_ACID_SPRAY, 12 }, { MOVE_DRAINING_KISS, 16 }, { MOVE_LIFE_DEW, 20 }, { MOVE_CLEAR_SMOG, 24 }, { MOVE_LAVA_PLUME, 28 }, { MOVE_ACID_ARMOR, 32 }, { MOVE_SLUDGE_WAVE, 36 }, { MOVE_MOONLIGHT, 40 }, { MOVE_TOXIC_SPIKES, 44 }, { MOVE_INFERNO, 48 }, { MOVE_RECOVER, 52 }, { MOVE_GASTRO_ACID, 56 }, { MOVE_FINAL_GAMBIT, 60 }, { MOVE_TOXIC, 64 }, { MOVE_ERUPTION, 68 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_EMBER, 1 }, { MOVE_WITHDRAW, 1 }, { MOVE_ACID, 4 }, { MOVE_CONFUSE_RAY, 8 }, { MOVE_FIRE_SPIN, 10 }, { MOVE_ACID_SPRAY, 12 }, { MOVE_SLUDGE, 14 }, { MOVE_DRAINING_KISS, 16 }, { MOVE_LIFE_DEW, 20 }, { MOVE_FLAME_BURST, 22 }, { MOVE_CLEAR_SMOG, 24 }, { MOVE_LAVA_PLUME, 28 }, { MOVE_ACID_ARMOR, 32 }, { MOVE_SLUDGE_WAVE, 36 }, { MOVE_MOONLIGHT, 40 }, { MOVE_FLAMETHROWER, 42 }, { MOVE_TOXIC_SPIKES, 44 }, { MOVE_INFERNO, 48 }, { MOVE_RECOVER, 52 }, { MOVE_GASTRO_ACID, 56 }, { MOVE_FINAL_GAMBIT, 60 }, { MOVE_TOXIC, 64 }, { MOVE_ERUPTION, 68 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sMolluxTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_AQUA_RING, MOVE_CHARM, MOVE_DRAINING_KISS, MOVE_FIRE_SPIN, MOVE_GASTRO_ACID, MOVE_HEAL_BELL, MOVE_HEAL_PULSE, MOVE_HELPING_HAND, MOVE_RAPID_SPIN, MOVE_SLEEP_TALK, MOVE_STEALTH_ROCK, MOVE_TRICK, MOVE_VENOM_DRENCH, MOVE_UNAVAILABLE },
     },
@@ -1535,7 +1535,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_LEER, 1 }, { MOVE_VINE_WHIP, 1 }, { MOVE_SHADOW_SNEAK, 4 }, { MOVE_LEECH_SEED, 8 }, { MOVE_MAGICAL_LEAF, 12 }, { MOVE_HEX, 16 }, { MOVE_TOXIC_SPIKES, 20 }, { MOVE_WILL_O_WISP, 20 }, { MOVE_SEED_BOMB, 24 }, { MOVE_NIGHT_SHADE, 28 }, { MOVE_GRASSY_TERRAIN, 32 }, { MOVE_SHADOW_BALL, 36 }, { MOVE_PAIN_SPLIT, 40 }, { MOVE_POWER_WHIP, 44 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_LEER, 1 }, { MOVE_VINE_WHIP, 1 }, { MOVE_ASTONISH, 1 }, { MOVE_SHADOW_SNEAK, 4 }, { MOVE_LEECH_SEED, 8 }, { MOVE_CONFUSE_RAY, 10 }, { MOVE_MAGICAL_LEAF, 12 }, { MOVE_HEX, 16 }, { MOVE_SPITE, 18 }, { MOVE_TOXIC_SPIKES, 20 }, { MOVE_WILL_O_WISP, 20 }, { MOVE_SEED_BOMB, 24 }, { MOVE_NIGHT_SHADE, 28 }, { MOVE_GRASSY_TERRAIN, 32 }, { MOVE_SHADOW_BALL, 36 }, { MOVE_PAIN_SPLIT, 40 }, { MOVE_POWER_WHIP, 44 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sNecturineTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_CURSE, MOVE_FUTURE_SIGHT, MOVE_GIGA_DRAIN, MOVE_GRAVITY, MOVE_INGRAIN, MOVE_LEAF_BLADE, MOVE_LEAF_STORM, MOVE_NATURAL_GIFT, MOVE_NIGHTMARE, MOVE_OMINOUS_WIND, MOVE_SKETCH, MOVE_SPITE, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 31, SPECIES_NECTURNA}),
@@ -1606,7 +1606,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_HORN_LEECH, 0 }, { MOVE_LEECH_SEED, 1 }, { MOVE_LEER, 1 }, { MOVE_POISON_FANG, 1 }, { MOVE_SHADOW_SNEAK, 1 }, { MOVE_SUPER_FANG, 1 }, { MOVE_THUNDER_FANG, 1 }, { MOVE_VINE_WHIP, 1 }, { MOVE_MAGICAL_LEAF, 12 }, { MOVE_HEX, 16 }, { MOVE_TOXIC_SPIKES, 20 }, { MOVE_WILL_O_WISP, 20 }, { MOVE_SEED_BOMB, 24 }, { MOVE_NIGHT_SHADE, 28 }, { MOVE_GRASSY_TERRAIN, 34 }, { MOVE_SHADOW_BALL, 40 }, { MOVE_PAIN_SPLIT, 46 }, { MOVE_POWER_WHIP, 52 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_HORN_LEECH, 0 }, { MOVE_LEECH_SEED, 1 }, { MOVE_LEER, 1 }, { MOVE_POISON_FANG, 1 }, { MOVE_SHADOW_SNEAK, 1 }, { MOVE_SUPER_FANG, 1 }, { MOVE_THUNDER_FANG, 1 }, { MOVE_VINE_WHIP, 1 }, { MOVE_ASTONISH, 1 }, { MOVE_CONFUSE_RAY, 10 }, { MOVE_MAGICAL_LEAF, 12 }, { MOVE_HEX, 16 }, { MOVE_SPITE, 18 }, { MOVE_TOXIC_SPIKES, 20 }, { MOVE_WILL_O_WISP, 20 }, { MOVE_SEED_BOMB, 24 }, { MOVE_NIGHT_SHADE, 28 }, { MOVE_GRASSY_TERRAIN, 34 }, { MOVE_SHADOW_CLAW, 37 }, { MOVE_SHADOW_BALL, 40 }, { MOVE_PAIN_SPLIT, 46 }, { MOVE_POWER_WHIP, 52 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sNecturnaTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
     },
@@ -1679,7 +1679,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_POISON_STING, 1 }, { MOVE_THUNDER_SHOCK, 1 }, { MOVE_SUPERSONIC, 4 }, { MOVE_ACID, 8 }, { MOVE_ENCORE, 12 }, { MOVE_THUNDER_WAVE, 16 }, { MOVE_POISON_TAIL, 20 }, { MOVE_PARABOLIC_CHARGE, 24 }, { MOVE_CLEAR_SMOG, 28 }, { MOVE_PSYBEAM, 32 }, { MOVE_DISCHARGE, 36 }, { MOVE_ELECTRIFY, 40 }, { MOVE_SLUDGE_WAVE, 44 }, { MOVE_THUNDER, 48 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_POISON_STING, 1 }, { MOVE_THUNDER_SHOCK, 1 }, { MOVE_SUPERSONIC, 4 }, { MOVE_ACID, 8 }, { MOVE_SLUDGE, 10 }, { MOVE_ENCORE, 12 }, { MOVE_THUNDER_WAVE, 16 }, { MOVE_CHARGE_BEAM, 18 }, { MOVE_POISON_TAIL, 20 }, { MOVE_PARABOLIC_CHARGE, 24 }, { MOVE_CLEAR_SMOG, 28 }, { MOVE_SLUDGE_BOMB, 30 }, { MOVE_PSYBEAM, 32 }, { MOVE_DISCHARGE, 36 }, { MOVE_ELECTRIFY, 40 }, { MOVE_SLUDGE_WAVE, 44 }, { MOVE_THUNDER, 48 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sSnugglowTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_AQUA_TAIL, MOVE_AURA_SPHERE, MOVE_HAZE, MOVE_SHOCK_WAVE, MOVE_SIGNAL_BEAM, MOVE_SPLASH, MOVE_TOXIC, MOVE_VENOM_DRENCH, MOVE_WATER_PULSE, MOVE_WIDE_GUARD, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 29, SPECIES_PLASMANTA}),
@@ -1753,7 +1753,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ACID, 1 }, { MOVE_ELECTRIC_TERRAIN, 1 }, { MOVE_MAGNET_RISE, 1 }, { MOVE_POISON_STING, 1 }, { MOVE_SUPERSONIC, 1 }, { MOVE_THUNDER_SHOCK, 1 }, { MOVE_ENCORE, 12 }, { MOVE_THUNDER_WAVE, 16 }, { MOVE_POISON_TAIL, 20 }, { MOVE_PARABOLIC_CHARGE, 24 }, { MOVE_CLEAR_SMOG, 28 }, { MOVE_PSYBEAM, 34 }, { MOVE_DISCHARGE, 40 }, { MOVE_ELECTRIFY, 46 }, { MOVE_SLUDGE_WAVE, 52 }, { MOVE_SWAGGER, 58 }, { MOVE_THUNDER, 64 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ACID, 1 }, { MOVE_ELECTRIC_TERRAIN, 1 }, { MOVE_MAGNET_RISE, 1 }, { MOVE_POISON_STING, 1 }, { MOVE_SUPERSONIC, 1 }, { MOVE_THUNDER_SHOCK, 1 }, { MOVE_SLUDGE, 10 }, { MOVE_ENCORE, 12 }, { MOVE_THUNDER_WAVE, 16 }, { MOVE_CHARGE_BEAM, 18 }, { MOVE_POISON_TAIL, 20 }, { MOVE_PARABOLIC_CHARGE, 24 }, { MOVE_CLEAR_SMOG, 28 }, { MOVE_SLUDGE_BOMB, 30 }, { MOVE_PSYBEAM, 34 }, { MOVE_DISCHARGE, 40 }, { MOVE_ELECTRIFY, 46 }, { MOVE_SLUDGE_WAVE, 52 }, { MOVE_SWAGGER, 58 }, { MOVE_THUNDER, 64 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sPlasmantaTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
     },
@@ -1826,7 +1826,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_BULLET_SEED, 1 }, { MOVE_SWEET_SCENT, 1 }, { MOVE_EMBER, 4 }, { MOVE_LEECH_SEED, 8 }, { MOVE_GROWTH, 12 }, { MOVE_FLAME_WHEEL, 16 }, { MOVE_GIGA_DRAIN, 20 }, { MOVE_SYNTHESIS, 25 }, { MOVE_SEED_BOMB, 28 }, { MOVE_LAVA_PLUME, 32 }, { MOVE_PETAL_DANCE, 36 }, { MOVE_DOUBLE_EDGE, 40 }, { MOVE_HEAT_CRASH, 44 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_BULLET_SEED, 1 }, { MOVE_SWEET_SCENT, 1 }, { MOVE_EMBER, 4 }, { MOVE_HEADBUTT, 6 }, { MOVE_LEECH_SEED, 8 }, { MOVE_GROWTH, 12 }, { MOVE_INCINERATE, 14 }, { MOVE_FLAME_WHEEL, 16 }, { MOVE_MAGICAL_LEAF, 18 }, { MOVE_GIGA_DRAIN, 20 }, { MOVE_SYNTHESIS, 25 }, { MOVE_SEED_BOMB, 28 }, { MOVE_LAVA_PLUME, 32 }, { MOVE_PETAL_DANCE, 36 }, { MOVE_DOUBLE_EDGE, 40 }, { MOVE_HEAT_CRASH, 44 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sEmbirchTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_AROMATHERAPY, MOVE_BLOCK, MOVE_COUNTER, MOVE_DOUBLE_EDGE, MOVE_DRAGON_BREATH, MOVE_FIRE_SPIN, MOVE_GRASSY_TERRAIN, MOVE_GRASS_WHISTLE, MOVE_NATURE_POWER, MOVE_REVENGE, MOVE_SAND_TOMB, MOVE_WATER_SPORT, MOVE_WORRY_SEED, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 24, SPECIES_FLARELM}),
@@ -1900,7 +1900,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_FLAME_CHARGE, 0 }, { MOVE_BULLET_SEED, 1 }, { MOVE_EMBER, 1 }, { MOVE_LEECH_SEED, 1 }, { MOVE_SWEET_SCENT, 1 }, { MOVE_GROWTH, 12 }, { MOVE_FLAME_WHEEL, 16 }, { MOVE_GIGA_DRAIN, 20 }, { MOVE_SYNTHESIS, 27 }, { MOVE_SEED_BOMB, 32 }, { MOVE_AMNESIA, 39 }, { MOVE_IRON_DEFENSE, 39 }, { MOVE_LAVA_PLUME, 44 }, { MOVE_PETAL_DANCE, 50 }, { MOVE_DOUBLE_EDGE, 56 }, { MOVE_HEAT_CRASH, 62 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_FLAME_CHARGE, 0 }, { MOVE_BULLET_SEED, 1 }, { MOVE_EMBER, 1 }, { MOVE_LEECH_SEED, 1 }, { MOVE_SWEET_SCENT, 1 }, { MOVE_HEADBUTT, 6 }, { MOVE_GROWTH, 12 }, { MOVE_INCINERATE, 14 }, { MOVE_FLAME_WHEEL, 16 }, { MOVE_MAGICAL_LEAF, 18 }, { MOVE_GIGA_DRAIN, 20 }, { MOVE_SYNTHESIS, 27 }, { MOVE_SEED_BOMB, 32 }, { MOVE_AMNESIA, 39 }, { MOVE_IRON_DEFENSE, 39 }, { MOVE_LAVA_PLUME, 44 }, { MOVE_PETAL_DANCE, 50 }, { MOVE_DOUBLE_EDGE, 56 }, { MOVE_HEAT_CRASH, 62 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sFlarelmTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 38, SPECIES_PYROAK}),
@@ -1971,7 +1971,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ENERGY_BALL, 0 }, { MOVE_AROMATIC_MIST, 1 }, { MOVE_BULLET_SEED, 1 }, { MOVE_DOUBLE_EDGE, 1 }, { MOVE_EMBER, 1 }, { MOVE_FLAME_CHARGE, 1 }, { MOVE_LEECH_SEED, 1 }, { MOVE_PETAL_BLIZZARD, 1 }, { MOVE_SWEET_SCENT, 1 }, { MOVE_WOOD_HAMMER, 1 }, { MOVE_ZAP_CANNON, 1 }, { MOVE_GROWTH, 12 }, { MOVE_FLAME_WHEEL, 16 }, { MOVE_GIGA_DRAIN, 20 }, { MOVE_SYNTHESIS, 27 }, { MOVE_SEED_BOMB, 32 }, { MOVE_AMNESIA, 41 }, { MOVE_IRON_DEFENSE, 41 }, { MOVE_LAVA_PLUME, 48 }, { MOVE_PETAL_DANCE, 56 }, { MOVE_HEAT_CRASH, 64 }, { MOVE_OVERHEAT, 72 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ENERGY_BALL, 0 }, { MOVE_AROMATIC_MIST, 1 }, { MOVE_BULLET_SEED, 1 }, { MOVE_DOUBLE_EDGE, 1 }, { MOVE_EMBER, 1 }, { MOVE_FLAME_CHARGE, 1 }, { MOVE_LEECH_SEED, 1 }, { MOVE_PETAL_BLIZZARD, 1 }, { MOVE_SWEET_SCENT, 1 }, { MOVE_WOOD_HAMMER, 1 }, { MOVE_ZAP_CANNON, 1 }, { MOVE_HEADBUTT, 6 }, { MOVE_GROWTH, 12 }, { MOVE_INCINERATE, 14 }, { MOVE_FLAME_WHEEL, 16 }, { MOVE_MAGICAL_LEAF, 18 }, { MOVE_GIGA_DRAIN, 20 }, { MOVE_SYNTHESIS, 27 }, { MOVE_SEED_BOMB, 32 }, { MOVE_AMNESIA, 41 }, { MOVE_IRON_DEFENSE, 41 }, { MOVE_LAVA_PLUME, 48 }, { MOVE_PETAL_DANCE, 56 }, { MOVE_HEAT_CRASH, 64 }, { MOVE_OVERHEAT, 72 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sPyroakTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
     },
@@ -2041,7 +2041,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_LEER, 1 }, { MOVE_WRAP, 1 }, { MOVE_ARM_THRUST, 4 }, { MOVE_DETECT, 8 }, { MOVE_SAND_TOMB, 12 }, { MOVE_MEAN_LOOK, 16 }, { MOVE_SHADOW_PUNCH, 20 }, { MOVE_GLARE, 24 }, { MOVE_FORCE_PALM, 28 }, { MOVE_HEX, 32 }, { MOVE_CURSE, 36 }, { MOVE_KNOCK_OFF, 40 }, { MOVE_MOONLIGHT, 44 }, { MOVE_HAMMER_ARM, 48 }, { MOVE_POWER_WHIP, 52 }, { MOVE_FOCUS_PUNCH, 56 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_LEER, 1 }, { MOVE_WRAP, 1 }, { MOVE_ASTONISH, 1 }, { MOVE_ARM_THRUST, 4 }, { MOVE_DETECT, 8 }, { MOVE_CONFUSE_RAY, 10 }, { MOVE_SAND_TOMB, 12 }, { MOVE_MEAN_LOOK, 16 }, { MOVE_NIGHT_SHADE, 18 }, { MOVE_SHADOW_PUNCH, 20 }, { MOVE_GLARE, 24 }, { MOVE_FORCE_PALM, 28 }, { MOVE_HEX, 32 }, { MOVE_SHADOW_CLAW, 34 }, { MOVE_CURSE, 36 }, { MOVE_KNOCK_OFF, 40 }, { MOVE_MOONLIGHT, 44 }, { MOVE_HAMMER_ARM, 48 }, { MOVE_POWER_WHIP, 52 }, { MOVE_FOCUS_PUNCH, 56 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sRevenankhTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_ANCIENT_POWER, MOVE_COUNTER, MOVE_DESTINY_BOND, MOVE_MACH_PUNCH, MOVE_MEMENTO, MOVE_NASTY_PLOT, MOVE_OMINOUS_WIND, MOVE_QUICK_GUARD, MOVE_SHADOW_SNEAK, MOVE_SUCKER_PUNCH, MOVE_UNAVAILABLE },
     },
@@ -2115,7 +2115,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_GROWL, 1 }, { MOVE_TACKLE, 1 }, { MOVE_THUNDER_WAVE, 5 }, { MOVE_THUNDER_SHOCK, 10 }, { MOVE_CHARGE, 15 }, { MOVE_CHARM, 15 }, { MOVE_HEADBUTT, 20 }, { MOVE_SPARK, 25 }, { MOVE_MILK_DRINK, 30 }, { MOVE_TAKE_DOWN, 35 }, { MOVE_DISCHARGE, 40 }, { MOVE_DOUBLE_EDGE, 50 }, { MOVE_ZAP_CANNON, 55 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_GROWL, 1 }, { MOVE_TACKLE, 1 }, { MOVE_DEFENSE_CURL, 3 }, { MOVE_THUNDER_WAVE, 5 }, { MOVE_THUNDER_SHOCK, 10 }, { MOVE_CHARGE, 15 }, { MOVE_CHARM, 15 }, { MOVE_CHARGE_BEAM, 18 }, { MOVE_HEADBUTT, 20 }, { MOVE_SPARK, 25 }, { MOVE_MILK_DRINK, 30 }, { MOVE_BODY_SLAM, 32 }, { MOVE_TAKE_DOWN, 35 }, { MOVE_DISCHARGE, 40 }, { MOVE_THUNDERBOLT, 42 }, { MOVE_DOUBLE_EDGE, 50 }, { MOVE_ZAP_CANNON, 55 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sFloxTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_ENDEAVOR, MOVE_GLARE, MOVE_NUZZLE, MOVE_SPIT_UP, MOVE_STOCKPILE, MOVE_SWALLOW, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 34, SPECIES_SHOX}),
@@ -2190,7 +2190,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CHARM, 1 }, { MOVE_GROWL, 1 }, { MOVE_HORN_ATTACK, 1 }, { MOVE_TACKLE, 1 }, { MOVE_THUNDER_SHOCK, 1 }, { MOVE_THUNDER_WAVE, 1 }, { MOVE_CHARGE, 15 }, { MOVE_HEADBUTT, 20 }, { MOVE_SPARK, 25 }, { MOVE_MILK_DRINK, 30 }, { MOVE_TAKE_DOWN, 37 }, { MOVE_DISCHARGE, 44 }, { MOVE_SCARY_FACE, 51 }, { MOVE_DOUBLE_EDGE, 58 }, { MOVE_ZAP_CANNON, 65 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_CHARM, 1 }, { MOVE_GROWL, 1 }, { MOVE_HORN_ATTACK, 1 }, { MOVE_TACKLE, 1 }, { MOVE_THUNDER_SHOCK, 1 }, { MOVE_THUNDER_WAVE, 1 }, { MOVE_DEFENSE_CURL, 3 }, { MOVE_CHARGE, 15 }, { MOVE_CHARGE_BEAM, 18 }, { MOVE_HEADBUTT, 20 }, { MOVE_SPARK, 25 }, { MOVE_MILK_DRINK, 30 }, { MOVE_BODY_SLAM, 32 }, { MOVE_TAKE_DOWN, 37 }, { MOVE_THUNDERBOLT, 42 }, { MOVE_DISCHARGE, 44 }, { MOVE_SCARY_FACE, 51 }, { MOVE_DOUBLE_EDGE, 58 }, { MOVE_ZAP_CANNON, 65 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sShoxTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_ENDEAVOR, MOVE_GLARE, MOVE_NUZZLE, MOVE_SPIT_UP, MOVE_STOCKPILE, MOVE_SWALLOW, MOVE_UNAVAILABLE },
     },
@@ -2264,7 +2264,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_SCRATCH, 1 }, { MOVE_TAIL_WHIP, 1 }, { MOVE_EMBER, 3 }, { MOVE_SMOKESCREEN, 6 }, { MOVE_LICK, 9 }, { MOVE_SMOG, 12 }, { MOVE_INCINERATE, 16 }, { MOVE_MUD_SHOT, 18 }, { MOVE_FLAME_WHEEL, 21 }, { MOVE_BULLDOZE, 24 }, { MOVE_LAVA_PLUME, 27 }, { MOVE_SCREECH, 30 }, { MOVE_DIG, 33 }, { MOVE_TOXIC, 36 }, { MOVE_FLARE_BLITZ, 39 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_SCRATCH, 1 }, { MOVE_TAIL_WHIP, 1 }, { MOVE_EMBER, 3 }, { MOVE_SMOKESCREEN, 6 }, { MOVE_BITE, 7 }, { MOVE_LICK, 9 }, { MOVE_SMOG, 12 }, { MOVE_FLAME_CHARGE, 13 }, { MOVE_INCINERATE, 16 }, { MOVE_MUD_SHOT, 18 }, { MOVE_FLAME_WHEEL, 21 }, { MOVE_FIRE_FANG, 23 }, { MOVE_BULLDOZE, 24 }, { MOVE_LAVA_PLUME, 27 }, { MOVE_SCREECH, 30 }, { MOVE_DIG, 33 }, { MOVE_TOXIC, 36 }, { MOVE_FLARE_BLITZ, 39 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sSmogeckoTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_ACID_SPRAY, MOVE_BONE_RUSH, MOVE_BULLET_PUNCH, MOVE_DEFOG, MOVE_ENDEAVOR, MOVE_FIRE_SPIN, MOVE_FLAME_CHARGE, MOVE_FORCE_PALM, MOVE_POISON_FANG, MOVE_SAND_TOMB, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 15, SPECIES_SMOGUANA}),
@@ -2339,7 +2339,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_DIG, 1 }, { MOVE_EMBER, 1 }, { MOVE_SCRATCH, 1 }, { MOVE_SMOKESCREEN, 1 }, { MOVE_TAIL_WHIP, 1 }, { MOVE_LICK, 9 }, { MOVE_SMOG, 12 }, { MOVE_INCINERATE, 15 }, { MOVE_CLEAR_SMOG, 20 }, { MOVE_MUD_SHOT, 25 }, { MOVE_FLAME_WHEEL, 30 }, { MOVE_BULLDOZE, 35 }, { MOVE_LAVA_PLUME, 40 }, { MOVE_SCREECH, 45 }, { MOVE_EARTHQUAKE, 50 }, { MOVE_TOXIC, 55 }, { MOVE_FLARE_BLITZ, 60 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_DIG, 1 }, { MOVE_EMBER, 1 }, { MOVE_SCRATCH, 1 }, { MOVE_SMOKESCREEN, 1 }, { MOVE_TAIL_WHIP, 1 }, { MOVE_BITE, 7 }, { MOVE_LICK, 9 }, { MOVE_SMOG, 12 }, { MOVE_FLAME_CHARGE, 13 }, { MOVE_INCINERATE, 15 }, { MOVE_MUD_SLAP, 16 }, { MOVE_CLEAR_SMOG, 20 }, { MOVE_FIRE_FANG, 23 }, { MOVE_MUD_SHOT, 25 }, { MOVE_FLAME_WHEEL, 30 }, { MOVE_BULLDOZE, 35 }, { MOVE_LAVA_PLUME, 40 }, { MOVE_SCREECH, 45 }, { MOVE_EARTHQUAKE, 50 }, { MOVE_TOXIC, 55 }, { MOVE_FLARE_BLITZ, 60 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sSmoguanaTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_SMOKOMODO}),
@@ -2413,7 +2413,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ERUPTION, 0 }, { MOVE_CIRCLE_THROW, 1 }, { MOVE_DIG, 1 }, { MOVE_EMBER, 1 }, { MOVE_FISSURE, 1 }, { MOVE_MACH_PUNCH, 1 }, { MOVE_METAL_CLAW, 1 }, { MOVE_MORNING_SUN, 1 }, { MOVE_SCRATCH, 1 }, { MOVE_SMOKESCREEN, 1 }, { MOVE_STORM_THROW, 1 }, { MOVE_TAIL_WHIP, 1 }, { MOVE_LICK, 9 }, { MOVE_SMOG, 12 }, { MOVE_INCINERATE, 15 }, { MOVE_CLEAR_SMOG, 20 }, { MOVE_MUD_SHOT, 25 }, { MOVE_FLAME_WHEEL, 30 }, { MOVE_BULLDOZE, 35 }, { MOVE_LAVA_PLUME, 42 }, { MOVE_SCREECH, 49 }, { MOVE_EARTHQUAKE, 56 }, { MOVE_TOXIC, 63 }, { MOVE_FLARE_BLITZ, 70 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ERUPTION, 0 }, { MOVE_CIRCLE_THROW, 1 }, { MOVE_DIG, 1 }, { MOVE_EMBER, 1 }, { MOVE_FISSURE, 1 }, { MOVE_MACH_PUNCH, 1 }, { MOVE_METAL_CLAW, 1 }, { MOVE_MORNING_SUN, 1 }, { MOVE_SCRATCH, 1 }, { MOVE_SMOKESCREEN, 1 }, { MOVE_STORM_THROW, 1 }, { MOVE_TAIL_WHIP, 1 }, { MOVE_BITE, 7 }, { MOVE_LICK, 9 }, { MOVE_SMOG, 12 }, { MOVE_FLAME_CHARGE, 13 }, { MOVE_INCINERATE, 15 }, { MOVE_MUD_SLAP, 16 }, { MOVE_CLEAR_SMOG, 20 }, { MOVE_FIRE_FANG, 23 }, { MOVE_MUD_SHOT, 25 }, { MOVE_FLAME_WHEEL, 30 }, { MOVE_BULLDOZE, 35 }, { MOVE_LAVA_PLUME, 42 }, { MOVE_SCREECH, 49 }, { MOVE_EARTHQUAKE, 56 }, { MOVE_TOXIC, 63 }, { MOVE_FLARE_BLITZ, 70 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sSmokomodoTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
     },
@@ -2486,7 +2486,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_GROWL, 1 }, { MOVE_POUND, 1 }, { MOVE_WATER_GUN, 3 }, { MOVE_STRUGGLE_BUG, 6 }, { MOVE_CHARM, 9 }, { MOVE_AQUA_JET, 12 }, { MOVE_CONFUSION, 15 }, { MOVE_RAIN_DANCE, 18 }, { MOVE_BRINE, 21 }, { MOVE_HEAL_PULSE, 24 }, { MOVE_U_TURN, 27 }, { MOVE_SWORDS_DANCE, 30 }, { MOVE_BUG_BUZZ, 33 }, { MOVE_TOXIC, 36 }, { MOVE_HYDRO_PUMP, 39 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_GROWL, 1 }, { MOVE_POUND, 1 }, { MOVE_WITHDRAW, 1 }, { MOVE_WATER_GUN, 3 }, { MOVE_STRUGGLE_BUG, 6 }, { MOVE_CHARM, 9 }, { MOVE_AQUA_JET, 12 }, { MOVE_WATER_PULSE, 14 }, { MOVE_CONFUSION, 15 }, { MOVE_RAIN_DANCE, 18 }, { MOVE_BUG_BITE, 19 }, { MOVE_BRINE, 21 }, { MOVE_HEAL_PULSE, 24 }, { MOVE_U_TURN, 27 }, { MOVE_SWORDS_DANCE, 30 }, { MOVE_BUG_BUZZ, 33 }, { MOVE_TOXIC, 36 }, { MOVE_HYDRO_PUMP, 39 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sSwirlpoolTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_ACID_ARMOR, MOVE_INFESTATION, MOVE_LIFE_DEW, MOVE_MUDDY_WATER, MOVE_PIN_MISSILE, MOVE_POWDER, MOVE_PSYCHO_SHIFT, MOVE_RECOVER, MOVE_SPIKY_SHIELD, MOVE_SPOTLIGHT, MOVE_STICKY_WEB, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 17, SPECIES_CORIBALIS}),
@@ -2560,7 +2560,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_GROWL, 1 }, { MOVE_POUND, 1 }, { MOVE_RAZOR_SHELL, 1 }, { MOVE_STRUGGLE_BUG, 1 }, { MOVE_WATER_GUN, 1 }, { MOVE_CHARM, 9 }, { MOVE_AQUA_JET, 12 }, { MOVE_CONFUSION, 15 }, { MOVE_RAIN_DANCE, 20 }, { MOVE_BRINE, 25 }, { MOVE_HEAL_PULSE, 30 }, { MOVE_U_TURN, 35 }, { MOVE_PSYCHIC, 40 }, { MOVE_SWORDS_DANCE, 45 }, { MOVE_BUG_BUZZ, 50 }, { MOVE_TOXIC, 55 }, { MOVE_HYDRO_PUMP, 60 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_GROWL, 1 }, { MOVE_POUND, 1 }, { MOVE_RAZOR_SHELL, 1 }, { MOVE_STRUGGLE_BUG, 1 }, { MOVE_WATER_GUN, 1 }, { MOVE_WITHDRAW, 1 }, { MOVE_CHARM, 9 }, { MOVE_AQUA_JET, 12 }, { MOVE_WATER_PULSE, 14 }, { MOVE_CONFUSION, 15 }, { MOVE_BUG_BITE, 19 }, { MOVE_RAIN_DANCE, 20 }, { MOVE_BRINE, 25 }, { MOVE_HEAL_PULSE, 30 }, { MOVE_U_TURN, 35 }, { MOVE_PSYCHIC, 40 }, { MOVE_X_SCISSOR, 42 }, { MOVE_SWORDS_DANCE, 45 }, { MOVE_BUG_BUZZ, 50 }, { MOVE_TOXIC, 55 }, { MOVE_HYDRO_PUMP, 60 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sCoribalisTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 34, SPECIES_SNAELSTROM}),
@@ -2634,7 +2634,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_LIQUIDATION, 0 }, { MOVE_AQUA_RING, 1 }, { MOVE_ATTRACT, 1 }, { MOVE_GROWL, 1 }, { MOVE_POUND, 1 }, { MOVE_RAPID_SPIN, 1 }, { MOVE_RAZOR_SHELL, 1 }, { MOVE_STRUGGLE_BUG, 1 }, { MOVE_WATER_GUN, 1 }, { MOVE_WHIRLPOOL, 1 }, { MOVE_CHARM, 9 }, { MOVE_AQUA_JET, 12 }, { MOVE_CONFUSION, 15 }, { MOVE_RAIN_DANCE, 20 }, { MOVE_BRINE, 25 }, { MOVE_HEAL_PULSE, 30 }, { MOVE_U_TURN, 37 }, { MOVE_PSYCHIC, 44 }, { MOVE_SWORDS_DANCE, 51 }, { MOVE_BUG_BUZZ, 58 }, { MOVE_TOXIC, 65 }, { MOVE_HYDRO_PUMP, 72 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_LIQUIDATION, 0 }, { MOVE_AQUA_RING, 1 }, { MOVE_ATTRACT, 1 }, { MOVE_GROWL, 1 }, { MOVE_POUND, 1 }, { MOVE_RAPID_SPIN, 1 }, { MOVE_RAZOR_SHELL, 1 }, { MOVE_STRUGGLE_BUG, 1 }, { MOVE_WATER_GUN, 1 }, { MOVE_WHIRLPOOL, 1 }, { MOVE_WITHDRAW, 1 }, { MOVE_CHARM, 9 }, { MOVE_AQUA_JET, 12 }, { MOVE_WATER_PULSE, 14 }, { MOVE_CONFUSION, 15 }, { MOVE_BUG_BITE, 19 }, { MOVE_RAIN_DANCE, 20 }, { MOVE_BRINE, 25 }, { MOVE_HEAL_PULSE, 30 }, { MOVE_U_TURN, 37 }, { MOVE_X_SCISSOR, 42 }, { MOVE_PSYCHIC, 44 }, { MOVE_SWORDS_DANCE, 51 }, { MOVE_BUG_BUZZ, 58 }, { MOVE_TOXIC, 65 }, { MOVE_HYDRO_PUMP, 72 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sSnaelstromTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
     },
@@ -2706,7 +2706,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_HARDEN, 1 }, { MOVE_SCRATCH, 1 }, { MOVE_FOCUS_ENERGY, 6 }, { MOVE_FURY_SWIPES, 9 }, { MOVE_ROCK_SMASH, 12 }, { MOVE_TAUNT, 15 }, { MOVE_ROAR, 18 }, { MOVE_RETALIATE, 21 }, { MOVE_REST, 24 }, { MOVE_WORK_UP, 27 }, { MOVE_BRICK_BREAK, 30 }, { MOVE_HYPER_VOICE, 33 }, { MOVE_BULK_UP, 36 }, { MOVE_SUPERPOWER, 39 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_HARDEN, 1 }, { MOVE_SCRATCH, 1 }, { MOVE_LEER, 1 }, { MOVE_FOCUS_ENERGY, 6 }, { MOVE_MUD_SLAP, 7 }, { MOVE_FURY_SWIPES, 9 }, { MOVE_ROCK_SMASH, 12 }, { MOVE_TAUNT, 15 }, { MOVE_ROAR, 18 }, { MOVE_TAKE_DOWN, 19 }, { MOVE_RETALIATE, 21 }, { MOVE_REST, 24 }, { MOVE_WORK_UP, 27 }, { MOVE_BRICK_BREAK, 30 }, { MOVE_HYPER_VOICE, 33 }, { MOVE_BULK_UP, 36 }, { MOVE_SUPERPOWER, 39 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sScratchetTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_BATON_PASS, MOVE_CONFUSE_RAY, MOVE_FOCUS_ENERGY, MOVE_FRUSTRATION, MOVE_HAZE, MOVE_MEMENTO, MOVE_NATURE_POWER, MOVE_QUASH, MOVE_RAPID_SPIN, MOVE_ROAR, MOVE_ROOST, MOVE_STEALTH_ROCK, MOVE_YAWN, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 23, SPECIES_TOMOHAWK}),
@@ -2780,7 +2780,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_AURA_SPHERE, 1 }, { MOVE_BULK_UP, 1 }, { MOVE_FOCUS_ENERGY, 1 }, { MOVE_HARDEN, 1 }, { MOVE_REST, 1 }, { MOVE_RETALIATE, 1 }, { MOVE_ROAR, 1 }, { MOVE_ROCK_SMASH, 1 }, { MOVE_SCRATCH, 1 }, { MOVE_TAUNT, 1 }, { MOVE_WORK_UP, 1 }, { MOVE_FURY_SWIPES, 9 }, { MOVE_AERIAL_ACE, 12 }, { MOVE_MORNING_SUN, 15 }, { MOVE_SUNNY_DAY, 15 }, { MOVE_WHIRLWIND, 18 }, { MOVE_RAIN_DANCE, 21 }, { MOVE_ROOST, 26 }, { MOVE_AIR_SLASH, 31 }, { MOVE_BRICK_BREAK, 36 }, { MOVE_HYPER_VOICE, 41 }, { MOVE_HEALING_WISH, 46 }, { MOVE_SUPERPOWER, 51 }, { MOVE_HURRICANE, 56 }, { MOVE_SKY_ATTACK, 61 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_AURA_SPHERE, 1 }, { MOVE_BULK_UP, 1 }, { MOVE_FOCUS_ENERGY, 1 }, { MOVE_HARDEN, 1 }, { MOVE_REST, 1 }, { MOVE_RETALIATE, 1 }, { MOVE_ROAR, 1 }, { MOVE_ROCK_SMASH, 1 }, { MOVE_SCRATCH, 1 }, { MOVE_TAUNT, 1 }, { MOVE_WORK_UP, 1 }, { MOVE_LEER, 1 }, { MOVE_MUD_SLAP, 7 }, { MOVE_FURY_SWIPES, 9 }, { MOVE_AERIAL_ACE, 12 }, { MOVE_MORNING_SUN, 15 }, { MOVE_SUNNY_DAY, 15 }, { MOVE_WHIRLWIND, 18 }, { MOVE_TAKE_DOWN, 19 }, { MOVE_RAIN_DANCE, 21 }, { MOVE_AIR_CUTTER, 24 }, { MOVE_ROOST, 26 }, { MOVE_AIR_SLASH, 31 }, { MOVE_BRICK_BREAK, 36 }, { MOVE_HYPER_VOICE, 41 }, { MOVE_HEALING_WISH, 46 }, { MOVE_SUPERPOWER, 51 }, { MOVE_HURRICANE, 56 }, { MOVE_SKY_ATTACK, 61 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sTomohawkTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
     },
@@ -2853,7 +2853,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ABSORB, 1 }, { MOVE_BIND, 1 }, { MOVE_WATER_GUN, 4 }, { MOVE_FIRE_SPIN, 8 }, { MOVE_REFLECT, 12 }, { MOVE_WHIRLPOOL, 16 }, { MOVE_INCINERATE, 20 }, { MOVE_BITE, 24 }, { MOVE_DIVE, 28 }, { MOVE_AQUA_RING, 32 }, { MOVE_POWER_GEM, 36 }, { MOVE_EXTRASENSORY, 40 }, { MOVE_DESTINY_BOND, 44 }, { MOVE_HYDRO_PUMP, 48 }, { MOVE_MEMENTO, 52 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ABSORB, 1 }, { MOVE_BIND, 1 }, { MOVE_EMBER, 1 }, { MOVE_WATER_GUN, 4 }, { MOVE_FIRE_SPIN, 8 }, { MOVE_REFLECT, 12 }, { MOVE_WATER_PULSE, 14 }, { MOVE_WHIRLPOOL, 16 }, { MOVE_INCINERATE, 20 }, { MOVE_BITE, 24 }, { MOVE_DIVE, 28 }, { MOVE_AQUA_RING, 32 }, { MOVE_POWER_GEM, 36 }, { MOVE_EXTRASENSORY, 40 }, { MOVE_FLAMETHROWER, 42 }, { MOVE_DESTINY_BOND, 44 }, { MOVE_HYDRO_PUMP, 48 }, { MOVE_MEMENTO, 52 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sVolkritterTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_AQUA_JET, MOVE_ASSURANCE, MOVE_CAPTIVATE, MOVE_INFESTATION, MOVE_REFLECT_TYPE, MOVE_SCARY_FACE, MOVE_TICKLE, MOVE_WATER_PULSE, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 34, SPECIES_VOLKRAKEN}),
@@ -2927,7 +2927,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_SCALD, 0 }, { MOVE_ABSORB, 1 }, { MOVE_BIND, 1 }, { MOVE_FIRE_SPIN, 1 }, { MOVE_WATER_GUN, 1 }, { MOVE_REFLECT, 12 }, { MOVE_WHIRLPOOL, 16 }, { MOVE_INCINERATE, 20 }, { MOVE_BITE, 24 }, { MOVE_DIVE, 28 }, { MOVE_AQUA_RING, 32 }, { MOVE_FIRE_LASH, 38 }, { MOVE_POWER_GEM, 44 }, { MOVE_EXTRASENSORY, 50 }, { MOVE_DESTINY_BOND, 56 }, { MOVE_HYDRO_PUMP, 62 }, { MOVE_MEMENTO, 68 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_SCALD, 0 }, { MOVE_ABSORB, 1 }, { MOVE_BIND, 1 }, { MOVE_FIRE_SPIN, 1 }, { MOVE_WATER_GUN, 1 }, { MOVE_EMBER, 1 }, { MOVE_REFLECT, 12 }, { MOVE_WATER_PULSE, 14 }, { MOVE_WHIRLPOOL, 16 }, { MOVE_INCINERATE, 20 }, { MOVE_BITE, 24 }, { MOVE_DIVE, 28 }, { MOVE_AQUA_RING, 32 }, { MOVE_FIRE_LASH, 38 }, { MOVE_FLAMETHROWER, 42 }, { MOVE_POWER_GEM, 44 }, { MOVE_EXTRASENSORY, 50 }, { MOVE_DESTINY_BOND, 56 }, { MOVE_HYDRO_PUMP, 62 }, { MOVE_MEMENTO, 68 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sVolkrakenTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
     },
@@ -3000,7 +3000,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ABSORB, 1 }, { MOVE_LEER, 1 }, { MOVE_FURY_ATTACK, 5 }, { MOVE_FURY_CUTTER, 10 }, { MOVE_ICE_SHARD, 15 }, { MOVE_ICY_WIND, 20 }, { MOVE_FOCUS_ENERGY, 25 }, { MOVE_AVALANCHE, 31 }, { MOVE_SLASH, 35 }, { MOVE_X_SCISSOR, 40 }, { MOVE_ICICLE_CRASH, 45 }, { MOVE_BUG_BUZZ, 50 }, { MOVE_SHEER_COLD, 55 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ABSORB, 1 }, { MOVE_LEER, 1 }, { MOVE_POWDER_SNOW, 4 }, { MOVE_FURY_ATTACK, 5 }, { MOVE_FURY_CUTTER, 10 }, { MOVE_BUG_BITE, 12 }, { MOVE_ICE_SHARD, 15 }, { MOVE_ICY_WIND, 20 }, { MOVE_FOCUS_ENERGY, 25 }, { MOVE_SCREECH, 27 }, { MOVE_AVALANCHE, 31 }, { MOVE_SLASH, 35 }, { MOVE_ICE_BEAM, 38 }, { MOVE_X_SCISSOR, 40 }, { MOVE_ICICLE_CRASH, 45 }, { MOVE_BUG_BUZZ, 50 }, { MOVE_SHEER_COLD, 55 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sSyclarTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_BUG_BITE, MOVE_COUNTER, MOVE_DOUBLE_EDGE, MOVE_EARTH_POWER, MOVE_FELL_STINGER, MOVE_PIN_MISSILE, MOVE_SIGNAL_BEAM, MOVE_SPIKES, MOVE_STRING_SHOT, MOVE_STRUGGLE_BUG, MOVE_SUPERPOWER, MOVE_TAIL_GLOW, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_SYCLANT}),
@@ -3074,7 +3074,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ABSORB, 1 }, { MOVE_FURY_ATTACK, 1 }, { MOVE_FURY_CUTTER, 1 }, { MOVE_ICE_PUNCH, 1 }, { MOVE_ICICLE_SPEAR, 1 }, { MOVE_LEER, 1 }, { MOVE_ICE_SHARD, 15 }, { MOVE_ICY_WIND, 20 }, { MOVE_FOCUS_ENERGY, 25 }, { MOVE_AVALANCHE, 33 }, { MOVE_SLASH, 39 }, { MOVE_X_SCISSOR, 46 }, { MOVE_ICICLE_CRASH, 53 }, { MOVE_BUG_BUZZ, 60 }, { MOVE_SHEER_COLD, 67 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ABSORB, 1 }, { MOVE_FURY_ATTACK, 1 }, { MOVE_FURY_CUTTER, 1 }, { MOVE_ICE_PUNCH, 1 }, { MOVE_ICICLE_SPEAR, 1 }, { MOVE_LEER, 1 }, { MOVE_POWDER_SNOW, 4 }, { MOVE_BUG_BITE, 12 }, { MOVE_ICE_SHARD, 15 }, { MOVE_ICY_WIND, 20 }, { MOVE_FOCUS_ENERGY, 25 }, { MOVE_SCREECH, 27 }, { MOVE_AVALANCHE, 33 }, { MOVE_ICE_BEAM, 38 }, { MOVE_SLASH, 39 }, { MOVE_X_SCISSOR, 46 }, { MOVE_ICICLE_CRASH, 53 }, { MOVE_BUG_BUZZ, 60 }, { MOVE_SHEER_COLD, 67 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sSyclantTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
     },
@@ -3147,7 +3147,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_GUST, 1 }, { MOVE_HELPING_HAND, 1 }, { MOVE_TAILWIND, 4 }, { MOVE_ACROBATICS, 8 }, { MOVE_ENCORE, 12 }, { MOVE_AERIAL_ACE, 16 }, { MOVE_TOXIC_SPIKES, 20 }, { MOVE_KNOCK_OFF, 24 }, { MOVE_FOLLOW_ME, 28 }, { MOVE_WHIRLWIND, 32 }, { MOVE_SLUDGE_BOMB, 36 }, { MOVE_TOXIC, 40 }, { MOVE_SAFEGUARD, 44 }, { MOVE_REST, 48 }, { MOVE_GUNK_SHOT, 52 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_GUST, 1 }, { MOVE_HELPING_HAND, 1 }, { MOVE_POISON_STING, 1 }, { MOVE_TAILWIND, 4 }, { MOVE_ACROBATICS, 8 }, { MOVE_MUD_SLAP, 10 }, { MOVE_ENCORE, 12 }, { MOVE_AERIAL_ACE, 16 }, { MOVE_SLUDGE, 18 }, { MOVE_TOXIC_SPIKES, 20 }, { MOVE_KNOCK_OFF, 24 }, { MOVE_FOLLOW_ME, 28 }, { MOVE_WHIRLWIND, 32 }, { MOVE_SLUDGE_BOMB, 36 }, { MOVE_TOXIC, 40 }, { MOVE_SAFEGUARD, 44 }, { MOVE_REST, 48 }, { MOVE_GUNK_SHOT, 52 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sBreeziTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_BLOCK, MOVE_COPYCAT, MOVE_DISABLE, MOVE_DOUBLE_EDGE, MOVE_ENTRAINMENT, MOVE_FOLLOW_ME, MOVE_HEALING_WISH, MOVE_MAGIC_ROOM, MOVE_METRONOME, MOVE_ME_FIRST, MOVE_MIMIC, MOVE_SAND_TOMB, MOVE_SELF_DESTRUCT, MOVE_SPIKES, MOVE_WISH, MOVE_WONDER_ROOM, MOVE_UNAVAILABLE },
         .evolutions = EVOLUTION({EVO_LEVEL, 33, SPECIES_FIDGIT}),
@@ -3218,7 +3218,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_DRILL_RUN, 0 }, { MOVE_ACROBATICS, 1 }, { MOVE_AERIAL_ACE, 1 }, { MOVE_ENCORE, 1 }, { MOVE_FOLLOW_ME, 1 }, { MOVE_GASTRO_ACID, 1 }, { MOVE_GUST, 1 }, { MOVE_HELPING_HAND, 1 }, { MOVE_REST, 1 }, { MOVE_SAFEGUARD, 1 }, { MOVE_TAILWIND, 1 }, { MOVE_WIDE_GUARD, 12 }, { MOVE_RAPID_SPIN, 16 }, { MOVE_TOXIC_SPIKES, 20 }, { MOVE_KNOCK_OFF, 24 }, { MOVE_BODY_SLAM, 28 }, { MOVE_WHIRLWIND, 32 }, { MOVE_SLUDGE_BOMB, 38 }, { MOVE_TOXIC, 44 }, { MOVE_GRAVITY, 50 }, { MOVE_EARTH_POWER, 56 }, { MOVE_GUNK_SHOT, 62 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_DRILL_RUN, 0 }, { MOVE_ACROBATICS, 1 }, { MOVE_AERIAL_ACE, 1 }, { MOVE_ENCORE, 1 }, { MOVE_FOLLOW_ME, 1 }, { MOVE_GASTRO_ACID, 1 }, { MOVE_GUST, 1 }, { MOVE_HELPING_HAND, 1 }, { MOVE_REST, 1 }, { MOVE_SAFEGUARD, 1 }, { MOVE_TAILWIND, 1 }, { MOVE_POISON_STING, 1 }, { MOVE_MUD_SLAP, 10 }, { MOVE_WIDE_GUARD, 12 }, { MOVE_RAPID_SPIN, 16 }, { MOVE_SLUDGE, 18 }, { MOVE_TOXIC_SPIKES, 20 }, { MOVE_KNOCK_OFF, 24 }, { MOVE_MUD_SHOT, 26 }, { MOVE_BODY_SLAM, 28 }, { MOVE_WHIRLWIND, 32 }, { MOVE_SLUDGE_BOMB, 38 }, { MOVE_TOXIC, 44 }, { MOVE_GRAVITY, 50 }, { MOVE_EARTH_POWER, 56 }, { MOVE_GUNK_SHOT, 62 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sFidgitTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
     },
