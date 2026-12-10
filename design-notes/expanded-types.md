@@ -196,3 +196,7 @@ Parasect replaces hidden Damp with Wonder Guard; Paras retains its existing abil
 ## Generation VI roster audit — approved implementation
 
 Skiddo becomes Grass/Normal; Gogoat Grass/Ground. Litleo and Pyroar retain Fire/Normal; Mega Pyroar becomes Fire/Sound and inherits the base learnset, including Uproar. Amaura and Aurorus retain Rock/Ice with Crystal coverage. Existing Delphox, Noivern, Carbink, Diancie and Hoopa retypes are preserved. Dedenne gains field support while retaining Nuzzle as its core utility; Clauncher and Clawitzer receive the non-Origin Pulse Mega Launcher pool. Hyper Voice stays Normal. No stat or ability changes. No Boomburst or Torch Song for Pyroar.
+
+## Approved Generation VII roster audit
+
+Only Toucannon (Sound/Flying) and Nihilego (Crystal/Poison) are retyped. Pikipek and Trumbeak retain Normal/Flying. Preserve all other species typings, stats, abilities, egg groups and existing moves; Minior remains Rock/Cosmic. Toucannon gains physical Sound STAB and Uproar, Nihilego gains Crystal progression and Focusing Lens plus Twin Beam. No new Boomburst or Torch Song recipients. Cosmoem retains level 53 non-night Solgaleo / night Lunala evolution. Expanded Silvally forms remain separate systems work.
