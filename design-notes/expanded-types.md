@@ -192,3 +192,7 @@ Feraligatr Water/Dark (Totodile and Croconaw remain Water; Mega remains Water/Dr
 Elgyem and Beheeyem become Cosmic/Psychic; Woobat and Swoobat Psychic/Sound with Flying coverage retained; Cryogonal Ice/Crystal with Levitate unchanged. No other Gen V retypes. Preserve Escavalier coverage limits, Trubbish/Garbodor Poison, existing regional forms, stats, abilities and egg groups. Expand curated coverage including Zebstrika and Klinklang Sound moves; no new Torch Song or Boomburst recipients. Preserve mono-Ice identity; Crystal is reserved for compelling crystalline designs rather than generic ice bodies.
 
 Parasect replaces hidden Damp with Wonder Guard; Paras retains its existing abilities. Both gain Leech Seed, Spikes, Toxic Spikes and Sticky Web, not Stealth Rock. No stat changes or additional recovery expansion. Playtest Wonder Guard redirection and hazard stacking.
+
+## Generation VI roster audit — approved implementation
+
+Skiddo becomes Grass/Normal; Gogoat Grass/Ground. Litleo and Pyroar retain Fire/Normal; Mega Pyroar becomes Fire/Sound and inherits the base learnset, including Uproar. Amaura and Aurorus retain Rock/Ice with Crystal coverage. Existing Delphox, Noivern, Carbink, Diancie and Hoopa retypes are preserved. Dedenne gains field support while retaining Nuzzle as its core utility; Clauncher and Clawitzer receive the non-Origin Pulse Mega Launcher pool. Hyper Voice stays Normal. No stat or ability changes. No Boomburst or Torch Song for Pyroar.
