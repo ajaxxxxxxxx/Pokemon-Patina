@@ -2902,3 +2902,15 @@ static const u16 sCapCrucibelleForms[] = {
 #endif
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaPSYDUCKForms[] = {
+    SPECIES_PSYDUCK,
+    SPECIES_PSYDUCK_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaGOLDUCKForms[] = {
+    SPECIES_GOLDUCK,
+    SPECIES_GOLDUCK_PATINA,
+    FORM_SPECIES_END,
+};

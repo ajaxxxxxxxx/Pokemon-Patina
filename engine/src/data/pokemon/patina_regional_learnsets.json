@@ -2407,5 +2407,144 @@
         "MOVE_MOONBLAST"
       ]
     ]
+  },
+  "PSYDUCK_PATINA": {
+    "base": "PSYDUCK",
+    "symbol": "PsyduckPatina",
+    "base_symbol": "Psyduck",
+    "remove": [
+      "MOVE_WATER_GUN",
+      "MOVE_WATER_PULSE",
+      "MOVE_HYDRO_PUMP",
+      "MOVE_SURF",
+      "MOVE_SCALD",
+      "MOVE_MUDDY_WATER",
+      "MOVE_DIVE",
+      "MOVE_WATERFALL",
+      "MOVE_BRINE",
+      "MOVE_BUBBLE",
+      "MOVE_BUBBLE_BEAM",
+      "MOVE_SOAK",
+      "MOVE_PSYCHIC",
+      "MOVE_PSYSHOCK",
+      "MOVE_FUTURE_SIGHT",
+      "MOVE_CALM_MIND",
+      "MOVE_NASTY_PLOT",
+      "MOVE_PSYBEAM"
+    ],
+    "add": [
+      "MOVE_TAUNT",
+      "MOVE_KNOCK_OFF",
+      "MOVE_THIEF",
+      "MOVE_ZEN_HEADBUTT",
+      "MOVE_AQUA_TAIL",
+      "MOVE_CORRODE",
+      "MOVE_CORROSIVE_TERRAIN"
+    ],
+    "level_add": [
+      [
+        3,
+        "MOVE_ETCH"
+      ],
+      [
+        7,
+        "MOVE_BITE"
+      ],
+      [
+        13,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
+        20,
+        "MOVE_CAUSTIC_FANG"
+      ],
+      [
+        27,
+        "MOVE_ASSURANCE"
+      ],
+      [
+        32,
+        "MOVE_CORROSIVE_CLAW"
+      ]
+    ]
+  },
+  "GOLDUCK_PATINA": {
+    "base": "GOLDUCK",
+    "symbol": "GolduckPatina",
+    "base_symbol": "Golduck",
+    "remove": [
+      "MOVE_WATER_GUN",
+      "MOVE_WATER_PULSE",
+      "MOVE_HYDRO_PUMP",
+      "MOVE_SURF",
+      "MOVE_SCALD",
+      "MOVE_MUDDY_WATER",
+      "MOVE_DIVE",
+      "MOVE_WATERFALL",
+      "MOVE_BRINE",
+      "MOVE_BUBBLE",
+      "MOVE_BUBBLE_BEAM",
+      "MOVE_SOAK",
+      "MOVE_PSYCHIC",
+      "MOVE_PSYSHOCK",
+      "MOVE_FUTURE_SIGHT",
+      "MOVE_CALM_MIND",
+      "MOVE_NASTY_PLOT",
+      "MOVE_PSYBEAM"
+    ],
+    "add": [
+      "MOVE_TAUNT",
+      "MOVE_KNOCK_OFF",
+      "MOVE_THIEF",
+      "MOVE_ZEN_HEADBUTT",
+      "MOVE_AQUA_TAIL",
+      "MOVE_CORRODE",
+      "MOVE_CORROSIVE_TERRAIN",
+      "MOVE_CRUNCH",
+      "MOVE_CORROSIVE_PUNCH",
+      "MOVE_DISSOLVING_STRIKE"
+    ],
+    "level_add": [
+      [
+        3,
+        "MOVE_ETCH"
+      ],
+      [
+        7,
+        "MOVE_BITE"
+      ],
+      [
+        13,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
+        20,
+        "MOVE_CAUSTIC_FANG"
+      ],
+      [
+        27,
+        "MOVE_ASSURANCE"
+      ],
+      [
+        0,
+        "MOVE_CORROSIVE_CLAW"
+      ],
+      [
+        37,
+        "MOVE_CRUNCH"
+      ],
+      [
+        43,
+        "MOVE_CORROSIVE_PUNCH"
+      ],
+      [
+        50,
+        "MOVE_CORROSIVE_TERRAIN"
+      ],
+      [
+        56,
+        "MOVE_DISSOLVING_STRIKE"
+      ]
+    ]
   }
 }
