@@ -25,6 +25,16 @@ Industry need not be inherently evil; exploitation and commodification are the t
 Mewtwo exploits real human wrongdoing as a means of turning legendary Pokemon against humanity, rather than directly being the source of any damage/catastrophe directly.
 Post-League Mewtwo conflict reflects legendary quest outcomes through the Legendary Gauntlet. Do not require sponsorship to access core story.
 
+## Early environmental plot — Castform and the weather gym
+
+Castform is an early target of Team Gild's environmental damage plot, foreshadowing their eventual pursuit of Vitriol. A corporation keeps Castform under observation and control, publicly promising to use its weather-changing abilities to rehabilitate a local area damaged by industry. In practice, the corporation is preoccupied with using Castform to operate the weather-based gym it sponsors. League obligations, gym challenges and the commercial value of the attraction continually take precedence over the promised restoration, leaving the affected area damaged.
+
+Team Gild openly intends to seize Castform and weaponize weather control to hold entire towns hostage. They are unusually candid about their criminal goal, while pointing out the hypocrisy of the corporation: the local environment is already being sacrificed to satisfy the Elite Four and sustain the Pokemon gym economy. Their criticism of the corporation is substantially justified; their proposed exploitation of Castform and the towns is not. Defeating Team Gild should not by itself imply that corporate neglect has been resolved.
+
+Suggested dramatic contrast (draft dialogue): "We're going to hold towns hostage with the weather. At least we're honest about it. They promised to fix this place, and look at it. Can't spare their Castform, can they? The Elite Four needs its gym, and the gym needs its customers."
+
+Catalyst Industries is the provisional corporate sponsor, consistent with its existing environmental-control gym assignment. The exact town, badge order, industrial damage, custody arrangements, encounter sequence, player choices and Castform's eventual fate remain TBD. The incident should occur early in the criminal plot and establish weather control as a commercially and politically valuable resource before the Vitriol climax. See [Catalyst gym](factions-groups-gyms.md#catalyst--environmental-control-draft).
+
 ## Pre-Gym-6 road closure — fugitive former Gym Leader
 
 A criminal act involving Team Gild closes the roads to the sixth Gym's city for investigation. Progress requires entering Second Chance Reserve and seeking a local expert: its most cynical trainer, a former Gym Leader forced out after refusing sponsorship because he foresaw the commercialization of competitive breeding and mass abandonment. He briefly joined Team Gild believing it could overthrow corporate power, participated in the criminal act, and hides in the reserve because it is the last place acquaintances would expect him to be. Exact identity, former gym assignment, crime and investigation details TBD.

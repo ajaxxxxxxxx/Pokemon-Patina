@@ -44,6 +44,8 @@ Gym requirements:
 Proposed assignments (not gym order): Catalyst = environmental control (doubles leader); Pedigree = Trick Room (doubles leader); Bountiful = late-game endurance (singles leader); Discovery, Eden, Victory, PokeWonder and Heritage = singles leaders. All still include both formats among their trainers.
 
 ### Catalyst — environmental control (draft)
+The gym's weather infrastructure is provisionally linked to a Castform kept under corporate observation/control. Catalyst publicly promises to use it to restore a nearby industry-damaged area, but gym operations take priority and restoration never materializes. This makes Castform an early Team Gild target; see [early environmental plot](narrative-outline.md#early-environmental-plot--castform-and-the-weather-gym). The sponsor assignment remains provisional; no gym order or leader identity is established by this note.
+
 Industrial testing chambers with enforced conditions tailored to each opponent. Candidate rule: initial weather/terrain persists without natural expiration, but can be replaced by player moves/abilities; both sides benefit normally. Alternatives are ordinary five-turn initial conditions or locked conditions; exact rule TBD.
 
 | Chamber | Conditions | Example Pokemon |
