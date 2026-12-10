@@ -5167,8 +5167,10 @@
     "MOVE_SUBSTITUTE"
   ],
   "GLACEON": [
+    "MOVE_DIAMOND_EDGE",
     "MOVE_ENDURE",
     "MOVE_FACADE",
+    "MOVE_GLEAM",
     "MOVE_PROTECT",
     "MOVE_REST",
     "MOVE_SUBSTITUTE"
@@ -5798,9 +5800,11 @@
     "MOVE_TWIN_BEAM"
   ],
   "MR_MIME_GALAR": [
+    "MOVE_MAGICAL_LEAF",
     "MOVE_TWIN_BEAM"
   ],
   "MR_RIME": [
+    "MOVE_MAGICAL_LEAF",
     "MOVE_TWIN_BEAM"
   ],
   "NATU": [
@@ -5813,6 +5817,8 @@
     "MOVE_TWIN_BEAM"
   ],
   "MISMAGIUS": [
+    "MOVE_MAGIC_POWDER",
+    "MOVE_SPOOKY_TERRAIN",
     "MOVE_TWIN_BEAM"
   ],
   "BANETTE": [
@@ -5947,5 +5953,101 @@
     "MOVE_METEOR_SHOWER",
     "MOVE_MYSTICAL_FIRE",
     "MOVE_WISH"
+  ],
+  "RAMPARDOS": [
+    "MOVE_CRYSTAL_EDGE",
+    "MOVE_DRAGON_DANCE",
+    "MOVE_DRAGON_RUSH",
+    "MOVE_SHELL_SMASH"
+  ],
+  "CRANIDOS": [
+    "MOVE_CRYSTAL_EDGE",
+    "MOVE_DRAGON_BREATH"
+  ],
+  "KRICKETUNE": [
+    "MOVE_POWER_CHORD"
+  ],
+  "CHIMECHO": [
+    "MOVE_ENCHANTED_TERRAIN",
+    "MOVE_POWER_CHORD"
+  ],
+  "BASTIODON": [
+    "MOVE_CRYSTAL_EDGE",
+    "MOVE_FOCUSING_LENS"
+  ],
+  "SHIELDON": [
+    "MOVE_CRYSTAL_EDGE"
+  ],
+  "TORTERRA": [
+    "MOVE_CRYSTAL_EDGE"
+  ],
+  "SUDOWOODO": [
+    "MOVE_CRYSTAL_EDGE",
+    "MOVE_DIAMOND_EDGE"
+  ],
+  "BONSLY": [
+    "MOVE_CRYSTAL_EDGE"
+  ],
+  "RHYPERIOR": [
+    "MOVE_CRYSTAL_EDGE"
+  ],
+  "PROBOPASS": [
+    "MOVE_DIAMOND_EDGE",
+    "MOVE_FOCUSING_LENS",
+    "MOVE_GLEAM"
+  ],
+  "MAGNEZONE": [
+    "MOVE_DIAMOND_EDGE",
+    "MOVE_FOCUSING_LENS",
+    "MOVE_GLEAM"
+  ],
+  "BRONZONG": [
+    "MOVE_FOCUSING_LENS"
+  ],
+  "ELECTIVIRE": [
+    "MOVE_RESONANT_PUNCH"
+  ],
+  "MAGMORTAR": [
+    "MOVE_RESONANT_PUNCH"
+  ],
+  "AMBIPOM": [
+    "MOVE_ECHO_STRIKE",
+    "MOVE_RESONANT_PUNCH"
+  ],
+  "HIPPOWDON": [
+    "MOVE_TAR_PIT"
+  ],
+  "SKUNTANK": [
+    "MOVE_ACID",
+    "MOVE_TAR_PIT"
+  ],
+  "TANGROWTH": [
+    "MOVE_TAR_PIT"
+  ],
+  "ROSERADE": [
+    "MOVE_ACID",
+    "MOVE_ACID_SPRAY"
+  ],
+  "DRAPION": [
+    "MOVE_ACID",
+    "MOVE_ACID_SPRAY"
+  ],
+  "TOXICROAK": [
+    "MOVE_ACID"
+  ],
+  "LICKILICKY": [
+    "MOVE_ACID",
+    "MOVE_ACID_SPRAY"
+  ],
+  "SPIRITOMB": [
+    "MOVE_SPOOKY_TERRAIN"
+  ],
+  "PORYGON_Z": [
+    "MOVE_EERIE_SPELL",
+    "MOVE_PSYCHIC_NOISE"
+  ],
+  "REGIGIGAS": [
+    "MOVE_CRYSTAL_EDGE",
+    "MOVE_RESONANT_PUNCH"
   ]
 }

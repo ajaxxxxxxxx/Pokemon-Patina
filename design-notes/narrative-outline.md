@@ -109,3 +109,9 @@ Post-Elite Four, Mewtwo is reached through a gym-like dungeon with consecutive b
 
 ## Eden plot
 Eden falsely markets Plusle/Minun as sex variants of first-generation Pikachu and blames trainers for failed evolution. It manipulates daycare eggs to sustain the lie. Its larger project is to remove Magikarp from circulation and manufacture rarity. See [factions](factions-groups-gyms.md) and [sidequests](sidequests.md).
+
+## Deferred: Creation Trio artifact quest (revisit during plot development)
+
+Do not implement species, form, item, or battle changes yet. Direct involvement of Dialga, Palkia, Giratina, Cresselia and Darkrai should wait until after Gym 6. Revisit when developing the late-game plot.
+
+Proposed mechanic: Dialga and Palkia default to Cosmic/Dragon; holding Adamant Orb restores Steel/Dragon for Dialga, and holding Lustrous Orb restores Water/Dragon for Palkia. Giratina Altered remains Ghost/Dragon; Origin becomes Ghost/Cosmic. This creates meaningful held-item and matchup choices. Exact behavior of Adamant Crystal, Lustrous Globe and Griseous Core remains undecided. Preserve signature moves and current entries until a later implementation decision. Potential quest: find, recover and return their respective artifacts; tie into existing plot and Mewtwo's recruitment consequences only where appropriate. No specific theft, corporate involvement or encounter sequence is finalized.
