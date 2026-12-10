@@ -175,3 +175,9 @@ Use normal move-defined secondary-effect probability hooks for Ominous Wind and 
 
 ### Spooky Terrain (implemented, testing pending)
 - Ghost status setter, 10 PP. Standard terrain duration and replacement. Grounded sleeping or Comatose Pokemon on either side lose 1/8 maximum HP per turn (minimum 1), independently of Bad Dreams, Nightmare and weather; Magic Guard prevents damage, Overcoat and Safety Goggles do not. Rest remains usable. Grounded Normal defensive type component is neutral against Ghost, including inverse battles; other type factors are preserved. No blanket Ghost damage boost or Fighting/Normal immunity bypass. Reuses Psychic Terrain visuals; Nature Power becomes Shadow Ball, Terrain Pulse becomes Ghost, Secret Power lowers Sp. Def. No dedicated seed or learnset distribution yet.
+
+### Additional move suite and breeding policy
+- Regional forms and regional-exclusive evolutions retain ancestral Egg Groups. Curated egg moves may recover stronger attacks of the lost typing; do not automatically grant every ancestral attack.
+- Crystal: Diamond Edge (Air Cutter analogue), Crystal Edge (Razor Leaf analogue), Gleam (Mud-Slap analogue). Rollout is common early Crystal-family coverage; Twin Beam (unchanged Psychic typing) is midgame coverage around level 35 for suitable Crystal and Magic families.
+- Acid and Acid Spray become Acid; retain existing Poison-family access. Tar Pit is an Acid Sand Tomb analogue.
+- Comet Punch becomes Cosmic; preserve existing compatibility.

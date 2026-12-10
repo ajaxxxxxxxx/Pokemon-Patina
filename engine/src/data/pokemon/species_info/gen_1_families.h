@@ -7926,7 +7926,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sPsyduckPatinaLevelUpLearnset,
         .teachableLearnset = sPsyduckPatinaTeachableLearnset,
-        .eggMoveLearnset = sPsyduckEggMoveLearnset,
+        .eggMoveLearnset = sPsyduckPatinaEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 33, SPECIES_GOLDUCK_PATINA}),
         .formSpeciesIdTable = sPatinaPSYDUCKForms,
         .isPatinianForm = TRUE,

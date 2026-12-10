@@ -124,7 +124,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "2 to 5 times."),
         .effect = EFFECT_HIT,
         .power = 18,
-        .type = TYPE_NORMAL,
+        .type = TYPE_COSMIC,
         .accuracy = 85,
         .pp = 15,
         .target = TARGET_SELECTED,
@@ -1415,7 +1415,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         #endif
         .effect = EFFECT_HIT,
         .power = 40,
-        .type = TYPE_POISON,
+        .type = TYPE_ACID,
         .accuracy = 100,
         .pp = 30,
         .target = TARGET_BOTH,
@@ -13590,7 +13590,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Harshly lowers Sp. Def."),
         .effect = EFFECT_HIT,
         .power = 40,
-        .type = TYPE_POISON,
+        .type = TYPE_ACID,
         .accuracy = 100,
         .pp = 20,
         .target = TARGET_SELECTED,
@@ -25160,6 +25160,108 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestEffect = CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED,
         .contestCategory = CONTEST_CATEGORY_BEAUTY,
         .battleAnimScript = gBattleAnimMove_PsychicTerrain,
+    },
+
+
+    [MOVE_DIAMOND_EDGE] =
+    {
+        .name = COMPOUND_STRING("Diamond Edge"),
+        .description = COMPOUND_STRING(
+            "Cuts foes with crystals.\n"
+            "High critical-hit ratio."),
+        .effect = EFFECT_HIT,
+        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 60 : 55,
+        .type = TYPE_CRYSTAL,
+        .accuracy = 95,
+        .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
+        .pp = 25,
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .slicingMove = TRUE,
+        .contestEffect = C_UPDATED_MOVE_EFFECTS >= GEN_6 ? CONTEST_EFFECT_HIGHLY_APPEALING : CONTEST_EFFECT_STARTLE_MONS_SAME_TYPE_APPEAL,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_PowerGem,
+        .validApprenticeMove = TRUE,
+    },
+
+    [MOVE_CRYSTAL_EDGE] =
+    {
+        .name = COMPOUND_STRING("Crystal Edge"),
+        .description = COMPOUND_STRING(
+            "Cuts foes with sharp gems.\n"
+            "High critical-hit ratio."),
+        .effect = EFFECT_HIT,
+        .power = 55,
+        .type = TYPE_CRYSTAL,
+        .accuracy = 95,
+        .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
+        .pp = 25,
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .slicingMove = TRUE,
+        .contestEffect = C_UPDATED_MOVE_EFFECTS >= GEN_6 ? CONTEST_EFFECT_HIGHLY_APPEALING : CONTEST_EFFECT_AFFECTED_BY_PREV_APPEAL,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_RazorLeaf,
+        .validApprenticeMove = TRUE,
+    },
+
+    [MOVE_GLEAM] =
+    {
+        .name = COMPOUND_STRING("Gleam"),
+        .description = COMPOUND_STRING(
+            "Dazzles the foe to lower\n"
+            "its accuracy."),
+        .effect = EFFECT_HIT,
+        .power = 20,
+        .type = TYPE_CRYSTAL,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .accuracy = 1,
+            .chance = 100,
+        }),
+        .contestEffect = C_UPDATED_MOVE_EFFECTS >= GEN_6 ? CONTEST_EFFECT_WORSEN_CONDITION_OF_PREV_MONS : CONTEST_EFFECT_STARTLE_MON_WITH_JUDGES_ATTENTION,
+        .contestCategory = CONTEST_CATEGORY_CUTE,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Flash,
+        .validApprenticeMove = TRUE,
+    },
+
+    [MOVE_TAR_PIT] =
+    {
+        .name = COMPOUND_STRING("Tar Pit"),
+        .description = COMPOUND_STRING(
+            "Traps the foe in sticky tar\n"
+            "for "BINDING_TURNS" turns."),
+        .effect = EFFECT_HIT,
+        .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 35 : 15,
+        .type = TYPE_ACID,
+        .accuracy = B_UPDATED_MOVE_DATA >= GEN_5 ? 85 : 70,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_WRAP,
+            .argument.wrapped = B_MSG_WRAPPED_TAR_PIT,
+        }),
+        .contestEffect = CONTEST_EFFECT_DONT_EXCITE_AUDIENCE,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_SandTomb,
+        .validApprenticeMove = TRUE,
     },
 
 };

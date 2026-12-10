@@ -2439,7 +2439,8 @@
       "MOVE_ZEN_HEADBUTT",
       "MOVE_AQUA_TAIL",
       "MOVE_CORRODE",
-      "MOVE_CORROSIVE_TERRAIN"
+      "MOVE_CORROSIVE_TERRAIN",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
       [
@@ -2453,6 +2454,10 @@
       [
         13,
         "MOVE_CAUSTIC_RUSH"
+      ],
+      [
+        16,
+        "MOVE_TAR_PIT"
       ],
       [
         20,
@@ -2502,9 +2507,14 @@
       "MOVE_CORROSIVE_TERRAIN",
       "MOVE_CRUNCH",
       "MOVE_CORROSIVE_PUNCH",
-      "MOVE_DISSOLVING_STRIKE"
+      "MOVE_DISSOLVING_STRIKE",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
+      [
+        0,
+        "MOVE_CORROSIVE_CLAW"
+      ],
       [
         3,
         "MOVE_ETCH"
@@ -2518,16 +2528,16 @@
         "MOVE_CAUSTIC_RUSH"
       ],
       [
+        19,
+        "MOVE_TAR_PIT"
+      ],
+      [
         20,
         "MOVE_CAUSTIC_FANG"
       ],
       [
         27,
         "MOVE_ASSURANCE"
-      ],
-      [
-        0,
-        "MOVE_CORROSIVE_CLAW"
       ],
       [
         37,
