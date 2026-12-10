@@ -181,3 +181,7 @@ Use normal move-defined secondary-effect probability hooks for Ominous Wind and 
 - Crystal: Diamond Edge (Air Cutter analogue), Crystal Edge (Razor Leaf analogue), Gleam (Mud-Slap analogue). Rollout is common early Crystal-family coverage; Twin Beam (unchanged Psychic typing) is midgame coverage around level 35 for suitable Crystal and Magic families.
 - Acid and Acid Spray become Acid; retain existing Poison-family access. Tar Pit is an Acid Sand Tomb analogue.
 - Comet Punch becomes Cosmic; preserve existing compatibility.
+
+## Approved Generation II roster audit
+
+Feraligatr Water/Dark (Totodile and Croconaw remain Water; Mega remains Water/Dragon); Noctowl Magic/Flying (Hoothoot unchanged); Raikou Electric/Sound; Entei Fire/Ground; Suicune Water/Cosmic. Preserve existing species stats, abilities, egg groups and all other typings. Ledian retains Bug/Flying with comprehensive punches, priority and setup. Lugia gains Cosmic coverage; Ho-Oh gains Magic and Cosmic coverage. Sunflora remains Grass pending Sumflarea. Level-up and potential teachable additions are additive; no new Torch Song or Boomburst recipients.
