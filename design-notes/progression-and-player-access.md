@@ -20,7 +20,7 @@ Use these bands to plan route encounters, trainer levels, gym teams and resource
 
 ## Early weather gym access — Hemlock's research assignment
 
-The environmental-control gym is Gym 1 or Gym 2 (exact placement TBD). Professor Hemlock sends the player to investigate the district's persistent weather anomalies as a research assistant. Recovering and delivering all three corporate weather-control apparatus components is required to reopen the gym. Team Gild's subsequent theft of Castform does not revoke access. Rescue and the clue-driven environmental restoration are optional parallel objectives, never mandatory gates for League progression. See [Castform narrative arc](narrative-outline.md#early-environmental-plot--castform-and-the-weather-gym).
+The environmental-control gym is Gym 1 or Gym 2 (exact placement TBD). Professor Hemlock sends the player to investigate the district's persistent weather anomalies as a research assistant. Recovering and delivering all three Weather Goggles components is required to reopen the gym: scientists assemble them for safe access to a hazardous section of their facility. Team Gild's subsequent theft of Castform does not revoke access. Rescue and returning to neutralize the weather-control device with Castform wearing the assembled Weather Goggles are optional parallel objectives, never mandatory gates for League progression. The assembled goggles must remain accessible to unsponsored players after the mandatory delivery. See [Castform narrative arc](narrative-outline.md#early-environmental-plot--castform-and-the-weather-gym).
 
 ## Adaptive party-wide Exp. Share
 
