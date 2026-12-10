@@ -5444,5 +5444,317 @@
   ],
   "SANDSLASH_ALOLA": [
     "MOVE_FOCUSING_LENS"
+  ],
+  "BUTTERFREE": [
+    "MOVE_MAGICAL_LEAF",
+    "MOVE_STRUGGLE_BUG"
+  ],
+  "BEEDRILL": [
+    "MOVE_BUG_BUZZ"
+  ],
+  "PIDGEY": [
+    "MOVE_AIR_CUTTER",
+    "MOVE_ECHOED_VOICE"
+  ],
+  "PIDGEOTTO": [
+    "MOVE_AIR_CUTTER",
+    "MOVE_ECHOED_VOICE"
+  ],
+  "PIDGEOT": [
+    "MOVE_AIR_CUTTER",
+    "MOVE_EAR_SPLITTER"
+  ],
+  "RATTATA": [
+    "MOVE_ECHO_STRIKE"
+  ],
+  "RATICATE": [
+    "MOVE_ECHO_STRIKE"
+  ],
+  "SPEAROW": [
+    "MOVE_ECHO_STRIKE",
+    "MOVE_PLUCK",
+    "MOVE_SCREECH"
+  ],
+  "FEAROW": [
+    "MOVE_EAR_SPLITTER",
+    "MOVE_ECHO_STRIKE",
+    "MOVE_SCREECH"
+  ],
+  "EKANS": [
+    "MOVE_CAUSTIC_SPIT"
+  ],
+  "ARBOK": [
+    "MOVE_CAUSTIC_FANG",
+    "MOVE_CAUSTIC_SPIT"
+  ],
+  "PIKACHU": [
+    "MOVE_ECHO_STRIKE"
+  ],
+  "NIDOKING": [
+    "MOVE_EAR_SPLITTER"
+  ],
+  "CLEFAIRY": [
+    "MOVE_WISH"
+  ],
+  "CLEFABLE": [
+    "MOVE_EERIE_SPELL"
+  ],
+  "JIGGLYPUFF": [
+    "MOVE_ECHO_STRIKE"
+  ],
+  "WIGGLYTUFF": [
+    "MOVE_PSYCHIC_NOISE",
+    "MOVE_RESONANT_PUNCH"
+  ],
+  "ODDISH": [
+    "MOVE_MAGICAL_LEAF"
+  ],
+  "GLOOM": [
+    "MOVE_AROMATHERAPY",
+    "MOVE_MAGICAL_LEAF"
+  ],
+  "VILEPLUME": [
+    "MOVE_AROMATHERAPY"
+  ],
+  "PARAS": [
+    "MOVE_INFESTATION",
+    "MOVE_LEECH_LIFE",
+    "MOVE_MEGA_DRAIN"
+  ],
+  "PARASECT": [
+    "MOVE_BUG_BUZZ",
+    "MOVE_INFESTATION",
+    "MOVE_LEECH_LIFE",
+    "MOVE_MEGA_DRAIN"
+  ],
+  "VENONAT": [
+    "MOVE_PSYCHIC_NOISE",
+    "MOVE_STRUGGLE_BUG"
+  ],
+  "VENOMOTH": [
+    "MOVE_PSYCHIC_NOISE",
+    "MOVE_STRUGGLE_BUG"
+  ],
+  "MEOWTH": [
+    "MOVE_ECHO_STRIKE"
+  ],
+  "PERSIAN": [
+    "MOVE_ECHO_STRIKE"
+  ],
+  "PRIMEAPE": [
+    "MOVE_RESONANT_PUNCH"
+  ],
+  "GROWLITHE": [
+    "MOVE_ECHO_STRIKE"
+  ],
+  "ARCANINE": [
+    "MOVE_EAR_SPLITTER"
+  ],
+  "POLIWAG": [
+    "MOVE_ECHOED_VOICE",
+    "MOVE_WATER_PULSE"
+  ],
+  "POLIWHIRL": [
+    "MOVE_ECHOED_VOICE",
+    "MOVE_HYPER_VOICE",
+    "MOVE_WATER_PULSE"
+  ],
+  "POLIWRATH": [
+    "MOVE_HYPER_VOICE"
+  ],
+  "KADABRA": [
+    "MOVE_PSYCHIC_NOISE"
+  ],
+  "ALAKAZAM": [
+    "MOVE_PSYCHIC_NOISE"
+  ],
+  "MACHOKE": [
+    "MOVE_RESONANT_PUNCH"
+  ],
+  "MACHAMP": [
+    "MOVE_EAR_SPLITTER",
+    "MOVE_RESONANT_PUNCH"
+  ],
+  "BELLSPROUT": [
+    "MOVE_MAGICAL_LEAF"
+  ],
+  "WEEPINBELL": [
+    "MOVE_MAGICAL_LEAF"
+  ],
+  "VICTREEBEL": [
+    "MOVE_MAGICAL_LEAF"
+  ],
+  "TENTACOOL": [
+    "MOVE_CAUSTIC_SPIT"
+  ],
+  "TENTACRUEL": [
+    "MOVE_CAUSTIC_SPIT",
+    "MOVE_CAUSTIC_SPRAY"
+  ],
+  "MAGNEMITE": [
+    "MOVE_ROUND"
+  ],
+  "MAGNETON": [
+    "MOVE_HYPER_VOICE",
+    "MOVE_ROUND"
+  ],
+  "FARFETCHD": [
+    "MOVE_FURY_ATTACK",
+    "MOVE_NIGHT_SLASH"
+  ],
+  "SEEL": [
+    "MOVE_ECHOED_VOICE",
+    "MOVE_LIFE_DEW",
+    "MOVE_WATER_GUN",
+    "MOVE_WATER_PULSE"
+  ],
+  "DEWGONG": [
+    "MOVE_ECHOED_VOICE",
+    "MOVE_HYPER_VOICE",
+    "MOVE_LIFE_DEW",
+    "MOVE_WATER_GUN",
+    "MOVE_WATER_PULSE"
+  ],
+  "GRIMER": [
+    "MOVE_CAUSTIC_SPIT"
+  ],
+  "MUK": [
+    "MOVE_CAUSTIC_SPIT",
+    "MOVE_CORROSIVE_PUNCH"
+  ],
+  "ONIX": [
+    "MOVE_BODY_PRESS",
+    "MOVE_BULLDOZE",
+    "MOVE_IRON_DEFENSE"
+  ],
+  "DROWZEE": [
+    "MOVE_PSYCHIC_NOISE"
+  ],
+  "HYPNO": [
+    "MOVE_CONFUSE_RAY",
+    "MOVE_PSYCHIC_NOISE"
+  ],
+  "KRABBY": [
+    "MOVE_FURY_CUTTER",
+    "MOVE_WATER_PULSE"
+  ],
+  "KINGLER": [
+    "MOVE_FURY_CUTTER",
+    "MOVE_WATER_PULSE",
+    "MOVE_X_SCISSOR"
+  ],
+  "VOLTORB": [
+    "MOVE_ROUND"
+  ],
+  "ELECTRODE": [
+    "MOVE_METAL_SOUND",
+    "MOVE_ROUND"
+  ],
+  "EXEGGCUTE": [
+    "MOVE_MAGICAL_LEAF",
+    "MOVE_PSYCHIC_NOISE"
+  ],
+  "EXEGGUTOR": [
+    "MOVE_MAGICAL_LEAF",
+    "MOVE_PSYCHIC_NOISE"
+  ],
+  "CUBONE": [
+    "MOVE_BONE_CLUB"
+  ],
+  "MAROWAK": [
+    "MOVE_BONE_CLUB"
+  ],
+  "HITMONCHAN": [
+    "MOVE_RESONANT_PUNCH"
+  ],
+  "LICKITUNG": [
+    "MOVE_CAUSTIC_SPIT",
+    "MOVE_ECHOED_VOICE"
+  ],
+  "KOFFING": [
+    "MOVE_CAUSTIC_SPIT"
+  ],
+  "WEEZING": [
+    "MOVE_CAUSTIC_SPIT",
+    "MOVE_CAUSTIC_SPRAY"
+  ],
+  "TANGELA": [
+    "MOVE_MAGICAL_LEAF"
+  ],
+  "KANGASKHAN": [
+    "MOVE_ECHO_STRIKE"
+  ],
+  "HORSEA": [
+    "MOVE_WATER_PULSE"
+  ],
+  "GOLDEEN": [
+    "MOVE_AQUA_CUTTER",
+    "MOVE_WATER_GUN"
+  ],
+  "SEAKING": [
+    "MOVE_AQUA_CUTTER",
+    "MOVE_AQUA_TAIL",
+    "MOVE_WATER_GUN"
+  ],
+  "STARYU": [
+    "MOVE_PSYCHIC_NOISE"
+  ],
+  "STARMIE": [
+    "MOVE_PSYCHIC_NOISE"
+  ],
+  "MR_MIME": [
+    "MOVE_PSYCHIC_NOISE"
+  ],
+  "JYNX": [
+    "MOVE_ECHOED_VOICE",
+    "MOVE_HYPER_VOICE",
+    "MOVE_PSYCHIC_NOISE"
+  ],
+  "ELECTABUZZ": [
+    "MOVE_RESONANT_PUNCH"
+  ],
+  "MAGMAR": [
+    "MOVE_MYSTICAL_FIRE"
+  ],
+  "PINSIR": [
+    "MOVE_EAR_SPLITTER",
+    "MOVE_FURY_CUTTER",
+    "MOVE_SCREECH"
+  ],
+  "TAUROS": [
+    "MOVE_EAR_SPLITTER"
+  ],
+  "GYARADOS": [
+    "MOVE_EAR_SPLITTER"
+  ],
+  "LAPRAS": [
+    "MOVE_ECHOED_VOICE",
+    "MOVE_HYPER_VOICE",
+    "MOVE_POWER_CHORD"
+  ],
+  "OMANYTE": [
+    "MOVE_ROCK_THROW",
+    "MOVE_WATER_PULSE"
+  ],
+  "OMASTAR": [
+    "MOVE_ROCK_THROW",
+    "MOVE_WATER_PULSE"
+  ],
+  "KABUTO": [
+    "MOVE_ROCK_THROW",
+    "MOVE_WATER_PULSE"
+  ],
+  "KABUTOPS": [
+    "MOVE_ROCK_THROW",
+    "MOVE_WATER_PULSE"
+  ],
+  "AERODACTYL": [
+    "MOVE_EAR_SPLITTER"
+  ],
+  "SNORLAX": [
+    "MOVE_HYPER_VOICE"
+  ],
+  "MOLTRES": [
+    "MOVE_MYSTICAL_FIRE"
   ]
 }
