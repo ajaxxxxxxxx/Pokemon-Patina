@@ -18686,7 +18686,9 @@ static const struct LevelUpMove sGrookeyLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sThwackeyLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 0, MOVE_ECHO_STRIKE),
     LEVEL_UP_MOVE( 0, MOVE_DOUBLE_HIT),
+    LEVEL_UP_MOVE( 1, MOVE_ECHO_STRIKE),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_HIT),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
@@ -18706,6 +18708,7 @@ static const struct LevelUpMove sRillaboomLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 0, MOVE_DRUM_BEATING),
     LEVEL_UP_MOVE( 1, MOVE_DRUM_BEATING),
     LEVEL_UP_MOVE( 1, MOVE_DOUBLE_HIT),
+    LEVEL_UP_MOVE( 1, MOVE_ECHO_STRIKE),
     LEVEL_UP_MOVE( 1, MOVE_GRASSY_TERRAIN),
     LEVEL_UP_MOVE( 1, MOVE_NOBLE_ROAR),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),

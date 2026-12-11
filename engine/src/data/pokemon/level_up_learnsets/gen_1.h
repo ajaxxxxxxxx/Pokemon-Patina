@@ -105,12 +105,15 @@ static const struct LevelUpMove sSquirtleLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sWartortleLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 0, MOVE_METAL_CLAW),
+    LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_BUBBLE),
     LEVEL_UP_MOVE( 8, MOVE_BUBBLE),
     LEVEL_UP_MOVE(15, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(24, MOVE_BITE),
+    LEVEL_UP_MOVE(28, MOVE_MIRROR_SHOT),
     LEVEL_UP_MOVE(31, MOVE_WITHDRAW),
     LEVEL_UP_MOVE(39, MOVE_SKULL_BASH),
     LEVEL_UP_MOVE(47, MOVE_HYDRO_PUMP),
@@ -118,6 +121,7 @@ static const struct LevelUpMove sWartortleLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sBlastoiseLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE( 1, MOVE_BUBBLE),
@@ -125,6 +129,7 @@ static const struct LevelUpMove sBlastoiseLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 8, MOVE_BUBBLE),
     LEVEL_UP_MOVE(15, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(24, MOVE_BITE),
+    LEVEL_UP_MOVE(28, MOVE_MIRROR_SHOT),
     LEVEL_UP_MOVE(31, MOVE_WITHDRAW),
     LEVEL_UP_MOVE(42, MOVE_SKULL_BASH),
     LEVEL_UP_MOVE(52, MOVE_HYDRO_PUMP),
