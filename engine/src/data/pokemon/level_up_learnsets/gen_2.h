@@ -4278,6 +4278,7 @@ static const struct LevelUpMove sMismagiusLevelUpLearnset[] = {
 #if P_FAMILY_UNOWN
 static const struct LevelUpMove sUnownLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_HIDDEN_POWER),
+    LEVEL_UP_MOVE( 1, MOVE_METRONOME),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_UNOWN
