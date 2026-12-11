@@ -22985,9 +22985,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .battleAnimScript = gBattleAnimMove_AcidDownpour,
     },
-    [MOVE_GRAND_ENCHANTMENT] =
+    [MOVE_GRAND_EVOCATION] =
     {
-        .name = COMPOUND_STRING("Grand Enchantment"),
+        .name = COMPOUND_STRING("Grand Evocation"),
         .description = COMPOUND_STRING(
             "Unleashes Magic energy on\n"
             "the foe. Power varies."),
