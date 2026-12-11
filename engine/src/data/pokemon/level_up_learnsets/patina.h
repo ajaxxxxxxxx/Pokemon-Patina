@@ -842,6 +842,7 @@ static const struct LevelUpMove sNoxeonLevelUpLearnset[] = {
     { MOVE_CHARM, 1 },
     { MOVE_SMOKESCREEN, 5 },
     { MOVE_ACID, 9 },
+    { MOVE_VENOM_SPIT, 9 },
     { MOVE_QUICK_ATTACK, 13 },
     { MOVE_POISON_FANG, 17 },
     { MOVE_SLUDGE, 20 },
