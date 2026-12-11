@@ -3275,7 +3275,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Pokémon move at random."),
         .effect = EFFECT_METRONOME,
         .power = 0,
-        .type = TYPE_NORMAL,
+        .type = TYPE_MAGIC,
         .accuracy = 0,
         .pp = 10,
         .target = TARGET_DEPENDS,
@@ -22969,6 +22969,86 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .battleAnimScript = gBattleAnimMove_TwinkleTackle,
     },
+    [MOVE_TOTAL_DISSOLUTION] =
+    {
+        .name = COMPOUND_STRING("Total Dissolution"),
+        .description = COMPOUND_STRING(
+            "Unleashes Acid energy on\n"
+            "the foe. Power varies."),
+        .effect = EFFECT_HIT,
+        .power = 1,
+        .type = TYPE_ACID,
+        .accuracy = 0,
+        .pp = 1,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .battleAnimScript = gBattleAnimMove_AcidDownpour,
+    },
+    [MOVE_GRAND_ENCHANTMENT] =
+    {
+        .name = COMPOUND_STRING("Grand Enchantment"),
+        .description = COMPOUND_STRING(
+            "Unleashes Magic energy on\n"
+            "the foe. Power varies."),
+        .effect = EFFECT_HIT,
+        .power = 1,
+        .type = TYPE_MAGIC,
+        .accuracy = 0,
+        .pp = 1,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .battleAnimScript = gBattleAnimMove_TwinkleTackle,
+    },
+    [MOVE_CATACLYSMIC_CRESCENDO] =
+    {
+        .name = COMPOUND_STRING("Cataclysm Crescendo"),
+        .description = COMPOUND_STRING(
+            "Unleashes Sound energy on\n"
+            "the foe. Power varies."),
+        .effect = EFFECT_HIT,
+        .power = 1,
+        .type = TYPE_SOUND,
+        .accuracy = 0,
+        .pp = 1,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .battleAnimScript = gBattleAnimMove_GigavoltHavoc,
+    },
+    [MOVE_PRISMATIC_RUPTURE] =
+    {
+        .name = COMPOUND_STRING("Prismatic Rupture"),
+        .description = COMPOUND_STRING(
+            "Unleashes Crystal energy on\n"
+            "the foe. Power varies."),
+        .effect = EFFECT_HIT,
+        .power = 1,
+        .type = TYPE_CRYSTAL,
+        .accuracy = 0,
+        .pp = 1,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .battleAnimScript = gBattleAnimMove_ContinentalCrush,
+    },
+    [MOVE_CELESTIAL_CATACLYSM] =
+    {
+        .name = COMPOUND_STRING("Celestial Cataclysm"),
+        .description = COMPOUND_STRING(
+            "Unleashes Cosmic energy on\n"
+            "the foe. Power varies."),
+        .effect = EFFECT_HIT,
+        .power = 1,
+        .type = TYPE_COSMIC,
+        .accuracy = 0,
+        .pp = 1,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .battleAnimScript = gBattleAnimMove_BlackHoleEclipse,
+    },
     [MOVE_CATASTROPIKA] =
     {
         .name = COMPOUND_STRING("Catastropika"),
@@ -23026,7 +23106,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Extreme Evoboost"),
         .description = COMPOUND_STRING(
-            "Eevee gets energy from its\n"
+            "Draws energy from its\n"
             "friends. Raises all stats."),
         .effect = EFFECT_EXTREME_EVOBOOST,
         .power = 0,

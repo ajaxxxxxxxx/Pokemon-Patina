@@ -8002,15 +8002,105 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_PikaniumZ,
     },
 
+    [ITEM_ACIDIUM_Z] =
+    {
+        .name = ITEM_NAME("Acidium Z"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        .description = COMPOUND_STRING(
+            "Upgrades Acid-\n"
+            "type moves to\n"
+            "Z-Moves."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_Z_CRYSTAL,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_ACID,
+        .iconPic = gItemIcon_GrassiumZ,
+        .iconPalette = gItemIconPalette_GrassiumZ,
+    },
+
+    [ITEM_MAGICIUM_Z] =
+    {
+        .name = ITEM_NAME("Magicium Z"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        .description = COMPOUND_STRING(
+            "Upgrades Magic-\n"
+            "type moves to\n"
+            "Z-Moves."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_Z_CRYSTAL,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_MAGIC,
+        .iconPic = gItemIcon_PsychiumZ,
+        .iconPalette = gItemIconPalette_PsychiumZ,
+    },
+
+    [ITEM_SOUNDIUM_Z] =
+    {
+        .name = ITEM_NAME("Soundium Z"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        .description = COMPOUND_STRING(
+            "Upgrades Sound-\n"
+            "type moves to\n"
+            "Z-Moves."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_Z_CRYSTAL,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_SOUND,
+        .iconPic = gItemIcon_ElectriumZ,
+        .iconPalette = gItemIconPalette_ElectriumZ,
+    },
+
+    [ITEM_CRYSTALLIUM_Z] =
+    {
+        .name = ITEM_NAME("Crystallium Z"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        .description = COMPOUND_STRING(
+            "Upgrades Crystal-\n"
+            "type moves to\n"
+            "Z-Moves."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_Z_CRYSTAL,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_CRYSTAL,
+        .iconPic = gItemIcon_SteeliumZ,
+        .iconPalette = gItemIconPalette_SteeliumZ,
+    },
+
+    [ITEM_COSMIUM_Z] =
+    {
+        .name = ITEM_NAME("Cosmium Z"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        .description = COMPOUND_STRING(
+            "Upgrades Cosmic-\n"
+            "type moves to\n"
+            "Z-Moves."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_Z_CRYSTAL,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_COSMIC,
+        .iconPic = gItemIcon_DragoniumZ,
+        .iconPalette = gItemIconPalette_DragoniumZ,
+    },
+
     [ITEM_EEVIUM_Z] =
     {
         .name = ITEM_NAME("Eevium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
         .description = COMPOUND_STRING(
-            "Upgrades Eevee's\n"
-            "Last Resort\n"
-            "to a Z-Move."),
+            "Eevee/Familieon:\n"
+            "upgrades Last\n"
+            "Resort."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
