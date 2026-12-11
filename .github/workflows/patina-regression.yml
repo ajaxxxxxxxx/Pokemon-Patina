@@ -1,0 +1,49 @@
+name: Patina Regression Tests
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Test coverage
+        type: choice
+        options:
+          - patina
+          - all
+        default: patina
+permissions:
+  contents: read
+concurrency:
+  group: patina-regression-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3
+      - name: Install Poryscript
+        run: |
+          if find engine/data -name '*.pory' -type f -print -quit | grep -q .; then
+            python3 tools/pory/install.py poryscript
+          fi
+      - name: Run selected native tests
+        working-directory: engine
+        env:
+          SUITE: ${{ inputs.suite }}
+        run: |
+          set -o pipefail
+          chmod +x tools/mgba/mgba-rom-test
+          if [ "$SUITE" = all ]; then
+            make -j2 check 2>&1 | tee patina-regression.log
+          else
+            make -j2 check TESTS="Patina" 2>&1 | tee patina-regression.log
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: patina-regression-log
+          path: engine/patina-regression.log
+          if-no-files-found: warn

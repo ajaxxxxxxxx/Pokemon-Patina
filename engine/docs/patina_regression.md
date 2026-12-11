@@ -1,0 +1,47 @@
+# Patina regression suite
+
+Manual only. Never attach compilation to push, pull_request, schedule, or automatic merge events.
+The workflow uses the selected checkout ref, not a hardcoded development branch; merge it with
+the stabilized engine into main. GitHub requires workflow_dispatch definitions on the default
+branch before manual dispatch is available. Until then run locally when explicitly requested.
+
+From engine/: `make check TESTS="Patina"` for custom tests, or `make check` for upstream and Patina tests.
+Both compile a native test ELF and execute it through headless mGBA. No gameplay ROM publication.
+The demo scientists are intentionally excluded; their teams and presentation are manual playtesting.
+
+Tests are contracts for intended behavior, not snapshots of implementation. A failure is evidence
+to investigate, not permission to change expected behavior. Do not skip an assertion merely because
+the current engine disagrees. Use controlled RNG and independent expected values. Keep the Patina
+prefix on new tests. Existing upstream tests can intentionally conflict with Patina changes
+(e.g. legacy Freeze); review and migrate those assertions before calling the full suite stable.
+
+## Initial coverage (uncompiled)
+- Acid rain immunity, Meteor Shower healing and both defenses, non-Cosmic controls.
+- Insistent ally/opponent/self and switch-in announcement; Persistent duration.
+- Magic Curse precedence, Magical Leaf Protect, Mystical Fire screen removal,
+  Confuse Ray Disable, Magic Powder reset.
+- Corrosive Terrain grounding and stat boosts, Corroded immunity and Contrary.
+- Regional Beedrill and Familieon Mega transformation.
+
+## Remaining coverage to implement
+- Exact weather damage/healing ratios, all type combinations, weather suppression, Weather Ball,
+  Crystal sandstorm and Sound rain damage; Meteor Shower must not accumulate stat stages.
+- Enchanted Terrain accuracy, secondary-effect exclusions and nonstacking; Spooky Terrain
+  sleep damage and Ghost/Normal interaction; terrain healing, Rest and grounding modifiers.
+- Freeze speed/action penalty and persistence; Frostbite and Corroded immunity matrix,
+  Synchronize, held items, cure and switch behavior.
+- Spell post-damage screen order and miss/protection cases; Ominous Wind independent rolls,
+  Hex chance/status pool, Dazzling Gleam spread, Will-O-Wisp frostbite/accuracy, Magical Leaf
+  positive versus negative SpDef, Magic Powder Substitute/type change, Curse ability protection,
+  Destiny Bond original behavior and flag; Enchanted Terrain, Shield Dust, Sheer Force interactions.
+- Insistent ability-driven field changes, suppression and expiry; Persistent duration items
+  and switch-in setters, non-holder controls.
+- Mega reversion on faint/end battle, incompatible items, shiny preservation and all regional forms.
+- Independent 23-type standard/inverse matrix, dual typing, custom abilities/items, Z moves,
+  evolution, AI and static reference validation. Defeatist already has native upstream-location tests.
+- Add a bug reproduction test for every confirmed mechanic bug.
+
+Source discrepancy noticed while authoring: Meteor Shower currently appears to grant only
+special defense and includes Magic users. The new test deliberately expects both defenses
+and Cosmic-only benefits per the design. Do not change the expectation to match that code.
+No tests have been compiled or executed as part of adding this suite.

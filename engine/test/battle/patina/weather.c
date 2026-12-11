@@ -1,0 +1,75 @@
+#include "global.h"
+#include "test/battle.h"
+
+SINGLE_BATTLE_TEST("Patina Acid Rain respects type immunity")
+{
+    enum Species species;
+    bool32 immune;
+    PARAMETRIZE { species = SPECIES_EEVEE; immune = FALSE; }
+    PARAMETRIZE { species = SPECIES_VITRIOL; immune = TRUE; }
+    PARAMETRIZE { species = SPECIES_ARBOK; immune = TRUE; }
+    PARAMETRIZE { species = SPECIES_VAPOREON; immune = TRUE; }
+    PARAMETRIZE { species = SPECIES_SANDSLASH; immune = TRUE; }
+    PARAMETRIZE { species = SPECIES_BEEDRILL_PATINA; immune = TRUE; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(species) { MaxHP(160); HP(160); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_ACID_RAIN); }
+    } THEN {
+        if (immune)
+            EXPECT_EQ(opponent->hp, 160);
+        else
+            EXPECT_LT(opponent->hp, 160);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Meteor Shower increases Cosmic healing only", s16 healing)
+{
+    enum Species species;
+    enum Move weather;
+    PARAMETRIZE { species = SPECIES_SUICUNE; weather = MOVE_CELEBRATE; }
+    PARAMETRIZE { species = SPECIES_SUICUNE; weather = MOVE_METEOR_SHOWER; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; weather = MOVE_CELEBRATE; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; weather = MOVE_METEOR_SHOWER; }
+    GIVEN {
+        PLAYER(species) { MaxHP(320); HP(80); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, weather); }
+        TURN { MOVE(player, MOVE_RECOVER); }
+    } SCENE {
+        HP_BAR(player, captureDamage: &results[i].healing);
+    } FINALLY {
+        EXPECT_LT(results[1].healing, results[0].healing);
+        EXPECT_EQ(results[2].healing, results[3].healing);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Meteor Shower protects Cosmic but not Magic or ordinary types", s16 damage)
+{
+    enum Species species;
+    enum Move weather, attack;
+    const enum Species defenders[] = { SPECIES_SUICUNE, SPECIES_DELPHOX, SPECIES_WOBBUFFET };
+    for (u32 j = 0; j < ARRAY_COUNT(defenders); j++)
+    {
+        PARAMETRIZE { species = defenders[j]; weather = MOVE_CELEBRATE; attack = MOVE_SCRATCH; }
+        PARAMETRIZE { species = defenders[j]; weather = MOVE_METEOR_SHOWER; attack = MOVE_SCRATCH; }
+        PARAMETRIZE { species = defenders[j]; weather = MOVE_CELEBRATE; attack = MOVE_SWIFT; }
+        PARAMETRIZE { species = defenders[j]; weather = MOVE_METEOR_SHOWER; attack = MOVE_SWIFT; }
+    }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(species) { MaxHP(500); HP(500); }
+    } WHEN {
+        TURN { MOVE(player, weather); }
+        TURN { MOVE(player, attack); }
+    } SCENE {
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_LT(results[1].damage, results[0].damage);
+        EXPECT_LT(results[3].damage, results[2].damage);
+        for (u32 j = 4; j < 12; j += 2)
+            EXPECT_EQ(results[j].damage, results[j + 1].damage);
+    }
+}
