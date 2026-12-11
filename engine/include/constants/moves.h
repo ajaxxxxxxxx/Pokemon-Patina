@@ -982,6 +982,8 @@ enum __attribute__((packed)) Move
     MOVE_COSMIC_CLAW,
     MOVE_METEOR_CRASH,
     MOVE_ACID_CUTTER,
+    MOVE_VENOM_SPIT,
+    MOVE_TOXIC_SCRATCH,
 
     MOVES_COUNT,
 
