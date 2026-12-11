@@ -6099,7 +6099,9 @@ bool32 IsBattlerProtected(struct BattleCalcValues *cv)
 
     if (IsCraftyShieldProtected(cv->battlerAtk, cv->battlerDef, cv->move))
         isProtected = TRUE;
-    else if (MoveIgnoresProtect(cv->move))
+    else if (MoveIgnoresProtect(cv->move)
+          || (cv->move == MOVE_MAGICAL_LEAF && IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC)
+              && gProtectStructs[cv->battlerDef].protected != PROTECT_MAX_GUARD))
         isProtected = FALSE;
     else if (IsSideProtected(cv->battlerDef, PROTECT_WIDE_GUARD)
          && (moveTarget == TARGET_BOTH || moveTarget == TARGET_FOES_AND_ALLY))
@@ -7430,7 +7432,8 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
     if (ctx->abilities[ctx->battlerAtk] == ABILITY_UNAWARE)
         defStage = DEFAULT_STAT_STAGE;
     // certain moves also ignore stat changes
-    if (MoveIgnoresDefenseEvasionStages(move))
+    if (MoveIgnoresDefenseEvasionStages(move)
+     || (move == MOVE_MAGICAL_LEAF && IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_MAGIC) && defStage > DEFAULT_STAT_STAGE && !usesDefStat))
         defStage = DEFAULT_STAT_STAGE;
 
     defStat *= gStatStageRatios[defStage][0];
@@ -7574,6 +7577,8 @@ static inline s32 CalculateBaseDamage(u32 power, u32 userFinalAttack, u32 level,
 
 static inline uq4_12_t GetTargetDamageModifier(struct DamageContext *ctx)
 {
+    if (ctx->move == MOVE_DAZZLING_GLEAM && IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_MAGIC))
+        return UQ_4_12(1.0);
     if (IsDoubleBattle())
     {
         u32 targetCount = GetMoveTargetCount(ctx);
@@ -10841,7 +10846,8 @@ bool32 CanMoveSkipAccuracyCalc(struct BattleCalcValues *cv, u32 weather, enum Re
     {
         effect = TRUE;
     }
-    else if (GetMoveAccuracy(cv->move) == 0)
+    else if (GetMoveAccuracy(cv->move) == 0
+          || (cv->move == MOVE_WILL_O_WISP && IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC)))
     {
         effect = TRUE;
     }

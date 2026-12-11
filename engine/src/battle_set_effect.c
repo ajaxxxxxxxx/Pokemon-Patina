@@ -95,6 +95,12 @@ static bool32 CanSetNonVolatile(struct BattleCalcValues *cv, struct SetEffect *s
 
 static void HandleSetEffectNonVolatile(struct BattleCalcValues *cv, struct SetEffect *se)
 {
+    if (cv->move == MOVE_WILL_O_WISP && se->moveEffect == MOVE_EFFECT_BURN
+     && IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC)
+     && !(gBattleMons[se->effectBattler].status1 & STATUS1_ANY)
+     && !CanSetNonVolatile(cv, se, CHECK_TRIGGER))
+        se->moveEffect = MOVE_EFFECT_FROSTBITE;
+
     bool32 isSafeguardProtected = !se->primary && IsSafeguardProtected(cv->battlerAtk, se->effectBattler, cv->abilities[cv->battlerAtk]);
     bool32 exemptSleepClause = gBattleStruct->battlerState[se->effectBattler].sleepClauseEffectExempt;
 
@@ -500,6 +506,22 @@ static void HandleSetEffectClearSmog(struct BattleCalcValues *cv, struct SetEffe
     {
         if (gBattleMons[se->effectBattler].statStages[stat] != DEFAULT_STAT_STAGE)
             break;
+    }
+    if (cv->move == MOVE_MAGIC_POWDER)
+    {
+        if (!IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC) || stat == NUM_BATTLE_STATS)
+        {
+            se->effectFailed = TRUE;
+            return;
+        }
+        if (cv->onlyChecking)
+            return;
+        if (TryResetBattlerStatChanges(se->effectBattler))
+        {
+            BattleScriptPush(se->script);
+            gBattlescriptCurrInstr = BattleScript_MoveEffectClearSmog;
+        }
+        return;
     }
     if (IsBattlerTurnDamaged(se->effectBattler, EXCLUDING_SUBSTITUTES) && stat != NUM_BATTLE_STATS)
     {
@@ -2105,6 +2127,11 @@ static void HandleSetEffectDisable(struct BattleCalcValues *cv, struct SetEffect
 {
     enum BattlerId aromaVeilBattler = B_BATTLER_0;
     enum Move moveToDisable = gLastMoves[se->effectBattler];
+    if (cv->move == MOVE_CONFUSE_RAY && !IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC))
+    {
+        se->effectFailed = TRUE;
+        return;
+    }
 
     if (GetConfig(B_DISABLE_TURNS) == GEN_1)
     {
@@ -3498,7 +3525,8 @@ static void HandleSetEffectOverwriteType(struct BattleCalcValues *cv, struct Set
 {
     enum Type types[3];
     GetBattlerTypes(se->effectBattler, FALSE, types);
-    enum Type typeToSet = se->additionalEffect->argument.type;
+    bool32 magicPowder = cv->move == MOVE_MAGIC_POWDER && IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC);
+    enum Type typeToSet = magicPowder ? TYPE_MAGIC : se->additionalEffect->argument.type;
 
     if (cv->abilities[se->effectBattler] == ABILITY_MULTITYPE
      || cv->abilities[se->effectBattler] == ABILITY_RKS_SYSTEM
