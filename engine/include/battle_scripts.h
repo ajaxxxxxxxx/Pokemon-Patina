@@ -308,6 +308,8 @@ extern const u8 BattleScript_TrainerSlideMsg[];
 extern const u8 BattleScript_MoveEffectFeint[];
 extern const u8 BattleScript_ProteanActivates[];
 extern const u8 BattleScript_PokemonCannotUseMove[];
+extern const u8 BattleScript_InsistentBlocks[];
+extern const u8 BattleScript_MagicBreakScreens[];
 extern const u8 BattleScript_MoveUsedPsychicTerrainPrevents[];
 extern const u8 BattleScript_MoveUsedPowder[];
 extern const u8 BattleScript_SelectingNotAllowedStuffCheeks[];

@@ -3698,6 +3698,33 @@ BattleScript_IceFaceNullsDamage::
 	call BattleScript_BattlerFormChangeWithString
 	return
 
+BattleScript_InsistentBlocks::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_INSISTENTBLOCKS
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
+BattleScript_MagicBreakScreens::
+	jumpifbyte CMP_BITMASK, cMULTISTRING_CHOOSER, B_MSG_BREAK_REFLECT, BattleScript_MagicBreakReflect
+BattleScript_MagicBreakLightScreenCheck:
+	jumpifbyte CMP_BITMASK, cMULTISTRING_CHOOSER, B_MSG_BREAK_LIGHT_SCREEN, BattleScript_MagicBreakLightScreen
+BattleScript_MagicBreakAuroraVeilCheck:
+	jumpifbyte CMP_BITMASK, cMULTISTRING_CHOOSER, B_MSG_BREAK_AURORA_VEIL, BattleScript_MagicBreakAuroraVeil
+	return
+BattleScript_MagicBreakReflect:
+	printstring STRINGID_SPELLBROKEREFLECT
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MagicBreakLightScreenCheck
+BattleScript_MagicBreakLightScreen:
+	printstring STRINGID_SPELLBROKELIGHTSCREEN
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MagicBreakAuroraVeilCheck
+BattleScript_MagicBreakAuroraVeil:
+	printstring STRINGID_SPELLBROKEAURORAVEIL
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_PokemonCannotUseMove::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp

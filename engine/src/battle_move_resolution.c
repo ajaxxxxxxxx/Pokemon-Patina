@@ -1725,7 +1725,8 @@ static enum CancelerResult CancelerExplodingDamp(struct BattleCalcValues *cv)
             gBattlerAbility = battler;
             gLastUsedAbility = ABILITY_INSISTENT;
             RecordAbilityBattle(battler, ABILITY_INSISTENT);
-            gBattlescriptCurrInstr = BattleScript_PokemonCannotUseMove;
+            gBattleScripting.battler = battler;
+            gBattlescriptCurrInstr = BattleScript_InsistentBlocks;
             return CANCELER_RESULT_FAILURE;
         }
     }
@@ -4095,8 +4096,43 @@ static bool32 IsDamageMoveSelfStatChange(bool32 isSelf, enum MoveEffect moveEffe
         || moveEffect == MOVE_EFFECT_ORDER_UP;
 }
 
+// Resolve the Magic-user spell after damage, not in the pre-attack Brick Break path.
+static bool32 TryMagicMysticalFireScreens(struct BattleCalcValues *cv)
+{
+    if (cv->move != MOVE_MYSTICAL_FIRE
+     || !IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC)
+     || !IsSpellMove(cv->move)
+     || !ShouldApplyAfterHitEffects(cv->battlerAtk, cv->battlerDef)
+     || !IsBattlerTurnDamaged(cv->battlerDef, INCLUDING_SUBSTITUTES))
+        return FALSE;
+
+    enum BattleSide side = GetBattlerSide(cv->battlerDef);
+    if (!(gSideStatuses[side] & SIDE_STATUS_SCREEN_ANY))
+        return FALSE;
+
+    gBattleCommunication[MULTISTRING_CHOOSER] = 0;
+    if (gSideTimers[side].reflectTimer)
+        gBattleCommunication[MULTISTRING_CHOOSER] |= B_MSG_BREAK_REFLECT;
+    if (gSideTimers[side].lightscreenTimer)
+        gBattleCommunication[MULTISTRING_CHOOSER] |= B_MSG_BREAK_LIGHT_SCREEN;
+    if (gSideTimers[side].auroraVeilTimer)
+        gBattleCommunication[MULTISTRING_CHOOSER] |= B_MSG_BREAK_AURORA_VEIL;
+    if (!gBattleCommunication[MULTISTRING_CHOOSER])
+        return FALSE;
+
+    gSideTimers[side].reflectTimer = 0;
+    gSideTimers[side].lightscreenTimer = 0;
+    gSideTimers[side].auroraVeilTimer = 0;
+    gSideStatuses[side] &= ~SIDE_STATUS_SCREEN_ANY;
+    BattleScriptCall(BattleScript_MagicBreakScreens);
+    return TRUE;
+}
+
 static enum MoveEndResult MoveEndAdditionalEffects(struct BattleCalcValues *cv)
 {
+    if (TryMagicMysticalFireScreens(cv))
+        return MOVEEND_RESULT_RUN_SCRIPT;
+
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(cv->move);
 
     while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
