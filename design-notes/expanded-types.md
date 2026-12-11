@@ -200,3 +200,6 @@ Skiddo becomes Grass/Normal; Gogoat Grass/Ground. Litleo and Pyroar retain Fire/
 ## Approved Generation VII roster audit
 
 Only Toucannon (Sound/Flying) and Nihilego (Crystal/Poison) are retyped. Pikipek and Trumbeak retain Normal/Flying. Preserve all other species typings, stats, abilities, egg groups and existing moves; Minior remains Rock/Cosmic. Toucannon gains physical Sound STAB and Uproar, Nihilego gains Crystal progression and Focusing Lens plus Twin Beam. No new Boomburst or Torch Song recipients. Cosmoem retains level 53 non-night Solgaleo / night Lunala evolution. Expanded Silvally forms remain separate systems work.
+
+### Generation VII coverage pass
+Additive Patina learnable overlay: 98 new species/move pairs, deduplicated against the existing universal and Patina pools. Preserve all typings and abilities, existing moves and evolution rules. Focus on physical Sound, Crystal, Acid, spell and doubles support suited to each species. No new Boomburst or Torch Song recipients; Pyukumuku receives no damaging move. Keep Meteor Shower for Minior rather than distributing it to non-Cosmic Ultra Beasts.
