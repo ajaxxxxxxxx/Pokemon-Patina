@@ -7059,6 +7059,13 @@ static inline uq4_12_t ApplyDefensiveBadgeBoost(uq4_12_t modifier, enum BattlerI
     return modifier;
 }
 
+// Read the calculated stats without changing the stored battler or its stat stages.
+static bool32 IsDefeatistSwappingStats(enum BattlerId battler, enum Ability ability)
+{
+    return ability == ABILITY_DEFEATIST
+        && gBattleMons[battler].hp <= gBattleMons[battler].maxHP / 2;
+}
+
 static inline u32 CalcAttackStat(struct DamageContext *ctx)
 {
     u8 atkStage;
@@ -7077,12 +7084,12 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     {
         if (IsBattleMovePhysical(move))
         {
-            atkStat = gBattleMons[battlerDef].attack;
+            atkStat = IsDefeatistSwappingStats(battlerDef, ctx->abilities[battlerDef]) ? gBattleMons[battlerDef].defense : gBattleMons[battlerDef].attack;
             atkStage = gBattleMons[battlerDef].statStages[STAT_ATK];
         }
         else
         {
-            atkStat = gBattleMons[battlerDef].spAttack;
+            atkStat = IsDefeatistSwappingStats(battlerDef, ctx->abilities[battlerDef]) ? gBattleMons[battlerDef].spDefense : gBattleMons[battlerDef].spAttack;
             atkStage = gBattleMons[battlerDef].statStages[STAT_SPATK];
         }
     }
@@ -7090,7 +7097,7 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     {
         if (IsBattleMovePhysical(move))
         {
-            atkStat = gBattleMons[battlerAtk].defense;
+            atkStat = IsDefeatistSwappingStats(battlerAtk, ctx->abilities[battlerAtk]) ? gBattleMons[battlerAtk].attack : gBattleMons[battlerAtk].defense;
             // Edge case: Body Press used during Wonder Room. For some reason, it still uses Defense over Sp.Def, but uses Sp.Def stat changes
             if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM)
                 atkStage = gBattleMons[battlerAtk].statStages[STAT_SPDEF];
@@ -7099,7 +7106,7 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         }
         else
         {
-            atkStat = gBattleMons[battlerAtk].spDefense;
+            atkStat = IsDefeatistSwappingStats(battlerAtk, ctx->abilities[battlerAtk]) ? gBattleMons[battlerAtk].spAttack : gBattleMons[battlerAtk].spDefense;
             atkStage = gBattleMons[battlerAtk].statStages[STAT_SPDEF];
         }
     }
@@ -7107,12 +7114,12 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     {
         if (IsBattleMovePhysical(move))
         {
-            atkStat = gBattleMons[battlerAtk].attack;
+            atkStat = IsDefeatistSwappingStats(battlerAtk, ctx->abilities[battlerAtk]) ? gBattleMons[battlerAtk].defense : gBattleMons[battlerAtk].attack;
             atkStage = gBattleMons[battlerAtk].statStages[STAT_ATK];
         }
         else
         {
-            atkStat = gBattleMons[battlerAtk].spAttack;
+            atkStat = IsDefeatistSwappingStats(battlerAtk, ctx->abilities[battlerAtk]) ? gBattleMons[battlerAtk].spDefense : gBattleMons[battlerAtk].spAttack;
             atkStage = gBattleMons[battlerAtk].statStages[STAT_SPATK];
         }
     }
@@ -7153,10 +7160,6 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     case ABILITY_SOLAR_POWER:
         if (IsBattleMoveSpecial(move) && IsBattlerWeatherAffected(ctx->holdEffects[ctx->battlerAtk], ctx->weather, B_WEATHER_SUN))
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
-        break;
-    case ABILITY_DEFEATIST:
-        if (gBattleMons[battlerAtk].hp <= (gBattleMons[battlerAtk].maxHP / 2))
-            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.5));
         break;
     case ABILITY_FLASH_FIRE:
         if (moveType == TYPE_FIRE && gBattleMons[battlerAtk].volatiles.flashFireBoosted)
@@ -7368,8 +7371,16 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
     enum BattlerId battlerDef = ctx->battlerDef;
     enum Move move = ctx->move;
     enum BattleMoveEffects moveEffect = GetMoveEffect(move);
-    def = gBattleMons[battlerDef].defense;
-    spDef = gBattleMons[battlerDef].spDefense;
+    if (IsDefeatistSwappingStats(battlerDef, ctx->abilities[battlerDef]))
+    {
+        def = gBattleMons[battlerDef].attack;
+        spDef = gBattleMons[battlerDef].spAttack;
+    }
+    else
+    {
+        def = gBattleMons[battlerDef].defense;
+        spDef = gBattleMons[battlerDef].spDefense;
+    }
 
     if (moveEffect == EFFECT_PSYSHOCK || IsBattleMovePhysical(move)) // uses defense stat instead of sp.def
     {
