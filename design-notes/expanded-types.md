@@ -203,3 +203,4 @@ Only Toucannon (Sound/Flying) and Nihilego (Crystal/Poison) are retyped. Pikipek
 
 ### Generation VII coverage pass
 Additive Patina learnable overlay: 98 new species/move pairs, deduplicated against the existing universal and Patina pools. Preserve all typings and abilities, existing moves and evolution rules. Focus on physical Sound, Crystal, Acid, spell and doubles support suited to each species. No new Boomburst or Torch Song recipients; Pyukumuku receives no damaging move. Keep Meteor Shower for Minior rather than distributing it to non-Cosmic Ultra Beasts.
+Coverage follow-up: 4 additional potential learnable pairs (Minior and Tsareena; corrected canonical keys), plus 22 new level-up entries for natural progression and access independent of TM/tutor availability.
