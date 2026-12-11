@@ -1848,6 +1848,12 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 ADJUST_SCORE(-10);
             }
         }
+        else if (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_MAGIC))
+        {
+            if (gAbilitiesInfo[aiData->abilities[battlerDef]].cantBeOverwritten
+             || aiData->holdEffects[battlerDef] == HOLD_EFFECT_ABILITY_SHIELD)
+                ADJUST_SCORE(-10);
+        }
         else if (!AI_CanAnyStatChange(battlerAtk, battlerAtk, move))
         {
             ADJUST_SCORE(-10);
@@ -4847,6 +4853,12 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             if (IsBattlerTrapped(battlerAtk, battlerDef))
                 ADJUST_SCORE(GOOD_EFFECT);
             else
+                ADJUST_SCORE(WEAK_EFFECT);
+        }
+        else if (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_MAGIC))
+        {
+            // Random replacement is not a guaranteed improvement; avoid self-buff scoring.
+            if (!IsTargetingPartner(battlerAtk, battlerDef))
                 ADJUST_SCORE(WEAK_EFFECT);
         }
         else

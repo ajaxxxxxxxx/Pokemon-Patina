@@ -422,10 +422,17 @@ static void HandleSetEffectNightmare(struct BattleCalcValues *cv, struct SetEffe
     }
 }
 
+static void HandleSetEffectOverwriteAbility(struct BattleCalcValues *cv, struct SetEffect *se);
+
 static void HandleSetEffectCurse(struct BattleCalcValues *cv, struct SetEffect *se)
 {
+    // Ghost takes priority, including Ghost/Magic dual types.
     if (!IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_GHOST))
+    {
+        if (IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC))
+            HandleSetEffectOverwriteAbility(cv, se);
         return;
+    }
 
     if (gBattleMons[se->effectBattler].volatiles.cursed)
     {
@@ -3191,6 +3198,27 @@ static void HandleSetEffectOverwriteAbility(struct BattleCalcValues *cv, struct 
 
     enum Ability overwriteAbility = se->additionalEffect->argument.overwriteAbility;
     enum StringID stringAbility = STRINGID_PKMNACQUIREDABILITY;
+
+    if (cv->move == MOVE_CURSE && IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC)
+     && !IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_GHOST))
+    {
+        static const enum Ability curseAbilities[] = {
+            ABILITY_SIMPLE, ABILITY_INSOMNIA, ABILITY_DAMP, ABILITY_OBLIVIOUS,
+            ABILITY_COLOR_CHANGE, ABILITY_TANGLED_FEET, ABILITY_KLUTZ,
+            ABILITY_CURSED_BODY, ABILITY_WIMP_OUT,
+        };
+        // Exclude the current ability; checking feasibility must not consume RNG.
+        enum Ability eligible[ARRAY_COUNT(curseAbilities)];
+        u32 count = 0;
+        for (u32 i = 0; i < ARRAY_COUNT(curseAbilities); i++)
+            if (curseAbilities[i] != abilityEff)
+                eligible[count++] = curseAbilities[i];
+        overwriteAbility = eligible[0];
+        if (!cv->onlyChecking && !gAbilitiesInfo[abilityEff].cantBeOverwritten
+         && !CanAbilityShieldActivateForBattler(se->effectBattler))
+            overwriteAbility = eligible[RandomUniform(RNG_RANDOM_FROM_LIST, 0, count - 1)];
+        stringAbility = STRINGID_SPELLCHANGEDABILITY;
+    }
 
     if (overwriteAbility == ABILITY_NONE) // Role Play / Doodle / Entrainment
     {

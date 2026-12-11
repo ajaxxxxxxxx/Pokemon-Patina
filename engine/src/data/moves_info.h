@@ -4880,8 +4880,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .spellMove = TRUE,
         .name = COMPOUND_STRING("Curse"),
         .description = COMPOUND_STRING(
-            "A move that functions\n"
-            "differently for Ghosts."),
+            "Ghosts curse HP. Magic users\n"
+            "alter Abilities. Others\n"
+            "change their own stats."),
         .effect = EFFECT_CURSE,
         .power = 0,
         .type = B_UPDATED_MOVE_TYPES >= GEN_5 ? TYPE_GHOST : TYPE_MYSTERY,
