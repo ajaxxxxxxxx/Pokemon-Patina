@@ -807,3 +807,62 @@ PatinaDemo2_MagicSignText:
 	.string "Magic specialists enhance\n"
 	.string "familiar spells and alter\p"
 	.string "the battlefield.$"
+
+PatinaDemo2_SoundScientist::
+	lock
+	faceplayer
+	msgbox PatinaDemo2_SoundFormat, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, PatinaDemo2_SoundSingles
+	msgbox PatinaDemo2_SoundDoublePrompt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PatinaDemo2_SoundCancel
+	goto PatinaDemo2_SoundDoubles
+PatinaDemo2_SoundCancel:
+	release
+	end
+PatinaDemo2_SoundSingles:
+	random 3
+	goto_if_eq VAR_RESULT, 0, PatinaDemo2_SoundS1
+	goto_if_eq VAR_RESULT, 1, PatinaDemo2_SoundS2
+	goto PatinaDemo2_SoundS3
+PatinaDemo2_SoundDoubles:
+	random 3
+	goto_if_eq VAR_RESULT, 0, PatinaDemo2_SoundD1
+	goto_if_eq VAR_RESULT, 1, PatinaDemo2_SoundD2
+	goto PatinaDemo2_SoundD3
+PatinaDemo2_SoundS1:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_SOUND_S1, PatinaDemo2_SoundIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_SoundS2:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_SOUND_S2, PatinaDemo2_SoundIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_SoundS3:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_SOUND_S3, PatinaDemo2_SoundIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_SoundD1:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_SOUND_D1, PatinaDemo2_SoundIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_SoundD2:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_SOUND_D2, PatinaDemo2_SoundIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_SoundD3:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_SOUND_D3, PatinaDemo2_SoundIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_SoundFormat:
+	.string "Would you like a singles battle?$"
+PatinaDemo2_SoundDoublePrompt:
+	.string "How about a doubles battle?$"
+PatinaDemo2_SoundIntro:
+	.string "Let us put Sound to the test!$"
+
+PatinaDemo2_SoundSign::
+	msgbox PatinaDemo2_SoundSignText, MSGBOX_SIGN
+	end
+PatinaDemo2_SoundSignText:
+	.string "Sound moves can coordinate\n"
+	.string "allies and overwhelm foes.$"

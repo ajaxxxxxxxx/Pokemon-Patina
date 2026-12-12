@@ -22694,3 +22694,302 @@ Ability: ABILITY_DOWNLOAD
 - MOVE_RECOVER
 - MOVE_PROTECT
 
+
+/* PatinaDemo2_ Sound specialist */
+
+=== TRAINER_PATINADEMO2_SOUND_S1 ===
+Name: Resonance
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_KLINKLANG @ ITEM_AIR_BALLOON
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_CLEAR_BODY
+- MOVE_SHIFT_GEAR
+- MOVE_GEAR_GRIND
+- MOVE_ECHO_STRIKE
+- MOVE_EAR_SPLITTER
+
+SPECIES_TOUCANNON @ ITEM_LIFE_ORB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SKILL_LINK
+- MOVE_ECHO_STRIKE
+- MOVE_BULLET_SEED
+- MOVE_ROCK_BLAST
+- MOVE_BEAK_BLAST
+
+SPECIES_GASTRODON @ ITEM_LEFTOVERS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_STORM_DRAIN
+- MOVE_EARTH_POWER
+- MOVE_SCALD
+- MOVE_RECOVER
+- MOVE_ICE_BEAM
+
+
+=== TRAINER_PATINADEMO2_SOUND_S2 ===
+Name: Resonance
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_RAIKOU @ ITEM_CHOICE_SPECS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_PRESSURE
+- MOVE_POWER_CHORD
+- MOVE_THUNDERBOLT
+- MOVE_VOLT_SWITCH
+- MOVE_AURA_SPHERE
+
+SPECIES_PYROAR @ ITEM_PYROARITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_MOXIE
+- MOVE_FLAMETHROWER
+- MOVE_SONIC_WAVE
+- MOVE_HYPER_VOICE
+- MOVE_DARK_PULSE
+
+SPECIES_KROOKODILE @ ITEM_CHOICE_SCARF
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_JOLLY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_INTIMIDATE
+- MOVE_EARTHQUAKE
+- MOVE_CRUNCH
+- MOVE_STONE_EDGE
+- MOVE_KNOCK_OFF
+
+
+=== TRAINER_PATINADEMO2_SOUND_S3 ===
+Name: Resonance
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_AUDINO @ ITEM_ASSAULT_VEST
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_REGENERATOR
+- MOVE_TORCH_SONG
+- MOVE_ROUND
+- MOVE_DRAINING_KISS
+- MOVE_FLAMETHROWER
+
+SPECIES_SWOOBAT @ ITEM_FOCUS_SASH
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SIMPLE
+- MOVE_CALM_MIND
+- MOVE_PSYCHIC
+- MOVE_SONIC_WAVE
+- MOVE_AIR_SLASH
+
+SPECIES_UMBREON @ ITEM_LEFTOVERS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_CALM
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SYNCHRONIZE
+- MOVE_FOUL_PLAY
+- MOVE_WISH
+- MOVE_PROTECT
+- MOVE_YAWN
+
+
+=== TRAINER_PATINADEMO2_SOUND_D1 ===
+Name: Resonance
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_RILLABOOM @ ITEM_MIRACLE_SEED
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_GRASSY_SURGE
+- MOVE_FAKE_OUT
+- MOVE_GRASSY_GLIDE
+- MOVE_ECHO_STRIKE
+- MOVE_U_TURN
+
+SPECIES_PALAFIN_ZERO @ ITEM_MYSTIC_WATER
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_JOLLY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_ZERO_TO_HERO
+- MOVE_FLIP_TURN
+- MOVE_JET_PUNCH
+- MOVE_RESONANT_PUNCH
+- MOVE_PROTECT
+
+SPECIES_WAILORD @ ITEM_CHOICE_SPECS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_WATER_VEIL
+- MOVE_WATER_SPOUT
+- MOVE_SONIC_WAVE
+- MOVE_ICE_BEAM
+- MOVE_ROUND
+
+SPECIES_TORKOAL @ ITEM_SITRUS_BERRY
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SHELL_ARMOR
+- MOVE_HEAT_WAVE
+- MOVE_EARTH_POWER
+- MOVE_HELPING_HAND
+- MOVE_PROTECT
+
+
+=== TRAINER_PATINADEMO2_SOUND_D2 ===
+Name: Resonance
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_NOIVERN @ ITEM_LIFE_ORB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_TELEPATHY
+- MOVE_BOOMBURST
+- MOVE_DRACO_METEOR
+- MOVE_HURRICANE
+- MOVE_PROTECT
+
+SPECIES_EXPLOUD @ ITEM_THROAT_SPRAY
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SOUNDPROOF
+- MOVE_BOOMBURST
+- MOVE_FLAMETHROWER
+- MOVE_ICE_BEAM
+- MOVE_PROTECT
+
+SPECIES_RAIKOU @ ITEM_SOUNDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_PRESSURE
+- MOVE_POWER_CHORD
+- MOVE_THUNDERBOLT
+- MOVE_SNARL
+- MOVE_PROTECT
+
+SPECIES_WHIMSICOTT @ ITEM_COVERT_CLOAK
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_PRANKSTER
+- MOVE_TAILWIND
+- MOVE_ENCORE
+- MOVE_MOONBLAST
+- MOVE_HELPING_HAND
+
+
+=== TRAINER_PATINADEMO2_SOUND_D3 ===
+Name: Resonance
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_AUDINO @ ITEM_MENTAL_HERB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_CALM
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_HEALER
+- MOVE_AFTER_YOU
+- MOVE_HELPING_HAND
+- MOVE_ENCORE
+- MOVE_ROUND
+
+SPECIES_CHIMECHO @ ITEM_SITRUS_BERRY
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_LEVITATE
+- MOVE_POWER_CHORD
+- MOVE_PSYCHIC
+- MOVE_HEAL_BELL
+- MOVE_PROTECT
+
+SPECIES_CHATOT @ ITEM_FOCUS_SASH
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_KEEN_EYE
+- MOVE_CHATTER
+- MOVE_ENCORE
+- MOVE_TAILWIND
+- MOVE_BOOMBURST
+
+SPECIES_AMOONGUSS @ ITEM_ROCKY_HELMET
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_BOLD
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_REGENERATOR
+- MOVE_RAGE_POWDER
+- MOVE_SPORE
+- MOVE_POLLEN_PUFF
+- MOVE_CLEAR_SMOG
+
