@@ -925,4 +925,64 @@ PatinaDemo2_CrystalSignText:
 	.string "Sand raises Crystal Sp. Def.\n"
 	.string "Meteor Shower lets Solar\p"
 	.string "Prism strike without charging.$"
+
+PatinaDemo2_CosmicScientist::
+	lock
+	faceplayer
+	msgbox PatinaDemo2_CosmicFormat, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, PatinaDemo2_CosmicSingles
+	msgbox PatinaDemo2_CosmicDoublePrompt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PatinaDemo2_CosmicCancel
+	goto PatinaDemo2_CosmicDoubles
+PatinaDemo2_CosmicCancel:
+	release
+	end
+PatinaDemo2_CosmicSingles:
+	random 3
+	goto_if_eq VAR_RESULT, 0, PatinaDemo2_CosmicS1
+	goto_if_eq VAR_RESULT, 1, PatinaDemo2_CosmicS2
+	goto PatinaDemo2_CosmicS3
+PatinaDemo2_CosmicDoubles:
+	random 3
+	goto_if_eq VAR_RESULT, 0, PatinaDemo2_CosmicD1
+	goto_if_eq VAR_RESULT, 1, PatinaDemo2_CosmicD2
+	goto PatinaDemo2_CosmicD3
+PatinaDemo2_CosmicS1:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_COSMIC_S1, PatinaDemo2_CosmicIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_CosmicS2:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_COSMIC_S2, PatinaDemo2_CosmicIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_CosmicS3:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_COSMIC_S3, PatinaDemo2_CosmicIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_CosmicD1:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_COSMIC_D1, PatinaDemo2_CosmicIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_CosmicD2:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_COSMIC_D2, PatinaDemo2_CosmicIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_CosmicD3:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_COSMIC_D3, PatinaDemo2_CosmicIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_CosmicFormat:
+	.string "Would you like a singles battle?$"
+PatinaDemo2_CosmicDoublePrompt:
+	.string "How about a doubles battle?$"
+PatinaDemo2_CosmicIntro:
+	.string "Let us explore the cosmos!$"
+
+PatinaDemo2_CosmicSign::
+	msgbox PatinaDemo2_CosmicSignText, MSGBOX_SIGN
+	end
+PatinaDemo2_CosmicSignText:
+	.string "Cosmic moves bend space and\n"
+	.string "time. Meteor Shower enhances\p"
+	.string "Cosmic recovery.$"
 `

@@ -23292,3 +23292,299 @@ Ability: ABILITY_STURDY
 - MOVE_BODY_PRESS
 - MOVE_PROTECT
 
+
+/* PatinaDemo2_ Cosmic specialist */
+
+=== TRAINER_PATINADEMO2_COSMIC_S1 ===
+Name: Cosmos
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_LUNATONE @ ITEM_LEFTOVERS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_BOLD
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_LEVITATE
+- MOVE_METEOR_SHOWER
+- MOVE_POWER_GEM
+- MOVE_MOONLIGHT
+- MOVE_TOXIC
+
+SPECIES_SUICUNE @ ITEM_CHESTO_BERRY
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_BOLD
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_PRESSURE
+- MOVE_SCALD
+- MOVE_CALM_MIND
+- MOVE_REST
+- MOVE_COSMIC_RAY
+
+SPECIES_BEHEEYEM @ ITEM_LIFE_ORB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_ANALYTIC
+- MOVE_PSYCHIC
+- MOVE_COSMIC_RAY
+- MOVE_RECOVER
+- MOVE_ENERGY_BALL
+
+
+=== TRAINER_PATINADEMO2_COSMIC_S2 ===
+Name: Cosmos
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_XATU @ ITEM_LIGHT_CLAY
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_MAGIC_BOUNCE
+- MOVE_REFLECT
+- MOVE_LIGHT_SCREEN
+- MOVE_FUTURE_SIGHT
+- MOVE_U_TURN
+
+SPECIES_MUSHARNA @ ITEM_LEFTOVERS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_BOLD
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SYNCHRONIZE
+- MOVE_MOONLIGHT
+- MOVE_COSMIC_RAY
+- MOVE_YAWN
+- MOVE_FUTURE_SIGHT
+
+SPECIES_SOLROCK @ ITEM_LUM_BERRY
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_LEVITATE
+- MOVE_METEOR_FIST
+- MOVE_ROCK_SLIDE
+- MOVE_WILL_O_WISP
+- MOVE_MORNING_SUN
+
+
+=== TRAINER_PATINADEMO2_COSMIC_S3 ===
+Name: Cosmos
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_UNOWN @ ITEM_FOCUS_SASH
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_LEVITATE
+- MOVE_HIDDEN_POWER
+- MOVE_METRONOME
+
+SPECIES_RAIKOU @ ITEM_EXPERT_BELT
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_PRESSURE
+- MOVE_THUNDERBOLT
+- MOVE_POWER_CHORD
+- MOVE_VOLT_SWITCH
+- MOVE_AURA_SPHERE
+
+SPECIES_MINIOR_METEOR_RED @ ITEM_WHITE_HERB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_JOLLY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SHIELDS_DOWN
+- MOVE_SHELL_SMASH
+- MOVE_ROCK_SLIDE
+- MOVE_ACROBATICS
+- MOVE_EARTHQUAKE
+
+
+=== TRAINER_PATINADEMO2_COSMIC_D1 ===
+Name: Cosmos
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_LUNATONE @ ITEM_SITRUS_BERRY
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_BOLD
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_LEVITATE
+- MOVE_METEOR_SHOWER
+- MOVE_HELPING_HAND
+- MOVE_MOONLIGHT
+- MOVE_STAR_PULSE
+
+SPECIES_SOLROCK @ ITEM_EXPERT_BELT
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_LEVITATE
+- MOVE_METEOR_FIST
+- MOVE_ROCK_SLIDE
+- MOVE_EARTHQUAKE
+- MOVE_PROTECT
+
+SPECIES_BEHEEYEM @ ITEM_LIFE_ORB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_TELEPATHY
+- MOVE_PSYCHIC
+- MOVE_COSMIC_RAY
+- MOVE_ENERGY_BALL
+- MOVE_PROTECT
+
+SPECIES_CLEFABLE @ ITEM_LEFTOVERS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_BOLD
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_MAGIC_GUARD
+- MOVE_FOLLOW_ME
+- MOVE_MOONLIGHT
+- MOVE_DAZZLING_GLEAM
+- MOVE_PROTECT
+
+
+=== TRAINER_PATINADEMO2_COSMIC_D2 ===
+Name: Cosmos
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_ELGYEM @ ITEM_EVIOLITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Nature: NATURE_QUIET
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_TELEPATHY
+- MOVE_GRAVITY
+- MOVE_TRICK_ROOM
+- MOVE_COSMIC_RAY
+- MOVE_RECOVER
+
+SPECIES_GOLURK @ ITEM_EXPERT_BELT
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Nature: NATURE_BRAVE
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_IRON_FIST
+- MOVE_HIGH_HORSEPOWER
+- MOVE_DYNAMIC_PUNCH
+- MOVE_SHADOW_PUNCH
+- MOVE_PROTECT
+
+SPECIES_MUSHARNA @ ITEM_SITRUS_BERRY
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Nature: NATURE_QUIET
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_TELEPATHY
+- MOVE_HYPNOSIS
+- MOVE_COSMIC_RAY
+- MOVE_MOONLIGHT
+- MOVE_HELPING_HAND
+
+SPECIES_CRYOGONAL @ ITEM_LEFTOVERS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_LEVITATE
+- MOVE_BLIZZARD
+- MOVE_FREEZE_DRY
+- MOVE_RECOVER
+- MOVE_PROTECT
+
+
+=== TRAINER_PATINADEMO2_COSMIC_D3 ===
+Name: Cosmos
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_SUICUNE @ ITEM_SITRUS_BERRY
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_BOLD
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_PRESSURE
+- MOVE_METEOR_SHOWER
+- MOVE_SCALD
+- MOVE_COSMIC_RAY
+- MOVE_PROTECT
+
+SPECIES_MINIOR_METEOR_RED @ ITEM_POWER_HERB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SHIELDS_DOWN
+- MOVE_SHELL_SMASH
+- MOVE_METEOR_BEAM
+- MOVE_POWER_GEM
+- MOVE_PROTECT
+
+SPECIES_CRESSELIA @ ITEM_LEFTOVERS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_CALM
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_LEVITATE
+- MOVE_LUNAR_BLESSING
+- MOVE_PSYCHIC
+- MOVE_HELPING_HAND
+- MOVE_COSMIC_RAY
+
+SPECIES_SCIZOR @ ITEM_METAL_COAT
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_TECHNICIAN
+- MOVE_BULLET_PUNCH
+- MOVE_BUG_BITE
+- MOVE_SWORDS_DANCE
+- MOVE_PROTECT
