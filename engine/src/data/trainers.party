@@ -22096,3 +22096,302 @@ Ability: ABILITY_CLEAR_BODY
 - MOVE_HAMMER_ARM
 - MOVE_ZEN_HEADBUTT
 
+
+/* PatinaDemo2_ Acid specialist: fixed teams selected by map script. */
+
+=== TRAINER_PATINADEMO2_ACID_S1 ===
+Name: Corrosion
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_MUK_PATINA @ ITEM_TOXIC_BEAKER
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_CORROSIVE_TOUCH
+- MOVE_ACID_RAIN
+- MOVE_CORROSIVE_CLAW
+- MOVE_CHEMICAL_CONTAMINATION
+- MOVE_KNOCK_OFF
+
+SPECIES_GASTRODON_PATINA @ ITEM_LEFTOVERS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_STORM_DRAIN
+- MOVE_CORROSIVE_JET
+- MOVE_EARTH_POWER
+- MOVE_RECOVER
+- MOVE_YAWN
+
+SPECIES_VAPOREON @ ITEM_EEVEEITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_WATER_ABSORB
+- MOVE_SCALD
+- MOVE_ICE_BEAM
+- MOVE_WISH
+- MOVE_PROTECT
+
+
+=== TRAINER_PATINADEMO2_ACID_S2 ===
+Name: Corrosion
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_CLOYSTER_PATINA @ ITEM_FOCUS_SASH
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SKILL_LINK
+- MOVE_CHEMICAL_BARRAGE
+- MOVE_ICICLE_SPEAR
+- MOVE_ROCK_BLAST
+- MOVE_IRON_DEFENSE
+
+SPECIES_KINGDRA_PATINA @ ITEM_ACIDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_ADAPTABILITY
+- MOVE_CAUSTIC_BEAM
+- MOVE_DRAGON_PULSE
+- MOVE_CHARGE_BEAM
+- MOVE_INCINERATE
+
+SPECIES_MAGNEZONE @ ITEM_AIR_BALLOON
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_MAGNET_PULL
+- MOVE_THUNDERBOLT
+- MOVE_FLASH_CANNON
+- MOVE_VOLT_SWITCH
+- MOVE_BODY_PRESS
+
+
+=== TRAINER_PATINADEMO2_ACID_S3 ===
+Name: Corrosion
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_SWALOT @ ITEM_TERRAIN_EXTENDER
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_BOLD
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_GLUTTONY
+- MOVE_CORROSIVE_TERRAIN
+- MOVE_ACID_SPRAY
+- MOVE_ENCORE
+- MOVE_PAIN_SPLIT
+
+SPECIES_ARBOK_PATINA @ ITEM_TOXIC_BEAKER
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_INTIMIDATE
+- MOVE_CAUSTIC_FANG
+- MOVE_CHEMICAL_BARRAGE
+- MOVE_GLARE
+- MOVE_EARTHQUAKE
+
+SPECIES_QUAGSIRE @ ITEM_LEFTOVERS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_IMPISH
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_UNAWARE
+- MOVE_EARTHQUAKE
+- MOVE_RECOVER
+- MOVE_SCALD
+- MOVE_HAZE
+
+
+=== TRAINER_PATINADEMO2_ACID_D1 ===
+Name: Corrosion
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_CASTFORM_NORMAL @ ITEM_SITRUS_BERRY
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_FORECAST
+- MOVE_ACID_RAIN
+- MOVE_WEATHER_BALL
+- MOVE_ICY_WIND
+- MOVE_PROTECT
+
+SPECIES_GASTRODON_PATINA @ ITEM_LEFTOVERS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_STORM_DRAIN
+- MOVE_CORROSIVE_JET
+- MOVE_EARTH_POWER
+- MOVE_RECOVER
+- MOVE_PROTECT
+
+SPECIES_STARMIE_PATINA @ ITEM_LIFE_ORB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_REGENERATOR
+- MOVE_CORROSIVE_JET
+- MOVE_PSYCHIC
+- MOVE_THUNDERBOLT
+- MOVE_PROTECT
+
+SPECIES_TENTACRUEL_PATINA @ ITEM_TOXIC_BEAKER
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_CLEAR_BODY
+- MOVE_CORROSIVE_JET
+- MOVE_SCALD
+- MOVE_ICY_WIND
+- MOVE_ACID_RAIN
+
+
+=== TRAINER_PATINADEMO2_ACID_D2 ===
+Name: Corrosion
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_WHIMSICOTT @ ITEM_COVERT_CLOAK
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_PRANKSTER
+- MOVE_TAILWIND
+- MOVE_ENCORE
+- MOVE_MOONBLAST
+- MOVE_HELPING_HAND
+
+SPECIES_BEEDRILL_PATINA @ ITEM_BEEDRILLITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_JOLLY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_TECHNICIAN
+- MOVE_CHEMICAL_BARRAGE
+- MOVE_PIN_MISSILE
+- MOVE_U_TURN
+- MOVE_PROTECT
+
+SPECIES_KINGDRA_PATINA @ ITEM_SCOPE_LENS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SNIPER
+- MOVE_FOCUS_ENERGY
+- MOVE_CORROSIVE_JET
+- MOVE_DRAGON_PULSE
+- MOVE_PROTECT
+
+SPECIES_HOUNDOOM_PATINA @ ITEM_LIFE_ORB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_FLASH_FIRE
+- MOVE_CORROSIVE_JET
+- MOVE_DARK_PULSE
+- MOVE_INCINERATE
+- MOVE_PROTECT
+
+
+=== TRAINER_PATINADEMO2_ACID_D3 ===
+Name: Corrosion
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_SWALOT @ ITEM_TERRAIN_EXTENDER
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Nature: NATURE_RELAXED
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_STICKY_HOLD
+- MOVE_CORROSIVE_TERRAIN
+- MOVE_ACID_SPRAY
+- MOVE_HELPING_HAND
+- MOVE_PROTECT
+
+SPECIES_FARIGIRAF_PATINA @ ITEM_MENTAL_HERB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Nature: NATURE_QUIET
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_ARMOR_TAIL
+- MOVE_TRICK_ROOM
+- MOVE_CORROSIVE_JET
+- MOVE_TRI_ATTACK
+- MOVE_HELPING_HAND
+
+SPECIES_MUK_PATINA @ ITEM_TOXIC_BEAKER
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Nature: NATURE_BRAVE
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_CORROSIVE_TOUCH
+- MOVE_CORROSIVE_CLAW
+- MOVE_KNOCK_OFF
+- MOVE_SUCKER_PUNCH
+- MOVE_PROTECT
+
+SPECIES_TOXAPEX @ ITEM_BLACK_SLUDGE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Nature: NATURE_SASSY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_REGENERATOR
+- MOVE_SCALD
+- MOVE_ACID_SPRAY
+- MOVE_RECOVER
+- MOVE_PROTECT
+

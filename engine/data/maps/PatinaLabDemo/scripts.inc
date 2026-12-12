@@ -695,3 +695,55 @@ PatinaLabDemo_Sign_InverseText:
 	.string "Weaknesses become resistances,\p"
 	.string "and resistances and type\n"
 	.string "immunities become weaknesses.$"
+
+PatinaDemo2_AcidScientist::
+	lock
+	faceplayer
+	msgbox PatinaDemo2_AcidFormat, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, PatinaDemo2_AcidSingles
+	msgbox PatinaDemo2_AcidDoublePrompt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PatinaDemo2_AcidCancel
+	goto PatinaDemo2_AcidDoubles
+PatinaDemo2_AcidCancel:
+	release
+	end
+PatinaDemo2_AcidSingles:
+	random 3
+	goto_if_eq VAR_RESULT, 0, PatinaDemo2_AcidS1
+	goto_if_eq VAR_RESULT, 1, PatinaDemo2_AcidS2
+	goto PatinaDemo2_AcidS3
+PatinaDemo2_AcidDoubles:
+	random 3
+	goto_if_eq VAR_RESULT, 0, PatinaDemo2_AcidD1
+	goto_if_eq VAR_RESULT, 1, PatinaDemo2_AcidD2
+	goto PatinaDemo2_AcidD3
+PatinaDemo2_AcidS1:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_ACID_S1, PatinaDemo2_AcidIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_AcidS2:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_ACID_S2, PatinaDemo2_AcidIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_AcidS3:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_ACID_S3, PatinaDemo2_AcidIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_AcidD1:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_ACID_D1, PatinaDemo2_AcidIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_AcidD2:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_ACID_D2, PatinaDemo2_AcidIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_AcidD3:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_ACID_D3, PatinaDemo2_AcidIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_AcidFormat:
+	.string "Would you like a singles battle?$"
+PatinaDemo2_AcidDoublePrompt:
+	.string "How about a doubles battle?$"
+PatinaDemo2_AcidIntro:
+	.string "Let us put Acid to the test!$"

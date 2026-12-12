@@ -6553,6 +6553,7 @@ static const struct LevelUpMove sSwalotLevelUpLearnset[] = {
     LEVEL_UP_MOVE(40, MOVE_SPIT_UP),
     LEVEL_UP_MOVE(40, MOVE_SWALLOW),
     LEVEL_UP_MOVE(48, MOVE_SLUDGE_BOMB),
+    LEVEL_UP_MOVE(44, MOVE_CORROSIVE_TERRAIN),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_GULPIN
@@ -7122,6 +7123,7 @@ static const struct LevelUpMove sCastformLevelUpLearnset[] = {
     LEVEL_UP_MOVE(20, MOVE_SUNNY_DAY),
     LEVEL_UP_MOVE(20, MOVE_HAIL),
     LEVEL_UP_MOVE(30, MOVE_WEATHER_BALL),
+    LEVEL_UP_MOVE(40, MOVE_ACID_RAIN),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_CASTFORM
