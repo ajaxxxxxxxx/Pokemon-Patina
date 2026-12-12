@@ -22395,3 +22395,302 @@ Ability: ABILITY_REGENERATOR
 - MOVE_RECOVER
 - MOVE_PROTECT
 
+
+/* PatinaDemo2_ Magic specialist */
+
+=== TRAINER_PATINADEMO2_MAGIC_S1 ===
+Name: Enchantment
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_DELPHOX @ ITEM_TERRAIN_EXTENDER
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_BLAZE
+- MOVE_ENCHANTED_TERRAIN
+- MOVE_MYSTICAL_FIRE
+- MOVE_MAGICAL_LEAF
+- MOVE_DAZZLING_GLEAM
+
+SPECIES_NINETALES @ ITEM_LEFTOVERS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_FLASH_FIRE
+- MOVE_WILL_O_WISP
+- MOVE_HEX
+- MOVE_FLAMETHROWER
+- MOVE_CONFUSE_RAY
+
+SPECIES_UMBREON @ ITEM_SITRUS_BERRY
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_CALM
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SYNCHRONIZE
+- MOVE_FOUL_PLAY
+- MOVE_WISH
+- MOVE_PROTECT
+- MOVE_HEAL_BELL
+
+
+=== TRAINER_PATINADEMO2_MAGIC_S2 ===
+Name: Enchantment
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_ZOROARK @ ITEM_LIFE_ORB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_ILLUSION
+- MOVE_NASTY_PLOT
+- MOVE_DARK_PULSE
+- MOVE_MYSTICAL_FIRE
+- MOVE_SHADOW_BALL
+
+SPECIES_BANETTE @ ITEM_BANETTITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_FRISK
+- MOVE_SHADOW_CLAW
+- MOVE_SUCKER_PUNCH
+- MOVE_WILL_O_WISP
+- MOVE_DESTINY_BOND
+
+SPECIES_METAGROSS @ ITEM_ASSAULT_VEST
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_CLEAR_BODY
+- MOVE_METEOR_MASH
+- MOVE_BULLET_PUNCH
+- MOVE_ZEN_HEADBUTT
+- MOVE_EARTHQUAKE
+
+
+=== TRAINER_PATINADEMO2_MAGIC_S3 ===
+Name: Enchantment
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_RAPIDASH_GALAR @ ITEM_FOCUS_SASH
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_NAIVE
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_PASTEL_VEIL
+- MOVE_MAGIC_POWDER
+- MOVE_DAZZLING_GLEAM
+- MOVE_PLAY_ROUGH
+- MOVE_MYSTICAL_FIRE
+
+SPECIES_COFAGRIGUS @ ITEM_LEFTOVERS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_BOLD
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_MUMMY
+- MOVE_WILL_O_WISP
+- MOVE_HEX
+- MOVE_CURSE
+- MOVE_PAIN_SPLIT
+
+SPECIES_BISHARP @ ITEM_EVIOLITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_DEFIANT
+- MOVE_IRON_HEAD
+- MOVE_KNOCK_OFF
+- MOVE_SUCKER_PUNCH
+- MOVE_SWORDS_DANCE
+
+
+=== TRAINER_PATINADEMO2_MAGIC_D1 ===
+Name: Enchantment
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_DELPHOX @ ITEM_TERRAIN_EXTENDER
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_BLAZE
+- MOVE_ENCHANTED_TERRAIN
+- MOVE_DAZZLING_GLEAM
+- MOVE_MYSTICAL_FIRE
+- MOVE_PROTECT
+
+SPECIES_XATU @ ITEM_SITRUS_BERRY
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_MAGIC_BOUNCE
+- MOVE_TAILWIND
+- MOVE_OMINOUS_WIND
+- MOVE_DAZZLING_GLEAM
+- MOVE_PROTECT
+
+SPECIES_RAPIDASH_GALAR @ ITEM_LIFE_ORB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_NAIVE
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_PASTEL_VEIL
+- MOVE_PLAY_ROUGH
+- MOVE_MYSTICAL_FIRE
+- MOVE_MAGIC_POWDER
+- MOVE_PROTECT
+
+SPECIES_INDEEDEE_F @ ITEM_MENTAL_HERB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_BOLD
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_OWN_TEMPO
+- MOVE_FOLLOW_ME
+- MOVE_HELPING_HAND
+- MOVE_PSYCHIC
+- MOVE_PROTECT
+
+
+=== TRAINER_PATINADEMO2_MAGIC_D2 ===
+Name: Enchantment
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_WHIMSICOTT @ ITEM_COVERT_CLOAK
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_PRANKSTER
+- MOVE_TAILWIND
+- MOVE_HELPING_HAND
+- MOVE_MOONBLAST
+- MOVE_ENCORE
+
+SPECIES_ZOROARK @ ITEM_LIFE_ORB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_ILLUSION
+- MOVE_DARK_PULSE
+- MOVE_MYSTICAL_FIRE
+- MOVE_SHADOW_BALL
+- MOVE_PROTECT
+
+SPECIES_BANETTE @ ITEM_BANETTITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_FRISK
+- MOVE_SHADOW_CLAW
+- MOVE_SUCKER_PUNCH
+- MOVE_DESTINY_BOND
+- MOVE_WILL_O_WISP
+
+SPECIES_DELPHOX @ ITEM_MAGICIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_BLAZE
+- MOVE_DAZZLING_GLEAM
+- MOVE_MYSTICAL_FIRE
+- MOVE_MAGICAL_LEAF
+- MOVE_PROTECT
+
+
+=== TRAINER_PATINADEMO2_MAGIC_D3 ===
+Name: Enchantment
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_COFAGRIGUS @ ITEM_LEFTOVERS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_BOLD
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_MUMMY
+- MOVE_WILL_O_WISP
+- MOVE_HEX
+- MOVE_CONFUSE_RAY
+- MOVE_PAIN_SPLIT
+
+SPECIES_MR_MIME @ ITEM_LIGHT_CLAY
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_CALM
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_FILTER
+- MOVE_REFLECT
+- MOVE_LIGHT_SCREEN
+- MOVE_DAZZLING_GLEAM
+- MOVE_HELPING_HAND
+
+SPECIES_MISMAGIUS @ ITEM_LIFE_ORB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_LEVITATE
+- MOVE_MAGIC_POWDER
+- MOVE_HEX
+- MOVE_MYSTICAL_FIRE
+- MOVE_PROTECT
+
+SPECIES_PORYGON2 @ ITEM_EVIOLITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_DOWNLOAD
+- MOVE_TRI_ATTACK
+- MOVE_ICE_BEAM
+- MOVE_RECOVER
+- MOVE_PROTECT
+

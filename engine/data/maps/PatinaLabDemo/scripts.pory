@@ -746,4 +746,64 @@ PatinaDemo2_AcidDoublePrompt:
 	.string "How about a doubles battle?$"
 PatinaDemo2_AcidIntro:
 	.string "Let us put Acid to the test!$"
+
+PatinaDemo2_MagicScientist::
+	lock
+	faceplayer
+	msgbox PatinaDemo2_MagicFormat, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, PatinaDemo2_MagicSingles
+	msgbox PatinaDemo2_MagicDoublePrompt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PatinaDemo2_MagicCancel
+	goto PatinaDemo2_MagicDoubles
+PatinaDemo2_MagicCancel:
+	release
+	end
+PatinaDemo2_MagicSingles:
+	random 3
+	goto_if_eq VAR_RESULT, 0, PatinaDemo2_MagicS1
+	goto_if_eq VAR_RESULT, 1, PatinaDemo2_MagicS2
+	goto PatinaDemo2_MagicS3
+PatinaDemo2_MagicDoubles:
+	random 3
+	goto_if_eq VAR_RESULT, 0, PatinaDemo2_MagicD1
+	goto_if_eq VAR_RESULT, 1, PatinaDemo2_MagicD2
+	goto PatinaDemo2_MagicD3
+PatinaDemo2_MagicS1:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_MAGIC_S1, PatinaDemo2_MagicIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_MagicS2:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_MAGIC_S2, PatinaDemo2_MagicIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_MagicS3:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_MAGIC_S3, PatinaDemo2_MagicIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_MagicD1:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_MAGIC_D1, PatinaDemo2_MagicIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_MagicD2:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_MAGIC_D2, PatinaDemo2_MagicIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_MagicD3:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_MAGIC_D3, PatinaDemo2_MagicIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_MagicFormat:
+	.string "Would you like a singles battle?$"
+PatinaDemo2_MagicDoublePrompt:
+	.string "How about a doubles battle?$"
+PatinaDemo2_MagicIntro:
+	.string "Let us put Magic to the test!$"
+
+PatinaDemo2_MagicSign::
+	msgbox PatinaDemo2_MagicSignText, MSGBOX_SIGN
+	end
+PatinaDemo2_MagicSignText:
+	.string "Magic specialists enhance\n"
+	.string "familiar spells and alter\p"
+	.string "the battlefield.$"
 `
