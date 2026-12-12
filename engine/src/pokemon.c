@@ -6732,7 +6732,12 @@ u32 GiveScriptedMonToPlayer(struct Pokemon *mon, u8 slot)
 {
     u32 sentToPc;
     u32 i = 0;
-    if (slot < PARTY_SIZE)
+    // Explicit script-only PC destination; PARTY_SIZE retains normal gift behavior.
+    if (slot == 255)
+    {
+        sentToPc = CopyMonToPC(mon);
+    }
+    else if (slot < PARTY_SIZE)
     {
         CopyMon(&gParties[B_TRAINER_PLAYER][slot], mon, sizeof(struct Pokemon));
         sentToPc = MON_GIVEN_TO_PARTY;
