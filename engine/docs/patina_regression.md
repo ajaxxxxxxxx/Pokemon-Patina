@@ -45,3 +45,10 @@ Source discrepancy noticed while authoring: Meteor Shower currently appears to g
 special defense and includes Magic users. The new test deliberately expects both defenses
 and Cosmic-only benefits per the design. Do not change the expectation to match that code.
 No tests have been compiled or executed as part of adding this suite.
+
+## Additional edge-case tests (not yet executed)
+- Weather: exact Acid Rain chip, passive protection, weather suppression, replacement by Meteor Shower, no accumulating stages, Crystal sandstorm immunity.
+- Terrain: exact Corrosive healing, grounded Rest restrictions, Spooky Ghost/Normal targeting.
+- Status: Poison/dual-type and Clear Body Corroded immunity, Synchronize reflection, Magic Will-O-Wisp fallback, Ice Beam icy-status immunity.
+- Forms: normal/regional Beedrill and Familieon battle-end reversion, regional/custom faint-and-revive reversion.
+These extend rather than close the remaining coverage list above. A compiled passing run is required before declaring any mechanic verified.
