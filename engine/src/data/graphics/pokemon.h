@@ -9879,13 +9879,17 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Celebi[] = INCGFX_U32("graphics/pokemon/celebi/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Celebi[] = INCGFX_U16("graphics/pokemon/celebi/normal.pal", ".gbapal");
+    const u16 gMonPalette_CelebiPatina[] = INCGFX_U16("graphics/pokemon/celebi/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Celebi[] = INCGFX_U32("graphics/pokemon/celebi/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Celebi[] = INCGFX_U16("graphics/pokemon/celebi/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_CelebiPatina[] = INCGFX_U16("graphics/pokemon/celebi/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Celebi[] = INCGFX_U32("graphics/pokemon/celebi/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Celebi[] = INCGFX_U16("graphics/pokemon/celebi/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_CelebiPatina[] = INCGFX_U16("graphics/pokemon/celebi/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Celebi[] = INCGFX_U32("graphics/pokemon/celebi/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Celebi[] = INCGFX_U16("graphics/pokemon/celebi/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_CelebiPatina[] = INCGFX_U16("graphics/pokemon/celebi/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Celebi[] = INCGFX_U8("graphics/pokemon/celebi/icon.png", ".4bpp.rlfast");
@@ -9899,7 +9903,9 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gObjectEventPic_Celebi[] = INCGFX_COMP("graphics/pokemon/celebi/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_Celebi[] = INCGFX_U16("graphics/pokemon/celebi/overworld_normal.pal", ".gbapal");
+    const u16 gOverworldPalette_CelebiPatina[] = INCGFX_U16("graphics/pokemon/celebi/patina_overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Celebi[] = INCGFX_U16("graphics/pokemon/celebi/overworld_shiny.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_CelebiPatina[] = INCGFX_U16("graphics/pokemon/celebi/patina_overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_CELEBI
