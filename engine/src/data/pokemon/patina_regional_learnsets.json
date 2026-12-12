@@ -1785,112 +1785,132 @@
     "symbol": "CelebiPatina",
     "base_symbol": "Celebi",
     "remove": [
-      "MOVE_CONFUSION",
       "MOVE_DAZZLING_GLEAM",
       "MOVE_EXPANDING_FORCE",
-      "MOVE_FUTURE_SIGHT",
       "MOVE_HEALING_WISH",
       "MOVE_HEAL_BELL",
       "MOVE_LIFE_DEW",
-      "MOVE_PSYCHIC",
       "MOVE_PSYCHO_CUT",
-      "MOVE_ZEN_HEADBUTT"
+      "MOVE_ZEN_HEADBUTT",
+      "MOVE_LUNAR_BLESSING",
+      "MOVE_PURIFY",
+      "MOVE_AROMATHERAPY"
     ],
     "add": [
-      "MOVE_CORROSIVE_SPIT",
-      "MOVE_CAUSTIC_SPRAY",
-      "MOVE_CAUSTIC_COATING",
-      "MOVE_CHEMICAL_CONTAMINATION",
-      "MOVE_ACIDIC_MIST",
-      "MOVE_CORROSIVE_JET",
-      "MOVE_ACID_RAIN",
-      "MOVE_CHEMICAL_TORRENT",
-      "MOVE_CAUSTIC_BEAM",
-      "MOVE_SNARL",
+      "MOVE_AIR_CUTTER",
+      "MOVE_AIR_SLASH",
+      "MOVE_ARCANE_BLAST",
+      "MOVE_BATON_PASS",
+      "MOVE_CALM_MIND",
+      "MOVE_CLEAR_SMOG",
+      "MOVE_CONFUSION",
+      "MOVE_COSMIC_RAY",
       "MOVE_DARK_PULSE",
+      "MOVE_ENCHANTED_TERRAIN",
+      "MOVE_ENERGY_BALL",
       "MOVE_FOUL_PLAY",
-      "MOVE_OMINOUS_WIND",
+      "MOVE_FUTURE_SIGHT",
+      "MOVE_GIGA_DRAIN",
+      "MOVE_GRAVITY",
+      "MOVE_HEAL_BLOCK",
       "MOVE_HEX",
+      "MOVE_LEECH_SEED",
+      "MOVE_MAGICAL_LEAF",
+      "MOVE_METEOR_SHOWER",
+      "MOVE_MOONLIGHT",
+      "MOVE_OMINOUS_WIND",
+      "MOVE_POISON_GAS",
+      "MOVE_POISON_POWDER",
+      "MOVE_PROTECT",
+      "MOVE_PSYCHIC",
+      "MOVE_RAIN_DANCE",
+      "MOVE_RECOVER",
       "MOVE_SHADOW_BALL",
-      "MOVE_TRI_ATTACK",
-      "MOVE_WEATHER_BALL",
+      "MOVE_SLUDGE",
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_SLUDGE_WAVE",
+      "MOVE_SNARL",
+      "MOVE_SORCERY",
+      "MOVE_SPARKLE",
+      "MOVE_SPELLSTORM",
+      "MOVE_STARDUST",
+      "MOVE_STAR_PULSE",
       "MOVE_STRENGTH_SAP",
       "MOVE_SUNNY_DAY",
-      "MOVE_RAIN_DANCE"
+      "MOVE_SUPERNOVA",
+      "MOVE_SWIFT",
+      "MOVE_TAILWIND",
+      "MOVE_TOXIC",
+      "MOVE_TOXIC_SPIKES",
+      "MOVE_TRI_ATTACK",
+      "MOVE_VENOM_DRENCH",
+      "MOVE_VENOM_SPIT",
+      "MOVE_VENOSHOCK",
+      "MOVE_WEATHER_BALL",
+      "MOVE_WISH"
     ],
     "level_add": [
       [
         1,
-        "MOVE_CORROSIVE_SPIT"
+        "MOVE_VENOM_SPIT"
       ],
       [
-        10,
-        "MOVE_CAUSTIC_SPRAY"
-      ],
-      [
-        12,
-        "MOVE_SNARL"
+        8,
+        "MOVE_SLUDGE"
       ],
       [
         15,
-        "MOVE_OMINOUS_WIND"
+        "MOVE_POISON_GAS"
       ],
       [
         20,
-        "MOVE_CAUSTIC_COATING"
+        "MOVE_CLEAR_SMOG"
       ],
       [
-        25,
-        "MOVE_HEX"
+        26,
+        "MOVE_VENOSHOCK"
       ],
       [
         30,
-        "MOVE_CHEMICAL_CONTAMINATION"
-      ],
-      [
-        35,
-        "MOVE_WEATHER_BALL"
+        "MOVE_SLUDGE_BOMB"
       ],
       [
         35,
         "MOVE_GRAVITY"
       ],
       [
-        40,
-        "MOVE_ACIDIC_MIST"
-      ],
-      [
-        42,
-        "MOVE_FOUL_PLAY"
-      ],
-      [
-        45,
+        38,
         "MOVE_STRENGTH_SAP"
       ],
       [
-        50,
-        "MOVE_CORROSIVE_JET"
+        42,
+        "MOVE_HEX"
       ],
       [
-        55,
-        "MOVE_TRI_ATTACK"
+        48,
+        "MOVE_VENOM_DRENCH"
+      ],
+      [
+        52,
+        "MOVE_SLUDGE_WAVE"
       ],
       [
         60,
-        "MOVE_ACID_RAIN"
+        "MOVE_MOONLIGHT"
       ],
       [
         65,
-        "MOVE_DARK_PULSE"
-      ],
-      [
-        70,
-        "MOVE_CHEMICAL_TORRENT"
-      ],
-      [
-        80,
-        "MOVE_CAUSTIC_BEAM"
+        "MOVE_SPELLSTORM"
       ]
+    ],
+    "level_remove": [
+      "MOVE_MAGICAL_LEAF",
+      "MOVE_POISON_POWDER",
+      "MOVE_GIGA_DRAIN",
+      "MOVE_ENERGY_BALL",
+      "MOVE_HEALING_WISH",
+      "MOVE_LEAF_STORM",
+      "MOVE_LUNAR_BLESSING"
     ]
   },
   "SHELLOS_PATINA": {
