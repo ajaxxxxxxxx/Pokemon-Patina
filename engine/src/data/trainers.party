@@ -22993,3 +22993,302 @@ Ability: ABILITY_REGENERATOR
 - MOVE_POLLEN_PUFF
 - MOVE_CLEAR_SMOG
 
+
+/* PatinaDemo2_ Crystal specialist */
+
+=== TRAINER_PATINADEMO2_CRYSTAL_S1 ===
+Name: Crystal
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_HIPPOWDON @ ITEM_SMOOTH_ROCK
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_IMPISH
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SAND_STREAM
+- MOVE_EARTHQUAKE
+- MOVE_STEALTH_ROCK
+- MOVE_SLACK_OFF
+- MOVE_WHIRLWIND
+
+SPECIES_PROBOPASS @ ITEM_LEFTOVERS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_STURDY
+- MOVE_CRYSTAL_BEAM
+- MOVE_EARTH_POWER
+- MOVE_VOLT_SWITCH
+- MOVE_BODY_PRESS
+
+SPECIES_SANDSLASH_ALOLA @ ITEM_LIFE_ORB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_JOLLY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SLUSH_RUSH
+- MOVE_SWORDS_DANCE
+- MOVE_CRYSTAL_LANCE
+- MOVE_ICICLE_CRASH
+- MOVE_ICE_SHARD
+
+
+=== TRAINER_PATINADEMO2_CRYSTAL_S2 ===
+Name: Crystal
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_NIHILEGO @ ITEM_POWER_HERB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_BEAST_BOOST
+- MOVE_METEOR_BEAM
+- MOVE_CRYSTAL_BEAM
+- MOVE_SLUDGE_WAVE
+- MOVE_GRASS_KNOT
+
+SPECIES_DIANCIE @ ITEM_DIANCITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_NAIVE
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_CLEAR_BODY
+- MOVE_DIAMOND_STORM
+- MOVE_MOONBLAST
+- MOVE_EARTH_POWER
+- MOVE_CRYSTAL_BEAM
+
+SPECIES_HEATRAN @ ITEM_AIR_BALLOON
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_FLASH_FIRE
+- MOVE_MAGMA_STORM
+- MOVE_FLASH_CANNON
+- MOVE_EARTH_POWER
+- MOVE_TAUNT
+
+
+=== TRAINER_PATINADEMO2_CRYSTAL_S3 ===
+Name: Crystal
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_LUNATONE @ ITEM_LEFTOVERS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_BOLD
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_LEVITATE
+- MOVE_METEOR_SHOWER
+- MOVE_MOONLIGHT
+- MOVE_MOONBLAST
+- MOVE_EARTH_POWER
+
+SPECIES_CRYOGONAL @ ITEM_HEAVY_DUTY_BOOTS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_LEVITATE
+- MOVE_SOLAR_PRISM
+- MOVE_FREEZE_DRY
+- MOVE_RECOVER
+- MOVE_RAPID_SPIN
+
+SPECIES_CARBINK @ ITEM_CHESTO_BERRY
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_BOLD
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_STURDY
+- MOVE_CALM_MIND
+- MOVE_SOLAR_PRISM
+- MOVE_MOONBLAST
+- MOVE_REST
+
+
+=== TRAINER_PATINADEMO2_CRYSTAL_D1 ===
+Name: Crystal
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_TYRANITAR @ ITEM_SMOOTH_ROCK
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SAND_STREAM
+- MOVE_ROCK_SLIDE
+- MOVE_CRUNCH
+- MOVE_LOW_KICK
+- MOVE_PROTECT
+
+SPECIES_PROBOPASS @ ITEM_LEFTOVERS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_STURDY
+- MOVE_DIAMOND_EDGE
+- MOVE_WIDE_GUARD
+- MOVE_EARTH_POWER
+- MOVE_VOLT_SWITCH
+
+SPECIES_SANDSLASH_ALOLA @ ITEM_ASSAULT_VEST
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SLUSH_RUSH
+- MOVE_CRYSTAL_EDGE
+- MOVE_ICICLE_CRASH
+- MOVE_ICE_SHARD
+- MOVE_EARTHQUAKE
+
+SPECIES_DIANCIE @ ITEM_SITRUS_BERRY
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_BRAVE
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_CLEAR_BODY
+- MOVE_DIAMOND_STORM
+- MOVE_MOONBLAST
+- MOVE_HELPING_HAND
+- MOVE_PROTECT
+
+
+=== TRAINER_PATINADEMO2_CRYSTAL_D2 ===
+Name: Crystal
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_HITMONTOP @ ITEM_EJECT_BUTTON
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_CAREFUL
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_INTIMIDATE
+- MOVE_FAKE_OUT
+- MOVE_CLOSE_COMBAT
+- MOVE_WIDE_GUARD
+- MOVE_HELPING_HAND
+
+SPECIES_NIHILEGO @ ITEM_POWER_HERB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_BEAST_BOOST
+- MOVE_METEOR_BEAM
+- MOVE_CRYSTAL_BEAM
+- MOVE_SLUDGE_WAVE
+- MOVE_PROTECT
+
+SPECIES_GLALIE @ ITEM_GLALITITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_JOLLY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_INNER_FOCUS
+- MOVE_DOUBLE_EDGE
+- MOVE_CRYSTAL_LANCE
+- MOVE_ICE_SHARD
+- MOVE_PROTECT
+
+SPECIES_CRYOGONAL @ ITEM_CRYSTALLIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_LEVITATE
+- MOVE_CRYSTAL_BEAM
+- MOVE_FREEZE_DRY
+- MOVE_ICY_WIND
+- MOVE_RECOVER
+
+
+=== TRAINER_PATINADEMO2_CRYSTAL_D3 ===
+Name: Crystal
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_SOLROCK @ ITEM_MENTAL_HERB
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Nature: NATURE_BRAVE
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_LEVITATE
+- MOVE_METEOR_SHOWER
+- MOVE_TRICK_ROOM
+- MOVE_ROCK_SLIDE
+- MOVE_MORNING_SUN
+
+SPECIES_CARBINK @ ITEM_LIGHT_CLAY
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Nature: NATURE_RELAXED
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_STURDY
+- MOVE_REFLECT
+- MOVE_LIGHT_SCREEN
+- MOVE_SOLAR_PRISM
+- MOVE_BODY_PRESS
+
+SPECIES_DIANCIE @ ITEM_CRYSTALLIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Nature: NATURE_BRAVE
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_CLEAR_BODY
+- MOVE_DIAMOND_STORM
+- MOVE_MOONBLAST
+- MOVE_EARTH_POWER
+- MOVE_PROTECT
+
+SPECIES_PROBOPASS @ ITEM_LEFTOVERS
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Nature: NATURE_QUIET
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_STURDY
+- MOVE_CRYSTAL_BEAM
+- MOVE_FLASH_CANNON
+- MOVE_BODY_PRESS
+- MOVE_PROTECT
+

@@ -866,3 +866,63 @@ PatinaDemo2_SoundSign::
 PatinaDemo2_SoundSignText:
 	.string "Sound moves can coordinate\n"
 	.string "allies and overwhelm foes.$"
+
+PatinaDemo2_CrystalScientist::
+	lock
+	faceplayer
+	msgbox PatinaDemo2_CrystalFormat, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, PatinaDemo2_CrystalSingles
+	msgbox PatinaDemo2_CrystalDoublePrompt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PatinaDemo2_CrystalCancel
+	goto PatinaDemo2_CrystalDoubles
+PatinaDemo2_CrystalCancel:
+	release
+	end
+PatinaDemo2_CrystalSingles:
+	random 3
+	goto_if_eq VAR_RESULT, 0, PatinaDemo2_CrystalS1
+	goto_if_eq VAR_RESULT, 1, PatinaDemo2_CrystalS2
+	goto PatinaDemo2_CrystalS3
+PatinaDemo2_CrystalDoubles:
+	random 3
+	goto_if_eq VAR_RESULT, 0, PatinaDemo2_CrystalD1
+	goto_if_eq VAR_RESULT, 1, PatinaDemo2_CrystalD2
+	goto PatinaDemo2_CrystalD3
+PatinaDemo2_CrystalS1:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_CRYSTAL_S1, PatinaDemo2_CrystalIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_CrystalS2:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_CRYSTAL_S2, PatinaDemo2_CrystalIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_CrystalS3:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_CRYSTAL_S3, PatinaDemo2_CrystalIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_CrystalD1:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_CRYSTAL_D1, PatinaDemo2_CrystalIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_CrystalD2:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_CRYSTAL_D2, PatinaDemo2_CrystalIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_CrystalD3:
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_CRYSTAL_D3, PatinaDemo2_CrystalIntro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	release
+	end
+PatinaDemo2_CrystalFormat:
+	.string "Would you like a singles battle?$"
+PatinaDemo2_CrystalDoublePrompt:
+	.string "How about a doubles battle?$"
+PatinaDemo2_CrystalIntro:
+	.string "Let us test Crystal structures!$"
+
+PatinaDemo2_CrystalSign::
+	msgbox PatinaDemo2_CrystalSignText, MSGBOX_SIGN
+	end
+PatinaDemo2_CrystalSignText:
+	.string "Sand raises Crystal Sp. Def.\n"
+	.string "Meteor Shower lets Solar\p"
+	.string "Prism strike without charging.$"
