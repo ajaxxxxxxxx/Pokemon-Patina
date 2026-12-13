@@ -2251,7 +2251,7 @@ bool32 ShouldRaiseAnyStat(enum BattlerId battlerAtk, enum BattlerId battlerDef)
 
 bool32 ShouldSetWeather(enum BattlerId battler, u32 weather)
 {
-    if (AI_GetWeather() & weather)
+    if (!AI_WeatherHasEffect() || (AI_GetWeather() & weather))
         return FALSE;
 
     return WeatherChecker(battler, weather, FIELD_EFFECT_POSITIVE);
