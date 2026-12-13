@@ -1,1 +1,2 @@
-Run Patina regression suite after Castform and weather coverage updates.
+suite=all
+Request full inherited and Patina regression suite for intentional engine divergence audit.
