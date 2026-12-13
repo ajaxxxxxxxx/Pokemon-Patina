@@ -83,7 +83,11 @@ bool32 WeatherChecker(enum BattlerId battler, u32 weather, enum FieldEffectOutco
             continue;
 
         enum SideBattlers sideBattlers = battlerIndex == battler ? USER : PARTNER;
-        if (weather & B_WEATHER_RAIN)
+        if (gAiLogicData->abilities[battlerIndex] == ABILITY_FORECAST
+         && gAiLogicData->holdEffects[battlerIndex] != HOLD_EFFECT_SAFETY_GOGGLES
+         && (weather & (B_WEATHER_RAIN | B_WEATHER_SUN | B_WEATHER_ICY_ANY | B_WEATHER_SANDSTORM | B_WEATHER_ACID_RAIN | B_WEATHER_METEOR_SHOWER)))
+            result[sideBattlers] = FIELD_EFFECT_POSITIVE;
+        else if (weather & B_WEATHER_RAIN)
             result[sideBattlers] = BenefitsFromRain(battlerIndex);
         else if (weather & B_WEATHER_SUN)
             result[sideBattlers] = BenefitsFromSun(battlerIndex);
@@ -183,7 +187,7 @@ static bool32 DoesAbilityBenefitFromWeather(enum Ability ability, u32 weather)
     switch (ability)
     {
     case ABILITY_FORECAST:
-        return (weather & (B_WEATHER_RAIN | B_WEATHER_SUN | B_WEATHER_ICY_ANY));
+        return (weather & (B_WEATHER_RAIN | B_WEATHER_SUN | B_WEATHER_ICY_ANY | B_WEATHER_SANDSTORM | B_WEATHER_ACID_RAIN | B_WEATHER_METEOR_SHOWER));
     case ABILITY_MAGIC_GUARD:
     case ABILITY_OVERCOAT:
         return (weather & B_WEATHER_DAMAGING_ANY);
@@ -692,6 +696,10 @@ s32 CalcWeatherScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
 {
     s32 score = 0;
     u32 replacementWeather = B_WEATHER_NONE;
+
+    if (IsWeatherActive(B_WEATHER_PRIMAL_ANY) == WEATHER_ACTIVE_BUT_BLOCKED
+     || IsWeatherActive(B_WEATHER_PRIMAL_ANY) == WEATHER_INACTIVE_AND_BLOCKED)
+        return BAD_EFFECT;
 
     switch (GetMoveWeatherType(move))
     {
