@@ -25,7 +25,13 @@
         .categoryName = _("Pottery"),
         .height = 13,
         .weight = 236,
-        .description = gFallbackPokedexText,
+        // Blackdrakon30, CAP 21 Pokédex poll 3 (Smogon).
+        // https://www.smogon.com/forums/threads/cap-21-pokedex-poll-3.3567819/
+        .description = COMPOUND_STRING(
+            "A shy and timid Pokémon, they are\n"
+            "found alone in deep underground ruins.\n"
+            "They roll around in their jars at\n"
+            "surprising speeds."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

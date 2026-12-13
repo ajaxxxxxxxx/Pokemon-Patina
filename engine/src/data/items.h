@@ -13164,7 +13164,7 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("TM51"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Fires corrosive acid\n"
+            "Fires caustic acid\n"
             "at the target."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,

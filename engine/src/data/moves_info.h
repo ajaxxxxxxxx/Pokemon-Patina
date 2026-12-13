@@ -25167,7 +25167,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CORROSIVE_TERRAIN] =
     {
-        .name = COMPOUND_STRING("Corrosive Terrain"),
+        .name = COMPOUND_STRING("Acrid Terrain"),
         .description = COMPOUND_STRING("Heals grounded Acid types.\n"
             "Blocks grounded stat gains."),
         .effect = EFFECT_TERRAIN,
@@ -25187,7 +25187,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ENCHANTED_TERRAIN] =
     {
-        .name = COMPOUND_STRING("Enchanted Terrain"),
+        .name = COMPOUND_STRING("Magic Terrain"),
         .description = COMPOUND_STRING("Boosts spell accuracy and\n"
             "secondary effect chances."),
         .effect = EFFECT_TERRAIN,
