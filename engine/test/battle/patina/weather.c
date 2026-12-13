@@ -48,8 +48,9 @@ SINGLE_BATTLE_TEST("Patina Meteor Shower increases Cosmic healing only", s16 hea
 
 SINGLE_BATTLE_TEST("Patina Meteor Shower boosts special defense of Cosmic and Magic only", s16 damage)
 {
-    enum Species species;
-    enum Move weather, attack;
+    enum Species species = SPECIES_SUICUNE;
+    enum Move weather = MOVE_CELEBRATE;
+    enum Move attack = MOVE_SCRATCH;
     const enum Species defenders[] = { SPECIES_SUICUNE, SPECIES_DELPHOX, SPECIES_WOBBUFFET };
     for (u32 j = 0; j < ARRAY_COUNT(defenders); j++)
     {
