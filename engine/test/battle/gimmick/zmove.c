@@ -949,7 +949,8 @@ SINGLE_BATTLE_TEST("Z-Move: Z-Moves can be selected and executed under Throat Ch
 {
     GIVEN {
         ASSUME(IsSoundMove(MOVE_GROWL));
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); Item(ITEM_NORMALIUM_Z); Moves(MOVE_GROWL, MOVE_CELEBRATE); }
+        ASSUME(GetMoveType(MOVE_GROWL) == TYPE_SOUND);
+        PLAYER(SPECIES_WOBBUFFET) { Speed(1); Item(ITEM_SOUNDIUM_Z); Moves(MOVE_GROWL, MOVE_CELEBRATE); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_THROAT_CHOP); MOVE(player, MOVE_CELEBRATE); }
