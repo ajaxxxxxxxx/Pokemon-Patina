@@ -3,9 +3,9 @@
 
 SINGLE_BATTLE_TEST("Patina Shield Dust blocks damaging move status secondaries but not damage")
 {
-    enum Move move;
-    u32 status;
-    enum Ability ability;
+    enum Move move = MOVE_CAUSTIC_SPIT;
+    u32 status = STATUS1_BURN;
+    enum Ability ability = ABILITY_SHADOW_TAG;
     const enum Ability abilities[] = { ABILITY_SHADOW_TAG, ABILITY_SHIELD_DUST };
     for (u32 j = 0; j < ARRAY_COUNT(abilities); j++)
     {
@@ -59,8 +59,8 @@ SINGLE_BATTLE_TEST("Patina Shield Dust blocks Radical Blast burn and poison seco
 
 SINGLE_BATTLE_TEST("Patina Shield Dust blocks target stat drops from added damaging moves")
 {
-    enum Move move;
-    enum Ability ability;
+    enum Move move = MOVE_ACID;
+    enum Ability ability = ABILITY_SHADOW_TAG;
     const enum Ability abilities[] = { ABILITY_SHADOW_TAG, ABILITY_SHIELD_DUST };
     for (u32 j = 0; j < ARRAY_COUNT(abilities); j++)
     {
