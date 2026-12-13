@@ -29,23 +29,16 @@ SINGLE_BATTLE_TEST("Heatproof halves damage from fire type moves")
     }
 }
 
-SINGLE_BATTLE_TEST("Heatproof halves the damage done by burn from 1/8th to 1/16th (Gen1-6) or 1/16th to 1/32nd (Gen 7+)")
+SINGLE_BATTLE_TEST("Heatproof cures existing burn and prevents burn damage")
 {
-    u32 config, burnRate;
-
-    PARAMETRIZE { config = GEN_7; burnRate = 32; }
-    PARAMETRIZE { config = GEN_6; burnRate = 16; }
-
     GIVEN {
-        WITH_CONFIG(B_BURN_DAMAGE, config);
-        PLAYER (SPECIES_BRONZONG) { Ability(ABILITY_HEATPROOF); Status1(STATUS1_BURN); }
-        OPPONENT (SPECIES_WOBBUFFET);
-    }
-    WHEN {
+        PLAYER(SPECIES_BRONZONG) { Ability(ABILITY_HEATPROOF); Status1(STATUS1_BURN); MaxHP(160); HP(160); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
         TURN {}
-    }
-    SCENE {
-        s32 maxHP = GetMonData(&PLAYER_PARTY[0], MON_DATA_MAX_HP);
-        HP_BAR(player, damage: maxHP / burnRate);
+        TURN { MOVE(opponent, MOVE_WILL_O_WISP, hit: TRUE); }
+    } THEN {
+        EXPECT_EQ(player->status1, STATUS1_NONE);
+        EXPECT_EQ(player->hp, 160);
     }
 }

@@ -40,16 +40,18 @@ SINGLE_BATTLE_TEST("Sandstorm multiplies the special defense of Rock-types by 1.
     }
 }
 
-SINGLE_BATTLE_TEST("Sandstorm damage does not hurt Ground, Rock, and Steel-type Pokémon")
+SINGLE_BATTLE_TEST("Sandstorm damage does not hurt Ground, Rock, Steel, and Crystal-type Pokémon")
 {
     u32 mon;
     PARAMETRIZE { mon = SPECIES_SANDSLASH; }
-    PARAMETRIZE { mon = SPECIES_NOSEPASS; }
+    PARAMETRIZE { mon = SPECIES_GIGALITH; }
     PARAMETRIZE { mon = SPECIES_REGISTEEL; }
+    PARAMETRIZE { mon = SPECIES_NOSEPASS; }
     GIVEN {
         ASSUME(GetSpeciesType(SPECIES_SANDSLASH, 0) == TYPE_GROUND);
-        ASSUME(GetSpeciesType(SPECIES_NOSEPASS, 0) == TYPE_ROCK);
+        ASSUME(GetSpeciesType(SPECIES_GIGALITH, 0) == TYPE_ROCK);
         ASSUME(GetSpeciesType(SPECIES_REGISTEEL, 0) == TYPE_STEEL);
+        ASSUME(GetSpeciesType(SPECIES_NOSEPASS, 0) == TYPE_CRYSTAL);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(mon);
     } WHEN {
@@ -59,6 +61,9 @@ SINGLE_BATTLE_TEST("Sandstorm damage does not hurt Ground, Rock, and Steel-type 
         {
         case SPECIES_SANDSLASH:
             NOT MESSAGE("The opposing Sandslash is buffeted by the sandstorm!");
+            break;
+        case SPECIES_GIGALITH:
+            NOT MESSAGE("The opposing Gigalith is buffeted by the sandstorm!");
             break;
         case SPECIES_NOSEPASS:
             NOT MESSAGE("The opposing Nosepass is buffeted by the sandstorm!");
