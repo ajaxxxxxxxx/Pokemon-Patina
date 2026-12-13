@@ -14,6 +14,7 @@ ASSUMPTIONS
     ASSUME(GetMovePower(FUTURE_SIGHT_EQUIVALENT) == GetMovePower(MOVE_FUTURE_SIGHT));
     ASSUME(GetMoveCategory(FUTURE_SIGHT_EQUIVALENT) == GetMoveCategory(MOVE_FUTURE_SIGHT));
     ASSUME(GetMoveEffect(MOVE_FUTURE_SIGHT) == EFFECT_FUTURE_SIGHT);
+    ASSUME(GetMoveType(MOVE_FUTURE_SIGHT) == TYPE_COSMIC);
     ASSUME(GetMovePower(MOVE_FUTURE_SIGHT) > 0);
 }
 
@@ -168,7 +169,7 @@ SINGLE_BATTLE_TEST("Future Sight is not affected by type effectiveness (Gen 2-4)
     }
 }
 
-SINGLE_BATTLE_TEST("Future Sight is affected by type effectiveness (Gen 5+)")
+SINGLE_BATTLE_TEST("Cosmic Future Sight hits Dark types instead of being immune (Gen 5+)")
 {
     GIVEN {
         PLAYER(SPECIES_PIKACHU);
@@ -184,8 +185,7 @@ SINGLE_BATTLE_TEST("Future Sight is affected by type effectiveness (Gen 5+)")
         ANIMATION(ANIM_TYPE_MOVE, FUTURE_SIGHT_EQUIVALENT, player);
         HP_BAR(opponent);
         MESSAGE("The opposing Houndoom took the Future Sight attack!");
-        MESSAGE("It doesn't affect the opposing Houndoom…");
-        NOT HP_BAR(opponent);
+        HP_BAR(opponent);
     }
 }
 
