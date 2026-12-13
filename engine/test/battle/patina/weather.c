@@ -46,7 +46,7 @@ SINGLE_BATTLE_TEST("Patina Meteor Shower increases Cosmic healing only", s16 hea
     }
 }
 
-SINGLE_BATTLE_TEST("Patina Meteor Shower protects Cosmic but not Magic or ordinary types", s16 damage)
+SINGLE_BATTLE_TEST("Patina Meteor Shower boosts special defense of Cosmic and Magic only", s16 damage)
 {
     enum Species species;
     enum Move weather, attack;
@@ -67,9 +67,11 @@ SINGLE_BATTLE_TEST("Patina Meteor Shower protects Cosmic but not Magic or ordina
     } SCENE {
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
-        EXPECT_LT(results[1].damage, results[0].damage);
+        EXPECT_EQ(results[0].damage, results[1].damage);
         EXPECT_LT(results[3].damage, results[2].damage);
-        for (u32 j = 4; j < 12; j += 2)
-            EXPECT_EQ(results[j].damage, results[j + 1].damage);
+        EXPECT_EQ(results[4].damage, results[5].damage);
+        EXPECT_LT(results[7].damage, results[6].damage);
+        EXPECT_EQ(results[8].damage, results[9].damage);
+        EXPECT_EQ(results[10].damage, results[11].damage);
     }
 }

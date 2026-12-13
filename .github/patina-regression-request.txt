@@ -1,0 +1,1 @@
+Run Patina regression suite after Castform and weather coverage updates.

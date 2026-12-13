@@ -1,5 +1,10 @@
 name: Patina Regression Tests
 on:
+  push:
+    paths:
+      - '.github/patina-regression-request.txt'
+      - '.github/workflows/patina-regression.yml'
+      - 'engine/test/battle/patina/**'
   workflow_dispatch:
     inputs:
       suite:
@@ -32,7 +37,7 @@ jobs:
       - name: Run selected native tests
         working-directory: engine
         env:
-          SUITE: ${{ inputs.suite }}
+          SUITE: ${{ inputs.suite || 'patina' }}
         run: |
           set -o pipefail
           chmod +x tools/mgba/mgba-rom-test
