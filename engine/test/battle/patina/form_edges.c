@@ -12,7 +12,7 @@ SINGLE_BATTLE_TEST("Patina regional and custom Mega forms revert at battle end")
         PLAYER(species) { Item(item); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA, hit: TRUE); }
     } THEN {
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), species);
     }
@@ -31,8 +31,8 @@ SINGLE_BATTLE_TEST("Patina regional and custom Mega forms revert on fainting")
         OPPONENT(SPECIES_WOBBUFFET) { Speed(50); }
     } WHEN {
         TURN {
-            MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA);
-            MOVE(opponent, MOVE_SCRATCH);
+            MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA, hit: TRUE);
+            MOVE(opponent, MOVE_SCRATCH, hit: TRUE);
             SEND_OUT(player, 1);
         }
         TURN { USE_ITEM(player, ITEM_REVIVE, 0); }

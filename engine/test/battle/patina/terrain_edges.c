@@ -13,7 +13,7 @@ SINGLE_BATTLE_TEST("Patina Corrosive Terrain passively heals grounded Acid types
         PLAYER(species) { Item(item); MaxHP(320); HP(80); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(opponent, MOVE_CORROSIVE_TERRAIN); }
+        TURN { MOVE(opponent, MOVE_CORROSIVE_TERRAIN, hit: TRUE); }
         TURN {}
     } THEN {
         EXPECT_EQ(player->hp, expected);
@@ -32,8 +32,8 @@ SINGLE_BATTLE_TEST("Patina Spooky Terrain permits Ghost attacks against grounded
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_EEVEE) { Item(item); MaxHP(320); HP(320); }
     } WHEN {
-        TURN { MOVE(player, terrain); }
-        TURN { MOVE(player, MOVE_SHADOW_BALL); }
+        TURN { MOVE(player, terrain, hit: TRUE); }
+        TURN { MOVE(player, MOVE_SHADOW_BALL, hit: TRUE); }
     } THEN {
         EXPECT_EQ(opponent->hp < 320, hit);
     }

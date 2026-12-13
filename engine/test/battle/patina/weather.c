@@ -15,7 +15,7 @@ SINGLE_BATTLE_TEST("Patina Acid Rain respects type immunity")
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(species) { MaxHP(160); HP(160); }
     } WHEN {
-        TURN { MOVE(player, MOVE_ACID_RAIN); }
+        TURN { MOVE(player, MOVE_ACID_RAIN, hit: TRUE); }
     } THEN {
         if (immune)
             EXPECT_EQ(opponent->hp, 160);
@@ -36,8 +36,8 @@ SINGLE_BATTLE_TEST("Patina Meteor Shower increases Cosmic healing only", s16 hea
         PLAYER(species) { MaxHP(320); HP(80); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(opponent, weather); }
-        TURN { MOVE(player, MOVE_RECOVER); }
+        TURN { MOVE(opponent, weather, hit: TRUE); }
+        TURN { MOVE(player, MOVE_RECOVER, hit: TRUE); }
     } SCENE {
         HP_BAR(player, captureDamage: &results[i].healing);
     } FINALLY {
@@ -63,8 +63,8 @@ SINGLE_BATTLE_TEST("Patina Meteor Shower boosts special defense of Cosmic and Ma
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(species) { MaxHP(500); HP(500); }
     } WHEN {
-        TURN { MOVE(player, weather); }
-        TURN { MOVE(player, attack); }
+        TURN { MOVE(player, weather, hit: TRUE); }
+        TURN { MOVE(player, attack, hit: TRUE); }
     } SCENE {
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {

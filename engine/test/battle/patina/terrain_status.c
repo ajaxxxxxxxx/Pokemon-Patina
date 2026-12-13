@@ -12,8 +12,8 @@ SINGLE_BATTLE_TEST("Patina Corrosive Terrain blocks grounded stat increases on e
         PLAYER(SPECIES_WOBBUFFET) { Item(playerItem); }
         OPPONENT(SPECIES_WOBBUFFET) { Item(opponentItem); }
     } WHEN {
-        TURN { MOVE(player, MOVE_CORROSIVE_TERRAIN); }
-        TURN { MOVE(player, MOVE_HARDEN); MOVE(opponent, MOVE_HARDEN); }
+        TURN { MOVE(player, MOVE_CORROSIVE_TERRAIN, hit: TRUE); }
+        TURN { MOVE(player, MOVE_HARDEN, hit: TRUE); MOVE(opponent, MOVE_HARDEN, hit: TRUE); }
     } THEN {
         EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE + (playerItem == ITEM_AIR_BALLOON));
         EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE + (opponentItem == ITEM_AIR_BALLOON));
@@ -26,9 +26,9 @@ SINGLE_BATTLE_TEST("Patina Corrosive Terrain preserves existing boosts and permi
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(player, MOVE_HARDEN); }
-        TURN { MOVE(player, MOVE_CORROSIVE_TERRAIN); }
-        TURN { MOVE(opponent, MOVE_GROWL); }
+        TURN { MOVE(player, MOVE_HARDEN, hit: TRUE); }
+        TURN { MOVE(player, MOVE_CORROSIVE_TERRAIN, hit: TRUE); }
+        TURN { MOVE(opponent, MOVE_GROWL, hit: TRUE); }
     } THEN {
         EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 1);
         EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE - 1);

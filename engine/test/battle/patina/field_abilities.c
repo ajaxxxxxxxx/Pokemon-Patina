@@ -12,7 +12,7 @@ DOUBLE_BATTLE_TEST("Patina Insistent blocks ally and opponent field moves but pe
         OPPONENT(SPECIES_WOBBUFFET) { Speed(60); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(40); }
     } WHEN {
-        TURN { MOVE(playerLeft, own); MOVE(playerRight, other); MOVE(opponentLeft, other); }
+        TURN { MOVE(playerLeft, own, hit: TRUE); MOVE(playerRight, other, hit: TRUE); MOVE(opponentLeft, other, hit: TRUE); }
     } SCENE {
         ABILITY_POPUP(playerLeft, ABILITY_INSISTENT);
         MESSAGE("Wobbuffet insists on this battle!");
@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Patina Persistent extends weather from five to seven turns")
         PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_PERSISTENT); Speed(100); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(50); }
     } WHEN {
-        TURN { MOVE(player, MOVE_RAIN_DANCE); }
+        TURN { MOVE(player, MOVE_RAIN_DANCE, hit: TRUE); }
         TURN {}
         TURN {}
         TURN {}
@@ -53,7 +53,7 @@ SINGLE_BATTLE_TEST("Patina Persistent extends terrain from five to seven turns")
         PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_PERSISTENT); Speed(100); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(50); }
     } WHEN {
-        TURN { MOVE(player, MOVE_ENCHANTED_TERRAIN); }
+        TURN { MOVE(player, MOVE_ENCHANTED_TERRAIN, hit: TRUE); }
         TURN {}
         TURN {}
         TURN {}

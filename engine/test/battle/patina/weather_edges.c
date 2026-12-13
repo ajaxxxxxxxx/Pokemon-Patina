@@ -14,7 +14,7 @@ SINGLE_BATTLE_TEST("Patina Acid Rain deals one sixteenth per turn and respects p
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET) { Ability(ability); Item(item); MaxHP(160); HP(160); }
     } WHEN {
-        TURN { MOVE(player, MOVE_ACID_RAIN); }
+        TURN { MOVE(player, MOVE_ACID_RAIN, hit: TRUE); }
         TURN {}
     } THEN {
         EXPECT_EQ(opponent->hp, expected);
@@ -31,7 +31,7 @@ SINGLE_BATTLE_TEST("Patina Acid Rain is suppressed by weather negation")
         PLAYER(SPECIES_WOBBUFFET) { Ability(ability); }
         OPPONENT(SPECIES_WOBBUFFET) { MaxHP(160); HP(160); }
     } WHEN {
-        TURN { MOVE(player, MOVE_ACID_RAIN); }
+        TURN { MOVE(player, MOVE_ACID_RAIN, hit: TRUE); }
     } THEN {
         EXPECT_EQ(opponent->hp, ability == ABILITY_SHADOW_TAG ? 150 : 160);
     }
@@ -43,8 +43,8 @@ SINGLE_BATTLE_TEST("Patina Meteor Shower replaces Acid Rain without accumulating
         PLAYER(SPECIES_SUICUNE);
         OPPONENT(SPECIES_WOBBUFFET) { MaxHP(160); HP(160); }
     } WHEN {
-        TURN { MOVE(player, MOVE_ACID_RAIN); }
-        TURN { MOVE(player, MOVE_METEOR_SHOWER); }
+        TURN { MOVE(player, MOVE_ACID_RAIN, hit: TRUE); }
+        TURN { MOVE(player, MOVE_METEOR_SHOWER, hit: TRUE); }
         TURN {}
         TURN {}
     } THEN {
@@ -63,7 +63,7 @@ SINGLE_BATTLE_TEST("Patina Crystal types are immune to sandstorm chip")
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(species) { MaxHP(160); HP(160); }
     } WHEN {
-        TURN { MOVE(player, MOVE_SANDSTORM); }
+        TURN { MOVE(player, MOVE_SANDSTORM, hit: TRUE); }
     } THEN {
         EXPECT_EQ(opponent->hp, species == SPECIES_CRYOGONAL ? 160 : 150);
     }

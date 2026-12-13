@@ -17,7 +17,7 @@ SINGLE_BATTLE_TEST("Patina Forecast transforms in every supported weather family
         PLAYER(SPECIES_CASTFORM_NORMAL);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(opponent, move); }
+        TURN { MOVE(opponent, move, hit: TRUE); }
     } THEN {
         EXPECT_EQ(player->species, form);
     }
@@ -37,7 +37,7 @@ SINGLE_BATTLE_TEST("Patina Safety Goggles Castform prevents every weather move")
         PLAYER(SPECIES_CASTFORM_NORMAL) { Item(ITEM_SAFETY_GOGGLES); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(opponent, move); }
+        TURN { MOVE(opponent, move, hit: TRUE); }
     } THEN {
         EXPECT_EQ(player->species, SPECIES_CASTFORM_NORMAL);
         EXPECT_EQ(gBattleWeather, B_WEATHER_NONE);
@@ -56,7 +56,7 @@ SINGLE_BATTLE_TEST("Patina Safety Goggles Castform clears existing weather perma
         PLAYER(SPECIES_CASTFORM_NORMAL) { Item(ITEM_SAFETY_GOGGLES); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(opponent, move); }
+        TURN { MOVE(opponent, move, hit: TRUE); }
         TURN { SWITCH(player, 1); }
         TURN { SWITCH(player, 0); }
     } THEN {
@@ -73,7 +73,7 @@ DOUBLE_BATTLE_TEST("Patina Safety Goggles Castform blocks its own and allied wea
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_KYOGRE) { Ability(ABILITY_DRIZZLE); }
     } WHEN {
-        TURN { MOVE(playerLeft, MOVE_ACID_RAIN); MOVE(playerRight, MOVE_METEOR_SHOWER); SWITCH(opponentLeft, 2); }
+        TURN { MOVE(playerLeft, MOVE_ACID_RAIN, hit: TRUE); MOVE(playerRight, MOVE_METEOR_SHOWER, hit: TRUE); SWITCH(opponentLeft, 2); }
     } THEN {
         EXPECT_EQ(gBattleWeather, B_WEATHER_NONE);
         EXPECT_EQ(playerLeft->species, SPECIES_CASTFORM_NORMAL);
@@ -86,8 +86,8 @@ SINGLE_BATTLE_TEST("Patina removing Safety Goggles restores Forecast and permits
         PLAYER(SPECIES_CASTFORM_NORMAL) { Item(ITEM_SAFETY_GOGGLES); MaxHP(500); HP(500); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(opponent, MOVE_KNOCK_OFF); }
-        TURN { MOVE(opponent, MOVE_RAIN_DANCE); }
+        TURN { MOVE(opponent, MOVE_KNOCK_OFF, hit: TRUE); }
+        TURN { MOVE(opponent, MOVE_RAIN_DANCE, hit: TRUE); }
     } THEN {
         EXPECT_EQ(player->item, ITEM_NONE);
         EXPECT_EQ(player->species, SPECIES_CASTFORM_RAINY);
@@ -105,7 +105,7 @@ SINGLE_BATTLE_TEST("Patina ordinary Safety Goggles and Air Lock do not prevent w
         PLAYER(species) { Item(item); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(opponent, MOVE_ACID_RAIN); }
+        TURN { MOVE(opponent, MOVE_ACID_RAIN, hit: TRUE); }
     } THEN {
         EXPECT(gBattleWeather & B_WEATHER_ACID_RAIN);
     }

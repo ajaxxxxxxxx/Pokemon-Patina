@@ -45,7 +45,7 @@ SINGLE_BATTLE_TEST("Patina Magic Will-O-Wisp inflicts Frostbite on Fire types")
         PLAYER(species);
         OPPONENT(SPECIES_CHARMANDER) { Ability(ABILITY_BLAZE); MaxHP(320); HP(320); }
     } WHEN {
-        TURN { MOVE(player, MOVE_WILL_O_WISP); }
+        TURN { MOVE(player, MOVE_WILL_O_WISP, hit: TRUE); }
     } THEN {
         EXPECT_EQ(!!(opponent->status1 & STATUS1_FROSTBITE), species == SPECIES_DELPHOX);
         EXPECT_EQ(!!(opponent->status1 & STATUS1_BURN), FALSE);
@@ -61,7 +61,7 @@ SINGLE_BATTLE_TEST("Patina Ice types cannot receive icy status from Ice Beam")
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(species) { MaxHP(500); HP(500); }
     } WHEN {
-        TURN { MOVE(player, MOVE_ICE_BEAM, WITH_RNG(RNG_SECONDARY_EFFECT, TRUE)); }
+        TURN { MOVE(player, MOVE_ICE_BEAM, WITH_RNG(RNG_SECONDARY_EFFECT, TRUE), hit: TRUE); }
     } THEN {
         EXPECT_EQ(!!(opponent->status1 & STATUS1_ICY_ANY), species == SPECIES_WOBBUFFET);
     }

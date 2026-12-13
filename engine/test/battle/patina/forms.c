@@ -10,7 +10,7 @@ SINGLE_BATTLE_TEST("Patina Mega Beedrill keeps its regional identity")
         PLAYER(species) { Item(ITEM_BEEDRILLITE); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA, hit: TRUE); }
     } THEN {
         EXPECT_EQ(player->species, mega);
     }
@@ -22,7 +22,7 @@ SINGLE_BATTLE_TEST("Patina Familieon Mega Evolves using Eeveeite")
         PLAYER(SPECIES_FAMILIEON) { Item(ITEM_EEVEEITE); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA, hit: TRUE); }
     } THEN {
         EXPECT_EQ(player->species, SPECIES_FAMILIEON_MEGA);
         EXPECT_EQ(player->ability, ABILITY_FAMILIAL_BOND);
@@ -36,7 +36,7 @@ SINGLE_BATTLE_TEST("Patina Familial Bond uses a quarter-strength second hit")
         PLAYER(SPECIES_FAMILIEON) { Item(ITEM_EEVEEITE); }
         OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); }
     } WHEN {
-        TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_MEGA); }
+        TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_MEGA, hit: TRUE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         HP_BAR(opponent, captureDamage: &damage[0]);
