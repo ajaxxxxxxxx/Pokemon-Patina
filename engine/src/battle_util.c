@@ -407,8 +407,45 @@ const struct TerrainInfo gBattleTerrainInfo[B_TERRAIN_COUNT] = {
     },
 };
 
+// Safety Goggles replace Forecast with a Castform-specific weather lock.
+static bool32 IsCastformWeatherLock(enum BattlerId battler)
+{
+    return IsBattlerAlive(battler)
+        && SpeciesToNationalPokedexNum(gBattleMons[battler].species) == NATIONAL_DEX_CASTFORM
+        && gBattleMons[battler].ability == ABILITY_FORECAST
+        && !gBattleMons[battler].volatiles.transformed
+        && GetBattlerHoldEffectIgnoreAbility(battler) == HOLD_EFFECT_SAFETY_GOGGLES
+        && GetBattlerAbilityIgnoreMoldBreaker(battler) == ABILITY_AIR_LOCK;
+}
+
+static bool32 IsCastformWeatherLockOnField(void)
+{
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+        if (IsCastformWeatherLock(battler))
+            return TRUE;
+    return FALSE;
+}
+
+static void ClearWeatherForCastform(void)
+{
+    if (gBattleWeather == B_WEATHER_NONE)
+        return;
+    gBattleWeather = B_WEATHER_NONE;
+    gBattleStruct->weatherDuration = 0;
+    gBattleStruct->weatherDurationTotal = 0;
+    gBattleStruct->overworldWeatherPresent = FALSE;
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        gBattleMons[battler].volatiles.weatherAbilityDone = FALSE;
+        ResetParadoxWeatherStat(battler);
+    }
+}
+
 bool32 EndOrContinueWeather(void)
 {
+    if (IsCastformWeatherLockOnField())
+        ClearWeatherForCastform();
+
     enum BattleWeather currBattleWeather = GetBattleWeather(gBattleWeather);
 
     if (currBattleWeather == BATTLE_WEATHER_NONE)
@@ -1964,6 +2001,12 @@ u32 GetPersistentDuration(enum BattlerId battler, u32 duration)
 
 enum WeatherFailure TryChangeBattleWeather(enum BattlerId battler, u32 battleWeatherId, enum Ability ability)
 {
+    if (IsCastformWeatherLockOnField())
+    {
+        ClearWeatherForCastform();
+        return WEATHER_FAILURE_SAME_WEATHER;
+    }
+
     if (gBattleWeather & gBattleWeatherInfo[battleWeatherId].flag)
         return WEATHER_FAILURE_SAME_WEATHER;
 
@@ -3385,6 +3428,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             break;
         case ABILITY_CLOUD_NINE:
         case ABILITY_AIR_LOCK:
+            if (IsCastformWeatherLock(battler))
+                ClearWeatherForCastform();
             if (shouldAbilityTrigger)
             {
                 BattleScriptCall(BattleScript_AnnounceAirLockCloudNine);
@@ -4854,9 +4899,15 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
         }
         break;
     case ABILITYEFFECT_ON_WEATHER: // For ability effects that activate when the battle weather changes.
+        if (IsCastformWeatherLockOnField())
+            ClearWeatherForCastform();
         gLastUsedAbility = GetBattlerAbility(battler);
         switch (gLastUsedAbility)
         {
+        case ABILITY_AIR_LOCK:
+            if (!IsCastformWeatherLock(battler))
+                break;
+            [[fallthrough]];
         case ABILITY_FORECAST:
         case ABILITY_FLOWER_GIFT:
         case ABILITY_ICE_FACE:
@@ -5033,6 +5084,12 @@ enum Ability GetBattlerAbilityInternal(enum BattlerId battler, bool32 ignoreMold
 
     if (CanBreakThroughAbility(gBattlerAttacker, battler, hasAbilityShield, ignoreMoldBreaker))
         return ABILITY_NONE;
+
+    if (gBattleMons[battler].ability == ABILITY_FORECAST
+     && !gBattleMons[battler].volatiles.transformed
+     && SpeciesToNationalPokedexNum(gBattleMons[battler].species) == NATIONAL_DEX_CASTFORM
+     && GetBattlerHoldEffectIgnoreAbility(battler) == HOLD_EFFECT_SAFETY_GOGGLES)
+        return ABILITY_AIR_LOCK;
 
     return gBattleMons[battler].ability;
 }
