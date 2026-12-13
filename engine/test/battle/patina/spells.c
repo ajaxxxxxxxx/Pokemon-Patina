@@ -81,7 +81,7 @@ SINGLE_BATTLE_TEST("Patina Magic Confuse Ray disables the last move")
         TURN { MOVE(opponent, MOVE_CELEBRATE); }
         TURN { MOVE(player, MOVE_CONFUSE_RAY); }
     } THEN {
-        EXPECT_EQ(opponent->volatiles.disabledMove, species == SPECIES_DELPHOX ? MOVE_CELEBRATE : MOVE_NONE);
+        EXPECT_EQ((enum Move)opponent->volatiles.disabledMove, species == SPECIES_DELPHOX ? MOVE_CELEBRATE : MOVE_NONE);
     }
 }
 

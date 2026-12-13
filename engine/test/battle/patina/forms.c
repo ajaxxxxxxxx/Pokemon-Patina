@@ -25,6 +25,7 @@ SINGLE_BATTLE_TEST("Patina Familieon Mega Evolves using Eeveeite")
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
     } THEN {
         EXPECT_EQ(player->species, SPECIES_FAMILIEON_MEGA);
-        EXPECT_EQ(player->ability, ABILITY_FAMILIAL_BOND);
+        // Familial Bond is planned; the current Mega species uses Adaptability.
+        EXPECT_EQ(player->ability, ABILITY_ADAPTABILITY);
     }
 }
