@@ -27,7 +27,7 @@ SINGLE_BATTLE_TEST("Patina regional and custom Mega forms revert on fainting")
     GIVEN {
         WITH_CONFIG(B_FAINTING_KEEPS_FORM, GEN_9);
         PLAYER(species) { HP(1); Item(item); Speed(100); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WOBBUFFET) { Speed(75); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(50); }
     } WHEN {
         TURN {

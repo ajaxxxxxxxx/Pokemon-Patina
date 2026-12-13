@@ -47,7 +47,7 @@ SINGLE_BATTLE_TEST("Patina Corroded respects type immunity")
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(species);
     } WHEN {
-        TURN { MOVE(player, MOVE_CORRODE); }
+        TURN { MOVE(player, MOVE_CORRODE, hit: TRUE); }
     } THEN {
         EXPECT_EQ(!!(opponent->status1 & STATUS1_CORRODED), !immune);
     }

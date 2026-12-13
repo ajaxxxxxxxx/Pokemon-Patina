@@ -14,7 +14,7 @@ SINGLE_BATTLE_TEST("Patina Corroded respects Poison and dual type immunity and C
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(species) { Ability(ability); }
     } WHEN {
-        TURN { MOVE(player, MOVE_CORRODE); }
+        TURN { MOVE(player, MOVE_CORRODE, hit: TRUE); }
     } THEN {
         EXPECT_EQ(!!(opponent->status1 & STATUS1_CORRODED), !immune);
     }
@@ -29,7 +29,7 @@ SINGLE_BATTLE_TEST("Patina Synchronize reflects Corroded unless the source is im
         PLAYER(species);
         OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SYNCHRONIZE); }
     } WHEN {
-        TURN { MOVE(player, MOVE_CORRODE); }
+        TURN { MOVE(player, MOVE_CORRODE, hit: TRUE); }
     } THEN {
         EXPECT(opponent->status1 & STATUS1_CORRODED);
         EXPECT_EQ(!!(player->status1 & STATUS1_CORRODED), species == SPECIES_WOBBUFFET);

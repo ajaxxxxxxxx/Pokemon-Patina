@@ -17,8 +17,10 @@ DOUBLE_BATTLE_TEST("Patina Insistent blocks ally and opponent field moves but pe
         ABILITY_POPUP(playerLeft, ABILITY_INSISTENT);
         MESSAGE("Wobbuffet insists on this battle!");
         ANIMATION(ANIM_TYPE_MOVE, own, playerLeft);
-        NOT ANIMATION(ANIM_TYPE_MOVE, other, playerRight);
-        NOT ANIMATION(ANIM_TYPE_MOVE, other, opponentLeft);
+        NONE_OF {
+            ANIMATION(ANIM_TYPE_MOVE, other, playerRight);
+            ANIMATION(ANIM_TYPE_MOVE, other, opponentLeft);
+        }
         MESSAGE("Wobbuffet's Insistent prevented the field from changing!");
         MESSAGE("Wobbuffet's Insistent prevented the field from changing!");
     }
