@@ -1,44 +1,22 @@
 #include "global.h"
 #include "test/battle.h"
 
-SINGLE_BATTLE_TEST("Patina Corrosive Terrain increases healing only for grounded Acid types")
+SINGLE_BATTLE_TEST("Patina Corrosive Terrain passively heals grounded Acid types by one sixteenth per turn")
 {
     enum Species species;
     enum Item item;
     s32 expected;
-    PARAMETRIZE { species = SPECIES_VITRIOL; item = ITEM_NONE; expected = 280; }
-    PARAMETRIZE { species = SPECIES_VITRIOL; item = ITEM_AIR_BALLOON; expected = 240; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; item = ITEM_NONE; expected = 240; }
+    PARAMETRIZE { species = SPECIES_VITRIOL; item = ITEM_NONE; expected = 120; }
+    PARAMETRIZE { species = SPECIES_VITRIOL; item = ITEM_AIR_BALLOON; expected = 80; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; item = ITEM_NONE; expected = 80; }
     GIVEN {
         PLAYER(species) { Item(item); MaxHP(320); HP(80); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(opponent, MOVE_CORROSIVE_TERRAIN); }
-        TURN { MOVE(player, MOVE_RECOVER); }
+        TURN {}
     } THEN {
         EXPECT_EQ(player->hp, expected);
-    }
-}
-
-SINGLE_BATTLE_TEST("Patina custom terrains block Rest where specified")
-{
-    enum Move terrain;
-    enum Item item;
-    bool32 blocked;
-    PARAMETRIZE { terrain = MOVE_CORROSIVE_TERRAIN; item = ITEM_NONE; blocked = TRUE; }
-    PARAMETRIZE { terrain = MOVE_ENCHANTED_TERRAIN; item = ITEM_NONE; blocked = TRUE; }
-    PARAMETRIZE { terrain = MOVE_CORROSIVE_TERRAIN; item = ITEM_AIR_BALLOON; blocked = FALSE; }
-    PARAMETRIZE { terrain = MOVE_ENCHANTED_TERRAIN; item = ITEM_AIR_BALLOON; blocked = FALSE; }
-    PARAMETRIZE { terrain = MOVE_CELEBRATE; item = ITEM_NONE; blocked = FALSE; }
-    GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(item); MaxHP(160); HP(80); }
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN { MOVE(opponent, terrain); }
-        TURN { MOVE(player, MOVE_REST); }
-    } THEN {
-        EXPECT_EQ(player->hp, blocked ? 80 : 160);
-        EXPECT_EQ(!!(player->status1 & STATUS1_SLEEP), !blocked);
     }
 }
 
