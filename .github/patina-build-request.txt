@@ -1,1 +1,1 @@
-Test expanded types ROM build at 53b2e84c9e1fe3caf51e235100e2331e5b2dca21
+Test expanded types ROM build after trainer ID and name fixes at 142d2427ba1d9c0d8ddb5b3709bebc56437c64fd

@@ -17180,7 +17180,7 @@ Ability: ABILITY_REGENERATOR
 /* PatinaDemo2_ Magic specialist */
 
 === TRAINER_PATINADEMO2_MAGIC_S1 ===
-Name: Enchantment
+Name: Evocation
 Class: Scientist FRLG
 Pic: Scientist FRLG
 Gender: Male
@@ -17224,7 +17224,7 @@ Ability: ABILITY_SYNCHRONIZE
 
 
 === TRAINER_PATINADEMO2_MAGIC_S2 ===
-Name: Enchantment
+Name: Evocation
 Class: Scientist FRLG
 Pic: Scientist FRLG
 Gender: Male
@@ -17268,7 +17268,7 @@ Ability: ABILITY_CLEAR_BODY
 
 
 === TRAINER_PATINADEMO2_MAGIC_S3 ===
-Name: Enchantment
+Name: Evocation
 Class: Scientist FRLG
 Pic: Scientist FRLG
 Gender: Male
@@ -17312,7 +17312,7 @@ Ability: ABILITY_DEFIANT
 
 
 === TRAINER_PATINADEMO2_MAGIC_D1 ===
-Name: Enchantment
+Name: Evocation
 Class: Scientist FRLG
 Pic: Scientist FRLG
 Gender: Male
@@ -17367,7 +17367,7 @@ Ability: ABILITY_OWN_TEMPO
 
 
 === TRAINER_PATINADEMO2_MAGIC_D2 ===
-Name: Enchantment
+Name: Evocation
 Class: Scientist FRLG
 Pic: Scientist FRLG
 Gender: Male
@@ -17422,7 +17422,7 @@ Ability: ABILITY_BLAZE
 
 
 === TRAINER_PATINADEMO2_MAGIC_D3 ===
-Name: Enchantment
+Name: Evocation
 Class: Scientist FRLG
 Pic: Scientist FRLG
 Gender: Male
