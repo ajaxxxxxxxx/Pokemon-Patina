@@ -25,7 +25,24 @@ SINGLE_BATTLE_TEST("Patina Familieon Mega Evolves using Eeveeite")
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
     } THEN {
         EXPECT_EQ(player->species, SPECIES_FAMILIEON_MEGA);
-        // Familial Bond is planned; the current Mega species uses Adaptability.
-        EXPECT_EQ(player->ability, ABILITY_ADAPTABILITY);
+        EXPECT_EQ(player->ability, ABILITY_FAMILIAL_BOND);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Familial Bond uses a quarter-strength second hit")
+{
+    s16 damage[2];
+    GIVEN {
+        PLAYER(SPECIES_FAMILIEON) { Item(ITEM_EEVEEITE); }
+        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_MEGA); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
+        HP_BAR(opponent, captureDamage: &damage[0]);
+        HP_BAR(opponent, captureDamage: &damage[1]);
+        MESSAGE("The Pokémon was hit 2 times!");
+    } THEN {
+        EXPECT_MUL_EQ(damage[0], Q_4_12(0.25), damage[1]);
     }
 }

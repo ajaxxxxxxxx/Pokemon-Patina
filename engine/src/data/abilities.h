@@ -2629,6 +2629,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 8,
     },
 
+    [ABILITY_FAMILIAL_BOND] =
+    {
+        .name = _("Familial Bond"),
+        .description = COMPOUND_STRING("Strikes twice."),
+        .aiRating = 10,
+    },
+
     [ABILITY_ENCHANTED_SURGE] =
     {
         .name = _("Enchanted Surge"),
