@@ -3,8 +3,6 @@ on:
   push:
     paths:
       - '.github/patina-regression-request.txt'
-      - '.github/workflows/patina-regression.yml'
-      - 'engine/test/battle/patina/**'
   workflow_dispatch:
     inputs:
       suite:
@@ -37,10 +35,19 @@ jobs:
       - name: Run selected native tests
         working-directory: engine
         env:
-          SUITE: ${{ inputs.suite || 'patina' }}
+          SUITE: ${{ inputs.suite }}
         run: |
           set -o pipefail
           chmod +x tools/mgba/mgba-rom-test
+          if [ -z "$SUITE" ]; then
+            SUITE=$(sed -n 's/^suite=//p' ../.github/patina-regression-request.txt | head -n 1)
+            SUITE=${SUITE:-patina}
+          fi
+          case "$SUITE" in
+            patina|all) ;;
+            *) echo "::error::Unknown regression suite: $SUITE"; exit 1 ;;
+          esac
+          echo "Selected regression suite: $SUITE"
           if [ "$SUITE" = all ]; then
             make -j2 check 2>&1 | tee patina-regression.log
           else
