@@ -1319,7 +1319,10 @@ void TrySynchronizeActivation(enum BattlerId battlerAtk, enum BattlerId effectBa
     if (effect == MOVE_EFFECT_POISON
      || effect == MOVE_EFFECT_TOXIC
      || effect == MOVE_EFFECT_PARALYSIS
-     || effect == MOVE_EFFECT_BURN)
+     || effect == MOVE_EFFECT_BURN
+     || effect == MOVE_EFFECT_CORRODED
+     || effect == MOVE_EFFECT_FREEZE
+     || effect == MOVE_EFFECT_FROSTBITE)
     {
         gSpecialStatuses[effectBattler].synchronize = TRUE;
         gBattleStruct->synchronizeStatus = effect;

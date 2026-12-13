@@ -66,3 +66,81 @@ SINGLE_BATTLE_TEST("Patina Ice types cannot receive icy status from Ice Beam")
         EXPECT_EQ(!!(opponent->status1 & STATUS1_ICY_ANY), species == SPECIES_WOBBUFFET);
     }
 }
+
+SINGLE_BATTLE_TEST("Patina Frozen secondary effects inflict exactly Frozen when triggered")
+{
+    enum Move move;
+    bool32 proc;
+    PARAMETRIZE { move = MOVE_BLIZZARD; proc = TRUE; }
+    PARAMETRIZE { move = MOVE_ICE_FANG; proc = TRUE; }
+    PARAMETRIZE { move = MOVE_FREEZING_GLARE; proc = TRUE; }
+    PARAMETRIZE { move = MOVE_FREEZE_DRY; proc = TRUE; }
+    PARAMETRIZE { move = MOVE_FREEZING_GLARE; proc = FALSE; }
+    GIVEN {
+        ASSUME(MoveHasAdditionalEffect(move, MOVE_EFFECT_FREEZE));
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); }
+    } WHEN {
+        TURN { MOVE(player, move, WITH_RNG(RNG_SECONDARY_EFFECT, proc), hit: TRUE); }
+    } THEN {
+        EXPECT_EQ(opponent->status1 & STATUS1_ICY_ANY, proc ? STATUS1_FREEZE : 0);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Frostbite secondary effects inflict exactly Frostbite when triggered")
+{
+    enum Move move;
+    bool32 proc;
+    PARAMETRIZE { move = MOVE_ICE_PUNCH; proc = TRUE; }
+    PARAMETRIZE { move = MOVE_ICE_BEAM; proc = TRUE; }
+    PARAMETRIZE { move = MOVE_POWDER_SNOW; proc = TRUE; }
+    PARAMETRIZE { move = MOVE_ICE_BURN; proc = TRUE; }
+    PARAMETRIZE { move = MOVE_ICE_BEAM; proc = FALSE; }
+    GIVEN {
+        ASSUME(MoveHasAdditionalEffect(move, MOVE_EFFECT_FROSTBITE));
+        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_POWER_HERB); }
+        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); }
+    } WHEN {
+        TURN { MOVE(player, move, WITH_RNG(RNG_SECONDARY_EFFECT, proc), hit: TRUE); }
+    } THEN {
+        EXPECT_EQ(opponent->status1 & STATUS1_ICY_ANY, proc ? STATUS1_FROSTBITE : 0);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Synchronize reflects Frozen unless the source is immune")
+{
+    enum Species species;
+    enum Ability ability;
+    bool32 immune;
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_SHADOW_TAG; immune = FALSE; }
+    PARAMETRIZE { species = SPECIES_CRYOGONAL; ability = ABILITY_LEVITATE; immune = TRUE; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_THICK_FAT; immune = TRUE; }
+    GIVEN {
+        PLAYER(species) { Ability(ability); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SYNCHRONIZE); MaxHP(500); HP(500); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_BLIZZARD, WITH_RNG(RNG_SECONDARY_EFFECT, TRUE), hit: TRUE); }
+    } THEN {
+        EXPECT_EQ(opponent->status1 & STATUS1_ICY_ANY, STATUS1_FREEZE);
+        EXPECT_EQ(player->status1 & STATUS1_ICY_ANY, immune ? 0 : STATUS1_FREEZE);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Synchronize reflects Frostbite unless the source is immune")
+{
+    enum Species species;
+    enum Ability ability;
+    bool32 immune;
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_SHADOW_TAG; immune = FALSE; }
+    PARAMETRIZE { species = SPECIES_CRYOGONAL; ability = ABILITY_LEVITATE; immune = TRUE; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_THICK_FAT; immune = TRUE; }
+    GIVEN {
+        PLAYER(species) { Ability(ability); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SYNCHRONIZE); MaxHP(500); HP(500); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_ICE_BEAM, WITH_RNG(RNG_SECONDARY_EFFECT, TRUE), hit: TRUE); }
+    } THEN {
+        EXPECT_EQ(opponent->status1 & STATUS1_ICY_ANY, STATUS1_FROSTBITE);
+        EXPECT_EQ(player->status1 & STATUS1_ICY_ANY, immune ? 0 : STATUS1_FROSTBITE);
+    }
+}
