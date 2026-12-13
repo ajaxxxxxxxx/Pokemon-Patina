@@ -98,7 +98,7 @@ SINGLE_BATTLE_TEST("Patina Mold Breaker family bypasses Bulletproof against Acid
     }
 }
 
-SINGLE_BATTLE_TEST("Patina Mold Breaker family bypasses Clear Body protection against Corrode")
+SINGLE_BATTLE_TEST("Patina Mold Breaker family bypasses Corrode prevention but Clear Body cures Corroded")
 {
     enum Ability ability;
     PARAMETRIZE { ability = ABILITY_SHADOW_TAG; }
@@ -107,11 +107,30 @@ SINGLE_BATTLE_TEST("Patina Mold Breaker family bypasses Clear Body protection ag
     PARAMETRIZE { ability = ABILITY_TURBOBLAZE; }
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_CLEAR_BODY); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_CLEAR_BODY); MaxHP(160); HP(160); }
     } WHEN {
         TURN { MOVE(player, MOVE_CORRODE, hit: TRUE); }
+        TURN {}
+    } SCENE {
+        if (ability == ABILITY_SHADOW_TAG)
+        {
+            ABILITY_POPUP(opponent, ABILITY_CLEAR_BODY);
+            NONE_OF {
+                MESSAGE("The opposing Wobbuffet became corroded!");
+                MESSAGE("The opposing Wobbuffet's corrosion was cured!");
+            }
+        }
+        else
+        {
+            MESSAGE("The opposing Wobbuffet became corroded!");
+            ABILITY_POPUP(opponent, ABILITY_CLEAR_BODY);
+            MESSAGE("The opposing Wobbuffet's corrosion was cured!");
+        }
     } THEN {
-        EXPECT_EQ(!!(opponent->status1 & STATUS1_CORRODED), ability != ABILITY_SHADOW_TAG);
+        EXPECT_EQ(opponent->status1, STATUS1_NONE);
+        EXPECT_EQ(opponent->hp, 160);
+        for (u32 stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
+            EXPECT_EQ(opponent->statStages[stat], DEFAULT_STAT_STAGE);
     }
 }
 
