@@ -1,2 +1,2 @@
 suite=all
-Request full inherited and Patina regression suite for intentional engine divergence audit.
+request=2026-12-13-full-regression-after-1edf085
