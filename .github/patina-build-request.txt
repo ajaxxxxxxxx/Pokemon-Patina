@@ -1,1 +1,1 @@
-Test expanded types ROM build after trainer ID and name fixes at 142d2427ba1d9c0d8ddb5b3709bebc56437c64fd
+Test expanded types ROM build with Familial Bond at 54b8acdd537cf8326b8bb33e0f5f10f300f329b4
