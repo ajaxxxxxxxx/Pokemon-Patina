@@ -63,6 +63,6 @@ SINGLE_BATTLE_TEST("Patina Persistent extends terrain from five to seven turns")
     } SCENE {
         for (u32 turn = 0; turn < 7; turn++)
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
-        MESSAGE("The enchanted terrain faded.");
+        MESSAGE("The magic terrain faded.");
     }
 }
