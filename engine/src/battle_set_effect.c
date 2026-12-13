@@ -1491,6 +1491,9 @@ static void HandleSetEffectWeather(struct BattleCalcValues *cv, struct SetEffect
     case MOVE_EFFECT_HAIL:
         weather = BATTLE_WEATHER_HAIL;
         break;
+    case MOVE_EFFECT_ACID_RAIN:
+        weather = BATTLE_WEATHER_ACID_RAIN;
+        break;
     case MOVE_EFFECT_METEOR_SHOWER:
         weather = BATTLE_WEATHER_METEOR_SHOWER;
         break;
@@ -4384,6 +4387,7 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_SANDSTORM] = HandleSetEffectWeather,
     [MOVE_EFFECT_HAIL] = HandleSetEffectWeather,
     [MOVE_EFFECT_SNOW] = HandleSetEffectWeather,
+    [MOVE_EFFECT_ACID_RAIN] = HandleSetEffectWeather,
     [MOVE_EFFECT_METEOR_SHOWER] = HandleSetEffectWeather,
     [MOVE_EFFECT_MISTY_TERRAIN] = HandleSetEffectTerrain,
     [MOVE_EFFECT_GRASSY_TERRAIN] = HandleSetEffectTerrain,
@@ -4504,6 +4508,7 @@ static inline bool32 IgnoreTargetingForMoveEffect(enum MoveEffect moveEffect) //
     case MOVE_EFFECT_FLAME_BURST:
     case MOVE_EFFECT_STEALTH_ROCK:
     case MOVE_EFFECT_STEELSURGE:
+    case MOVE_EFFECT_ACID_RAIN:
     case MOVE_EFFECT_METEOR_SHOWER:
     case MOVE_EFFECT_SUN:
     case MOVE_EFFECT_RAIN:
