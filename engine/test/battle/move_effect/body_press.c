@@ -138,11 +138,15 @@ SINGLE_BATTLE_TEST("Body Press is influenced by Attack modifiers other than stat
 
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_CHOICE_BAND) == HOLD_EFFECT_CHOICE_BAND);
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); }
         PLAYER(species) { Ability(ability); Item(item); Status1(status); MaxHP(maxHP); HP(hp); Attack(100); Defense(100); }
         OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); Defense(100); }
     } WHEN {
+        TURN { SWITCH(player, 1); }
         TURN { MOVE(player, MOVE_BODY_PRESS); }
     } SCENE {
+        if (ability == ABILITY_SLOW_START)
+            ABILITY_POPUP(player, ABILITY_SLOW_START);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BODY_PRESS, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {

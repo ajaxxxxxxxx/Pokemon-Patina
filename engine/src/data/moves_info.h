@@ -6385,7 +6385,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         #endif
         .effect = EFFECT_ENCORE,
         .power = 0,
-        .type = TYPE_SOUND,
+        .type = TYPE_NORMAL,
         .accuracy = 100,
         .pp = 5,
         .target = TARGET_SELECTED,

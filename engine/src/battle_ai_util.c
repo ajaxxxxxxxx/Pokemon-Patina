@@ -1106,6 +1106,8 @@ static bool32 AI_IsMoveEffectInPlus(enum BattlerId battlerAtk, enum BattlerId ba
     for (u32 effectIndex = 0; effectIndex < additionalEffectCount; effectIndex++)
     {
         const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(move, effectIndex);
+        if (!IsSpellAdditionalEffectEligible(battlerAtk, move, additionalEffect))
+            continue;
         // Consider move effects that target self
         if (additionalEffect->self)
         {
@@ -1258,6 +1260,8 @@ static bool32 AI_IsMoveEffectInMinus(enum BattlerId battlerAtk, enum BattlerId b
         for (u32 effectIndex = 0; effectIndex < additionalEffectCount; effectIndex++)
         {
             const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(move, effectIndex);
+            if (!IsSpellAdditionalEffectEligible(battlerAtk, move, additionalEffect))
+                continue;
             switch (additionalEffect->moveEffect)
             {
             case MOVE_EFFECT_ABSORB:

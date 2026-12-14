@@ -10011,6 +10011,17 @@ bool32 AreBattlersOfSameGender(enum BattlerId battler1, enum BattlerId battler2)
     return (gender1 != MON_GENDERLESS && gender2 != MON_GENDERLESS && gender1 == gender2);
 }
 
+// Spell-exclusive effects must use the same eligibility in battle resolution and AI.
+bool32 IsSpellAdditionalEffectEligible(enum BattlerId battler, enum Move move, const struct AdditionalEffect *additionalEffect)
+{
+    if ((move == MOVE_HEX && additionalEffect->moveEffect == MOVE_EFFECT_RANDOM_FROM_LIST)
+     || (move == MOVE_OMINOUS_WIND && additionalEffect->moveEffect == MOVE_EFFECT_RANDOM_COMBAT_STAT_MINUS)
+     || (move == MOVE_CONFUSE_RAY && additionalEffect->moveEffect == MOVE_EFFECT_DISABLE)
+     || (move == MOVE_MAGIC_POWDER && additionalEffect->moveEffect == MOVE_EFFECT_CLEAR_SMOG))
+        return IS_BATTLER_OF_TYPE(battler, TYPE_MAGIC);
+    return TRUE;
+}
+
 u32 CalcSecondaryEffectChance(enum BattlerId battler, enum Ability battlerAbility, const struct AdditionalEffect *additionalEffect, enum Move move)
 {
     bool8 hasSereneGrace = (battlerAbility == ABILITY_SERENE_GRACE || battlerAbility == ABILITY_PRECISION_STING);
@@ -10037,7 +10048,8 @@ u32 CalcSecondaryEffectChance(enum BattlerId battler, enum Ability battlerAbilit
 
 bool32 MoveEffectIsGuaranteed(enum BattlerId battler, enum Ability battlerAbility, const struct AdditionalEffect *additionalEffect, enum Move move)
 {
-    return additionalEffect->chance == 0 || CalcSecondaryEffectChance(battler, battlerAbility, additionalEffect, move) >= 100;
+    return IsSpellAdditionalEffectEligible(battler, move, additionalEffect)
+        && (additionalEffect->chance == 0 || CalcSecondaryEffectChance(battler, battlerAbility, additionalEffect, move) >= 100);
 }
 
 bool32 IsGen6ExpShareEnabled(void)

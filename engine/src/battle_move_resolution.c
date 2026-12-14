@@ -2781,9 +2781,7 @@ static enum CancelerResult CancelerStatusEffects(struct BattleCalcValues *cv)
         while (i < numAdditionalEffects)
         {
             const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(cv->move, i);
-            if (!IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC)
-             && ((cv->move == MOVE_CONFUSE_RAY && additionalEffect->moveEffect == MOVE_EFFECT_DISABLE)
-              || (cv->move == MOVE_MAGIC_POWDER && additionalEffect->moveEffect == MOVE_EFFECT_CLEAR_SMOG)))
+            if (!IsSpellAdditionalEffectEligible(cv->battlerAtk, cv->move, additionalEffect)
             {
                 i++;
                 continue;
@@ -4020,15 +4018,11 @@ static bool32 CanApplyAdditionalEffect(enum BattlerId battlerAtk, enum BattlerId
 {
     if (additionalEffect->preAttackEffect)
         return FALSE;
-    if ((gCurrentMove == MOVE_HEX && additionalEffect->moveEffect == MOVE_EFFECT_RANDOM_FROM_LIST)
-     || (gCurrentMove == MOVE_OMINOUS_WIND && additionalEffect->moveEffect == MOVE_EFFECT_RANDOM_COMBAT_STAT_MINUS))
-    {
-        if (!IS_BATTLER_OF_TYPE(battlerAtk, TYPE_MAGIC))
-            return FALSE;
-        if (gCurrentMove == MOVE_HEX && ((gBattleMons[effectBattler].status1 & STATUS1_ANY)
-                                      || GetBattlerAbility(effectBattler) == ABILITY_COMATOSE))
-            return FALSE;
-    }
+    if (!IsSpellAdditionalEffectEligible(battlerAtk, gCurrentMove, additionalEffect))
+        return FALSE;
+    if (gCurrentMove == MOVE_HEX && additionalEffect->moveEffect == MOVE_EFFECT_RANDOM_FROM_LIST
+     && ((gBattleMons[effectBattler].status1 & STATUS1_ANY) || GetBattlerAbility(effectBattler) == ABILITY_COMATOSE))
+        return FALSE;
 
     if (additionalEffect->pledgeCombo && gBattleStruct->pledgeState != PLEDGE_COMBO_ATTACK)
         return FALSE;
@@ -4170,9 +4164,7 @@ static enum MoveEndResult MoveEndAdditionalEffects(struct BattleCalcValues *cv)
                 }
                 break;
             case TRUE:
-                if (!IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC)
-                 && ((cv->move == MOVE_CONFUSE_RAY && additionalEffect->moveEffect == MOVE_EFFECT_DISABLE)
-                  || (cv->move == MOVE_MAGIC_POWDER && additionalEffect->moveEffect == MOVE_EFFECT_CLEAR_SMOG)))
+                if (!IsSpellAdditionalEffectEligible(cv->battlerAtk, cv->move, additionalEffect)
                 {
                     gBattleStruct->additionalEffectsCounter++;
                     continue;

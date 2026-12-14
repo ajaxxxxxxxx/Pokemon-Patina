@@ -82,11 +82,15 @@ SINGLE_BATTLE_TEST("Slow Start halves Body Press damage", s16 damage)
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_BODY_PRESS) == EFFECT_BODY_PRESS);
         ASSUME(GetMoveCategory(MOVE_BODY_PRESS) == DAMAGE_CATEGORY_PHYSICAL);
-        PLAYER(SPECIES_VAROOM) { Ability(ability); Defense(200); }
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); }
+        PLAYER(SPECIES_REGIGIGAS) { Ability(ability); Defense(200); }
         OPPONENT(SPECIES_WOBBUFFET) { Defense(100); }
     } WHEN {
+        TURN { SWITCH(player, 1); }
         TURN { MOVE(player, MOVE_BODY_PRESS); }
     } SCENE {
+        if (ability == ABILITY_SLOW_START)
+            ABILITY_POPUP(player, ABILITY_SLOW_START);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BODY_PRESS, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
