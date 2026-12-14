@@ -129,3 +129,70 @@ SINGLE_BATTLE_TEST("Patina Hidden Power resolves all 64 IV parity patterns")
         EXPECT_EQ(GetDynamicMoveType(&gParties[B_TRAINER_PLAYER][0], MOVE_HIDDEN_POWER, 0, ABILITY_NONE, HOLD_EFFECT_NONE, MON_OUTSIDE_BATTLE), sPatinaHiddenPowerTypes[bits]);
     }
 }
+
+SINGLE_BATTLE_TEST("Patina Hidden Power uses the higher offensive stat including stages")
+{
+    u32 atk, spatk;
+    enum Move setup, retaliation;
+    PARAMETRIZE { atk = 110; spatk = 100; setup = MOVE_CELEBRATE; retaliation = MOVE_COUNTER; }
+    PARAMETRIZE { atk = 100; spatk = 110; setup = MOVE_CELEBRATE; retaliation = MOVE_MIRROR_COAT; }
+    PARAMETRIZE { atk = 100; spatk = 100; setup = MOVE_CELEBRATE; retaliation = MOVE_MIRROR_COAT; }
+    PARAMETRIZE { atk = 80; spatk = 120; setup = MOVE_SWORDS_DANCE; retaliation = MOVE_COUNTER; }
+    PARAMETRIZE { atk = 120; spatk = 80; setup = MOVE_NASTY_PLOT; retaliation = MOVE_MIRROR_COAT; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) {
+            Attack(atk); SpAttack(spatk); Speed(100);
+            HPIV(30); AttackIV(30); DefenseIV(30);
+            SpeedIV(30); SpAttackIV(30); SpDefenseIV(31);
+        }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(50); }
+    } WHEN {
+        TURN { MOVE(player, setup); }
+        TURN { MOVE(player, MOVE_HIDDEN_POWER, hit: TRUE, criticalHit: FALSE); MOVE(opponent, retaliation, hit: TRUE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_HIDDEN_POWER, player);
+        HP_BAR(opponent);
+        ANIMATION(ANIM_TYPE_MOVE, retaliation, opponent);
+        HP_BAR(player);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Hidden Power does not inherit Photon Geyser ability bypass")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) {
+            Attack(110); SpAttack(100);
+            HPIV(30); AttackIV(30); DefenseIV(30);
+            SpeedIV(30); SpAttackIV(30); SpDefenseIV(31);
+        }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_VOLT_ABSORB); HP(50); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_HIDDEN_POWER, hit: TRUE); }
+    } SCENE {
+        ABILITY_POPUP(opponent, ABILITY_VOLT_ABSORB);
+        HP_BAR(opponent);
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Patina AI predicts Hidden Power's dynamic damage category")
+{
+    u32 atk, spatk;
+    enum Move alternative;
+    PARAMETRIZE { atk = 200; spatk = 20; alternative = MOVE_SWIFT; }
+    PARAMETRIZE { atk = 20; spatk = 200; alternative = MOVE_SCRATCH; }
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
+        PLAYER(SPECIES_WOBBUFFET) { HP(50); Defense(100); SpDefense(100); Speed(20); }
+        OPPONENT(SPECIES_WOBBUFFET) {
+            Attack(atk); SpAttack(spatk); Speed(100);
+            HPIV(30); AttackIV(30); DefenseIV(30);
+            SpeedIV(30); SpAttackIV(30); SpDefenseIV(31);
+            Moves(MOVE_HIDDEN_POWER, alternative);
+        }
+    } WHEN {
+        TURN { EXPECT_MOVE(opponent, MOVE_HIDDEN_POWER); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_HIDDEN_POWER, opponent);
+        MESSAGE("Wobbuffet fainted!");
+    }
+}

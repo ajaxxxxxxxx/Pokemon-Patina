@@ -9485,6 +9485,7 @@ void SetDynamicMoveCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef
 
     switch (GetMoveEffect(move))
     {
+    case EFFECT_HIDDEN_POWER:
     case EFFECT_PHOTON_GEYSER:
         if (GetCategoryBasedOnStats(battlerAtk) == DAMAGE_CATEGORY_PHYSICAL)
             gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_PHYSICAL;
@@ -9566,7 +9567,7 @@ static bool32 TryRemoveScreens(enum BattlerId battler)
     return removed;
 }
 
-// Photon Geyser, Light That Burns the Sky, Tera Blast
+// Hidden Power, Photon Geyser, Light That Burns the Sky, Tera Blast
 enum DamageCategory GetCategoryBasedOnStats(enum BattlerId battler)
 {
     u32 attack = gBattleMons[battler].attack;
