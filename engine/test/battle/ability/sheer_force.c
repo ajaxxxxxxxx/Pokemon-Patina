@@ -435,6 +435,9 @@ static inline bool32 IsMoveSheerForceBoosted(enum Move move)
         case MOVE_BULLDOZE:
         case MOVE_BURNING_JEALOUSY:
         case MOVE_CAUSTIC_SPIT:
+        case MOVE_EROSION:
+        case MOVE_CAUSTIC_SPRAY:
+        case MOVE_VENOM_SPIT:
         case MOVE_CORROSIVE_SPIT:
         case MOVE_CHARGE_BEAM:
         case MOVE_CHILLING_WATER:

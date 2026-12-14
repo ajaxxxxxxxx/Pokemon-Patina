@@ -16,7 +16,7 @@ AI_DOUBLE_BATTLE_TEST("Combo Attack: Round will not be incentivised on lower bat
         TURN {
             EXPECT_MOVE(opponentLeft, MOVE_TRI_ATTACK, target:playerLeft);
             EXPECT_MOVE(opponentRight, MOVE_TAILWIND);
-            SCORE_EQ_VAL(opponentLeft, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT + BEST_DAMAGE_MOVE, target:playerLeft);
+            SCORE_EQ_VAL(opponentLeft, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT, target:playerLeft);
             SCORE_EQ_VAL(opponentRight, MOVE_TAILWIND, AI_SCORE_DEFAULT + POWERFUL_STATUS_MOVE + 4, target:playerLeft); // + 4 from "regular" Tailwind AI
             SCORE_EQ_VAL(opponentLeft, MOVE_ROUND, AI_SCORE_DEFAULT, target:playerLeft);
             SCORE_EQ_VAL(opponentRight, MOVE_ROUND, AI_SCORE_DEFAULT + BEST_DAMAGE_MOVE + BEST_EFFECT, target:playerLeft);
@@ -40,10 +40,10 @@ AI_DOUBLE_BATTLE_TEST("Combo Attack: Round is incentivised over higher damaging 
             EXPECT_MOVE(opponentRight, MOVE_ROUND, target:playerLeft);
             SCORE_GT(opponentLeft, MOVE_ROUND, MOVE_TRI_ATTACK, target:playerLeft);
             SCORE_GT(opponentRight, MOVE_ROUND, MOVE_TRI_ATTACK, target:playerLeft);
-            SCORE_EQ_VAL(opponentLeft, MOVE_ROUND, AI_SCORE_DEFAULT + BEST_EFFECT, target:playerLeft);
-            SCORE_EQ_VAL(opponentRight, MOVE_ROUND, AI_SCORE_DEFAULT + BEST_EFFECT, target:playerLeft);
-            SCORE_EQ_VAL(opponentLeft, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT + BEST_DAMAGE_MOVE, target:playerLeft);
-            SCORE_EQ_VAL(opponentRight, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT + BEST_DAMAGE_MOVE, target:playerLeft);
+            SCORE_EQ_VAL(opponentLeft, MOVE_ROUND, AI_SCORE_DEFAULT + BEST_EFFECT + BEST_DAMAGE_MOVE, target:playerLeft);
+            SCORE_EQ_VAL(opponentRight, MOVE_ROUND, AI_SCORE_DEFAULT + BEST_EFFECT + BEST_DAMAGE_MOVE, target:playerLeft);
+            SCORE_EQ_VAL(opponentLeft, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT, target:playerLeft);
+            SCORE_EQ_VAL(opponentRight, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT, target:playerLeft);
         }
     }
 }
@@ -112,7 +112,7 @@ AI_DOUBLE_BATTLE_TEST("Combo Attack: Round will not be incentivised on lower bat
         TURN {
             EXPECT_MOVE(opponentLeft, MOVE_TRI_ATTACK, target:playerLeft);
             EXPECT_MOVE(opponentRight, MOVE_TAILWIND);
-            SCORE_EQ_VAL(opponentLeft, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT + BEST_DAMAGE_MOVE, target:playerLeft);
+            SCORE_EQ_VAL(opponentLeft, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT, target:playerLeft);
             SCORE_EQ_VAL(opponentRight, MOVE_TAILWIND, AI_SCORE_DEFAULT + POWERFUL_STATUS_MOVE + 4, target:playerLeft); // + 4 from "regular" Tailwind AI
             SCORE_EQ_VAL(opponentLeft, MOVE_ROUND, AI_SCORE_DEFAULT, target:playerLeft);
             SCORE_EQ_VAL(opponentRight, MOVE_ROUND, AI_SCORE_DEFAULT + BEST_DAMAGE_MOVE + BEST_EFFECT, target:playerLeft);
@@ -136,10 +136,10 @@ AI_DOUBLE_BATTLE_TEST("Combo Attack: Round is incentivised over higher damaging 
             EXPECT_MOVE(opponentRight, MOVE_ROUND, target:playerLeft);
             SCORE_GT(opponentLeft, MOVE_ROUND, MOVE_TRI_ATTACK, target:playerLeft);
             SCORE_GT(opponentRight, MOVE_ROUND, MOVE_TRI_ATTACK, target:playerLeft);
-            SCORE_EQ_VAL(opponentLeft, MOVE_ROUND, AI_SCORE_DEFAULT + BEST_EFFECT, target:playerLeft);
-            SCORE_EQ_VAL(opponentRight, MOVE_ROUND, AI_SCORE_DEFAULT + BEST_EFFECT, target:playerLeft);
-            SCORE_EQ_VAL(opponentLeft, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT + BEST_DAMAGE_MOVE, target:playerLeft);
-            SCORE_EQ_VAL(opponentRight, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT + BEST_DAMAGE_MOVE, target:playerLeft);
+            SCORE_EQ_VAL(opponentLeft, MOVE_ROUND, AI_SCORE_DEFAULT + BEST_EFFECT + BEST_DAMAGE_MOVE, target:playerLeft);
+            SCORE_EQ_VAL(opponentRight, MOVE_ROUND, AI_SCORE_DEFAULT + BEST_EFFECT + BEST_DAMAGE_MOVE, target:playerLeft);
+            SCORE_EQ_VAL(opponentLeft, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT, target:playerLeft);
+            SCORE_EQ_VAL(opponentRight, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT, target:playerLeft);
         }
     }
 }

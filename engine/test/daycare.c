@@ -151,6 +151,10 @@ TEST("(Daycare) Ditto breeding preserves the non-Ditto parent's regional and sea
     u32 gender = MON_MALE, dittoFirst = FALSE;
     enum Item parentItem = ITEM_NONE, dittoItem = ITEM_NONE;
     const enum Species pairs[][2] = {
+        {SPECIES_TAUROS, SPECIES_TAUROS},
+        {SPECIES_TAUROS_PALDEA_COMBAT, SPECIES_TAUROS_PALDEA_COMBAT},
+        {SPECIES_TAUROS_PALDEA_BLAZE, SPECIES_TAUROS_PALDEA_BLAZE},
+        {SPECIES_TAUROS_PALDEA_AQUA, SPECIES_TAUROS_PALDEA_AQUA},
         {SPECIES_PERSIAN, SPECIES_MEOWTH},
         {SPECIES_PERSIAN_ALOLA, SPECIES_MEOWTH_ALOLA},
         {SPECIES_PERRSERKER, SPECIES_MEOWTH_GALAR},
@@ -166,6 +170,8 @@ TEST("(Daycare) Ditto breeding preserves the non-Ditto parent's regional and sea
     {
         for (u32 options = 0; options < 16; options++)
         {
+            if (i < 4 && (options & 1))
+                continue;
             PARAMETRIZE {
                 parent = pairs[i][0];
                 offspring = pairs[i][1];

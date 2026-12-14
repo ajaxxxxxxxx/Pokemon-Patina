@@ -205,13 +205,14 @@ AI_DOUBLE_BATTLE_TEST("AI target coordination: a possible max-roll KO still need
     }
 }
 
-AI_DOUBLE_BATTLE_TEST("AI target coordination: incapacitated partners and delayed attacks do not reserve KOs")
+AI_DOUBLE_BATTLE_TEST("AI target coordination: sleep and delayed attacks do not reserve KOs; freeze and paralysis do")
 {
     enum Move move;
     u32 status;
 
     PARAMETRIZE { move = MOVE_SEISMIC_TOSS; status = STATUS1_SLEEP; }
     PARAMETRIZE { move = MOVE_SEISMIC_TOSS; status = STATUS1_FREEZE; }
+    PARAMETRIZE { move = MOVE_SEISMIC_TOSS; status = STATUS1_PARALYSIS; }
     PARAMETRIZE { move = MOVE_SOLAR_BEAM; status = STATUS1_NONE; }
     PARAMETRIZE { move = MOVE_FLY; status = STATUS1_NONE; }
     PARAMETRIZE { move = MOVE_FUTURE_SIGHT; status = STATUS1_NONE; }
@@ -227,7 +228,10 @@ AI_DOUBLE_BATTLE_TEST("AI target coordination: incapacitated partners and delaye
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_PROTECT);
-            EXPECT_MOVE(opponentRight, MOVE_SEISMIC_TOSS, target: playerLeft);
+            if (status == STATUS1_FREEZE || status == STATUS1_PARALYSIS)
+                EXPECT_MOVE(opponentRight, MOVE_SEISMIC_TOSS, target: playerRight);
+            else
+                EXPECT_MOVE(opponentRight, MOVE_SEISMIC_TOSS, target: playerLeft);
         }
     }
 }
