@@ -1141,7 +1141,7 @@ static bool32 CanMonSurviveHazardSwitchin(struct SwitchAiContext *switchContext)
     hazardDamage = GetSwitchinHazardsDamage(switchContext->battler);
 
     // Battler will faint to hazards, check to see if another mon can clear them
-    if (hazardDamage > battlerHp)
+    if (hazardDamage >= battlerHp)
     {
         for (enum PartySlot monIndex = PARTY_SLOT_0; monIndex < switchContext->lastId; monIndex++)
         {
@@ -1292,6 +1292,8 @@ static bool32 ShouldSwitchIfRelevantStatsLowered(struct SwitchAiContext *switchC
 {
     enum BattlerId battler = switchContext->battler;
     s32 bestStage = 0;
+    s32 bestNeutralStage = 0;
+    bool32 hasNeutralAttack = FALSE;
     bool32 hasAttack = FALSE;
 
     if (!(gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SMART_SWITCHING)
@@ -1310,12 +1312,15 @@ static bool32 ShouldSwitchIfRelevantStatsLowered(struct SwitchAiContext *switchC
             continue;
 
         bool32 viable = FALSE;
+        bool32 neutral = FALSE;
         for (enum BattlerId target = 0; target < gBattlersCount; target++)
         {
             if (IsBattlerAlly(battler, target) || !IsBattlerAlive(target))
                 continue;
-            if (gAiLogicData->effectiveness[battler][target][i] >= UQ_4_12(1.0))
+            if (gAiLogicData->effectiveness[battler][target][i] > UQ_4_12(0.0))
                 viable = TRUE;
+            if (gAiLogicData->effectiveness[battler][target][i] >= UQ_4_12(1.0))
+                neutral = TRUE;
         }
         if (!viable)
             continue;
@@ -1325,6 +1330,12 @@ static bool32 ShouldSwitchIfRelevantStatsLowered(struct SwitchAiContext *switchC
         if (stage > bestStage)
             bestStage = stage;
         hasAttack = TRUE;
+        if (neutral)
+        {
+            hasNeutralAttack = TRUE;
+            if (stage > bestNeutralStage)
+                bestNeutralStage = stage;
+        }
     }
 
     s32 relevantStage = GetRelevantDefensiveStage(battler);
@@ -1347,6 +1358,9 @@ static bool32 ShouldSwitchIfRelevantStatsLowered(struct SwitchAiContext *switchC
                 relevantStage = speedStage;
         }
     }
+    // Prefer neutral coverage when assessing whether an unaffected attack justifies staying.
+    if (hasNeutralAttack)
+        bestStage = bestNeutralStage;
     if (hasAttack && bestStage < relevantStage)
         relevantStage = bestStage;
     if (relevantStage > DEFAULT_STAT_STAGE - 2)
