@@ -217,11 +217,16 @@ AI_TWO_VS_ONE_BATTLE_TEST("Partner Pokemon do not gain experience")
 AI_ONE_VS_TWO_BATTLE_TEST("Both opponent's Pokemon give experience in battle against two opponents")
 {
     u32 expectedXp = 1; // level 1 xp
-    // Each defeated opponent awards its own trainer pool and catch-up bonus.
+    // Each defeated opponent awards a separate pool. Apply the trainer bonus
+    // before splitting among the two living participants. The level 100
+    // Wobbuffet counts in the split but receives no XP. Apply Metapod's
+    // catch-up bonus only after allocation, preserving integer rounding.
     u32 wynautXp = gSpeciesInfo[SPECIES_WYNAUT].expYield * 100 / 7;
     u32 wobbuffetXp = gSpeciesInfo[SPECIES_WOBBUFFET].expYield * 100 / 7;
     wynautXp = wynautXp * 3 / 2;
     wobbuffetXp = wobbuffetXp * 3 / 2;
+    wynautXp /= 2;
+    wobbuffetXp /= 2;
     expectedXp += wynautXp + wynautXp / 2;
     expectedXp += wobbuffetXp + wobbuffetXp / 2;
     GIVEN {
