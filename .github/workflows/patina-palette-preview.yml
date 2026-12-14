@@ -6,11 +6,16 @@ on:
         description: 'Commit reviewed regional palettes and icons to working branch'
         type: boolean
         default: false
+  push:
+    branches: [PatinaExpandedTypes]
+    paths:
+      - '.github/workflows/patina-palette-preview.yml'
+      - 'tools/patina_palette/experiment.json'
 permissions:
   contents: write
 jobs:
   preview:
-    if: github.ref == 'refs/heads/PatinaExpandedTypes'
+    if: github.ref == 'refs/heads/PatinaExpandedTypes' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run palette preview]'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,6 +26,7 @@ jobs:
       - run: python -m unittest discover -s tools/patina_palette -p 'test_*.py'
       - run: python tools/patina_palette/generate.py --output palette-preview
       - name: Stage engine integration and export review patch
+        if: github.event_name == 'workflow_dispatch' && inputs.apply
         run: |
           python tools/patina_palette/import_generated.py --preview palette-preview
           git add engine/graphics/pokemon engine/src/data/graphics/pokemon.h engine/src/data/pokemon/species_info
