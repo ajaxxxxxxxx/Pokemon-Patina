@@ -35,7 +35,7 @@ SINGLE_BATTLE_TEST("Take Heart cures the user of all status conditions")
         switch (status1)
         {
             case STATUS1_FREEZE:
-                TURN { MOVE(player, MOVE_TAKE_HEART, WITH_RNG(RNG_FROZEN, TRUE)); }
+                TURN { MOVE(player, MOVE_TAKE_HEART, WITH_RNG(RNG_FROZEN, FALSE)); }
                 break;
             case STATUS1_PARALYSIS:
                 TURN { MOVE(player, MOVE_TAKE_HEART, WITH_RNG(RNG_PARALYSIS, FALSE)); }
