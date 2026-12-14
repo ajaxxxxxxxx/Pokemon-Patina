@@ -226,10 +226,8 @@ DOUBLE_BATTLE_TEST("Spread Moves: AOE move vs Disguise, Volt Absorb (left) and L
     }
 }
 
-DOUBLE_BATTLE_TEST("Spread Moves: AOE move vs Eiscue and Mimikyu (Based on vanilla games)")
+DOUBLE_BATTLE_TEST("Spread Moves: AOE move vs Eiscue and Mimikyu (Patina Gen7 Disguise)")
 {
-    s16 disguiseDamage;
-
     GIVEN {
         ASSUME(GetMoveTarget(MOVE_EARTHQUAKE) == TARGET_FOES_AND_ALLY);
         ASSUME(GetMoveCategory(MOVE_EARTHQUAKE) == DAMAGE_CATEGORY_PHYSICAL);
@@ -238,19 +236,19 @@ DOUBLE_BATTLE_TEST("Spread Moves: AOE move vs Eiscue and Mimikyu (Based on vanil
         OPPONENT(SPECIES_MIMIKYU) { Ability(ABILITY_DISGUISE); }
         OPPONENT(SPECIES_EISCUE) { Ability(ABILITY_ICE_FACE); }
     } WHEN {
-        TURN { MOVE(playerLeft, MOVE_EARTHQUAKE); }
+        TURN { MOVE(playerLeft, MOVE_EARTHQUAKE, hit: TRUE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, playerLeft);
         ABILITY_POPUP(playerRight, ABILITY_ICE_FACE);
         ABILITY_POPUP(opponentLeft, ABILITY_DISGUISE);
-        HP_BAR(opponentLeft, captureDamage: &disguiseDamage);
         ABILITY_POPUP(opponentRight, ABILITY_ICE_FACE);
         NONE_OF {
+            HP_BAR(opponentLeft);
             HP_BAR(playerRight);
             HP_BAR(opponentRight);
         }
     } THEN {
-        EXPECT_EQ(disguiseDamage, opponentLeft->maxHP / 8);
+        EXPECT_EQ(opponentLeft->hp, opponentLeft->maxHP);
         EXPECT_EQ(opponentLeft->species, SPECIES_MIMIKYU_BUSTED);
         EXPECT_EQ(playerRight->species, SPECIES_EISCUE_NOICE);
         EXPECT_EQ(opponentRight->species, SPECIES_EISCUE_NOICE);

@@ -172,16 +172,18 @@ SINGLE_BATTLE_TEST("Air Balloon pops when Disguise is broken")
         PLAYER(species) { Ability(ABILITY_DISGUISE); Item(ITEM_AIR_BALLOON); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(opponent, MOVE_AERIAL_ACE); }
+        TURN { MOVE(opponent, MOVE_AERIAL_ACE, hit: TRUE); }
     } SCENE {
         ITEM_POPUP(player, ITEM_AIR_BALLOON);
         MESSAGE("Mimikyu floats in the air with its Air Balloon!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_AERIAL_ACE, opponent);
         MESSAGE("Mimikyu's Air Balloon popped!");
         ABILITY_POPUP(player, ABILITY_DISGUISE);
-        HP_BAR(player);
+        NOT HP_BAR(player);
     } THEN {
         EXPECT_EQ(player->species, newSpecies);
+        EXPECT_EQ(player->hp, player->maxHP);
+        EXPECT_EQ(player->item, ITEM_NONE);
     }
 }
 
