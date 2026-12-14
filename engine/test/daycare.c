@@ -5,7 +5,6 @@
 #include "item.h"
 #include "malloc.h"
 #include "party_menu.h"
-#include "regions.h"
 #include "constants/pokeball.h"
 #include "test/overworld_script.h"
 #include "test/test.h"
@@ -87,83 +86,114 @@ TEST("(Daycare) Shellos' form is always based on the mother's form")
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), offspring);
 }
 
-TEST("(Daycare) Pokémon with regional forms give the correct offspring")
+TEST("(Daycare) Regional forms inherit the mother's evolutionary line regardless of Everstone")
 {
-    enum Region region;
-    enum Species offspring, species1, species2;
-    enum Item item1, item2;
+    enum Species mother, father, offspring;
+    enum Item motherItem, fatherItem;
+    const enum Species pairs[][3] = {
+        // Mother, father, expected egg.
+        {SPECIES_MEOWTH, SPECIES_MEOWTH_ALOLA, SPECIES_MEOWTH},
+        {SPECIES_MEOWTH_ALOLA, SPECIES_MEOWTH, SPECIES_MEOWTH_ALOLA},
+        {SPECIES_MEOWTH_GALAR, SPECIES_MEOWTH_ALOLA, SPECIES_MEOWTH_GALAR},
+        {SPECIES_MEOWTH_ALOLA, SPECIES_MEOWTH_GALAR, SPECIES_MEOWTH_ALOLA},
+        {SPECIES_PERSIAN, SPECIES_PERRSERKER, SPECIES_MEOWTH},
+        {SPECIES_PERRSERKER, SPECIES_PERSIAN, SPECIES_MEOWTH_GALAR},
+        {SPECIES_PERSIAN_ALOLA, SPECIES_PERRSERKER, SPECIES_MEOWTH_ALOLA},
+        {SPECIES_MEOWTH_GALAR, SPECIES_DIGLETT, SPECIES_MEOWTH_GALAR},
+        {SPECIES_SNEASLER, SPECIES_WEAVILE, SPECIES_SNEASEL_HISUI},
+        {SPECIES_WEAVILE, SPECIES_SNEASLER, SPECIES_SNEASEL},
+        {SPECIES_CLODSIRE, SPECIES_QUAGSIRE, SPECIES_WOOPER_PALDEA},
+        {SPECIES_QUAGSIRE, SPECIES_CLODSIRE, SPECIES_WOOPER},
+        {SPECIES_SANDSLASH_ALOLA, SPECIES_SANDSLASH, SPECIES_SANDSHREW_ALOLA},
+        {SPECIES_SANDSLASH, SPECIES_SANDSLASH_ALOLA, SPECIES_SANDSHREW},
+        {SPECIES_SHELLOS_WEST, SPECIES_SHELLOS_PATINA_EAST, SPECIES_SHELLOS_WEST},
+        {SPECIES_SHELLOS_EAST, SPECIES_SHELLOS_PATINA, SPECIES_SHELLOS_EAST},
+        {SPECIES_SHELLOS_PATINA, SPECIES_SHELLOS_EAST, SPECIES_SHELLOS_PATINA},
+        {SPECIES_SHELLOS_PATINA_EAST, SPECIES_SHELLOS_WEST, SPECIES_SHELLOS_PATINA_EAST},
+        {SPECIES_GASTRODON_WEST, SPECIES_GASTRODON_PATINA_EAST, SPECIES_SHELLOS_WEST},
+        {SPECIES_GASTRODON_EAST, SPECIES_GASTRODON_PATINA, SPECIES_SHELLOS_EAST},
+        {SPECIES_GASTRODON_PATINA, SPECIES_GASTRODON_EAST, SPECIES_SHELLOS_PATINA},
+        {SPECIES_GASTRODON_PATINA_EAST, SPECIES_GASTRODON_WEST, SPECIES_SHELLOS_PATINA_EAST},
+    };
 
+    for (u32 i = 0; i < ARRAY_COUNT(pairs); i++)
+    {
+        for (u32 items = 0; items < 4; items++)
+        {
+            PARAMETRIZE {
+                mother = pairs[i][0];
+                father = pairs[i][1];
+                offspring = pairs[i][2];
+                motherItem = (items & 1) ? ITEM_EVERSTONE : ITEM_NONE;
+                fatherItem = (items & 2) ? ITEM_EVERSTONE : ITEM_NONE;
+            }
+        }
+    }
+
+    ASSUME(IsSpeciesEnabled(mother));
+    ASSUME(IsSpeciesEnabled(father));
+    ASSUME(IsSpeciesEnabled(offspring));
     ZeroPlayerPartyMons();
-
-    region = GetCurrentRegion();
-    if (region == REGION_ALOLA) {
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_ALOLA;  species1=SPECIES_MEOWTH;        item1=ITEM_NONE;      species2=SPECIES_MEOWTH_ALOLA;  item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_ALOLA;  species1=SPECIES_MEOWTH;        item1=ITEM_NONE;      species2=SPECIES_MEOWTH_ALOLA;  item2=ITEM_EVERSTONE; }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_ALOLA;  species1=SPECIES_MEOWTH;        item1=ITEM_NONE;      species2=SPECIES_MEOWTH_GALAR;  item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_GALAR;  species1=SPECIES_MEOWTH;        item1=ITEM_NONE;      species2=SPECIES_MEOWTH_GALAR;  item2=ITEM_EVERSTONE; }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_ALOLA;  species1=SPECIES_DIGLETT;       item1=ITEM_NONE;      species2=SPECIES_MEOWTH_GALAR;  item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_GALAR;  species1=SPECIES_DIGLETT;       item1=ITEM_NONE;      species2=SPECIES_MEOWTH_GALAR;  item2=ITEM_EVERSTONE; }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_GALAR;  species1=SPECIES_PERRSERKER;    item1=ITEM_EVERSTONE; species2=SPECIES_PERSIAN;       item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH;        species1=SPECIES_PERRSERKER;    item1=ITEM_EVERSTONE; species2=SPECIES_PERSIAN;       item2=ITEM_EVERSTONE; }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH;        species1=SPECIES_PERSIAN_ALOLA; item1=ITEM_EVERSTONE; species2=SPECIES_PERSIAN;       item2=ITEM_EVERSTONE; }
-    } else if (region == REGION_GALAR) {
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_GALAR;  species1=SPECIES_MEOWTH;        item1=ITEM_NONE;      species2=SPECIES_MEOWTH_ALOLA;  item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_ALOLA;  species1=SPECIES_MEOWTH;        item1=ITEM_NONE;      species2=SPECIES_MEOWTH_ALOLA;  item2=ITEM_EVERSTONE; }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_GALAR;  species1=SPECIES_MEOWTH;        item1=ITEM_NONE;      species2=SPECIES_MEOWTH_GALAR;  item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_GALAR;  species1=SPECIES_MEOWTH;        item1=ITEM_NONE;      species2=SPECIES_MEOWTH_GALAR;  item2=ITEM_EVERSTONE; }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_GALAR;  species1=SPECIES_DIGLETT;       item1=ITEM_NONE;      species2=SPECIES_MEOWTH_GALAR;  item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_GALAR;  species1=SPECIES_DIGLETT;       item1=ITEM_NONE;      species2=SPECIES_MEOWTH_GALAR;  item2=ITEM_EVERSTONE; }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_GALAR;  species1=SPECIES_PERRSERKER;    item1=ITEM_EVERSTONE; species2=SPECIES_PERSIAN;       item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH;        species1=SPECIES_PERRSERKER;    item1=ITEM_EVERSTONE; species2=SPECIES_PERSIAN;       item2=ITEM_EVERSTONE; }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH;        species1=SPECIES_PERSIAN_ALOLA; item1=ITEM_EVERSTONE; species2=SPECIES_PERSIAN;       item2=ITEM_EVERSTONE; }
-    } else {
-        PARAMETRIZE { offspring=SPECIES_MEOWTH;        species1=SPECIES_MEOWTH;        item1=ITEM_NONE;      species2=SPECIES_MEOWTH_ALOLA,  item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_ALOLA;  species1=SPECIES_MEOWTH;        item1=ITEM_NONE;      species2=SPECIES_MEOWTH_ALOLA,  item2=ITEM_EVERSTONE; }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH;        species1=SPECIES_MEOWTH;        item1=ITEM_NONE;      species2=SPECIES_MEOWTH_GALAR,  item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_GALAR;  species1=SPECIES_MEOWTH;        item1=ITEM_NONE;      species2=SPECIES_MEOWTH_GALAR,  item2=ITEM_EVERSTONE; }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH;        species1=SPECIES_DIGLETT;       item1=ITEM_NONE;      species2=SPECIES_MEOWTH_GALAR,  item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_GALAR;  species1=SPECIES_DIGLETT;       item1=ITEM_NONE;      species2=SPECIES_MEOWTH_GALAR,  item2=ITEM_EVERSTONE; }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_GALAR;  species1=SPECIES_PERRSERKER;    item1=ITEM_EVERSTONE; species2=SPECIES_PERSIAN,       item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH;        species1=SPECIES_PERRSERKER;    item1=ITEM_EVERSTONE; species2=SPECIES_PERSIAN,       item2=ITEM_EVERSTONE; }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH;        species1=SPECIES_PERSIAN_ALOLA; item1=ITEM_EVERSTONE; species2=SPECIES_PERSIAN,       item2=ITEM_EVERSTONE; }
-        PARAMETRIZE { offspring=SPECIES_MEOWTH_GALAR;  species1=SPECIES_MEOWTH;        item1=ITEM_EVERSTONE; species2=SPECIES_PERRSERKER,    item2=ITEM_EVERSTONE; }
-    }
-
-    if (region == REGION_HISUI) {
-        PARAMETRIZE { offspring=SPECIES_SNEASEL_HISUI; species1=SPECIES_SNEASEL;       item1=ITEM_NONE;      species2=SPECIES_SNEASEL_HISUI, item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_SNEASEL;       species1=SPECIES_SNEASEL;       item1=ITEM_EVERSTONE; species2=SPECIES_SNEASEL_HISUI, item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_SNEASEL_HISUI; species1=SPECIES_SNEASEL;       item1=ITEM_NONE;      species2=SPECIES_SNEASEL_HISUI, item2=ITEM_EVERSTONE; }
-        PARAMETRIZE { offspring=SPECIES_SNEASEL;       species1=SPECIES_SNEASLER;      item1=ITEM_EVERSTONE; species2=SPECIES_WEAVILE,       item2=ITEM_EVERSTONE; }
-    } else {
-        PARAMETRIZE { offspring=SPECIES_SNEASEL;       species1=SPECIES_SNEASEL;       item1=ITEM_NONE;      species2=SPECIES_SNEASEL_HISUI, item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_SNEASEL;       species1=SPECIES_SNEASEL;       item1=ITEM_EVERSTONE; species2=SPECIES_SNEASEL_HISUI, item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_SNEASEL_HISUI; species1=SPECIES_SNEASEL;       item1=ITEM_NONE;      species2=SPECIES_SNEASEL_HISUI, item2=ITEM_EVERSTONE; }
-        PARAMETRIZE { offspring=SPECIES_SNEASEL;       species1=SPECIES_SNEASLER;      item1=ITEM_EVERSTONE; species2=SPECIES_WEAVILE,       item2=ITEM_EVERSTONE; }
-    }
-
-    if (region == REGION_PALDEA) {
-        PARAMETRIZE { offspring=SPECIES_WOOPER_PALDEA; species1=SPECIES_WOOPER;        item1=ITEM_NONE;      species2=SPECIES_WOOPER_PALDEA, item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_WOOPER;        species1=SPECIES_WOOPER;        item1=ITEM_EVERSTONE; species2=SPECIES_WOOPER_PALDEA, item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_WOOPER_PALDEA; species1=SPECIES_WOOPER;        item1=ITEM_NONE;      species2=SPECIES_WOOPER_PALDEA, item2=ITEM_EVERSTONE; }
-        PARAMETRIZE { offspring=SPECIES_WOOPER;        species1=SPECIES_CLODSIRE;      item1=ITEM_EVERSTONE; species2=SPECIES_QUAGSIRE,      item2=ITEM_EVERSTONE; }
-    } else {
-        PARAMETRIZE { offspring=SPECIES_WOOPER;        species1=SPECIES_WOOPER;        item1=ITEM_NONE;      species2=SPECIES_WOOPER_PALDEA, item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_WOOPER;        species1=SPECIES_WOOPER;        item1=ITEM_EVERSTONE; species2=SPECIES_WOOPER_PALDEA, item2=ITEM_NONE;      }
-        PARAMETRIZE { offspring=SPECIES_WOOPER_PALDEA; species1=SPECIES_WOOPER;        item1=ITEM_NONE;      species2=SPECIES_WOOPER_PALDEA, item2=ITEM_EVERSTONE; }
-        PARAMETRIZE { offspring=SPECIES_WOOPER;        species1=SPECIES_CLODSIRE;      item1=ITEM_EVERSTONE; species2=SPECIES_QUAGSIRE,      item2=ITEM_EVERSTONE; }
-    }
-    ASSUME(IsSpeciesEnabled(species1) == TRUE);
-    ASSUME(IsSpeciesEnabled(species2) == TRUE);
-    ASSUME(IsSpeciesEnabled(offspring) == TRUE);
-
-    VarSet(VAR_0x8000, species1);
-    VarSet(VAR_0x8001, item1);
-    VarSet(VAR_0x8002, species2);
-    VarSet(VAR_0x8003, item2);
-
-    RUN_OVERWORLD_SCRIPT(givemon VAR_0x8000, 1, gender=MON_MALE,   item=VAR_0x8001;);
+    VarSet(VAR_0x8000, father);
+    VarSet(VAR_0x8001, fatherItem);
+    VarSet(VAR_0x8002, mother);
+    VarSet(VAR_0x8003, motherItem);
+    RUN_OVERWORLD_SCRIPT(givemon VAR_0x8000, 1, gender=MON_MALE, item=VAR_0x8001;);
     RUN_OVERWORLD_SCRIPT(givemon VAR_0x8002, 1, gender=MON_FEMALE, item=VAR_0x8003;);
+    STORE_IN_DAYCARE_AND_GET_EGG();
 
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), offspring);
+}
+
+TEST("(Daycare) Ditto breeding preserves the non-Ditto parent's regional and sea form")
+{
+    enum Species parent, offspring;
+    u32 gender, dittoFirst;
+    enum Item parentItem, dittoItem;
+    const enum Species pairs[][2] = {
+        {SPECIES_PERSIAN, SPECIES_MEOWTH},
+        {SPECIES_PERSIAN_ALOLA, SPECIES_MEOWTH_ALOLA},
+        {SPECIES_PERRSERKER, SPECIES_MEOWTH_GALAR},
+        {SPECIES_SNEASLER, SPECIES_SNEASEL_HISUI},
+        {SPECIES_CLODSIRE, SPECIES_WOOPER_PALDEA},
+        {SPECIES_GASTRODON_WEST, SPECIES_SHELLOS_WEST},
+        {SPECIES_GASTRODON_EAST, SPECIES_SHELLOS_EAST},
+        {SPECIES_GASTRODON_PATINA, SPECIES_SHELLOS_PATINA},
+        {SPECIES_GASTRODON_PATINA_EAST, SPECIES_SHELLOS_PATINA_EAST},
+    };
+
+    for (u32 i = 0; i < ARRAY_COUNT(pairs); i++)
+    {
+        for (u32 options = 0; options < 16; options++)
+        {
+            PARAMETRIZE {
+                parent = pairs[i][0];
+                offspring = pairs[i][1];
+                gender = (options & 1) ? MON_FEMALE : MON_MALE;
+                dittoFirst = (options & 2) != 0;
+                parentItem = (options & 4) ? ITEM_EVERSTONE : ITEM_NONE;
+                dittoItem = (options & 8) ? ITEM_EVERSTONE : ITEM_NONE;
+            }
+        }
+    }
+
+    ASSUME(IsSpeciesEnabled(parent));
+    ASSUME(IsSpeciesEnabled(offspring));
+    ZeroPlayerPartyMons();
+    VarSet(VAR_0x8000, parent);
+    VarSet(VAR_0x8001, gender);
+    VarSet(VAR_0x8002, parentItem);
+    VarSet(VAR_0x8003, dittoItem);
+    if (dittoFirst)
+    {
+        RUN_OVERWORLD_SCRIPT(givemon SPECIES_DITTO, 1, item=VAR_0x8003;);
+        RUN_OVERWORLD_SCRIPT(givemon VAR_0x8000, 1, gender=VAR_0x8001, item=VAR_0x8002;);
+    }
+    else
+    {
+        RUN_OVERWORLD_SCRIPT(givemon VAR_0x8000, 1, gender=VAR_0x8001, item=VAR_0x8002;);
+        RUN_OVERWORLD_SCRIPT(givemon SPECIES_DITTO, 1, item=VAR_0x8003;);
+    }
     STORE_IN_DAYCARE_AND_GET_EGG();
 
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), offspring);

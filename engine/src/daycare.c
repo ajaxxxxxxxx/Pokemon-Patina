@@ -22,7 +22,6 @@
 #include "overworld.h"
 #include "ow_abilities.h"
 #include "item.h"
-#include "regions.h"
 #include "malloc.h"
 #include "constants/form_change_types.h"
 #include "constants/items.h"
@@ -926,9 +925,7 @@ static enum Species DetermineEggSpeciesAndParentSlots(struct DayCare *daycare, u
 {
     u32 i;
     enum Species species[DAYCARE_MON_COUNT];
-    bool32 hasMotherEverstone, hasFatherEverstone, motherIsForeign, fatherIsForeign;
-    enum Species motherEggSpecies, fatherEggSpecies, eggSpecies;
-    enum Region currentRegion = GetCurrentRegion();
+    enum Species eggSpecies;
 
     for (i = 0; i < DAYCARE_MON_COUNT; i++)
     {
@@ -945,21 +942,11 @@ static enum Species DetermineEggSpeciesAndParentSlots(struct DayCare *daycare, u
         }
     }
 
-    motherEggSpecies = GetEggSpecies(species[parentSlots[0]]);
-    fatherEggSpecies = GetEggSpecies(species[parentSlots[1]]);
-    hasMotherEverstone = GetItemHoldEffect(GetBoxMonData(&daycare->mons[parentSlots[0]].mon, MON_DATA_HELD_ITEM)) == HOLD_EFFECT_PREVENT_EVOLVE;
-    hasFatherEverstone = GetItemHoldEffect(GetBoxMonData(&daycare->mons[parentSlots[1]].mon, MON_DATA_HELD_ITEM)) == HOLD_EFFECT_PREVENT_EVOLVE;
-    motherIsForeign = IsSpeciesForeignRegionalForm(motherEggSpecies, currentRegion);
-    fatherIsForeign = IsSpeciesForeignRegionalForm(fatherEggSpecies, currentRegion);
-
-    if (hasMotherEverstone)
-        eggSpecies = motherEggSpecies;
-    else if (fatherIsForeign && hasFatherEverstone && GetBaseSpecies(motherEggSpecies) == GetBaseSpecies(fatherEggSpecies))
-        eggSpecies = fatherEggSpecies;
-    else if (motherIsForeign)
-        eggSpecies = GetRegionalFormByRegion(motherEggSpecies, currentRegion);
-    else
-        eggSpecies = motherEggSpecies;
+    // Patina: the mother (or non-Ditto parent) passes down its evolutionary
+    // line and regional form regardless of the breeding location or Everstone.
+    // Parent slot 0 still refers to that parent here, before the Ditto slot
+    // adjustment for egg move inheritance below.
+    eggSpecies = GetEggSpecies(species[parentSlots[0]]);
 
     for (u32 i = 0; i < ARRAY_COUNT(sGenderDivergentSpecies); i++)
     {
