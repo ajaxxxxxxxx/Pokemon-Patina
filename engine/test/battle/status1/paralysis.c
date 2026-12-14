@@ -66,30 +66,19 @@ SINGLE_BATTLE_TEST("Paralysis has a 1/8 chance of skipping the turn (Champions)"
     }
 }
 
-SINGLE_BATTLE_TEST("Thunder Wave doesn't affect Electric types (Gen6+)")
+SINGLE_BATTLE_TEST("Patina Electric types are immune to Thunder Wave and Body Slam paralysis")
 {
-    u32 gen = 0;
-    PARAMETRIZE { gen = GEN_5; }
-    PARAMETRIZE { gen = GEN_6; }
+    enum Move move;
+    PARAMETRIZE { move = MOVE_THUNDER_WAVE; }
+    PARAMETRIZE { move = MOVE_BODY_SLAM; }
     GIVEN {
-        WITH_CONFIG(B_PARALYZE_ELECTRIC, gen);
         ASSUME(GetSpeciesType(SPECIES_PIKACHU, 0) == TYPE_ELECTRIC);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_PIKACHU);
     } WHEN {
-        TURN { MOVE(player, MOVE_THUNDER_WAVE); }
-    } SCENE {
-        MESSAGE("Wobbuffet used Thunder Wave!");
-        if (gen == GEN_6) {
-            NONE_OF {
-                ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PRZ, opponent);
-                STATUS_ICON(opponent, paralysis: TRUE);
-            }
-            MESSAGE("It doesn't affect the opposing Pikachu…");
-        } else {
-            ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PRZ, opponent);
-            STATUS_ICON(opponent, paralysis: TRUE);
-        }
+        TURN { MOVE(player, move, hit: TRUE, secondaryEffect: TRUE); }
+    } THEN {
+        EXPECT_EQ(opponent->status1 & STATUS1_PARALYSIS, 0);
     }
 }
 
