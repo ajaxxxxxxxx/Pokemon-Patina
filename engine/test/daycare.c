@@ -88,8 +88,8 @@ TEST("(Daycare) Shellos' form is always based on the mother's form")
 
 TEST("(Daycare) Regional forms inherit the mother's evolutionary line regardless of Everstone")
 {
-    enum Species mother, father, offspring;
-    enum Item motherItem, fatherItem;
+    enum Species mother = SPECIES_NONE, father = SPECIES_NONE, offspring = SPECIES_NONE;
+    enum Item motherItem = ITEM_NONE, fatherItem = ITEM_NONE;
     const enum Species pairs[][3] = {
         // Mother, father, expected egg.
         {SPECIES_MEOWTH, SPECIES_MEOWTH_ALOLA, SPECIES_MEOWTH},
@@ -147,9 +147,9 @@ TEST("(Daycare) Regional forms inherit the mother's evolutionary line regardless
 
 TEST("(Daycare) Ditto breeding preserves the non-Ditto parent's regional and sea form")
 {
-    enum Species parent, offspring;
-    u32 gender, dittoFirst;
-    enum Item parentItem, dittoItem;
+    enum Species parent = SPECIES_NONE, offspring = SPECIES_NONE;
+    u32 gender = MON_MALE, dittoFirst = FALSE;
+    enum Item parentItem = ITEM_NONE, dittoItem = ITEM_NONE;
     const enum Species pairs[][2] = {
         {SPECIES_PERSIAN, SPECIES_MEOWTH},
         {SPECIES_PERSIAN_ALOLA, SPECIES_MEOWTH_ALOLA},
