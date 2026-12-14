@@ -344,6 +344,11 @@ AI_SINGLE_BATTLE_TEST("AI avoids Thunder Wave when it can not paralyse target")
     PARAMETRIZE { species = SPECIES_NACLI; ability = ABILITY_PURIFYING_SALT; }
     PARAMETRIZE { species = SPECIES_PIKACHU; ability = ABILITY_STATIC; }
 
+    PARAMETRIZE { species = SPECIES_PLUSLE; ability = ABILITY_LIGHTNING_ROD; }
+    PARAMETRIZE { species = SPECIES_PACHIRISU; ability = ABILITY_VOLT_ABSORB; }
+    PARAMETRIZE { species = SPECIES_ELECTIVIRE; ability = ABILITY_MOTOR_DRIVE; }
+    PARAMETRIZE { species = SPECIES_GEODUDE_ALOLA; ability = ABILITY_GALVANIZE; }
+
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_THUNDER_WAVE) == EFFECT_NON_VOLATILE_STATUS);
         ASSUME(GetMoveNonVolatileStatus(MOVE_THUNDER_WAVE) == MOVE_EFFECT_PARALYSIS);
@@ -351,7 +356,7 @@ AI_SINGLE_BATTLE_TEST("AI avoids Thunder Wave when it can not paralyse target")
         PLAYER(species) { Ability(ability); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE, MOVE_THUNDER_WAVE); }
     } WHEN {
-        TURN { NOT_EXPECT_MOVE(opponent, MOVE_THUNDER_WAVE); } // An immune target should never be preferred.
+        TURN { SCORE_LT(opponent, MOVE_THUNDER_WAVE, MOVE_CELEBRATE); NOT_EXPECT_MOVE(opponent, MOVE_THUNDER_WAVE); } // An immune target should never be preferred.
     }
 }
 
