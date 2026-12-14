@@ -1937,6 +1937,63 @@ u32 AI_GetWeather(void)
     return gBattleWeather;
 }
 
+// Only use allied plans already available to the doubles AI.
+u32 AI_GetFocusingLensWeather(enum BattlerId battler)
+{
+    u32 weather = AI_GetWeather();
+    if (!IsDoubleBattle())
+        return weather;
+
+    enum BattlerId partner = GetPartnerBattler(battler);
+    if (!IsBattlerAlive(partner) || !BattlerHasAi(partner))
+        return weather;
+
+    enum PartySlot slot = gBattleStruct->monToSwitchIntoId[partner];
+    bool32 switching = slot < PARTY_SIZE && slot != gBattlerPartyIndexes[partner];
+    enum Ability incoming = ABILITY_NONE;
+    if (switching)
+        incoming = GetMonAbility(&GetBattlerParty(partner)[slot]);
+
+    for (enum BattlerId i = 0; i < gBattlersCount; i++)
+    {
+        if (!IsBattlerAlive(i))
+            continue;
+        enum Ability ability = (i == partner && switching) ? incoming : gAiLogicData->abilities[i];
+        if (ability == ABILITY_CLOUD_NINE || ability == ABILITY_AIR_LOCK)
+            return B_WEATHER_NONE;
+    }
+
+    if (gBattleStruct->overworldWeatherPresent || (gBattleWeather & B_WEATHER_PRIMAL_ANY))
+        return gBattleWeather;
+
+    if (switching)
+    {
+        switch (incoming)
+        {
+        case ABILITY_DROUGHT:
+        case ABILITY_ORICHALCUM_PULSE: return B_WEATHER_SUN_NORMAL;
+        case ABILITY_STARFALL: return B_WEATHER_METEOR_SHOWER;
+        case ABILITY_DRIZZLE: return B_WEATHER_RAIN_NORMAL;
+        case ABILITY_TOX_AIR: return B_WEATHER_ACID_RAIN;
+        case ABILITY_SAND_STREAM: return B_WEATHER_SANDSTORM;
+        case ABILITY_SNOW_WARNING: return GetConfig(B_SNOW_WARNING) >= GEN_9 ? B_WEATHER_SNOW : B_WEATHER_HAIL;
+        default: return gBattleWeather;
+        }
+    }
+
+    enum Move move = gAiLogicData->partnerMove;
+    if (move == MOVE_NONE || move == MOVE_UNAVAILABLE
+     || GetMoveEffect(move) != EFFECT_WEATHER
+     || gAiLogicData->speedStats[partner] <= gAiLogicData->speedStats[battler]
+     || !AI_IsFaster(partner, battler, move, MOVE_FOCUSING_LENS, CONSIDER_PRIORITY))
+        return weather;
+
+    enum BattleWeather next = GetMoveWeatherType(move);
+    if (next > BATTLE_WEATHER_NONE && next < BATTLE_WEATHER_COUNT)
+        return 1u << next;
+    return weather;
+}
+
 u32 AI_GetSwitchinWeather(enum BattlerId battler)
 {
     enum Ability ability = gAiLogicData->abilities[battler];
@@ -4881,7 +4938,7 @@ static bool32 HasMoveThatChangesKOThreshold(enum BattlerId battlerId, u32 noOfHi
     return FALSE;
 }
 
-static enum AIScore IncreaseStatUpScoreInternal(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Stat statId, s32 stages, bool32 considerContrary)
+static enum AIScore IncreaseStatUpScoreInternal(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Stat statId, s32 stages, bool32 considerContrary, bool32 stageAdjusted)
 {
     enum AIScore tempScore = NO_INCREASE;
     u32 noOfHitsToFaint = NoOfHitsForTargetToFaintBattler(battlerDef, battlerAtk, AI_SHOULD_SETUP_DEFENDING, DONT_CONSIDER_ENDURE);
@@ -4909,7 +4966,7 @@ static enum AIScore IncreaseStatUpScoreInternal(enum BattlerId battlerAtk, enum 
         return NO_INCREASE;
 
     // Stat stages are effectively doubled under Simple.
-    if (gAiLogicData->abilities[battlerAtk] == ABILITY_SIMPLE)
+    if (!stageAdjusted && gAiLogicData->abilities[battlerAtk] == ABILITY_SIMPLE)
         stages *= 2;
 
     // Predicting switch
@@ -5038,12 +5095,12 @@ bool32 HasHPForDamagingSetup(enum BattlerId battlerAtk, enum BattlerId battlerDe
 
 enum AIScore IncreaseStatUpScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Stat stat, s32 stage)
 {
-    return IncreaseStatUpScoreInternal(battlerAtk, battlerDef, stat, stage, TRUE);
+    return IncreaseStatUpScoreInternal(battlerAtk, battlerDef, stat, stage, TRUE, FALSE);
 }
 
 enum AIScore IncreaseStatUpScoreContrary(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Stat stat, s32 stage)
 {
-    return IncreaseStatUpScoreInternal(battlerAtk, battlerDef, stat, stage, FALSE);
+    return IncreaseStatUpScoreInternal(battlerAtk, battlerDef, stat, stage, FALSE, FALSE);
 }
 
 void IncreasePoisonScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 *score)
@@ -6536,11 +6593,91 @@ s32 GetStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enu
     return tempScore;
 }
 
+// Estimate the change from cached damage, without rerunning the damage engine.
+static u32 LensStageNumerator(s32 stage)
+{
+    return stage >= DEFAULT_STAT_STAGE ? 2 + stage - DEFAULT_STAT_STAGE : 2;
+}
+
+static u32 LensStageDenominator(s32 stage)
+{
+    return stage < DEFAULT_STAT_STAGE ? 2 + DEFAULT_STAT_STAGE - stage : 2;
+}
+
+static u32 LensScale(u32 value, s32 before, s32 after, bool32 inverse)
+{
+    u32 numerator = LensStageNumerator(after) * LensStageDenominator(before);
+    u32 denominator = LensStageDenominator(after) * LensStageNumerator(before);
+    return inverse ? value * denominator / numerator : value * numerator / denominator;
+}
+
+static s32 LensThresholdScore(enum BattlerId user, enum BattlerId foe, enum Stat stat, s32 stages)
+{
+    s32 before = gBattleMons[user].statStages[stat];
+    s32 after = min(MAX_STAT_STAGE, before + stages);
+    if (before >= MAX_STAT_STAGE - 2 || after <= before)
+        return 0;
+
+    if (stat == STAT_SPEED)
+    {
+        u32 speed = gAiLogicData->speedStats[user];
+        u32 foeSpeed = gAiLogicData->speedStats[foe];
+        if (!(gFieldStatuses & STATUS_FIELD_TRICK_ROOM)
+         && speed < foeSpeed && LensScale(speed, before, after, FALSE) > foeSpeed)
+            return WEAK_EFFECT;
+        return 0;
+    }
+
+    bool32 defensive = stat == STAT_DEF || stat == STAT_SPDEF;
+    enum BattlerId attacker = defensive ? foe : user;
+    enum BattlerId target = defensive ? user : foe;
+    enum Move *moves = GetMovesArray(attacker);
+    u32 best = 0, boostedBest = 0;
+    u32 hp = gBattleMons[target].hp;
+    if (gAiLogicData->abilities[foe] == ABILITY_UNAWARE || hp == 0)
+        return 0;
+
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = moves[i];
+        if (IsMoveUnusable(i, move, gAiLogicData->moveLimitations[attacker]) || IsBattleMoveStatus(move))
+            continue;
+        u32 damage = AI_GetDamage(attacker, target, i, defensive ? AI_DEFENDING : AI_ATTACKING, gAiLogicData);
+        u32 adjusted = damage;
+        enum BattleMoveEffects effect = GetMoveEffect(move);
+        bool32 physical = IsBattleMovePhysical(move);
+        bool32 usesDefense = physical || effect == EFFECT_PSYSHOCK;
+        if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM)
+            usesDefense = !usesDefense;
+        if (GetMovePower(move) > 1
+         && ((defensive && ((stat == STAT_DEF) == usesDefense))
+          || (!defensive && stat == STAT_SPATK && !physical && effect != EFFECT_BODY_PRESS)))
+            adjusted = damage ? max(1, LensScale(damage, before, after, defensive)) : 0;
+        best = max(best, damage);
+        boostedBest = max(boostedBest, adjusted);
+    }
+
+    if (best == 0 || boostedBest == 0 || best == boostedBest)
+        return 0;
+    u32 oldHits = (hp + best - 1) / best;
+    u32 newHits = (hp + boostedBest - 1) / boostedBest;
+    if (defensive)
+        return newHits > oldHits && oldHits <= 4 ? WEAK_EFFECT : 0;
+    return oldHits > newHits && newHits <= 3 ? WEAK_EFFECT : 0;
+}
+
 s32 GetSelfStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
 {
     s32 tempScore = 0;
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(move);
 
+    // Self-targeted Lens must assess an opposing battler.
+    if (move == MOVE_FOCUSING_LENS && IsBattlerAlly(battlerAtk, battlerDef))
+    {
+        battlerDef = GetOppositeBattler(battlerAtk);
+        if (!IsBattlerAlive(battlerDef) && IsDoubleBattle())
+            battlerDef = GetPartnerBattler(battlerDef);
+    }
     // This is technically already included in IncreaseStatUpScore
     if (!ShouldRaiseAnyStat(battlerAtk, battlerDef))
         return NO_INCREASE;
@@ -6555,7 +6692,7 @@ s32 GetSelfStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 
         for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
         {
-            s32 stage = move == MOVE_FOCUSING_LENS ? GetFocusingLensStatStage(stat, AI_GetWeather()) : GetStatStage(stat, effect);
+            s32 stage = move == MOVE_FOCUSING_LENS ? GetFocusingLensStatStage(stat, AI_GetFocusingLensWeather(battlerAtk)) : GetStatStage(stat, effect);
 
             if (stage == 0)
                 continue;
@@ -6570,9 +6707,13 @@ s32 GetSelfStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 
             if (stage > 0)
             {
-                // The function handles Simple which it does not need in this case, but it is harmless
-                // Also a lot of recalculating happening in there, can be optimized later (should be split in 2 parts)
-                tempScore += IncreaseStatUpScoreContrary(battlerAtk, battlerDef, stat, stage);
+                // Simple and Contrary have already been applied.
+                s32 statScore = IncreaseStatUpScoreInternal(battlerAtk, battlerDef, stat, stage, FALSE, TRUE);
+                if (move == MOVE_FOCUSING_LENS && statScore > 0 && tempScore + statScore < BEST_EFFECT)
+                    statScore += LensThresholdScore(battlerAtk, battlerDef, stat, stage);
+                tempScore += statScore;
+                if (move == MOVE_FOCUSING_LENS && tempScore >= BEST_EFFECT)
+                    return BEST_EFFECT;
             }
             else if (stage < 0)
             {
@@ -6799,7 +6940,7 @@ bool32 AI_CanAnyStatChange(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
         {
             st.stat = stat;
-            st.stage = move == MOVE_FOCUSING_LENS ? GetFocusingLensStatStage(stat, AI_GetWeather()) : GetStatStage(stat, effect);
+            st.stage = move == MOVE_FOCUSING_LENS ? GetFocusingLensStatStage(stat, AI_GetFocusingLensWeather(battlerAtk)) : GetStatStage(stat, effect);
 
             if (st.stage == 0)
                 continue;
