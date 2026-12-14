@@ -1293,14 +1293,13 @@ static bool32 ShouldSwitchIfRelevantStatsLowered(struct SwitchAiContext *switchC
     enum BattlerId battler = switchContext->battler;
     s32 bestStage = 0;
     s32 bestNeutralStage = 0;
+    s32 immuneStage = 0;
+    bool32 hasLoweredImmuneAttack = FALSE;
     bool32 hasNeutralAttack = FALSE;
     bool32 hasAttack = FALSE;
 
     if (!(gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SMART_SWITCHING)
-     || gAiLogicData->mostSuitableMonId[battler] == PARTY_SLOT_NONE
-     || switchContext->canBattlerWin1v1
-     || switchContext->hasImportantStatusMove
-     || switchContext->hasStatRaised)
+     || switchContext->eligiblePartyMons == 0)
         return FALSE;
 
     // A mixed attacker can stay if it retains an effective, unaffected attack.
@@ -1322,8 +1321,20 @@ static bool32 ShouldSwitchIfRelevantStatsLowered(struct SwitchAiContext *switchC
             if (gAiLogicData->effectiveness[battler][target][i] >= UQ_4_12(1.0))
                 neutral = TRUE;
         }
+        // Even resisted or immune-only coverage can justify resetting a lowered attack.
+        // An unaffected attack that cannot hit any foe is not a reason to stay.
         if (!viable)
+        {
+            enum Stat stat = GetSwitchAiAttackStat(move);
+            if (stat != STAT_HP && gBattleMons[battler].statStages[stat] < DEFAULT_STAT_STAGE)
+            {
+                // Remember lowered attacks only as a fallback if no usable attack exists.
+                hasLoweredImmuneAttack = TRUE;
+                if (gBattleMons[battler].statStages[stat] > immuneStage)
+                    immuneStage = gBattleMons[battler].statStages[stat];
+            }
             continue;
+        }
 
         enum Stat stat = GetSwitchAiAttackStat(move);
         s32 stage = stat == STAT_HP ? DEFAULT_STAT_STAGE : gBattleMons[battler].statStages[stat];
@@ -1361,18 +1372,40 @@ static bool32 ShouldSwitchIfRelevantStatsLowered(struct SwitchAiContext *switchC
     // Prefer neutral coverage when assessing whether an unaffected attack justifies staying.
     if (hasNeutralAttack)
         bestStage = bestNeutralStage;
-    if (hasAttack && bestStage < relevantStage)
-        relevantStage = bestStage;
+    // Preserve useful support options when only offense is compromised.
+    if (!switchContext->hasImportantStatusMove)
+    {
+        if (hasAttack && bestStage < relevantStage)
+            relevantStage = bestStage;
+        else if (!hasAttack && hasLoweredImmuneAttack && immuneStage < relevantStage)
+            relevantStage = immuneStage;
+    }
     if (relevantStage > DEFAULT_STAT_STAGE - 2)
         return FALSE;
 
     if (relevantStage == DEFAULT_STAT_STAGE - 2)
     {
-        if (RandomPercentage(RNG_AI_SWITCH_STATS_LOWERED, GetSwitchChance(SHOULD_SWITCH_ATTACKING_STAT_MINUS_TWO)) || gAiLogicData->aiPredictionInProgress)
+        if (gAiLogicData->mostSuitableMonId[battler] != PARTY_SLOT_NONE
+         && (RandomPercentage(RNG_AI_SWITCH_STATS_LOWERED, GetSwitchChance(SHOULD_SWITCH_ATTACKING_STAT_MINUS_TWO)) || gAiLogicData->aiPredictionInProgress))
             return SetSwitchinAndSwitch(battler, PARTY_SLOT_NONE);
     }
     else if (RandomPercentage(RNG_AI_SWITCH_STATS_LOWERED, GetSwitchChance(SHOULD_SWITCH_ATTACKING_STAT_MINUS_THREE_PLUS)))
-        return SetSwitchinAndSwitch(battler, PARTY_SLOT_NONE);
+    {
+        // Severe relevant losses justify a reset even without a favorable matchup.
+        // Keep the normal replacement ranking when available, otherwise select an
+        // eligible reserve explicitly (never an active, fainted or reserved mon).
+        if (gAiLogicData->mostSuitableMonId[battler] != PARTY_SLOT_NONE)
+            return SetSwitchinAndSwitch(battler, PARTY_SLOT_NONE);
+
+        enum PartySlot fallback = GetMostSuitableMonToSwitchInto(battler, switchContext->switchType);
+        if (fallback < PARTY_SIZE && (switchContext->eligiblePartyMons & (1u << fallback)))
+            return SetSwitchinAndSwitch(battler, fallback);
+        for (enum PartySlot slot = PARTY_SLOT_0; slot < switchContext->lastId; slot++)
+        {
+            if (switchContext->eligiblePartyMons & (1u << slot))
+                return SetSwitchinAndSwitch(battler, slot);
+        }
+    }
 
     return FALSE;
 }
