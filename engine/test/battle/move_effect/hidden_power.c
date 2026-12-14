@@ -4,6 +4,7 @@
 
 ASSUMPTIONS
 {
+    ASSUME(GetMoveType(MOVE_HIDDEN_POWER) == TYPE_COSMIC);
     ASSUME(gTypesInfo[TYPE_FIGHTING].isHiddenPowerType);
     ASSUME(gTypesInfo[TYPE_FLYING].isHiddenPowerType);
     ASSUME(gTypesInfo[TYPE_POISON].isHiddenPowerType);

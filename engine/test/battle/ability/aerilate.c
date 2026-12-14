@@ -163,10 +163,10 @@ SINGLE_BATTLE_TEST("Aerilate doesn't affect Hidden Power's type")
         ASSUME(GetMoveEffect(MOVE_HIDDEN_POWER) == EFFECT_HIDDEN_POWER);
         ASSUME(gTypesInfo[TYPE_ELECTRIC].isHiddenPowerType == TRUE);
         ASSUME(GetSpeciesType(SPECIES_DIGLETT, 0) == TYPE_GROUND);
-        PLAYER(SPECIES_PINSIR) { Item(ITEM_PINSIRITE); HPIV(31); AttackIV(31); DefenseIV(31); SpAttackIV(30); SpDefenseIV(31); SpeedIV(31); } // HP Electric
+        PLAYER(SPECIES_PINSIR) { Item(ITEM_PINSIRITE); HPIV(30); AttackIV(30); DefenseIV(30); SpAttackIV(30); SpDefenseIV(31); SpeedIV(30); } // HP Electric
         OPPONENT(SPECIES_DIGLETT);
     } WHEN {
-        TURN { MOVE(player, MOVE_HIDDEN_POWER, gimmick: GIMMICK_MEGA); }
+        TURN { MOVE(player, MOVE_HIDDEN_POWER, hit: TRUE, gimmick: GIMMICK_MEGA); }
     } SCENE {
         NOT { ANIMATION(ANIM_TYPE_MOVE, MOVE_HIDDEN_POWER, player); }
         MESSAGE("It doesn't affect the opposing Diglett…");

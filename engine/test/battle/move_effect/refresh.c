@@ -40,7 +40,7 @@ SINGLE_BATTLE_TEST("Refresh cures the user of burn, frostbite, poison, and paral
     }
 }
 
-SINGLE_BATTLE_TEST("Refresh does not cure the user of Freeze")
+SINGLE_BATTLE_TEST("Patina Refresh cures Frozen")
 {
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_FREEZE); }
@@ -48,12 +48,10 @@ SINGLE_BATTLE_TEST("Refresh does not cure the user of Freeze")
     } WHEN {
         TURN { MOVE(player, MOVE_REFRESH, WITH_RNG(RNG_PARALYSIS, FALSE)); }
     } SCENE {
-        MESSAGE("Wobbuffet used Refresh!");
-        NONE_OF {
-            ANIMATION(ANIM_TYPE_MOVE, MOVE_REFRESH, player);
-            STATUS_ICON(player, none: TRUE);
-        }
-        MESSAGE("But it failed!");
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_REFRESH, player);
+        STATUS_ICON(player, none: TRUE);
+    } THEN {
+        EXPECT_EQ(player->status1 & STATUS1_FREEZE, 0);
     }
 }
 

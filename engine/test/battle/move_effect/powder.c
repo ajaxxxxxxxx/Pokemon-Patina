@@ -244,23 +244,23 @@ SINGLE_BATTLE_TEST("Powder prevents Protean/Libero from changing its user to Fir
     }
 }
 
-SINGLE_BATTLE_TEST("Powder doesn't prevent a Fire move from thawing its user out")
+SINGLE_BATTLE_TEST("Patina Frozen persists when Powder blocks a Fire move")
 {
     GIVEN {
-        ASSUME(MoveThawsUser(MOVE_FLAME_WHEEL));
         ASSUME(GetMoveType(MOVE_FLAME_WHEEL) == TYPE_FIRE);
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_FREEZE); }
-        OPPONENT(SPECIES_VIVILLON);
+        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_FREEZE); Speed(20); }
+        OPPONENT(SPECIES_VIVILLON) { Speed(100); }
     } WHEN {
-        TURN { MOVE(opponent, MOVE_POWDER); MOVE(player, MOVE_FLAME_WHEEL); }
+        TURN { MOVE(opponent, MOVE_POWDER, hit: TRUE); MOVE(player, MOVE_FLAME_WHEEL, hit: TRUE, WITH_RNG(RNG_PARALYSIS, FALSE)); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_POWDER, opponent);
-        MESSAGE("Wobbuffet's Flame Wheel melted the ice!");
-        STATUS_ICON(player, none: TRUE);
+        HP_BAR(player);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_FLAME_WHEEL, player);
             HP_BAR(opponent);
         }
+    } THEN {
+        EXPECT_EQ(player->status1 & STATUS1_FREEZE, STATUS1_FREEZE);
     }
 }
 

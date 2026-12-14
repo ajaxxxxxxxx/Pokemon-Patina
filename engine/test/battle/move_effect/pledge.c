@@ -582,12 +582,12 @@ DOUBLE_BATTLE_TEST("Patina Pledge combo works when Frozen allies can act")
     PARAMETRIZE { statusLeft = 0; statusRight = STATUS1_FREEZE; }
     PARAMETRIZE { statusLeft = STATUS1_FREEZE; statusRight = STATUS1_FREEZE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); Status1(statusLeft); }
-        PLAYER(SPECIES_WYNAUT) { Speed(3); Status1(statusRight); }
+        PLAYER(SPECIES_WOBBUFFET) { Speed(statusLeft ? 80 : 40); Status1(statusLeft); }
+        PLAYER(SPECIES_WYNAUT) { Speed(statusRight ? 60 : 30); Status1(statusRight); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(8); }
         OPPONENT(SPECIES_WYNAUT) { Speed(2); }
     } WHEN {
-        TURN { MOVE(playerLeft, MOVE_FIRE_PLEDGE, target: opponentRight, WITH_RNG(RNG_PARALYSIS, FALSE)); MOVE(playerRight, MOVE_GRASS_PLEDGE, target: opponentRight, WITH_RNG(RNG_PARALYSIS, FALSE)); }
+        TURN { MOVE(playerLeft, MOVE_FIRE_PLEDGE, target: opponentRight, hit: TRUE, WITH_RNG(RNG_PARALYSIS, FALSE)); MOVE(playerRight, MOVE_GRASS_PLEDGE, target: opponentRight, hit: TRUE, WITH_RNG(RNG_PARALYSIS, FALSE)); }
     } SCENE {
         NONE_OF {
             MESSAGE("Wobbuffet is frozen solid!");

@@ -65,7 +65,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
         .paletteTMHM = gItemIconPalette_NormalTMHM,
         .useSecondTypeIconPalette = FALSE,
         .isSpecialCaseType = TRUE,
-        .isHiddenPowerType = TRUE,
+        .isHiddenPowerType = FALSE,
     },
     [TYPE_NORMAL] =
     {
@@ -79,7 +79,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
         .paletteTMHM = gItemIconPalette_NormalTMHM,
         .useSecondTypeIconPalette = FALSE,
         .isSpecialCaseType = FALSE,
-        .isHiddenPowerType = TRUE,
+        .isHiddenPowerType = FALSE,
         //.enhanceItem = ITEM_SILK_SCARF,
         //.berry = ITEM_CHILAN_BERRY,
         //.gem = ITEM_NORMAL_GEM,
@@ -275,7 +275,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
         .paletteTMHM = gItemIconPalette_MysteryTMHM,
         .useSecondTypeIconPalette = FALSE,
         .isSpecialCaseType = TRUE,
-        .isHiddenPowerType = TRUE,
+        .isHiddenPowerType = FALSE,
     },
     [TYPE_FIRE] =
     {
@@ -487,7 +487,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
         .paletteTMHM = gItemIconPalette_NormalTMHM, // failsafe
         .useSecondTypeIconPalette = FALSE,
         .isSpecialCaseType = TRUE,
-        .isHiddenPowerType = TRUE,
+        .isHiddenPowerType = FALSE,
         // .teraShard = ITEM_STELLAR_TERA_SHARD,
     },
     [TYPE_ACID] =
@@ -516,7 +516,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
         .paletteTMHM = gItemIconPalette_PsychicTMHM,
         .useSecondTypeIconPalette = TRUE,
         .isSpecialCaseType = FALSE,
-        .isHiddenPowerType = FALSE,
+        .isHiddenPowerType = TRUE,
     },
     [TYPE_SOUND] =
     {
@@ -530,7 +530,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
         .paletteTMHM = gItemIconPalette_ElectricTMHM,
         .useSecondTypeIconPalette = FALSE,
         .isSpecialCaseType = FALSE,
-        .isHiddenPowerType = FALSE,
+        .isHiddenPowerType = TRUE,
     },
     [TYPE_CRYSTAL] =
     {
@@ -544,7 +544,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
         .paletteTMHM = gItemIconPalette_SteelTMHM,
         .useSecondTypeIconPalette = FALSE,
         .isSpecialCaseType = FALSE,
-        .isHiddenPowerType = FALSE,
+        .isHiddenPowerType = TRUE,
     },
     [TYPE_COSMIC] =
     {
@@ -558,6 +558,6 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
         .paletteTMHM = gItemIconPalette_DragonTMHM,
         .useSecondTypeIconPalette = TRUE,
         .isSpecialCaseType = FALSE,
-        .isHiddenPowerType = FALSE,
+        .isHiddenPowerType = TRUE,
     },
 };
