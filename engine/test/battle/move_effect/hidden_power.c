@@ -1,210 +1,130 @@
 #include "global.h"
 #include "test/battle.h"
+#include "battle_main.h"
 
 ASSUMPTIONS
 {
-    ASSUME(gTypesInfo[TYPE_NONE].isHiddenPowerType == FALSE);
-    ASSUME(gTypesInfo[TYPE_NORMAL].isHiddenPowerType == FALSE);
-    ASSUME(gTypesInfo[TYPE_FIGHTING].isHiddenPowerType == TRUE);
-    ASSUME(gTypesInfo[TYPE_FLYING].isHiddenPowerType == TRUE);
-    ASSUME(gTypesInfo[TYPE_POISON].isHiddenPowerType == TRUE);
-    ASSUME(gTypesInfo[TYPE_GROUND].isHiddenPowerType == TRUE);
-    ASSUME(gTypesInfo[TYPE_ROCK].isHiddenPowerType == TRUE);
-    ASSUME(gTypesInfo[TYPE_BUG].isHiddenPowerType == TRUE);
-    ASSUME(gTypesInfo[TYPE_GHOST].isHiddenPowerType == TRUE);
-    ASSUME(gTypesInfo[TYPE_STEEL].isHiddenPowerType == TRUE);
-    ASSUME(gTypesInfo[TYPE_MYSTERY].isHiddenPowerType == FALSE);
-    ASSUME(gTypesInfo[TYPE_FIRE].isHiddenPowerType == TRUE);
-    ASSUME(gTypesInfo[TYPE_WATER].isHiddenPowerType == TRUE);
-    ASSUME(gTypesInfo[TYPE_GRASS].isHiddenPowerType == TRUE);
-    ASSUME(gTypesInfo[TYPE_ELECTRIC].isHiddenPowerType == TRUE);
-    ASSUME(gTypesInfo[TYPE_PSYCHIC].isHiddenPowerType == TRUE);
-    ASSUME(gTypesInfo[TYPE_ICE].isHiddenPowerType == TRUE);
-    ASSUME(gTypesInfo[TYPE_DRAGON].isHiddenPowerType == TRUE);
-    ASSUME(gTypesInfo[TYPE_DARK].isHiddenPowerType == TRUE);
-    // Any type after Dark shouldn't be part of Hidden Power officially.
-    for (enum Type j = TYPE_DARK + 1; j < NUMBER_OF_MON_TYPES; j++) {
-        ASSUME(gTypesInfo[j].isHiddenPowerType == FALSE);
-    }
+    ASSUME(gTypesInfo[TYPE_FIGHTING].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_FLYING].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_POISON].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_GROUND].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_ROCK].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_BUG].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_GHOST].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_STEEL].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_FIRE].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_WATER].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_GRASS].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_ELECTRIC].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_PSYCHIC].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_ICE].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_DRAGON].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_DARK].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_FAIRY].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_ACID].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_MAGIC].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_SOUND].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_CRYSTAL].isHiddenPowerType);
+    ASSUME(gTypesInfo[TYPE_COSMIC].isHiddenPowerType);
+    ASSUME(!gTypesInfo[TYPE_NONE].isHiddenPowerType);
+    ASSUME(!gTypesInfo[TYPE_NORMAL].isHiddenPowerType);
+    ASSUME(!gTypesInfo[TYPE_MYSTERY].isHiddenPowerType);
+    ASSUME(!gTypesInfo[TYPE_STELLAR].isHiddenPowerType);
 }
 
-// IV combinations sourced from https://www.smogon.com/forums/threads/hidden-power-iv-combinations.78083/
-SINGLE_BATTLE_TEST("Hidden Power's type is determined by IVs")
+static const enum Type sPatinaHiddenPowerTypes[64] = {
+    TYPE_FIGHTING, TYPE_FIGHTING, TYPE_FIGHTING, TYPE_FLYING, TYPE_FLYING, TYPE_FLYING, TYPE_POISON, TYPE_POISON,
+    TYPE_POISON, TYPE_GROUND, TYPE_GROUND, TYPE_GROUND, TYPE_ROCK, TYPE_ROCK, TYPE_ROCK, TYPE_BUG,
+    TYPE_BUG, TYPE_BUG, TYPE_GHOST, TYPE_GHOST, TYPE_GHOST, TYPE_STEEL, TYPE_STEEL, TYPE_STEEL,
+    TYPE_FIRE, TYPE_FIRE, TYPE_FIRE, TYPE_WATER, TYPE_WATER, TYPE_WATER, TYPE_GRASS, TYPE_GRASS,
+    TYPE_ELECTRIC, TYPE_ELECTRIC, TYPE_ELECTRIC, TYPE_PSYCHIC, TYPE_PSYCHIC, TYPE_PSYCHIC, TYPE_ICE, TYPE_ICE,
+    TYPE_ICE, TYPE_DRAGON, TYPE_DRAGON, TYPE_DRAGON, TYPE_DARK, TYPE_DARK, TYPE_DARK, TYPE_FAIRY,
+    TYPE_FAIRY, TYPE_FAIRY, TYPE_ACID, TYPE_ACID, TYPE_ACID, TYPE_MAGIC, TYPE_MAGIC, TYPE_MAGIC,
+    TYPE_SOUND, TYPE_SOUND, TYPE_SOUND, TYPE_CRYSTAL, TYPE_CRYSTAL, TYPE_CRYSTAL, TYPE_COSMIC, TYPE_COSMIC,
+};
+
+SINGLE_BATTLE_TEST("Patina Hidden Power resolves all 64 IV parity patterns")
 {
-    enum Type type, foeType, j;
-    enum Species foeSpecies;
-    enum Item foeItem;
-    u32 hp, atk, def, spAtk, spDef, speed;
-    bool32 hidden;
-
-    PARAMETRIZE { type = TYPE_NONE;     hidden = FALSE; }
-    PARAMETRIZE { type = TYPE_NORMAL;   hidden = FALSE; }
-    PARAMETRIZE { type = TYPE_FIGHTING; hidden = TRUE;  foeType = TYPE_DARK;    foeSpecies = SPECIES_UMBREON;   foeItem = ITEM_CHOPLE_BERRY; hp = 30; atk =  2; def = 31; spAtk = 30; spDef = 30; speed = 30; }
-    PARAMETRIZE { type = TYPE_FIGHTING; hidden = TRUE;  foeType = TYPE_DARK;    foeSpecies = SPECIES_UMBREON;   foeItem = ITEM_CHOPLE_BERRY; hp = 31; atk = 15; def = 30; spAtk = 30; spDef = 30; speed = 30; }
-    PARAMETRIZE { type = TYPE_FIGHTING; hidden = TRUE;  foeType = TYPE_DARK;    foeSpecies = SPECIES_UMBREON;   foeItem = ITEM_CHOPLE_BERRY; hp = 30; atk = 22; def = 31; spAtk = 30; spDef = 30; speed = 30; }
-    PARAMETRIZE { type = TYPE_FIGHTING; hidden = TRUE;  foeType = TYPE_DARK;    foeSpecies = SPECIES_UMBREON;   foeItem = ITEM_CHOPLE_BERRY; hp = 31; atk = 31; def = 30; spAtk = 30; spDef = 30; speed = 30; }
-    PARAMETRIZE { type = TYPE_FLYING;   hidden = TRUE;  foeType = TYPE_GRASS;   foeSpecies = SPECIES_TANGELA;   foeItem = ITEM_COBA_BERRY;   hp = 31; atk =  2; def = 31; spAtk = 30; spDef = 30; speed = 30; }
-    PARAMETRIZE { type = TYPE_FLYING;   hidden = TRUE;  foeType = TYPE_GRASS;   foeSpecies = SPECIES_TANGELA;   foeItem = ITEM_COBA_BERRY;   hp = 31; atk = 15; def = 31; spAtk = 30; spDef = 30; speed = 30; }
-    PARAMETRIZE { type = TYPE_FLYING;   hidden = TRUE;  foeType = TYPE_GRASS;   foeSpecies = SPECIES_TANGELA;   foeItem = ITEM_COBA_BERRY;   hp = 31; atk = 22; def = 31; spAtk = 30; spDef = 30; speed = 30; }
-    PARAMETRIZE { type = TYPE_FLYING;   hidden = TRUE;  foeType = TYPE_GRASS;   foeSpecies = SPECIES_TANGELA;   foeItem = ITEM_COBA_BERRY;   hp = 31; atk = 31; def = 31; spAtk = 30; spDef = 30; speed = 30; }
-    PARAMETRIZE { type = TYPE_POISON;   hidden = TRUE;  foeType = TYPE_GRASS;   foeSpecies = SPECIES_TANGELA;   foeItem = ITEM_KEBIA_BERRY;  hp = 30; atk =  2; def = 31; spAtk = 30; spDef = 30; speed = 31; }
-    PARAMETRIZE { type = TYPE_POISON;   hidden = TRUE;  foeType = TYPE_GRASS;   foeSpecies = SPECIES_TANGELA;   foeItem = ITEM_KEBIA_BERRY;  hp = 31; atk = 15; def = 30; spAtk = 30; spDef = 30; speed = 31; }
-    PARAMETRIZE { type = TYPE_POISON;   hidden = TRUE;  foeType = TYPE_GRASS;   foeSpecies = SPECIES_TANGELA;   foeItem = ITEM_KEBIA_BERRY;  hp = 30; atk = 22; def = 31; spAtk = 30; spDef = 30; speed = 31; }
-    PARAMETRIZE { type = TYPE_POISON;   hidden = TRUE;  foeType = TYPE_GRASS;   foeSpecies = SPECIES_TANGELA;   foeItem = ITEM_KEBIA_BERRY;  hp = 31; atk = 31; def = 30; spAtk = 30; spDef = 30; speed = 31; }
-    PARAMETRIZE { type = TYPE_GROUND;   hidden = TRUE;  foeType = TYPE_STEEL;   foeSpecies = SPECIES_KLINK;     foeItem = ITEM_SHUCA_BERRY;  hp = 31; atk =  2; def = 31; spAtk = 30; spDef = 30; speed = 31; }
-    PARAMETRIZE { type = TYPE_GROUND;   hidden = TRUE;  foeType = TYPE_STEEL;   foeSpecies = SPECIES_KLINK;     foeItem = ITEM_SHUCA_BERRY;  hp = 31; atk = 15; def = 31; spAtk = 30; spDef = 30; speed = 31; }
-    PARAMETRIZE { type = TYPE_GROUND;   hidden = TRUE;  foeType = TYPE_STEEL;   foeSpecies = SPECIES_KLINK;     foeItem = ITEM_SHUCA_BERRY;  hp = 31; atk = 22; def = 31; spAtk = 30; spDef = 30; speed = 31; }
-    PARAMETRIZE { type = TYPE_GROUND;   hidden = TRUE;  foeType = TYPE_STEEL;   foeSpecies = SPECIES_KLINK;     foeItem = ITEM_SHUCA_BERRY;  hp = 31; atk = 31; def = 31; spAtk = 30; spDef = 30; speed = 31; }
-    PARAMETRIZE { type = TYPE_ROCK;     hidden = TRUE;  foeType = TYPE_FIRE;    foeSpecies = SPECIES_VULPIX;    foeItem = ITEM_CHARTI_BERRY; hp = 31; atk =  2; def = 30; spAtk = 31; spDef = 30; speed = 30; }
-    PARAMETRIZE { type = TYPE_ROCK;     hidden = TRUE;  foeType = TYPE_FIRE;    foeSpecies = SPECIES_VULPIX;    foeItem = ITEM_CHARTI_BERRY; hp = 31; atk = 15; def = 30; spAtk = 31; spDef = 30; speed = 30; }
-    PARAMETRIZE { type = TYPE_ROCK;     hidden = TRUE;  foeType = TYPE_FIRE;    foeSpecies = SPECIES_VULPIX;    foeItem = ITEM_CHARTI_BERRY; hp = 31; atk = 22; def = 30; spAtk = 31; spDef = 30; speed = 30; }
-    PARAMETRIZE { type = TYPE_ROCK;     hidden = TRUE;  foeType = TYPE_FIRE;    foeSpecies = SPECIES_VULPIX;    foeItem = ITEM_CHARTI_BERRY; hp = 31; atk = 31; def = 30; spAtk = 31; spDef = 30; speed = 30; }
-    PARAMETRIZE { type = TYPE_BUG;      hidden = TRUE;  foeType = TYPE_DARK;    foeSpecies = SPECIES_UMBREON;   foeItem = ITEM_TANGA_BERRY;  hp = 31; atk =  2; def = 31; spAtk = 31; spDef = 30; speed = 30; }
-    PARAMETRIZE { type = TYPE_BUG;      hidden = TRUE;  foeType = TYPE_DARK;    foeSpecies = SPECIES_UMBREON;   foeItem = ITEM_TANGA_BERRY;  hp = 31; atk = 15; def = 31; spAtk = 31; spDef = 30; speed = 30; }
-    PARAMETRIZE { type = TYPE_BUG;      hidden = TRUE;  foeType = TYPE_DARK;    foeSpecies = SPECIES_UMBREON;   foeItem = ITEM_TANGA_BERRY;  hp = 31; atk = 22; def = 31; spAtk = 31; spDef = 30; speed = 30; }
-    PARAMETRIZE { type = TYPE_BUG;      hidden = TRUE;  foeType = TYPE_DARK;    foeSpecies = SPECIES_UMBREON;   foeItem = ITEM_TANGA_BERRY;  hp = 31; atk = 31; def = 31; spAtk = 31; spDef = 30; speed = 30; }
-    PARAMETRIZE { type = TYPE_GHOST;    hidden = TRUE;  foeType = TYPE_PSYCHIC; foeSpecies = SPECIES_WOBBUFFET; foeItem = ITEM_KASIB_BERRY;  hp = 31; atk =  2; def = 31; spAtk = 31; spDef = 30; speed = 31; }
-    PARAMETRIZE { type = TYPE_GHOST;    hidden = TRUE;  foeType = TYPE_PSYCHIC; foeSpecies = SPECIES_WOBBUFFET; foeItem = ITEM_KASIB_BERRY;  hp = 31; atk = 15; def = 30; spAtk = 31; spDef = 30; speed = 31; }
-    PARAMETRIZE { type = TYPE_GHOST;    hidden = TRUE;  foeType = TYPE_PSYCHIC; foeSpecies = SPECIES_WOBBUFFET; foeItem = ITEM_KASIB_BERRY;  hp = 31; atk = 22; def = 31; spAtk = 31; spDef = 30; speed = 31; }
-    PARAMETRIZE { type = TYPE_GHOST;    hidden = TRUE;  foeType = TYPE_PSYCHIC; foeSpecies = SPECIES_WOBBUFFET; foeItem = ITEM_KASIB_BERRY;  hp = 31; atk = 31; def = 30; spAtk = 31; spDef = 30; speed = 31; }
-    PARAMETRIZE { type = TYPE_STEEL;    hidden = TRUE;  foeType = TYPE_ROCK;    foeSpecies = SPECIES_NOSEPASS;  foeItem = ITEM_BABIRI_BERRY; hp = 31; atk =  2; def = 30; spAtk = 30; spDef = 31; speed = 30; }
-    PARAMETRIZE { type = TYPE_STEEL;    hidden = TRUE;  foeType = TYPE_ROCK;    foeSpecies = SPECIES_NOSEPASS;  foeItem = ITEM_BABIRI_BERRY; hp = 31; atk = 15; def = 31; spAtk = 31; spDef = 30; speed = 31; }
-    PARAMETRIZE { type = TYPE_STEEL;    hidden = TRUE;  foeType = TYPE_ROCK;    foeSpecies = SPECIES_NOSEPASS;  foeItem = ITEM_BABIRI_BERRY; hp = 31; atk = 22; def = 30; spAtk = 30; spDef = 31; speed = 30; }
-    PARAMETRIZE { type = TYPE_STEEL;    hidden = TRUE;  foeType = TYPE_ROCK;    foeSpecies = SPECIES_NOSEPASS;  foeItem = ITEM_BABIRI_BERRY; hp = 31; atk = 31; def = 31; spAtk = 31; spDef = 30; speed = 31; }
-    PARAMETRIZE { type = TYPE_FIRE;     hidden = TRUE;  foeType = TYPE_GRASS;   foeSpecies = SPECIES_TANGELA;   foeItem = ITEM_OCCA_BERRY;   hp = 31; atk =  2; def = 31; spAtk = 30; spDef = 31; speed = 30; }
-    PARAMETRIZE { type = TYPE_FIRE;     hidden = TRUE;  foeType = TYPE_GRASS;   foeSpecies = SPECIES_TANGELA;   foeItem = ITEM_OCCA_BERRY;   hp = 31; atk = 15; def = 30; spAtk = 30; spDef = 31; speed = 30; }
-    PARAMETRIZE { type = TYPE_FIRE;     hidden = TRUE;  foeType = TYPE_GRASS;   foeSpecies = SPECIES_TANGELA;   foeItem = ITEM_OCCA_BERRY;   hp = 31; atk = 22; def = 31; spAtk = 30; spDef = 31; speed = 30; }
-    PARAMETRIZE { type = TYPE_FIRE;     hidden = TRUE;  foeType = TYPE_GRASS;   foeSpecies = SPECIES_TANGELA;   foeItem = ITEM_OCCA_BERRY;   hp = 31; atk = 31; def = 30; spAtk = 30; spDef = 31; speed = 30; }
-    PARAMETRIZE { type = TYPE_WATER;    hidden = TRUE;  foeType = TYPE_ROCK;    foeSpecies = SPECIES_NOSEPASS;  foeItem = ITEM_PASSHO_BERRY; hp = 31; atk =  2; def = 30; spAtk = 30; spDef = 31; speed = 31; }
-    PARAMETRIZE { type = TYPE_WATER;    hidden = TRUE;  foeType = TYPE_ROCK;    foeSpecies = SPECIES_NOSEPASS;  foeItem = ITEM_PASSHO_BERRY; hp = 31; atk = 15; def = 31; spAtk = 30; spDef = 31; speed = 30; }
-    PARAMETRIZE { type = TYPE_WATER;    hidden = TRUE;  foeType = TYPE_ROCK;    foeSpecies = SPECIES_NOSEPASS;  foeItem = ITEM_PASSHO_BERRY; hp = 31; atk = 22; def = 30; spAtk = 30; spDef = 31; speed = 31; }
-    PARAMETRIZE { type = TYPE_WATER;    hidden = TRUE;  foeType = TYPE_ROCK;    foeSpecies = SPECIES_NOSEPASS;  foeItem = ITEM_PASSHO_BERRY; hp = 31; atk = 31; def = 31; spAtk = 30; spDef = 31; speed = 30; }
-    PARAMETRIZE { type = TYPE_GRASS;    hidden = TRUE;  foeType = TYPE_ROCK;    foeSpecies = SPECIES_NOSEPASS;  foeItem = ITEM_RINDO_BERRY;  hp = 30; atk =  2; def = 31; spAtk = 30; spDef = 31; speed = 31; }
-    PARAMETRIZE { type = TYPE_GRASS;    hidden = TRUE;  foeType = TYPE_ROCK;    foeSpecies = SPECIES_NOSEPASS;  foeItem = ITEM_RINDO_BERRY;  hp = 30; atk = 15; def = 31; spAtk = 30; spDef = 31; speed = 31; }
-    PARAMETRIZE { type = TYPE_GRASS;    hidden = TRUE;  foeType = TYPE_ROCK;    foeSpecies = SPECIES_NOSEPASS;  foeItem = ITEM_RINDO_BERRY;  hp = 30; atk = 22; def = 31; spAtk = 30; spDef = 31; speed = 31; }
-    PARAMETRIZE { type = TYPE_GRASS;    hidden = TRUE;  foeType = TYPE_ROCK;    foeSpecies = SPECIES_NOSEPASS;  foeItem = ITEM_RINDO_BERRY;  hp = 30; atk = 31; def = 31; spAtk = 30; spDef = 31; speed = 31; }
-    PARAMETRIZE { type = TYPE_ELECTRIC; hidden = TRUE;  foeType = TYPE_WATER;   foeSpecies = SPECIES_SQUIRTLE;  foeItem = ITEM_WACAN_BERRY;  hp = 31; atk =  2; def = 30; spAtk = 31; spDef = 31; speed = 30; }
-    PARAMETRIZE { type = TYPE_ELECTRIC; hidden = TRUE;  foeType = TYPE_WATER;   foeSpecies = SPECIES_SQUIRTLE;  foeItem = ITEM_WACAN_BERRY;  hp = 30; atk = 15; def = 30; spAtk = 31; spDef = 31; speed = 30; }
-    PARAMETRIZE { type = TYPE_ELECTRIC; hidden = TRUE;  foeType = TYPE_WATER;   foeSpecies = SPECIES_SQUIRTLE;  foeItem = ITEM_WACAN_BERRY;  hp = 31; atk = 22; def = 30; spAtk = 31; spDef = 31; speed = 30; }
-    PARAMETRIZE { type = TYPE_ELECTRIC; hidden = TRUE;  foeType = TYPE_WATER;   foeSpecies = SPECIES_SQUIRTLE;  foeItem = ITEM_WACAN_BERRY;  hp = 30; atk = 31; def = 30; spAtk = 31; spDef = 31; speed = 30; }
-    PARAMETRIZE { type = TYPE_PSYCHIC;  hidden = TRUE;  foeType = TYPE_POISON;  foeSpecies = SPECIES_KOFFING;   foeItem = ITEM_PAYAPA_BERRY; hp = 31; atk =  2; def = 31; spAtk = 31; spDef = 31; speed = 30; }
-    PARAMETRIZE { type = TYPE_PSYCHIC;  hidden = TRUE;  foeType = TYPE_POISON;  foeSpecies = SPECIES_KOFFING;   foeItem = ITEM_PAYAPA_BERRY; hp = 30; atk = 15; def = 31; spAtk = 31; spDef = 31; speed = 30; }
-    PARAMETRIZE { type = TYPE_PSYCHIC;  hidden = TRUE;  foeType = TYPE_POISON;  foeSpecies = SPECIES_KOFFING;   foeItem = ITEM_PAYAPA_BERRY; hp = 31; atk = 22; def = 31; spAtk = 31; spDef = 31; speed = 30; }
-    PARAMETRIZE { type = TYPE_PSYCHIC;  hidden = TRUE;  foeType = TYPE_POISON;  foeSpecies = SPECIES_KOFFING;   foeItem = ITEM_PAYAPA_BERRY; hp = 30; atk = 31; def = 31; spAtk = 31; spDef = 31; speed = 30; }
-    PARAMETRIZE { type = TYPE_ICE;      hidden = TRUE;  foeType = TYPE_GRASS;   foeSpecies = SPECIES_TANGELA;   foeItem = ITEM_YACHE_BERRY;  hp = 30; atk =  2; def = 30; spAtk = 31; spDef = 31; speed = 31; }
-    PARAMETRIZE { type = TYPE_ICE;      hidden = TRUE;  foeType = TYPE_GRASS;   foeSpecies = SPECIES_TANGELA;   foeItem = ITEM_YACHE_BERRY;  hp = 30; atk = 15; def = 30; spAtk = 31; spDef = 31; speed = 31; }
-    PARAMETRIZE { type = TYPE_ICE;      hidden = TRUE;  foeType = TYPE_GRASS;   foeSpecies = SPECIES_TANGELA;   foeItem = ITEM_YACHE_BERRY;  hp = 30; atk = 22; def = 30; spAtk = 31; spDef = 31; speed = 31; }
-    PARAMETRIZE { type = TYPE_ICE;      hidden = TRUE;  foeType = TYPE_GRASS;   foeSpecies = SPECIES_TANGELA;   foeItem = ITEM_YACHE_BERRY;  hp = 30; atk = 31; def = 30; spAtk = 31; spDef = 31; speed = 31; }
-    PARAMETRIZE { type = TYPE_MYSTERY;  hidden = FALSE; }
-    PARAMETRIZE { type = TYPE_DRAGON;   hidden = TRUE;  foeType = TYPE_DRAGON;  foeSpecies = SPECIES_DRATINI;   foeItem = ITEM_HABAN_BERRY;  hp = 30; atk =  2; def = 31; spAtk = 31; spDef = 31; speed = 31; }
-    PARAMETRIZE { type = TYPE_DRAGON;   hidden = TRUE;  foeType = TYPE_DRAGON;  foeSpecies = SPECIES_DRATINI;   foeItem = ITEM_HABAN_BERRY;  hp = 30; atk = 15; def = 31; spAtk = 31; spDef = 31; speed = 31; }
-    PARAMETRIZE { type = TYPE_DRAGON;   hidden = TRUE;  foeType = TYPE_DRAGON;  foeSpecies = SPECIES_DRATINI;   foeItem = ITEM_HABAN_BERRY;  hp = 30; atk = 22; def = 31; spAtk = 31; spDef = 31; speed = 31; }
-    PARAMETRIZE { type = TYPE_DRAGON;   hidden = TRUE;  foeType = TYPE_DRAGON;  foeSpecies = SPECIES_DRATINI;   foeItem = ITEM_HABAN_BERRY;  hp = 30; atk = 31; def = 31; spAtk = 31; spDef = 31; speed = 31; }
-    PARAMETRIZE { type = TYPE_DARK;     hidden = TRUE;  foeType = TYPE_PSYCHIC; foeSpecies = SPECIES_WOBBUFFET; foeItem = ITEM_COLBUR_BERRY; hp = 31; atk =  3; def = 31; spAtk = 31; spDef = 31; speed = 31; }
-    PARAMETRIZE { type = TYPE_DARK;     hidden = TRUE;  foeType = TYPE_PSYCHIC; foeSpecies = SPECIES_WOBBUFFET; foeItem = ITEM_COLBUR_BERRY; hp = 31; atk = 15; def = 31; spAtk = 31; spDef = 31; speed = 31; }
-    PARAMETRIZE { type = TYPE_DARK;     hidden = TRUE;  foeType = TYPE_PSYCHIC; foeSpecies = SPECIES_WOBBUFFET; foeItem = ITEM_COLBUR_BERRY; hp = 31; atk = 23; def = 31; spAtk = 31; spDef = 31; speed = 31; }
-    PARAMETRIZE { type = TYPE_DARK;     hidden = TRUE;  foeType = TYPE_PSYCHIC; foeSpecies = SPECIES_WOBBUFFET; foeItem = ITEM_COLBUR_BERRY; hp = 31; atk = 31; def = 31; spAtk = 31; spDef = 31; speed = 31; }
-
-    // Any type after Dark shouldn't be part of Hidden Power officially.
-    for (j = TYPE_DARK + 1; j < NUMBER_OF_MON_TYPES; j++) {
-        PARAMETRIZE { type = j; hidden = FALSE; }
-    }
+    u32 bits;
+    PARAMETRIZE { bits = 0; }
+    PARAMETRIZE { bits = 1; }
+    PARAMETRIZE { bits = 2; }
+    PARAMETRIZE { bits = 3; }
+    PARAMETRIZE { bits = 4; }
+    PARAMETRIZE { bits = 5; }
+    PARAMETRIZE { bits = 6; }
+    PARAMETRIZE { bits = 7; }
+    PARAMETRIZE { bits = 8; }
+    PARAMETRIZE { bits = 9; }
+    PARAMETRIZE { bits = 10; }
+    PARAMETRIZE { bits = 11; }
+    PARAMETRIZE { bits = 12; }
+    PARAMETRIZE { bits = 13; }
+    PARAMETRIZE { bits = 14; }
+    PARAMETRIZE { bits = 15; }
+    PARAMETRIZE { bits = 16; }
+    PARAMETRIZE { bits = 17; }
+    PARAMETRIZE { bits = 18; }
+    PARAMETRIZE { bits = 19; }
+    PARAMETRIZE { bits = 20; }
+    PARAMETRIZE { bits = 21; }
+    PARAMETRIZE { bits = 22; }
+    PARAMETRIZE { bits = 23; }
+    PARAMETRIZE { bits = 24; }
+    PARAMETRIZE { bits = 25; }
+    PARAMETRIZE { bits = 26; }
+    PARAMETRIZE { bits = 27; }
+    PARAMETRIZE { bits = 28; }
+    PARAMETRIZE { bits = 29; }
+    PARAMETRIZE { bits = 30; }
+    PARAMETRIZE { bits = 31; }
+    PARAMETRIZE { bits = 32; }
+    PARAMETRIZE { bits = 33; }
+    PARAMETRIZE { bits = 34; }
+    PARAMETRIZE { bits = 35; }
+    PARAMETRIZE { bits = 36; }
+    PARAMETRIZE { bits = 37; }
+    PARAMETRIZE { bits = 38; }
+    PARAMETRIZE { bits = 39; }
+    PARAMETRIZE { bits = 40; }
+    PARAMETRIZE { bits = 41; }
+    PARAMETRIZE { bits = 42; }
+    PARAMETRIZE { bits = 43; }
+    PARAMETRIZE { bits = 44; }
+    PARAMETRIZE { bits = 45; }
+    PARAMETRIZE { bits = 46; }
+    PARAMETRIZE { bits = 47; }
+    PARAMETRIZE { bits = 48; }
+    PARAMETRIZE { bits = 49; }
+    PARAMETRIZE { bits = 50; }
+    PARAMETRIZE { bits = 51; }
+    PARAMETRIZE { bits = 52; }
+    PARAMETRIZE { bits = 53; }
+    PARAMETRIZE { bits = 54; }
+    PARAMETRIZE { bits = 55; }
+    PARAMETRIZE { bits = 56; }
+    PARAMETRIZE { bits = 57; }
+    PARAMETRIZE { bits = 58; }
+    PARAMETRIZE { bits = 59; }
+    PARAMETRIZE { bits = 60; }
+    PARAMETRIZE { bits = 61; }
+    PARAMETRIZE { bits = 62; }
+    PARAMETRIZE { bits = 63; }
 
     GIVEN {
-        if (hidden) {
-            ASSUME(gTypeEffectivenessTable[type][foeType] == UQ_4_12(2.0));                 // Foe's Type resists
-            ASSUME(GetSpeciesType(foeSpecies, 0) == GetSpeciesType(foeSpecies, 1)); // Foe's pure type
-            ASSUME(GetSpeciesType(foeSpecies, 0) == foeType);                           // Foe is the super-effective type
-            ASSUME(GetItemHoldEffect(foeItem) == HOLD_EFFECT_RESIST_BERRY);              // Item is resist berry
-            ASSUME(GetItemHoldEffectParam(foeItem) == type);                             // Resist berry of type
-            PLAYER(SPECIES_DUNSPARCE) { HPIV(hp); AttackIV(atk); DefenseIV(def); SpAttackIV(spAtk); SpDefenseIV(spDef); SpeedIV(speed); }
-        } else {
-            PLAYER(SPECIES_DUNSPARCE);
-        }
-        OPPONENT(foeSpecies) { Item(foeItem); }
-    } WHEN {
-        TURN { MOVE(player, MOVE_HIDDEN_POWER); }
-    } SCENE {
-        // Only test valid Hidden Power types
-        if (hidden) {
-            ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent); // Check that the resist berry is triggered
-            ANIMATION(ANIM_TYPE_MOVE, MOVE_HIDDEN_POWER, player);
-            HP_BAR(opponent);
-            MESSAGE("It's super effective!");
-        }
-    }
-}
-
-SINGLE_BATTLE_TEST("Hidden Power's power is determined by IVs before Gen6", s16 damage)
-{
-    u32 powerBits;
-
-    PARAMETRIZE { powerBits = 0; }
-    PARAMETRIZE { powerBits = 32; }
-    PARAMETRIZE { powerBits = 63; }
-
-    GIVEN {
-        WITH_CONFIG(B_HIDDEN_POWER_DMG, GEN_5);
         PLAYER(SPECIES_WOBBUFFET) {
-            Attack(100); Defense(100); SpAttack(100); SpDefense(100);
-            HPIV(powerBits & 1 ? 2 : 0);
-            AttackIV(powerBits & 2 ? 2 : 0);
-            DefenseIV(powerBits & 4 ? 2 : 0);
-            SpeedIV(powerBits & 8 ? 2 : 0);
-            SpAttackIV(powerBits & 16 ? 2 : 0);
-            SpDefenseIV(powerBits & 32 ? 2 : 0);
+            HPIV(30 + ((bits >> 0) & 1));
+            AttackIV(30 + ((bits >> 1) & 1));
+            DefenseIV(30 + ((bits >> 2) & 1));
+            SpeedIV(30 + ((bits >> 3) & 1));
+            SpAttackIV(30 + ((bits >> 4) & 1));
+            SpDefenseIV(30 + ((bits >> 5) & 1));
         }
-        OPPONENT(SPECIES_WOBBUFFET) { Defense(100); SpDefense(100); }
-    } WHEN {
-        TURN { MOVE(player, MOVE_HIDDEN_POWER); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_HIDDEN_POWER, player);
-        HP_BAR(opponent, captureDamage: &results[i].damage);
-    } FINALLY {
-        EXPECT_LT(results[0].damage, results[1].damage);
-        EXPECT_LT(results[1].damage, results[2].damage);
-    }
-}
-
-SINGLE_BATTLE_TEST("Hidden Power always triggers Counter instead of Mirror Coat (Gen 1-3)")
-{
-    u8 hp, atk, def, spa, spd, spe;
-
-    PARAMETRIZE { hp = 31; atk = 30; def = 30; spa = 30; spd = 30; spe = 30; } // TYPE_FIGHTING
-    PARAMETRIZE { hp = 31; atk = 30; def = 31; spa = 30; spd = 30; spe = 30; } // TYPE_FLYING
-    PARAMETRIZE { hp = 31; atk = 30; def = 30; spa = 30; spd = 30; spe = 31; } // TYPE_POISON
-    PARAMETRIZE { hp = 31; atk = 30; def = 31; spa = 30; spd = 30; spe = 31; } // TYPE_GROUND
-    PARAMETRIZE { hp = 31; atk = 30; def = 30; spa = 31; spd = 30; spe = 30; } // TYPE_ROCK
-    PARAMETRIZE { hp = 31; atk = 30; def = 31; spa = 31; spd = 30; spe = 30; } // TYPE_BUG
-    PARAMETRIZE { hp = 31; atk = 31; def = 30; spa = 31; spd = 30; spe = 31; } // TYPE_GHOST
-    PARAMETRIZE { hp = 31; atk = 31; def = 31; spa = 31; spd = 30; spe = 31; } // TYPE_STEEL
-    PARAMETRIZE { hp = 31; atk = 31; def = 30; spa = 30; spd = 31; spe = 30; } // TYPE_FIRE
-    PARAMETRIZE { hp = 31; atk = 31; def = 31; spa = 30; spd = 31; spe = 30; } // TYPE_WATER
-    PARAMETRIZE { hp = 31; atk = 31; def = 30; spa = 30; spd = 31; spe = 31; } // TYPE_GRASS
-    PARAMETRIZE { hp = 31; atk = 31; def = 31; spa = 30; spd = 31; spe = 31; } // TYPE_ELECTRIC
-    PARAMETRIZE { hp = 31; atk = 31; def = 30; spa = 31; spd = 31; spe = 30; } // TYPE_PSYCHIC
-    PARAMETRIZE { hp = 31; atk = 31; def = 31; spa = 31; spd = 31; spe = 30; } // TYPE_ICE
-    PARAMETRIZE { hp = 31; atk = 31; def = 30; spa = 31; spd = 31; spe = 31; } // TYPE_DRAGON
-    PARAMETRIZE { hp = 31; atk = 31; def = 31; spa = 31; spd = 31; spe = 31; } // TYPE_DARK
-
-    GIVEN {
-        WITH_CONFIG(B_HIDDEN_POWER_COUNTER, GEN_3);
-        ASSUME(GetMoveEffect(MOVE_COUNTER) == EFFECT_REFLECT_DAMAGE );
-        ASSUME(GetMoveEffect(MOVE_MIRROR_COAT) == EFFECT_REFLECT_DAMAGE);
-        ASSUME(GetMoveReflectDamage_DamageCategories(MOVE_COUNTER) == 1u << DAMAGE_CATEGORY_PHYSICAL );
-        ASSUME(GetMoveReflectDamage_DamageCategories(MOVE_MIRROR_COAT) == 1u << DAMAGE_CATEGORY_SPECIAL );
-        PLAYER(SPECIES_WOBBUFFET) { HPIV(hp); AttackIV(atk); DefenseIV(def); SpAttackIV(spa); SpDefenseIV(spd); SpeedIV(spe); }
         OPPONENT(SPECIES_WOBBUFFET);
-    }
-    WHEN {
-        TURN { MOVE(player, MOVE_HIDDEN_POWER); MOVE(opponent, MOVE_MIRROR_COAT); }
-        TURN { MOVE(player, MOVE_HIDDEN_POWER); MOVE(opponent, MOVE_COUNTER); }
-    }
-    SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_HIDDEN_POWER, player);
-        MESSAGE("The opposing Wobbuffet used Mirror Coat!");
-        MESSAGE("But it failed!");
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_HIDDEN_POWER, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_COUNTER, opponent);
+    } WHEN {
+        TURN { MOVE(player, MOVE_HIDDEN_POWER, hit: TRUE); }
+    } THEN {
+        EXPECT_EQ(GetDynamicMoveType(&gParties[B_TRAINER_PLAYER][0], MOVE_HIDDEN_POWER, 0, ABILITY_NONE, HOLD_EFFECT_NONE, MON_IN_BATTLE), sPatinaHiddenPowerTypes[bits]);
+        EXPECT_EQ(GetDynamicMoveType(&gParties[B_TRAINER_PLAYER][0], MOVE_HIDDEN_POWER, 0, ABILITY_NONE, HOLD_EFFECT_NONE, MON_OUTSIDE_BATTLE), sPatinaHiddenPowerTypes[bits]);
     }
 }

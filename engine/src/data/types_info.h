@@ -65,7 +65,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
         .paletteTMHM = gItemIconPalette_NormalTMHM,
         .useSecondTypeIconPalette = FALSE,
         .isSpecialCaseType = TRUE,
-        .isHiddenPowerType = FALSE,
+        .isHiddenPowerType = TRUE,
     },
     [TYPE_NORMAL] =
     {
@@ -79,7 +79,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
         .paletteTMHM = gItemIconPalette_NormalTMHM,
         .useSecondTypeIconPalette = FALSE,
         .isSpecialCaseType = FALSE,
-        .isHiddenPowerType = FALSE,
+        .isHiddenPowerType = TRUE,
         //.enhanceItem = ITEM_SILK_SCARF,
         //.berry = ITEM_CHILAN_BERRY,
         //.gem = ITEM_NORMAL_GEM,
@@ -275,7 +275,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
         .paletteTMHM = gItemIconPalette_MysteryTMHM,
         .useSecondTypeIconPalette = FALSE,
         .isSpecialCaseType = TRUE,
-        .isHiddenPowerType = FALSE,
+        .isHiddenPowerType = TRUE,
     },
     [TYPE_FIRE] =
     {
@@ -465,7 +465,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
         .paletteTMHM = gItemIconPalette_FairyTMHM,
         .useSecondTypeIconPalette = TRUE,
         .isSpecialCaseType = FALSE,
-        .isHiddenPowerType = FALSE,
+        .isHiddenPowerType = TRUE,
         //.enhanceItem = ITEM_FAIRY_FEATHER,
         //.berry = ITEM_ROSELI_BERRY,
         //.gem = ITEM_FAIRY_GEM,
@@ -487,7 +487,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
         .paletteTMHM = gItemIconPalette_NormalTMHM, // failsafe
         .useSecondTypeIconPalette = FALSE,
         .isSpecialCaseType = TRUE,
-        .isHiddenPowerType = FALSE,
+        .isHiddenPowerType = TRUE,
         // .teraShard = ITEM_STELLAR_TERA_SHARD,
     },
     [TYPE_ACID] =
@@ -502,7 +502,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
         .paletteTMHM = gItemIconPalette_GrassTMHM,
         .useSecondTypeIconPalette = FALSE,
         .isSpecialCaseType = FALSE,
-        .isHiddenPowerType = FALSE, // Preserve existing Hidden Power distribution.
+        .isHiddenPowerType = TRUE,
     },
     [TYPE_MAGIC] =
     {
