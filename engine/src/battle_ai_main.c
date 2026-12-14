@@ -3152,7 +3152,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         if (move == MOVE_FOCUSING_LENS)
         {
             if (!AI_CanAnyStatChange(battlerAtk, battlerAtk, move)
-             && !((AI_GetWeather() & B_WEATHER_METEOR_SHOWER) && gBattleMons[battlerAtk].status1))
+             && !((AI_GetFocusingLensWeather(battlerAtk) & B_WEATHER_METEOR_SHOWER) && gBattleMons[battlerAtk].status1))
                 ADJUST_SCORE(-10);
             break;
         }
@@ -5608,8 +5608,8 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         if (move == MOVE_FOCUSING_LENS)
         {
             ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
-            if ((AI_GetWeather() & B_WEATHER_METEOR_SHOWER) && gBattleMons[battlerAtk].status1 && ShouldCureStatus(battlerAtk, battlerAtk, aiData))
-                ADJUST_SCORE(DECENT_EFFECT);
+            if ((AI_GetFocusingLensWeather(battlerAtk) & B_WEATHER_METEOR_SHOWER) && gBattleMons[battlerAtk].status1)
+                ADJUST_SCORE(ShouldCureStatus(battlerAtk, battlerAtk, aiData) ? DECENT_EFFECT : -DECENT_EFFECT);
             break;
         }
         if (gBattleMons[battlerAtk].status1 & STATUS1_ANY
