@@ -575,7 +575,7 @@ DOUBLE_BATTLE_TEST("Pledge move combo doesn't fail if any mon wakes up")
     }
 }
 
-DOUBLE_BATTLE_TEST("Pledge move combo doesn't fail if any mon thaws out")
+DOUBLE_BATTLE_TEST("Patina Pledge combo works when Frozen allies can act")
 {
     u32 statusLeft, statusRight;
     PARAMETRIZE { statusLeft = STATUS1_FREEZE; statusRight = 0; }
@@ -587,7 +587,7 @@ DOUBLE_BATTLE_TEST("Pledge move combo doesn't fail if any mon thaws out")
         OPPONENT(SPECIES_WOBBUFFET) { Speed(8); }
         OPPONENT(SPECIES_WYNAUT) { Speed(2); }
     } WHEN {
-        TURN { MOVE(playerLeft, MOVE_FIRE_PLEDGE, target: opponentRight, WITH_RNG(RNG_FROZEN, 1)); MOVE(playerRight, MOVE_GRASS_PLEDGE, target: opponentRight, WITH_RNG(RNG_FROZEN, 1)); }
+        TURN { MOVE(playerLeft, MOVE_FIRE_PLEDGE, target: opponentRight, WITH_RNG(RNG_FROZEN, FALSE)); MOVE(playerRight, MOVE_GRASS_PLEDGE, target: opponentRight, WITH_RNG(RNG_FROZEN, FALSE)); }
     } SCENE {
         NONE_OF {
             MESSAGE("Wobbuffet is frozen solid!");
