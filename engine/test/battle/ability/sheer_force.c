@@ -434,6 +434,8 @@ static inline bool32 IsMoveSheerForceBoosted(enum Move move)
         case MOVE_BUG_BUZZ:
         case MOVE_BULLDOZE:
         case MOVE_BURNING_JEALOUSY:
+        case MOVE_CAUSTIC_SPIT:
+        case MOVE_CORROSIVE_SPIT:
         case MOVE_CHARGE_BEAM:
         case MOVE_CHILLING_WATER:
         case MOVE_CONFUSION:
@@ -1459,5 +1461,43 @@ SINGLE_BATTLE_TEST("Sheer Force doesn't activate Shell Bell")
         NONE_OF {
             HP_BAR(player);
         }
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Sheer Force ignores Hex's spell-only secondary effect", s16 damage)
+{
+    enum Ability ability;
+    PARAMETRIZE { ability = ABILITY_SHEER_FORCE; }
+    PARAMETRIZE { ability = ABILITY_ANGER_POINT; }
+    GIVEN {
+        PLAYER(SPECIES_TAUROS) { Ability(ability); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_HEX, hit: TRUE, criticalHit: FALSE, secondaryEffect: TRUE); }
+    } SCENE {
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } THEN {
+        EXPECT_EQ(opponent->status1, 0);
+    } FINALLY {
+        EXPECT_EQ(results[0].damage, results[1].damage);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Sheer Force boosts Caustic Spit and suppresses burn", s16 damage)
+{
+    enum Ability ability;
+    PARAMETRIZE { ability = ABILITY_SHEER_FORCE; }
+    PARAMETRIZE { ability = ABILITY_ANGER_POINT; }
+    GIVEN {
+        PLAYER(SPECIES_TAUROS) { Ability(ability); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CAUSTIC_SPIT, hit: TRUE, criticalHit: FALSE, secondaryEffect: TRUE); }
+    } SCENE {
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } THEN {
+        EXPECT_EQ(opponent->status1 & STATUS1_BURN, ability == ABILITY_SHEER_FORCE ? 0 : STATUS1_BURN);
+    } FINALLY {
+        EXPECT_GT(results[0].damage, results[1].damage);
     }
 }

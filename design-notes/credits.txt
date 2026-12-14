@@ -1308,3 +1308,12 @@ Battle sprites: PansyGum (PansyGumPKMN); original designs anonymous, sourced fro
 Source: Fakemon Festival Pack, https://eeveeexpo.com/resources/654/ ; assets/pokemon_library/Fakemon Festival Pack/PansyGum/Credits.txt
 Modifications: crop, nearest-neighbor fit, shared indexed GBA palettes, new shiny recolors, static front frame duplication, overworld frame rearrangement, party icons derived from overworld sprites. No blanket redistribution license asserted.
 PANSYGUM EEVEELUTIONS END
+
+CAP Pokédex entries (Patina GBA-length adaptations)
+Source: Smogon EnCAPlopedia, official CAP Pokédex entries, https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/
+KERFLUFFLE: Deck Knight; https://www.smogon.com/forums/goto/post?id=7035218 (adapted for display).
+MOLLUX: GRs Cousin; https://www.smogon.com/forums/goto/post?id=4279747 (adapted for display).
+NECTURNA: Temperantia; https://www.smogon.com/forums/goto/post?id=4089816 (adapted for display).
+PYROAK: X_Presumptuous; https://www.smogon.com/forums/goto/post?id=1191421 (adapted for display).
+REVENANKH: KoA (adapted for display).
+FIDGIT: Plus; https://www.smogon.com/forums/goto/post?id=1394257 (adapted for display).

@@ -988,8 +988,9 @@ struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId
         ctx.holdEffects[battler] = aiData->holdEffects[battler];
     }
 
-    SetDynamicMoveCategory(battlerAtk, battlerDef, move);
+    // Type setup clears the dynamic category; resolve category after type.
     SetTypeBeforeUsingMove(move, battlerAtk, ctx.abilities[battlerAtk], ctx.holdEffects[battlerAtk]);
+    SetDynamicMoveCategory(battlerAtk, battlerDef, move);
 
     ctx.moveType = GetBattleMoveType(move);
     ctx.isCrit = ShouldCalcCritDamage(&ctx);
@@ -2747,6 +2748,26 @@ bool32 ShouldTriggerSpicySprayForBurn(enum BattlerId battlerAtk, enum Move move,
     return ShouldSelfInflictBurnForBenefit(battlerAtk, aiData->abilities[battlerAtk]);
 }
 
+// Resolve stat-dependent categories without mutating the current move's battle state.
+static enum DamageCategory AI_GetStatDependentCategory(enum BattlerId battler, enum Move move)
+{
+    switch (GetMoveEffect(move))
+    {
+    case EFFECT_HIDDEN_POWER:
+    case EFFECT_PHOTON_GEYSER:
+        return GetCategoryBasedOnStats(battler);
+    default:
+        return GetMoveCategory(move);
+    }
+}
+
+static enum Type AI_GetResolvedMoveType(enum BattlerId battler, enum Move move)
+{
+    enum Type type = GetDynamicMoveType(GetBattlerMon(battler), move, battler,
+        gAiLogicData->abilities[battler], gAiLogicData->holdEffects[battler], MON_IN_BATTLE);
+    return type == TYPE_NONE ? GetMoveType(move) : type;
+}
+
 bool32 HasPhysicalBestMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum DamageCalcContext calcContext)
 {
     enum Move atkBestMoves[MAX_MON_MOVES] = {MOVE_NONE};
@@ -2760,7 +2781,7 @@ bool32 HasPhysicalBestMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         }
         else
         {
-            if (GetBattleMoveCategory(atkBestMoves[moveIndex]) == DAMAGE_CATEGORY_SPECIAL)
+            if (AI_GetStatDependentCategory(battlerAtk, atkBestMoves[moveIndex]) == DAMAGE_CATEGORY_SPECIAL)
             {
                 bestMoveIsPhysical = FALSE;
                 break;
@@ -2792,7 +2813,7 @@ bool32 HasOnlyMovesWithCategory(enum BattlerId battlerId, enum DamageCategory ca
     {
         if (onlyOffensive && IsBattleMoveStatus(moves[moveIndex]))
             continue;
-        if (IsMoveValid(moves[moveIndex]) && GetBattleMoveCategory(moves[moveIndex]) != category)
+        if (IsMoveValid(moves[moveIndex]) && AI_GetStatDependentCategory(battlerId, moves[moveIndex]) != category)
             return FALSE;
     }
 
@@ -2805,7 +2826,7 @@ bool32 HasMoveWithCategory(enum BattlerId battler, enum DamageCategory category)
 
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
-        if (IsMoveValid(moves[moveIndex]) && GetBattleMoveCategory(moves[moveIndex]) == category)
+        if (IsMoveValid(moves[moveIndex]) && AI_GetStatDependentCategory(battler, moves[moveIndex]) == category)
             return TRUE;
     }
     return FALSE;
@@ -2817,7 +2838,7 @@ bool32 HasMoveWithType(enum BattlerId battler, enum Type type)
 
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
-        if (IsMoveValid(moves[moveIndex]) && GetMoveType(moves[moveIndex]) == type)
+        if (IsMoveValid(moves[moveIndex]) && AI_GetResolvedMoveType(battler, moves[moveIndex]) == type)
             return TRUE;
     }
 
@@ -3355,9 +3376,7 @@ bool32 HasDamagingMoveOfType(enum BattlerId battler, enum Type type)
         {
             enum Type moveType = GetDynamicMoveType(GetBattlerMon(battler), moves[moveIndex], battler, ability, holdEffect, MON_IN_BATTLE);
 
-            if (moveType != TYPE_NONE && type == moveType)
-                return TRUE;
-            if (GetMoveType(moves[moveIndex]) == type)
+            if ((moveType != TYPE_NONE ? moveType : GetMoveType(moves[moveIndex])) == type)
                 return TRUE;
             if (GetMoveEffect(moves[moveIndex]) == EFFECT_NATURE_POWER && GetMoveType(GetNaturePowerMove()) == type)
                 return TRUE;

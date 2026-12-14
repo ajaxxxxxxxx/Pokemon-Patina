@@ -9,7 +9,7 @@ ASSUMPTIONS
     ASSUME(gSpeciesInfo[SPECIES_DITTO].catchRate == 35);
 }
 
-WILD_BATTLE_TEST("Capture: Incapacitated catch bonus apply correcly with all gen configs")
+WILD_BATTLE_TEST("Capture: Sleep and Patina Frozen use their respective catch bonuses")
 {
     u32 expectedOdds;
     u32 recordedOdds;
@@ -17,9 +17,9 @@ WILD_BATTLE_TEST("Capture: Incapacitated catch bonus apply correcly with all gen
     u32 gen;
 
     PARAMETRIZE(expectedOdds = 100, status = STATUS1_SLEEP, gen = GEN_4);
-    PARAMETRIZE(expectedOdds = 100, status = STATUS1_FREEZE, gen = GEN_4);
+    PARAMETRIZE(expectedOdds = 75, status = STATUS1_FREEZE, gen = GEN_4);
     PARAMETRIZE(expectedOdds = 125, status = STATUS1_SLEEP, gen = GEN_5);
-    PARAMETRIZE(expectedOdds = 125, status = STATUS1_FREEZE, gen = GEN_5);
+    PARAMETRIZE(expectedOdds = 75, status = STATUS1_FREEZE, gen = GEN_5);
 
     GIVEN {
         WITH_CONFIG(B_INCAPACITATED_CATCH_BONUS, gen);

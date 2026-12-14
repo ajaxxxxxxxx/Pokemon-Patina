@@ -1215,7 +1215,10 @@
         .categoryName = _("Right Stuff"),
         .height = 21,
         .weight = 242,
-        .description = gFallbackPokedexText,
+        // Adapted from Smogon CAP Pokédex entry by Deck Knight.
+        .description = COMPOUND_STRING(
+            "Its dense muscle-fiber stuffing lets it\n"
+            "become soft or rigid as needed."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1432,7 +1435,10 @@
         .categoryName = _("Mantle"),
         .height = 12,
         .weight = 410,
-        .description = gFallbackPokedexText,
+        // Adapted from Smogon CAP Pokédex entry by GRs Cousin.
+        .description = COMPOUND_STRING(
+            "Its glow changes with its mood. Red\n"
+            "light warns predators to keep away."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1577,7 +1583,10 @@
         .categoryName = _("Essence"),
         .height = 16,
         .weight = 496,
-        .description = gFallbackPokedexText,
+        // Adapted from Smogon CAP Pokédex entry by Temperantia.
+        .description = COMPOUND_STRING(
+            "It can converse with spirits. It sheds\n"
+            "tears at sites of ancient tragedies."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1942,7 +1951,10 @@
         .categoryName = _("Wildfire"),
         .height = 21,
         .weight = 1680,
-        .description = gFallbackPokedexText,
+        // Adapted from Smogon CAP Pokédex entry by X_Presumptuous.
+        .description = COMPOUND_STRING(
+            "Smoke from its flames calms others,\n"
+            "but can also cause strange behavior."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2012,7 +2024,10 @@
         .categoryName = _("Mummy"),
         .height = 18,
         .weight = 440,
-        .description = gFallbackPokedexText,
+        // Adapted from Smogon CAP Pokédex entry by KoA.
+        .description = COMPOUND_STRING(
+            "They must train constantly to retain\n"
+            "their bodies, or become mere bandages."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -3189,7 +3204,10 @@
         .categoryName = _("Many Hands"),
         .height = 9,
         .weight = 530,
-        .description = gFallbackPokedexText,
+        // Adapted from Smogon CAP Pokédex entry by Plus.
+        .description = COMPOUND_STRING(
+            "Its brain can coordinate eight tasks\n"
+            "at once, one for each of its hands."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
