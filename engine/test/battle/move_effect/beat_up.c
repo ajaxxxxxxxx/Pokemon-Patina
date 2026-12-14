@@ -203,19 +203,19 @@ SINGLE_BATTLE_TEST("Beat Up lists each party member's name")
 SINGLE_BATTLE_TEST("Beat Up's damage is typeless (up to Gen4)", s16 damage)
 {
     enum Species defender = SPECIES_WOBBUFFET;
-    enum Type type1, type2;
 
     PARAMETRIZE { defender = SPECIES_BLISSEY; }   // Normal
     PARAMETRIZE { defender = SPECIES_MACHAMP; }     // Fighting
     PARAMETRIZE { defender = SPECIES_TORNADUS; }    // Flying
     PARAMETRIZE { defender = SPECIES_GRIMER; }      // Poison
     PARAMETRIZE { defender = SPECIES_SANDSHREW; }   // Ground
-    PARAMETRIZE { defender = SPECIES_NOSEPASS; }    // Rock
+    PARAMETRIZE { defender = SPECIES_GEODUDE; }    // Rock/Ground
+    PARAMETRIZE { defender = SPECIES_NOSEPASS; }    // Crystal
     PARAMETRIZE { defender = SPECIES_CATERPIE; }    // Bug
     PARAMETRIZE { defender = SPECIES_DUSKULL; }     // Ghost
     PARAMETRIZE { defender = SPECIES_REGISTEEL; }   // Steel
     PARAMETRIZE { defender = SPECIES_CHIMCHAR; }    // Fire
-    PARAMETRIZE { defender = SPECIES_WARTORTLE; }   // Water
+    PARAMETRIZE { defender = SPECIES_WARTORTLE; }   // Water (including any secondary type)
     PARAMETRIZE { defender = SPECIES_TANGELA; }     // Grass
     PARAMETRIZE { defender = SPECIES_PIKACHU; }     // Electric
     PARAMETRIZE { defender = SPECIES_ABRA; }        // Psychic
@@ -223,16 +223,20 @@ SINGLE_BATTLE_TEST("Beat Up's damage is typeless (up to Gen4)", s16 damage)
     PARAMETRIZE { defender = SPECIES_BAGON; }       // Dragon
     PARAMETRIZE { defender = SPECIES_UMBREON; }     // Dark
     PARAMETRIZE { defender = SPECIES_SYLVEON; }     // Fairy
+    PARAMETRIZE { defender = SPECIES_SHELLOS_PATINA; } // Acid/Ground
+    PARAMETRIZE { defender = SPECIES_NOCTOWL; }    // Magic/Flying
+    PARAMETRIZE { defender = SPECIES_CHIMECHO; }   // Psychic/Sound
+    PARAMETRIZE { defender = SPECIES_CRYOGONAL; }  // Ice/Crystal
+    PARAMETRIZE { defender = SPECIES_LUNATONE; }   // Cosmic/Rock
 
     GIVEN {
         WITH_CONFIG(B_BEAT_UP, GEN_4);
-        type1 = GetSpeciesType(defender, 0);
-        type2 = GetSpeciesType(defender, 1);
-        ASSUME(type2 == type1 || type2 == TYPE_MYSTERY); // Ensure monotype targets
+        // Typeless damage must be neutral against dual types as well as monotypes.
+        ASSUME(IsSpeciesEnabled(defender));
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(defender);
     } WHEN {
-        TURN { MOVE(player, MOVE_BEAT_UP); }
+        TURN { MOVE(player, MOVE_BEAT_UP, hit: TRUE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BEAT_UP, player);
         EFFECTIVENESS_SE(opponent, SE_EFFECTIVE);

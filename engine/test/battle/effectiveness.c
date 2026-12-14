@@ -121,13 +121,15 @@ DOUBLE_BATTLE_TEST("Effectiveness strings are correct in Double Battles")
     PARAMETRIZE { move = MOVE_SURF; } // It's super effective!
     PARAMETRIZE { move = MOVE_EARTHQUAKE; } // It's extremely effective!
     GIVEN {
-        ASSUME(GetMoveTarget(move) == TARGET_FOES_AND_ALLY);
+        // Hyper Voice targets both foes; the other moves can also hit the ally.
+        ASSUME(GetMoveTarget(move) == TARGET_BOTH || GetMoveTarget(move) == TARGET_FOES_AND_ALLY);
+        ASSUME(GetSpeciesType(SPECIES_AGGRON, 0) == TYPE_STEEL && GetSpeciesType(SPECIES_AGGRON, 1) == TYPE_ROCK);
         PLAYER(SPECIES_AGGRON) { Attack(1); SpAttack(1); }
         PLAYER(SPECIES_AGGRON) { Attack(1); SpAttack(1); }
         OPPONENT(SPECIES_AGGRON) { Attack(1); SpAttack(1); }
         OPPONENT(SPECIES_AGGRON) { Attack(1); SpAttack(1); }
     } WHEN {
-        TURN { MOVE(playerLeft, move); MOVE(opponentLeft, move); }
+        TURN { MOVE(playerLeft, move, hit: TRUE); MOVE(opponentLeft, move, hit: TRUE); }
     } SCENE {
         switch (move)
         {
