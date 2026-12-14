@@ -9607,13 +9607,17 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Miltank[] = INCGFX_U32("graphics/pokemon/miltank/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Miltank[] = INCGFX_U16("graphics/pokemon/miltank/normal.pal", ".gbapal");
+    const u16 gMonPalette_MiltankPatina[] = INCGFX_U16("graphics/pokemon/miltank/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Miltank[] = INCGFX_U32("graphics/pokemon/miltank/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Miltank[] = INCGFX_U16("graphics/pokemon/miltank/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_MiltankPatina[] = INCGFX_U16("graphics/pokemon/miltank/patina_shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Miltank[] = INCGFX_U32("graphics/pokemon/miltank/anim_front_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Miltank[] = INCGFX_U16("graphics/pokemon/miltank/normal_gba.pal", ".gbapal");
+    const u16 gMonPalette_MiltankPatina[] = INCGFX_U16("graphics/pokemon/miltank/patina_normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Miltank[] = INCGFX_U32("graphics/pokemon/miltank/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Miltank[] = INCGFX_U16("graphics/pokemon/miltank/shiny_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_MiltankPatina[] = INCGFX_U16("graphics/pokemon/miltank/patina_shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Miltank[] = INCGFX_U8("graphics/pokemon/miltank/icon.png", ".4bpp.rlfast");
@@ -9627,7 +9631,9 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gObjectEventPic_Miltank[] = INCGFX_COMP("graphics/pokemon/miltank/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_Miltank[] = INCGFX_U16("graphics/pokemon/miltank/overworld_normal.pal", ".gbapal");
+    const u16 gOverworldPalette_MiltankPatina[] = INCGFX_U16("graphics/pokemon/miltank/patina_overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Miltank[] = INCGFX_U16("graphics/pokemon/miltank/overworld_shiny.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_MiltankPatina[] = INCGFX_U16("graphics/pokemon/miltank/patina_overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_MILTANK

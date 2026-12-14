@@ -8007,6 +8007,80 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .levelUpLearnset = sMiltankLevelUpLearnset,
         .teachableLearnset = sMiltankTeachableLearnset,
         .eggMoveLearnset = sMiltankEggMoveLearnset,
+        .formSpeciesIdTable = sPatinaMILTANKForms,
+    },
+    [SPECIES_MILTANK_PATINA] =
+    {
+        .baseHP        = 95,
+        .baseAttack    = 90,
+        .baseDefense   = 105,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 90,
+        .types = MON_TYPES(TYPE_DARK, TYPE_POISON),
+        .catchRate = 45,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 172 : 200,
+        .evYield_Defense = 2,
+        .itemCommon = ITEM_LEMONADE,
+        .itemRare = ITEM_LEMONADE,
+        .genderRatio = MON_FEMALE,
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+    #if P_UPDATED_ABILITIES >= GEN_4
+        .abilities = { ABILITY_THICK_FAT, ABILITY_CORROSION, ABILITY_TOXIC_DEBRIS },
+    #else
+        .abilities = { ABILITY_THICK_FAT, ABILITY_NONE, ABILITY_TOXIC_DEBRIS },
+    #endif
+        .bodyColor = BODY_COLOR_GREEN,
+        .speciesName = _("Miltank"),
+        .cryId = CRY_MILTANK,
+        .natDexNum = NATIONAL_DEX_MILTANK,
+        .categoryName = _("Sour Milk"),
+        .height = 12,
+        .weight = 755,
+        .description = COMPOUND_STRING(
+            "This pokemon's milk is no longer fit\n"
+            "for consumption, but new industrial\n"
+            "uses are being explored."),
+        .pokemonScale = 280,
+        .pokemonOffset = 5,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Miltank,
+        .frontPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(56, 56) : MON_COORDS_SIZE(64, 48),
+        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 4 : 8,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 30),
+            ANIMCMD_FRAME(0, 30),
+        ),
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+        .backPic = gMonBackPic_Miltank,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 7 : 6,
+        .backAnimId = BACK_ANIM_H_SLIDE,
+        .palette = gMonPalette_MiltankPatina,
+        .shinyPalette = gMonShinyPalette_MiltankPatina,
+        .iconSprite = gMonIcon_Miltank,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-3, 4, SHADOW_SIZE_M)
+        FOOTPRINT(Miltank)
+        OVERWORLD(
+            sPicTable_Miltank,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_MiltankPatina,
+            gShinyOverworldPalette_MiltankPatina
+        )
+        .levelUpLearnset = sMiltankPatinaLevelUpLearnset,
+        .teachableLearnset = sMiltankPatinaTeachableLearnset,
+        .eggMoveLearnset = sMiltankPatinaEggMoveLearnset,
+        .formSpeciesIdTable = sPatinaMILTANKForms,
+        .isPatinianForm = TRUE,
     },
 #endif //P_FAMILY_MILTANK
 

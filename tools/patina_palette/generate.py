@@ -151,7 +151,7 @@ def run(root, config, output):
                 dest=output/character["id"]/form["id"]/("gba" if gba else "standard")
                 dest.mkdir(parents=True,exist_ok=True)
                 generated_palettes={}
-                for name,colors in (("normal",n),("shiny",s)):
+                for name,colors in (("normal",s if rule.get("normal_from_shiny",False) else n),("shiny",s)):
                     new=recolor(colors,indices,name=="shiny") if groups is None else apply_groups(colors,groups,name=="shiny")[0]
                     if name=="shiny" and groups is not None:
                         for group in groups:

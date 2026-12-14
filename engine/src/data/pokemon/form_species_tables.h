@@ -2917,3 +2917,9 @@ static const u16 sPatinaGOLDUCKForms[] = {
     SPECIES_GOLDUCK_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaMILTANKForms[] = {
+    SPECIES_MILTANK,
+    SPECIES_MILTANK_PATINA,
+    FORM_SPECIES_END,
+};
