@@ -1981,6 +1981,14 @@ u32 AI_GetFocusingLensWeather(enum BattlerId battler)
         }
     }
 
+    // Insistent preserves an established field; avoid speculative replacement.
+    if (weather != B_WEATHER_NONE)
+    {
+        for (enum BattlerId i = 0; i < gBattlersCount; i++)
+            if (IsBattlerAlive(i) && gAiLogicData->abilities[i] == ABILITY_INSISTENT)
+                return weather;
+    }
+
     enum Move move = gAiLogicData->partnerMove;
     if (move == MOVE_NONE || move == MOVE_UNAVAILABLE
      || GetMoveEffect(move) != EFFECT_WEATHER
@@ -6670,6 +6678,7 @@ s32 GetSelfStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 {
     s32 tempScore = 0;
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(move);
+    u32 lensWeather = move == MOVE_FOCUSING_LENS ? AI_GetFocusingLensWeather(battlerAtk) : B_WEATHER_NONE;
 
     // Self-targeted Lens must assess an opposing battler.
     if (move == MOVE_FOCUSING_LENS && IsBattlerAlly(battlerAtk, battlerDef))
@@ -6692,7 +6701,7 @@ s32 GetSelfStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 
         for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
         {
-            s32 stage = move == MOVE_FOCUSING_LENS ? GetFocusingLensStatStage(stat, AI_GetFocusingLensWeather(battlerAtk)) : GetStatStage(stat, effect);
+            s32 stage = move == MOVE_FOCUSING_LENS ? GetFocusingLensStatStage(stat, lensWeather) : GetStatStage(stat, effect);
 
             if (stage == 0)
                 continue;
@@ -6932,6 +6941,7 @@ bool32 AI_CanAnyStatChange(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         return FALSE;
 
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(move);
+    u32 lensWeather = move == MOVE_FOCUSING_LENS ? AI_GetFocusingLensWeather(battlerAtk) : B_WEATHER_NONE;
 
     for (u32 effectIndex = 0; effectIndex < numAdditionalEffects; effectIndex++)
     {
@@ -6940,7 +6950,7 @@ bool32 AI_CanAnyStatChange(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
         {
             st.stat = stat;
-            st.stage = move == MOVE_FOCUSING_LENS ? GetFocusingLensStatStage(stat, AI_GetFocusingLensWeather(battlerAtk)) : GetStatStage(stat, effect);
+            st.stage = move == MOVE_FOCUSING_LENS ? GetFocusingLensStatStage(stat, lensWeather) : GetStatStage(stat, effect);
 
             if (st.stage == 0)
                 continue;
