@@ -1612,7 +1612,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             break;
         case ABILITY_COMATOSE:
             if (IsNonVolatileStatusMove(move))
-                RETURN_SCORE_MINUS(10);
+                RETURN_SCORE_MINUS(20);
             break;
         case ABILITY_SHIELDS_DOWN:
             if (IsShieldsDownProtected(battlerAtk, aiData->abilities[battlerAtk]) && IsNonVolatileStatusMove(move))
