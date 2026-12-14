@@ -2781,7 +2781,7 @@ static enum CancelerResult CancelerStatusEffects(struct BattleCalcValues *cv)
         while (i < numAdditionalEffects)
         {
             const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(cv->move, i);
-            if (!IsSpellAdditionalEffectEligible(cv->battlerAtk, cv->move, additionalEffect)
+            if (!IsSpellAdditionalEffectEligible(cv->battlerAtk, cv->move, additionalEffect))
             {
                 i++;
                 continue;
@@ -4164,7 +4164,7 @@ static enum MoveEndResult MoveEndAdditionalEffects(struct BattleCalcValues *cv)
                 }
                 break;
             case TRUE:
-                if (!IsSpellAdditionalEffectEligible(cv->battlerAtk, cv->move, additionalEffect)
+                if (!IsSpellAdditionalEffectEligible(cv->battlerAtk, cv->move, additionalEffect))
                 {
                     gBattleStruct->additionalEffectsCounter++;
                     continue;

@@ -1,5 +1,7 @@
 #include "global.h"
 #include "test/battle.h"
+#include "battle_util.h"
+#include "battle_ai_util.h"
 
 SINGLE_BATTLE_TEST("Patina Magic Curse respects Ghost priority and conventional Curse")
 {
@@ -98,5 +100,62 @@ SINGLE_BATTLE_TEST("Patina Magic Powder resets target stat stages only for Magic
         TURN { MOVE(player, MOVE_MAGIC_POWDER, hit: TRUE); }
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE + (species != SPECIES_DELPHOX));
+    }
+}
+
+
+AI_SINGLE_BATTLE_TEST("Patina AI spell eligibility preserves base effects and gates Magic-exclusive effects")
+{
+    enum Species species;
+    PARAMETRIZE { species = SPECIES_DELPHOX; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; }
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY);
+        PLAYER(SPECIES_EEVEE) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(species) { Moves(MOVE_HEX, MOVE_OMINOUS_WIND, MOVE_CONFUSE_RAY, MOVE_MAGIC_POWDER); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); }
+    } THEN {
+        const enum Move moves[] = {MOVE_HEX, MOVE_OMINOUS_WIND, MOVE_CONFUSE_RAY, MOVE_MAGIC_POWDER};
+        const enum MoveEffect exclusive[] = {MOVE_EFFECT_RANDOM_FROM_LIST, MOVE_EFFECT_RANDOM_COMBAT_STAT_MINUS, MOVE_EFFECT_DISABLE, MOVE_EFFECT_CLEAR_SMOG};
+        bool32 magic = species == SPECIES_DELPHOX;
+        for (u32 i = 0; i < ARRAY_COUNT(moves); i++)
+        {
+            bool32 found = FALSE;
+            for (u32 j = 0; j < GetMoveAdditionalEffectCount(moves[i]); j++)
+            {
+                const struct AdditionalEffect *effect = GetMoveAdditionalEffectById(moves[i], j);
+                bool32 eligible = effect->moveEffect != exclusive[i] || magic;
+                EXPECT_EQ(IsSpellAdditionalEffectEligible(B_BATTLER_1, moves[i], effect), eligible);
+                // Test the exact guaranteed-effect gate used by AI scoring.
+                struct AdditionalEffect guaranteed = *effect;
+                guaranteed.chance = 100;
+                EXPECT_EQ(MoveEffectIsGuaranteed(B_BATTLER_1, ABILITY_NONE, &guaranteed, moves[i]), eligible);
+                if (effect->moveEffect == exclusive[i])
+                    found = TRUE;
+            }
+            EXPECT(found);
+        }
+        EXPECT_EQ(HasMoveWithAIEffect(B_BATTLER_1, AI_EFFECT_RESET_STATS), magic);
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Patina AI values Magic Powder stat reset only for Magic users")
+{
+    enum Species species;
+    PARAMETRIZE { species = SPECIES_DELPHOX; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; }
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT);
+        PLAYER(SPECIES_PORYGON) { Ability(ABILITY_DOWNLOAD); Moves(MOVE_CELEBRATE); }
+        OPPONENT(species) { Moves(MOVE_MAGIC_POWDER, MOVE_SOAK); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_CELEBRATE);
+            if (species == SPECIES_DELPHOX)
+                SCORE_GT(opponent, MOVE_MAGIC_POWDER, MOVE_SOAK);
+            else
+                SCORE_EQ(opponent, MOVE_MAGIC_POWDER, MOVE_SOAK);
+        }
     }
 }
