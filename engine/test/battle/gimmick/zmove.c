@@ -332,7 +332,7 @@ SINGLE_BATTLE_TEST("(Z-MOVE) Z-Nature Power transforms into different Z-Moves ba
     }
 }
 
-SINGLE_BATTLE_TEST("(Z-MOVE) Z-Hidden Power always transforms into Breakneck Blitz")
+SINGLE_BATTLE_TEST("(Z-MOVE) Z-Hidden Power uses the Cosmic base type")
 {
     u8 iv;
     PARAMETRIZE { iv = 0; } // test different Hidden Power types
@@ -340,14 +340,14 @@ SINGLE_BATTLE_TEST("(Z-MOVE) Z-Hidden Power always transforms into Breakneck Bli
     PARAMETRIZE { iv = 21; }
     PARAMETRIZE { iv = 31; }
     GIVEN {
-        ASSUME(GetMoveType(MOVE_HIDDEN_POWER) == TYPE_NORMAL);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_NORMALIUM_Z); AttackIV(iv); }
+        ASSUME(GetMoveType(MOVE_HIDDEN_POWER) == TYPE_COSMIC);
+        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_COSMIUM_Z); AttackIV(iv); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_HIDDEN_POWER, gimmick: GIMMICK_Z_MOVE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ZMOVE_ACTIVATE, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, player);
+        ANIMATION(ANIM_TYPE_MOVE, gTypesInfo[TYPE_COSMIC].zMove, player);
     }
 }
 

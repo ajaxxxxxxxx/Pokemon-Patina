@@ -116,7 +116,7 @@ SINGLE_BATTLE_TEST("Effectiveness strings are printed for every hit of a multihi
 DOUBLE_BATTLE_TEST("Effectiveness strings are correct in Double Battles")
 {
     enum Move move;
-    PARAMETRIZE { move = MOVE_BOOMBURST; } // It's mostly ineffective…
+    PARAMETRIZE { move = MOVE_HYPER_VOICE; } // It's mostly ineffective…
     PARAMETRIZE { move = MOVE_SYNCHRONOISE; } // It's not very effective…
     PARAMETRIZE { move = MOVE_SURF; } // It's super effective!
     PARAMETRIZE { move = MOVE_EARTHQUAKE; } // It's extremely effective!
@@ -131,7 +131,7 @@ DOUBLE_BATTLE_TEST("Effectiveness strings are correct in Double Battles")
     } SCENE {
         switch (move)
         {
-            case MOVE_BOOMBURST:
+            case MOVE_HYPER_VOICE:
                 MESSAGE("It's mostly ineffective on the opposing Aggron and Aggron.");
                 MESSAGE("It's mostly ineffective on Aggron and Aggron.");
                 break;
