@@ -3217,7 +3217,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     case MOVE_EFFECT_FREEZE:
     case MOVE_EFFECT_PARALYSIS:
         if (!AI_CanParalyze(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
+            ADJUST_SCORE(IsBattleMoveStatus(move) ? -20 : -10);
         if (!(nonVolatileStatus == MOVE_EFFECT_FREEZE
             ? ShouldFreezeOrFrostbite(battlerAtk, battlerDef, abilityDef)
             : ShouldParalyze(battlerAtk, battlerDef, abilityDef)))
