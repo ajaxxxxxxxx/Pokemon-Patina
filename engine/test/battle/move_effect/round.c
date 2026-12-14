@@ -132,6 +132,7 @@ DOUBLE_BATTLE_TEST("Round usages beyond the first one has double base power even
         HP_BAR(playerLeft, captureDamage: &damage[1]);
     } THEN {
         // Life Orb and super-effective Sound damage add integer rounding at multiple stages.
-        EXPECT_LE(ABS(damage[1] - 2 * damage[0]), 4);
+        EXPECT_LE(damage[1] - 2 * damage[0], 4);
+        EXPECT_LE(2 * damage[0] - damage[1], 4);
     }
 }
