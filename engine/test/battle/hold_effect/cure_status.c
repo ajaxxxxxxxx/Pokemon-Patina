@@ -72,25 +72,30 @@ SINGLE_BATTLE_TEST("Rawst and Lum Berries cure burn")
     }
 }
 
-SINGLE_BATTLE_TEST("Aspear and Lum Berries cure freeze or frostbite")
+SINGLE_BATTLE_TEST("Patina Aspear and Lum Berries cure Frozen and Frostbite")
 {
     enum Item item;
-
-    PARAMETRIZE { item = ITEM_ASPEAR_BERRY; }
-    PARAMETRIZE { item = ITEM_LUM_BERRY; }
-
+    enum Move move;
+    PARAMETRIZE { item = ITEM_ASPEAR_BERRY; move = MOVE_ICE_FANG; }
+    PARAMETRIZE { item = ITEM_LUM_BERRY; move = MOVE_ICE_FANG; }
+    PARAMETRIZE { item = ITEM_ASPEAR_BERRY; move = MOVE_ICE_PUNCH; }
+    PARAMETRIZE { item = ITEM_LUM_BERRY; move = MOVE_ICE_PUNCH; }
     GIVEN {
-        ASSUME(gItemsInfo[ITEM_ASPEAR_BERRY].holdEffect == HOLD_EFFECT_CURE_FRZ);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
     } WHEN {
-        TURN { MOVE(player, MOVE_ICE_PUNCH); }
+        TURN { MOVE(player, move, hit: TRUE, secondaryEffect: TRUE); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_ICE_PUNCH, player);
-        ANIMATION(ANIM_TYPE_STATUS, (B_USE_FROSTBITE ? B_ANIM_STATUS_FRB : B_ANIM_STATUS_FRZ), opponent);
-        FREEZE_OR_FROSTBURN_STATUS(opponent, TRUE);
+        ANIMATION(ANIM_TYPE_MOVE, move, player);
+        if (move == MOVE_ICE_FANG)
+            STATUS_ICON(opponent, freeze: TRUE);
+        else
+            STATUS_ICON(opponent, frostbite: TRUE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
-        FREEZE_OR_FROSTBURN_STATUS(opponent, FALSE);
+        STATUS_ICON(opponent, none: TRUE);
+    } THEN {
+        EXPECT_EQ(opponent->status1, STATUS1_NONE);
+        EXPECT_EQ(opponent->item, ITEM_NONE);
     }
 }
 
