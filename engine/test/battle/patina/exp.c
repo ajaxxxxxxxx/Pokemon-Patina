@@ -68,7 +68,7 @@ WILD_BATTLE_TEST("Patina XP wild award respects strict soft cap boundaries")
     }
 }
 
-SINGLE_BATTLE_TEST("Patina XP trainer battles multiply the pool by 1.5")
+AI_SINGLE_BATTLE_TEST("Patina XP trainer battles multiply the pool by 1.5")
 {
     u32 level, numerator;
     PARAMETRIZE { level = 9; numerator = 3; }
@@ -78,7 +78,7 @@ SINGLE_BATTLE_TEST("Patina XP trainer battles multiply the pool by 1.5")
         WITH_CONFIG(B_SCALED_EXP, GEN_3);
         WITH_CONFIG(B_UNEVOLVED_EXP_MULTIPLIER, GEN_3);
         PLAYER(SPECIES_WOBBUFFET) { Level(level); Speed(200); }
-        OPPONENT(SPECIES_CATERPIE) { Level(28); HP(1); Speed(1); }
+        OPPONENT(SPECIES_CATERPIE) { Level(28); HP(1); Speed(1); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, hit: TRUE); }
     } THEN {
@@ -97,8 +97,8 @@ WILD_BATTLE_TEST("Patina XP Share scales each recipient after combining allocati
         WITH_CONFIG(B_UNEVOLVED_EXP_MULTIPLIER, GEN_3);
         FLAG_SET(FLAG_PATINA_EXP_SHARE);
         PLAYER(SPECIES_WOBBUFFET) { Level(leadLevel); Speed(200); }
-        PLAYER(SPECIES_WOBBUFFET) { Level(benchLevel); }
-        PLAYER(SPECIES_WOBBUFFET) { Level(15); HP(0); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(benchLevel); Speed(100); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(15); HP(0); Speed(50); }
         OPPONENT(SPECIES_CATERPIE) { Level(28); HP(1); Speed(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, hit: TRUE); }
@@ -114,12 +114,12 @@ WILD_BATTLE_TEST("Patina XP Share off splits only among participants")
     GIVEN {
         WITH_CONFIG(B_SCALED_EXP, GEN_3);
         WITH_CONFIG(B_UNEVOLVED_EXP_MULTIPLIER, GEN_3);
-        PLAYER(SPECIES_WOBBUFFET) { Level(21); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(21); Speed(100); }
         PLAYER(SPECIES_WOBBUFFET) { Level(9); Speed(200); }
-        PLAYER(SPECIES_WOBBUFFET) { Level(10); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(10); Speed(50); }
         OPPONENT(SPECIES_CATERPIE) { Level(28); HP(1); Speed(1); }
     } WHEN {
-        TURN { SWITCH(player, 1); }
+        TURN { SWITCH(player, 1); MOVE(opponent, MOVE_CELEBRATE); }
         TURN { MOVE(player, MOVE_SCRATCH, hit: TRUE); }
     } THEN {
         EXPECT_EQ(PatinaExpGain(0, 21), (BASE_XP / 2) / 2);
@@ -160,5 +160,31 @@ WILD_BATTLE_TEST("Patina XP badge and Champion flags change catch-up threshold")
         TURN { MOVE(player, MOVE_SCRATCH, hit: TRUE); }
     } THEN {
         EXPECT_EQ(PatinaExpGain(0, level), BASE_XP * numerator / 2);
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Patina XP trainer pool is multiplied before splitting and recipient bonuses")
+{
+    u32 leadLevel, benchLevel, leadNumerator, benchNumerator;
+    PARAMETRIZE { leadLevel = 21; benchLevel = 9; leadNumerator = 1; benchNumerator = 3; }
+    PARAMETRIZE { leadLevel = 9; benchLevel = 21; leadNumerator = 3; benchNumerator = 1; }
+    GIVEN {
+        WITH_CONFIG(B_SCALED_EXP, GEN_3);
+        WITH_CONFIG(B_UNEVOLVED_EXP_MULTIPLIER, GEN_3);
+        FLAG_SET(FLAG_PATINA_EXP_SHARE);
+        PLAYER(SPECIES_WOBBUFFET) { Level(leadLevel); Speed(200); Item(ITEM_LUCKY_EGG); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(benchLevel); Speed(100); }
+        OPPONENT(SPECIES_CATERPIE) { Level(29); HP(1); Speed(1); Moves(MOVE_CELEBRATE); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH, hit: TRUE); }
+    } THEN {
+        // Base pool -> trainer bonus -> split -> combined allocation -> Lucky Egg -> recipient cap.
+        // Non-divisible pool and unequal levels distinguish integer rounding and lead-based scaling.
+        u32 pool = (gSpeciesInfo[SPECIES_CATERPIE].expYield * 29 / 7) * 3 / 2;
+        u32 lead = pool / 2 + pool / 2 / 2;
+        u32 bench = pool / 2 / 2;
+        lead = lead * 3 / 2;
+        EXPECT_EQ(PatinaExpGain(0, leadLevel), lead * leadNumerator / 2);
+        EXPECT_EQ(PatinaExpGain(1, benchLevel), bench * benchNumerator / 2);
     }
 }
