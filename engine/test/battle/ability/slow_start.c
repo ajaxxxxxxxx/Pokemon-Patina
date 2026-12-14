@@ -143,6 +143,6 @@ SINGLE_BATTLE_TEST("Patina Slow Start reduces Body Press and Scratch until timer
         HP_BAR(opponent, captureDamage: &results[i].late);
     } THEN {
         EXPECT_MUL_EQ(results[i].late, Q_4_12(0.5), results[i].early);
-        EXPECT_EQ(player->volatiles.slowStartTimer, 0);
+        EXPECT_EQ((u32)player->volatiles.slowStartTimer, 0u);
     }
 }
