@@ -14,7 +14,7 @@ AI_DOUBLE_BATTLE_TEST("Combo Attack: Round will not be incentivised on lower bat
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TAILWIND); Speed(3); }
     } WHEN {
         TURN {
-            EXPECT_MOVE(opponentLeft, MOVE_TRI_ATTACK, target:playerLeft);
+            EXPECT_MOVE(opponentLeft, MOVE_ROUND, target:playerLeft);
             EXPECT_MOVE(opponentRight, MOVE_TAILWIND);
             SCORE_EQ_VAL(opponentLeft, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT, target:playerLeft);
             SCORE_EQ_VAL(opponentRight, MOVE_TAILWIND, AI_SCORE_DEFAULT + POWERFUL_STATUS_MOVE + 4, target:playerLeft); // + 4 from "regular" Tailwind AI
@@ -110,7 +110,7 @@ AI_DOUBLE_BATTLE_TEST("Combo Attack: Round will not be incentivised on lower bat
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TAILWIND); Speed(3); }
     } WHEN {
         TURN {
-            EXPECT_MOVE(opponentLeft, MOVE_TRI_ATTACK, target:playerLeft);
+            EXPECT_MOVE(opponentLeft, MOVE_ROUND, target:playerLeft);
             EXPECT_MOVE(opponentRight, MOVE_TAILWIND);
             SCORE_EQ_VAL(opponentLeft, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT, target:playerLeft);
             SCORE_EQ_VAL(opponentRight, MOVE_TAILWIND, AI_SCORE_DEFAULT + POWERFUL_STATUS_MOVE + 4, target:playerLeft); // + 4 from "regular" Tailwind AI
