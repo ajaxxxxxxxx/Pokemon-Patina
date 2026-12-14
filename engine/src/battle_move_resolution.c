@@ -468,7 +468,6 @@ static enum CancelerResult CancelerGhost(struct BattleCalcValues *cv) // GHOST i
 static enum CancelerResult CancelerParalyzed(struct BattleCalcValues *cv)
 {
     if (gBattleMons[cv->battlerAtk].status1 & STATUS1_SPEED_CONTROL
-        && (!(gBattleMons[cv->battlerAtk].status1 & STATUS1_FREEZE) || !MoveThawsUser(cv->move))
         && !(B_MAGIC_GUARD == GEN_4 && IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_MAGIC_GUARD))
         && (RandomWeighted(RNG_PARALYSIS, (GetConfig(B_PARALYSIS_CHANCE) >= GEN_CHAMPIONS ? 7 : 3), 1)))
     {
@@ -611,21 +610,7 @@ static enum CancelerResult CancelerThaw(struct BattleCalcValues *cv)
 
     if (MoveThawsUser(cv->move))
     {
-        if (gBattleMons[cv->battlerAtk].status1 & STATUS1_FREEZE)
-        {
-            if (!IsMoveEffectRemoveSpeciesType(cv->move, MOVE_EFFECT_REMOVE_ARG_TYPE, TYPE_FIRE) || IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_FIRE))
-            {
-                DefrostBattler(cv->battlerAtk, STATUS1_FREEZE);
-                result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
-                BattleScriptCall(BattleScript_BattlerDefrosted);
-                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_DEFROSTED_BY_MOVE;
-            }
-            else
-            {
-                result = CANCELER_RESULT_FAILURE;
-            }
-        }
-        else if (gBattleMons[cv->battlerAtk].status1 & STATUS1_FROSTBITE)
+        if (gBattleMons[cv->battlerAtk].status1 & STATUS1_FROSTBITE)
         {
             if (!IsMoveEffectRemoveSpeciesType(cv->move, MOVE_EFFECT_REMOVE_ARG_TYPE, TYPE_FIRE) || IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_FIRE))
             {
@@ -4975,24 +4960,14 @@ static enum MoveEndResult MoveEndDefrost(struct BattleCalcValues *cv)
         if (battler == gBattlerAttacker)
             continue;
 
-        if (!(gBattleMons[battler].status1 & STATUS1_ICY_ANY)
+        // Frozen is permanent until an explicit status cure; retain Frostbite thawing.
+        if (!(gBattleMons[battler].status1 & STATUS1_FROSTBITE)
          || !IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
          || !IsBattlerAlive(battler))
             continue;
 
-        if (gBattleMons[battler].status1 & STATUS1_FREEZE)
-            battleScript = BattleScript_BattlerDefrosted;
-        else
-            battleScript = BattleScript_BattlerFrostbiteHealed;
-
-        if ((CanFireMoveThawTarget(cv->move, GetBattleMoveType(cv->move)) || CanBurnHitThaw(cv->move)) && gBattleMons[battler].status1 & STATUS1_FREEZE)
-        {
-            DefrostBattler(battler, gBattleMons[battler].status1);
-            BattleScriptCall(battleScript);
-            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_DEFROSTED;
-            return MOVEEND_RESULT_RUN_SCRIPT;
-        }
-        else if (IsBattlerAlive(cv->battlerAtk)
+        battleScript = BattleScript_BattlerFrostbiteHealed;
+        if (IsBattlerAlive(cv->battlerAtk)
               && CanMoveThawTarget(cv->abilities[cv->battlerAtk], cv->move))
         {
             DefrostBattler(battler, gBattleMons[battler].status1);

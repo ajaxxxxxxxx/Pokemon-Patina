@@ -316,6 +316,8 @@ C_OBJS := $(patsubst $(C_SUBDIR)/%.c,$(C_BUILDDIR)/%.o,$(C_SRCS))
 
 TEST_SRCS_IN := $(wildcard $(TEST_SUBDIR)/*.c $(TEST_SUBDIR)/*/*.c $(TEST_SUBDIR)/*/*/*.c)
 TEST_SRCS := $(foreach src,$(TEST_SRCS_IN),$(if $(findstring .inc.c,$(src)),,$(src)))
+# Patina does not enable Dynamax, Gigantamax or Terastallization.
+TEST_SRCS := $(filter-out $(TEST_SUBDIR)/battle/gimmick/dynamax.c $(TEST_SUBDIR)/battle/gimmick/terastal.c $(TEST_SUBDIR)/battle/ai/gimmick_dynamax.c $(TEST_SUBDIR)/battle/ai/ai_smart_tera.c,$(TEST_SRCS))
 TEST_OBJS := $(patsubst $(TEST_SUBDIR)/%.c,$(TEST_BUILDDIR)/%.o,$(TEST_SRCS))
 TEST_OBJS_REL := $(patsubst $(OBJ_DIR)/%,%,$(TEST_OBJS))
 

@@ -46,7 +46,7 @@ SINGLE_BATTLE_TEST("Refresh does not cure the user of Freeze")
         PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_FREEZE); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(player, MOVE_REFRESH, WITH_RNG(RNG_FROZEN, FALSE)); }
+        TURN { MOVE(player, MOVE_REFRESH, WITH_RNG(RNG_PARALYSIS, FALSE)); }
     } SCENE {
         MESSAGE("Wobbuffet used Refresh!");
         NONE_OF {
