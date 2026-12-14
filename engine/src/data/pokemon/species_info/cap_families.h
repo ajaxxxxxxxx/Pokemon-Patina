@@ -768,7 +768,12 @@
         .categoryName = _("Mimic"),
         .height = 14,
         .weight = 225,
-        .description = gFallbackPokedexText,
+        // CAP 21 Pokédex poll 3, Blackdrakon30 (Y/AS entry).
+        .description = COMPOUND_STRING(
+            "This reclusive Pokémon excels at close\n"
+            "range fighting. When provoked, they\n"
+            "will leap out of their jar and use\n"
+            "the lid as a weapon."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
