@@ -159,3 +159,36 @@ AI_SINGLE_BATTLE_TEST("Patina AI values Magic Powder stat reset only for Magic u
         }
     }
 }
+
+AI_SINGLE_BATTLE_TEST("Patina Sheer Force eligibility excludes spell-only bonuses but includes native effects")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT);
+        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_DELPHOX) { Ability(ABILITY_SHEER_FORCE); Moves(MOVE_HEX, MOVE_OMINOUS_WIND, MOVE_MYSTICAL_FIRE, MOVE_MAGICAL_LEAF); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); }
+    } THEN {
+        EXPECT(!MoveIsAffectedBySheerForce(MOVE_HEX));
+        EXPECT(!MoveIsAffectedBySheerForce(MOVE_MAGICAL_LEAF));
+        EXPECT(MoveIsAffectedBySheerForce(MOVE_OMINOUS_WIND));
+        EXPECT(MoveIsAffectedBySheerForce(MOVE_MYSTICAL_FIRE));
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Magic Mystical Fire retains screen breaking under Sheer Force but loses its native stat drop")
+{
+    enum Ability ability;
+    PARAMETRIZE { ability = ABILITY_SHEER_FORCE; }
+    PARAMETRIZE { ability = ABILITY_BLAZE; }
+    GIVEN {
+        PLAYER(SPECIES_DELPHOX) { Ability(ability); }
+        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_LIGHT_SCREEN, hit: TRUE); }
+        TURN { MOVE(player, MOVE_MYSTICAL_FIRE, hit: TRUE, criticalHit: FALSE, secondaryEffect: TRUE); }
+    } THEN {
+        EXPECT(!(gSideStatuses[B_SIDE_OPPONENT] & SIDE_STATUS_LIGHTSCREEN));
+        EXPECT_EQ(opponent->statStages[STAT_SPATK], DEFAULT_STAT_STAGE - (ability != ABILITY_SHEER_FORCE));
+    }
+}
