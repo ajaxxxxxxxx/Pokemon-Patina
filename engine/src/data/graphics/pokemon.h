@@ -15031,8 +15031,10 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if P_FAMILY_COMBEE
     const u32 gMonFrontPic_Combee[] = INCGFX_U32("graphics/pokemon/combee/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Combee[] = INCGFX_U16("graphics/pokemon/combee/normal.pal", ".gbapal");
+    const u16 gMonPalette_CombeePatina[] = INCGFX_U16("graphics/pokemon/combee/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Combee[] = INCGFX_U32("graphics/pokemon/combee/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Combee[] = INCGFX_U16("graphics/pokemon/combee/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_CombeePatina[] = INCGFX_U16("graphics/pokemon/combee/patina_shiny.pal", ".gbapal");
     const u8 gMonIcon_Combee[] = INCGFX_U8("graphics/pokemon/combee/icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Combee[] = INCGFX_U8("graphics/pokemon/combee/footprint.png", ".1bpp");
@@ -15047,7 +15049,9 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 
 #if P_GENDER_DIFFERENCES
     const u16 gMonPalette_CombeeF[] = INCGFX_U16("graphics/pokemon/combee/normalf.pal", ".gbapal");
+    const u16 gMonPalette_CombeePatinaF[] = INCGFX_U16("graphics/pokemon/combee/patina_female_normal.pal", ".gbapal");
     const u16 gMonShinyPalette_CombeeF[] = INCGFX_U16("graphics/pokemon/combee/shinyf.pal", ".gbapal");
+    const u16 gMonShinyPalette_CombeePatinaF[] = INCGFX_U16("graphics/pokemon/combee/patina_female_shiny.pal", ".gbapal");
 #if OW_POKEMON_OBJECT_EVENTS
     const u32 gObjectEventPic_CombeeF[] = INCGFX_COMP("graphics/pokemon/combee/overworldf.png", ".4bpp", "-mwidth 4 -mheight 4");
 #endif //OW_POKEMON_OBJECT_EVENTS
@@ -15055,8 +15059,10 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 
     const u32 gMonFrontPic_Vespiquen[] = INCGFX_U32("graphics/pokemon/vespiquen/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Vespiquen[] = INCGFX_U16("graphics/pokemon/vespiquen/normal.pal", ".gbapal");
+    const u16 gMonPalette_VespiquenPatina[] = INCGFX_U16("graphics/pokemon/vespiquen/patina_normal.pal", ".gbapal");
     const u32 gMonBackPic_Vespiquen[] = INCGFX_U32("graphics/pokemon/vespiquen/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Vespiquen[] = INCGFX_U16("graphics/pokemon/vespiquen/shiny.pal", ".gbapal");
+    const u16 gMonShinyPalette_VespiquenPatina[] = INCGFX_U16("graphics/pokemon/vespiquen/patina_shiny.pal", ".gbapal");
     const u8 gMonIcon_Vespiquen[] = INCGFX_U8("graphics/pokemon/vespiquen/icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Vespiquen[] = INCGFX_U8("graphics/pokemon/vespiquen/footprint.png", ".1bpp");

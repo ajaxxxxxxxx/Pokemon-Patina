@@ -2566,13 +2566,13 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .backPicSize = MON_COORDS_SIZE(64, 48),
         .backPicYOffset = 22,
         .backAnimId = BACK_ANIM_TRIANGLE_DOWN,
-        .palette = gMonPalette_Combee,
-        .shinyPalette = gMonShinyPalette_Combee,
+        .palette = gMonPalette_CombeePatina,
+        .shinyPalette = gMonShinyPalette_CombeePatina,
         .iconSprite = gMonIcon_Combee,
         .iconPalIndex = 0,
 #if P_GENDER_DIFFERENCES
-        .paletteFemale = gMonPalette_CombeeF,
-        .shinyPaletteFemale = gMonShinyPalette_CombeeF,
+        .paletteFemale = gMonPalette_CombeePatinaF,
+        .shinyPaletteFemale = gMonShinyPalette_CombeePatinaF,
 #endif //P_GENDER_DIFFERENCES
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(-4, 10, SHADOW_SIZE_S)
@@ -2656,8 +2656,8 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CIRCLE_COUNTERCLOCKWISE,
-        .palette = gMonPalette_Vespiquen,
-        .shinyPalette = gMonShinyPalette_Vespiquen,
+        .palette = gMonPalette_VespiquenPatina,
+        .shinyPalette = gMonShinyPalette_VespiquenPatina,
         .iconSprite = gMonIcon_Vespiquen,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
