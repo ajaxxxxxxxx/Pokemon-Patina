@@ -3180,7 +3180,12 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                         {
                             move = gBattleMons[i].moves[j];
                             enum BattleMoveEffects moveEffect = GetMoveEffect(move);
-                            moveType = GetBattleMoveType(move);
+                            // Anticipation uses the opponent's actual Hidden Power IV type,
+                            // but ignores other dynamic move-type changes as before.
+                            if (moveEffect == EFFECT_HIDDEN_POWER)
+                                moveType = GetDynamicMoveType(GetBattlerMon(i), move, i, ABILITY_NONE, HOLD_EFFECT_NONE, MON_IN_BATTLE);
+                            else
+                                moveType = GetMoveType(move);
 
                             ctx.battlerAtk = i;
                             ctx.battlerDef = battler;
