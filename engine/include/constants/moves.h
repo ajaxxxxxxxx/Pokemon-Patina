@@ -985,6 +985,13 @@ enum __attribute__((packed)) Move
     MOVE_VENOM_SPIT,
     MOVE_TOXIC_SCRATCH,
 
+    MOVE_JINX,
+    MOVE_ENTROPY,
+    MOVE_EVENT_HORIZON,
+    MOVE_SAME_TEMPO,
+    MOVE_LIQUEFY,
+    MOVE_CRYSTALLIZE,
+
     MOVES_COUNT,
 
     // Z Moves
