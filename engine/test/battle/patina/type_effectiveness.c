@@ -78,8 +78,8 @@ static u32 ExpectedFactor(u32 attack, u32 defense, bool32 inverse)
 // include combinations that no species currently possesses.
 SINGLE_BATTLE_TEST("Patina exhaustive standard and inverse type effectiveness")
 {
-    u32 attack;
-    bool32 inverse;
+    u32 attack = 0;
+    bool32 inverse = FALSE;
     for (u32 a = 0; a < ARRAY_COUNT(sTypes); a++)
     {
         PARAMETRIZE { attack = a; inverse = FALSE; }
