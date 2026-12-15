@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_util.h"
+#include "event_data.h"
 #include "test/battle.h"
 
 // Approved modern Patina chart (v1.2). Independent fixture: do not derive
@@ -85,13 +86,18 @@ SINGLE_BATTLE_TEST("Patina exhaustive standard and inverse type effectiveness")
         PARAMETRIZE { attack = a; inverse = TRUE; }
     }
     GIVEN {
-        if (inverse)
-            FLAG_SET(B_FLAG_INVERSE_BATTLE);
         PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); }
         OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_CELEBRATE); }
     } THEN {
+        // The runner resets its flag bookkeeping between parameters; set
+        // and restore the flag explicitly around these direct calculations.
+        bool32 previousInverse = FlagGet(B_FLAG_INVERSE_BATTLE);
+        if (inverse)
+            FlagSet(B_FLAG_INVERSE_BATTLE);
+        else
+            FlagClear(B_FLAG_INVERSE_BATTLE);
         struct DamageContext ctx = {0};
         ctx.battlerAtk = B_BATTLER_0;
         ctx.battlerDef = B_BATTLER_1;
@@ -127,5 +133,9 @@ SINGLE_BATTLE_TEST("Patina exhaustive standard and inverse type effectiveness")
         }
         for (u32 t = 0; t < 3; t++)
             gBattleMons[B_BATTLER_1].types[t] = oldTypes[t];
+        if (previousInverse)
+            FlagSet(B_FLAG_INVERSE_BATTLE);
+        else
+            FlagClear(B_FLAG_INVERSE_BATTLE);
     }
 }
