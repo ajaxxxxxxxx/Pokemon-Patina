@@ -97,7 +97,7 @@ SINGLE_BATTLE_TEST("Patina Damp cures an existing burn when gained")
 {
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_DAMP); Speed(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); Status1(STATUS1_BURN); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); Status1(STATUS1_BURN); Speed(50); }
     } WHEN {
         TURN { MOVE(player, MOVE_SKILL_SWAP, hit: TRUE); }
     } THEN {
