@@ -236,6 +236,20 @@ static void HandleSetEffectAbsorb(struct BattleCalcValues *cv, struct SetEffect 
 
 static void HandleSetEffectRandomFromList(struct BattleCalcValues *cv, struct SetEffect *se)
 {
+    if (cv->move == MOVE_PRISMATIC_BURST)
+    {
+        switch (GetBattleMoveType(cv->move))
+        {
+        case TYPE_FIRE: se->moveEffect = MOVE_EFFECT_BURN; break;
+        case TYPE_WATER: se->moveEffect = MOVE_EFFECT_FREEZE; break;
+        case TYPE_ELECTRIC: se->moveEffect = MOVE_EFFECT_PARALYSIS; break;
+        case TYPE_ICE: se->moveEffect = MOVE_EFFECT_FROSTBITE; break;
+        case TYPE_GRASS: se->moveEffect = MOVE_EFFECT_SLEEP; break;
+        default: return;
+        }
+        SetMoveEffect(cv, se);
+        return;
+    }
     const enum MoveEffect *sRandomFromListEffects = se->additionalEffect->argument.randomMoveEffects;
     u32 validEffectCount = 0;
 
@@ -2833,8 +2847,85 @@ static void HandleSetEffectHealBell(struct BattleCalcValues *cv, struct SetEffec
     }
 }
 
+// Transfer effects share Psych Up's status-move resolution, but not its copy semantics.
 static void HandleSetEffectPsychUp(struct BattleCalcValues *cv, struct SetEffect *se)
 {
+    if (cv->move == MOVE_LEACH || cv->move == MOVE_REDSHIFT)
+    {
+        enum BattlerId user = cv->battlerAtk;
+        enum BattlerId target = se->effectBattler;
+        if (user == target)
+        {
+            SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
+            return;
+        }
+        if (cv->move == MOVE_LEACH)
+        {
+            enum Stat stat = GetHighestStatId(target);
+            s32 drop = cv->abilities[target] == ABILITY_CONTRARY ? 1 : -1;
+            s32 gain = cv->abilities[user] == ABILITY_CONTRARY ? -1 : 1;
+            if (cv->abilities[target] == ABILITY_SIMPLE)
+                drop *= 2;
+            if (cv->abilities[user] == ABILITY_SIMPLE)
+                gain *= 2;
+            if (drop < 0 && (cv->abilities[target] == ABILITY_CLEAR_BODY
+                          || cv->abilities[target] == ABILITY_WHITE_SMOKE
+                          || cv->abilities[target] == ABILITY_FULL_METAL_BODY
+                          || cv->abilities[target] == ABILITY_MIRROR_ARMOR
+                          || (gSideStatuses[GetBattlerSide(target)] & SIDE_STATUS_MIST)))
+                drop = 0;
+            if (drop > 0 && IsBattlerTerrainAffected(target, cv->abilities[target], cv->holdEffects[target], B_TERRAIN_CORROSIVE, gFieldTimers.terrain))
+                drop = 0;
+            if (gain > 0 && IsBattlerTerrainAffected(user, cv->abilities[user], cv->holdEffects[user], B_TERRAIN_CORROSIVE, gFieldTimers.terrain))
+                gain = 0;
+            s32 old = gBattleMons[target].statStages[stat];
+            s32 next = max(MIN_STAT_STAGE, min(MAX_STAT_STAGE, old + drop));
+            if (next == old)
+            {
+                SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
+                return;
+            }
+            if (!cv->onlyChecking)
+            {
+                gBattleMons[target].statStages[stat] = next;
+                gBattleMons[user].statStages[stat] = max(MIN_STAT_STAGE, min(MAX_STAT_STAGE, (s32)gBattleMons[user].statStages[stat] + gain));
+            }
+        }
+        else
+        {
+            bool32 changed = FALSE;
+            for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
+            {
+                s32 delta = gBattleMons[user].statStages[stat] - DEFAULT_STAT_STAGE;
+                if (!delta)
+                    continue;
+                changed = TRUE;
+                if (cv->abilities[target] == ABILITY_CONTRARY)
+                    delta = -delta;
+                if (cv->abilities[target] == ABILITY_SIMPLE)
+                    delta *= 2;
+                if (delta < 0 && (cv->abilities[target] == ABILITY_CLEAR_BODY
+                                || cv->abilities[target] == ABILITY_WHITE_SMOKE
+                                || cv->abilities[target] == ABILITY_FULL_METAL_BODY
+                                || cv->abilities[target] == ABILITY_MIRROR_ARMOR
+                                || (gSideStatuses[GetBattlerSide(target)] & SIDE_STATUS_MIST)))
+                    delta = 0;
+                if (delta > 0 && IsBattlerTerrainAffected(target, cv->abilities[target], cv->holdEffects[target], B_TERRAIN_CORROSIVE, gFieldTimers.terrain))
+                    delta = 0;
+                if (!cv->onlyChecking)
+                {
+                    gBattleMons[target].statStages[stat] = max(MIN_STAT_STAGE, min(MAX_STAT_STAGE, (s32)gBattleMons[target].statStages[stat] + delta));
+                    gBattleMons[user].statStages[stat] = DEFAULT_STAT_STAGE;
+                }
+            }
+            if (!changed)
+            {
+                SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
+                return;
+            }
+        }
+        return;
+    }
     if (cv->onlyChecking)
         return;
 

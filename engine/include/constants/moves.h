@@ -1005,6 +1005,11 @@ enum __attribute__((packed)) Move
     MOVE_TRANSMUTATION,
     MOVE_APPRAISAL,
 
+    MOVE_LEACH,
+    MOVE_SECRET_WARD,
+    MOVE_PRISMATIC_BURST,
+    MOVE_REDSHIFT,
+
     MOVES_COUNT,
 
     // Z Moves

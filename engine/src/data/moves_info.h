@@ -26370,4 +26370,74 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_LaserFocus,
     },
 
+    [MOVE_LEACH] =
+    {
+        .name = COMPOUND_STRING("Leach"),
+        .description = COMPOUND_STRING("Lowers the foe's best stat\nand raises the user's."),
+        .effect = EFFECT_PSYCH_UP,
+        .power = 0,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_PSYCH_UP }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_StrengthSap,
+    },
+
+    [MOVE_SECRET_WARD] =
+    {
+        .name = COMPOUND_STRING("Secret Ward"),
+        .description = COMPOUND_STRING("Costs half the user's HP.\nRaises both defenses by 3."),
+        .effect = EFFECT_STAT_CHANGE_HALF_HP,
+        .power = 0,
+        .type = TYPE_MAGIC,
+        .accuracy = 0,
+        .pp = 5,
+        .target = TARGET_USER_OR_ALLY,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .ignoresProtect = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = STAT_CHANGE_EFFECT_PLUS, .defense = 3, .spDef = 3 }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_CosmicPower,
+    },
+
+    [MOVE_PRISMATIC_BURST] =
+    {
+        .name = COMPOUND_STRING("Prismatic Burst"),
+        .description = COMPOUND_STRING("Hits with a random element.\nMagic users may add status."),
+        .effect = EFFECT_HIT,
+        .power = 65,
+        .type = TYPE_CRYSTAL,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .spellMove = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_RANDOM_FROM_LIST, .chance = 10, .sheerForceOverride = TRUE, .argument.randomMoveEffects = { MOVE_EFFECT_BURN, MOVE_EFFECT_PARALYSIS, MOVE_EFFECT_FREEZE } }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_TriAttack,
+    },
+
+    [MOVE_REDSHIFT] =
+    {
+        .name = COMPOUND_STRING("Redshift"),
+        .description = COMPOUND_STRING("Passes the user's stat\nchanges to the foe."),
+        .effect = EFFECT_PSYCH_UP,
+        .power = 0,
+        .type = TYPE_COSMIC,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_PSYCH_UP }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_PsychUp,
+    },
+
 };

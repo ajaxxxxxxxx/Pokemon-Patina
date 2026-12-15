@@ -7687,6 +7687,12 @@ static inline uq4_12_t GetParentalBondModifier(enum BattlerId battlerAtk)
 
 uq4_12_t GetSameTypeAttackBonusModifier(struct DamageContext *ctx)
 {
+    if (ctx->move == MOVE_PRISMATIC_BURST)
+    {
+        if (IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_CRYSTAL))
+            return ctx->abilities[ctx->battlerAtk] == ABILITY_ADAPTABILITY ? UQ_4_12(2.0) : UQ_4_12(1.5);
+        return UQ_4_12(1.0);
+    }
     if (ctx->moveType != TYPE_MYSTERY)
     {
         if ((IS_BATTLER_OF_TYPE(ctx->battlerAtk, ctx->moveType) && ctx->move != MOVE_STRUGGLE)
@@ -10037,7 +10043,7 @@ bool32 AreBattlersOfSameGender(enum BattlerId battler1, enum BattlerId battler2)
 // Spell-exclusive effects must use the same eligibility in battle resolution and AI.
 bool32 IsSpellAdditionalEffectEligible(enum BattlerId battler, enum Move move, const struct AdditionalEffect *additionalEffect)
 {
-    if ((move == MOVE_HEX && additionalEffect->moveEffect == MOVE_EFFECT_RANDOM_FROM_LIST)
+    if (((move == MOVE_HEX || move == MOVE_PRISMATIC_BURST) && additionalEffect->moveEffect == MOVE_EFFECT_RANDOM_FROM_LIST)
      || (move == MOVE_OMINOUS_WIND && additionalEffect->moveEffect == MOVE_EFFECT_RANDOM_COMBAT_STAT_MINUS)
      || (move == MOVE_CONFUSE_RAY && additionalEffect->moveEffect == MOVE_EFFECT_DISABLE)
      || (move == MOVE_MAGIC_POWDER && additionalEffect->moveEffect == MOVE_EFFECT_CLEAR_SMOG))

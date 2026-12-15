@@ -5791,6 +5791,12 @@ void SetTypeBeforeUsingMove(enum Move move, enum BattlerId battler, enum Ability
                               MON_IN_BATTLE
                             );
 
+    if (move == MOVE_PRISMATIC_BURST)
+    {
+        static const enum Type elements[] = { TYPE_FIRE, TYPE_WATER, TYPE_ELECTRIC, TYPE_ICE, TYPE_GRASS };
+        moveType = elements[RandomUniform(RNG_PRISMATIC_BURST, 0, ARRAY_COUNT(elements) - 1)];
+    }
+
     if (moveType != TYPE_NONE)
         gBattleStruct->dynamicMoveType = moveType;
 
