@@ -11,6 +11,7 @@ on:
         options:
           - patina
           - all
+          - types
         default: patina
 permissions:
   contents: read
@@ -44,12 +45,14 @@ jobs:
             SUITE=${SUITE:-patina}
           fi
           case "$SUITE" in
-            patina|all) ;;
+            patina|all|types) ;;
             *) echo "::error::Unknown regression suite: $SUITE"; exit 1 ;;
           esac
           echo "Selected regression suite: $SUITE"
           if [ "$SUITE" = all ]; then
             make -j2 check 2>&1 | tee patina-regression.log
+          elif [ "$SUITE" = types ]; then
+            make -j2 check PATINA_TEST_CATEGORY=types 2>&1 | tee patina-regression.log
           else
             make -j2 check TESTS="Patina" 2>&1 | tee patina-regression.log
           fi
