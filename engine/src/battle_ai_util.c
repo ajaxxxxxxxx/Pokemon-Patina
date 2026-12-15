@@ -924,6 +924,13 @@ static void AI_ApplyModifiersAfterDmgRoll(struct DamageContext *ctx, struct Simu
     simDamage->random = HandleKOThroughBerryReduction(ctx, simDamage->random);
 }
 
+void AI_SetTypeBeforeUsingMove(enum Move move, enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect)
+{
+    SetTypeBeforeUsingMove(move == MOVE_PRISMATIC_BURST ? MOVE_NONE : move, battler, ability, holdEffect);
+    if (move == MOVE_PRISMATIC_BURST)
+        gBattleStruct->dynamicMoveType = TYPE_CRYSTAL;
+}
+
 struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
     struct SimulatedDamage simDamage = {0};
@@ -989,12 +996,43 @@ struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId
     }
 
     // Type setup clears the dynamic category; resolve category after type.
-    SetTypeBeforeUsingMove(move, battlerAtk, ctx.abilities[battlerAtk], ctx.holdEffects[battlerAtk]);
+    AI_SetTypeBeforeUsingMove(move, battlerAtk, ctx.abilities[battlerAtk], ctx.holdEffects[battlerAtk]);
     SetDynamicMoveCategory(battlerAtk, battlerDef, move);
 
     ctx.moveType = GetBattleMoveType(move);
     ctx.isCrit = ShouldCalcCritDamage(&ctx);
     ctx.typeEffectivenessModifier = aiCalc->typeEffectiveness = CalcTypeEffectivenessMultiplier(&ctx);
+    if (move == MOVE_PRISMATIC_BURST)
+    {
+        static const enum Type elements[] = { TYPE_FIRE, TYPE_WATER, TYPE_ELECTRIC, TYPE_ICE, TYPE_GRASS };
+        u32 sumMin = 0, sumMedian = 0, sumMax = 0, sumRandom = 0, sumEffectiveness = 0;
+        for (u32 i = 0; i < ARRAY_COUNT(elements); i++)
+        {
+            struct SimulatedDamage roll = {0};
+            ctx.moveType = gBattleStruct->dynamicMoveType = elements[i];
+            ctx.typeEffectivenessModifier = CalcTypeEffectivenessMultiplier(&ctx);
+            sumEffectiveness += ctx.typeEffectivenessModifier;
+            if (ctx.typeEffectivenessModifier && !IsDamageMoveUnusable(&ctx))
+            {
+                u32 damage = CalculateMoveDamageVars(&ctx);
+                roll.minimum = GetDamageByRollType(damage, DMG_ROLL_LOWEST);
+                roll.median = GetDamageByRollType(damage, DMG_ROLL_MEDIAN);
+                roll.maximum = GetDamageByRollType(damage, DMG_ROLL_HIGHEST);
+                roll.random = roll.median;
+                AI_ApplyModifiersAfterDmgRoll(&ctx, &roll);
+            }
+            sumMin += roll.minimum;
+            sumMedian += roll.median;
+            sumMax += roll.maximum;
+            sumRandom += roll.random;
+        }
+        simDamage.minimum = sumMin / ARRAY_COUNT(elements);
+        simDamage.median = sumMedian / ARRAY_COUNT(elements);
+        simDamage.maximum = sumMax / ARRAY_COUNT(elements);
+        simDamage.random = sumRandom / ARRAY_COUNT(elements);
+        aiCalc->typeEffectiveness = sumEffectiveness / ARRAY_COUNT(elements);
+        goto cleanup;
+    }
 
     u32 movePower = GetMovePower(move);
 
@@ -1048,6 +1086,7 @@ struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId
         simDamage.random = 0;
     }
 
+cleanup:
     // Undo temporary settings
     if (toggledGimmickAtk)
         SetActiveGimmick(battlerAtk, GIMMICK_NONE);
@@ -1425,10 +1464,21 @@ uq4_12_t AI_GetMoveEffectiveness(enum Move move, enum BattlerId battlerAtk, enum
     ctx.holdEffects[ctx.battlerAtk] = gAiLogicData->holdEffects[battlerAtk];
     ctx.holdEffects[ctx.battlerDef] = gAiLogicData->holdEffects[battlerDef];
 
-    SetTypeBeforeUsingMove(move, battlerAtk, ctx.abilities[battlerAtk], ctx.holdEffects[battlerAtk]);
+    AI_SetTypeBeforeUsingMove(move, battlerAtk, ctx.abilities[battlerAtk], ctx.holdEffects[battlerAtk]);
     ctx.moveType = GetBattleMoveType(move);
     typeEffectiveness = CalcTypeEffectivenessMultiplier(&ctx);
-
+    if (move == MOVE_PRISMATIC_BURST)
+    {
+        static const enum Type elements[] = { TYPE_FIRE, TYPE_WATER, TYPE_ELECTRIC, TYPE_ICE, TYPE_GRASS };
+        u32 total = 0;
+        for (u32 i = 0; i < ARRAY_COUNT(elements); i++)
+        {
+            ctx.moveType = gBattleStruct->dynamicMoveType = elements[i];
+            total += CalcTypeEffectivenessMultiplier(&ctx);
+        }
+        typeEffectiveness = total / ARRAY_COUNT(elements);
+        gBattleStruct->dynamicMoveType = TYPE_NONE;
+    }
 
     RestoreBattlerData(battlerAtk);
     RestoreBattlerData(battlerDef);
