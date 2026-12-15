@@ -49,7 +49,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_DAMP] =
     {
         .name = _("Damp"),
-        .description = COMPOUND_STRING("Stops explosions and burns."),
+        .description = COMPOUND_STRING("Blocks blasts, debris, burn."),
         .aiRating = 4,
         .breakable = TRUE,
     },
