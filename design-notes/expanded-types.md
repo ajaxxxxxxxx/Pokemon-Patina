@@ -1,6 +1,6 @@
 # Patina Expanded Types (Mega Patina)
 
-Status: type chart v1.1 implemented; other proposals remain exploratory unless separately approved. Branch: PatinaExpandedTypes, based on main. Preserve base Patina and demo separately. Unmentioned matchups are not approved or rejected.
+Status: engine baseline 4d8351f passed the full regression suite. Implemented mechanics and pending design proposals are distinguished below. Branch: PatinaExpandedTypes, based on main. Preserve base Patina and demo separately. Unlisted matchups involving expanded types are neutral in the implemented chart.
 
 ## Design direction
 
@@ -18,9 +18,9 @@ The engine implements the following chart in `engine/src/data/types_info.h`. All
 | Cosmic | Cosmic, Dragon | Normal, Steel | None | Cosmic, Bug, Poison | Normal, Fire, Electric, Ice, Sound, Acid | None |
 | Magic | Crystal, Dragon | Normal, Psychic, Ghost, Dark, Fairy, Steel | None | Crystal | Normal, Psychic, Ghost, Dark, Fairy | None |
 
-Sound and Ground mutually resist. Ghost attacks Sound neutrally; Sound attacks Ghost for zero damage. Sound has no natural weaknesses. Acid and Fire, Acid and Fairy, Crystal and Electric, and Fighting attacking Cosmic are neutral in the relevant revised directions.
+Magic and Poison are neutral in both directions. Magic Hidden Power triggers Anticipation against Dragon or Crystal, not Poison. Sound and Ground mutually resist. Ghost attacks Sound neutrally; Sound attacks Ghost for zero damage. Sound has no natural weaknesses. Acid and Fire, Acid and Fairy, Crystal and Electric, and Fighting attacking Cosmic are neutral in the relevant revised directions.
 
-Modern-generation 23x23 matrix totals: 74 super effective, 105 resisted, 11 immune, 339 neutral (529 cells). Engine commit: 89743ec346db9f9cc9057c135275c94cfb17f15f.
+Historical v1.1 modern-generation 23x23 matrix totals: 74 super effective, 105 resisted, 11 immune, 339 neutral (529 cells). Engine commit: 89743ec346db9f9cc9057c135275c94cfb17f15f.
 
 ### Conceptual identities
 
@@ -38,25 +38,27 @@ Magic: Braixen/Delphox, Misdreavus/Mismagius, Hatterene family, Hoopa, Alakazam,
 
 ## Type-dependent move specialization
 
-Curse is a precedent: a move may behave differently depending on its user's current type. Consider a new Spell flag independent of move typing, and reuse the existing soundMove flag. Magic and Sound users may unlock individually defined alternate or enhanced effects, including selected Z-Move effects inherited from the base move. Preserve elemental coverage types; flags do not automatically grant STAB or alter typing. Do not assume every flagged move receives a bonus. Favor technical utility over blanket damage multipliers; Boomburst already strong. Consider Magic/Ghost Curse precedence, Magic/Sound overlap, type changes, Z-Move base identity, ability interactions, AI evaluation, descriptions and testing. Specific bonuses are undecided.
+Curse is a precedent: a move may behave differently depending on its user's current type. The implemented Spell flag is independent of move typing, as is the existing soundMove flag. Magic and Sound users may unlock individually defined alternate or enhanced effects, including selected Z-Move effects inherited from the base move. Preserve elemental coverage types; flags do not automatically grant STAB or alter typing. Do not assume every flagged move receives a bonus. Favor technical utility over blanket damage multipliers; Boomburst already strong. Consider Magic/Ghost Curse precedence, Magic/Sound overlap, type changes, Z-Move base identity, ability interactions, AI evaluation, descriptions and testing. Implemented specializations and pending proposals are distinguished below.
 
 ## Existing terrain inventory
 
-Engine enum BattleTerrain: NONE, GRASSY, MISTY, ELECTRIC, PSYCHIC. Four actual terrains, each supports temporary/permanent battle starting conditions. Modern effects: Grassy boosts Grass and heals grounded Pokemon, reduces Earthquake/Bulldoze/Magnitude; Electric boosts Electric and prevents sleep; Psychic boosts Psychic and blocks opposing priority against grounded targets; Misty prevents status/confusion and halves Dragon damage to grounded targets (no general Fairy boost). Ordinary duration 5 turns, Terrain Extender 8. Review Persistent/Insistent for any new terrain. Rooms and weather are distinct.
+The four original terrains (Grassy, Misty, Electric, Psychic), alongside the implemented Enchanted, Corrosive and Spooky terrains, each supports temporary/permanent battle starting conditions. Modern effects: Grassy boosts Grass and heals grounded Pokemon, reduces Earthquake/Bulldoze/Magnitude; Electric boosts Electric and prevents sleep; Psychic boosts Psychic and blocks opposing priority against grounded targets; Misty prevents status/confusion and halves Dragon damage to grounded targets (no general Fairy boost). Ordinary duration 5 turns, Terrain Extender 8. Review Persistent/Insistent for any new terrain. Rooms and weather are distinct.
 
-## Prospective Spell inventory (review required)
+## Implemented Spell membership
 
-Core: Mystical Fire, Magical Leaf, Mystical Power, Curse, Hex, Magic Powder, Magic Coat, Magic Room, Trick Room, Wonder Room, Trick, Switcheroo, Imprison, Wish, Healing Wish, Lunar Dance, Heal Block, Destiny Bond, Grudge, Nightmare, Spite, Will-O-Wisp, Ominous Wind, Ancient Power, Future Sight, Doom Desire, Teleport, Ally Switch, Skill Swap, Role Play, Entrainment, Power Swap, Guard Swap, Speed Swap, Power Split, Guard Split, Topsy-Turvy, Disable, Encore, Hypnosis, Confuse Ray, Miracle Eye, Foresight, Odor Sleuth (borderline), Reflect, Light Screen, Safeguard, Lucky Chant, Crafty Shield, Mat Block (borderline), Aromatherapy, Purify, Life Dew, Lunar Blessing, Moonlight, Morning Sun, Synthesis, Recover (borderline), Strength Sap, Ingrain (borderline), Forest's Curse, Trick-or-Treat, Conversion, Conversion 2, Reflect Type, Gravity, Telekinesis, Magnet Rise, Embargo, Recycle, Instruct, After You, Quash, Follow Me, Rage Powder (borderline), Helping Hand (borderline), Heal Pulse.
-Elemental/offensive candidates: Weather Ball, Terrain Pulse, Nature Power, Secret Power, Hidden Power, Tri Attack, Energy Ball, Shadow Ball, Dark Pulse, Psychic, Psyshock, Psybeam, Extrasensory, Stored Power, Power Trip (borderline), Dazzling Gleam, Moonblast, Draining Kiss, Aura Sphere, Focus Blast, Power Gem, Mystical Fire, Magical Leaf, Fire Blast, Blizzard, Thunder, Earth Power, Solar Beam, Solar Blade (borderline), Scald (borderline), Ice Beam, Thunderbolt, Flamethrower, Surf (borderline), Hydro Pump (borderline), Discharge (borderline), Eerie Spell, Spirit Shackle (borderline), Astral Barrage, Glacial Lance (borderline), Expanding Force, Psystrike, Photon Geyser, Prismatic Laser, Judgment, Multi-Attack (borderline), Revelation Dance, Relic Song, Sparkly Swirl. Prefer narrower core list first; generic elemental attacks are optional and need a reason beyond learnset coverage. Spell classification does not change move type.
+21 flagged moves: Confuse Ray, Curse, Will-O-Wisp, Aromatherapy, Magical Leaf, Ominous Wind, Hex, Mystical Fire, Dazzling Gleam, Spirit Shackle, Magic Powder, Sparkle, Sorcery, Arcane Blast, Spellstorm, Wand Strike, Hex Strike, Charm Strike, Arcane Impact, Quick Spell, Incantation.
 
-## Existing Sound flags (verified engine/src/data/moves_info.h)
+Destiny Bond, Sing and Heal Bell are not Spell-flagged in this baseline. Forest's Curse, Hypnosis and Trick remain unflagged. Additional flags require a separate decision.
 
-32 entries: Growl, Roar, Sing, Supersonic, Screech, Snore, Perish Song, Heal Bell, Uproar, Hyper Voice, Metal Sound, Grass Whistle, Bug Buzz, Chatter, Round, Echoed Voice, Relic Song, Snarl, Noble Roar, Disarming Voice, Parting Shot, Boomburst, Confide, Sparkling Aria, Clanging Scales, Clangorous Soul, Overdrive, Eerie Spell, Torch Song, Alluring Voice, Psychic Noise, Clangorous Soulblaze (Z-Move).
-Prospective additional sound flags (not currently flagged): Howl, Yawn, Chilling Water (not recommended unless acoustic justification), Coaching, Helping Hand, Instruct, Encore, Taunt, Torment, Quash, Noble Roar already flagged. Prefer Howl and explicit vocal/communication moves only after checking Soundproof implications; do not automatically flag generic support moves. Sound moves can retain elemental types (Bug Buzz, Overdrive, Torch Song, Sparkling Aria, Snarl, etc.). Distinguish flag membership, move retyping and special effects as separate decisions.
+## Implemented Sound flags
+
+37 entries explicitly flagged TRUE in moves_info.h: Growl, Roar, Sing, Supersonic, Screech, Snore, Perish Song, Heal Bell, Uproar, Hyper Voice, Metal Sound, Grass Whistle, Bug Buzz, Chatter, Round, Echoed Voice, Relic Song, Snarl, Noble Roar, Disarming Voice, Parting Shot, Boomburst, Confide, Sparkling Aria, Clanging Scales, Clangorous Soul, Overdrive, Eerie Spell, Torch Song, Alluring Voice, Psychic Noise, Clangorous Soulblaze, Ear Splitter, Power Chord, Sonic Wave, Sonic Cutter, Shout. Generation-conditional flags, if any, remain governed by the source.
+
+Sound typing alone does not imply Soundproof interaction; the flag controls that behavior. Hyper Voice remains Normal. Encore is Normal and unflagged.
 
 ## Expanded field mechanics — user design pass
 
-### Enchanted Terrain (implemented, testing pending)
+### Enchanted Terrain (implemented)
 - Grounded users gain 1.1x accuracy for Magic-type or Spell-flagged moves (once), and double intrinsic secondary chances except flinch, item or independent ability triggers; no stacking with other doubling effects, cap 100%.
 
 ### Meteor Shower (registered weather, replaces Astral Terrain concept)
@@ -71,25 +73,15 @@ Prospective additional sound flags (not currently flagged): Howl, Yawn, Chilling
 ### Sound and weather
 - Sound-type damage is multiplied by 0.9 in ordinary rain, heavy rain, Sandstorm and Strong Winds, but not Acid Rain. Uses resolved move type, not soundMove flag.
 
-### Corrosive Terrain (implemented, testing pending)
+### Corrosive Terrain (implemented)
 - Grounded Acid Pokemon heal 1/16 max HP each turn. Grounded Pokemon on both sides cannot gain stat stages, including Contrary-adjusted increases; existing stages remain. Airborne Pokemon are unaffected. No status immunity or healing multiplier.
 
 ### Shared implementation considerations (not approved implementation)
 Use normal terrain/weather duration and replacement rules as initial defaults; consider Terrain Extender, weather rocks, Persistent, Insistent, grounding, Terrain Pulse, Nature Power, Weather Ball, AI, UI, and battle messages. Avoid changes to engine until approved. No new field setters, items, names beyond those above, or numerical values beyond user proposals are finalized.
 
-## Spell candidate secondary-effect audit
+## Implemented move retyping and Spell flags
 
-Source: engine/src/data/moves_info.h on PatinaExpandedTypes. Modern-generation values assumed; generation-dependent entries noted. Initial Spell membership is approved in the section below; other candidates remain unapproved.
-
-Chance-based effects: Ancient Power and Ominous Wind (10% all five combat stats +1); Tri Attack (20% random burn/paralysis/freeze); Energy Ball, Psychic, Focus Blast, Earth Power (10% target Sp. Def -1); Shadow Ball (20% target Sp. Def -1); Psybeam (10% confusion); Moonblast (30% target Sp. Atk -1, 10% in GEN_CHAMPIONS); Fire Blast and Flamethrower (10% burn); Scald (30% burn); Blizzard (10% freeze); Ice Beam (10% Frostbite, Patina-specific); Thunder and Discharge (30% paralysis); Thunderbolt (10% paralysis); Relic Song (10% sleep, plus species form mechanic). Dark Pulse (20% flinch) and Extrasensory (10% flinch) explicitly excluded from Enchanted doubling. Secret Power is context-dependent and needs separate resolver review.
-
-Guaranteed additional effects: Mystical Fire (target Sp. Atk -1), Mystical Power (user Sp. Atk +1), Eerie Spell (last move PP reduction), Spirit Shackle (trap), Sparkly Swirl (party status cure), Draining Kiss (75% damage recovery), Prismatic Laser (recharge). No chance increase applicable.
-
-Other damaging candidates have no random secondary effect; conditional power/type/targeting, delayed damage, charging, perfect accuracy and defense-selection are primary mechanics. Status candidates have primary effects rather than chance-based damaging-move secondary effects; accuracy is separate. Heal Pulse is the correct name (not Healing Pulse). No changes to flags or move definitions.
-
-## Approved Spell flags and expanded move retyping
-
-User-approved design selections; implementation deferred. Spell membership, move typing and special effects are independent. Other candidates remain undecided, not automatically rejected. Retyping alone does not add a Spell or soundMove flag.
+Current engine selections at the passing baseline. Spell membership, move typing and special effects are independent. Other candidates remain undecided, not automatically rejected. Retyping alone does not add a Spell or soundMove flag.
 
 | Move | Existing type | Add Spell flag | Approved new type |
 |---|---|---|---|
@@ -100,7 +92,7 @@ User-approved design selections; implementation deferred. Spell membership, move
 | Hex | Ghost | Yes | Unchanged |
 | Dazzling Gleam | Fairy | Yes | Unchanged |
 | Curse | Ghost | Yes | Unchanged |
-| Destiny Bond | Ghost | Yes | Unchanged |
+| Destiny Bond | Ghost | No | Unchanged |
 | Will-O-Wisp | Fire | Yes | Unchanged |
 | Confuse Ray | Ghost | Yes | Unchanged |
 | Magic Powder | Psychic | Yes | Unchanged |
@@ -117,24 +109,24 @@ User-approved design selections; implementation deferred. Spell membership, move
 | Light Screen | Psychic | No | Magic |
 | Power Split | Psychic | No | Magic |
 | Guard Split | Psychic | No | Magic |
-| Wish | Normal | Not decided | Magic |
-| Safeguard | Normal | Not decided | Magic |
-| Lucky Chant | Normal | Not decided | Magic |
+| Wish | Normal | No | Magic |
+| Safeguard | Normal | No | Magic |
+| Lucky Chant | Normal | No | Magic |
 | Gravity | Psychic | No | Cosmic |
 | Future Sight | Psychic | No | Cosmic |
 | Doom Desire | Steel | No | Cosmic |
-| Healing Wish | Psychic | Not decided | Cosmic |
-| Lunar Dance | Psychic | Not decided | Cosmic |
-| Lunar Blessing | Psychic | Not decided | Cosmic |
-| Moonlight | Fairy | Not decided | Cosmic |
-| Encore | Normal | Not decided | Sound |
-| Instruct | Psychic | Not decided | Sound |
-| After You | Normal | Not decided | Sound |
-| Follow Me | Normal | Not decided | Sound |
+| Healing Wish | Psychic | No | Cosmic |
+| Lunar Dance | Psychic | No | Cosmic |
+| Lunar Blessing | Psychic | No | Cosmic |
+| Moonlight | Fairy | No | Cosmic |
+| Encore | Normal | No | Unchanged |
+| Instruct | Psychic | No | Sound |
+| After You | Normal | No | Sound |
+| Follow Me | Normal | No | Sound |
 
-Totals: 12 approved Spell flags (6 damaging, 6 status), 13 Magic retypes, 7 Cosmic retypes, 4 Sound retypes. Eerie Spell retains its existing soundMove flag. Explicitly removed Spell flags: Forest's Curse, Hypnosis, Trick. Their former Spell-specific effects are withdrawn from the active Spell plan; Trick's previously proposed trapping effect is explicitly rejected; retain ordinary held-item swapping with no Magic-user specialization. Forest's Curse grounding is no longer an active Spell specialization. No new flag approvals are inferred from retyping.
+The table records the original move selections as implemented; additional custom Spell moves are listed above. Encore was reverted to Normal during regression cleanup. Trick retains ordinary held-item swapping and no Magic-user specialization.
 
-## Initial Magic-user Spell specializations
+## Magic-user Spell specializations and pending proposals
 
 These are user-directed design rules for the approved Spell moves. Unless specified otherwise, ordinary users retain their normal effects, and Magic-user additions supplement those effects. The user's current Magic typing qualifies; unresolved cases are not implementation authorization.
 
@@ -146,11 +138,11 @@ These are user-directed design rules for the approved Spell moves. Unless specif
 | Magical Leaf | Retains 60 BP, perfect accuracy and single-target targeting in all formats. Magic users bypass Protect and ignore positive target Sp. Def stages (negative stages still apply). | Specified; supersedes proposed spread targeting and spread penalty bypass. |
 | Hex | After damage, checks whether target is unstatused and has a 20% chance to inflict a random status. Initial damage cannot benefit from status inflicted by that hit. | Specified; eligible status pool and immunity selection remain open. |
 | Dazzling Gleam | No spread-damage reduction when used by Magic types. | Specified |
-| Curse | Magic Curse replaces target's ability with one of Simple, Insomnia, Damp, Oblivious, Color Change, Tangled Feet, Klutz, Cursed Body or Wimp Out, each with equal probability (1/9). Supersedes earlier defensive stat-drop concept. | Specified; protected abilities, duplicate roll handling, duration, cost and Ghost/Magic precedence open. |
-| Destiny Bond | Normal effect when used against an opponent. When targeting an ally, establishes reciprocal bond: if caster faints, ally heals by 50% of caster HP; if ally faints, caster heals by 50% of ally HP. Clears when either participant switches, with Destiny Bond-style clearing. | Specified concept; maximum HP basis recommended, duration/expiry, faint causes and simultaneous fainting open. |
+| Curse | Magic Curse replaces target's ability with one of Simple, Insomnia, Damp, Oblivious, Color Change, Tangled Feet, Klutz, Cursed Body or Wimp Out, each with equal probability (1/9). Supersedes earlier defensive stat-drop concept. | Specified; protected abilities, duplicate roll handling, duration, cost and Ghost Curse takes precedence for Ghost/Magic users (regression tested). |
+| Destiny Bond (pending proposal, not Spell-flagged) | Normal effect when used against an opponent. When targeting an ally, establishes reciprocal bond: if caster faints, ally heals by 50% of caster HP; if ally faints, caster heals by 50% of ally HP. Clears when either participant switches, with Destiny Bond-style clearing. | Specified concept; maximum HP basis recommended, duration/expiry, faint causes and simultaneous fainting open. |
 | Will-O-Wisp | Perfect accuracy like Poison-type Toxic. If target is immune to Burn, inflict frostburn instead; fail if immune to both. | Specified; interpret frostburn as existing Patina Frostbite pending confirmation. Existing nonvolatile status rules still apply. |
 | Confuse Ray | Confuses and applies Disable to target's last used move. | Specified; independent success/failure of effects remains open. |
-| Magic Powder | For Magic users, bypasses Substitute and resets all target stat changes (positive and negative). Base move changes target to pure Magic instead of Psychic for every user. | Specified; existing powder immunities and whether reset requires successful type change remain open. |
+| Magic Powder | For Magic users, bypasses Substitute and resets all target stat changes (positive and negative). The implemented base move changes target to pure Psychic for every user. | Specified; existing powder immunities and whether reset requires successful type change remain open. |
 
 | Aromatherapy | Retains normal party status cure; when used by a Magic-type Pokemon, grants the user's team status immunity for two turns. | Specified; recommend side-wide protection against new nonvolatile statuses including Patina custom statuses, with exact volatile scope, turn counting, refresh and bypass rules to be confirmed. |
 
@@ -160,7 +152,14 @@ These are user-directed design rules for the approved Spell moves. Unless specif
 
 ### Implementation review (recommendations, not additional approvals)
 
-Use normal move-defined secondary-effect probability hooks for Ominous Wind and Hex so Enchanted Terrain/Serene Grace follow established nonstacking rules. Recommend random combat stats only (Attack, Defense, Sp. Atk, Sp. Def, Speed), excluding accuracy/evasion, as in Corroded. Consider status immunity handling without rerolling unless explicitly chosen. Dazzling Gleam bypasses the spread damage multiplier only, not other damage modifiers. Will-O-Wisp perfect accuracy does not bypass Protect or ordinary status immunity; check whether semi-invulnerable targeting should follow Poison-type Toxic precedent. Consider retaining original Ghost Curse behavior for Ghost/Magic until precedence is decided. For Destiny Bond ally healing, recommend fallen partner maximum HP as basis, one resolution then clear, no revival, no healing a fainted partner. Magical Leaf is verified single-target (TARGET_SELECTED in moves_info.h); retain targeting for all users and formats. Magic users bypass Protect and positive target Sp. Def stages, not negative stages or non-stage defensive modifiers. Protect bypass does not automatically bypass Substitute or other special protections. For Spirit Shackle, recommend clearing positive Speed stages only, preserving existing drops, and tying prevention to the caster's presence; assess separately from normal trapping immunity. Magic Curse's ability pool is uniform; recommend normal ability replacement restrictions and restoration on switching, with no reroll for an unchanged ability. These are recommendations, not finalized rules. Z-Move enhancements and detailed testing remain open.
+Use normal move-defined secondary-effect probability hooks for Ominous Wind and Hex so Enchanted Terrain/Serene Grace follow established nonstacking rules. Recommend random combat stats only (Attack, Defense, Sp. Atk, Sp. Def, Speed), excluding accuracy/evasion, as in Corroded. Consider status immunity handling without rerolling unless explicitly chosen. Dazzling Gleam bypasses the spread damage multiplier only, not other damage modifiers. Will-O-Wisp perfect accuracy does not bypass Protect or ordinary status immunity; check whether semi-invulnerable targeting should follow Poison-type Toxic precedent. Ghost/Magic uses original Ghost Curse behavior. For Destiny Bond ally healing, recommend fallen partner maximum HP as basis, one resolution then clear, no revival, no healing a fainted partner. Magical Leaf is verified single-target (TARGET_SELECTED in moves_info.h); retain targeting for all users and formats. Magic users bypass Protect and positive target Sp. Def stages, not negative stages or non-stage defensive modifiers. Protect bypass does not automatically bypass Substitute or other special protections. For Spirit Shackle, recommend clearing positive Speed stages only, preserving existing drops, and tying prevention to the caster's presence; assess separately from normal trapping immunity. Magic Curse's ability pool is uniform; recommend normal ability replacement restrictions and restoration on switching, with no reroll for an unchanged ability. These are recommendations, not finalized rules. Unimplemented enhancements remain proposals, not current behavior.
+
+## Regression-tested engine rules
+
+- Hidden Power has Cosmic base typing but resolves its actual type from IVs across the expanded type pool. Anticipation and AI evaluation use the resolved type.
+- Magic-exclusive secondary effects use the shared battle-engine eligibility helper in AI evaluation. Sheer Force applies to eligible native secondary effects, not spell-only bonuses; native effects are suppressed while Magic Mystical Fire retains screen breaking.
+- AI stat-loss switching evaluates relevant effective attacking categories: severe relevant losses can justify switching to an unfavorable matchup; unaffected effective mixed coverage can justify staying.
+- The full regression baseline has 5,540 passes, zero unexpected or known failures, nine expected failures and 390 TODO cases. Sleep Clause and excluded legacy/Champions cases are not active coverage. Eight deferred upstream cases (Neutralizing Gas, AI, Cud Chew, Mirror Armor, Embargo) are disabled, not fixed.
 
 ## Next decisions
 
@@ -168,16 +167,16 @@ Use normal move-defined secondary-effect probability hooks for Ominous Wind and 
 - Resolve expanded field mechanics parameters and interactions above.
 - Playtest the implemented v1.1 chart and review matchup balance.
 - Approve species reclassification and move retyping separately.
-- Resolve remaining Spell effects, Z-Move effects, and detailed tests before engine changes.
+- Review unimplemented Spell and Z-Move proposals separately.
 
 ### Focusing Lens
-- Crystal status move, 10 PP, self-targeting. Default +1 Defense and Sp. Def; sun (ordinary or primal) +1 Sp. Atk and Speed; Meteor Shower +1 Sp. Def and cures the user's nonvolatile status, including Corroded. Modes replace each other; suppressed weather uses default. Cosmic Power animation reused. Learnset distribution deferred.
+- Crystal status move, 10 PP, self-targeting. Default +1 Defense and Sp. Def; sun (ordinary or primal) +1 Sp. Atk and Speed; Meteor Shower +1 Sp. Def and cures the user's nonvolatile status, including Corroded. Modes replace each other; suppressed weather uses default. Cosmic Power animation reused. AI handles Simple/Contrary, terrain blocking stat boosts and the +4 cutoff; predicts weather only from faster allied weather moves in doubles, not opponent weather or singles predictions. Learnset distribution remains separate.
 
-### Spooky Terrain (implemented, testing pending)
+### Spooky Terrain (implemented)
 - Ghost status setter, 10 PP. Standard terrain duration and replacement. Grounded sleeping or Comatose Pokemon on either side lose 1/8 maximum HP per turn (minimum 1), independently of Bad Dreams, Nightmare and weather; Magic Guard prevents damage, Overcoat and Safety Goggles do not. Rest remains usable. Grounded Normal defensive type component is neutral against Ghost, including inverse battles; other type factors are preserved. No blanket Ghost damage boost or Fighting/Normal immunity bypass. Reuses Psychic Terrain visuals; Nature Power becomes Shadow Ball, Terrain Pulse becomes Ghost, Secret Power lowers Sp. Def. No dedicated seed or learnset distribution yet.
 
 ### Additional move suite and breeding policy
-- Regional forms and regional-exclusive evolutions retain ancestral Egg Groups. Curated egg moves may recover stronger attacks of the lost typing; do not automatically grant every ancestral attack.
+- Regional offspring inherit the mother's regional form, or the non-Ditto parent's form when breeding with Ditto, including ordinary and Paldean Tauros and Shellos forms. Regional forms and regional-exclusive evolutions retain ancestral Egg Groups. Curated egg moves may recover stronger attacks of the lost typing; do not automatically grant every ancestral attack.
 - Crystal: Diamond Edge (Air Cutter analogue), Crystal Edge (Razor Leaf analogue), Gleam (Mud-Slap analogue). Rollout is common early Crystal-family coverage; Twin Beam (unchanged Psychic typing) is midgame coverage around level 35 for suitable Crystal and Magic families.
 - Acid and Acid Spray become Acid; retain existing Poison-family access. Tar Pit is an Acid Sand Tomb analogue.
 - Comet Punch becomes Cosmic; preserve existing compatibility.
