@@ -199,14 +199,24 @@ bool32 CanAnyStatChange(struct BattleCalcValues *cv, struct StatChange *st)
         for (enum Stat j = STAT_ATK; j < NUM_BATTLE_STATS; j++)
         {
             st->stat = sAccurateStatOrder[j];
-            st->stage = cv->move == MOVE_FOCUSING_LENS
+            if (cv->move == MOVE_LEACH || cv->move == MOVE_REDSHIFT)
+            {
+                if (cv->battlerDef != gBattlerTarget || cv->battlerDef == cv->battlerAtk)
+                    continue;
+                if (cv->move == MOVE_LEACH)
+                    st->stage = st->stat == GetHighestStatId(cv->battlerDef) ? -1 : 0;
+                else
+                    st->stage = gBattleMons[cv->battlerAtk].statStages[st->stat] - DEFAULT_STAT_STAGE;
+            }
+            else
+                st->stage = cv->move == MOVE_FOCUSING_LENS
                 ? GetFocusingLensStatStage(st->stat, GetWeather())
                 : GetStatStage(st->stat, additionalEffect);
 
             if (st->stage == 0)
                 continue;
 
-            if (additionalEffect->moveEffect == STAT_CHANGE_EFFECT_MINUS)
+            if (additionalEffect->moveEffect == STAT_CHANGE_EFFECT_MINUS && cv->move != MOVE_LEACH && cv->move != MOVE_REDSHIFT)
                 st->stage = -1 * st->stage;
 
             AdjustStatStage(cv, st);
@@ -242,6 +252,12 @@ bool32 CanAnyStatChange(struct BattleCalcValues *cv, struct StatChange *st)
             canAnyStatChange = TRUE;
         }
     }
+
+    // Redshift can cleanse the user even when all incoming changes are blocked.
+    if (cv->move == MOVE_REDSHIFT && !statChangeBlockedOnBattler
+     && cv->battlerDef == gBattlerTarget && cv->battlerDef != cv->battlerAtk
+     && gSpecialStatuses[cv->battlerDef].statStageAmount != 0)
+        return TRUE;
 
     return canAnyStatChange;
 }

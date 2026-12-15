@@ -6550,6 +6550,18 @@ static bool32 WillAnyStatChange(void)
 
 static enum MoveResult StatChangeBeforeChange(struct BattleCalcValues *cv)
 {
+    if (cv->move == MOVE_REDSHIFT
+     && !ShouldSkipStatChangeOnBattler(cv->battlerAtk, gBattlerTarget)
+     && !IsBattlerMoveResultSet(gBattlerTarget, MOVE_RESULT_MISSED)
+     && (IsBattlerMoveResultSet(gBattlerTarget, MOVE_RESULT_ATTEMPT_STAT_CHANGE)
+      || IsBattlerMoveResultSet(gBattlerTarget, MOVE_RESULT_MIRROR_ARMOR_PENDING)))
+    {
+        // Reset, not a stat change: do not trigger loss/boost reactions.
+        for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
+            gBattleMons[cv->battlerAtk].statStages[stat] = DEFAULT_STAT_STAGE;
+        BattleScriptCall(BattleScript_PlayMoveAnim);
+        return MOVE_RESULT_RUN_SCRIPT_INCREMENT;
+    }
     switch (GetMoveEffect(cv->move))
     {
     default:
@@ -6745,6 +6757,11 @@ static enum MoveResult StatChangeTryChange(struct BattleCalcValues *cv)
         bool32 runScript = FALSE;
         st.statStageQueue = gSpecialStatuses[cv->battlerDef].statStageQueue;
         st.statStageAmount = gSpecialStatuses[cv->battlerDef].statStageAmount;
+        if ((cv->move == MOVE_LEACH || cv->move == MOVE_REDSHIFT) && st.statStageAmount == 0)
+        {
+            gBattleStruct->statChangeBattler++;
+            continue;
+        }
 
         if (TryStatChange(cv, &st) != STAT_CHANGE_DIDNT_WORK)
             runScript = TRUE;
@@ -6769,6 +6786,20 @@ static enum MoveResult StatChangeTryChange(struct BattleCalcValues *cv)
             BattleScriptCall(st.script);
             return MOVE_RESULT_RUN_SCRIPT;
         }
+    }
+
+    if (cv->move == MOVE_LEACH
+     && IsBattlerMoveResultSet(gBattlerTarget, MOVE_RESULT_STAT_CHANGED))
+    {
+        // The target's actual change succeeded; apply the user's independent boost.
+        // Clear the consumed target queue before invoking the ordinary script pipeline.
+        enum Stat stat = GetHighestStatId(gBattlerTarget);
+        ClearStatChangeValues();
+        SetStatChange(cv->battlerAtk, stat, 1);
+        // Consume the success flag so resuming the resolution cannot repeat the boost.
+        gBattleStruct->moveResultFlags[gBattlerTarget] &= ~MOVE_RESULT_STAT_CHANGED;
+        BattleScriptCall(BattleScript_MoveEffectStatChange);
+        return MOVE_RESULT_RUN_SCRIPT;
     }
 
     cv->battlerDef = gBattlerTarget;
