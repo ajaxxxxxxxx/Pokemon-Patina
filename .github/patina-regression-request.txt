@@ -1,2 +1,2 @@
 suite=patina
-request=2026-12-15-new-moves-regression
+request=2026-12-15-harmonize-bitfield-fix-regression
