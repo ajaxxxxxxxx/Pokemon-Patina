@@ -23,6 +23,12 @@ prefix on new tests. Existing upstream tests can intentionally conflict with Pat
 - Corrosive Terrain grounding and stat boosts, Corroded immunity and Contrary.
 - Regional Beedrill and Familieon Mega transformation.
 
+## Exhaustive type chart coverage
+- `test/battle/patina/type_effectiveness.c` freezes the approved v1.2 modern chart independently of the live engine table.
+- 46 parameterized battle setups (23 attack types, two modes) cover all 529 monotype and 5,819 unordered dual-type matchups per mode, including nonexistent species combinations. The test calls the shared battle calculation directly and asserts exact multipliers.
+- Update the reference fixture only when a chart change is explicitly approved. Keep existing special-mechanic and battle-message tests.
+- Compilation and execution remain manual.
+
 ## Remaining coverage to implement
 - Exact weather damage/healing ratios, all type combinations, weather suppression, Weather Ball,
   Crystal sandstorm and Sound rain damage; Meteor Shower must not accumulate stat stages.
@@ -37,8 +43,7 @@ prefix on new tests. Existing upstream tests can intentionally conflict with Pat
 - Insistent ability-driven field changes, suppression and expiry; Persistent duration items
   and switch-in setters, non-holder controls.
 - Mega reversion on faint/end battle, incompatible items, shiny preservation and all regional forms.
-- Independent 23-type standard/inverse matrix, dual typing, custom abilities/items, Z moves,
-  evolution, AI and static reference validation. Defeatist already has native upstream-location tests.
+- Custom abilities/items, Z moves, evolution, AI and static reference validation. Defeatist already has native upstream-location tests.
 - Add a bug reproduction test for every confirmed mechanic bug.
 
 Source discrepancy noticed while authoring: Meteor Shower currently appears to grant only
