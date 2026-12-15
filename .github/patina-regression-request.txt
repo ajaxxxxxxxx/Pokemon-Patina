@@ -1,2 +1,2 @@
-suite=all
-request=full-regression-after-cfe903c8ed69
+suite=patina
+request=2026-12-15-new-moves-regression
