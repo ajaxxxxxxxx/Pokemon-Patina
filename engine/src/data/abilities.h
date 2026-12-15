@@ -1015,7 +1015,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     {
         .name = _("Defeatist"),
         .description = COMPOUND_STRING("Swaps offenses and defenses at half HP."),
-        .aiRating = 0,
+        .aiRating = -1,
     },
 
     [ABILITY_CURSED_BODY] =
