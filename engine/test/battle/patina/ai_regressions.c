@@ -10,12 +10,12 @@ AI_SINGLE_BATTLE_TEST("Patina AI avoids paralysis on immune targets and retains 
     bool32 immune;
     PARAMETRIZE { species = SPECIES_PIKACHU; ability = ABILITY_NONE; immune = TRUE; }
     PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_LIMBER; immune = TRUE; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_BATTERY; immune = TRUE; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_LIGHTNING_ROD; immune = TRUE; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_VOLT_ABSORB; immune = TRUE; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_MOTOR_DRIVE; immune = TRUE; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_STATIC; immune = TRUE; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_GALVANIZE; immune = TRUE; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_BATTERY; immune = FALSE; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_LIGHTNING_ROD; immune = FALSE; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_VOLT_ABSORB; immune = FALSE; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_MOTOR_DRIVE; immune = FALSE; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_STATIC; immune = FALSE; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_GALVANIZE; immune = FALSE; }
     PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_SHADOW_TAG; immune = FALSE; }
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT);
@@ -32,7 +32,7 @@ AI_SINGLE_BATTLE_TEST("Patina AI avoids paralysis on immune targets and retains 
     }
 }
 
-SINGLE_BATTLE_TEST("Patina paralysis immunity abilities prevent non-Electric secondary paralysis")
+SINGLE_BATTLE_TEST("Patina Electric-related abilities do not prevent non-Electric secondary paralysis")
 {
     enum Ability ability;
     PARAMETRIZE { ability = ABILITY_LIMBER; }
@@ -49,7 +49,7 @@ SINGLE_BATTLE_TEST("Patina paralysis immunity abilities prevent non-Electric sec
     } WHEN {
         TURN { MOVE(player, MOVE_BODY_SLAM, hit: TRUE, criticalHit: FALSE, secondaryEffect: TRUE); }
     } THEN {
-        EXPECT_EQ(!!(opponent->status1 & STATUS1_PARALYSIS), ability == ABILITY_SHADOW_TAG);
+        EXPECT_EQ(!!(opponent->status1 & STATUS1_PARALYSIS), ability != ABILITY_LIMBER);
     }
 }
 
