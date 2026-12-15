@@ -5635,7 +5635,7 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         {
             battleScript = BattleScript_DoesntAffectScripting;
         }
-        else if (abilityDef == ABILITY_WATER_VEIL || abilityDef == ABILITY_WATER_BUBBLE
+        else if (abilityDef == ABILITY_WATER_VEIL || abilityDef == ABILITY_WATER_BUBBLE || abilityDef == ABILITY_DAMP
               || abilityDef == ABILITY_FLASH_FIRE || abilityDef == ABILITY_HEATPROOF
               || abilityDef == ABILITY_THICK_BARK || abilityDef == ABILITY_THICK_FAT
               || abilityDef == ABILITY_OVERCOAT)
@@ -9300,12 +9300,6 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
         }
         break;
     case ABILITY_LIMBER:
-    case ABILITY_BATTERY:
-    case ABILITY_LIGHTNING_ROD:
-    case ABILITY_VOLT_ABSORB:
-    case ABILITY_MOTOR_DRIVE:
-    case ABILITY_STATIC:
-    case ABILITY_GALVANIZE:
         if (gBattleMons[battler].status1 & STATUS1_PARALYSIS)
         {
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_PARALYSIS;
@@ -9322,6 +9316,7 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
             outcome = IMMUNITY_STATUS_CLEARED;
         }
         break;
+    case ABILITY_DAMP:
     case ABILITY_WATER_VEIL:
     case ABILITY_WATER_BUBBLE:
         if (gBattleMons[battler].status1 & STATUS1_BURN)
@@ -9349,12 +9344,8 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
             outcome = IMMUNITY_STATUS_CLEARED;
             break;
         }
-        // These abilities also protect against icy statuses.
-        [[fallthrough]];
+        break;
     case ABILITY_MAGMA_ARMOR:
-    case ABILITY_FLAME_BODY:
-    case ABILITY_WATER_ABSORB:
-    case ABILITY_STORM_DRAIN:
         if (gBattleMons[battler].status1 & STATUS1_FREEZE)
         {
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FREEZE;
