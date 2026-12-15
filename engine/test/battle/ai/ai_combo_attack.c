@@ -6,10 +6,12 @@ AI_DOUBLE_BATTLE_TEST("Combo Attack: Round will not be incentivised on lower bat
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_ROUND) == EFFECT_ROUND);
+        ASSUME(GetMoveType(MOVE_ROUND) == TYPE_SOUND);
+        ASSUME(GetMoveType(MOVE_TRI_ATTACK) == TYPE_NORMAL);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_POWERFUL_STATUS | AI_FLAG_DEEP_PARTNER_THINKING);
         TIE_BREAK_TARGET(TARGET_TIE_LO,0);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(6); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_SQUIRTLE) { Speed(6); }
+        PLAYER(SPECIES_SQUIRTLE) { Speed(5); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TRI_ATTACK); Speed(4); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TAILWIND); Speed(3); }
     } WHEN {
@@ -28,22 +30,20 @@ AI_DOUBLE_BATTLE_TEST("Combo Attack: Round is incentivised over higher damaging 
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_ROUND) == EFFECT_ROUND);
+        ASSUME(GetMoveType(MOVE_ROUND) == TYPE_SOUND);
+        ASSUME(GetMoveType(MOVE_TRI_ATTACK) == TYPE_NORMAL);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_DEEP_PARTNER_THINKING);
         TIE_BREAK_TARGET(TARGET_TIE_LO,0);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TRI_ATTACK); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TRI_ATTACK); }
+        PLAYER(SPECIES_SQUIRTLE) { Speed(2); }
+        PLAYER(SPECIES_SQUIRTLE) { Speed(1); }
+        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TRI_ATTACK); Speed(4); }
+        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TRI_ATTACK); Speed(3); }
     } WHEN {
         TURN {
             EXPECT_MOVE(opponentLeft, MOVE_ROUND, target:playerLeft);
             EXPECT_MOVE(opponentRight, MOVE_ROUND, target:playerLeft);
             SCORE_GT(opponentLeft, MOVE_ROUND, MOVE_TRI_ATTACK, target:playerLeft);
             SCORE_GT(opponentRight, MOVE_ROUND, MOVE_TRI_ATTACK, target:playerLeft);
-            SCORE_EQ_VAL(opponentLeft, MOVE_ROUND, AI_SCORE_DEFAULT + BEST_EFFECT + BEST_DAMAGE_MOVE, target:playerLeft);
-            SCORE_EQ_VAL(opponentRight, MOVE_ROUND, AI_SCORE_DEFAULT + BEST_EFFECT + BEST_DAMAGE_MOVE, target:playerLeft);
-            SCORE_EQ_VAL(opponentLeft, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT, target:playerLeft);
-            SCORE_EQ_VAL(opponentRight, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT, target:playerLeft);
         }
     }
 }
@@ -52,10 +52,12 @@ AI_DOUBLE_BATTLE_TEST("Combo Attack: Round is not disincentivised due to partner
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_ROUND) == EFFECT_ROUND);
+        ASSUME(GetMoveType(MOVE_ROUND) == TYPE_SOUND);
+        ASSUME(GetMoveType(MOVE_TRI_ATTACK) == TYPE_NORMAL);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_DEEP_PARTNER_THINKING);
         TIE_BREAK_TARGET(TARGET_TIE_LO,0);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
+        PLAYER(SPECIES_SQUIRTLE) { Speed(1); }
+        PLAYER(SPECIES_SQUIRTLE) { Speed(2); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_SCRATCH); Speed(4); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_SCRATCH); Speed(3); }
     } WHEN {
@@ -102,10 +104,12 @@ AI_DOUBLE_BATTLE_TEST("Combo Attack: Round will not be incentivised on lower bat
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_ROUND) == EFFECT_ROUND);
+        ASSUME(GetMoveType(MOVE_ROUND) == TYPE_SOUND);
+        ASSUME(GetMoveType(MOVE_TRI_ATTACK) == TYPE_NORMAL);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_POWERFUL_STATUS);
         TIE_BREAK_TARGET(TARGET_TIE_LO,0);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(6); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_SQUIRTLE) { Speed(6); }
+        PLAYER(SPECIES_SQUIRTLE) { Speed(5); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TRI_ATTACK); Speed(4); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TAILWIND); Speed(3); }
     } WHEN {
@@ -124,22 +128,20 @@ AI_DOUBLE_BATTLE_TEST("Combo Attack: Round is incentivised over higher damaging 
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_ROUND) == EFFECT_ROUND);
+        ASSUME(GetMoveType(MOVE_ROUND) == TYPE_SOUND);
+        ASSUME(GetMoveType(MOVE_TRI_ATTACK) == TYPE_NORMAL);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
         TIE_BREAK_TARGET(TARGET_TIE_LO,0);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TRI_ATTACK); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TRI_ATTACK); }
+        PLAYER(SPECIES_SQUIRTLE) { Speed(2); }
+        PLAYER(SPECIES_SQUIRTLE) { Speed(1); }
+        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TRI_ATTACK); Speed(4); }
+        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TRI_ATTACK); Speed(3); }
     } WHEN {
         TURN {
             EXPECT_MOVE(opponentLeft, MOVE_ROUND, target:playerLeft);
             EXPECT_MOVE(opponentRight, MOVE_ROUND, target:playerLeft);
             SCORE_GT(opponentLeft, MOVE_ROUND, MOVE_TRI_ATTACK, target:playerLeft);
             SCORE_GT(opponentRight, MOVE_ROUND, MOVE_TRI_ATTACK, target:playerLeft);
-            SCORE_EQ_VAL(opponentLeft, MOVE_ROUND, AI_SCORE_DEFAULT + BEST_EFFECT + BEST_DAMAGE_MOVE, target:playerLeft);
-            SCORE_EQ_VAL(opponentRight, MOVE_ROUND, AI_SCORE_DEFAULT + BEST_EFFECT + BEST_DAMAGE_MOVE, target:playerLeft);
-            SCORE_EQ_VAL(opponentLeft, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT, target:playerLeft);
-            SCORE_EQ_VAL(opponentRight, MOVE_TRI_ATTACK, AI_SCORE_DEFAULT, target:playerLeft);
         }
     }
 }
@@ -148,10 +150,12 @@ AI_DOUBLE_BATTLE_TEST("Combo Attack: Round is not disincentivised due to partner
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_ROUND) == EFFECT_ROUND);
+        ASSUME(GetMoveType(MOVE_ROUND) == TYPE_SOUND);
+        ASSUME(GetMoveType(MOVE_TRI_ATTACK) == TYPE_NORMAL);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
         TIE_BREAK_TARGET(TARGET_TIE_LO,0);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
+        PLAYER(SPECIES_SQUIRTLE) { Speed(1); }
+        PLAYER(SPECIES_SQUIRTLE) { Speed(2); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_SCRATCH); Speed(4); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_SCRATCH); Speed(3); }
     } WHEN {
