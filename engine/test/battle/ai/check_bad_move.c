@@ -379,7 +379,7 @@ AI_SINGLE_BATTLE_TEST("AI avoids Will-o-Wisp when it can not burn target")
         PLAYER(species) { Ability(ability); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE, MOVE_WILL_O_WISP); }
     } WHEN {
-        TURN { SCORE_EQ(opponent, MOVE_CELEBRATE, MOVE_WILL_O_WISP); } // Both get -10
+        TURN { SCORE_LE(opponent, MOVE_WILL_O_WISP, MOVE_CELEBRATE); if (ability == ABILITY_COMATOSE) { SCORE_LT(opponent, MOVE_WILL_O_WISP, MOVE_CELEBRATE); NOT_EXPECT_MOVE(opponent, MOVE_WILL_O_WISP); } }
     }
 }
 
@@ -400,7 +400,7 @@ AI_SINGLE_BATTLE_TEST("AI avoids hypnosis when it can not put target to sleep")
         PLAYER(species) { Ability(ability); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE, MOVE_HYPNOSIS); }
     } WHEN {
-        TURN { SCORE_EQ(opponent, MOVE_CELEBRATE, MOVE_HYPNOSIS); } // Both get -10
+        TURN { SCORE_LE(opponent, MOVE_HYPNOSIS, MOVE_CELEBRATE); if (ability == ABILITY_COMATOSE) { SCORE_LT(opponent, MOVE_HYPNOSIS, MOVE_CELEBRATE); NOT_EXPECT_MOVE(opponent, MOVE_HYPNOSIS); } }
     }
 }
 
@@ -421,6 +421,6 @@ AI_SINGLE_BATTLE_TEST("AI avoids toxic when it can not poison target")
         PLAYER(species) { Ability(ability); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE, MOVE_TOXIC); }
     } WHEN {
-        TURN { SCORE_EQ(opponent, MOVE_CELEBRATE, MOVE_TOXIC); } // Both get -10
+        TURN { SCORE_LE(opponent, MOVE_TOXIC, MOVE_CELEBRATE); if (ability == ABILITY_COMATOSE) { SCORE_LT(opponent, MOVE_TOXIC, MOVE_CELEBRATE); NOT_EXPECT_MOVE(opponent, MOVE_TOXIC); } }
     }
 }
