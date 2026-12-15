@@ -82,7 +82,13 @@ The mandatory pre-Gym-6 road-closure investigation requires entering Second Chan
 
 ## Postgame gym progression
 
-After the League, all eight gyms reopen with revamped subordinate and leader battles; the incumbent or reinstated former leader depends on the historical badge petition quest. Historical badges are separate quest inventory items from the eight original progression badge flags, so surrendering or returning a historical badge does not reduce the player's level cap. Defeating a reinstated leader awards the historical badge again, allowing delayed legendary prerequisites to be satisfied. Timing relative to the Mewtwo gauntlet, repeatability and precise difficulty TBD. See [historical badge collection](sidequests.md#historical-badge-collection).
+After defeating Grand Champion Enigma and entering the Hall of Fame, the player is Champion. Enigma explains the League needs a few days to reorganize and directs the player to visit all eight gyms once reopened. The Elite Four reinstates former leaders with successful petitions; incumbents otherwise remain. All gyms reopen with revamped subordinate and leader battles regardless of sponsorship and quest outcomes. The player certifies each gym by defeating its new/postgame leader. Track eight persistent certification flags independently of original badge progression and historical badge inventory. Defeating a reinstated leader awards their historical badge again, permitting delayed legendary prerequisites.
+
+All eight certifications unlock repeatable Elite Four challenges/title defenses against former Champion Enigma, who promises "I plan on making you work to keep your title. See you again soon." Losing a rematch should not revoke the title, certifications or content access. Exact rematch difficulty, teams, rewards, reopening trigger and timing relative to Mewtwo gauntlet TBD. Prefer a story milestone over a mandatory real-world RTC wait; the few days are narrative timing, not a fixed clock requirement. Keep the Mewtwo plot and ordinary postgame access independent unless a later design decision specifies otherwise. See [Champion handover](narrative-outline.md#champion-handover--eight-individual-gym-assessments).
+
+### Battle Facility special encounters
+
+The three recurring Hemlock recruits and Magician Enigma are special facility opponents. Their facility teams may differ from campaign rosters; the Opportunist eventually uses an all-fossil team including Patina-original fossils and signature Archeops. Post-League eligibility for these special encounters is proposed, not a restriction on the existing pre-Gym-6 competitive facility access milestone. Exact unlocks, frequency, team sizes under facility rules, sets and rewards TBD. See [rival designs](narrative-outline.md#recurring-rivals--hemlocks-recruits-and-magician-enigma-locked-design).
 
 ## Sponsored traversal and fishing equipment
 
