@@ -4803,6 +4803,11 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     default:
         break;
     }
+    // A blocked tempo move cannot earn a viability bonus.
+    if ((move == MOVE_SAME_TEMPO || move == MOVE_HARMONIZE || move == MOVE_DEHARMONIZE)
+     && AI_GetMoldBreakerSanitizedAbility(battlerAtk, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], aiData->holdEffects[battlerDef], move) == ABILITY_OWN_TEMPO)
+        return 0;
+
     // move effect checks
     switch (move)
     {
