@@ -114,8 +114,8 @@ SINGLE_BATTLE_TEST("Patina Synchronize reflects Frozen unless the source is immu
     bool32 immune;
     PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_SHADOW_TAG; immune = FALSE; }
     PARAMETRIZE { species = SPECIES_CRYOGONAL; ability = ABILITY_LEVITATE; immune = TRUE; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_THICK_FAT; immune = FALSE;
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_MAGMA_ARMOR; immune = TRUE; } }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_THICK_FAT; immune = FALSE; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_MAGMA_ARMOR; immune = TRUE; }
     GIVEN {
         PLAYER(species) { Ability(ability); }
         OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SYNCHRONIZE); MaxHP(500); HP(500); }
@@ -134,8 +134,8 @@ SINGLE_BATTLE_TEST("Patina Synchronize reflects Frostbite unless the source is i
     bool32 immune;
     PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_SHADOW_TAG; immune = FALSE; }
     PARAMETRIZE { species = SPECIES_CRYOGONAL; ability = ABILITY_LEVITATE; immune = TRUE; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_THICK_FAT; immune = FALSE;
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_MAGMA_ARMOR; immune = TRUE; } }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_THICK_FAT; immune = FALSE; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_MAGMA_ARMOR; immune = TRUE; }
     GIVEN {
         PLAYER(species) { Ability(ability); }
         OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SYNCHRONIZE); MaxHP(500); HP(500); }
@@ -149,21 +149,35 @@ SINGLE_BATTLE_TEST("Patina Synchronize reflects Frostbite unless the source is i
 
 SINGLE_BATTLE_TEST("Patina Frozen and Frostbite share vanilla ability immunities")
 {
-    enum Ability ability;
-    enum Move move;
-    bool32 immune;
-    const enum Ability abilities[] = {
-        ABILITY_MAGMA_ARMOR, ABILITY_COMATOSE, ABILITY_PURIFYING_SALT,
-        ABILITY_FLAME_BODY, ABILITY_FLASH_FIRE, ABILITY_HEATPROOF,
-        ABILITY_THICK_BARK, ABILITY_THICK_FAT, ABILITY_OVERCOAT,
-        ABILITY_WATER_ABSORB, ABILITY_STORM_DRAIN, ABILITY_THERMAL_EXCHANGE,
-        ABILITY_SHADOW_TAG,
-    };
-    for (u32 i = 0; i < ARRAY_COUNT(abilities); i++)
-    {
-        PARAMETRIZE { ability = abilities[i]; move = MOVE_BLIZZARD; immune = i < 3; }
-        PARAMETRIZE { ability = abilities[i]; move = MOVE_ICE_BEAM; immune = i < 3; }
-    }
+    enum Ability ability = ABILITY_NONE;
+    enum Move move = MOVE_NONE;
+    bool32 immune = FALSE;
+    PARAMETRIZE { ability = ABILITY_MAGMA_ARMOR; move = MOVE_BLIZZARD; immune = TRUE; }
+    PARAMETRIZE { ability = ABILITY_MAGMA_ARMOR; move = MOVE_ICE_BEAM; immune = TRUE; }
+    PARAMETRIZE { ability = ABILITY_COMATOSE; move = MOVE_BLIZZARD; immune = TRUE; }
+    PARAMETRIZE { ability = ABILITY_COMATOSE; move = MOVE_ICE_BEAM; immune = TRUE; }
+    PARAMETRIZE { ability = ABILITY_PURIFYING_SALT; move = MOVE_BLIZZARD; immune = TRUE; }
+    PARAMETRIZE { ability = ABILITY_PURIFYING_SALT; move = MOVE_ICE_BEAM; immune = TRUE; }
+    PARAMETRIZE { ability = ABILITY_FLAME_BODY; move = MOVE_BLIZZARD; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_FLAME_BODY; move = MOVE_ICE_BEAM; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_FLASH_FIRE; move = MOVE_BLIZZARD; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_FLASH_FIRE; move = MOVE_ICE_BEAM; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_HEATPROOF; move = MOVE_BLIZZARD; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_HEATPROOF; move = MOVE_ICE_BEAM; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_THICK_BARK; move = MOVE_BLIZZARD; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_THICK_BARK; move = MOVE_ICE_BEAM; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_THICK_FAT; move = MOVE_BLIZZARD; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_THICK_FAT; move = MOVE_ICE_BEAM; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_OVERCOAT; move = MOVE_BLIZZARD; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_OVERCOAT; move = MOVE_ICE_BEAM; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_WATER_ABSORB; move = MOVE_BLIZZARD; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_WATER_ABSORB; move = MOVE_ICE_BEAM; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_STORM_DRAIN; move = MOVE_BLIZZARD; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_STORM_DRAIN; move = MOVE_ICE_BEAM; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_THERMAL_EXCHANGE; move = MOVE_BLIZZARD; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_THERMAL_EXCHANGE; move = MOVE_ICE_BEAM; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_SHADOW_TAG; move = MOVE_BLIZZARD; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_SHADOW_TAG; move = MOVE_ICE_BEAM; immune = FALSE; }
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET) { Ability(ability); MaxHP(500); HP(500); }
