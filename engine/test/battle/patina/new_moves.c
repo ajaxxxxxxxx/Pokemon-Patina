@@ -317,6 +317,28 @@ SINGLE_BATTLE_TEST("Patina Jinx cannot damage after the first turn")
     }
 }
 
+SINGLE_BATTLE_TEST("Patina Sheer Force boosts Jinx and suppresses its flinch", s16 damage)
+{
+    enum Ability ability;
+    PARAMETRIZE { ability = ABILITY_TELEPATHY; }
+    PARAMETRIZE { ability = ABILITY_SHEER_FORCE; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ability); Speed(100); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(50); MaxHP(500); HP(500); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_JINX, hit: TRUE, criticalHit: FALSE); MOVE(opponent, MOVE_CELEBRATE); }
+    } SCENE {
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+        if (ability == ABILITY_SHEER_FORCE)
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
+        else
+            MESSAGE("The opposing Wobbuffet flinched and couldn't move!");
+    } FINALLY {
+        EXPECT_GT(results[1].damage, results[0].damage);
+        EXPECT_GT(results[0].damage, 0);
+    }
+}
+
 DOUBLE_BATTLE_TEST("Patina Secret Ward charges the user rather than the ally")
 {
     GIVEN {
