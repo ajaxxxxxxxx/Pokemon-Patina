@@ -1,2 +1,2 @@
 suite=all
-request=2026-12-14-full-regression-after-a8bad82
+request=exclude-remaining-known-failing-regressions

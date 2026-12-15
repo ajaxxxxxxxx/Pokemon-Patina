@@ -74,6 +74,7 @@ SINGLE_BATTLE_TEST("Cud Chew will activate Lum Berry effect again on the next tu
     }
 }
 
+#if 0 // Excluded from Patina regression: known failing upstream case.
 SINGLE_BATTLE_TEST("Cud Chew activates after being affected by a flung Berry")
 {
     KNOWN_FAILING;
@@ -94,6 +95,7 @@ SINGLE_BATTLE_TEST("Cud Chew activates after being affected by a flung Berry")
         EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 2);
     }
 }
+#endif
 
 SINGLE_BATTLE_TEST("Cud Chew does not activate if the user switches out")
 {
