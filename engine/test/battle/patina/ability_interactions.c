@@ -181,7 +181,7 @@ SINGLE_BATTLE_TEST("Patina Mold Breaker family cannot remove natural Sound resis
     PARAMETRIZE { ability = ABILITY_TURBOBLAZE; }
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) { Ability(ability); }
-        OPPONENT(SPECIES_SANDSLASH) { Ability(ABILITY_SHADOW_TAG); MaxHP(500); HP(500); }
+        OPPONENT(SPECIES_UMBREON) { Ability(ABILITY_SHADOW_TAG); MaxHP(500); HP(500); }
     } WHEN {
         TURN { MOVE(player, MOVE_SONIC_WAVE, hit: TRUE, criticalHit: FALSE); }
     } SCENE {
