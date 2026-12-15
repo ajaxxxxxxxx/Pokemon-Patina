@@ -15,7 +15,7 @@ AI_SINGLE_BATTLE_TEST("Patina Own Tempo blocks tempo manipulation")
         PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_OWN_TEMPO); Speed(100); Moves(MOVE_CELEBRATE); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(50); Moves(move, MOVE_CELEBRATE);  }
     } WHEN {
-        TURN { MOVE(player, MOVE_CELEBRATE); SCORE_LT(opponent, move, MOVE_CELEBRATE); }
+        TURN { MOVE(player, MOVE_CELEBRATE); SCORE_LT_VAL(opponent, move, AI_SCORE_DEFAULT); }
     }
 }
 
@@ -28,7 +28,7 @@ AI_SINGLE_BATTLE_TEST("Patina Leach avoids protected targets")
         PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_CLEAR_BODY); Attack(150); Defense(60); Speed(100); SpAttack(60); SpDefense(60); Moves(MOVE_CELEBRATE); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(50); Moves(move, MOVE_CELEBRATE);  }
     } WHEN {
-        TURN { MOVE(player, MOVE_CELEBRATE); SCORE_LT(opponent, move, MOVE_CELEBRATE); }
+        TURN { MOVE(player, MOVE_CELEBRATE); SCORE_LT_VAL(opponent, move, AI_SCORE_DEFAULT); }
     }
 }
 
@@ -41,7 +41,7 @@ AI_SINGLE_BATTLE_TEST("Patina Leach respects Clear Amulet")
         PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_CLEAR_AMULET); Attack(150); Defense(60); Speed(100); SpAttack(60); SpDefense(60); Moves(MOVE_CELEBRATE); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(50); Moves(move, MOVE_CELEBRATE);  }
     } WHEN {
-        TURN { MOVE(player, MOVE_CELEBRATE); SCORE_LT(opponent, move, MOVE_CELEBRATE); }
+        TURN { MOVE(player, MOVE_CELEBRATE); SCORE_LT_VAL(opponent, move, AI_SCORE_DEFAULT); }
     }
 }
 
@@ -54,7 +54,7 @@ AI_SINGLE_BATTLE_TEST("Patina Appraisal avoids critical hit immunities")
         PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_BATTLE_ARMOR); Speed(100); Moves(MOVE_CELEBRATE); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(50); Moves(move, MOVE_CELEBRATE);  }
     } WHEN {
-        TURN { MOVE(player, MOVE_CELEBRATE); SCORE_LT(opponent, move, MOVE_CELEBRATE); }
+        TURN { MOVE(player, MOVE_CELEBRATE); SCORE_LT_VAL(opponent, move, AI_SCORE_DEFAULT); }
     }
 }
 
@@ -67,7 +67,7 @@ AI_SINGLE_BATTLE_TEST("Patina Neutralize fails on targets without Acid or Poison
         PLAYER(SPECIES_WOBBUFFET) { Speed(100); Moves(MOVE_CELEBRATE); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(50); Moves(move, MOVE_CELEBRATE);  }
     } WHEN {
-        TURN { MOVE(player, MOVE_CELEBRATE); SCORE_LT(opponent, move, MOVE_CELEBRATE); }
+        TURN { MOVE(player, MOVE_CELEBRATE); SCORE_LT_VAL(opponent, move, AI_SCORE_DEFAULT); }
     }
 }
 
