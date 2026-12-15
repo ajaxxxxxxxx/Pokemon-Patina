@@ -434,6 +434,19 @@ static inline bool32 IsMoveSheerForceBoosted(enum Move move)
         case MOVE_BUG_BUZZ:
         case MOVE_BULLDOZE:
         case MOVE_BURNING_JEALOUSY:
+        // Patina moves with qualifying native secondary effects.
+        case MOVE_CORROSIVE_JET:
+        case MOVE_CHEMICAL_TORRENT:
+        case MOVE_ACIDIC_MIST:
+        case MOVE_CAUSTIC_FANG:
+        case MOVE_CORROSIVE_PUNCH:
+        case MOVE_RADICAL_BLAST:
+        case MOVE_EAR_SPLITTER:
+        case MOVE_RESONANT_PUNCH:
+        case MOVE_GLEAM:
+        case MOVE_INCANTATION:
+        case MOVE_COSMIC_RAY:
+        case MOVE_TOXIC_SCRATCH:
         case MOVE_CAUSTIC_SPIT:
         case MOVE_EROSION:
         case MOVE_CAUSTIC_SPRAY:
@@ -1486,21 +1499,25 @@ SINGLE_BATTLE_TEST("Patina Sheer Force ignores Hex's spell-only secondary effect
     }
 }
 
-SINGLE_BATTLE_TEST("Patina Sheer Force boosts Caustic Spit and suppresses burn", s16 damage)
+SINGLE_BATTLE_TEST("Patina Sheer Force boosts Patina Acid attacks and suppresses burn", s16 damage)
 {
     enum Ability ability;
-    PARAMETRIZE { ability = ABILITY_SHEER_FORCE; }
-    PARAMETRIZE { ability = ABILITY_ANGER_POINT; }
+    enum Move move;
+    PARAMETRIZE { ability = ABILITY_SHEER_FORCE; move = MOVE_CAUSTIC_SPIT; }
+    PARAMETRIZE { ability = ABILITY_ANGER_POINT; move = MOVE_CAUSTIC_SPIT; }
+    PARAMETRIZE { ability = ABILITY_SHEER_FORCE; move = MOVE_CORROSIVE_JET; }
+    PARAMETRIZE { ability = ABILITY_ANGER_POINT; move = MOVE_CORROSIVE_JET; }
     GIVEN {
         PLAYER(SPECIES_TAUROS) { Ability(ability); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(player, MOVE_CAUSTIC_SPIT, hit: TRUE, criticalHit: FALSE, secondaryEffect: TRUE); }
+        TURN { MOVE(player, move, hit: TRUE, criticalHit: FALSE, secondaryEffect: TRUE); }
     } SCENE {
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } THEN {
         EXPECT_EQ(opponent->status1 & STATUS1_BURN, ability == ABILITY_SHEER_FORCE ? 0 : STATUS1_BURN);
     } FINALLY {
         EXPECT_GT(results[0].damage, results[1].damage);
+        EXPECT_GT(results[2].damage, results[3].damage);
     }
 }
