@@ -6752,6 +6752,27 @@ s32 GetSelfStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 s32 GetFoeStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
 {
     s32 score = 0;
+    if (move == MOVE_LEACH)
+    {
+        enum Stat stat = GetHighestStatId(battlerDef);
+        if (!AI_CanAnyStatChange(battlerAtk, battlerDef, move))
+            return NO_INCREASE;
+        if (gAiLogicData->abilities[battlerDef] == ABILITY_CONTRARY || gAiLogicData->abilities[battlerDef] == ABILITY_MIRROR_ARMOR)
+            return WORST_EFFECT;
+        score = IncreaseStatDownScore(battlerAtk, battlerDef, stat);
+        if (!IsBattlerTerrainAffected(battlerAtk, gAiLogicData->abilities[battlerAtk], gAiLogicData->holdEffects[battlerAtk], B_TERRAIN_CORROSIVE, gFieldTimers.terrain))
+            score += IncreaseStatUpScore(battlerAtk, battlerDef, stat, 1);
+        return min(score, BEST_EFFECT);
+    }
+    if (move == MOVE_REDSHIFT)
+    {
+        // Losing boosts and removing debuffs are evaluated independently of target protection.
+        s32 positive = CountPositiveStatStages(battlerAtk);
+        s32 negative = CountNegativeStatStages(battlerAtk);
+        if (positive >= negative)
+            return WORST_EFFECT;
+        return min(BEST_EFFECT, DECENT_EFFECT + negative - positive);
+    }
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(move);
 
     for (u32 effectIndex = 0; effectIndex < numAdditionalEffects; effectIndex++)
@@ -6772,6 +6793,9 @@ s32 GetFoeStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
 
             if (stage > 0)
             {
+                if (move == MOVE_DISSOLVE && stat == STAT_EVASION
+                 && !IsBattlerTerrainAffected(battlerDef, gAiLogicData->abilities[battlerDef], gAiLogicData->holdEffects[battlerDef], B_TERRAIN_CORROSIVE, gFieldTimers.terrain))
+                    score -= DECENT_EFFECT;
                 if ((stat == STAT_ATK && HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_PHYSICAL))
                  || (stat == STAT_SPATK && HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_SPECIAL)))
                     return -10; // Don't decrease any stats since the price might be to high
@@ -6940,6 +6964,9 @@ bool32 AI_CanAnyStatChange(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     if (AI_CanStatChangeBePrevented(&cv))
         return FALSE;
 
+    if (move == MOVE_REDSHIFT)
+        return CountPositiveStatStages(battlerAtk) || CountNegativeStatStages(battlerAtk);
+
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(move);
     u32 lensWeather = move == MOVE_FOCUSING_LENS ? AI_GetFocusingLensWeather(battlerAtk) : B_WEATHER_NONE;
 
@@ -6950,7 +6977,8 @@ bool32 AI_CanAnyStatChange(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
         {
             st.stat = stat;
-            st.stage = move == MOVE_FOCUSING_LENS ? GetFocusingLensStatStage(stat, lensWeather) : GetStatStage(stat, effect);
+            st.stage = move == MOVE_LEACH ? (stat == GetHighestStatId(battlerDef) ? 1 : 0)
+                : move == MOVE_FOCUSING_LENS ? GetFocusingLensStatStage(stat, lensWeather) : GetStatStage(stat, effect);
 
             if (st.stage == 0)
                 continue;
@@ -6958,7 +6986,7 @@ bool32 AI_CanAnyStatChange(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             if (effect->moveEffect == STAT_CHANGE_EFFECT_MINUS)
                 st.stage = -1 * st.stage;
 
-            st.stage = AI_GetAdjustedStatStage(battlerDef, move, st.stage);
+            AdjustStatStage(&cv, &st);
 
             if (st.stage > 0 && IsBattlerTerrainAffected(battlerDef, cv.abilities[battlerDef], cv.holdEffects[battlerDef], B_TERRAIN_CORROSIVE, gFieldTimers.terrain))
                 continue;

@@ -1719,6 +1719,47 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     }
 
     // check move effects
+    // Patina moves sharing an effect can have different targets and failure rules.
+    enum Ability effectiveDef = AI_GetMoldBreakerSanitizedAbility(battlerAtk, abilityAtk, abilityDef, aiData->holdEffects[battlerDef], move);
+    switch (move)
+    {
+    case MOVE_SAME_TEMPO:
+        if (effectiveDef == ABILITY_OWN_TEMPO || gBattleMons[battlerAtk].speed == gBattleMons[battlerDef].speed)
+            ADJUST_SCORE(-10);
+        return score;
+    case MOVE_HARMONIZE:
+    case MOVE_DEHARMONIZE:
+    case MOVE_NEUTRALIZE:
+        if ((move != MOVE_NEUTRALIZE && effectiveDef == ABILITY_OWN_TEMPO)
+         || (move != MOVE_DEHARMONIZE && (effectiveDef == ABILITY_MULTITYPE || effectiveDef == ABILITY_RKS_SYSTEM || GetActiveGimmick(battlerDef) == GIMMICK_TERA)))
+            ADJUST_SCORE(-10);
+        else if (move == MOVE_NEUTRALIZE && !IS_BATTLER_OF_TYPE(battlerDef, TYPE_ACID) && !IS_BATTLER_OF_TYPE(battlerDef, TYPE_POISON))
+            ADJUST_SCORE(-10);
+        else if (move == MOVE_DEHARMONIZE && gFieldTimers.deharmonizeTimer && !IS_BATTLER_OF_TYPE(battlerDef, TYPE_SOUND))
+            ADJUST_SCORE(-10);
+        return score;
+    case MOVE_RESONATE:
+        if (gFieldTimers.resonateTimer)
+            ADJUST_SCORE(-10);
+        return score;
+    case MOVE_APPRAISAL:
+        if (gBattleMons[battlerDef].volatiles.appraised || effectiveDef == ABILITY_SHELL_ARMOR || effectiveDef == ABILITY_BATTLE_ARMOR
+         || (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_LUCKY_CHANT))
+            ADJUST_SCORE(-10);
+        return score;
+    case MOVE_TRANSMUTATION:
+        if (abilityAtk == ABILITY_FORECAST || abilityDef == ABILITY_FORECAST || abilityAtk == ABILITY_FAMILIAL_BOND || abilityDef == ABILITY_FAMILIAL_BOND
+         || GetActiveGimmick(battlerAtk) == GIMMICK_TERA || GetActiveGimmick(battlerDef) == GIMMICK_TERA)
+            ADJUST_AND_RETURN_SCORE(NO_DAMAGE_OR_FAILS);
+        break;
+    case MOVE_DISSOLVE:
+        if (!AI_CanAnyStatChange(battlerAtk, battlerDef, move))
+            ADJUST_SCORE(-10);
+        return score;
+    default:
+        break;
+    }
+
     switch (moveEffect)
     {
     default:
@@ -3437,6 +3478,22 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     enum HoldEffect atkPartnerHoldEffect = aiData->holdEffects[GetPartnerBattler(battlerAtk)];
     enum BattleMoveEffects partnerEffect = GetMoveEffect(aiData->partnerMove);
     bool32 partnerProtecting = IsAllyProtectingFromMove(battlerAtk, move, aiData->partnerMove) && !MoveIgnoresProtect(move);
+    if (IsTargetingPartner(battlerAtk, battlerDef))
+    {
+        if (move == MOVE_SAME_TEMPO || move == MOVE_HARMONIZE || move == MOVE_DEHARMONIZE)
+        {
+            if (atkPartnerAbility == ABILITY_OWN_TEMPO)
+                RETURN_SCORE_MINUS(10);
+            // Avoid indiscriminately rewriting an ally's types or speed.
+            RETURN_SCORE_MINUS(5);
+        }
+        if (move == MOVE_APPRAISAL || move == MOVE_DISSOLVE || move == MOVE_LEACH || move == MOVE_REDSHIFT || move == MOVE_NEUTRALIZE)
+            RETURN_SCORE_MINUS(10);
+        if (move == MOVE_TRANSMUTATION && (atkPartnerAbility == ABILITY_FORECAST || atkPartnerAbility == ABILITY_FAMILIAL_BOND
+         || aiData->abilities[battlerAtk] == ABILITY_FORECAST || aiData->abilities[battlerAtk] == ABILITY_FAMILIAL_BOND
+         || GetActiveGimmick(battlerAtk) == GIMMICK_TERA || GetActiveGimmick(battlerDef) == GIMMICK_TERA))
+            RETURN_SCORE_MINUS(10);
+    }
     bool32 partnerHasBadAbility = (gAbilitiesInfo[atkPartnerAbility].aiRating < 0);
     enum Move incomingMove = GetIncomingMove(battlerAtk, battlerDef, gAiLogicData);
     enum Move predictedMove = GetPredictedMove(battlerAtk, battlerDef, gAiLogicData);
@@ -4010,6 +4067,16 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             case EFFECT_OVERWRITE_ABILITY:
                 AbilityChangeScore(battlerAtk, battlerAtkPartner, move, &score, aiData);
                 return score;
+            case EFFECT_STAT_CHANGE_HALF_HP:
+                if (move == MOVE_SECRET_WARD)
+                {
+                    if (GetHealthPercentage(battlerAtk) > 60 && AI_CanAnyStatChange(battlerAtk, battlerAtkPartner, move))
+                        ADJUST_SCORE(GetAllyStatChangeScore(battlerAtk, battlerAtkPartner, move));
+                    else
+                        ADJUST_SCORE(-10);
+                    return score;
+                }
+                break;
             case EFFECT_STAT_CHANGE:
             case EFFECT_STAT_CHANGE_MAGNETIC:
                 switch (moveTarget)
@@ -4737,6 +4804,52 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         break;
     }
     // move effect checks
+    switch (move)
+    {
+    case MOVE_SAME_TEMPO:
+        if (gFieldStatuses & STATUS_FIELD_TRICK_ROOM)
+            return gBattleMons[battlerAtk].speed > gBattleMons[battlerDef].speed ? DECENT_EFFECT : WORST_EFFECT;
+        return gBattleMons[battlerAtk].speed < gBattleMons[battlerDef].speed ? DECENT_EFFECT : WORST_EFFECT;
+    case MOVE_HARMONIZE:
+        if (HasDamagingMoveOfType(battlerAtk, TYPE_SOUND))
+            ADJUST_SCORE(WEAK_EFFECT);
+        if (HasBattlerSideMoveSuperEffectiveAgainstType(battlerAtk, battlerDef, TYPE_SOUND))
+            ADJUST_SCORE(DECENT_EFFECT);
+        return score;
+    case MOVE_NEUTRALIZE:
+        if (HasBattlerSideMoveSuperEffectiveAgainstType(battlerAtk, battlerDef, TYPE_NORMAL))
+            ADJUST_SCORE(DECENT_EFFECT);
+        return score;
+    case MOVE_RESONATE:
+    case MOVE_DEHARMONIZE:
+    {
+        s32 soundBalance = 0;
+        for (enum BattlerId i = 0; i < gBattlersCount; i++)
+        {
+            if (!IsBattlerAlive(i) || !HasDamagingMoveOfType(i, TYPE_SOUND))
+                continue;
+            soundBalance += IsBattlerAlly(battlerAtk, i) ? 1 : -1;
+        }
+        if (move == MOVE_DEHARMONIZE)
+            soundBalance = -soundBalance;
+        return soundBalance > 0 ? DECENT_EFFECT : WORST_EFFECT;
+    }
+    case MOVE_APPRAISAL:
+        if (ShouldBoostCritRate(battlerAtk, battlerDef))
+            ADJUST_SCORE(GOOD_EFFECT);
+        return score;
+    case MOVE_STRIP_COATING:
+        if (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_SCREEN_ANY)
+            ADJUST_SCORE(DECENT_EFFECT);
+        break;
+    case MOVE_SHATTER:
+        if (gBattleMons[battlerDef].statStages[STAT_DEF] > DEFAULT_STAT_STAGE)
+            ADJUST_SCORE(DECENT_EFFECT);
+        break;
+    default:
+        break;
+    }
+
     switch (moveEffect)
     {
     case EFFECT_YAWN:
