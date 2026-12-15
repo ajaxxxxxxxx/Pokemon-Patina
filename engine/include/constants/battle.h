@@ -289,6 +289,8 @@ enum CriticalHitBoost
     F(VOLATILE_TAUNT_TIMER,                 tauntTimer,                    (u32, B_TAUNT_TIMER)) \
     F(VOLATILE_TORMENT_TIMER,               tormentTimer,                  (u32, B_TORMENT_TIMER)) \
     F(VOLATILE_LASER_FOCUS_TIMER,           laserFocusTimer,               (u32, B_LASER_FOCUS_TIMER)) \
+    F(VOLATILE_APPRAISED,                   appraised,                    (u32, 1)) \
+    F(VOLATILE_HARMONIZE_TIMER,             harmonizeTimer,               (u32, 2)) \
     F(VOLATILE_USED_SOUND_THIS_TURN,        usedSoundThisTurn,            (u32, 1)) \
     F(VOLATILE_USED_SOUND_LAST_TURN,        usedSoundLastTurn,            (u32, 1)) \
     F(VOLATILE_THROAT_CHOP_TIMER,           throatChopTimer,               (u32, B_THROAT_CHOP_TIMER)) \

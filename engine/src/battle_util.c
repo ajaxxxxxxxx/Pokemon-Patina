@@ -6846,6 +6846,15 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         modifier = uq4_12_multiply(modifier, (B_TERRAIN_TYPE_BOOST >= GEN_8 ? UQ_4_12(1.3) : UQ_4_12(1.5)));
     if (IsPsychicTerrainAffected(battlerAtk, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk], ctx->terrain) && moveType == TYPE_PSYCHIC)
         modifier = uq4_12_multiply(modifier, (B_TERRAIN_TYPE_BOOST >= GEN_8 ? UQ_4_12(1.3) : UQ_4_12(1.5)));
+    if (moveType == TYPE_SOUND)
+    {
+        if (gFieldTimers.resonateTimer)
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
+        if (gFieldTimers.deharmonizeTimer)
+            modifier = uq4_12_multiply(modifier, UQ_4_12(0.333333));
+        if (gBattleMons[battlerAtk].volatiles.harmonizeTimer == 1)
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.2));
+    }
     if (IsFieldMudSportAffected(ctx->moveType))
         modifier = uq4_12_multiply(modifier, UQ_4_12(GetConfig(B_SPORT_DMG_REDUCTION) >= GEN_5 ? 0.33 : 0.5));
     if (IsFieldWaterSportAffected(ctx->moveType))
@@ -8298,6 +8307,7 @@ s32 CalcCritChanceStage(struct DamageContext *ctx)
         critChance = CRITICAL_HIT_BLOCKED;
     }
     else if (gBattleMons[ctx->battlerAtk].volatiles.laserFocusTimer > 0
+          || gBattleMons[ctx->battlerDef].volatiles.appraised
           || MoveAlwaysCrits(ctx->move)
           || (ctx->abilities[ctx->battlerAtk] == ABILITY_MERCILESS && gBattleMons[ctx->battlerDef].status1 & STATUS1_PSN_ANY))
     {
@@ -8375,6 +8385,7 @@ s32 CalcCritChanceStageGen1(struct DamageContext *ctx)
         critChance = CRITICAL_HIT_BLOCKED;
     }
     else if (gBattleMons[ctx->battlerAtk].volatiles.laserFocusTimer > 0
+          || gBattleMons[ctx->battlerDef].volatiles.appraised
           || MoveAlwaysCrits(ctx->move)
           || (ctx->abilities[ctx->battlerAtk] == ABILITY_MERCILESS && gBattleMons[ctx->battlerDef].status1 & STATUS1_PSN_ANY))
     {

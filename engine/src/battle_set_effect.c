@@ -2006,7 +2006,10 @@ static void TryEffectVolatile(struct BattleCalcValues *cv, struct SetEffect *se,
 
 static void HandleSetEffectLaserFocus(struct BattleCalcValues *cv, struct SetEffect *se)
 {
-    TryEffectVolatile(cv, se, VOLATILE_LASER_FOCUS_TIMER, B_LASER_FOCUS_TIMER, STRINGID_LASERFOCUS);
+    if (cv->move == MOVE_APPRAISAL)
+        TryEffectVolatile(cv, se, VOLATILE_APPRAISED, TRUE, STRINGID_PKMNIDENTIFIED);
+    else
+        TryEffectVolatile(cv, se, VOLATILE_LASER_FOCUS_TIMER, B_LASER_FOCUS_TIMER, STRINGID_LASERFOCUS);
 }
 
 static void HandleSetEffectPowder(struct BattleCalcValues *cv, struct SetEffect *se)
@@ -3019,6 +3022,17 @@ static void HandleSetEffectRefresh(struct BattleCalcValues *cv, struct SetEffect
 
 static void HandleSetEffectTypeHalver(struct BattleCalcValues *cv, struct SetEffect *se)
 {
+    if (cv->move == MOVE_RESONATE)
+    {
+        if (gFieldTimers.resonateTimer)
+            SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
+        else if (!cv->onlyChecking)
+        {
+            gFieldTimers.resonateTimer = 3;
+            gFieldTimers.deharmonizeTimer = 0;
+        }
+        return;
+    }
     struct TypeBasedHalverInfo halver = GetTypeBasedHalverInfo(se->additionalEffect->argument.type);
 
     bool32 shouldSet = GetConfig(B_SPORT_TURNS) >= GEN_6
@@ -3281,7 +3295,12 @@ static void HandleSetEffectSkillSwap(struct BattleCalcValues *cv, struct SetEffe
 
     if (GetActiveGimmick(se->effectBattler) == GIMMICK_DYNAMAX
      || gAbilitiesInfo[abilityAtk].cantBeSwapped
-     || gAbilitiesInfo[abilityDef].cantBeSwapped)
+     || gAbilitiesInfo[abilityDef].cantBeSwapped
+     || (cv->move == MOVE_TRANSMUTATION
+      && (GetActiveGimmick(cv->battlerAtk) == GIMMICK_TERA
+       || GetActiveGimmick(se->effectBattler) == GIMMICK_TERA
+       || abilityAtk == ABILITY_FORECAST || abilityDef == ABILITY_FORECAST
+       || abilityAtk == ABILITY_FAMILIAL_BOND || abilityDef == ABILITY_FAMILIAL_BOND)))
     {
         SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
         if (!cv->onlyChecking)
@@ -3307,6 +3326,17 @@ static void HandleSetEffectSkillSwap(struct BattleCalcValues *cv, struct SetEffe
         if (!isAlly)
             gBattleScripting.abilityPopupOverwrite = gBattleMons[cv->battlerAtk].ability;
 
+        if (cv->move == MOVE_TRANSMUTATION)
+        {
+            enum Type typeAtk = gBattleMons[cv->battlerAtk].types[0];
+            enum Type typeDef = gBattleMons[se->effectBattler].types[0];
+            if (gBattleMons[cv->battlerAtk].types[1] == typeAtk)
+                gBattleMons[cv->battlerAtk].types[1] = typeDef;
+            if (gBattleMons[se->effectBattler].types[1] == typeDef)
+                gBattleMons[se->effectBattler].types[1] = typeAtk;
+            gBattleMons[cv->battlerAtk].types[0] = typeDef;
+            gBattleMons[se->effectBattler].types[0] = typeAtk;
+        }
         gLastUsedAbility = abilityDef;
         RemoveAbilityFlags(se->effectBattler);
         RemoveAbilityFlags(cv->battlerAtk);
@@ -3556,6 +3586,56 @@ static void HandleSetEffectOverwriteType(struct BattleCalcValues *cv, struct Set
 {
     enum Type types[3];
     GetBattlerTypes(se->effectBattler, FALSE, types);
+    if (cv->move == MOVE_HARMONIZE || cv->move == MOVE_DEHARMONIZE || cv->move == MOVE_NEUTRALIZE)
+    {
+        bool32 immutable = cv->abilities[se->effectBattler] == ABILITY_MULTITYPE
+                         || cv->abilities[se->effectBattler] == ABILITY_RKS_SYSTEM
+                         || GetActiveGimmick(se->effectBattler) == GIMMICK_TERA;
+        enum Type replacement[3] = {types[0], types[1], types[2]};
+        if (!immutable)
+        {
+            if (cv->move == MOVE_HARMONIZE)
+            {
+                replacement[0] = TYPE_SOUND;
+                if (types[1] == types[0])
+                    replacement[1] = TYPE_SOUND;
+            }
+            else
+            {
+                for (u32 i = 0; i < 3; i++)
+                    if ((cv->move == MOVE_DEHARMONIZE && types[i] == TYPE_SOUND)
+                     || (cv->move == MOVE_NEUTRALIZE && (types[i] == TYPE_ACID || types[i] == TYPE_POISON)))
+                        replacement[i] = TYPE_NORMAL;
+            }
+        }
+        bool32 changed = replacement[0] != types[0] || replacement[1] != types[1] || replacement[2] != types[2];
+        if ((cv->move == MOVE_NEUTRALIZE && !changed)
+         || (cv->move == MOVE_HARMONIZE && immutable)
+         || (cv->move == MOVE_DEHARMONIZE && !changed && gFieldTimers.deharmonizeTimer))
+        {
+            SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
+            return;
+        }
+        if (!cv->onlyChecking)
+        {
+            if (cv->move == MOVE_HARMONIZE)
+                gBattleMons[cv->battlerAtk].volatiles.harmonizeTimer = 2;
+            if (cv->move == MOVE_DEHARMONIZE)
+            {
+                gFieldTimers.deharmonizeTimer = 5;
+                gFieldTimers.resonateTimer = 0;
+            }
+            if (changed)
+            {
+                for (u32 i = 0; i < 3; i++)
+                    gBattleMons[se->effectBattler].types[i] = replacement[i];
+                PREPARE_TYPE_BUFFER(gBattleTextBuff1, cv->move == MOVE_HARMONIZE ? TYPE_SOUND : TYPE_NORMAL);
+                PrepareStringBattleWithWait(STRINGID_TARGETCHANGEDTYPE, se->effectBattler);
+                BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
+            }
+        }
+        return;
+    }
     bool32 magicPowder = cv->move == MOVE_MAGIC_POWDER && IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC);
     enum Type typeToSet = magicPowder ? TYPE_MAGIC : se->additionalEffect->argument.type;
 

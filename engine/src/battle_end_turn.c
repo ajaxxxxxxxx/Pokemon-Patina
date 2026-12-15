@@ -46,6 +46,10 @@ static bool32 HandleEndTurnOrder(struct BattleCalcValues *cv, enum BattlerId bat
 static bool32 HandleEndTurnVarious(struct BattleCalcValues *cv, enum BattlerId battler)
 {
     bool32 effect = FALSE;
+    if (gFieldTimers.resonateTimer)
+        gFieldTimers.resonateTimer--;
+    if (gFieldTimers.deharmonizeTimer)
+        gFieldTimers.deharmonizeTimer--;
 
     gBattleStruct->eventState.endTurn++;
 
@@ -75,6 +79,8 @@ static bool32 HandleEndTurnVarious(struct BattleCalcValues *cv, enum BattlerId b
 
         gBattleMons[i].volatiles.usedSoundLastTurn = gBattleMons[i].volatiles.usedSoundThisTurn;
         gBattleMons[i].volatiles.usedSoundThisTurn = FALSE;
+        if (gBattleMons[i].volatiles.harmonizeTimer > 0)
+            gBattleMons[i].volatiles.harmonizeTimer--;
         if (gBattleMons[i].volatiles.laserFocusTimer > 0)
             gBattleMons[i].volatiles.laserFocusTimer--;
 

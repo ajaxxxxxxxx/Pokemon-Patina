@@ -186,6 +186,8 @@ struct SideTimer
 
 struct FieldTimer
 {
+    u8 resonateTimer;
+    u8 deharmonizeTimer;
     u8 mudSportTimer;
     u8 waterSportTimer;
     u8 wonderRoomTimer;

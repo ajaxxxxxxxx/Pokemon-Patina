@@ -4132,6 +4132,10 @@ static enum MoveEndResult MoveEndAdditionalEffects(struct BattleCalcValues *cv)
      && gBattleMons[cv->battlerDef].statStages[STAT_DEF] > DEFAULT_STAT_STAGE)
         gBattleMons[cv->battlerDef].statStages[STAT_DEF] = DEFAULT_STAT_STAGE;
 
+    if (!cv->isStatusMove && ShouldApplyAfterHitEffects(cv->battlerAtk, cv->battlerDef)
+     && IsBattlerTurnDamaged(cv->battlerDef, INCLUDING_SUBSTITUTES))
+        gBattleMons[cv->battlerDef].volatiles.appraised = FALSE;
+
     if (TryMagicMysticalFireScreens(cv))
         return MOVEEND_RESULT_RUN_SCRIPT;
 

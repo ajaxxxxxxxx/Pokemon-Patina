@@ -998,6 +998,13 @@ enum __attribute__((packed)) Move
     MOVE_SHATTER,
     MOVE_DISSOLVE,
 
+    MOVE_HARMONIZE,
+    MOVE_DEHARMONIZE,
+    MOVE_RESONATE,
+    MOVE_NEUTRALIZE,
+    MOVE_TRANSMUTATION,
+    MOVE_APPRAISAL,
+
     MOVES_COUNT,
 
     // Z Moves

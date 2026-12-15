@@ -26273,4 +26273,101 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .validApprenticeMove = TRUE,
     },
 
+    [MOVE_HARMONIZE] =
+    {
+        .name = COMPOUND_STRING("Harmonize"),
+        .description = COMPOUND_STRING("Sound typing; boosts next\nturn's Sound attacks."),
+        .effect = EFFECT_OVERWRITE_TYPE,
+        .type = TYPE_SOUND,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_OVERWRITE_TYPE, .argument = { .type = TYPE_SOUND } }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_Soak,
+    },
+
+    [MOVE_DEHARMONIZE] =
+    {
+        .name = COMPOUND_STRING("Deharmonize"),
+        .description = COMPOUND_STRING("Removes Sound typing and\nweakens Sound for 5 turns."),
+        .effect = EFFECT_OVERWRITE_TYPE,
+        .type = TYPE_SOUND,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_OVERWRITE_TYPE, .argument = { .type = TYPE_NORMAL } }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_WaterSport,
+    },
+
+    [MOVE_RESONATE] =
+    {
+        .name = COMPOUND_STRING("Resonate"),
+        .description = COMPOUND_STRING("Boosts Sound attacks on\nboth sides for 3 turns."),
+        .effect = EFFECT_WATER_SPORT,
+        .type = TYPE_SOUND,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_FIELD,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .ignoresProtect = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_TYPE_HALVER, .argument = { .type = TYPE_SOUND } }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_WaterSport,
+    },
+
+    [MOVE_NEUTRALIZE] =
+    {
+        .name = COMPOUND_STRING("Neutralize"),
+        .description = COMPOUND_STRING("Turns Acid and Poison\ntyping into Normal."),
+        .effect = EFFECT_OVERWRITE_TYPE,
+        .type = TYPE_ACID,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_OVERWRITE_TYPE, .argument = { .type = TYPE_NORMAL } }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_Soak,
+    },
+
+    [MOVE_TRANSMUTATION] =
+    {
+        .name = COMPOUND_STRING("Transmutation"),
+        .description = COMPOUND_STRING("Swaps primary types\nand Abilities."),
+        .effect = EFFECT_SKILL_SWAP,
+        .type = TYPE_MAGIC,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_SKILL_SWAP }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_SkillSwap,
+    },
+
+    [MOVE_APPRAISAL] =
+    {
+        .name = COMPOUND_STRING("Appraisal"),
+        .description = COMPOUND_STRING("The next hit on the foe\nis a critical hit."),
+        .effect = EFFECT_LASER_FOCUS,
+        .type = TYPE_CRYSTAL,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_LASER_FOCUS }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .battleAnimScript = gBattleAnimMove_LaserFocus,
+    },
+
 };
