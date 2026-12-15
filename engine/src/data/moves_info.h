@@ -26248,9 +26248,6 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Dissolve"),
         .description = COMPOUND_STRING("Lowers both defenses but\nraises the foe's evasion."),
-        #else
-            "to raise evasiveness."),
-        #endif
         .effect = EFFECT_MINIMIZE,
         .power = 0,
         .type = TYPE_ACID,
