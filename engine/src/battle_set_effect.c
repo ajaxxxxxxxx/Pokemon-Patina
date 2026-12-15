@@ -3613,8 +3613,25 @@ void AverageBattlerStats(enum BattlerId battlerAtk, enum BattlerId battlerDef, e
     *attackerStat = *defenderStat = avg;
 }
 
+static bool32 OwnTempoBlocksPatinaMove(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    if (cv->abilities[se->effectBattler] != ABILITY_OWN_TEMPO)
+        return FALSE;
+
+    SetEffectFail(BattleScript_AbilityProtectedTarget, cv->isStatusMove);
+    if (!cv->onlyChecking)
+    {
+        gBattlerAbility = gBattleScripting.battler = se->effectBattler;
+        gLastUsedAbility = ABILITY_OWN_TEMPO;
+        RecordAbilityBattle(se->effectBattler, ABILITY_OWN_TEMPO);
+    }
+    return TRUE;
+}
+
 static void HandleSetEffectAverageStats(struct BattleCalcValues *cv, struct SetEffect *se)
 {
+    if (cv->move == MOVE_SAME_TEMPO && OwnTempoBlocksPatinaMove(cv, se))
+        return;
     if (cv->onlyChecking) return;
 
     struct StatField sf = se->additionalEffect->argument.statField;
@@ -3675,6 +3692,9 @@ static void HandleSetEffectTelekinesis(struct BattleCalcValues *cv, struct SetEf
 
 static void HandleSetEffectOverwriteType(struct BattleCalcValues *cv, struct SetEffect *se)
 {
+    if ((cv->move == MOVE_HARMONIZE || cv->move == MOVE_DEHARMONIZE)
+     && OwnTempoBlocksPatinaMove(cv, se))
+        return;
     enum Type types[3];
     GetBattlerTypes(se->effectBattler, FALSE, types);
     if (cv->move == MOVE_HARMONIZE || cv->move == MOVE_DEHARMONIZE || cv->move == MOVE_NEUTRALIZE)
