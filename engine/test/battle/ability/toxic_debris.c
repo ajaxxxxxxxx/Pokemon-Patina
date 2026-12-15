@@ -179,7 +179,7 @@ SINGLE_BATTLE_TEST("Patina Damp blocks Toxic Debris even on a knockout")
             NOT MESSAGE("Toxic spikes were scattered on the ground all around your side!");
         }
     } THEN {
-        EXPECT_EQ(gSideTimers[B_SIDE_PLAYER].toxicSpikesAmount, ability == ABILITY_DAMP ? 0 : 1);
+        EXPECT_EQ((u32)gSideTimers[B_SIDE_PLAYER].toxicSpikesAmount, ability == ABILITY_DAMP ? 0 : 1);
     }
 }
 
@@ -196,7 +196,7 @@ DOUBLE_BATTLE_TEST("Patina Damp on either side prevents Toxic Debris field-wide"
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SCRATCH, target: opponentLeft, hit: TRUE); }
     } THEN {
-        EXPECT_EQ(gSideTimers[B_SIDE_PLAYER].toxicSpikesAmount, 0);
+        EXPECT_EQ((u32)gSideTimers[B_SIDE_PLAYER].toxicSpikesAmount, 0);
     }
 }
 
@@ -208,6 +208,6 @@ SINGLE_BATTLE_TEST("Patina Damp does not prevent ordinary Toxic Spikes")
     } WHEN {
         TURN { MOVE(opponent, MOVE_TOXIC_SPIKES, hit: TRUE); }
     } THEN {
-        EXPECT_EQ(gSideTimers[B_SIDE_PLAYER].toxicSpikesAmount, 1);
+        EXPECT_EQ((u32)gSideTimers[B_SIDE_PLAYER].toxicSpikesAmount, 1);
     }
 }
