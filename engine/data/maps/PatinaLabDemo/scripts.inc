@@ -176,10 +176,31 @@ PatinaDemo2_AcidSign::
 	msgbox PatinaDemo2_AcidSignText, MSGBOX_SIGN
 	end
 PatinaDemo2_AcidSignText:
-	.string "Acid corrodes its foes.\n"
-	.string "Corroded lowers a random stat\p"
-	.string "each turn. Water and Ground\n"
-	.string "types resist its hazards.$"
+	.string "Acid corrodes its foes.\p"
+	.string "Corroded lowers a random\n"
+	.string "combat stat each turn.\l"
+	.string "Contrary reverses these drops.\p"
+	.string "Acid, Water, Ground and Poison\n"
+	.string "types are immune to Corroded\l"
+	.string "and Acid Rain damage.\p"
+	.string "Acid attacks excel against\n"
+	.string "Grass, Bug, Rock and Steel.\p"
+	.string "Normal, Water, Ground, Dragon,\n"
+	.string "Ghost, Cosmic and Poison\l"
+	.string "resist Acid attacks.\p"
+	.string "Acid resists Fighting, Poison,\n"
+	.string "Rock and Steel. Water and\l"
+	.string "Ground hit it hard.\p"
+	.string "Acid is immune to Acid\n"
+	.string "attacks.\p"
+	.string "Corrosive Terrain blocks stat\n"
+	.string "increases for grounded Pokemon\l"
+	.string "and heals grounded Acid types.\p"
+	.string "Toxic Beaker heals Acid types\n"
+	.string "and corrodes eligible non-Acid\l"
+	.string "types.\p"
+	.string "Weather Ball becomes Acid in\n"
+	.string "Acid Rain.$"
 
 PatinaDemo2_MagicScientist::
 	call PatinaDemo2_ChooseBattle
@@ -224,9 +245,32 @@ PatinaDemo2_MagicSign::
 	msgbox PatinaDemo2_MagicSignText, MSGBOX_SIGN
 	end
 PatinaDemo2_MagicSignText:
-	.string "Magic users empower spells.\n"
-	.string "Enchanted Terrain improves\p"
-	.string "spell accuracy and effects.$"
+	.string "Magic Pokemon gain extra\n"
+	.string "effects from certain Spell\l"
+	.string "moves, even of other types.\p"
+	.string "Mystical Fire breaks screens.\n"
+	.string "Magical Leaf bypasses Protect.\l"
+	.string "Confuse Ray can also Disable.\p"
+	.string "Enchanted Terrain boosts Magic\n"
+	.string "and Spell accuracy for\l"
+	.string "grounded users.\p"
+	.string "It doubles eligible secondary\n"
+	.string "effect chances, except\l"
+	.string "flinching.\p"
+	.string "Spooky Terrain hurts grounded\n"
+	.string "sleeping or Comatose Pokemon.\p"
+	.string "It also lets Ghost attacks hit\n"
+	.string "grounded Normal types.\p"
+	.string "Magic attacks excel against\n"
+	.string "Dragon and Crystal.\p"
+	.string "Normal, Psychic, Ghost, Dark,\n"
+	.string "Fairy and Steel resist Magic\l"
+	.string "attacks.\p"
+	.string "Magic resists Normal, Psychic,\n"
+	.string "Ghost, Dark and Fairy. Crystal\l"
+	.string "is its only weakness.\p"
+	.string "Meteor Shower boosts Magic Sp.\n"
+	.string "Def.$"
 
 PatinaDemo2_SoundScientist::
 	call PatinaDemo2_ChooseBattle
@@ -271,9 +315,30 @@ PatinaDemo2_SoundSign::
 	msgbox PatinaDemo2_SoundSignText, MSGBOX_SIGN
 	end
 PatinaDemo2_SoundSignText:
-	.string "Sound attacks and support moves\n"
-	.string "can overwhelm foes. Ground\p"
-	.string "resists Sound; rain weakens it.$"
+	.string "Sound represents music, noise\n"
+	.string "and destructive vibrations.\p"
+	.string "Bug Buzz and Hyper Voice are\n"
+	.string "sound-based, but are not\l"
+	.string "Sound-type moves.\p"
+	.string "Sound-based moves bypass\n"
+	.string "Substitute but are blocked by\l"
+	.string "Soundproof.\p"
+	.string "Sound attacks excel against\n"
+	.string "Psychic, Ice, Rock and\l"
+	.string "Crystal.\p"
+	.string "Cosmic, Flying, Dragon, Dark,\n"
+	.string "Poison, Bug and Sound resist\l"
+	.string "Sound attacks.\p"
+	.string "Ghost is immune to Sound\n"
+	.string "attacks.\p"
+	.string "Sound resists Fighting and\n"
+	.string "Sound. Fairy and Flying hit it\l"
+	.string "hard.\p"
+	.string "Ground and Sound deal neutral\n"
+	.string "damage to each other.\p"
+	.string "Rain, Sandstorm and Strong\n"
+	.string "Winds weaken Sound-type\l"
+	.string "attacks by 10%.$"
 
 PatinaDemo2_CrystalScientist::
 	call PatinaDemo2_ChooseBattle
@@ -318,9 +383,25 @@ PatinaDemo2_CrystalSign::
 	msgbox PatinaDemo2_CrystalSignText, MSGBOX_SIGN
 	end
 PatinaDemo2_CrystalSignText:
-	.string "Crystal resists many attacks.\n"
-	.string "Sand boosts its Sp. Def.\p"
-	.string "Meteor Shower speeds Solar Prism.$"
+	.string "Crystal represents gems and\n"
+	.string "naturally ordered structures.\p"
+	.string "Crystal attacks excel against\n"
+	.string "Magic, Dark, Ghost and\l"
+	.string "Psychic.\p"
+	.string "Fire, Water, Grass and Steel\n"
+	.string "resist Crystal attacks.\p"
+	.string "Crystal resists Normal,\n"
+	.string "Flying, Bug, Fire and Ice.\l"
+	.string "Poison attacks do not affect\l"
+	.string "it.\p"
+	.string "Magic, Dark, Ghost, Psychic\n"
+	.string "and Sound hit Crystal hard.\p"
+	.string "Sandstorm boosts Crystal Sp.\n"
+	.string "Def by 50% and does not damage\l"
+	.string "it.\p"
+	.string "Solar Prism skips charging in\n"
+	.string "harsh sunlight or Meteor\l"
+	.string "Shower.$"
 
 PatinaDemo2_CosmicScientist::
 	call PatinaDemo2_ChooseBattle
@@ -365,9 +446,25 @@ PatinaDemo2_CosmicSign::
 	msgbox PatinaDemo2_CosmicSignText, MSGBOX_SIGN
 	end
 PatinaDemo2_CosmicSignText:
-	.string "Cosmic bends space and time.\n"
-	.string "Meteor Shower strengthens\p"
-	.string "Cosmic recovery and Sp. Def.$"
+	.string "Cosmic represents space, time\n"
+	.string "and the laws of nature.\p"
+	.string "Cosmic attacks excel against\n"
+	.string "Dragon and Cosmic. Normal and\l"
+	.string "Steel resist them.\p"
+	.string "Cosmic resists Normal, Fire,\n"
+	.string "Electric, Ice, Sound and Acid.\p"
+	.string "Bug, Poison and Cosmic hit it\n"
+	.string "hard.\p"
+	.string "Meteor Shower boosts Cosmic\n"
+	.string "and Magic Sp. Def by 50%.\p"
+	.string "Cosmic Pokemon receive 12.5%\n"
+	.string "more healing during Meteor\l"
+	.string "Shower.\p"
+	.string "Weather Ball becomes Cosmic\n"
+	.string "and Moonlight heals more in\l"
+	.string "Meteor Shower.\p"
+	.string "Gravity, Future Sight and Doom\n"
+	.string "Desire are Cosmic moves.$"
 
 PatinaDemo2_RegionalScientist::
 	call PatinaDemo2_ChooseBattle
@@ -412,6 +509,24 @@ PatinaDemo2_RegionalSign::
 	msgbox PatinaDemo2_RegionalSignText, MSGBOX_SIGN
 	end
 PatinaDemo2_RegionalSignText:
-	.string "Patina regional forms have\n"
-	.string "new types, moves and abilities.\p"
-	.string "Do not assume familiar weaknesses.$"
+	.string "Patina regional forms may have\n"
+	.string "new types, stats, moves,\l"
+	.string "abilities and evolutions.\p"
+	.string "Even familiar Pokemon may have\n"
+	.string "been improved or retyped.\p"
+	.string "This trainer also showcases\n"
+	.string "rehabilitated Pokemon and\l"
+	.string "fan-made CAP Pokemon.\p"
+	.string "Do not assume familiar\n"
+	.string "weaknesses!\p"
+	.string "Frozen works like paralysis.\n"
+	.string "It reduces Speed and can\l"
+	.string "prevent actions.\p"
+	.string "Frozen does not wear off or\n"
+	.string "thaw from Fire moves.\p"
+	.string "Frostbite works like a special\n"
+	.string "burn. It halves Sp. Atk and\l"
+	.string "damages HP each turn.\p"
+	.string "Ice types and Pokemon with\n"
+	.string "Magma Armor are immune to\l"
+	.string "both.$"
