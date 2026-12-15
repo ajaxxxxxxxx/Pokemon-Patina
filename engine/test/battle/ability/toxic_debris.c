@@ -161,3 +161,53 @@ DOUBLE_BATTLE_TEST("Toxic Debris does not activate if two layers of Toxic Spikes
         }
     }
 }
+
+SINGLE_BATTLE_TEST("Patina Damp blocks Toxic Debris even on a knockout")
+{
+    enum Ability ability;
+    PARAMETRIZE { ability = ABILITY_DAMP; }
+    PARAMETRIZE { ability = ABILITY_SHADOW_TAG; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ability); }
+        OPPONENT(SPECIES_GLIMMORA) { Ability(ABILITY_TOXIC_DEBRIS); HP(1); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH, hit: TRUE); SEND_OUT(opponent, 1); }
+    } SCENE {
+        if (ability == ABILITY_DAMP) {
+            ABILITY_POPUP(player, ABILITY_DAMP);
+            NOT MESSAGE("Toxic spikes were scattered on the ground all around your side!");
+        }
+    } THEN {
+        EXPECT_EQ(gSideTimers[B_SIDE_PLAYER].toxicSpikesAmount, ability == ABILITY_DAMP ? 0 : 1);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Patina Damp on either side prevents Toxic Debris field-wide")
+{
+    bool32 allied;
+    PARAMETRIZE { allied = TRUE; }
+    PARAMETRIZE { allied = FALSE; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WOBBUFFET) { Ability(allied ? ABILITY_DAMP : ABILITY_SHADOW_TAG); }
+        OPPONENT(SPECIES_GLIMMORA) { Ability(ABILITY_TOXIC_DEBRIS); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(allied ? ABILITY_SHADOW_TAG : ABILITY_DAMP); }
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_SCRATCH, target: opponentLeft, hit: TRUE); }
+    } THEN {
+        EXPECT_EQ(gSideTimers[B_SIDE_PLAYER].toxicSpikesAmount, 0);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Damp does not prevent ordinary Toxic Spikes")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_DAMP); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_TOXIC_SPIKES, hit: TRUE); }
+    } THEN {
+        EXPECT_EQ(gSideTimers[B_SIDE_PLAYER].toxicSpikesAmount, 1);
+    }
+}
