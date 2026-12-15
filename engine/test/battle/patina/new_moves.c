@@ -68,19 +68,24 @@ SINGLE_BATTLE_TEST("Patina Dissolve applies defensive losses and Minimize to the
 
 SINGLE_BATTLE_TEST("Patina Strip Coating removes screens only on a successful hit")
 {
-    bool32 protected;
-    PARAMETRIZE { protected = FALSE; }
-    PARAMETRIZE { protected = TRUE; }
+    bool32 useProtect;
+    PARAMETRIZE { useProtect = FALSE; }
+    PARAMETRIZE { useProtect = TRUE; }
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(100); }
         OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(50); MaxHP(500); HP(500); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_REFLECT); }
         TURN { MOVE(opponent, MOVE_LIGHT_SCREEN); }
-        TURN { if (protected) MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_STRIP_COATING, hit: TRUE, criticalHit: FALSE); }
+        TURN {
+            if (useProtect) {
+                MOVE(opponent, MOVE_PROTECT);
+            }
+            MOVE(player, MOVE_STRIP_COATING, hit: TRUE, criticalHit: FALSE);
+        }
     } THEN {
-        EXPECT_EQ(!!(gSideStatuses[B_SIDE_OPPONENT] & SIDE_STATUS_REFLECT), protected);
-        EXPECT_EQ(!!(gSideStatuses[B_SIDE_OPPONENT] & SIDE_STATUS_LIGHTSCREEN), protected);
+        EXPECT_EQ(!!(gSideStatuses[B_SIDE_OPPONENT] & SIDE_STATUS_REFLECT), useProtect);
+        EXPECT_EQ(!!(gSideStatuses[B_SIDE_OPPONENT] & SIDE_STATUS_LIGHTSCREEN), useProtect);
     }
 }
 
@@ -121,7 +126,7 @@ SINGLE_BATTLE_TEST("Patina Secret Ward costs half maximum HP and raises defenses
     } WHEN {
         TURN { MOVE(player, MOVE_SECRET_WARD, hit: TRUE); }
     } THEN {
-        EXPECT_EQ(player->hp, hp == 200 ? 100 : 100);
+        EXPECT_EQ(player->hp, 100);
         EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE + (hp == 200 ? 3 : 0));
         EXPECT_EQ(player->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE + (hp == 200 ? 3 : 0));
     }
