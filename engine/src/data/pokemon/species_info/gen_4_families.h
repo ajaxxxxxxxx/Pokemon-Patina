@@ -2434,6 +2434,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .levelUpLearnset = sCombeeLevelUpLearnset,
         .teachableLearnset = sCombeeTeachableLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 21, SPECIES_VESPIQUEN, CONDITIONS({IF_GENDER, MON_FEMALE})}),
+        .formSpeciesIdTable = sPatinaCOMBEEForms,
     },
 
     [SPECIES_VESPIQUEN] =
@@ -2455,7 +2456,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
-        .abilities = { ABILITY_PRESSURE, ABILITY_NONE, ABILITY_UNNERVE },
+        .abilities = { ABILITY_PRESSURE, ABILITY_WONDER_GUARD, ABILITY_UNNERVE },
         .bodyColor = BODY_COLOR_YELLOW,
         .speciesName = _("Vespiquen"),
         .cryId = CRY_VESPIQUEN,
@@ -2510,6 +2511,171 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         )
         .levelUpLearnset = sVespiquenLevelUpLearnset,
         .teachableLearnset = sVespiquenTeachableLearnset,
+        .formSpeciesIdTable = sPatinaVESPIQUENForms,
+    },
+
+    [SPECIES_COMBEE_PATINA] =
+    {
+        .baseHP        = 30,
+        .baseAttack    = 30,
+        .baseDefense   = 42,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 30,
+        .baseSpDefense = 42,
+        .types = MON_TYPES(TYPE_BUG, TYPE_MAGIC),
+        .catchRate = 120,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 49 : 63,
+        .evYield_Speed = 1,
+        .itemCommon = ITEM_HONEY,
+        .genderRatio = PERCENT_FEMALE(12.5),
+        .eggCycles = 15,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
+        .abilities = { ABILITY_HONEY_GATHER, ABILITY_NONE, ABILITY_SHIELD_DUST },
+        .bodyColor = BODY_COLOR_YELLOW,
+        .speciesName = _("Combee"),
+        .cryId = CRY_COMBEE,
+        .natDexNum = NATIONAL_DEX_COMBEE,
+        .categoryName = _("Tiny Bee"),
+        .height = 3,
+        .weight = 55,
+        .description = COMPOUND_STRING(
+            "Its humming carries magical energy.\n"
+            "Its elaborate dances are believed to\n"
+            "be a primitive form of spellcasting."),
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Combee,
+        .frontPicSize = MON_COORDS_SIZE(64, 40),
+        .frontPicYOffset = 16,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 15),
+            ANIMCMD_FRAME(0, 20),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 20),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 1),
+        ),
+        .frontAnimId = ANIM_V_SLIDE_WOBBLE,
+        .enemyMonElevation = 15,
+        .backPic = gMonBackPic_Combee,
+        .backPicSize = MON_COORDS_SIZE(64, 48),
+        .backPicYOffset = 22,
+        .backAnimId = BACK_ANIM_TRIANGLE_DOWN,
+        .palette = gMonPalette_Combee,
+        .shinyPalette = gMonShinyPalette_Combee,
+        .iconSprite = gMonIcon_Combee,
+        .iconPalIndex = 0,
+#if P_GENDER_DIFFERENCES
+        .paletteFemale = gMonPalette_CombeeF,
+        .shinyPaletteFemale = gMonShinyPalette_CombeeF,
+#endif //P_GENDER_DIFFERENCES
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-4, 10, SHADOW_SIZE_S)
+        FOOTPRINT(Combee)
+        OVERWORLD(
+            sPicTable_Combee,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Combee,
+            gShinyOverworldPalette_Combee
+        )
+        OVERWORLD_FEMALE(
+            sPicTable_CombeeF,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following
+        )
+        .teachingType = TM_ILLITERATE,
+        .levelUpLearnset = sCombeeLevelUpLearnset,
+        .teachableLearnset = sCombeeTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 21, SPECIES_VESPIQUEN_PATINA, CONDITIONS({IF_GENDER, MON_FEMALE})}),
+        .formSpeciesIdTable = sPatinaCOMBEEForms,
+        .isPatinianForm = TRUE,
+    },
+
+    [SPECIES_VESPIQUEN_PATINA] =
+    {
+        .baseHP        = 70,
+        .baseAttack    = 55,
+        .baseDefense   = 102,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 90,
+        .baseSpDefense = 102,
+        .types = MON_TYPES(TYPE_BUG, TYPE_MAGIC),
+        .catchRate = 45,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 166 : 188,
+        .evYield_Defense = 1,
+        .evYield_SpDefense = 1,
+        .itemRare = ITEM_POISON_BARB,
+        .genderRatio = MON_FEMALE,
+        .eggCycles = 15,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
+        .abilities = { ABILITY_PRESSURE, ABILITY_HUGE_POWER, ABILITY_UNNERVE },
+        .bodyColor = BODY_COLOR_YELLOW,
+        .speciesName = _("Vespiquen"),
+        .cryId = CRY_VESPIQUEN,
+        .natDexNum = NATIONAL_DEX_VESPIQUEN,
+        .categoryName = _("Beehive"),
+        .height = 12,
+        .weight = 385,
+        .description = COMPOUND_STRING(
+            "It commands its colony with enchanted\n"
+            "vibrations. The humming of its attendants\n"
+            "forms a magical field around its hive."),
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Vespiquen,
+        .frontPicSize = MON_COORDS_SIZE(48, 56),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 8),
+        ),
+        .frontAnimId = ANIM_LUNGE_GROW,
+        .enemyMonElevation = 4,
+        .backPic = gMonBackPic_Vespiquen,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_CIRCLE_COUNTERCLOCKWISE,
+        .palette = gMonPalette_Vespiquen,
+        .shinyPalette = gMonShinyPalette_Vespiquen,
+        .iconSprite = gMonIcon_Vespiquen,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-1, 11, SHADOW_SIZE_L)
+        FOOTPRINT(Vespiquen)
+        OVERWORLD(
+            sPicTable_Vespiquen,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Vespiquen,
+            gShinyOverworldPalette_Vespiquen
+        )
+        .levelUpLearnset = sVespiquenLevelUpLearnset,
+        .teachableLearnset = sVespiquenTeachableLearnset,
+        .formSpeciesIdTable = sPatinaVESPIQUENForms,
+        .isPatinianForm = TRUE,
     },
 #endif //P_FAMILY_COMBEE
 

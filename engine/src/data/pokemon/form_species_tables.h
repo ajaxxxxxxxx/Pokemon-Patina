@@ -2923,3 +2923,15 @@ static const u16 sPatinaMILTANKForms[] = {
     SPECIES_MILTANK_PATINA,
     FORM_SPECIES_END,
 };
+
+static const u16 sPatinaCOMBEEForms[] = {
+    SPECIES_COMBEE,
+    SPECIES_COMBEE_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaVESPIQUENForms[] = {
+    SPECIES_VESPIQUEN,
+    SPECIES_VESPIQUEN_PATINA,
+    FORM_SPECIES_END,
+};
