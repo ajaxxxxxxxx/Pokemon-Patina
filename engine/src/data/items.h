@@ -9521,8 +9521,7 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_TOXIC_BEAKER,
         .description = COMPOUND_STRING(
             "Heals Acid types.\n"
-            "Corrodes other\n"
-            "susceptible holders."),
+            "Corrodes others."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
