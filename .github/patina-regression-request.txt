@@ -1,2 +1,2 @@
 suite=all
-request=2026-12-15-2007-full-regression-expanded-types
+request=2026-12-15-full-regression-after-parameter-initialization-fix
