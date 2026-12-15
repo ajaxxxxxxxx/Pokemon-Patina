@@ -325,12 +325,12 @@ SINGLE_BATTLE_TEST("Patina Anticipation recognizes actual Hidden Power type rath
     u32 bits = 0;
     bool32 warns = FALSE;
     // Fighting vs Normal; Cosmic vs Normal; Sound vs Psychic; Acid vs Grass;
-    // Magic vs Poison; Crystal vs Ghost.
+    // Magic vs Dragon; Crystal vs Ghost.
     PARAMETRIZE { species = SPECIES_EEVEE; bits = 0; warns = TRUE; }
     PARAMETRIZE { species = SPECIES_EEVEE; bits = 63; warns = FALSE; }
     PARAMETRIZE { species = SPECIES_WOBBUFFET; bits = 56; warns = TRUE; }
     PARAMETRIZE { species = SPECIES_TANGELA; bits = 50; warns = TRUE; }
-    PARAMETRIZE { species = SPECIES_NIDORINO; bits = 53; warns = TRUE; }
+    PARAMETRIZE { species = SPECIES_DRATINI; bits = 53; warns = TRUE; }
     PARAMETRIZE { species = SPECIES_DUSKULL; bits = 59; warns = TRUE; }
     GIVEN {
         PLAYER(species) { Ability(ABILITY_ANTICIPATION); }
