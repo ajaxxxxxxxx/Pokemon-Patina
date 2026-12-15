@@ -318,6 +318,12 @@ TEST_SRCS_IN := $(wildcard $(TEST_SUBDIR)/*.c $(TEST_SUBDIR)/*/*.c $(TEST_SUBDIR
 TEST_SRCS := $(foreach src,$(TEST_SRCS_IN),$(if $(findstring .inc.c,$(src)),,$(src)))
 # Patina does not enable Dynamax, Gigantamax or Terastallization.
 TEST_SRCS := $(filter-out $(TEST_SUBDIR)/battle/gimmick/dynamax.c $(TEST_SUBDIR)/battle/gimmick/terastal.c $(TEST_SUBDIR)/battle/ai/gimmick_dynamax.c $(TEST_SUBDIR)/battle/ai/ai_smart_tera.c,$(TEST_SRCS))
+# Keep exhaustive type coverage in a dedicated regression category.
+ifeq ($(PATINA_TEST_CATEGORY),types)
+TEST_SRCS := $(filter $(TEST_SUBDIR)/battle/patina/type_effectiveness.c,$(TEST_SRCS))
+else
+TEST_SRCS := $(filter-out $(TEST_SUBDIR)/battle/patina/type_effectiveness.c,$(TEST_SRCS))
+endif
 TEST_OBJS := $(patsubst $(TEST_SUBDIR)/%.c,$(TEST_BUILDDIR)/%.o,$(TEST_SRCS))
 TEST_OBJS_REL := $(patsubst $(OBJ_DIR)/%,%,$(TEST_OBJS))
 
