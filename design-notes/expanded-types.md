@@ -6,19 +6,19 @@ Status: engine baseline 4d8351f passed the full regression suite. Implemented me
 
 Add Magic, Cosmic, Crystal and Sound alongside the existing Acid type (23 ordinary types; Stellar remains special-case). Unlike Acid, retroactively reclassify existing species and selected moves where conceptually appropriate. Keep vanilla-versus-vanilla interactions and current Acid engine baseline unless explicitly revisited. Offense and defense are independent; asymmetric matchups are desirable. Magic is a utility and coverage specialist like Psychic/Fairy, Cosmic a primarily special Dragon-like type, Crystal an alternative to Rock, Sound a low-interaction type with acoustic move diversity.
 
-## Implemented chart v1.1 (approved for playtesting)
+## Implemented chart v1.2 (Sound rebalance)
 
 The engine implements the following chart in `engine/src/data/types_info.h`. All omitted relationships are neutral. Vanilla-versus-vanilla relationships and special-case types remain unchanged. This supersedes v0.3 and all earlier matchup proposals, but not unrelated field, move or species design work.
 
 | Type | Deals 2x | Deals 0.5x | Deals 0x | Receives 2x | Receives 0.5x | Receives 0x |
 |---|---|---|---|---|---|---|
 | Acid | Grass, Bug, Rock, Steel | Normal, Water, Ground, Dragon, Ghost, Cosmic, Poison | Acid | Water, Ground | Rock, Steel, Poison, Fighting | Acid |
-| Sound | Crystal, Ice, Rock, Psychic | Sound, Cosmic, Dark, Bug, Ground | Ghost | None | Fighting, Sound, Ground | None |
+| Sound | Crystal, Ice, Rock, Psychic | Sound, Cosmic, Flying, Dragon, Dark, Poison, Bug | Ghost | Fairy, Flying | Fighting, Sound | None |
 | Crystal | Magic, Dark, Ghost, Psychic | Fire, Water, Grass, Steel | None | Magic, Dark, Ghost, Psychic, Sound | Fire, Flying, Bug, Ice, Normal | Poison |
 | Cosmic | Cosmic, Dragon | Normal, Steel | None | Cosmic, Bug, Poison | Normal, Fire, Electric, Ice, Sound, Acid | None |
 | Magic | Crystal, Dragon | Normal, Psychic, Ghost, Dark, Fairy, Steel | None | Crystal | Normal, Psychic, Ghost, Dark, Fairy | None |
 
-Magic and Poison are neutral in both directions. Magic Hidden Power triggers Anticipation against Dragon or Crystal, not Poison. Sound and Ground mutually resist. Ghost attacks Sound neutrally; Sound attacks Ghost for zero damage. Sound has no natural weaknesses. Acid and Fire, Acid and Fairy, Crystal and Electric, and Fighting attacking Cosmic are neutral in the relevant revised directions.
+Magic and Poison are neutral in both directions. Magic Hidden Power triggers Anticipation against Dragon or Crystal, not Poison. Sound and Ground are mutually neutral. Ghost attacks Sound neutrally; Sound attacks Ghost for zero damage. Fairy and Flying attacks are super effective against Sound. Acid and Fire, Acid and Fairy, Crystal and Electric, and Fighting attacking Cosmic are neutral in the relevant revised directions.
 
 Historical v1.1 modern-generation 23x23 matrix totals: 74 super effective, 105 resisted, 11 immune, 339 neutral (529 cells). Engine commit: 89743ec346db9f9cc9057c135275c94cfb17f15f.
 
