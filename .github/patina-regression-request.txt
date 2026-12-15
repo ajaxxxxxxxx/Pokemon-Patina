@@ -1,2 +1,2 @@
 suite=all
-request=2026-12-15-full-upstream-and-patina-after-new-moves
+request=2026-12-15-2007-full-regression-expanded-types
