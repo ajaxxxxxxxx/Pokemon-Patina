@@ -1,2 +1,2 @@
 suite=all
-request=exclude-remaining-known-failing-regressions
+request=full-regression-after-cfe903c8ed69
