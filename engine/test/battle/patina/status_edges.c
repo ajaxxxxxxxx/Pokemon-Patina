@@ -114,7 +114,8 @@ SINGLE_BATTLE_TEST("Patina Synchronize reflects Frozen unless the source is immu
     bool32 immune;
     PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_SHADOW_TAG; immune = FALSE; }
     PARAMETRIZE { species = SPECIES_CRYOGONAL; ability = ABILITY_LEVITATE; immune = TRUE; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_THICK_FAT; immune = TRUE; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_THICK_FAT; immune = FALSE;
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_MAGMA_ARMOR; immune = TRUE; } }
     GIVEN {
         PLAYER(species) { Ability(ability); }
         OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SYNCHRONIZE); MaxHP(500); HP(500); }
@@ -133,7 +134,8 @@ SINGLE_BATTLE_TEST("Patina Synchronize reflects Frostbite unless the source is i
     bool32 immune;
     PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_SHADOW_TAG; immune = FALSE; }
     PARAMETRIZE { species = SPECIES_CRYOGONAL; ability = ABILITY_LEVITATE; immune = TRUE; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_THICK_FAT; immune = TRUE; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_THICK_FAT; immune = FALSE;
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_MAGMA_ARMOR; immune = TRUE; } }
     GIVEN {
         PLAYER(species) { Ability(ability); }
         OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SYNCHRONIZE); MaxHP(500); HP(500); }
@@ -142,5 +144,48 @@ SINGLE_BATTLE_TEST("Patina Synchronize reflects Frostbite unless the source is i
     } THEN {
         EXPECT_EQ(opponent->status1 & STATUS1_ICY_ANY, STATUS1_FROSTBITE);
         EXPECT_EQ(player->status1 & STATUS1_ICY_ANY, immune ? 0 : STATUS1_FROSTBITE);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Frozen and Frostbite share vanilla ability immunities")
+{
+    enum Ability ability;
+    enum Move move;
+    bool32 immune;
+    const enum Ability abilities[] = {
+        ABILITY_MAGMA_ARMOR, ABILITY_COMATOSE, ABILITY_PURIFYING_SALT,
+        ABILITY_FLAME_BODY, ABILITY_FLASH_FIRE, ABILITY_HEATPROOF,
+        ABILITY_THICK_BARK, ABILITY_THICK_FAT, ABILITY_OVERCOAT,
+        ABILITY_WATER_ABSORB, ABILITY_STORM_DRAIN, ABILITY_THERMAL_EXCHANGE,
+        ABILITY_SHADOW_TAG,
+    };
+    for (u32 i = 0; i < ARRAY_COUNT(abilities); i++)
+    {
+        PARAMETRIZE { ability = abilities[i]; move = MOVE_BLIZZARD; immune = i < 3; }
+        PARAMETRIZE { ability = abilities[i]; move = MOVE_ICE_BEAM; immune = i < 3; }
+    }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ability); MaxHP(500); HP(500); }
+    } WHEN {
+        TURN { MOVE(player, move, WITH_RNG(RNG_SECONDARY_EFFECT, TRUE), hit: TRUE, criticalHit: FALSE); }
+    } THEN {
+        EXPECT_EQ(opponent->status1 & STATUS1_ICY_ANY, immune ? 0 : move == MOVE_BLIZZARD ? STATUS1_FREEZE : STATUS1_FROSTBITE);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Fire types resist burn and Acid types resist Corroded")
+{
+    enum Species species;
+    enum Move move;
+    PARAMETRIZE { species = SPECIES_CHARMANDER; move = MOVE_WILL_O_WISP; }
+    PARAMETRIZE { species = SPECIES_VITRIOL; move = MOVE_CORRODE; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(species) { MaxHP(500); HP(500); }
+    } WHEN {
+        TURN { MOVE(player, move, hit: TRUE); }
+    } THEN {
+        EXPECT_EQ(opponent->status1, 0);
     }
 }
