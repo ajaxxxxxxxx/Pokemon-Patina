@@ -124,7 +124,7 @@ SINGLE_BATTLE_TEST("Patina Secret Ward costs half maximum HP and raises defenses
         PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); MaxHP(200); HP(hp); Speed(100); }
         OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(50); MaxHP(500); HP(500); }
     } WHEN {
-        TURN { MOVE(player, MOVE_SECRET_WARD, hit: TRUE); }
+        TURN { MOVE(player, MOVE_SECRET_WARD, target: player, hit: TRUE); }
     } THEN {
         EXPECT_EQ(player->hp, 100);
         EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE + (hp == 200 ? 3 : 0));
