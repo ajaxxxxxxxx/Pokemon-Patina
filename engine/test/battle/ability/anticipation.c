@@ -319,22 +319,37 @@ SINGLE_BATTLE_TEST("Anticipation does not consider ate-abilities")
     }
 }
 
-SINGLE_BATTLE_TEST("Anticipation treats Hidden Power as its dynamic type (Gen6+)")
+SINGLE_BATTLE_TEST("Patina Anticipation recognizes actual Hidden Power type rather than its Cosmic base type")
 {
-    KNOWN_FAILING;
+    enum Species species = SPECIES_NONE;
+    u32 bits = 0;
+    bool32 warns = FALSE;
+    // Fighting vs Normal; Cosmic vs Normal; Sound vs Psychic; Acid vs Grass;
+    // Magic vs Poison; Crystal vs Ghost.
+    PARAMETRIZE { species = SPECIES_EEVEE; bits = 0; warns = TRUE; }
+    PARAMETRIZE { species = SPECIES_EEVEE; bits = 63; warns = FALSE; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; bits = 56; warns = TRUE; }
+    PARAMETRIZE { species = SPECIES_TANGELA; bits = 50; warns = TRUE; }
+    PARAMETRIZE { species = SPECIES_NIDORINO; bits = 53; warns = TRUE; }
+    PARAMETRIZE { species = SPECIES_DUSKULL; bits = 59; warns = TRUE; }
     GIVEN {
-        ASSUME(GetSpeciesType(SPECIES_EEVEE, 0) == TYPE_NORMAL);
-        ASSUME(GetSpeciesType(SPECIES_EEVEE, 1) == TYPE_NORMAL);
-        PLAYER(SPECIES_EEVEE) { Ability(ABILITY_ANTICIPATION); Item(ITEM_CHOPLE_BERRY); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_HIDDEN_POWER, MOVE_SCRATCH, MOVE_POUND, MOVE_CELEBRATE); HPIV(30); AttackIV(2); DefenseIV(31); SpAttackIV(30); SpDefenseIV(30); SpeedIV(30); }
+        PLAYER(species) { Ability(ABILITY_ANTICIPATION); }
+        OPPONENT(SPECIES_WOBBUFFET) {
+            Moves(MOVE_HIDDEN_POWER, MOVE_CELEBRATE);
+            HPIV(30 + ((bits >> 0) & 1));
+            AttackIV(30 + ((bits >> 1) & 1));
+            DefenseIV(30 + ((bits >> 2) & 1));
+            SpeedIV(30 + ((bits >> 3) & 1));
+            SpAttackIV(30 + ((bits >> 4) & 1));
+            SpDefenseIV(30 + ((bits >> 5) & 1));
+        }
     } WHEN {
-        TURN { MOVE(opponent, MOVE_HIDDEN_POWER); }
+        TURN {}
     } SCENE {
-        ABILITY_POPUP(player, ABILITY_ANTICIPATION);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent); // Check that the item is triggered
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_HIDDEN_POWER, opponent);
-        HP_BAR(opponent);
-        MESSAGE("It's super effective!");
+        if (warns)
+            ABILITY_POPUP(player, ABILITY_ANTICIPATION);
+        else
+            NOT ABILITY_POPUP(player, ABILITY_ANTICIPATION);
     }
 }
 
