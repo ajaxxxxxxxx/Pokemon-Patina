@@ -138,8 +138,9 @@ def run(root, config, output):
             folder=root/form["source"]
             for gba in (False,True):
                 suffix="_gba" if gba else ""
-                normal=folder/f"normal{suffix}.pal"
-                shiny=folder/f"shiny{suffix}.pal"
+                palette_suffix=form.get("palette_suffix", "")
+                normal=folder/f"normal{palette_suffix}{suffix}.pal"
+                shiny=folder/f"shiny{palette_suffix}{suffix}.pal"
                 if gba and not normal.exists() and not shiny.exists():
                     continue
                 paths=sprites(folder,gba)
