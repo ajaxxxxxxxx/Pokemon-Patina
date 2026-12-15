@@ -267,7 +267,7 @@ SINGLE_BATTLE_TEST("Patina Harmonize grants the next turn bonus unless Own Tempo
         TURN { MOVE(player, MOVE_HARMONIZE, hit: TRUE); }
     } THEN {
         EXPECT_EQ(opponent->types[0] == TYPE_SOUND, ability != ABILITY_OWN_TEMPO);
-        EXPECT_EQ(player->volatiles.harmonizeTimer, ability == ABILITY_OWN_TEMPO ? 0 : 1);
+        EXPECT_EQ((u32)player->volatiles.harmonizeTimer, ability == ABILITY_OWN_TEMPO ? 0 : 1);
     }
 }
 
