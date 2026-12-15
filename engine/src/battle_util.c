@@ -5620,10 +5620,7 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         {
             battleScript = BattleScript_DoesntAffectScripting;
         }
-        else if (abilityDef == ABILITY_LIMBER || abilityDef == ABILITY_BATTERY
-              || abilityDef == ABILITY_LIGHTNING_ROD || abilityDef == ABILITY_VOLT_ABSORB
-              || abilityDef == ABILITY_MOTOR_DRIVE || abilityDef == ABILITY_STATIC
-              || abilityDef == ABILITY_GALVANIZE)
+        else if (abilityDef == ABILITY_LIMBER)
         {
             abilityAffected = TRUE;
             battleScript = BattleScript_AbilityProtectedTarget;
@@ -5692,11 +5689,7 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         {
             battleScript = BattleScript_DoesntAffectScripting;
         }
-        else if (abilityDef == ABILITY_MAGMA_ARMOR || abilityDef == ABILITY_FLAME_BODY
-              || abilityDef == ABILITY_FLASH_FIRE || abilityDef == ABILITY_HEATPROOF
-              || abilityDef == ABILITY_THICK_BARK || abilityDef == ABILITY_THICK_FAT
-              || abilityDef == ABILITY_OVERCOAT || abilityDef == ABILITY_WATER_ABSORB
-              || abilityDef == ABILITY_STORM_DRAIN || abilityDef == ABILITY_THERMAL_EXCHANGE)
+        else if (abilityDef == ABILITY_MAGMA_ARMOR)
         {
             abilityAffected = TRUE;
             battleScript = BattleScript_DoesntAffectScripting;
