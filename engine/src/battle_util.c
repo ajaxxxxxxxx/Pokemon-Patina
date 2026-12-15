@@ -4339,6 +4339,15 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
              && IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
              && (gSideTimers[side].toxicSpikesAmount != 2))
             {
+                // Damp suppresses debris field-wide, just as it suppresses Aftermath.
+                enum BattlerId dampBattler = IsAbilityOnField(ABILITY_DAMP);
+                if (dampBattler)
+                {
+                    gBattleScripting.battler = dampBattler - 1;
+                    BattleScriptCall(BattleScript_DampPreventsAftermath);
+                    effect++;
+                    break;
+                }
                 if (gSideTimers[side].toxicSpikesAmount == 0) // Add only once to the queue
                     PushHazardTypeToQueue(side, HAZARDS_TOXIC_SPIKES);
                 gSideTimers[side].toxicSpikesAmount++;
