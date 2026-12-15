@@ -50,7 +50,7 @@ SINGLE_BATTLE_TEST("Synchronize won't show ability pop up if it fails")
 }
 
 
-SINGLE_BATTLE_TEST("Synchronize cannot paralyze the Static source in Patina")
+SINGLE_BATTLE_TEST("Patina Synchronize can paralyze a non-Electric Static source")
 {
     GIVEN {
         ASSUME(MoveMakesContact(MOVE_TACKLE));
@@ -69,9 +69,9 @@ SINGLE_BATTLE_TEST("Synchronize cannot paralyze the Static source in Patina")
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PRZ, opponent);
         STATUS_ICON(opponent, paralysis: TRUE);
         ABILITY_POPUP(opponent, ABILITY_SYNCHRONIZE);
-        NOT STATUS_ICON(player, paralysis: TRUE);
+        STATUS_ICON(player, paralysis: TRUE);
     } THEN {
-        EXPECT_EQ(player->status1, STATUS1_NONE);
+        EXPECT_EQ(player->status1, STATUS1_PARALYSIS);
         EXPECT_EQ(opponent->status1, STATUS1_PARALYSIS);
     }
 }
@@ -268,6 +268,6 @@ DOUBLE_BATTLE_TEST("Synchronize activation won't spill over to next status on th
     } THEN {
         EXPECT_EQ(playerLeft->status1, STATUS1_NONE);
         EXPECT_EQ(playerLeft->ability, ABILITY_SYNCHRONIZE);
-        EXPECT_EQ(opponentRight->status1, STATUS1_NONE);
+        EXPECT_EQ(opponentRight->status1, STATUS1_PARALYSIS);
     }
 }
