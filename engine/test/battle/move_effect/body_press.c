@@ -139,7 +139,7 @@ SINGLE_BATTLE_TEST("Body Press is influenced by Attack modifiers other than stat
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_CHOICE_BAND) == HOLD_EFFECT_CHOICE_BAND);
         PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); }
-        PLAYER(species) { Ability(ability); Item(item); Status1(status); MaxHP(maxHP); HP(hp); Attack(100); Defense(100); }
+        PLAYER(species) { Ability(ability); Item(item); Status1(status); MaxHP(maxHP); HP(hp); Attack(ability == ABILITY_DEFEATIST ? 50 : 100); Defense(100); }
         OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); Defense(100); }
     } WHEN {
         TURN { SWITCH(player, 1); }
@@ -155,7 +155,8 @@ SINGLE_BATTLE_TEST("Body Press is influenced by Attack modifiers other than stat
         EXPECT_MUL_EQ(results[0].damage, Q_4_12(1.5), results[3].damage);
         EXPECT_MUL_EQ(results[0].damage, Q_4_12(0.5), results[4].damage);
         EXPECT_MUL_EQ(results[0].damage, Q_4_12(1.5), results[5].damage);
-        EXPECT_EQ(results[0].damage, results[6].damage);
+        // Defeatist swaps Attack and Defense at half HP: Body Press uses the original Attack (50).
+        EXPECT_MUL_EQ(results[0].damage, Q_4_12(0.5), results[6].damage);
     }
 }
 
