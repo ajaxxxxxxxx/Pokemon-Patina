@@ -1,2 +1,2 @@
 suite=patina
-request=2026-12-15-harmonize-bitfield-fix-regression
+request=2026-12-15-same-tempo-secret-ward-ai-regression
