@@ -3525,6 +3525,7 @@ u16 *GetBattlerStatPtr(struct BattlePokemon *battler, enum Stat stat)
     case STAT_DEF:   return &battler->defense;
     case STAT_SPATK: return &battler->spAttack;
     case STAT_SPDEF: return &battler->spDefense;
+    case STAT_SPEED: return &battler->speed;
     default:         return NULL;
     }
 }
