@@ -4095,9 +4095,10 @@ static bool32 IsDamageMoveSelfStatChange(bool32 isSelf, enum MoveEffect moveEffe
 // Resolve the Magic-user spell after damage, not in the pre-attack Brick Break path.
 static bool32 TryMagicMysticalFireScreens(struct BattleCalcValues *cv)
 {
-    if (cv->move != MOVE_MYSTICAL_FIRE
-     || !IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC)
-     || !IsSpellMove(cv->move)
+    if ((cv->move != MOVE_STRIP_COATING
+      && (cv->move != MOVE_MYSTICAL_FIRE
+       || !IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC)
+       || !IsSpellMove(cv->move)))
      || !ShouldApplyAfterHitEffects(cv->battlerAtk, cv->battlerDef)
      || !IsBattlerTurnDamaged(cv->battlerDef, INCLUDING_SUBSTITUTES))
         return FALSE;
@@ -4126,6 +4127,11 @@ static bool32 TryMagicMysticalFireScreens(struct BattleCalcValues *cv)
 
 static enum MoveEndResult MoveEndAdditionalEffects(struct BattleCalcValues *cv)
 {
+    if (cv->move == MOVE_SHATTER && ShouldApplyAfterHitEffects(cv->battlerAtk, cv->battlerDef)
+     && IsBattlerTurnDamaged(cv->battlerDef, EXCLUDING_SUBSTITUTES)
+     && gBattleMons[cv->battlerDef].statStages[STAT_DEF] > DEFAULT_STAT_STAGE)
+        gBattleMons[cv->battlerDef].statStages[STAT_DEF] = DEFAULT_STAT_STAGE;
+
     if (TryMagicMysticalFireScreens(cv))
         return MOVEEND_RESULT_RUN_SCRIPT;
 
@@ -4674,6 +4680,8 @@ static enum MoveEndResult MoveEndUpdateLastMoves(struct BattleCalcValues *cv)
             {
                 gLastMoves[cv->battlerAtk] = gChosenMove;
                 gLastResultingMoves[cv->battlerAtk] = cv->move;
+                if (IsSoundMove(cv->move))
+                    gBattleMons[cv->battlerAtk].volatiles.usedSoundThisTurn = TRUE;
                 gLastUsedMoveType[cv->battlerAtk] = GetBattleMoveType(cv->move);
             }
         }

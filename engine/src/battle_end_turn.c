@@ -73,6 +73,8 @@ static bool32 HandleEndTurnVarious(struct BattleCalcValues *cv, enum BattlerId b
         if (B_CHARGE < GEN_9 && gBattleMons[i].volatiles.chargeTimer > 0)
             gBattleMons[i].volatiles.chargeTimer--;
 
+        gBattleMons[i].volatiles.usedSoundLastTurn = gBattleMons[i].volatiles.usedSoundThisTurn;
+        gBattleMons[i].volatiles.usedSoundThisTurn = FALSE;
         if (gBattleMons[i].volatiles.laserFocusTimer > 0)
             gBattleMons[i].volatiles.laserFocusTimer--;
 

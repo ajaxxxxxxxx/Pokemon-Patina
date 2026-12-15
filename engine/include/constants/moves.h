@@ -992,6 +992,12 @@ enum __attribute__((packed)) Move
     MOVE_LIQUEFY,
     MOVE_CRYSTALLIZE,
 
+    MOVE_DISSONANCE,
+    MOVE_FEEDBACK,
+    MOVE_STRIP_COATING,
+    MOVE_SHATTER,
+    MOVE_DISSOLVE,
+
     MOVES_COUNT,
 
     // Z Moves

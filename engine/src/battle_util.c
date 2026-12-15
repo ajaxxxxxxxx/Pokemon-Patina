@@ -6506,6 +6506,11 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
         break;
     }
 
+    if (move == MOVE_FEEDBACK && gBattleMons[battlerDef].volatiles.usedSoundLastTurn)
+        basePower *= 2;
+    if (move == MOVE_SHATTER && gBattleMons[battlerDef].statStages[STAT_DEF] > DEFAULT_STAT_STAGE)
+        basePower *= 2;
+
     switch (moveEffect)
     {
     case EFFECT_PLEDGE:
@@ -6615,6 +6620,12 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
             basePower = sHeatCrashPowerTable[weight];
         break;
     case EFFECT_PUNISHMENT:
+        if (move == MOVE_DISSONANCE)
+        {
+            if (ctx->abilities[battlerDef] != ABILITY_UNAWARE)
+                basePower += CountBattlerStatIncreases(battlerDef, TRUE) * 20;
+            break;
+        }
         basePower = 60 + (CountBattlerStatIncreases(battlerDef, FALSE) * 20);
         if (basePower > 200)
             basePower = 200;
@@ -7197,6 +7208,9 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
             atkStage = gBattleMons[battlerAtk].statStages[STAT_SPATK];
         }
     }
+
+    if (move == MOVE_DISSONANCE && atkStage > DEFAULT_STAT_STAGE)
+        atkStage = DEFAULT_STAT_STAGE;
 
     // critical hits ignore attack stat's stage drops
     if (ctx->isCrit && atkStage < DEFAULT_STAT_STAGE)
