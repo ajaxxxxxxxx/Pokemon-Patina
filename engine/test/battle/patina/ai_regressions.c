@@ -102,8 +102,8 @@ AI_DOUBLE_BATTLE_TEST("Patina Focusing Lens predicts only faster allied weather 
 {
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_WOBBUFFET) { Speed(20); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_WOBBUFFET) { Speed(10); Moves(MOVE_CELEBRATE); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(50); Moves(MOVE_FOCUSING_LENS, MOVE_BODY_PRESS); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(100); Moves(MOVE_CELEBRATE, MOVE_RAIN_DANCE); }
     } WHEN {
@@ -146,7 +146,7 @@ AI_SINGLE_BATTLE_TEST("Patina severe relevant stat loss warrants switching even 
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_SMART_SWITCHING | AI_FLAG_OMNISCIENT);
         PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(100); Moves(MOVE_GROWL, MOVE_CHARM, MOVE_CELEBRATE); MaxHP(500); HP(500); }
         OPPONENT(SPECIES_FLAREON) { Speed(50); Moves(MOVE_FIRE_FANG); }
-        OPPONENT(SPECIES_MAGIKARP) { Moves(MOVE_TACKLE); }
+        OPPONENT(SPECIES_MAGIKARP) { Speed(25); Moves(MOVE_TACKLE); }
     } WHEN {
         TURN { MOVE(player, MOVE_GROWL, hit: TRUE); EXPECT_MOVE(opponent, MOVE_FIRE_FANG); }
         TURN { MOVE(player, MOVE_CHARM, hit: TRUE); EXPECT_MOVE(opponent, MOVE_FIRE_FANG); }
@@ -164,7 +164,7 @@ AI_SINGLE_BATTLE_TEST("Patina stat-loss switching preserves unaffected effective
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_SMART_SWITCHING | AI_FLAG_OMNISCIENT);
         PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(100); Moves(drop, MOVE_CELEBRATE); MaxHP(500); HP(500); }
         OPPONENT(SPECIES_EEVEE) { Speed(50); Moves(attack); }
-        OPPONENT(SPECIES_MAGIKARP) { Moves(MOVE_TACKLE); }
+        OPPONENT(SPECIES_MAGIKARP) { Speed(25); Moves(MOVE_TACKLE); }
     } WHEN {
         TURN { MOVE(player, drop, hit: TRUE); EXPECT_MOVE(opponent, attack); }
         TURN { MOVE(player, drop, hit: TRUE); EXPECT_MOVE(opponent, attack); }
@@ -179,7 +179,7 @@ AI_SINGLE_BATTLE_TEST("Patina mixed attacker stays when neutral coverage remains
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_SMART_SWITCHING | AI_FLAG_OMNISCIENT);
         PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(100); Moves(MOVE_CHARM, MOVE_CELEBRATE); MaxHP(500); HP(500); }
         OPPONENT(SPECIES_EEVEE) { Speed(50); Moves(MOVE_TACKLE, MOVE_WATER_GUN); }
-        OPPONENT(SPECIES_MAGIKARP) { Moves(MOVE_TACKLE); }
+        OPPONENT(SPECIES_MAGIKARP) { Speed(25); Moves(MOVE_TACKLE); }
     } WHEN {
         TURN { MOVE(player, MOVE_CHARM, hit: TRUE); }
         TURN { MOVE(player, MOVE_CHARM, hit: TRUE); }
