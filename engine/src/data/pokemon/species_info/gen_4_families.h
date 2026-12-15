@@ -2672,8 +2672,8 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
             gOverworldPalette_Vespiquen,
             gShinyOverworldPalette_Vespiquen
         )
-        .levelUpLearnset = sVespiquenLevelUpLearnset,
-        .teachableLearnset = sVespiquenTeachableLearnset,
+        .levelUpLearnset = sVespiquenPatinaLevelUpLearnset,
+        .teachableLearnset = sVespiquenPatinaTeachableLearnset,
         .formSpeciesIdTable = sPatinaVESPIQUENForms,
         .isPatinianForm = TRUE,
     },

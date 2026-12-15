@@ -2725,5 +2725,68 @@
         "MOVE_BELCH"
       ]
     ]
+  },
+  "VESPIQUEN_PATINA": {
+    "base": "VESPIQUEN",
+    "symbol": "VespiquenPatina",
+    "base_symbol": "Vespiquen",
+    "remove": [
+      "MOVE_AIR_SLASH",
+      "MOVE_HURRICANE"
+    ],
+    "add": [
+      "MOVE_SPARKLE",
+      "MOVE_WAND_STRIKE",
+      "MOVE_QUICK_SPELL",
+      "MOVE_HEX_STRIKE",
+      "MOVE_MAGIC_POWDER",
+      "MOVE_SORCERY",
+      "MOVE_MYSTICAL_FIRE",
+      "MOVE_ENCHANTED_TERRAIN",
+      "MOVE_CHARM_STRIKE",
+      "MOVE_ARCANE_BLAST"
+    ],
+    "level_add": [
+      [
+        1,
+        "MOVE_SPARKLE"
+      ],
+      [
+        1,
+        "MOVE_WAND_STRIKE"
+      ],
+      [
+        12,
+        "MOVE_QUICK_SPELL"
+      ],
+      [
+        20,
+        "MOVE_HEX_STRIKE"
+      ],
+      [
+        24,
+        "MOVE_MAGIC_POWDER"
+      ],
+      [
+        28,
+        "MOVE_SORCERY"
+      ],
+      [
+        32,
+        "MOVE_MYSTICAL_FIRE"
+      ],
+      [
+        36,
+        "MOVE_ENCHANTED_TERRAIN"
+      ],
+      [
+        40,
+        "MOVE_CHARM_STRIKE"
+      ],
+      [
+        44,
+        "MOVE_ARCANE_BLAST"
+      ]
+    ]
   }
 }
