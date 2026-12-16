@@ -1,2 +1,2 @@
-Test expanded types ROM build with Familial Bond at 54b8acdd537cf8326b8bb33e0f5f10f300f329b4
-2026-12-15: Compile latest expanded types demo ROM for manual playtesting after successful regression suites.
+Demo build requested for cd28da02eafcd0fbc54ae85bd65ba46f32b89213
+Includes revised healthboxes, clearing, rivals, Enigma and lab signs.
