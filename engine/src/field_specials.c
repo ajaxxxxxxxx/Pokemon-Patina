@@ -5764,3 +5764,99 @@ bool8 CheckAddCoins(void)
     else
         return TRUE;
 }
+
+// Enigma's encounter-local codename. Measure with the field dialogue font,
+// including the separating space and exclamation mark.
+static const u8 sEnigmaFirstNames[][16] =
+{
+    _("Silent"),
+    _("Crimson"),
+    _("Silver"),
+    _("Golden"),
+    _("Midnight"),
+    _("Shadow"),
+    _("Phantom"),
+    _("Wandering"),
+    _("Laughing"),
+    _("Sleeping"),
+    _("Restless"),
+    _("Furious"),
+    _("Velvet"),
+    _("Iron"),
+    _("Copper"),
+    _("Rusty"),
+    _("Ancient"),
+    _("Broken"),
+    _("Clever"),
+    _("Dancing"),
+    _("Electric"),
+    _("Frozen"),
+    _("Hollow"),
+    _("Invisible"),
+    _("Lucky"),
+    _("Mysterious"),
+    _("Patient"),
+    _("Raging"),
+    _("Scarlet"),
+    _("Thunderous"),
+    _("Unseen"),
+    _("Wild"),
+};
+
+static const u8 sEnigmaSecondNames[][16] =
+{
+    _("Fox"),
+    _("Wolf"),
+    _("Raven"),
+    _("Owl"),
+    _("Viper"),
+    _("Mantis"),
+    _("Moth"),
+    _("Cobra"),
+    _("Falcon"),
+    _("Hawk"),
+    _("Badger"),
+    _("Weasel"),
+    _("Ferret"),
+    _("Otter"),
+    _("Panther"),
+    _("Tiger"),
+    _("Lynx"),
+    _("Jackal"),
+    _("Mammoth"),
+    _("Rhino"),
+    _("Gecko"),
+    _("Cricket"),
+    _("Hornet"),
+    _("Scorpion"),
+    _("Octopus"),
+    _("Squid"),
+    _("Tortoise"),
+    _("Rabbit"),
+    _("Crow"),
+    _("Magpie"),
+    _("Wombat"),
+    _("Chameleon"),
+};
+
+#define ENIGMA_NAME_MAX_WIDTH (27 * 8 - 8)
+#define ENIGMA_NAME_ATTEMPTS 32
+
+STATIC_ASSERT(sizeof(sEnigmaFirstNames[0]) + sizeof(sEnigmaSecondNames[0]) <= sizeof(gStringVar1), EnigmaNameBufferFits);
+
+void GenerateEnigmaCodename(void)
+{
+    u32 i;
+    u8 *end;
+    for (i = 0; i < ENIGMA_NAME_ATTEMPTS; i++)
+    {
+        end = StringCopy(gStringVar1, sEnigmaFirstNames[Random() % ARRAY_COUNT(sEnigmaFirstNames)]);
+        end = StringCopy(end, COMPOUND_STRING(" "));
+        end = StringCopy(end, sEnigmaSecondNames[Random() % ARRAY_COUNT(sEnigmaSecondNames)]);
+        StringCopy(end, COMPOUND_STRING("!"));
+        if (GetStringWidth(FONT_NORMAL, gStringVar1, 0) <= ENIGMA_NAME_MAX_WIDTH)
+            return;
+    }
+    // Bounded fallback even if the name banks are expanded in the future.
+    StringCopy(gStringVar1, COMPOUND_STRING("Silent Fox!"));
+}

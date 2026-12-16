@@ -43,9 +43,14 @@ PatinaClearing_OpportunistIntro:
 PatinaClearing_Enigma::
 	lock
 	faceplayer
+	special GenerateEnigmaCodename
+	msgbox PatinaClearing_EnigmaGreeting, MSGBOX_DEFAULT
 	trainerbattle LOCALID_NONE, TRAINER_PATINA_CLEARING_ENIGMA, PatinaClearing_EnigmaIntro, PatinaClearing_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
+PatinaClearing_EnigmaGreeting:
+	.string "Aha! I've caught you...\n"
+	.string "{STR_VAR_1}$"
 PatinaClearing_EnigmaIntro:
 	.string "Shall we battle?$"
 
