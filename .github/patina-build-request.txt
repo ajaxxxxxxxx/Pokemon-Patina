@@ -1,1 +1,1 @@
-Retry demo after correcting Enigma dialogue escapes at e3e5fe58cfd6d4af3cc1ab35e831e07b0147e65b
+Retry with serial host tool and source generation after 263d200e79f67483f5b22e2547ad08c64dc046bd

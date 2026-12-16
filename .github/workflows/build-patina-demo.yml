@@ -34,7 +34,13 @@ jobs:
         run: |
           set -o pipefail
           arm-none-eabi-gcc --version
-          make -j2 -O DINFO=1 CFLAGS="-gdwarf-4" all 2>&1 | tee build.log
+          {
+            # Build host tools and generate source data serially before parallel compilation.
+            make -j1 -f make_tools.mk
+            python3 -m json.tool src/data/heal_locations.json >/dev/null
+            make -j1 MAP_VERSION=emerald generated
+            make -j2 -O DINFO=1 CFLAGS="-gdwarf-4" all
+          } 2>&1 | tee build.log
           test -s pokeemerald.gba
           sha256sum pokeemerald.gba
       - name: Collect crash debugging artifacts
