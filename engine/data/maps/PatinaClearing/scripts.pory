@@ -50,7 +50,7 @@ PatinaClearing_Enigma::
 	end
 PatinaClearing_EnigmaGreeting:
 	.string "Aha! I've caught you...\n"
-	.string "{STR_VAR_1}$"
+	.string "{FONT_NARROW}{STR_VAR_1}{FONT_NORMAL}$"
 PatinaClearing_EnigmaIntro:
 	.string "Shall we battle?$"
 
