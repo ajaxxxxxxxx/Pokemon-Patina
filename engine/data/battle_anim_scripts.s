@@ -28706,6 +28706,19 @@ RainDrops:
 	waitforvisualfinish
 	return
 
+@ Identical rain animation; first raindrop-task argument selects Sandstorm's palette.
+gBattleAnimGeneral_AcidRain::
+	playsewithpan SE_M_RAIN_DANCE, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, (F_PAL_BG | F_PAL_BATTLERS_2), 2, 0, 4, RGB_BLACK
+	waitforvisualfinish
+	createvisualtask AnimTask_CreateRaindrops, 2, 1, 3, 60
+	createvisualtask AnimTask_CreateRaindrops, 2, 1, 3, 60
+	delay 50
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, (F_PAL_BG | F_PAL_BATTLERS_2), 2, 4, 0, RGB_BLACK
+	waitforvisualfinish
+	end
+
 gBattleAnimGeneral_Sun::
 	goto gBattleAnimMove_SunnyDay
 

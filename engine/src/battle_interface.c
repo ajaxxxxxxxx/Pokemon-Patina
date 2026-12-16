@@ -3446,6 +3446,10 @@ static const u32 sSunIndicatorGfx[] = INCGFX_U32("graphics/battle_interface/weat
 static const u16 sSunIndicatorPal[] = INCGFX_U16("graphics/battle_interface/weather_indicators/sun.png", ".gbapal");
 static const u32 sRainIndicatorGfx[] = INCGFX_U32("graphics/battle_interface/weather_indicators/rain.png", ".4bpp.smol");
 static const u16 sRainIndicatorPal[] = INCGFX_U16("graphics/battle_interface/weather_indicators/rain.png", ".gbapal");
+static const u32 sAcidRainIndicatorGfx[] = INCGFX_U32("graphics/battle_interface/weather_indicators/acid_rain.png", ".4bpp.smol");
+static const u16 sAcidRainIndicatorPal[] = INCGFX_U16("graphics/battle_interface/weather_indicators/acid_rain.png", ".gbapal");
+static const u32 sMeteorShowerIndicatorGfx[] = INCGFX_U32("graphics/battle_interface/weather_indicators/meteor_shower.png", ".4bpp.smol");
+static const u16 sMeteorShowerIndicatorPal[] = INCGFX_U16("graphics/battle_interface/weather_indicators/meteor_shower.png", ".gbapal");
 static const u32 sSandstormIndicatorGfx[] = INCGFX_U32("graphics/battle_interface/weather_indicators/sandstorm.png", ".4bpp.smol");
 static const u16 sSandstormIndicatorPal[] = INCGFX_U16("graphics/battle_interface/weather_indicators/sandstorm.png", ".gbapal");
 static const u32 sSnowIndicatorGfx[] = INCGFX_U32("graphics/battle_interface/weather_indicators/snow.png", ".4bpp.smol");
@@ -3464,7 +3468,8 @@ static const u16 sStrongWindIndicatorPal[] = INCGFX_U16("graphics/battle_interfa
 static const struct CompressedSpriteSheet sSpriteSheet_WeatherIndicators[] =
 {
     [BATTLE_WEATHER_RAIN - 1]          = {sRainIndicatorGfx,       0x200, TAG_WEATHER_INDICATOR_GFX},
-    [BATTLE_WEATHER_ACID_RAIN - 1]     = {sRainIndicatorGfx,       0x200, TAG_WEATHER_INDICATOR_GFX},
+    [BATTLE_WEATHER_ACID_RAIN - 1]     = {sAcidRainIndicatorGfx,   0x200, TAG_WEATHER_INDICATOR_GFX},
+    [BATTLE_WEATHER_METEOR_SHOWER - 1] = {sMeteorShowerIndicatorGfx, 0x200, TAG_WEATHER_INDICATOR_GFX},
     [BATTLE_WEATHER_RAIN_PRIMAL - 1]   = {sHeavyRainIndicatorGfx,  0x200, TAG_WEATHER_INDICATOR_GFX},
     [BATTLE_WEATHER_RAIN_DOWNPOUR - 1] = {sRainIndicatorGfx,       0x200, TAG_WEATHER_INDICATOR_GFX},
     [BATTLE_WEATHER_SUN - 1]           = {sSunIndicatorGfx,        0x200, TAG_WEATHER_INDICATOR_GFX},
@@ -3479,7 +3484,8 @@ static const struct CompressedSpriteSheet sSpriteSheet_WeatherIndicators[] =
 static const struct SpritePalette sSpritePalette_WeatherIndicators[] =
 {
     [BATTLE_WEATHER_RAIN - 1]          = {sRainIndicatorPal,       TAG_WEATHER_INDICATOR_PAL},
-    [BATTLE_WEATHER_ACID_RAIN - 1]     = {sRainIndicatorPal,       TAG_WEATHER_INDICATOR_PAL},
+    [BATTLE_WEATHER_ACID_RAIN - 1]     = {sAcidRainIndicatorPal,   TAG_WEATHER_INDICATOR_PAL},
+    [BATTLE_WEATHER_METEOR_SHOWER - 1] = {sMeteorShowerIndicatorPal, TAG_WEATHER_INDICATOR_PAL},
     [BATTLE_WEATHER_RAIN_PRIMAL - 1]   = {sHeavyRainIndicatorPal,  TAG_WEATHER_INDICATOR_PAL},
     [BATTLE_WEATHER_RAIN_DOWNPOUR - 1] = {sRainIndicatorPal,       TAG_WEATHER_INDICATOR_PAL},
     [BATTLE_WEATHER_SUN - 1]           = {sSunIndicatorPal,        TAG_WEATHER_INDICATOR_PAL},
@@ -3565,9 +3571,7 @@ void ShowWeatherIndicator(bool32 instant)
 
     u32 weather = GetWeather();
     enum BattleWeather weatherType = GetBattleWeather(weather);
-    // Meteor Shower has no approved indicator artwork yet. Do not index the
-    // upstream graphics table for it or for an unrecognized weather flag.
-    if (weatherType == BATTLE_WEATHER_NONE || weatherType == BATTLE_WEATHER_METEOR_SHOWER)
+    if (weatherType == BATTLE_WEATHER_NONE)
         return;
 
     assertf (weatherType <= NELEMS(sSpriteSheet_WeatherIndicators)

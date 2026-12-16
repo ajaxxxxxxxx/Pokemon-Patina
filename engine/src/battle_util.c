@@ -249,7 +249,7 @@ const struct BattleWeatherInfo gBattleWeatherInfo[BATTLE_WEATHER_COUNT] = {
         .moveStartMessage = B_MSG_STARTED_ACID_RAIN,
         .endMessage = B_MSG_WEATHER_END_ACID_RAIN,
         .continuesMessage = B_MSG_WEATHER_TURN_ACID_RAIN,
-        .animation = B_ANIM_RAIN_CONTINUES,
+        .animation = B_ANIM_ACID_RAIN_CONTINUES,
         .type = BATTLE_WEATHER_ACID_RAIN,
     },
 

@@ -961,6 +961,7 @@ extern const u8 gBattleAnimGeneral_HeldItemEffect[];
 extern const u8 gBattleAnimGeneral_SmokeballEscape[];
 extern const u8 gBattleAnimGeneral_HangedOn[];
 extern const u8 gBattleAnimGeneral_Rain[];
+extern const u8 gBattleAnimGeneral_AcidRain[];
 extern const u8 gBattleAnimGeneral_Sun[];
 extern const u8 gBattleAnimGeneral_Sandstorm[];
 extern const u8 gBattleAnimGeneral_Hail[];
