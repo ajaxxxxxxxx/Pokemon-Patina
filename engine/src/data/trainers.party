@@ -18672,7 +18672,7 @@ Ability: ABILITY_INTIMIDATE
 === TRAINER_PATINA_CLEARING_OVERACHIEVER ===
 Name: Overach.
 Class: Youngster
-Pic: Brendan
+Pic: Youngster
 Gender: Male
 Music: Male
 Double Battle: No
@@ -18748,7 +18748,7 @@ Ability: ABILITY_CURSED_BODY
 === TRAINER_PATINA_CLEARING_NATURALIST ===
 Name: Naturalist
 Class: Lass
-Pic: Brendan
+Pic: Lass
 Gender: Female
 Music: Female
 Double Battle: No
@@ -18824,7 +18824,7 @@ Ability: ABILITY_SAP_SIPPER
 === TRAINER_PATINA_CLEARING_OPPORTUNIST ===
 Name: Opportun.
 Class: Rich Boy
-Pic: Brendan
+Pic: Rich Boy
 Gender: Male
 Music: Male
 Double Battle: No
@@ -18899,8 +18899,8 @@ Ability: ABILITY_DEFEATIST
 
 === TRAINER_PATINA_CLEARING_ENIGMA ===
 Name: Enigma
-Class: Psychic
-Pic: Brendan
+Class: Juggler Frlg
+Pic: Juggler Frlg
 Gender: Male
 Music: Male
 Double Battle: No

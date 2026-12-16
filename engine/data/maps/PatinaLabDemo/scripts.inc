@@ -173,7 +173,9 @@ PatinaDemo2_AcidD3:
 	release
 	end
 PatinaDemo2_AcidSign::
+	signmsg
 	msgbox PatinaDemo2_AcidSignText, MSGBOX_SIGN
+	normalmsg
 	end
 PatinaDemo2_AcidSignText:
 	.string "Acid corrodes its foes.\p"
@@ -242,7 +244,9 @@ PatinaDemo2_MagicD3:
 	release
 	end
 PatinaDemo2_MagicSign::
+	signmsg
 	msgbox PatinaDemo2_MagicSignText, MSGBOX_SIGN
+	normalmsg
 	end
 PatinaDemo2_MagicSignText:
 	.string "Magic Pokemon gain extra\n"
@@ -312,7 +316,9 @@ PatinaDemo2_SoundD3:
 	release
 	end
 PatinaDemo2_SoundSign::
+	signmsg
 	msgbox PatinaDemo2_SoundSignText, MSGBOX_SIGN
+	normalmsg
 	end
 PatinaDemo2_SoundSignText:
 	.string "Sound represents music, noise\n"
@@ -380,7 +386,9 @@ PatinaDemo2_CrystalD3:
 	release
 	end
 PatinaDemo2_CrystalSign::
+	signmsg
 	msgbox PatinaDemo2_CrystalSignText, MSGBOX_SIGN
+	normalmsg
 	end
 PatinaDemo2_CrystalSignText:
 	.string "Crystal represents gems and\n"
@@ -443,7 +451,9 @@ PatinaDemo2_CosmicD3:
 	release
 	end
 PatinaDemo2_CosmicSign::
+	signmsg
 	msgbox PatinaDemo2_CosmicSignText, MSGBOX_SIGN
+	normalmsg
 	end
 PatinaDemo2_CosmicSignText:
 	.string "Cosmic represents space, time\n"
@@ -506,7 +516,9 @@ PatinaDemo2_RegionalD3:
 	release
 	end
 PatinaDemo2_RegionalSign::
+	signmsg
 	msgbox PatinaDemo2_RegionalSignText, MSGBOX_SIGN
+	normalmsg
 	end
 PatinaDemo2_RegionalSignText:
 	.string "Patina regional forms may have\n"
