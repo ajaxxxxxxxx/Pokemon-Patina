@@ -178,7 +178,7 @@ PatinaDemo2_AcidSign::
 	normalmsg
 	end
 PatinaDemo2_AcidSignText:
-	.string "Acid corrodes its foes.\p"
+	.string "{FONT_NARROW}Acid corrodes its foes.\p"
 	.string "Corroded lowers a random\n"
 	.string "combat stat each turn.\l"
 	.string "Contrary reverses these drops.\p"
@@ -249,7 +249,7 @@ PatinaDemo2_MagicSign::
 	normalmsg
 	end
 PatinaDemo2_MagicSignText:
-	.string "Magic Pokemon gain extra\n"
+	.string "{FONT_NARROW}Magic Pokemon gain extra\n"
 	.string "effects from certain Spell\l"
 	.string "moves, even of other types.\p"
 	.string "Mystical Fire breaks screens.\n"
@@ -321,7 +321,7 @@ PatinaDemo2_SoundSign::
 	normalmsg
 	end
 PatinaDemo2_SoundSignText:
-	.string "Sound represents music, noise\n"
+	.string "{FONT_NARROW}Sound represents music, noise\n"
 	.string "and destructive vibrations.\p"
 	.string "Bug Buzz and Hyper Voice are\n"
 	.string "sound-based, but are not\l"
@@ -391,7 +391,7 @@ PatinaDemo2_CrystalSign::
 	normalmsg
 	end
 PatinaDemo2_CrystalSignText:
-	.string "Crystal represents gems and\n"
+	.string "{FONT_NARROW}Crystal represents gems and\n"
 	.string "naturally ordered structures.\p"
 	.string "Crystal attacks excel against\n"
 	.string "Magic, Dark, Ghost and\l"
@@ -456,7 +456,7 @@ PatinaDemo2_CosmicSign::
 	normalmsg
 	end
 PatinaDemo2_CosmicSignText:
-	.string "Cosmic represents space, time\n"
+	.string "{FONT_NARROW}Cosmic represents space, time\n"
 	.string "and the laws of nature.\p"
 	.string "Cosmic attacks excel against\n"
 	.string "Dragon and Cosmic. Normal and\l"
@@ -521,7 +521,7 @@ PatinaDemo2_RegionalSign::
 	normalmsg
 	end
 PatinaDemo2_RegionalSignText:
-	.string "Patina regional forms may have\n"
+	.string "{FONT_NARROW}Patina regional forms may have\n"
 	.string "new types, stats, moves,\l"
 	.string "abilities and evolutions.\p"
 	.string "Even familiar Pokemon may have\n"
