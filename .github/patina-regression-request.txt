@@ -1,2 +1,2 @@
 suite=types
-request=2026-12-15-dedicated-types-after-linker-correction
+request=2026-12-15-types-complete-test-infrastructure
