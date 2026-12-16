@@ -290,7 +290,7 @@ static enum CancelerResult CancelerFocus(struct BattleCalcValues *cv)
     // In Gens 5-6, only check if the chosen move is Focus Punch.
     // In Gens 7+, check if chose and is using Focus Punch.
     if ((gProtectStructs[cv->battlerAtk].physicalDmg || gProtectStructs[cv->battlerAtk].specialDmg)
-     && (focusPunchFailureConfig < GEN_5 || GetMoveEffect(gChosenMoveByBattler[cv->battlerAtk]) == EFFECT_FOCUS_PUNCH)
+     && (focusPunchFailureConfig < GEN_5 || GetMoveEffect(GetBattlerChosenMove(cv->battlerAtk)) == EFFECT_FOCUS_PUNCH)
      && (focusPunchFailureConfig == GEN_5 || focusPunchFailureConfig == GEN_6 || cv->moveEffect == EFFECT_FOCUS_PUNCH)
      && !gProtectStructs[cv->battlerAtk].survivedOHKO)
     {
@@ -587,7 +587,7 @@ static enum CancelerResult CancelerCallSubmove(struct BattleCalcValues *cv)
 
     if (calledMove != MOVE_NONE)
     {
-        if (GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE && !IsBattleMoveStatus(calledMove))
+        if (GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE && GetMoveCategory(calledMove) != DAMAGE_CATEGORY_STATUS)
             calledMove = GetTypeBasedZMove(calledMove);
         if (cv->moveEffect == EFFECT_COPYCAT && IsMaxMove(calledMove))
             calledMove = gBattleStruct->dynamax.lastUsedBaseMove;
@@ -1450,7 +1450,7 @@ static enum CancelerResult CancelerMoveEffectFailureTarget(struct BattleCalcValu
         {
             u32 defMove = GetBattlerChosenMove(battlerDef);
             if (HasBattlerActedThisTurn(battlerDef)
-             || (IsBattleMoveStatus(defMove) && !gProtectStructs[battlerDef].noValidMoves && GetMoveEffect(defMove) != EFFECT_ME_FIRST))
+             || (GetMoveCategory(defMove) == DAMAGE_CATEGORY_STATUS && !gProtectStructs[battlerDef].noValidMoves && GetMoveEffect(defMove) != EFFECT_ME_FIRST))
             {
                 battleScript = BattleScript_ButItFailed;
             }
@@ -1467,8 +1467,8 @@ static enum CancelerResult CancelerMoveEffectFailureTarget(struct BattleCalcValu
             s32 prio = GetChosenMovePriority(battlerDef, GetBattlerAbility(battlerDef));
             if (prio < 1 || prio > 3 // Fails if priority is less than 1 or greater than 3, if target already moved, or if using a status
              || HasBattlerActedThisTurn(battlerDef)
-             || gChosenMoveByBattler[battlerDef] == MOVE_NONE
-             || IsBattleMoveStatus(gChosenMoveByBattler[battlerDef]))
+             || GetBattlerChosenMove(battlerDef) == MOVE_NONE
+             || GetMoveCategory(GetBattlerChosenMove(battlerDef)) == DAMAGE_CATEGORY_STATUS)
             {
                 battleScript = BattleScript_ButItFailed;
             }
@@ -5425,7 +5425,7 @@ static enum MoveEndResult MoveEndShellTrap(struct BattleCalcValues *cv)
             continue;
 
         // Set ShellTrap to activate after the attacker's turn if target was hit by a physical move.
-        if (GetMoveEffect(gChosenMoveByBattler[battlerDef]) == EFFECT_SHELL_TRAP
+        if (GetMoveEffect(GetBattlerChosenMove(battlerDef)) == EFFECT_SHELL_TRAP
          && IsBattleMovePhysical(cv->move)
          && IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES)
          && gProtectStructs[battlerDef].physicalBattlerId == cv->battlerAtk)
@@ -6928,7 +6928,7 @@ static inline bool32 IsBattlerUsingBeakBlast(enum BattlerId battler)
 {
     if (gChosenActionByBattler[battler] != B_ACTION_USE_MOVE)
         return FALSE;
-    if (GetMoveEffect(gChosenMoveByBattler[battler]) != EFFECT_BEAK_BLAST)
+    if (GetMoveEffect(GetBattlerChosenMove(battler)) != EFFECT_BEAK_BLAST)
         return FALSE;
     return !HasBattlerActedThisTurn(battler);
 }
@@ -6968,7 +6968,7 @@ static enum Move GetMirrorMoveMove(void)
     if ((move == MOVE_NONE || move == MOVE_UNAVAILABLE) && validMovesCount != 0)
         move = validMoves[Random() % validMovesCount];
 
-    if (GetActiveGimmick(gBattlerAttacker) == GIMMICK_Z_MOVE && !IsBattleMoveStatus(move))
+    if (GetActiveGimmick(gBattlerAttacker) == GIMMICK_Z_MOVE && GetMoveCategory(move) != DAMAGE_CATEGORY_STATUS)
         move = GetTypeBasedZMove(move);
 
     return move;
@@ -7120,7 +7120,7 @@ static enum Move GetMeFirstMove(void)
 {
     enum Move move = GetBattlerChosenMove(gBattlerTarget);
 
-    if (IsBattleMoveStatus(move)
+    if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS
      || IsMoveMeFirstBanned(move)
      || HasBattlerActedThisTurn(gBattlerTarget))
         return MOVE_NONE;
