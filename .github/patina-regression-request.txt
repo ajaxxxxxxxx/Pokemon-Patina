@@ -1,2 +1,2 @@
-suite=types
-request=2026-12-15-types-complete-test-infrastructure
+suite=all
+request=2026-12-16-upstream-batch-2-graphics-regression
