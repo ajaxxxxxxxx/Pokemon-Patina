@@ -344,9 +344,9 @@ static void HandleSetEffectWrap(struct BattleCalcValues *cv, struct SetEffect *s
 static void HandleSetEffectRandomCombatStatMinus(struct BattleCalcValues *cv, struct SetEffect *se)
 {
     static const enum Stat stats[] = { STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED };
-    enum Stat stat = stats[RandomUniform(RNG_RANDOM_FROM_LIST, 0, ARRAY_COUNT(stats) - 1)];
-
     if (cv->onlyChecking) return;
+
+    enum Stat stat = stats[RandomUniform(RNG_RANDOM_FROM_LIST, 0, ARRAY_COUNT(stats) - 1)];
     SetStatChange(se->effectBattler, stat, -1);
     BattleScriptPush(se->script);
     gBattlescriptCurrInstr = BattleScript_MoveEffectStatChange;
@@ -500,7 +500,7 @@ static void HandleSetEffectRemoveStatus(struct BattleCalcValues *cv, struct SetE
 {
     if (cv->onlyChecking) return;
 
-    bool32 canCureNonVolatile = (NumAffectedSpreadMoveTargets() > 1 || !IsMoveEffectBlockedByTarget(cv->abilities[se->effectBattler]));
+    bool32 canCureNonVolatile = (NumAffectedSpreadMoveTargets() > 1 || !IsMoveEffectBlockedByTarget(se->effectBattler, cv->abilities[se->effectBattler], cv->holdEffects[se->effectBattler]));
     u32 argStatus = GetMoveEffectArg_Status(cv->move);
     CureNonVolatile(cv, se, argStatus, canCureNonVolatile);
 }
@@ -1132,7 +1132,7 @@ static void HandleSetEffectFling(struct BattleCalcValues *cv, struct SetEffect *
 
         enum HoldEffect holdEffect = GetItemHoldEffect(item);
 
-        if (IsMoveEffectBlockedByTarget(cv->abilities[se->effectBattler]))
+        if (IsMoveEffectBlockedByTarget(se->effectBattler, cv->abilities[se->effectBattler], cv->holdEffects[se->effectBattler]))
         {
             BattleScriptPushAndSet(se->script, BattleScript_FlingBlockedByShieldDust);
             return;
@@ -4567,7 +4567,7 @@ static bool32 ShouldTryToApplyEffect(struct BattleCalcValues *cv, struct SetEffe
     if (cv->isStatusMove)
         return TRUE;
 
-    if (!se->primary && !affectsUser && IsMoveEffectBlockedByTarget(cv->abilities[se->effectBattler]))
+    if (!se->primary && !affectsUser && IsMoveEffectBlockedByTarget(se->effectBattler, cv->abilities[se->effectBattler], cv->holdEffects[se->effectBattler]))
         return FALSE;
 
     if (!se->primary
