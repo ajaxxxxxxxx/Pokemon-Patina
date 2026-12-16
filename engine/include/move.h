@@ -184,7 +184,8 @@ struct MoveInfo
     bool32 alwaysHitsOnSameType:1; // Always hits if user is of same type as move
     bool32 noAffectOnSameTypeTarget:1; // Fails if target is of same type as move
     bool32 accDecreaseIfUserNotSameType:1; // Accuracy is increased by 10% if user is of same type as move
-    bool32 padding1:15;
+    bool32 twoTurn:1;
+    bool32 padding1:14;
     // end of word
 
     // Ban flags
@@ -634,27 +635,34 @@ static inline bool32 IsValidApprenticeMove(enum Move moveId)
     return gMovesInfo[SanitizeMoveId(moveId)].validApprenticeMove;
 }
 
+static inline u32 IsTwoTurnMove(enum Move moveId)
+{
+    return gMovesInfo[SanitizeMoveId(moveId)].twoTurn;
+}
+
 static inline u32 GetMoveTwoTurnAttackStringId(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
-    enum BattleMoveEffects effect = gMovesInfo[moveId].effect;
-    assertf(gBattleMoveEffects[effect].twoTurnEffect, "not a two-turn move: %S", gMovesInfo[moveId].name);
+    assertf(IsTwoTurnMove(moveId), "not a two-turn move: %S", gMovesInfo[moveId].name);
     return gMovesInfo[moveId].argument.twoTurnAttack.stringId;
 }
 
 static inline u32 GetTwoTurnMoveSemiInvulnerability(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
-    enum BattleMoveEffects effect = gMovesInfo[moveId].effect;
-    assertf(effect == EFFECT_SEMI_INVULNERABLE || effect == EFFECT_SKY_DROP, "not a two-turn move with status: %S", gMovesInfo[moveId].name);
+    assertf(IsTwoTurnMove(moveId), "not a two-turn move: %S", gMovesInfo[moveId].name);
     return gMovesInfo[moveId].argument.twoTurnAttack.state;
+}
+
+static inline bool32 IsTwoTurnSemiInvulnerableMove(enum Move move)
+{
+    return IsTwoTurnMove(move) && GetTwoTurnMoveSemiInvulnerability(move) != STATE_NONE;
 }
 
 static inline u32 GetTwoTurnMoveWeather(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
-    enum BattleMoveEffects effect = gMovesInfo[moveId].effect;
-    assertf(effect == EFFECT_TWO_TURNS_ATTACK || effect == EFFECT_SOLAR_BEAM || effect == EFFECT_SEMI_INVULNERABLE || effect == EFFECT_GEOMANCY, "not a two-turn move with weather: %S", gMovesInfo[moveId].name);
+    assertf(IsTwoTurnMove(moveId), "not a two-turn move: %S", gMovesInfo[moveId].name);
     return gMovesInfo[moveId].argument.twoTurnAttack.weather;
 }
 

@@ -3529,7 +3529,7 @@ bool32 IsTwoTurnNotSemiInvulnerableMove(enum BattlerId battlerAtk, enum Move mov
         .moveEffect = GetMoveEffect(move),
     };
 
-    if (!gBattleMoveEffects[cv.moveEffect].twoTurnEffect)
+    if (!IsTwoTurnMove(move))
         return FALSE;
 
     for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
