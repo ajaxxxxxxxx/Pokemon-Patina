@@ -16,6 +16,9 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Generate Patina codename
+        id: codename
+        run: python3 tools/enigma_codename.py --github-output "$GITHUB_OUTPUT" --output engine/codename.txt
       - name: Install compiler and dependencies
         run: |
           sudo apt-get update
@@ -42,6 +45,7 @@ jobs:
         run: |
           mkdir -p debug-artifacts
           {
+            cat codename.txt
             git rev-parse HEAD
             git status --short
             arm-none-eabi-gcc --version
@@ -85,11 +89,19 @@ jobs:
           path: engine/build.log
           if-no-files-found: warn
           retention-days: 30
+      - name: Stage named ROM
+        if: success()
+        env:
+          CODENAME: ${{ steps.codename.outputs.slug }}
+        run: |
+          mkdir -p engine/named-rom
+          cp engine/pokeemerald.gba "engine/named-rom/Pokemon-Patina-$CODENAME.gba"
+          cp engine/codename.txt engine/named-rom/
       - name: Upload compiled ROM
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: Pokemon-Patina-Demo
-          path: engine/pokeemerald.gba
+          name: Pokemon-Patina-${{ steps.codename.outputs.slug }}
+          path: engine/named-rom/
           if-no-files-found: error
           retention-days: 30

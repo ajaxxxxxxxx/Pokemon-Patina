@@ -24,6 +24,9 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Generate Patina codename
+        id: codename
+        run: python3 tools/enigma_codename.py --github-output "$GITHUB_OUTPUT" --output engine/codename.txt
       - name: Install dependencies
         run: |
           sudo apt-get update
@@ -59,6 +62,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: patina-regression-log
-          path: engine/patina-regression.log
+          name: patina-regression-${{ steps.codename.outputs.slug }}
+          path: |
+            engine/patina-regression.log
+            engine/codename.txt
           if-no-files-found: warn

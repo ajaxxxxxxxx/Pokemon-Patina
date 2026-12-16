@@ -5932,19 +5932,39 @@ static const u8 sEnigmaSecondNames[][16] =
 #define ENIGMA_NAME_MAX_WIDTH (27 * 8 - 8)
 #define ENIGMA_NAME_ATTEMPTS 32
 
-STATIC_ASSERT(sizeof(sEnigmaFirstNames[0]) + sizeof(sEnigmaSecondNames[0]) <= sizeof(gStringVar1), EnigmaNameBufferFits);
+STATIC_ASSERT(sizeof(sEnigmaFirstNames[0]) + sizeof(sEnigmaSecondNames[0]) <= ENIGMA_NAME_BUFFER_SIZE && ENIGMA_NAME_BUFFER_SIZE <= sizeof(gStringVar1), EnigmaNameBufferFits);
+
+u32 GetEnigmaFirstNameCount(void)
+{
+    return ARRAY_COUNT(sEnigmaFirstNames);
+}
+
+u32 GetEnigmaSecondNameCount(void)
+{
+    return ARRAY_COUNT(sEnigmaSecondNames);
+}
+
+// Returns FALSE for an invalid index or a name that does not fit.
+bool32 FormatEnigmaCodename(u32 first, u32 second, u8 *dest)
+{
+    u8 *end;
+    if (first >= GetEnigmaFirstNameCount() || second >= GetEnigmaSecondNameCount())
+        return FALSE;
+    end = StringCopy(dest, sEnigmaFirstNames[first]);
+    end = StringCopy(end, COMPOUND_STRING(" "));
+    end = StringCopy(end, sEnigmaSecondNames[second]);
+    StringCopy(end, COMPOUND_STRING("!"));
+    return GetStringWidth(FONT_NARROW, dest, 0) <= ENIGMA_NAME_MAX_WIDTH;
+}
 
 void GenerateEnigmaCodename(void)
 {
     u32 i;
-    u8 *end;
     for (i = 0; i < ENIGMA_NAME_ATTEMPTS; i++)
     {
-        end = StringCopy(gStringVar1, sEnigmaFirstNames[Random() % ARRAY_COUNT(sEnigmaFirstNames)]);
-        end = StringCopy(end, COMPOUND_STRING(" "));
-        end = StringCopy(end, sEnigmaSecondNames[Random() % ARRAY_COUNT(sEnigmaSecondNames)]);
-        StringCopy(end, COMPOUND_STRING("!"));
-        if (GetStringWidth(FONT_NARROW, gStringVar1, 0) <= ENIGMA_NAME_MAX_WIDTH)
+        u32 first = Random() % GetEnigmaFirstNameCount();
+        u32 second = Random() % GetEnigmaSecondNameCount();
+        if (FormatEnigmaCodename(first, second, gStringVar1))
             return;
     }
     // Bounded fallback even if the name banks are expanded in the future.
