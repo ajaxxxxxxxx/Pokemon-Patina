@@ -1,2 +1,1 @@
-Demo build requested for cd28da02eafcd0fbc54ae85bd65ba46f32b89213
-Includes revised healthboxes, clearing, rivals, Enigma and lab signs.
+Retry demo after correcting Enigma dialogue escapes at e3e5fe58cfd6d4af3cc1ab35e831e07b0147e65b
