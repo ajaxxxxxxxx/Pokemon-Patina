@@ -3564,13 +3564,16 @@ void ShowWeatherIndicator(bool32 instant)
         return;
 
     u32 weather = GetWeather();
-    if (weather == B_WEATHER_NONE)
+    enum BattleWeather weatherType = GetBattleWeather(weather);
+    // Meteor Shower has no approved indicator artwork yet. Do not index the
+    // upstream graphics table for it or for an unrecognized weather flag.
+    if (weatherType == BATTLE_WEATHER_NONE || weatherType == BATTLE_WEATHER_METEOR_SHOWER)
         return;
 
-    assertf (GetBattleWeather(weather) <= NELEMS(sSpriteSheet_WeatherIndicators)
-             && sSpriteSheet_WeatherIndicators[(GetBattleWeather(weather) - 1)].size != 0,
+    assertf (weatherType <= NELEMS(sSpriteSheet_WeatherIndicators)
+             && sSpriteSheet_WeatherIndicators[weatherType - 1].size != 0,
              "Battle Weather %d has no indicator sprite",
-             GetBattleWeather(weather))
+             weatherType)
     {
 
         return;
