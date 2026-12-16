@@ -320,7 +320,8 @@ TEST_SRCS := $(foreach src,$(TEST_SRCS_IN),$(if $(findstring .inc.c,$(src)),,$(s
 TEST_SRCS := $(filter-out $(TEST_SUBDIR)/battle/gimmick/dynamax.c $(TEST_SUBDIR)/battle/gimmick/terastal.c $(TEST_SUBDIR)/battle/ai/gimmick_dynamax.c $(TEST_SUBDIR)/battle/ai/ai_smart_tera.c,$(TEST_SRCS))
 # Keep exhaustive type coverage in a dedicated regression category.
 ifeq ($(PATINA_TEST_CATEGORY),types)
-TEST_SRCS := $(filter $(TEST_SUBDIR)/battle/patina/type_effectiveness.c,$(TEST_SRCS))
+# The linker script explicitly requires the test-runner sanity-check object.
+TEST_SRCS := $(filter $(TEST_SUBDIR)/test_test_runner.c $(TEST_SUBDIR)/battle/patina/type_effectiveness.c,$(TEST_SRCS))
 else
 TEST_SRCS := $(filter-out $(TEST_SUBDIR)/battle/patina/type_effectiveness.c,$(TEST_SRCS))
 endif
