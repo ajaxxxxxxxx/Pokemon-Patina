@@ -103,9 +103,9 @@ Three children recruited by Professor Hemlock alongside the player have fixed st
 |---|---|---|
 | Overachiever | Fennekin -> Delphox (Fire/Magic) | Delphox, Magnezone, Espeon, Flygon, Heliolisk (or other accessible non-Porygon alternative), Froslass |
 | Naturalist | Grookey -> Rillaboom (Grass/Sound) | Rillaboom, Butterfree, Patinian Gastrodon, Altaria, Arcanine, Sawsbuck |
-| Opportunist | Squirtle -> Blastoise (Water/Steel) | Blastoise, Staraptor, Krookodile, randomized Tauros, Phione or Slowbro, rotating fossil culminating in Archeops |
+| Opportunist | Squirtle -> Blastoise (Water/Steel) | Blastoise, offensive Gale Wings Talonflame, Krookodile, randomized Tauros, Phione or Slowbro, rotating fossil culminating in Archeops |
 
-Overachiever emphasizes studied technical offense, fields and new mechanics; Naturalist emphasizes care, recovery, environmental adaptation and loyalty to early captures; Opportunist emphasizes competitive breeding, corporate resources and optimization. Suggested capture order: Magnemite/Eevee/Trapinch/Helioptile/Snorunt; Caterpie/Patinian Shellos/Swablu/Growlithe/Deerling; Starly/Sandile/Tauros/Phione/fossil, respectively. Fossil slot can appear earlier and rotate as encounter pacing warrants; do not force simultaneous party growth. Avoid making any rival's ultimate success inevitable. Facility special encounters are established for all three and Enigma; post-League unlock is proposed rather than a fixed restriction. Facility teams can differ from campaign teams.
+Overachiever emphasizes studied technical offense, fields and new mechanics; Naturalist emphasizes care, recovery, environmental adaptation and loyalty to early captures; Opportunist emphasizes competitive breeding, corporate resources and optimization. Suggested capture order: Magnemite/Eevee/Trapinch/Helioptile/Snorunt; Caterpie/Patinian Shellos/Swablu/Growlithe/Deerling; Fletchling/Sandile/Tauros/Phione/fossil, respectively. Fossil slot can appear earlier and rotate as encounter pacing warrants; do not force simultaneous party growth. Avoid making any rival's ultimate success inevitable. Facility special encounters are established for all three and Enigma; post-League unlock is proposed rather than a fixed restriction. Facility teams can differ from campaign teams.
 
 ### Opportunist — breeding and fossil experiments
 
