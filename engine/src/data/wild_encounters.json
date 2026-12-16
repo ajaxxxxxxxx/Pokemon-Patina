@@ -36646,6 +36646,75 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_PATINA_CLEARING",
+          "base_label": "gPatinaClearing",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 45,
+                "max_level": 45,
+                "species": "SPECIES_MILTANK_PATINA"
+              },
+              {
+                "min_level": 45,
+                "max_level": 45,
+                "species": "SPECIES_GASTRODON_PATINA"
+              },
+              {
+                "min_level": 45,
+                "max_level": 45,
+                "species": "SPECIES_COMBEE_PATINA"
+              },
+              {
+                "min_level": 45,
+                "max_level": 45,
+                "species": "SPECIES_LIEPARD_PATINA"
+              },
+              {
+                "min_level": 45,
+                "max_level": 45,
+                "species": "SPECIES_HEATMOR_PATINA"
+              },
+              {
+                "min_level": 45,
+                "max_level": 45,
+                "species": "SPECIES_CARNIVINE_PATINA"
+              },
+              {
+                "min_level": 45,
+                "max_level": 45,
+                "species": "SPECIES_STARMIE_PATINA"
+              },
+              {
+                "min_level": 45,
+                "max_level": 45,
+                "species": "SPECIES_HOUNDOOM_PATINA"
+              },
+              {
+                "min_level": 45,
+                "max_level": 45,
+                "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 45,
+                "max_level": 45,
+                "species": "SPECIES_FROSLASS"
+              },
+              {
+                "min_level": 45,
+                "max_level": 45,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 45,
+                "max_level": 45,
+                "species": "SPECIES_VESPIQUEN_PATINA"
+              }
+            ]
+          }
         }
       ]
     },

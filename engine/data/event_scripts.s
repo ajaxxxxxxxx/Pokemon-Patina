@@ -487,6 +487,7 @@ gStdScripts_End::
 	.include "data/maps/InsideOfTruck/scripts.inc"
 	.include "data/maps/PatinaLabDemo/scripts.inc"
 	.include "data/maps/PatinaWilddemo/scripts.inc"
+	.include "data/maps/PatinaClearing/scripts.inc"
 	.include "data/maps/SSTidalCorridor/scripts.inc"
 	.include "data/maps/SSTidalLowerDeck/scripts.inc"
 	.include "data/maps/SSTidalRooms/scripts.inc"
