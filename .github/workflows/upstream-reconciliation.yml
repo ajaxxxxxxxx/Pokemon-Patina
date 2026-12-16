@@ -1,0 +1,35 @@
+name: Upstream reconciliation audit
+on:
+  push:
+    branches: [PatinaUpstreamIntegration]
+    paths:
+      - scripts/audit_upstream.py
+      - .github/workflows/upstream-reconciliation.yml
+      - design-notes/upstream-compatibility-ledger.md
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/PatinaUpstreamIntegration'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch pinned upstream history
+        run: |
+          git fetch --no-tags https://github.com/rh-hideout/pokeemerald-expansion.git 79dd436920845ebc145577649de624f65298c209 8a4b07c325b9dc50dd57be04c857c779db2e5ea8 b53cd9fafbce919ca5d46471bc2310e08d78f407
+      - name: Generate reconciliation evidence
+        run: |
+          python3 -m py_compile scripts/audit_upstream.py
+          python3 scripts/audit_upstream.py
+          cat upstream-audit-results/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: upstream-reconciliation-audit
+          path: upstream-audit-results/
+          if-no-files-found: error
