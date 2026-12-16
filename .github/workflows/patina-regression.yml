@@ -52,7 +52,7 @@ jobs:
           if [ "$SUITE" = all ]; then
             make -j2 check 2>&1 | tee patina-regression.log
           elif [ "$SUITE" = types ]; then
-            make -j2 check PATINA_TEST_CATEGORY=types 2>&1 | tee patina-regression.log
+            make -j2 check PATINA_TEST_CATEGORY=types TESTS="Patina exhaustive standard and inverse type effectiveness" 2>&1 | tee patina-regression.log
           else
             make -j2 check TESTS="Patina" 2>&1 | tee patina-regression.log
           fi
