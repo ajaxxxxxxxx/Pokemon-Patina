@@ -315,9 +315,4 @@ $(PKNAVOPTIONSGFXDIR)/options.4bpp: $(PKNAVOPTIONSGFXDIR)/hoenn_map.4bpp \
                                     $(PKNAVOPTIONSGFXDIR)/cancel.4bpp
 	@cat $^ >$@
 
-# Existing battle sheets contain ten 8x16 frames each; append custom symbols.
-$(TYPESGFXDIR)/battle_icons1_patina.4bpp: $(TYPESGFXDIR)/battle_icons1.4bpp $(TYPESGFXDIR)/battle/acid.4bpp $(TYPESGFXDIR)/battle/sound.4bpp $(TYPESGFXDIR)/battle/crystal.4bpp
-	@cat $^ >$@
-
-$(TYPESGFXDIR)/battle_icons2_patina.4bpp: $(TYPESGFXDIR)/battle_icons2.4bpp $(TYPESGFXDIR)/battle/magic.4bpp $(TYPESGFXDIR)/battle/cosmic.4bpp
-	@cat $^ >$@
+# Patina battle icon sheets are complete indexed PNGs; use the normal PNG-to-4bpp rule.

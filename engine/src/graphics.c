@@ -2131,8 +2131,8 @@ const u32 gBerryCrush_TextWindows_Tilemap[] = INCGFX_U32("graphics/berry_crush/t
 
 const u32 gBattleIcons_Gfx1[] = INCGFX_U32("graphics/types/battle_icons1_patina.4bpp", ".smol");
 const u32 gBattleIcons_Gfx2[] = INCGFX_U32("graphics/types/battle_icons2_patina.4bpp", ".smol");
-const u16 gBattleIcons_Pal1[] = INCGFX_U16("graphics/types/battle_icons1.pal", ".gbapal");
-const u16 gBattleIcons_Pal2[] = INCGFX_U16("graphics/types/battle_icons2.pal", ".gbapal");
+const u16 gBattleIcons_Pal1[] = INCGFX_U16("graphics/types/battle_icons1_patina.pal", ".gbapal");
+const u16 gBattleIcons_Pal2[] = INCGFX_U16("graphics/types/battle_icons2_patina.pal", ".gbapal");
 
 const u16 gGhostPalette[] = INCGFX_U16("graphics/pokemon/ghost/front.png", ".gbapal");
 const u32 gGhostFrontPic[] = INCGFX_U32("graphics/pokemon/ghost/front.png", ".4bpp.smol");

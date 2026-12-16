@@ -154,33 +154,47 @@ const union AnimCmd sSpriteAnim_TypeIcon_Fairy[] =
     ANIMCMD_END
 };
 
+// Each 8x16 icon occupies two 4bpp tiles. Preserve the ten upstream cells.
+enum
+{
+    TYPE_ICON_TILES_PER_FRAME = 2,
+    TYPE_ICON_BASE_FRAMES = 10,
+    TYPE_ICON_1_ACID_FRAME = TYPE_ICON_BASE_FRAMES,
+    TYPE_ICON_1_SOUND_FRAME,
+    TYPE_ICON_1_CRYSTAL_FRAME,
+    TYPE_ICON_1_FRAME_COUNT,
+    TYPE_ICON_2_MAGIC_FRAME = TYPE_ICON_BASE_FRAMES,
+    TYPE_ICON_2_COSMIC_FRAME,
+    TYPE_ICON_2_FRAME_COUNT,
+};
+
 const union AnimCmd sSpriteAnim_TypeIcon_Acid[] =
 {
-    ANIMCMD_FRAME(10 * 2, 0),
+    ANIMCMD_FRAME(TYPE_ICON_1_ACID_FRAME * TYPE_ICON_TILES_PER_FRAME, 0),
     ANIMCMD_END
 };
 
 const union AnimCmd sSpriteAnim_TypeIcon_Magic[] =
 {
-    ANIMCMD_FRAME(10 * 2, 0),
+    ANIMCMD_FRAME(TYPE_ICON_2_MAGIC_FRAME * TYPE_ICON_TILES_PER_FRAME, 0),
     ANIMCMD_END
 };
 
 const union AnimCmd sSpriteAnim_TypeIcon_Sound[] =
 {
-    ANIMCMD_FRAME(11 * 2, 0),
+    ANIMCMD_FRAME(TYPE_ICON_1_SOUND_FRAME * TYPE_ICON_TILES_PER_FRAME, 0),
     ANIMCMD_END
 };
 
 const union AnimCmd sSpriteAnim_TypeIcon_Crystal[] =
 {
-    ANIMCMD_FRAME(12 * 2, 0),
+    ANIMCMD_FRAME(TYPE_ICON_1_CRYSTAL_FRAME * TYPE_ICON_TILES_PER_FRAME, 0),
     ANIMCMD_END
 };
 
 const union AnimCmd sSpriteAnim_TypeIcon_Cosmic[] =
 {
-    ANIMCMD_FRAME(11 * 2, 0),
+    ANIMCMD_FRAME(TYPE_ICON_2_COSMIC_FRAME * TYPE_ICON_TILES_PER_FRAME, 0),
     ANIMCMD_END
 };
 
@@ -238,14 +252,14 @@ const struct OamData sOamData_TypeIcons =
 const struct CompressedSpriteSheet sSpriteSheet_TypeIcons2 =
 {
     .data = gBattleIcons_Gfx2,
-    .size = (8*16/2) * 12,
+    .size = TILE_SIZE_4BPP * TYPE_ICON_TILES_PER_FRAME * TYPE_ICON_2_FRAME_COUNT,
     .tag = TYPE_ICON_TAG_2,
 };
 
 const struct CompressedSpriteSheet sSpriteSheet_TypeIcons1 =
 {
     .data = gBattleIcons_Gfx1,
-    .size = (8*16/2) * 13,
+    .size = TILE_SIZE_4BPP * TYPE_ICON_TILES_PER_FRAME * TYPE_ICON_1_FRAME_COUNT,
     .tag = TYPE_ICON_TAG,
 };
 
