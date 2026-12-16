@@ -324,6 +324,10 @@ TEST_SRCS := $(filter-out $(TEST_SUBDIR)/battle/gimmick/dynamax.c $(TEST_SUBDIR)
 ifneq ($(PATINA_TEST_CATEGORY),types)
 TEST_SRCS := $(filter-out $(TEST_SUBDIR)/battle/patina/type_effectiveness.c,$(TEST_SRCS))
 endif
+# Enigma name-bank checks are opt-in, not part of routine regression.
+ifneq ($(PATINA_TEST_CATEGORY),codenames)
+TEST_SRCS := $(filter-out $(TEST_SUBDIR)/enigma_codename.c,$(TEST_SRCS))
+endif
 TEST_OBJS := $(patsubst $(TEST_SUBDIR)/%.c,$(TEST_BUILDDIR)/%.o,$(TEST_SRCS))
 TEST_OBJS_REL := $(patsubst $(OBJ_DIR)/%,%,$(TEST_OBJS))
 

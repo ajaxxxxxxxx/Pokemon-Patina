@@ -12,6 +12,7 @@ on:
           - patina
           - all
           - types
+          - codenames
         default: patina
 permissions:
   contents: read
@@ -48,7 +49,7 @@ jobs:
             SUITE=${SUITE:-patina}
           fi
           case "$SUITE" in
-            patina|all|types) ;;
+            patina|all|types|codenames) ;;
             *) echo "::error::Unknown regression suite: $SUITE"; exit 1 ;;
           esac
           echo "Selected regression suite: $SUITE"
@@ -56,6 +57,8 @@ jobs:
             make -j2 check 2>&1 | tee patina-regression.log
           elif [ "$SUITE" = types ]; then
             make -j2 check PATINA_TEST_CATEGORY=types TESTS="Patina exhaustive standard and inverse type effectiveness" 2>&1 | tee patina-regression.log
+          elif [ "$SUITE" = codenames ]; then
+            make -j2 check PATINA_TEST_CATEGORY=codenames TESTS="Patina Enigma codename banks and random generator fit dialogue" 2>&1 | tee patina-regression.log
           else
             make -j2 check TESTS="Patina" 2>&1 | tee patina-regression.log
           fi
