@@ -377,3 +377,140 @@ SINGLE_BATTLE_TEST("Patina Tar Pit traps at the shared binding-move timing only 
             EXPECT_EQ(opponent->volatiles.wrappedMove, MOVE_TAR_PIT);
     }
 }
+
+
+SINGLE_BATTLE_TEST("Patina Acid status moves apply their declared nonvolatile effect")
+{
+    enum Move move;
+    u32 status;
+    bool32 protect;
+    PARAMETRIZE { move = MOVE_CAUSTIC_COATING; status = STATUS1_BURN; protect = FALSE; }
+    PARAMETRIZE { move = MOVE_CAUSTIC_COATING; status = STATUS1_BURN; protect = TRUE; }
+    PARAMETRIZE { move = MOVE_CHEMICAL_CONTAMINATION; status = STATUS1_TOXIC_POISON; protect = FALSE; }
+    PARAMETRIZE { move = MOVE_CHEMICAL_CONTAMINATION; status = STATUS1_TOXIC_POISON; protect = TRUE; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(100); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(50); MaxHP(500); HP(500); }
+    } WHEN {
+        TURN {
+            if (protect)
+                MOVE(opponent, MOVE_PROTECT);
+            MOVE(player, move, hit: TRUE);
+        }
+    } THEN {
+        EXPECT_EQ(!!(opponent->status1 & status), !protect);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Patina Shatter clears the actual right-hand target's positive Defense")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(100); }
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(90); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); MaxHP(500); HP(500); Speed(50); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); MaxHP(500); HP(500); Speed(40); }
+    } WHEN {
+        TURN { MOVE(opponentLeft, MOVE_IRON_DEFENSE); MOVE(opponentRight, MOVE_IRON_DEFENSE); }
+        TURN { MOVE(playerLeft, MOVE_SHATTER, target: opponentRight, hit: TRUE, criticalHit: FALSE); }
+    } THEN {
+        EXPECT_EQ(opponentLeft->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 2);
+        EXPECT_EQ(opponentRight->statStages[STAT_DEF], DEFAULT_STAT_STAGE);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Patina Strip Coating removes screens when only the right-hand target is hit")
+{
+    bool32 protect;
+    PARAMETRIZE { protect = FALSE; }
+    PARAMETRIZE { protect = TRUE; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(100); }
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(90); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); MaxHP(500); HP(500); Speed(50); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); MaxHP(500); HP(500); Speed(40); }
+    } WHEN {
+        TURN { MOVE(opponentLeft, MOVE_REFLECT); MOVE(opponentRight, MOVE_LIGHT_SCREEN); }
+        TURN {
+            if (protect)
+                MOVE(opponentRight, MOVE_PROTECT);
+            MOVE(playerLeft, MOVE_STRIP_COATING, target: opponentRight, hit: TRUE, criticalHit: FALSE);
+        }
+    } THEN {
+        EXPECT_EQ(!!(gSideStatuses[B_SIDE_OPPONENT] & SIDE_STATUS_REFLECT), protect);
+        EXPECT_EQ(!!(gSideStatuses[B_SIDE_OPPONENT] & SIDE_STATUS_LIGHTSCREEN), protect);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Patina Appraisal is consumed separately for each damaged spread target")
+{
+    bool32 protect;
+    PARAMETRIZE { protect = FALSE; }
+    PARAMETRIZE { protect = TRUE; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(100); }
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(90); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); MaxHP(500); HP(500); Speed(50); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); MaxHP(500); HP(500); Speed(40); }
+    } WHEN {
+        TURN {
+            MOVE(playerLeft, MOVE_APPRAISAL, target: opponentLeft, hit: TRUE);
+            MOVE(playerRight, MOVE_APPRAISAL, target: opponentRight, hit: TRUE);
+        }
+        TURN {
+            if (protect)
+                MOVE(opponentRight, MOVE_PROTECT);
+            MOVE(playerLeft, MOVE_ROCK_SLIDE, hit: TRUE);
+        }
+    } THEN {
+        EXPECT(!opponentLeft->volatiles.appraised);
+        EXPECT_EQ(!!opponentRight->volatiles.appraised, protect);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Osmotic Strike and Caustic Squall target Special Defense", s16 damage)
+{
+    enum Move move;
+    u32 def, spDef;
+    PARAMETRIZE { move = MOVE_OSMOTIC_STRIKE; def = 70; spDef = 240; }
+    PARAMETRIZE { move = MOVE_OSMOTIC_STRIKE; def = 240; spDef = 70; }
+    PARAMETRIZE { move = MOVE_CAUSTIC_SQUALL; def = 70; spDef = 240; }
+    PARAMETRIZE { move = MOVE_CAUSTIC_SQUALL; def = 240; spDef = 70; }
+    GIVEN {
+        ASSUME(GetMoveEffect(move) == EFFECT_OSMOTIC_STRIKE);
+        ASSUME(GetMoveCategory(move) == DAMAGE_CATEGORY_PHYSICAL);
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Attack(120); Speed(100); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Defense(def); SpDefense(spDef); MaxHP(500); HP(500); Speed(50); }
+    } WHEN {
+        TURN { MOVE(player, move, hit: TRUE, criticalHit: FALSE); }
+    } SCENE {
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_GT(results[1].damage, results[0].damage);
+        EXPECT_GT(results[3].damage, results[2].damage);
+    }
+}
+
+
+SINGLE_BATTLE_TEST("Patina Leach and Strip Coating allow Eject items to cancel the replaced battler's action")
+{
+    enum Move move;
+    enum Item item;
+    PARAMETRIZE { move = MOVE_LEACH; item = ITEM_EJECT_PACK; }
+    PARAMETRIZE { move = MOVE_STRIP_COATING; item = ITEM_EJECT_BUTTON; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(100); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Item(item); Attack(150); Defense(60); SpAttack(60); SpDefense(60); Speed(50); MaxHP(500); HP(500); }
+        OPPONENT(SPECIES_WYNAUT) { Ability(ABILITY_TELEPATHY); Speed(40); }
+    } WHEN {
+        TURN { MOVE(player, move, hit: TRUE); MOVE(opponent, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, move, player);
+        ITEM_POPUP(opponent, item);
+        SEND_IN_MESSAGE("Wynaut");
+        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
+    } THEN {
+        EXPECT_EQ(opponent->species, SPECIES_WYNAUT);
+        if (move == MOVE_LEACH)
+            EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
+    }
+}

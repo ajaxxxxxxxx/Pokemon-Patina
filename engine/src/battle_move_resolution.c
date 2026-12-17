@@ -4095,17 +4095,17 @@ static bool32 IsDamageMoveSelfStatChange(bool32 isSelf, enum MoveEffect moveEffe
 }
 
 // Resolve the Magic-user spell after damage, not in the pre-attack Brick Break path.
-static bool32 TryMagicMysticalFireScreens(struct BattleCalcValues *cv)
+static bool32 TryMagicMysticalFireScreens(struct BattleCalcValues *cv, enum BattlerId effectBattler)
 {
     if ((cv->move != MOVE_STRIP_COATING
       && (cv->move != MOVE_MYSTICAL_FIRE
        || !IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC)
        || !IsSpellMove(cv->move)))
-     || !ShouldApplyAfterHitEffects(cv->battlerAtk, cv->battlerDef)
-     || !IsBattlerTurnDamaged(cv->battlerDef, INCLUDING_SUBSTITUTES))
+     || !ShouldApplyAfterHitEffects(cv->battlerAtk, effectBattler)
+     || !IsBattlerTurnDamaged(effectBattler, INCLUDING_SUBSTITUTES))
         return FALSE;
 
-    enum BattleSide side = GetBattlerSide(cv->battlerDef);
+    enum BattleSide side = GetBattlerSide(effectBattler);
     if (!(gSideStatuses[side] & SIDE_STATUS_SCREEN_ANY))
         return FALSE;
 
@@ -4129,18 +4129,6 @@ static bool32 TryMagicMysticalFireScreens(struct BattleCalcValues *cv)
 
 static enum MoveEndResult MoveEndAdditionalEffects(struct BattleCalcValues *cv)
 {
-    if (cv->move == MOVE_SHATTER && ShouldApplyAfterHitEffects(cv->battlerAtk, cv->battlerDef)
-     && IsBattlerTurnDamaged(cv->battlerDef, EXCLUDING_SUBSTITUTES)
-     && gBattleMons[cv->battlerDef].statStages[STAT_DEF] > DEFAULT_STAT_STAGE)
-        gBattleMons[cv->battlerDef].statStages[STAT_DEF] = DEFAULT_STAT_STAGE;
-
-    if (!cv->isStatusMove && ShouldApplyAfterHitEffects(cv->battlerAtk, cv->battlerDef)
-     && IsBattlerTurnDamaged(cv->battlerDef, INCLUDING_SUBSTITUTES))
-        gBattleMons[cv->battlerDef].volatiles.appraised = FALSE;
-
-    if (TryMagicMysticalFireScreens(cv))
-        return MOVEEND_RESULT_RUN_SCRIPT;
-
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(cv->move);
 
     while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
@@ -4151,6 +4139,25 @@ static enum MoveEndResult MoveEndAdditionalEffects(struct BattleCalcValues *cv)
         {
             gBattleStruct->eventState.moveEndBattler++;
             continue;
+        }
+
+        // The move-end context's defender identifies a side, not necessarily the
+        // battler struck. Resolve Patina's post-hit effects against each actual hit.
+        if (!cv->isStatusMove && !ShouldSkipBattlerForMoveEnd(effectBattler, cv)
+         && effectBattler != cv->battlerAtk
+         && ShouldApplyAfterHitEffects(cv->battlerAtk, effectBattler))
+        {
+            if (cv->move == MOVE_SHATTER
+             && IsBattlerTurnDamaged(effectBattler, EXCLUDING_SUBSTITUTES)
+             && gBattleMons[effectBattler].statStages[STAT_DEF] > DEFAULT_STAT_STAGE)
+                gBattleMons[effectBattler].statStages[STAT_DEF] = DEFAULT_STAT_STAGE;
+
+            if (IsBattlerTurnDamaged(effectBattler, INCLUDING_SUBSTITUTES))
+                gBattleMons[effectBattler].volatiles.appraised = FALSE;
+
+            // Screen removal is idempotent if the script resumes this battler.
+            if (TryMagicMysticalFireScreens(cv, effectBattler))
+                return MOVEEND_RESULT_RUN_SCRIPT;
         }
 
         bool32 tryAdditionalEffect;
@@ -5369,7 +5376,6 @@ static bool32 TryEjectButton(enum BattlerId battlerAtk, u32 ejectButtonBattler, 
 
     gBattleScripting.battler = ejectButtonBattler;
     gLastUsedItem = gBattleMons[ejectButtonBattler].item;
-    gBattleStruct->battlerState[ejectButtonBattler].usedEjectItem = TRUE;
     gSpecialStatuses[ejectButtonBattler].queuedSwitch = QUEUED_SWITCH_OPEN_PARTY_SCREEN;
     BattleScriptCall(BattleScript_EjectItemActivates);
     gAiLogicData->ejectButtonSwitch = TRUE;
@@ -5856,7 +5862,6 @@ static inline bool32 TryEjectPack(enum BattlerId battlerAtk, enum BattlerId ejec
 
     gBattleScripting.battler = ejectPackBattler;
     gLastUsedItem = gBattleMons[ejectPackBattler].item;
-    gBattleStruct->battlerState[ejectPackBattler].usedEjectItem = TRUE;
     gSpecialStatuses[ejectPackBattler].queuedSwitch = QUEUED_SWITCH_OPEN_PARTY_SCREEN;
     BattleScriptCall(BattleScript_EjectItemActivates);
     gAiLogicData->ejectPackSwitch = TRUE;

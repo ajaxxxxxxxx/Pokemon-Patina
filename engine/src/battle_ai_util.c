@@ -6711,7 +6711,7 @@ static s32 LensThresholdScore(enum BattlerId user, enum BattlerId foe, enum Stat
         u32 adjusted = damage;
         enum BattleMoveEffects effect = GetMoveEffect(move);
         bool32 physical = IsBattleMovePhysical(move);
-        bool32 usesDefense = physical || effect == EFFECT_PSYSHOCK;
+        bool32 usesDefense = effect == EFFECT_PSYSHOCK || (physical && effect != EFFECT_OSMOTIC_STRIKE);
         if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM)
             usesDefense = !usesDefense;
         if (GetMovePower(move) > 1

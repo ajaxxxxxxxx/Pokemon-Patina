@@ -520,7 +520,6 @@ struct BattlerState
     u32 storedHealingWish:1;
     u32 storedLunarDance:1;
     u32 zMoveHealReplacement:1;
-    u32 usedEjectItem:1;
     u32 sleepClauseEffectExempt:1; // Stores whether effect should be exempt from triggering Sleep Clause (Effect Spore)
     u32 usedMicleBerry:1;
     u32 pursuitTarget:1;
@@ -537,8 +536,8 @@ struct BattlerState
     u16 notOnField:1;
     u16 originalBattlerPartyId:4;
     u16 isFirstTurn:2; // Starts at 2 on switch in and counts down during end turn
+    u32 substituteBlocked:1;
     u16 toxicChainActivates:1;
-    u16 substituteBlocked:1;
     u16 padding:6;
     // End of Word
 };

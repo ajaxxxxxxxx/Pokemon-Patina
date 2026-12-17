@@ -192,3 +192,22 @@ SINGLE_BATTLE_TEST("Patina Magic Mystical Fire retains screen breaking under She
         EXPECT_EQ(opponent->statStages[STAT_SPATK], DEFAULT_STAT_STAGE - (ability != ABILITY_SHEER_FORCE));
     }
 }
+
+
+DOUBLE_BATTLE_TEST("Patina Mystical Fire resolves its spell against the actual right-hand target")
+{
+    enum Species species;
+    PARAMETRIZE { species = SPECIES_DELPHOX; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; }
+    GIVEN {
+        PLAYER(species) { Ability(ABILITY_TELEPATHY); Speed(100); }
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(90); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); MaxHP(500); HP(500); Speed(50); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); MaxHP(500); HP(500); Speed(40); }
+    } WHEN {
+        TURN { MOVE(opponentLeft, MOVE_LIGHT_SCREEN); }
+        TURN { MOVE(playerLeft, MOVE_MYSTICAL_FIRE, target: opponentRight, hit: TRUE, criticalHit: FALSE); }
+    } THEN {
+        EXPECT_EQ(!!(gSideStatuses[B_SIDE_OPPONENT] & SIDE_STATUS_LIGHTSCREEN), species != SPECIES_DELPHOX);
+    }
+}
