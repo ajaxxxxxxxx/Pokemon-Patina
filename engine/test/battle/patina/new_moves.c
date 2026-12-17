@@ -506,7 +506,7 @@ SINGLE_BATTLE_TEST("Patina Leach and Strip Coating allow Eject items to cancel t
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         ITEM_POPUP(opponent, item);
-        SEND_IN_MESSAGE("Wynaut");
+        MESSAGE("2 sent out Wynaut!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     } THEN {
         EXPECT_EQ(opponent->species, SPECIES_WYNAUT);
