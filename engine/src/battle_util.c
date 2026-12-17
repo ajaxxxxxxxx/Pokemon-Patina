@@ -5285,7 +5285,11 @@ u32 IsAbilityPreventingEscape(enum BattlerId battler)
     if (GetConfig(B_GHOSTS_ESCAPE) >= GEN_6 && IS_BATTLER_OF_TYPE(battler, TYPE_GHOST))
         return 0;
 
-    bool32 isBattlerGrounded = IsBattlerGrounded(battler, GetBattlerAbility(battler), GetBattlerHoldEffect(battler));
+    enum Ability abilityAtk = GetBattlerAbility(battler);
+    if (GetConfig(B_RUN_AWAY) >= GEN_CHAMPIONS && abilityAtk == ABILITY_RUN_AWAY)
+        return 0;
+
+    bool32 isBattlerGrounded = IsBattlerGrounded(battler, abilityAtk, GetBattlerHoldEffect(battler));
     for (enum BattlerId battlerDef = 0; battlerDef < gBattlersCount; battlerDef++)
     {
         if (battler == battlerDef || IsBattlerAlly(battler, battlerDef))
@@ -5293,7 +5297,7 @@ u32 IsAbilityPreventingEscape(enum BattlerId battler)
 
         enum Ability ability = GetBattlerAbility(battlerDef);
 
-        if (ability == ABILITY_SHADOW_TAG && (B_SHADOW_TAG_ESCAPE <= GEN_3 || GetBattlerAbility(battler) != ABILITY_SHADOW_TAG))
+        if (ability == ABILITY_SHADOW_TAG && (B_SHADOW_TAG_ESCAPE <= GEN_3 || abilityAtk != ABILITY_SHADOW_TAG))
             return battlerDef + 1;
 
         if (ability == ABILITY_ARENA_TRAP && isBattlerGrounded)

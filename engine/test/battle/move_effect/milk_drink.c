@@ -25,7 +25,6 @@ SINGLE_BATTLE_TEST("Milk Drink heals the user for 50% HP")
 DOUBLE_BATTLE_TEST("Milk Drink heals the partner for 50% HP")
 {
     GIVEN {
-        WITH_CONFIG(B_UPDATED_MOVE_DATA, GEN_CHAMPIONS);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_WYNAUT) { HP(1); MaxHP(100); }
         OPPONENT(SPECIES_WOBBUFFET);
@@ -43,7 +42,6 @@ DOUBLE_BATTLE_TEST("Milk Drink heals the partner for 50% HP")
 DOUBLE_BATTLE_TEST("Milk Drink heals the partner through protect")
 {
     GIVEN {
-        WITH_CONFIG(B_UPDATED_MOVE_DATA, GEN_CHAMPIONS);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_WYNAUT) { HP(1); MaxHP(100); }
         OPPONENT(SPECIES_WOBBUFFET);
@@ -56,5 +54,29 @@ DOUBLE_BATTLE_TEST("Milk Drink heals the partner through protect")
         HP_BAR(playerRight);
     } THEN {
         EXPECT(playerRight->hp == 51);
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("AI considers Milk Drink for self recovery in singles")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY);
+        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MILTANK) { MaxHP(200); HP(40); Moves(MOVE_MILK_DRINK, MOVE_SPLASH); }
+    } WHEN {
+        TURN { EXPECT_MOVE(opponent, MOVE_MILK_DRINK); }
+    }
+}
+
+AI_DOUBLE_BATTLE_TEST("AI can target an injured partner with Milk Drink")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_DOUBLE_BATTLE);
+        PLAYER(SPECIES_WOBBUFFET) { Speed(5); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_WOBBUFFET) { Speed(6); Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MILTANK) { Speed(50); Moves(MOVE_MILK_DRINK, MOVE_SPLASH); }
+        OPPONENT(SPECIES_TAUROS) { Speed(30); MaxHP(200); HP(40); Moves(MOVE_CELEBRATE); }
+    } WHEN {
+        TURN { EXPECT_MOVE(opponentLeft, MOVE_MILK_DRINK, target: opponentRight); }
     }
 }

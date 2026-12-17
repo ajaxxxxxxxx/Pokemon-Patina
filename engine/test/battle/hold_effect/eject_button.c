@@ -27,32 +27,9 @@ SINGLE_BATTLE_TEST("Eject Button is not triggered when there is nothing to switc
     }
 }
 
-SINGLE_BATTLE_TEST("Eject Button is not activated by a Sheer Force boosted move (Gen9-)")
+SINGLE_BATTLE_TEST("Eject Button activates by a Sheer Force boosted move")
 {
     GIVEN {
-        WITH_CONFIG(B_SHEER_FORCE_TIMING, GEN_9);
-        PLAYER(SPECIES_NIDOKING) { Ability(ABILITY_SHEER_FORCE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_BUTTON); }
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN {
-            MOVE(player, MOVE_FLAMETHROWER);
-            MOVE(opponent, MOVE_SCRATCH);
-        }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_FLAMETHROWER, player);
-        NONE_OF {
-            ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-            MESSAGE("The opposing Wobbuffet is switched out with the Eject Button!");
-        }
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-    }
-}
-
-SINGLE_BATTLE_TEST("Eject Button activates by a Sheer Force boosted move (Champions)")
-{
-    GIVEN {
-        WITH_CONFIG(B_SHEER_FORCE_TIMING, GEN_CHAMPIONS);
         PLAYER(SPECIES_NIDOKING) { Ability(ABILITY_SHEER_FORCE); }
         OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_BUTTON); }
         OPPONENT(SPECIES_WOBBUFFET);

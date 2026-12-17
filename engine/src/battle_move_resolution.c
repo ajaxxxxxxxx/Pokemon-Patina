@@ -5155,7 +5155,10 @@ static enum MoveEndResult MoveEndFirstMoveBlock(struct BattleCalcValues *cv)
 static enum MoveEndResult MoveEndSheerForce(struct BattleCalcValues *cv)
 {
     if (IsSheerForceAffected(cv->move, cv->abilities[cv->battlerAtk]))
-        gBattleScripting.moveendState = GetConfig(B_SHEER_FORCE_TIMING) >= GEN_CHAMPIONS ? MOVEEND_CARD_BUTTON : MOVEEND_ITEMS_EFFECTS_ALL;
+    {
+        // Resume at the first defender ability check, before berries and forced switches.
+        gBattleScripting.moveendState = GetConfig(B_SHEER_FORCE_TIMING) >= GEN_CHAMPIONS ? MOVEEND_COLOR_CHANGE : MOVEEND_ITEMS_EFFECTS_ALL;
+    }
     else
         gBattleScripting.moveendState++;
 

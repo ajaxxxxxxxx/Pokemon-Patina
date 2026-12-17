@@ -4,7 +4,6 @@
 SINGLE_BATTLE_TEST("Run Away allows switching out even when trapped by Mean Look")
 {
     GIVEN {
-        WITH_CONFIG(B_RUN_AWAY, GEN_CHAMPIONS);
         PLAYER(SPECIES_EEVEE) { Ability(ABILITY_RUN_AWAY); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_GASTLY);
@@ -21,7 +20,6 @@ SINGLE_BATTLE_TEST("Run Away allows switching out even when trapped by Mean Look
 SINGLE_BATTLE_TEST("Run Away allows switching out even when trapped by Shadow Tag")
 {
     GIVEN {
-        WITH_CONFIG(B_RUN_AWAY, GEN_CHAMPIONS);
         PLAYER(SPECIES_EEVEE) { Ability(ABILITY_RUN_AWAY); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); }
@@ -36,7 +34,6 @@ SINGLE_BATTLE_TEST("Run Away allows switching out even when trapped by Shadow Ta
 SINGLE_BATTLE_TEST("Run Away allows switching out even when trapped by Arena Trap")
 {
     GIVEN {
-        WITH_CONFIG(B_RUN_AWAY, GEN_CHAMPIONS);
         PLAYER(SPECIES_EEVEE) { Ability(ABILITY_RUN_AWAY); } // Grounded
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_DIGLETT) { Ability(ABILITY_ARENA_TRAP); }
@@ -48,3 +45,20 @@ SINGLE_BATTLE_TEST("Run Away allows switching out even when trapped by Arena Tra
     }
 }
 
+SINGLE_BATTLE_TEST("Run Away lets a Steel-type switch through Magnet Pull after Skill Swap")
+{
+    GIVEN {
+        PLAYER(SPECIES_MAGNEMITE) { Ability(ABILITY_STURDY); }
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_EEVEE) { Ability(ABILITY_RUN_AWAY); }
+        OPPONENT(SPECIES_MAGNETON) { Ability(ABILITY_MAGNET_PULL); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SKILL_SWAP); MOVE(opponent, MOVE_CELEBRATE); }
+        TURN { SWITCH(opponent, 1); MOVE(player, MOVE_CELEBRATE); }
+        TURN { SWITCH(player, 1); MOVE(opponent, MOVE_CELEBRATE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, player);
+        SWITCH_OUT_MESSAGE("Magnemite");
+        SEND_IN_MESSAGE("Wynaut");
+    }
+}

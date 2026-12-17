@@ -1268,8 +1268,9 @@ static inline bool32 ShouldConsiderMoveForBattler(enum BattlerId battlerAi, enum
          || target == TARGET_OPPONENTS_FIELD)
             return FALSE;
     }
+    // SetFinalChosenTarget resolves opponent slots to the user for self-or-ally moves.
     if (!IsBattlerAlly(battlerAi, battlerDef) && target == TARGET_USER_OR_ALLY)
-        return FALSE;
+        return GetMoveEffect(move) == EFFECT_HEAL_PULSE;
     return TRUE;
 }
 
@@ -1530,6 +1531,10 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     {
         ADJUST_SCORE(-5);
     }
+
+    // Partner scoring has already returned. Evaluate the user's own recovery here.
+    if (moveTarget == TARGET_USER_OR_ALLY && moveEffect == EFFECT_HEAL_PULSE)
+        moveTarget = TARGET_USER;
 
     // check non-user target
     if (moveTarget != TARGET_USER)
@@ -2464,6 +2469,13 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         if (!CanBeSlept(battlerAtk, battlerAtk, aiData->abilities[battlerAtk], NOT_BLOCKED_BY_SLEEP_CLAUSE))
             ADJUST_SCORE(-10);
         [[fallthrough]];
+    case EFFECT_HEAL_PULSE:
+        if (moveEffect == EFFECT_HEAL_PULSE && moveTarget != TARGET_USER)
+        {
+            ADJUST_SCORE(-10); // Don't heal enemies.
+            break;
+        }
+        [[fallthrough]];
     case EFFECT_RESTORE_HP:
     case EFFECT_ROOST:
         if (IsBattlerAtMaxHp(battlerAtk))
@@ -3025,13 +3037,6 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         if (IS_BATTLER_OF_TYPE(battlerDef, GetMoveArgType(move)) || PartnerMoveIsSameAsAttacker(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove) || GetActiveGimmick(battlerDef) == GIMMICK_TERA)
             ADJUST_SCORE(-10);
         break;
-    case EFFECT_HEAL_PULSE: // and floral healing
-        if (!IsTargetingPartner(battlerAtk, battlerDef)) // Don't heal enemies
-        {
-            ADJUST_SCORE(-10);
-            break;
-        }
-        [[fallthrough]];
     case EFFECT_HIT_ENEMY_HEAL_ALLY:    // pollen puff
         if (IsTargetingPartner(battlerAtk, battlerDef))
         {
@@ -5089,6 +5094,10 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
                 ADJUST_SCORE(DECENT_EFFECT);
         }
         break;
+    case EFFECT_HEAL_PULSE:
+        if (moveTarget != TARGET_USER_OR_ALLY || IsTargetingPartner(battlerAtk, battlerDef))
+            break;
+        [[fallthrough]];
     case EFFECT_RESTORE_HP:
     case EFFECT_ROOST:
     case EFFECT_MORNING_SUN:

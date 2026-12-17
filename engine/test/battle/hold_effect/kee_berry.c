@@ -97,21 +97,19 @@ DOUBLE_BATTLE_TEST("Kee Berry doesn't trigger if partner was hit")
     }
 }
 
-SINGLE_BATTLE_TEST("Kee Berry doesn't trigger if the move was boosted by Sheer Force")
+SINGLE_BATTLE_TEST("Kee Berry triggers on a matching hit boosted by Sheer Force")
 {
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_KEE_BERRY); }
         OPPONENT(SPECIES_NIDOKING) { Ability(ABILITY_SHEER_FORCE); }
     } WHEN {
-        TURN { MOVE(opponent, MOVE_EMBER); }
+        TURN { MOVE(opponent, MOVE_FIRE_PUNCH); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_EMBER, opponent);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FIRE_PUNCH, opponent);
         HP_BAR(player);
-        NONE_OF {
-            ITEM_POPUP(player, ITEM_KEE_BERRY);
-            ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-        }
+        ITEM_POPUP(player, ITEM_KEE_BERRY);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
     } THEN {
-        EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE);
+        EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 1);
     }
 }

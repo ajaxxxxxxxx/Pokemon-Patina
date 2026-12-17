@@ -1451,9 +1451,8 @@ static bool32 CanBattlerConsiderSwitch(enum BattlerId battler)
     if (HasAnyBattleFlags(BATTLE_TYPE_ARENA))
         return FALSE;
 
-    // Match the engine's Ghost escape and generation-specific Shadow Tag rules,
-    // but use the AI's own ability knowledge and grounding evaluation.
-    if (!(GetConfig(B_GHOSTS_ESCAPE) >= GEN_6 && IS_BATTLER_OF_TYPE(battler, TYPE_GHOST)))
+    // Use the same escape exemptions as the AI's trapping evaluation.
+    if (!AI_CanBattlerEscape(battler))
     {
         enum BattlerId opposingBattler = GetOppositeBattler(battler);
 
