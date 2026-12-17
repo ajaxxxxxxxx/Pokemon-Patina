@@ -5360,10 +5360,14 @@ bool32 ShouldUseZMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
     if (IsViableZMove(battlerAtk, chosenMove))
     {
         if (!IsDoubleBattle() && (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_ENIGMA)
-         && gBattleMons[battlerAtk].species == SPECIES_SMEARGLE)
+         && gBattleMons[battlerAtk].species == SPECIES_SMEARGLE
+         && !gBattleMons[battlerAtk].volatiles.transformed)
         {
+            // The setup requirement expires once ordinary Transform has succeeded.
             return chosenMove == MOVE_TRANSFORM
-                && !gBattleMons[battlerAtk].volatiles.transformed
+                && !gBattleMons[battlerDef].volatiles.transformed
+                && !gBattleMons[battlerDef].volatiles.substitute
+                && !IsSemiInvulnerable(battlerDef, CHECK_ALL)
                 && GetBattlerPartyState(battlerAtk)->setEntryHazard
                 && !IsBattlerAtMaxHp(battlerAtk)
                 && AI_CopyScore(battlerAtk, battlerDef, PARTY_SLOT_NONE) >= 0;

@@ -2540,15 +2540,11 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
           || gBattleMons[battlerDef].volatiles.transformed
           || gBattleMons[battlerDef].volatiles.substitute) //Leave out Illusion b/c AI is supposed to be fooled
             ADJUST_SCORE(-10);
-        else if (!IsDoubleBattle() && !aiData->aiPredictionInProgress)
+        else
         {
             s32 value = AI_CopyScore(battlerAtk, battlerDef, PARTY_SLOT_NONE);
-            if (value >= 0 && gBattleMons[battlerAtk].species == SPECIES_SMEARGLE)
-            {
-                struct PartyState *state = GetBattlerPartyState(battlerAtk);
-                value += state->fieldActions >= 2 ? 4 : state->fieldActions;
-            }
-            ADJUST_SCORE(value);
+            if (value != 0)
+                ADJUST_SCORE(value);
         }
         break;
     case EFFECT_SPITE:

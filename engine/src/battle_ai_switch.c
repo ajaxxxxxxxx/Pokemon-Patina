@@ -1545,19 +1545,29 @@ void GetShouldSwitchMoveData(struct SwitchAiContext *switchContext)
     }
 }
 
+// Forecast state is shared, but permission to use it belongs to this trainer.
+// A missed prediction roll must leave normal move scores and switches intact.
+static bool32 AI_HasCopyPrediction(enum BattlerId user, enum BattlerId foe)
+{
+    return !IsDoubleBattle() && !gAiLogicData->aiPredictionInProgress
+        && (gAiThinkingStruct->aiFlags[user] & AI_FLAG_PREDICT_MOVE)
+        && gAiLogicData->predictingMove
+        && IsMoveValid(GetPredictedMove(user, foe, gAiLogicData))
+        && !IsBattlerPredictedToSwitch(foe);
+}
+
 // A party slot models Imposter. PARTY_SLOT_NONE models using Transform in place.
 // Use the AI's predicted move only. The previous attack is not a prediction.
 s32 AI_CopyScore(enum BattlerId user, enum BattlerId foe, enum PartySlot slot)
 {
+    if (!AI_HasCopyPrediction(user, foe))
+        return 0;
     bool32 switching = slot != PARTY_SLOT_NONE;
     enum Move move = GetPredictedMove(user, foe, gAiLogicData);
     s32 gains = 0, losses = 0;
     if (gBattleMons[foe].volatiles.transformed || gBattleMons[foe].volatiles.substitute
      || IsSemiInvulnerable(foe, CHECK_ALL))
         return -10;
-    if (IsBattlerPredictedToSwitch(foe))
-        return 0;
-
     for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
     {
         s32 delta = (s32)gBattleMons[foe].statStages[stat] - DEFAULT_STAT_STAGE;
@@ -1570,7 +1580,12 @@ s32 AI_CopyScore(enum BattlerId user, enum BattlerId foe, enum PartySlot slot)
         return -8;
 
     s32 score = gains >= 2 ? 3 : 0;
-    if (!IsMoveValid(move) || IsBattleMoveStatus(move))
+    if (!switching && gBattleMons[user].species == SPECIES_SMEARGLE)
+    {
+        struct PartyState *state = GetBattlerPartyState(user);
+        score += state->fieldActions >= 2 ? 4 : state->fieldActions;
+    }
+    if (IsBattleMoveStatus(move))
         return score;
 
     // Simulate separate attacker and defender slots. HP and item stay with the copier.
@@ -1632,7 +1647,7 @@ s32 AI_CopyScore(enum BattlerId user, enum BattlerId foe, enum PartySlot slot)
 
 void AI_PrepareImposterScores(enum BattlerId battler)
 {
-    if (IsDoubleBattle())
+    if (!AI_HasCopyPrediction(battler, GetOppositeBattler(battler)))
         return;
     struct Pokemon *party = GetBattlerParty(battler);
     s32 count = GetAILastPartyIndex(battler);
@@ -1645,17 +1660,17 @@ void AI_PrepareImposterScores(enum BattlerId battler)
     }
 }
 
-// Reserve Illusion for a predicted quiet turn. Free replacements bypass this check.
+// Only veto Illusion on a predicted attack. Unknown turns use the ordinary switch AI.
 bool32 AI_AvoidVoluntarySwitch(enum BattlerId battler, enum PartySlot slot)
 {
-    if (IsDoubleBattle() || gAiLogicData->aiPredictionInProgress || slot >= PARTY_SIZE)
-        return FALSE;
     enum BattlerId foe = GetOppositeBattler(battler);
+    if (slot >= PARTY_SIZE || !AI_HasCopyPrediction(battler, foe))
+        return FALSE;
     enum Ability ability = GetPartyMonAbilityForSwitchCalc(battler, slot, &GetBattlerParty(battler)[slot]);
     if (ability == ABILITY_ILLUSION)
     {
         enum Move move = GetPredictedMove(battler, foe, gAiLogicData);
-        return !IsBattlerPredictedToSwitch(foe) && (!IsMoveValid(move) || !IsBattleMoveStatus(move));
+        return !IsBattleMoveStatus(move);
     }
     if (ability == ABILITY_IMPOSTER)
         return gAiLogicData->imposterScore[slot] < 0;
@@ -1664,9 +1679,8 @@ bool32 AI_AvoidVoluntarySwitch(enum BattlerId battler, enum PartySlot slot)
 
 static bool32 TryImposterSwitch(struct SwitchAiContext *ctx)
 {
-    if (IsDoubleBattle() || gAiLogicData->aiPredictionInProgress
-     || !(gAiThinkingStruct->aiFlags[ctx->battler] & AI_FLAG_SMART_SWITCHING)
-     || !gAiLogicData->predictingMove || IsBattlerPredictedToSwitch(ctx->opposingBattler))
+    if (!(gAiThinkingStruct->aiFlags[ctx->battler] & AI_FLAG_SMART_SWITCHING)
+     || !AI_HasCopyPrediction(ctx->battler, ctx->opposingBattler))
         return FALSE;
 
     for (enum PartySlot slot = PARTY_SLOT_0; slot < ctx->lastId; slot++)
