@@ -1175,7 +1175,7 @@ void ItemUseInBattle_PartyMenuChooseMove(u8 taskId)
     ItemUseInBattle_ShowPartyMenu(taskId);
 }
 
-static bool32 IteamHealsMonVolatile(enum BattlerId battler, enum Item itemId)
+static bool32 ItemHealsMonVolatile(enum BattlerId battler, enum Item itemId)
 {
     const u8 *effect = GetItemEffect(itemId);
     if (effect[3] == ITEM3_STATUS_ALL)
@@ -1188,23 +1188,22 @@ static bool32 IteamHealsMonVolatile(enum BattlerId battler, enum Item itemId)
     return FALSE;
 }
 
-static bool32 SelectedMonHasVolatile(enum Item itemId)
+static bool32 SelectedMonHasVolatile(enum Item itemId, u32 slotId)
 {
-    if (gPartyMenu.slotId == 0)
-        return IteamHealsMonVolatile(0, itemId);
-    else if (HasAnyBattleFlags(BATTLE_TYPE_DOUBLE | BATTLE_TYPE_MULTI) && gPartyMenu.slotId == 1)
-        return IteamHealsMonVolatile(2, itemId);
+    if (slotId == 0)
+        return ItemHealsMonVolatile(0, itemId);
+    else if (HasAnyBattleFlags(BATTLE_TYPE_DOUBLE | BATTLE_TYPE_MULTI) && slotId == 1)
+        return ItemHealsMonVolatile(2, itemId);
     return FALSE;
 }
 
-// Returns whether an item can be used in battle and sets the fail text.
-bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
+// Returns whether an item can be selected in battle and sets the fail text.
+bool32 CannotSelectItemsInBattle(enum Item itemId, struct Pokemon *mon)
 {
     enum EffectItem battleUsage = GetItemBattleUsage(itemId);
     bool8 cannotUse = FALSE;
     const u8* failStr = NULL;
-    u32 i, battlerTarget;
-    u16 hp = GetMonData(mon, MON_DATA_HP);
+    u32 battlerTarget;
 
     if (gPartyMenu.slotId == 0)
         battlerTarget = B_POSITION_PLAYER_LEFT;
@@ -1220,25 +1219,8 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
             return TRUE;
     }
 
-    // battleUsage checks
     switch (battleUsage)
     {
-    case EFFECT_ITEM_INCREASE_STAT:
-        if (hp == 0 || gPartyMenu.slotId > 1)
-            cannotUse = TRUE;
-        else if (CompareStat(battlerTarget, GetItemEffect(itemId)[1], MAX_STAT_STAGE, CMP_EQUAL, GetBattlerAbility(battlerTarget)))
-            cannotUse = TRUE;
-        break;
-    case EFFECT_ITEM_SET_FOCUS_ENERGY:
-        if (hp == 0 ||gPartyMenu.slotId > 1)
-            cannotUse = TRUE;
-        else if (gBattleMons[battlerTarget].volatiles.criticalHitBoost)
-            cannotUse = TRUE;
-        break;
-    case EFFECT_ITEM_SET_MIST:
-        if (gSideStatuses[GetBattlerSide(gBattlerInMenuId)] & SIDE_STATUS_MIST)
-            cannotUse = TRUE;
-        break;
     case EFFECT_ITEM_ESCAPE:
         if (IsTrainerBattle())
             cannotUse = TRUE;
@@ -1264,18 +1246,69 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
             break;
         }
         break;
+    default:
+        break;
+    }
+
+    if (failStr != NULL)
+        StringExpandPlaceholders(gStringVar4, failStr);
+    else
+        StringExpandPlaceholders(gStringVar4, gText_WontHaveEffect);
+
+    if (!cannotUse && mon != NULL && GetConfig(B_SELECT_NO_EFFECT_ITEMS) < GEN_5)
+        cannotUse = CannotUseItemsInBattle(itemId, mon, gPartyMenu.slotId);
+
+    return cannotUse;
+}
+
+// Returns whether an item can be used in battle and sets the fail text.
+bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon, u32 slotId)
+{
+    u16 battleUsage = GetItemBattleUsage(itemId);
+    bool8 cannotUse = FALSE;
+    const u8* failStr = NULL;
+    u32 i, battlerTarget;
+    u16 hp = GetMonData(mon, MON_DATA_HP);
+
+    if (slotId == 0)
+        battlerTarget = B_POSITION_PLAYER_LEFT;
+    else if (slotId == 1)
+        battlerTarget = B_POSITION_PLAYER_RIGHT;
+    else
+        battlerTarget = MAX_POSITION_COUNT;
+
+    // battleUsage checks
+    switch (battleUsage)
+    {
+    case EFFECT_ITEM_INCREASE_STAT:
+        if (hp == 0 || slotId > 1)
+            cannotUse = TRUE;
+        else if (CompareStat(battlerTarget, GetItemEffect(itemId)[1], MAX_STAT_STAGE, CMP_EQUAL, GetBattlerAbility(battlerTarget)))
+            cannotUse = TRUE;
+        break;
+    case EFFECT_ITEM_SET_FOCUS_ENERGY:
+        if (hp == 0 || slotId > 1)
+            cannotUse = TRUE;
+        else if (gBattleMons[battlerTarget].volatiles.criticalHitBoost)
+            cannotUse = TRUE;
+        break;
+    case EFFECT_ITEM_SET_MIST:
+        if (gSideStatuses[GetBattlerSide(gBattlerInMenuId)] & SIDE_STATUS_MIST)
+            cannotUse = TRUE;
+        break;
     case EFFECT_ITEM_INCREASE_ALL_STATS:
     // Never called
     {
-        if (hp == 0 || gPartyMenu.slotId > 1)
+        if (hp == 0 || slotId > 1)
         {
             cannotUse = TRUE;
             break;
         }
         enum Ability ability = GetBattlerAbility(battlerTarget);
-        for (i = STAT_ATK; i < NUM_STATS; i++)
+        cannotUse = TRUE;
+        for (enum Stat stat = STAT_ATK; stat < NUM_STATS; stat++)
         {
-            if (CompareStat(battlerTarget, i, MAX_STAT_STAGE, CMP_EQUAL, ability))
+            if (!CompareStat(battlerTarget, stat, MAX_STAT_STAGE, CMP_EQUAL, ability))
             {
                 cannotUse = FALSE;
                 break;
@@ -1289,13 +1322,13 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
         break;
     case EFFECT_ITEM_CURE_STATUS:
         if (!((GetMonData(mon, MON_DATA_STATUS) & GetItemStatus1Mask(itemId))
-            || SelectedMonHasVolatile(itemId)))
+            || SelectedMonHasVolatile(itemId, slotId)))
             cannotUse = TRUE;
         break;
     case EFFECT_ITEM_HEAL_AND_CURE_STATUS:
         if ((hp == 0 || hp == GetMonData(mon, MON_DATA_MAX_HP))
             && !((GetMonData(mon, MON_DATA_STATUS) & GetItemStatus1Mask(itemId))
-            || SelectedMonHasVolatile(itemId)))
+            || SelectedMonHasVolatile(itemId, slotId)))
             cannotUse = TRUE;
         break;
     case EFFECT_ITEM_REVIVE:
@@ -1334,7 +1367,7 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
 void ItemUseInBattle_BagMenu(u8 taskId)
 {
     gPartyMenu.slotId = gBattleStruct->itemPartyIndex[gBattlerInMenuId] = gBattlerPartyIndexes[gBattlerInMenuId];
-    if (CannotUseItemsInBattle(gSpecialVar_ItemId, NULL))
+    if (CannotSelectItemsInBattle(gSpecialVar_ItemId, NULL))
     {
         if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
             DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, CloseItemMessage);

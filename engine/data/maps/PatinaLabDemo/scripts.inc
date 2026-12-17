@@ -161,15 +161,15 @@ PatinaDemo2_AcidS3:
 	release
 	end
 PatinaDemo2_AcidD1:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_ACID_D1, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_ACID_D1, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_AcidD2:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_ACID_D2, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_ACID_D2, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_AcidD3:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_ACID_D3, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_ACID_D3, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_AcidSign::
@@ -225,15 +225,15 @@ PatinaDemo2_MagicS3:
 	release
 	end
 PatinaDemo2_MagicD1:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_MAGIC_D1, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_MAGIC_D1, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_MagicD2:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_MAGIC_D2, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_MAGIC_D2, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_MagicD3:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_MAGIC_D3, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_MAGIC_D3, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_MagicSign::
@@ -291,15 +291,15 @@ PatinaDemo2_SoundS3:
 	release
 	end
 PatinaDemo2_SoundD1:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_SOUND_D1, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_SOUND_D1, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_SoundD2:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_SOUND_D2, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_SOUND_D2, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_SoundD3:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_SOUND_D3, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_SOUND_D3, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_SoundSign::
@@ -354,15 +354,15 @@ PatinaDemo2_CrystalS3:
 	release
 	end
 PatinaDemo2_CrystalD1:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_CRYSTAL_D1, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_CRYSTAL_D1, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_CrystalD2:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_CRYSTAL_D2, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_CRYSTAL_D2, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_CrystalD3:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_CRYSTAL_D3, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_CRYSTAL_D3, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_CrystalSign::
@@ -414,15 +414,15 @@ PatinaDemo2_CosmicS3:
 	release
 	end
 PatinaDemo2_CosmicD1:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_COSMIC_D1, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_COSMIC_D1, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_CosmicD2:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_COSMIC_D2, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_COSMIC_D2, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_CosmicD3:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_COSMIC_D3, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_COSMIC_D3, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_CosmicSign::
@@ -475,15 +475,15 @@ PatinaDemo2_RegionalS3:
 	release
 	end
 PatinaDemo2_RegionalD1:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_REGIONAL_D1, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_REGIONAL_D1, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_RegionalD2:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_REGIONAL_D2, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_REGIONAL_D2, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_RegionalD3:
-	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_REGIONAL_D3, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
+	trainerbattle LOCALID_NONE, TRAINER_PATINADEMO2_REGIONAL_D3, PatinaDemo2_Intro, PatinaLabDemo_DemoDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, PatinaLabDemo_NeedTwo, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE
 	release
 	end
 PatinaDemo2_RegionalSign::
