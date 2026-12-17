@@ -1,2 +1,2 @@
 suite=patina
-request=2026-12-17-eject-switch-fixtures
+request=2026-12-17-copy-prediction-84982c7
