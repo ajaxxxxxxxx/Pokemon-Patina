@@ -1878,7 +1878,6 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     case EFFECT_MINIMIZE:
     case EFFECT_DEFENSE_CURL:
     case EFFECT_TIDY_UP:
-    case EFFECT_GEOMANCY:
         if (!AI_CanAnyStatChange(battlerAtk, battlerAtk, move))
             ADJUST_SCORE(-10);
         break;
@@ -4932,6 +4931,9 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     case EFFECT_GROWTH:
     case EFFECT_AUTOTOMIZE:
     case EFFECT_STAT_CHANGE:
+        // Charging setup (Geomancy) follows the existing Power Herb policy.
+        if (IsTwoTurnMove(move) && aiData->holdEffects[battlerAtk] != HOLD_EFFECT_POWER_HERB)
+            break;
         ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
         break;
     case EFFECT_STOCKPILE:
@@ -4981,11 +4983,6 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         break;
     case EFFECT_TOXIC_THREAD:
         IncreasePoisonScore(battlerAtk, battlerDef, move, &score);
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
-        break;
-    case EFFECT_GEOMANCY:
-        if (aiData->holdEffects[battlerAtk] != HOLD_EFFECT_POWER_HERB)
-            break; // Don't incrase stats if no Power Herb
         ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
         break;
     case EFFECT_CURSE:

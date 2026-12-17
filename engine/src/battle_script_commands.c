@@ -5197,11 +5197,11 @@ static void Cmd_setsemiinvulnerablebit(void)
 
     if (IsTwoTurnSemiInvulnerableMove(gCurrentMove))
     {
-        u32 semiInvulnerableEffect = GetTwoTurnMoveSemiInvulnerability(gCurrentMove);
+        enum SemiInvulnerableState state = GetTwoTurnMoveSemiInvulnerability(gCurrentMove);
         if (cmd->clear)
             gBattleMons[gBattlerAttacker].volatiles.semiInvulnerable = STATE_NONE;
         else
-            gBattleMons[gBattlerAttacker].volatiles.semiInvulnerable = semiInvulnerableEffect;
+            gBattleMons[gBattlerAttacker].volatiles.semiInvulnerable = state;
     }
 
     gBattlescriptCurrInstr = cmd->nextInstr;

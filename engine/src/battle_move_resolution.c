@@ -1854,8 +1854,7 @@ static void SetValuesForTwoTurnMoveFire(struct BattleCalcValues *cv)
     gBattleScripting.battler = cv->battlerAtk;
     gBattleMons[cv->battlerAtk].volatiles.multipleTurns = FALSE;
     gBattleMons[cv->battlerAtk].volatiles.chargeTurn = FALSE;
-    if (IsTwoTurnSemiInvulnerableMove(cv->move))
-        gBattleMons[cv->battlerAtk].volatiles.semiInvulnerable = STATE_NONE;
+    gBattleMons[cv->battlerAtk].volatiles.semiInvulnerable = STATE_NONE;
 }
 
 static enum CancelerResult CancelerCharging(struct BattleCalcValues *cv)
@@ -1942,8 +1941,7 @@ static enum CancelerResult CancelerCharging(struct BattleCalcValues *cv)
         gLockedMoves[cv->battlerAtk] = cv->move;
         gBattleMons[cv->battlerAtk].volatiles.chargeTurn = TRUE;
         gBattleStruct->setChargeTurnAdditionalEffects = TRUE;
-        if (IsTwoTurnSemiInvulnerableMove(cv->move))
-            gBattleMons[cv->battlerAtk].volatiles.semiInvulnerable = GetTwoTurnMoveSemiInvulnerability(cv->move);
+        gBattleMons[cv->battlerAtk].volatiles.semiInvulnerable = GetTwoTurnMoveSemiInvulnerability(cv->move);
 
         if (isSkyDrop)
         {

@@ -3,6 +3,9 @@
 
 ASSUMPTIONS
 {
+    ASSUME(IsTwoTurnMove(MOVE_GEOMANCY));
+    ASSUME(!IsTwoTurnSemiInvulnerableMove(MOVE_GEOMANCY));
+    ASSUME(GetMoveEffect(MOVE_GEOMANCY) == EFFECT_STAT_CHANGE);
     ASSUME_STAT_CHANGE(MOVE_GEOMANCY, spAtk: +2, spDef: +2, speed: +2);
 }
 

@@ -490,7 +490,6 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 601-700")
         // tests exist elsewhere
         case EFFECT_STAT_CHANGE:
         case EFFECT_STUFF_CHEEKS:
-        case EFFECT_GEOMANCY:
         case EFFECT_TERRAIN:
 
         // Skipped on purpose.

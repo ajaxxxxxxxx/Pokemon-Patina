@@ -526,7 +526,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Flies up on the first turn,\n"
             "then strikes the next turn."),
-        .effect = EFFECT_SEMI_INVULNERABLE,
+        .effect = EFFECT_TWO_TURNS_ATTACK,
         .power = B_UPDATED_MOVE_DATA >= GEN_4 ? 90 : 70,
         .type = TYPE_FLYING,
         .accuracy = 95,
@@ -2493,7 +2493,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Digs underground the first\n"
             "turn and strikes next turn."),
-        .effect = EFFECT_SEMI_INVULNERABLE,
+        .effect = EFFECT_TWO_TURNS_ATTACK,
     #if B_UPDATED_MOVE_DATA >= GEN_4
         .power = 80,
     #elif B_UPDATED_MOVE_DATA >= GEN_2
@@ -8271,7 +8271,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Dives underwater the first\n"
             "turn and strikes next turn."),
-        .effect = EFFECT_SEMI_INVULNERABLE,
+        .effect = EFFECT_TWO_TURNS_ATTACK,
         .power = B_UPDATED_MOVE_DATA >= GEN_4 ? 80 : 60,
         .type = TYPE_WATER,
         .accuracy = 100,
@@ -9649,7 +9649,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Bounces up, then down the\n"
             "next turn. May paralyze."),
-        .effect = EFFECT_SEMI_INVULNERABLE,
+        .effect = EFFECT_TWO_TURNS_ATTACK,
         .power = 85,
         .type = TYPE_FLYING,
         .accuracy = 85,
@@ -12986,7 +12986,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Vanishes, then strikes next\n"
             "turn. Ignores protection."),
-        .effect = EFFECT_SEMI_INVULNERABLE,
+        .effect = EFFECT_TWO_TURNS_ATTACK,
         .power = 120,
         .type = TYPE_GHOST,
         .accuracy = 100,
@@ -15615,7 +15615,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Vanishes, then strikes next\n"
             "turn. Ignores protection."),
-        .effect = EFFECT_SEMI_INVULNERABLE,
+        .effect = EFFECT_TWO_TURNS_ATTACK,
         .power = 90,
         .type = TYPE_GHOST,
         .accuracy = 100,
@@ -16591,7 +16591,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Raises Sp. Atk, Sp. Def and\n"
             "Speed on the 2nd turn."),
-        .effect = EFFECT_GEOMANCY,
+        .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_FAIRY,
         .accuracy = 0,
