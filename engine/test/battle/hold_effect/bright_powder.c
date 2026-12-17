@@ -94,10 +94,10 @@ SINGLE_BATTLE_TEST("Patina: Burning Brightly retains its accuracy bonus and igno
         cv.move = MOVE_ROCK_SLIDE;
         cv.holdEffects[cv.battlerDef] = HOLD_EFFECT_EVASION_UP;
         struct AccuracyCalc acc = GetTotalAccuracy(&cv, 0);
-        EXPECT_EQ(acc.totalAccuracy, 81);
+        EXPECT_EQ((u32)acc.totalAccuracy, 81);
         cv.abilities[cv.battlerAtk] = ABILITY_BURNING_BRIGHTLY;
         acc = GetTotalAccuracy(&cv, 0);
-        EXPECT_EQ(acc.totalAccuracy, 99);
+        EXPECT_EQ((u32)acc.totalAccuracy, 99);
         EXPECT_EQ(acc.defenderHeldItem, acc.totalAccuracy);
     }
 }

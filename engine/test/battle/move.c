@@ -309,3 +309,15 @@ DOUBLE_BATTLE_TEST("Moves that target the field are not going to fail if one mon
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SURF, playerLeft);
     }
 }
+
+TEST("Patina move accuracy and Rock Slide flinch rate")
+{
+    EXPECT_EQ(GetMoveAccuracy(MOVE_SCREECH), 100);
+    EXPECT_EQ(GetMoveAccuracy(MOVE_METAL_SOUND), 100);
+    EXPECT_EQ(GetMoveAccuracy(MOVE_STEEL_WING), 100);
+    EXPECT_EQ(GetMoveAccuracy(MOVE_FROST_BREATH), 100);
+    EXPECT_EQ(GetMoveAccuracy(MOVE_ROCK_SLIDE), 90);
+    EXPECT_EQ(GetMoveAdditionalEffectCount(MOVE_ROCK_SLIDE), 1);
+    EXPECT_EQ((u32)GetMoveAdditionalEffectById(MOVE_ROCK_SLIDE, 0)->moveEffect, MOVE_EFFECT_FLINCH);
+    EXPECT_EQ((u32)GetMoveAdditionalEffectById(MOVE_ROCK_SLIDE, 0)->chance, 20);
+}
