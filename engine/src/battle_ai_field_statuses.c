@@ -5,6 +5,7 @@
 #include "battle_anim.h"
 #include "battle_ai_field_statuses.h"
 #include "battle_ai_util.h"
+#include "battle_util.h"
 #include "battle_ai_main.h"
 #include "battle_factory.h"
 #include "battle_setup.h"
@@ -589,10 +590,13 @@ static bool32 HasEnchantedTerrainBenefit(enum BattlerId battler)
         if ((GetMoveType(move) == TYPE_MAGIC || IsSpellMove(move))
          && GetMoveAccuracy(move) > 0 && GetMoveAccuracy(move) < 100)
             return TRUE;
+        if (IsSheerForceAffected(move, gAiLogicData->abilities[battler]))
+            continue;
         for (u32 j = 0; j < GetMoveAdditionalEffectCount(move); j++)
         {
             const struct AdditionalEffect *effect = GetMoveAdditionalEffectById(move, j);
-            if (effect->chance > 0 && effect->chance < 100 && effect->moveEffect != MOVE_EFFECT_FLINCH)
+            if (IsSpellAdditionalEffectEligible(battler, move, effect)
+             && effect->chance > 0 && effect->chance < 100 && effect->moveEffect != MOVE_EFFECT_FLINCH)
                 return TRUE;
         }
     }

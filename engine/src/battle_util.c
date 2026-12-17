@@ -6235,18 +6235,6 @@ enum ProtectType GetProtectType(enum ProtectMethod method)
     return FALSE;
 }
 
-enum InverseBattleCheck
-{
-    INVERSE_BATTLE,
-    NOT_INVERSE_BATTLE
-};
-
-enum IronBallCheck
-{
-    CHECK_IRON_BALL,
-    IGNORE_IRON_BALL
-};
-
 static bool32 IsBattlerUngroundedByAbilityItemOrEffect(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect)
 {
     if (gBattleMons[battler].volatiles.telekinesis)
@@ -6260,7 +6248,7 @@ static bool32 IsBattlerUngroundedByAbilityItemOrEffect(enum BattlerId battler, e
     return FALSE;
 }
 
-static bool32 IsBattlerGroundedInverseCheck(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect, enum InverseBattleCheck checkInverse, bool32 isAnticipation)
+static bool32 IsBattlerGroundedInternal(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect, bool32 isAnticipation)
 {
     if (holdEffect == HOLD_EFFECT_IRON_BALL)
         return TRUE;
@@ -6272,14 +6260,13 @@ static bool32 IsBattlerGroundedInverseCheck(enum BattlerId battler, enum Ability
         return TRUE;
     if (IsBattlerUngroundedByAbilityItemOrEffect(battler, ability, holdEffect))
         return FALSE;
-    if (IS_BATTLER_OF_TYPE(battler, TYPE_FLYING) && (checkInverse != INVERSE_BATTLE || !FlagGet(B_FLAG_INVERSE_BATTLE)))
+    if (IS_BATTLER_OF_TYPE(battler, TYPE_FLYING))
         return FALSE;
     return TRUE;
 }
-
 bool32 IsBattlerGrounded(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect)
 {
-    return IsBattlerGroundedInverseCheck(battler, ability, holdEffect, NOT_INVERSE_BATTLE, FALSE);
+    return IsBattlerGroundedInternal(battler, ability, holdEffect, FALSE);
 }
 
 u32 GetMoveSlot(enum Move *moves, enum Move move)
@@ -6637,19 +6624,25 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
         basePower += (CountBattlerStatIncreases(battlerAtk, TRUE) * 20);
         break;
     case EFFECT_ELECTRO_BALL:
-        speed = GetBattlerTotalSpeedStat(battlerAtk, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk]) / GetBattlerTotalSpeedStat(battlerDef, ctx->abilities[battlerDef], ctx->holdEffects[battlerDef]);
-        if (speed >= ARRAY_COUNT(sSpeedDiffPowerTable))
-            speed = ARRAY_COUNT(sSpeedDiffPowerTable) - 1;
-        basePower = sSpeedDiffPowerTable[speed];
-        break;
+        {
+            u32 targetSpeed = GetBattlerTotalSpeedStat(battlerDef, ctx->abilities[battlerDef], ctx->holdEffects[battlerDef]);
+
+            basePower = 40;
+            if (targetSpeed != 0)
+            {
+                speed = GetBattlerTotalSpeedStat(battlerAtk, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk]) / targetSpeed;
+                if (speed >= ARRAY_COUNT(sSpeedDiffPowerTable))
+                    speed = ARRAY_COUNT(sSpeedDiffPowerTable) - 1;
+                basePower = sSpeedDiffPowerTable[speed];
+            }
+            break;
+        }
     case EFFECT_GYRO_BALL:
         {
             u32 attackerSpeed = GetBattlerTotalSpeedStat(battlerAtk, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk]);
-            if (attackerSpeed == 0)
-            {
-                basePower = 1;
-            }
-            else
+
+            basePower = 1;
+            if (attackerSpeed != 0)
             {
                 basePower = ((25 * GetBattlerTotalSpeedStat(battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef])) / attackerSpeed) + 1;
                 if (basePower > 150)
@@ -8555,19 +8548,44 @@ static inline void MulByTypeEffectiveness(struct DamageContext *ctx, uq4_12_t *m
     }
 
     if (ctx->moveType == TYPE_PSYCHIC && defType == TYPE_DARK && gBattleMons[ctx->battlerDef].volatiles.miracleEye && mod == UQ_4_12(0.0))
+    {
         mod = UQ_4_12(1.0);
+    }
+
     if (GetMoveEffect(ctx->move) == EFFECT_SUPER_EFFECTIVE_ON_ARG && defType == GetMoveArgType(ctx->move) && !ctx->isAnticipation)
+    {
         mod = UQ_4_12(2.0);
-    if (ctx->moveType == TYPE_GROUND && defType == TYPE_FLYING && IsBattlerGrounded(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef]) && mod == UQ_4_12(0.0))
-        mod = UQ_4_12(1.0);
+    }
+
+    if (ctx->moveType == TYPE_GROUND)
+    {
+        bool32 overridesFlyingImmunity = defType == TYPE_FLYING
+                            && IsBattlerGroundedInternal(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef], ctx->isAnticipation)
+                            && mod == UQ_4_12(0.0);
+
+        // Iron Ball ignores type modifiers for flying-type mons if it is the only source of grounding
+        bool32 isIronBall = GetConfig(B_IRON_BALL) >= GEN_5
+                         && ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_IRON_BALL
+                         && IS_BATTLER_OF_TYPE(ctx->battlerDef, TYPE_FLYING)
+                         && !IsBattlerGrounded(ctx->battlerDef, ctx->abilities[ctx->battlerDef], HOLD_EFFECT_NONE); // Ignore Iron Ball for this check.
+        if (overridesFlyingImmunity || isIronBall)
+        {
+            mod = UQ_4_12(1.0);
+        }
+    }
+
     if (ctx->moveType == TYPE_STELLAR && GetActiveGimmick(ctx->battlerDef) == GIMMICK_TERA)
+    {
         mod = UQ_4_12(2.0);
+    }
 
     // B_WEATHER_STRONG_WINDS weakens Super Effective moves against Flying-type Pokémon
-    if (ctx->weather & B_WEATHER_STRONG_WINDS && !ctx->isAnticipation)
+    if (ctx->weather & B_WEATHER_STRONG_WINDS
+     && defType == TYPE_FLYING
+     && !ctx->isAnticipation
+     && mod >= UQ_4_12(2.0))
     {
-        if (defType == TYPE_FLYING && mod >= UQ_4_12(2.0))
-            mod = UQ_4_12(1.0);
+        mod = UQ_4_12(1.0);
     }
 
     *modifier = uq4_12_multiply(*modifier, mod);
@@ -8651,9 +8669,9 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct DamageCont
             modifier = UQ_4_12(0.0);
     }
     else if (ctx->moveType == TYPE_GROUND
-        && !IsBattlerGroundedInverseCheck(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef], INVERSE_BATTLE, ctx->isAnticipation)
-        && !(MoveIgnoresTypeIfFlyingAndUngrounded(ctx->move))
-        && !(ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_RING_TARGET && IS_BATTLER_OF_TYPE(ctx->battlerDef, TYPE_FLYING) && !IsBattlerUngroundedByAbilityItemOrEffect(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef])))
+          && !(MoveIgnoresTypeIfFlyingAndUngrounded(ctx->move))
+          && !IsBattlerGroundedInternal(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef], ctx->isAnticipation)
+          && IsBattlerUngroundedByAbilityItemOrEffect(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef]))
     {
         modifier = UQ_4_12(0.0);
         if (ctx->updateFlags && (ctx->abilities[ctx->battlerDef] == ABILITY_LEVITATE || ctx->abilities[ctx->battlerDef] == ABILITY_EELEVATE))
@@ -8681,19 +8699,8 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct DamageCont
         modifier = UQ_4_12(1.0);
     }
 
-    // Iron Ball ignores type modifiers for flying-type mons if it is the only source of grounding
-    if (GetConfig(B_IRON_BALL) >= GEN_5
-        && ctx->moveType == TYPE_GROUND
-        && ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_IRON_BALL
-        && IS_BATTLER_OF_TYPE(ctx->battlerDef, TYPE_FLYING)
-        && !IsBattlerGrounded(ctx->battlerDef, ctx->abilities[ctx->battlerDef], HOLD_EFFECT_NONE) // We want to ignore Iron Ball so skip item check
-        && !FlagGet(B_FLAG_INVERSE_BATTLE))
-    {
-        modifier = UQ_4_12(1.0);
-    }
-
     if (((ctx->abilities[ctx->battlerDef] == ABILITY_WONDER_GUARD && modifier <= UQ_4_12(1.0) && !isPresentHealing)
-        || (ctx->abilities[ctx->battlerDef] == ABILITY_TELEPATHY && ctx->battlerDef == GetPartnerBattler(ctx->battlerAtk)))
+     || (ctx->abilities[ctx->battlerDef] == ABILITY_TELEPATHY && ctx->battlerDef == GetPartnerBattler(ctx->battlerAtk)))
         && GetMovePower(ctx->move) != 0)
     {
         modifier = UQ_4_12(0.0);
@@ -8838,7 +8845,7 @@ uq4_12_t GetOverworldTypeEffectiveness(struct Pokemon *mon, enum Type moveType)
 
 uq4_12_t GetTypeModifier(enum Type atkType, enum Type defType)
 {
-    if (B_FLAG_INVERSE_BATTLE != 0 && FlagGet(B_FLAG_INVERSE_BATTLE))
+    if (FlagGet(B_FLAG_INVERSE_BATTLE))
         return GetInverseTypeMultiplier(gTypeEffectivenessTable[atkType][defType]);
     return gTypeEffectivenessTable[atkType][defType];
 }
@@ -10247,6 +10254,43 @@ void GetBattlerTypes(enum BattlerId battler, bool32 ignoreTera, enum Type types[
         else if (types[1] == TYPE_FLYING)
             types[1] = TYPE_MYSTERY;
     }
+}
+
+// Pure type projection shared by move resolution and AI coverage evaluation.
+bool32 GetMoveTypeOverwriteResult(enum BattlerId battlerAtk, enum Move move, enum Type typeToSet, const enum Type types[3], enum Type replacement[3])
+{
+    for (u32 i = 0; i < 3; i++)
+        replacement[i] = types[i];
+
+    switch (move)
+    {
+    case MOVE_HARMONIZE:
+        replacement[0] = TYPE_SOUND;
+        if (types[1] == types[0])
+            replacement[1] = TYPE_SOUND;
+        break;
+    case MOVE_DEHARMONIZE:
+    case MOVE_NEUTRALIZE:
+        for (u32 i = 0; i < 3; i++)
+            if ((move == MOVE_DEHARMONIZE && types[i] == TYPE_SOUND)
+             || (move == MOVE_NEUTRALIZE && (types[i] == TYPE_ACID || types[i] == TYPE_POISON)))
+                replacement[i] = TYPE_NORMAL;
+        break;
+    default:
+        if (move == MOVE_MAGIC_POWDER && IS_BATTLER_OF_TYPE(battlerAtk, TYPE_MAGIC))
+            typeToSet = TYPE_MAGIC;
+        replacement[0] = replacement[1] = typeToSet;
+        replacement[2] = TYPE_MYSTERY;
+        // Ordinary overwrites fail if the two main types already match.
+        return types[0] != typeToSet || types[1] != typeToSet;
+    }
+    return replacement[0] != types[0] || replacement[1] != types[1] || replacement[2] != types[2];
+}
+
+bool32 MoveBreaksScreensAfterHit(enum BattlerId battlerAtk, enum Move move)
+{
+    return move == MOVE_STRIP_COATING
+        || (move == MOVE_MYSTICAL_FIRE && IS_BATTLER_OF_TYPE(battlerAtk, TYPE_MAGIC) && IsSpellMove(move));
 }
 
 void RemoveBattlerType(enum BattlerId battler, enum Type type)

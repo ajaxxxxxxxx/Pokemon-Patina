@@ -190,6 +190,7 @@ static const u8 sText_TerrainReturnedToNormal[] = _("The terrain returned to nor
 
 const u8 *const gBattleStringsTable[STRINGID_COUNT] =
 {
+    [STRINGID_NONE] = COMPOUND_STRING(""),
     [STRINGID_CORRODED_ITEM_CURED] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its corrosion!"),
     [STRINGID_CORRODED_PARTY_CURED] = COMPOUND_STRING("{B_BUFF1}'s corrosion was cured!"),
     [STRINGID_CORRODED_CURED] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s corrosion was cured!"),

@@ -21,10 +21,8 @@ struct __attribute__((packed, aligned(2))) BattleMoveEffect
     u16 battleTvScore:3;
     enum FactoryStyle battleFactoryStyle:4;
     u16 encourageEncore:1;
-    u16 twoTurnEffect:1;
-    u16 semiInvulnerableEffect:1;
     u16 usesProtectCounter:1;
-    u16 padding:5;
+    u16 padding:7;
 };
 
 #define EFFECTS_ARR(...) (const struct AdditionalEffect[]) {__VA_ARGS__}
@@ -641,7 +639,10 @@ static inline u32 GetMoveTwoTurnAttackStringId(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(IsTwoTurnMove(moveId), "not a two-turn move: %S", gMovesInfo[moveId].name);
-    return gMovesInfo[moveId].argument.twoTurnAttack.stringId;
+    enum StringID stringId = gMovesInfo[moveId].argument.twoTurnAttack.stringId;
+    if (stringId == STRINGID_NONE)
+        stringId = STRINGID_PKMNWHIPPEDWHIRLWIND;
+    return stringId;
 }
 
 static inline u32 GetTwoTurnMoveSemiInvulnerability(enum Move moveId)

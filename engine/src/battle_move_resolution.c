@@ -524,7 +524,7 @@ static enum CancelerResult CancelerChoiceLock(struct BattleCalcValues *cv)
     enum HoldEffect holdEffect = GetBattlerHoldEffect(cv->battlerAtk);
 
     if (gChosenMove != MOVE_STRUGGLE
-     && (*choicedMoveAtk == MOVE_NONE || *choicedMoveAtk == MOVE_UNAVAILABLE)
+     && !IsMoveValid(*choicedMoveAtk)
      && (IsHoldEffectChoice(holdEffect) || cv->abilities[cv->battlerAtk] == ABILITY_GORILLA_TACTICS))
         *choicedMoveAtk = gChosenMove;
 
@@ -1854,8 +1854,7 @@ static void SetValuesForTwoTurnMoveFire(struct BattleCalcValues *cv)
     gBattleScripting.battler = cv->battlerAtk;
     gBattleMons[cv->battlerAtk].volatiles.multipleTurns = FALSE;
     gBattleMons[cv->battlerAtk].volatiles.chargeTurn = FALSE;
-    if (IsTwoTurnSemiInvulnerableMove(cv->move))
-        gBattleMons[cv->battlerAtk].volatiles.semiInvulnerable = STATE_NONE;
+    gBattleMons[cv->battlerAtk].volatiles.semiInvulnerable = STATE_NONE;
 }
 
 static enum CancelerResult CancelerCharging(struct BattleCalcValues *cv)
@@ -1942,8 +1941,7 @@ static enum CancelerResult CancelerCharging(struct BattleCalcValues *cv)
         gLockedMoves[cv->battlerAtk] = cv->move;
         gBattleMons[cv->battlerAtk].volatiles.chargeTurn = TRUE;
         gBattleStruct->setChargeTurnAdditionalEffects = TRUE;
-        if (IsTwoTurnSemiInvulnerableMove(cv->move))
-            gBattleMons[cv->battlerAtk].volatiles.semiInvulnerable = GetTwoTurnMoveSemiInvulnerability(cv->move);
+        gBattleMons[cv->battlerAtk].volatiles.semiInvulnerable = GetTwoTurnMoveSemiInvulnerability(cv->move);
 
         if (isSkyDrop)
         {
@@ -2531,7 +2529,7 @@ static enum CancelerResult CancelerSubstitute(struct BattleCalcValues *cv)
 
     for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
     {
-        if (ShouldSkipFailureCheckOnBattler(cv->battlerDef))
+        if (ShouldSkipFailureCheckOnBattler(battler))
             continue;
 
         if (IsSubstituteProtected(cv->battlerAtk, battler, cv->abilities[cv->battlerAtk], cv->move))
@@ -3418,8 +3416,8 @@ static enum MoveEndResult MoveEndSetValues(struct BattleCalcValues *cv)
 
         if (damage > INT32_MAX - gBattleStruct->accumulatedDamage)
             gBattleStruct->accumulatedDamage = INT32_MAX;
-
-        gBattleStruct->accumulatedDamage += damage;
+        else
+            gBattleStruct->accumulatedDamage += damage;
     }
 
     gBattleStruct->eventState.moveEndBattler = 0;
@@ -4097,10 +4095,7 @@ static bool32 IsDamageMoveSelfStatChange(bool32 isSelf, enum MoveEffect moveEffe
 // Resolve the Magic-user spell after damage, not in the pre-attack Brick Break path.
 static bool32 TryMagicMysticalFireScreens(struct BattleCalcValues *cv, enum BattlerId effectBattler)
 {
-    if ((cv->move != MOVE_STRIP_COATING
-      && (cv->move != MOVE_MYSTICAL_FIRE
-       || !IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC)
-       || !IsSpellMove(cv->move)))
+    if (!MoveBreaksScreensAfterHit(cv->battlerAtk, cv->move)
      || !ShouldApplyAfterHitEffects(cv->battlerAtk, effectBattler)
      || !IsBattlerTurnDamaged(effectBattler, INCLUDING_SUBSTITUTES))
         return FALSE;
@@ -4443,7 +4438,7 @@ static enum MoveEndResult MoveEndDamagedEffectsBlock(struct BattleCalcValues *cv
                 break;
             case DAMAGED_EFFECTS_BLOCK_BEAK_BLAST:
                 if (IsBattlerUsingBeakBlast(battlerDef)
-                 && IsMoveMakingContact(cv->battlerAtk, battlerDef, cv->abilities[cv->battlerAtk], cv->holdEffects[cv->battlerAtk], cv->move)
+                 && !CanBattlerAvoidContactEffects(cv->battlerAtk, battlerDef, cv->abilities[cv->battlerAtk], cv->holdEffects[cv->battlerAtk], cv->move)
                  && CanBeBurned(cv->battlerAtk, cv->battlerAtk, cv->abilities[cv->battlerAtk]))
                 {
                     gBattleMons[cv->battlerAtk].status1 = STATUS1_BURN;
@@ -4691,7 +4686,11 @@ static enum MoveEndResult MoveEndUpdateLastMoves(struct BattleCalcValues *cv)
         {
             if (!gSpecialStatuses[cv->battlerAtk].dancerUsedMove)
             {
-                gLastMoves[cv->battlerAtk] = gChosenMove;
+                enum Move chosenMoveByPosition = GetBattlerChosenMove(cv->battlerAtk);
+                if (MoveHasAdditionalEffectSelf(chosenMoveByPosition, MOVE_EFFECT_SNATCH))
+                    gLastMoves[cv->battlerAtk] = chosenMoveByPosition;
+                else
+                    gLastMoves[cv->battlerAtk] = gChosenMove;
                 gLastResultingMoves[cv->battlerAtk] = cv->move;
                 if (IsSoundMove(cv->move))
                     gBattleMons[cv->battlerAtk].volatiles.usedSoundThisTurn = TRUE;
@@ -4708,7 +4707,7 @@ static enum MoveEndResult MoveEndUpdateLastMoves(struct BattleCalcValues *cv)
         {
             if (!gBattleStruct->unableToUseMove
              && !IsBattlerUnaffectedByMove(battlerDef)
-             && gChosenMove != MOVE_UNAVAILABLE
+             && IsMoveValid(gChosenMove)
              && !gSpecialStatuses[cv->battlerAtk].dancerUsedMove)
             {
                 gLastUsedMove = cv->move;
@@ -5081,7 +5080,10 @@ static enum MoveEndResult MoveEndFirstMoveBlock(struct BattleCalcValues *cv)
             }
             else
             {
-                SetPassiveDamageAmount(cv->battlerAtk, gBattleStruct->accumulatedDamage * max(1, GetMoveRecoil(cv->move)) / 100);
+                // Split before multiplying so even saturated accumulated damage cannot overflow.
+                u32 percent = max(1, GetMoveRecoil(cv->move));
+                u32 damage = gBattleStruct->accumulatedDamage;
+                SetPassiveDamageAmount(cv->battlerAtk, damage / 100 * percent + damage % 100 * percent / 100);
             }
             TryUpdateEvolutionTracker(IF_RECOIL_DAMAGE_GE, gBattleStruct->passiveHpUpdate[cv->battlerAtk], MOVE_NONE);
             BattleScriptCall(BattleScript_MoveEffectRecoil);
@@ -6511,7 +6513,7 @@ static enum MoveResult StatChangeBeforeChange(struct BattleCalcValues *cv)
             gBattlescriptCurrInstr = BattleScript_ButItFailed;
             return MOVE_RESULT_FAILURE;
         }
-        if (WillAnyStatChange() || gBattleMons[cv->battlerAtk].status1 != 0)
+        if (gBattleMons[cv->battlerAtk].status1 != 0)
         {
             u32 status = gBattleMons[cv->battlerAtk].status1;
             if (status & STATUS1_SLEEP)
@@ -6535,10 +6537,15 @@ static enum MoveResult StatChangeBeforeChange(struct BattleCalcValues *cv)
             if (cv->move == MOVE_FOCUSING_LENS)
                 gBattleStruct->moveResultFlags[cv->battlerAtk] = MOVE_RESULT_ATTEMPT_STAT_CHANGE;
             gBattleScripting.battler = cv->battlerAtk;
-            gBattleMons[gBattlerAttacker].status1 = 0;
+            gBattleMons[cv->battlerAtk].status1 = 0;
             BtlController_EmitSetMonData(cv->battlerAtk, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0, sizeof(gBattleMons[cv->battlerAtk].status1), &gBattleMons[cv->battlerAtk].status1);
             MarkBattlerForControllerExec(cv->battlerAtk);
             BattleScriptCall(BattleScript_TakeHeart);
+            return MOVE_RESULT_RUN_SCRIPT_INCREMENT;
+        }
+        else if (WillAnyStatChange())
+        {
+            BattleScriptCall(BattleScript_PlayMoveAnim);
             return MOVE_RESULT_RUN_SCRIPT_INCREMENT;
         }
         break;
@@ -6856,7 +6863,7 @@ static enum Move GetMirrorMoveMove(void)
     }
 
     move = gBattleStruct->lastTakenMove[gBattlerAttacker];
-    if ((move == MOVE_NONE || move == MOVE_UNAVAILABLE) && validMovesCount != 0)
+    if (!IsMoveValid(move) && validMovesCount != 0)
         move = validMoves[Random() % validMovesCount];
 
     // The submove canceler handles Z conversion after recording the base move.

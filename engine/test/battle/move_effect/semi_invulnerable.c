@@ -3,17 +3,17 @@
 
 ASSUMPTIONS
 {
-    ASSUME(GetMoveEffect(MOVE_FLY) == EFFECT_SEMI_INVULNERABLE);
+    ASSUME(IsTwoTurnSemiInvulnerableMove(MOVE_FLY));
     ASSUME(GetTwoTurnMoveSemiInvulnerability(MOVE_FLY) == STATE_ON_AIR);
-    ASSUME(GetMoveEffect(MOVE_DIG) == EFFECT_SEMI_INVULNERABLE);
+    ASSUME(IsTwoTurnSemiInvulnerableMove(MOVE_DIG));
     ASSUME(GetTwoTurnMoveSemiInvulnerability(MOVE_DIG) == STATE_UNDERGROUND);
-    ASSUME(GetMoveEffect(MOVE_BOUNCE) == EFFECT_SEMI_INVULNERABLE);
+    ASSUME(IsTwoTurnSemiInvulnerableMove(MOVE_BOUNCE));
     ASSUME(GetTwoTurnMoveSemiInvulnerability(MOVE_BOUNCE) == STATE_ON_AIR);
-    ASSUME(GetMoveEffect(MOVE_DIVE) == EFFECT_SEMI_INVULNERABLE);
+    ASSUME(IsTwoTurnSemiInvulnerableMove(MOVE_DIVE));
     ASSUME(GetTwoTurnMoveSemiInvulnerability(MOVE_DIVE) == STATE_UNDERWATER);
-    ASSUME(GetMoveEffect(MOVE_PHANTOM_FORCE) == EFFECT_SEMI_INVULNERABLE);
+    ASSUME(IsTwoTurnSemiInvulnerableMove(MOVE_PHANTOM_FORCE));
     ASSUME(GetTwoTurnMoveSemiInvulnerability(MOVE_PHANTOM_FORCE) == STATE_PHANTOM_FORCE);
-    ASSUME(GetMoveEffect(MOVE_SHADOW_FORCE) == EFFECT_SEMI_INVULNERABLE);
+    ASSUME(IsTwoTurnSemiInvulnerableMove(MOVE_SHADOW_FORCE));
     ASSUME(GetTwoTurnMoveSemiInvulnerability(MOVE_SHADOW_FORCE) == STATE_PHANTOM_FORCE);
 }
 

@@ -68,3 +68,25 @@ SINGLE_BATTLE_TEST("Patina Crystal types are immune to sandstorm chip")
         EXPECT_EQ(opponent->hp, species == SPECIES_CRYOGONAL ? 160 : 150);
     }
 }
+
+SINGLE_BATTLE_TEST("Patina Solar Prism charges only outside Sunlight and Meteor Shower")
+{
+    enum Move weather;
+    PARAMETRIZE { weather = MOVE_CELEBRATE; }
+    PARAMETRIZE { weather = MOVE_SUNNY_DAY; }
+    PARAMETRIZE { weather = MOVE_METEOR_SHOWER; }
+    GIVEN {
+        ASSUME(IsTwoTurnMove(MOVE_SOLAR_PRISM));
+        ASSUME(!IsTwoTurnSemiInvulnerableMove(MOVE_SOLAR_PRISM));
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); }
+    } WHEN {
+        TURN { MOVE(player, weather, hit: TRUE); }
+        TURN { MOVE(player, MOVE_SOLAR_PRISM, hit: TRUE); }
+    } THEN {
+        if (weather == MOVE_CELEBRATE)
+            EXPECT_EQ(opponent->hp, 500);
+        else
+            EXPECT(opponent->hp < 500);
+    }
+}

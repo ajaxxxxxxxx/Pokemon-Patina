@@ -1,5 +1,6 @@
 #include "global.h"
 #include "test/battle.h"
+#include "battle_util.h"
 
 ASSUMPTIONS
 {
@@ -15,6 +16,8 @@ SINGLE_BATTLE_TEST("Jaw Lock traps both user and target")
         TURN { MOVE(player, MOVE_JAW_LOCK); }
     } THEN {
         EXPECT(player->volatiles.jawLock & (1u << B_BATTLER_1));
+        EXPECT(!CanBattlerEscape(B_BATTLER_0));
+        EXPECT(!CanBattlerEscape(B_BATTLER_1));
     }
 }
 

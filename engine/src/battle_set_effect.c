@@ -1085,7 +1085,7 @@ static void HandleSetEffectEerieSpell(struct BattleCalcValues *cv, struct SetEff
 {
     enum Move moveToReduce = gLastMoves[se->effectBattler];
 
-    if (moveToReduce == MOVE_NONE || moveToReduce == MOVE_UNAVAILABLE)
+    if (!IsMoveValid(moveToReduce))
         return;
 
     if (IsMaxMove(moveToReduce))
@@ -2209,7 +2209,7 @@ static void HandleSetEffectDisable(struct BattleCalcValues *cv, struct SetEffect
         BattleScriptPushAndSet(se->script, BattleScript_AromaVeilProtectsRet);
     }
     else if (gBattleMons[se->effectBattler].volatiles.disabledMove != MOVE_NONE
-          || moveToDisable == MOVE_NONE
+          || !IsMoveValid(moveToDisable)
           || !HasBattlerValidMoveToDisable(se->effectBattler, moveToDisable))
     {
         SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
@@ -2423,7 +2423,7 @@ static void TrySubstitute(struct BattleCalcValues *cv, struct SetEffect *se)
 
     if (se->moveEffect == MOVE_EFFECT_SUBSTITUTE)
     {
-        hp = GetNonDynamaxMaxHP(se->effectBattler) / factor;
+        hp = max(1, GetNonDynamaxMaxHP(se->effectBattler) / factor);
     }
     else // Shed Tail
     {
@@ -2713,8 +2713,7 @@ static void HandleSetEffectSketch(struct BattleCalcValues *cv, struct SetEffect 
     enum Move moveToSketch = gLastPrintedMoves[se->effectBattler];
 
     if (gBattleMons[cv->battlerAtk].volatiles.transformed
-     || moveToSketch == MOVE_UNAVAILABLE
-     || moveToSketch == MOVE_NONE
+     || !IsMoveValid(moveToSketch)
      || !CanMoveBeSketched(cv->battlerAtk, moveToSketch)
      || IsMoveSketchBanned(moveToSketch))
     {
@@ -3649,24 +3648,8 @@ static void HandleSetEffectOverwriteType(struct BattleCalcValues *cv, struct Set
         bool32 immutable = cv->abilities[se->effectBattler] == ABILITY_MULTITYPE
                          || cv->abilities[se->effectBattler] == ABILITY_RKS_SYSTEM
                          || GetActiveGimmick(se->effectBattler) == GIMMICK_TERA;
-        enum Type replacement[3] = {types[0], types[1], types[2]};
-        if (!immutable)
-        {
-            if (cv->move == MOVE_HARMONIZE)
-            {
-                replacement[0] = TYPE_SOUND;
-                if (types[1] == types[0])
-                    replacement[1] = TYPE_SOUND;
-            }
-            else
-            {
-                for (u32 i = 0; i < 3; i++)
-                    if ((cv->move == MOVE_DEHARMONIZE && types[i] == TYPE_SOUND)
-                     || (cv->move == MOVE_NEUTRALIZE && (types[i] == TYPE_ACID || types[i] == TYPE_POISON)))
-                        replacement[i] = TYPE_NORMAL;
-            }
-        }
-        bool32 changed = replacement[0] != types[0] || replacement[1] != types[1] || replacement[2] != types[2];
+        enum Type replacement[3];
+        bool32 changed = !immutable && GetMoveTypeOverwriteResult(cv->battlerAtk, cv->move, se->additionalEffect->argument.type, types, replacement);
         if ((cv->move == MOVE_NEUTRALIZE && !changed)
          || (cv->move == MOVE_HARMONIZE && immutable)
          || (cv->move == MOVE_DEHARMONIZE && !changed && gFieldTimers.deharmonizeTimer))
@@ -3694,12 +3677,13 @@ static void HandleSetEffectOverwriteType(struct BattleCalcValues *cv, struct Set
         }
         return;
     }
-    bool32 magicPowder = cv->move == MOVE_MAGIC_POWDER && IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC);
-    enum Type typeToSet = magicPowder ? TYPE_MAGIC : se->additionalEffect->argument.type;
+    enum Type replacement[3];
+    bool32 changed = GetMoveTypeOverwriteResult(cv->battlerAtk, cv->move, se->additionalEffect->argument.type, types, replacement);
+    enum Type typeToSet = replacement[0];
 
     if (cv->abilities[se->effectBattler] == ABILITY_MULTITYPE
      || cv->abilities[se->effectBattler] == ABILITY_RKS_SYSTEM
-     || (types[0] == typeToSet && types[1] == typeToSet)
+     || !changed
      || GetActiveGimmick(se->effectBattler) == GIMMICK_TERA)
     {
         SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
@@ -3771,12 +3755,12 @@ static void HandleSetEffectAfterYou(struct BattleCalcValues *cv, struct SetEffec
 
 static void HandleSetEffectReflectType(struct BattleCalcValues *cv, struct SetEffect *se)
 {
-    enum Species targetBaseSpecies = GetBaseSpecies(gBattleMons[se->effectBattler].species);
+    enum Species userBaseSpecies = GetBaseSpecies(gBattleMons[cv->battlerAtk].species);
     enum Type targetTypes[3];
     GetBattlerTypes(se->effectBattler, FALSE, targetTypes);
 
-    bool32 speciesTypeImmutable = targetBaseSpecies == SPECIES_ARCEUS
-                               || targetBaseSpecies == SPECIES_SILVALLY;
+    bool32 speciesTypeImmutable = userBaseSpecies == SPECIES_ARCEUS
+                               || userBaseSpecies == SPECIES_SILVALLY;
 
     bool32 isTeraActive = GetActiveGimmick(cv->battlerAtk) == GIMMICK_TERA;
 
