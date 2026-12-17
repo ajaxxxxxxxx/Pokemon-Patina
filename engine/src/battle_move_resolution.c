@@ -2626,7 +2626,8 @@ static enum CancelerResult CancelerAccuracyCheck(struct BattleCalcValues *cv)
         if (ShouldSkipFailureCheckOnBattler(cv->battlerDef))
             continue;
 
-        if (DoesMoveMissTarget(cv))
+        enum AccuracyPopupType popupType = DoesMoveMissTarget(cv);
+        if (popupType)
         {
             AddBattlerMoveResultFlag(cv->battlerDef, MOVE_RESULT_MISSED);
 
@@ -2672,7 +2673,29 @@ static enum CancelerResult CancelerAccuracyCheck(struct BattleCalcValues *cv)
             }
             else
             {
-                BattleScriptCall(BattleScript_BattlerAvoidedAttack);
+                switch (popupType)
+                {
+                case ACCURACY_POPUP_ATTACKER_ABILITY:
+                    gBattlerAbility = cv->battlerAtk;
+                    gLastUsedAbility = cv->abilities[cv->battlerAtk];
+                    RecordAbilityBattle(cv->battlerAtk, gLastUsedAbility);
+                    BattleScriptCall(BattleScript_BattlerAvoidedAttack_AbilityPopUp);
+                    break;
+                case ACCURACY_POPUP_DEFENDER_ABILITY:
+                    gBattlerAbility = cv->battlerDef;
+                    gLastUsedAbility = cv->abilities[cv->battlerDef];
+                    RecordAbilityBattle(cv->battlerDef, gLastUsedAbility);
+                    BattleScriptCall(BattleScript_BattlerAvoidedAttack_AbilityPopUp);
+                    break;
+                case ACCURACY_POPUP_DEFENDER_ITEM:
+                    gLastUsedItem = gBattleMons[cv->battlerDef].item;
+                    RecordItemEffectBattle(cv->battlerDef, cv->holdEffects[cv->battlerDef]);
+                    BattleScriptCall(BattleScript_BattlerAvoidedAttack_ItemPopup);
+                    break;
+                default:
+                    BattleScriptCall(BattleScript_BattlerAvoidedAttack);
+                    break;
+                }
             }
 
             if (IsBattlerMoveResultSet(cv->battlerDef, (MOVE_RESULT_ONE_HIT_KO_NO_AFFECT | MOVE_RESULT_ONE_HIT_KO_STURDY)))
