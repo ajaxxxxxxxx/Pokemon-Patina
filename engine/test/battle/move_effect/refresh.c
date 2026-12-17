@@ -65,7 +65,6 @@ SINGLE_BATTLE_TEST("Refresh does not cure sleep when used by Sleep Talk")
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_SLEEP_TALK, MOVE_REFRESH); }
     } WHEN {
         TURN { MOVE(player, MOVE_SPORE); MOVE(opponent, MOVE_SLEEP_TALK); }
-        TURN { MOVE(player, MOVE_SPORE); MOVE(opponent, MOVE_REFRESH); }
     } SCENE {
         MESSAGE("Wobbuffet used Spore!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
@@ -75,9 +74,11 @@ SINGLE_BATTLE_TEST("Refresh does not cure sleep when used by Sleep Talk")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SLEEP_TALK, opponent);
         MESSAGE("The opposing Wobbuffet used Refresh!");
         NONE_OF {
-            ANIMATION(ANIM_TYPE_MOVE, MOVE_REFRESH, player);
-            STATUS_ICON(player, none: TRUE);
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_REFRESH, opponent);
+            STATUS_ICON(opponent, none: TRUE);
         }
         MESSAGE("But it failed!");
+    } THEN {
+        EXPECT(opponent->status1 & STATUS1_SLEEP);
     }
 }

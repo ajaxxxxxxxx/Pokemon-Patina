@@ -1,2 +1,2 @@
 suite=all
-request=2026-12-16-upstream-batch-2-graphics-regression
+request=2026-12-17-upstream-status-cures-and-sheer-force
