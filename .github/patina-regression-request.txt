@@ -1,2 +1,2 @@
 suite=patina
-request=2026-12-17-hypersonic
+request=2026-12-17-hypersonic-wrap-test-build

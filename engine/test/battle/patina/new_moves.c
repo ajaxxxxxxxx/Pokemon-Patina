@@ -374,7 +374,7 @@ SINGLE_BATTLE_TEST("Patina Tar Pit traps at the shared binding-move timing only 
     } THEN {
         EXPECT_EQ(!!opponent->volatiles.wrapped, !protect);
         if (!protect)
-            EXPECT_EQ(opponent->volatiles.wrappedMove, MOVE_TAR_PIT);
+            EXPECT_EQ((enum Move)opponent->volatiles.wrappedMove, MOVE_TAR_PIT);
     }
 }
 
