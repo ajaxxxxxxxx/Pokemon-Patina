@@ -2518,6 +2518,10 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 ADJUST_SCORE(-8); //No point in healing, but should at least do it if nothing better
         }
         break;
+    case EFFECT_RECOIL:
+        if (move != MOVE_HYPERSONIC)
+            break;
+        [[fallthrough]];
     case EFFECT_RECOIL_IF_MISS:
         if (aiData->abilities[battlerAtk] != ABILITY_MAGIC_GUARD && gAiLogicData->moveAccuracy[battlerAtk][battlerDef][gAiThinkingStruct->movesetIndex] < 75
         && !(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_RISKY))

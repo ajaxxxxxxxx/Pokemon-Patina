@@ -1,2 +1,2 @@
-suite=all
-request=2026-12-17-upstream-status-cures-and-sheer-force
+suite=patina
+request=2026-12-17-hypersonic

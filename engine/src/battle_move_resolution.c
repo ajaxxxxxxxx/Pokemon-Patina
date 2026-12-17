@@ -5049,7 +5049,12 @@ static enum MoveEndResult MoveEndFirstMoveBlock(struct BattleCalcValues *cv)
         gBattleStruct->eventState.moveEndBattler++;
     }
 
-    switch (cv->moveEffect)
+    // Hypersonic uses ordinary damage-based recoil on a hit and Jump Kick's crash rules on a miss.
+    enum BattleMoveEffects effect = cv->moveEffect;
+    if (cv->move == MOVE_HYPERSONIC && IsBattlerUnaffectedByMove(cv->battlerDef))
+        effect = EFFECT_RECOIL_IF_MISS;
+
+    switch (effect)
     {
     case EFFECT_RECOIL_IF_MISS:
         if (IsBattlerAlive(cv->battlerAtk)
@@ -5061,7 +5066,9 @@ static enum MoveEndResult MoveEndFirstMoveBlock(struct BattleCalcValues *cv)
             {
                 recoil = GetNonDynamaxMaxHP(cv->battlerDef) / 2;
             }
-            if (B_RECOIL_IF_MISS_DMG >= GEN_5)
+            if (cv->move == MOVE_HYPERSONIC)
+                recoil = max(1, GetNonDynamaxMaxHP(cv->battlerAtk) / 4);
+            else if (B_RECOIL_IF_MISS_DMG >= GEN_5)
             {
                 recoil = GetNonDynamaxMaxHP(cv->battlerAtk) / 2;
             }

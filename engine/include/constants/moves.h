@@ -1009,6 +1009,7 @@ enum __attribute__((packed)) Move
     MOVE_SECRET_WARD,
     MOVE_PRISMATIC_BURST,
     MOVE_REDSHIFT,
+    MOVE_HYPERSONIC,
 
     MOVES_COUNT,
 

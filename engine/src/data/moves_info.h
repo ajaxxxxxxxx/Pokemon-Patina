@@ -25216,6 +25216,27 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_HyperVoice,
     },
 
+    [MOVE_HYPERSONIC] =
+    {
+        .name = COMPOUND_STRING("Hypersonic"),
+        .description = COMPOUND_STRING(
+            "Strikes first with recoil.\n"
+            "Misses cost 1/4 max HP."),
+        .effect = EFFECT_RECOIL,
+        .power = 80,
+        .type = TYPE_SOUND,
+        .accuracy = 90,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = B_UPDATED_MOVE_DATA >= GEN_5 ? 2 : 1,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .argument = { .recoilPercentage = 25 },
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_NEXT_APPEAL_EARLIER,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .battleAnimScript = gBattleAnimMove_ExtremeSpeed,
+    },
+
     [MOVE_RESONANT_PUNCH] =
     {
         .name = COMPOUND_STRING("Resonant Punch"),
