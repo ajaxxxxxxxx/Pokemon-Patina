@@ -826,6 +826,7 @@ static const struct LevelUpMove sZephyreonLevelUpLearnset[] = {
     { MOVE_ROOST, 45 },
     { MOVE_HURRICANE, 50 },
     { MOVE_BRAVE_BIRD, 55 },
+    { MOVE_HYPERSONIC, 60 },
     { LEVEL_UP_MOVE_END, 0 },
 };
 

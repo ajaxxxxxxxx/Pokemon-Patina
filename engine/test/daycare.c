@@ -1498,3 +1498,41 @@ TEST("InheritAbility copy the ability of the mother or non-ditto parent (gen6+)"
     else
         EXPECT_EQ(GetMonData(&egg, MON_DATA_ABILITY_NUM), 3);
 }
+
+TEST("(Daycare) Whismur inherits Hypersonic from Zebstrika")
+{
+    ZeroPlayerPartyMons();
+    memset(&gSaveBlock1Ptr->daycare, 0, sizeof(gSaveBlock1Ptr->daycare));
+    RUN_OVERWORLD_SCRIPT(
+        givemon SPECIES_ZEBSTRIKA, 56, gender=MON_MALE, move1=MOVE_HYPERSONIC, move2=MOVE_NONE, move3=MOVE_NONE, move4=MOVE_NONE;
+        givemon SPECIES_EXPLOUD, 56, gender=MON_FEMALE, move1=MOVE_POUND, move2=MOVE_NONE, move3=MOVE_NONE, move4=MOVE_NONE;
+    );
+    STORE_IN_DAYCARE_AND_GET_EGG();
+
+    struct Pokemon *egg = &gParties[B_TRAINER_PLAYER][0];
+    EXPECT_EQ(GetMonData(egg, MON_DATA_SPECIES), SPECIES_WHISMUR);
+    bool32 inherited = FALSE;
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        if (GetMonData(egg, MON_DATA_MOVE1 + i) == MOVE_HYPERSONIC)
+            inherited = TRUE;
+    EXPECT_EQ(inherited, TRUE);
+}
+
+TEST("(Daycare) Exploud can copy Snore but not Hypersonic with Mirror Herb")
+{
+    ZeroPlayerPartyMons();
+    memset(&gSaveBlock1Ptr->daycare, 0, sizeof(gSaveBlock1Ptr->daycare));
+    SetConfig(CONFIG_EGG_MOVE_TRANSFER, GEN_9);
+    RUN_OVERWORLD_SCRIPT(
+        givemon SPECIES_EXPLOUD, 100, item=ITEM_MIRROR_HERB, move1=MOVE_POUND, move2=MOVE_NONE, move3=MOVE_NONE, move4=MOVE_NONE;
+        givemon SPECIES_WAILORD, 100, move1=MOVE_HYPERSONIC, move2=MOVE_SNORE, move3=MOVE_NONE, move4=MOVE_NONE;
+    );
+    gSpecialVar_0x8004 = 0;
+    StoreSelectedPokemonInDaycare();
+    gSpecialVar_0x8004 = 0;
+    StoreSelectedPokemonInDaycare();
+    gSpecialVar_0x8004 = 0;
+    TakePokemonFromDaycare();
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE2), MOVE_SNORE);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE3), MOVE_NONE);
+}

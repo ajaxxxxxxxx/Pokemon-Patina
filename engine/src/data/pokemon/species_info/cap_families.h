@@ -3100,7 +3100,7 @@
             .images = sPicTable_Substitute,
         },
     #endif
-        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ABSORB, 1 }, { MOVE_FURY_ATTACK, 1 }, { MOVE_FURY_CUTTER, 1 }, { MOVE_ICE_PUNCH, 1 }, { MOVE_ICICLE_SPEAR, 1 }, { MOVE_LEER, 1 }, { MOVE_POWDER_SNOW, 4 }, { MOVE_BUG_BITE, 12 }, { MOVE_ICE_SHARD, 15 }, { MOVE_ICY_WIND, 20 }, { MOVE_FOCUS_ENERGY, 25 }, { MOVE_SCREECH, 27 }, { MOVE_AVALANCHE, 33 }, { MOVE_ICE_BEAM, 38 }, { MOVE_SLASH, 39 }, { MOVE_X_SCISSOR, 46 }, { MOVE_ICICLE_CRASH, 53 }, { MOVE_BUG_BUZZ, 60 }, { MOVE_SHEER_COLD, 67 }, { LEVEL_UP_MOVE_END, 0 } },
+        .levelUpLearnset = (const struct LevelUpMove[]) { { MOVE_ABSORB, 1 }, { MOVE_FURY_ATTACK, 1 }, { MOVE_FURY_CUTTER, 1 }, { MOVE_ICE_PUNCH, 1 }, { MOVE_ICICLE_SPEAR, 1 }, { MOVE_LEER, 1 }, { MOVE_POWDER_SNOW, 4 }, { MOVE_BUG_BITE, 12 }, { MOVE_ICE_SHARD, 15 }, { MOVE_ICY_WIND, 20 }, { MOVE_FOCUS_ENERGY, 25 }, { MOVE_SCREECH, 27 }, { MOVE_AVALANCHE, 33 }, { MOVE_ICE_BEAM, 38 }, { MOVE_SLASH, 39 }, { MOVE_X_SCISSOR, 46 }, { MOVE_ICICLE_CRASH, 53 }, { MOVE_HYPERSONIC, 56 }, { MOVE_BUG_BUZZ, 60 }, { MOVE_SHEER_COLD, 67 }, { LEVEL_UP_MOVE_END, 0 } },
         .teachableLearnset = sSyclantTeachableLearnset,
         .eggMoveLearnset = (const u16[]) { MOVE_UNAVAILABLE },
     },

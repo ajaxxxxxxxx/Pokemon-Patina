@@ -2802,6 +2802,7 @@ static const u16 sWhismurEggMoveLearnset[] = {
     MOVE_CIRCLE_THROW,
     MOVE_DISARMING_VOICE,
     MOVE_WHIRLWIND,
+    MOVE_HYPERSONIC,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_WHISMUR
