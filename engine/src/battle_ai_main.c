@@ -6671,7 +6671,6 @@ static s32 AI_Risky(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum M
     {
         if ((gBattleMons[battlerDef].status1 & STATUS1_SPEED_CONTROL)
          || BattlerWillFaintFromSecondaryDamage(battlerAtk, gAiLogicData->abilities[battlerAtk])
-         || BattlerWillFaintFromWeather(battlerAtk, gAiLogicData->abilities[battlerAtk])
          || DoesBattlerKOItselfWithRecoil(battlerAtk, battlerDef, move)
          || gAiLogicData->holdEffects[battlerAtk] == HOLD_EFFECT_LIFE_ORB
          || (MoveMakesContact(move) && (gAiLogicData->abilities[battlerDef] == ABILITY_ROUGH_SKIN

@@ -152,60 +152,28 @@ static bool32 HandleEndTurnWeatherDamage(struct BattleCalcValues *cv, enum Battl
         }
         break;
     case BATTLE_WEATHER_ACID_RAIN:
-        if (ability != ABILITY_OVERCOAT
-         && !IS_BATTLER_ANY_TYPE(battler, TYPE_ACID, TYPE_POISON, TYPE_GROUND)
-         && !IS_BATTLER_OF_TYPE(battler, TYPE_WATER)
-         && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
-         && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
-         && cv->holdEffects[battler] != HOLD_EFFECT_SAFETY_GOGGLES
-         && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
-        {
-            SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
-            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_ACID_RAIN;
-            BattleScriptCall(BattleScript_DamagingWeather);
-            effect = TRUE;
-        }
-        break;
     case BATTLE_WEATHER_SANDSTORM:
-        if (ability != ABILITY_SAND_VEIL
-         && ability != ABILITY_SAND_FORCE
-         && ability != ABILITY_SAND_RUSH
-         && ability != ABILITY_OVERCOAT
-         && !IS_BATTLER_ANY_TYPE(battler, TYPE_ROCK, TYPE_GROUND, TYPE_STEEL)
-         && !IS_BATTLER_OF_TYPE(battler, TYPE_CRYSTAL)
-         && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
-         && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
-         && cv->holdEffects[battler] != HOLD_EFFECT_SAFETY_GOGGLES
-         && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
-        {
-            SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
-            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SANDSTORM;
-            BattleScriptCall(BattleScript_DamagingWeather);
-            effect = TRUE;
-        }
-        break;
     case BATTLE_WEATHER_HAIL:
     case BATTLE_WEATHER_SNOW:
-        if (ability == ABILITY_ICE_BODY)
+        if ((currBattleWeather == BATTLE_WEATHER_HAIL || currBattleWeather == BATTLE_WEATHER_SNOW) && ability == ABILITY_ICE_BODY)
         {
             if (AbilityBattleEffects(ABILITYEFFECT_ENDTURN, battler, ability, MOVE_NONE, TRUE))
                 effect = TRUE;
         }
-        else if (currBattleWeather == BATTLE_WEATHER_HAIL)
+        else if (IsBattlerExposedToWeatherDamage(battler, 1u << currBattleWeather, ability, cv->holdEffects[battler])
+              && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
+              && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
+              && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
         {
-            if (ability != ABILITY_SNOW_CLOAK
-             && ability != ABILITY_OVERCOAT
-             && !IS_BATTLER_OF_TYPE(battler, TYPE_ICE)
-             && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
-             && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
-             && cv->holdEffects[battler] != HOLD_EFFECT_SAFETY_GOGGLES
-             && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
-            {
-                SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+            SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+            if (currBattleWeather == BATTLE_WEATHER_ACID_RAIN)
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_ACID_RAIN;
+            else if (currBattleWeather == BATTLE_WEATHER_SANDSTORM)
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SANDSTORM;
+            else
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_HAIL;
-                BattleScriptCall(BattleScript_DamagingWeather);
-                effect = TRUE;
-            }
+            BattleScriptCall(BattleScript_DamagingWeather);
+            effect = TRUE;
         }
         break;
     case BATTLE_WEATHER_NONE:
@@ -249,7 +217,7 @@ static bool32 HandleEndTurnAffection(struct BattleCalcValues *cv, enum BattlerId
      || !IsOnPlayerSide(battler))
         return effect;
 
-    if (GetBattlerAffectionHearts(gBattlerAttacker) >= AFFECTION_FOUR_HEARTS && (Random() % 100 < 20))
+    if (GetBattlerAffectionHearts(battler) >= AFFECTION_FOUR_HEARTS && (Random() % 100 < 20))
     {
         gBattleCommunication[MULTISTRING_CHOOSER] = 1;
         BattleScriptCall(BattleScript_AffectionBasedStatusHeal);
@@ -1363,7 +1331,7 @@ static bool32 HandleEndTurnThirdEventBlock(struct BattleCalcValues *cv, enum Bat
                     gBattleMons[gEffectBattler].volatiles.nightmare = FALSE;
                     gBattleCommunication[MULTISTRING_CHOOSER] = 1;
                     BattleScriptCall(BattleScript_MonWokeUpInUproar);
-                    BtlController_EmitSetMonData(gEffectBattler, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0, 4, &gBattleMons[gBattlerAttacker].status1);
+                    BtlController_EmitSetMonData(gEffectBattler, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0, sizeof(gBattleMons[gEffectBattler].status1), &gBattleMons[gEffectBattler].status1);
                     MarkBattlerForControllerExec(gEffectBattler);
                     effect = TRUE;
                     break;

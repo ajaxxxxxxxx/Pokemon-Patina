@@ -186,3 +186,21 @@ AI_SINGLE_BATTLE_TEST("Patina mixed attacker stays when neutral coverage remains
         TURN { MOVE(player, MOVE_CELEBRATE); EXPECT_MOVE(opponent, MOVE_WATER_GUN); }
     }
 }
+
+AI_SINGLE_BATTLE_TEST("Patina AI predicts sandstorm damage and survival for Crystal and neutral types")
+{
+    enum Species species;
+    PARAMETRIZE { species = SPECIES_CRYOGONAL; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_SANDSTORM); }
+        OPPONENT(species) { MaxHP(160); HP(20); Moves(MOVE_CELEBRATE); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SANDSTORM); }
+    } THEN {
+        bool32 takesDamage = species == SPECIES_WOBBUFFET;
+        EXPECT_EQ(opponent->hp, takesDamage ? 10 : 20);
+        EXPECT_EQ(AI_TakesWeatherDamage(B_BATTLER_1, B_WEATHER_SANDSTORM), takesDamage);
+        EXPECT_EQ(BattlerWillFaintFromWeather(B_BATTLER_1, gAiLogicData->abilities[B_BATTLER_1]), takesDamage);
+    }
+}

@@ -314,6 +314,24 @@ const struct BattleWeatherInfo gBattleWeatherInfo[BATTLE_WEATHER_COUNT] = {
     },
 };
 
+// Check lasting protections. Callers handle temporary invulnerability and
+// Magic Guard separately so only actual damage attempts reveal the ability.
+bool32 IsBattlerExposedToWeatherDamage(enum BattlerId battler, u32 weather, enum Ability ability, enum HoldEffect holdEffect)
+{
+    if (!(weather & B_WEATHER_DAMAGING_ANY) || ability == ABILITY_OVERCOAT || holdEffect == HOLD_EFFECT_SAFETY_GOGGLES)
+        return FALSE;
+
+    if (weather & B_WEATHER_ACID_RAIN)
+        return !IS_BATTLER_ANY_TYPE(battler, TYPE_ACID, TYPE_POISON, TYPE_GROUND, TYPE_WATER);
+    if (weather & B_WEATHER_SANDSTORM)
+        return ability != ABILITY_SAND_VEIL && ability != ABILITY_SAND_FORCE && ability != ABILITY_SAND_RUSH
+            && !IS_BATTLER_ANY_TYPE(battler, TYPE_ROCK, TYPE_GROUND, TYPE_STEEL, TYPE_CRYSTAL);
+    if (weather & B_WEATHER_HAIL)
+        return ability != ABILITY_SNOW_CLOAK && ability != ABILITY_ICE_BODY
+            && !IS_BATTLER_OF_TYPE(battler, TYPE_ICE);
+    return FALSE;
+}
+
 enum BattleWeather GetBattleWeather(u32 weather)
 {
     u32 currBattleWeather = BATTLE_WEATHER_NONE;
@@ -5610,7 +5628,7 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
     switch (effect)
     {
     case MOVE_EFFECT_CORRODED:
-        if (IS_BATTLER_ANY_TYPE(battlerDef, TYPE_ACID, TYPE_WATER) || IS_BATTLER_ANY_TYPE(battlerDef, TYPE_POISON, TYPE_GROUND))
+        if (IS_BATTLER_ANY_TYPE(battlerDef, TYPE_ACID, TYPE_WATER, TYPE_POISON, TYPE_GROUND))
             battleScript = BattleScript_DoesntAffectScripting;
         else if (abilityDef == ABILITY_CLEAR_BODY)
         {
@@ -9996,7 +10014,7 @@ static u32 CanBattlerHitBothFoesInTerrain(enum BattlerId battler, enum Move move
 enum MoveTarget GetBattlerMoveSelectionTargetType(enum BattlerId battler, enum Move move)
 {
     enum BattleMoveEffects effect = GetMoveEffect(move);
-    if (effect == EFFECT_CURSE && !IS_BATTLER_OF_TYPE(battler, TYPE_GHOST) && !IS_BATTLER_OF_TYPE(battler, TYPE_MAGIC))
+    if (effect == EFFECT_CURSE && !IS_BATTLER_ANY_TYPE(battler, TYPE_GHOST, TYPE_MAGIC))
         return TARGET_USER;
     if (effect == EFFECT_TERA_STARSTORM && gBattleMons[battler].species == SPECIES_TERAPAGOS_STELLAR)
         return TARGET_BOTH;

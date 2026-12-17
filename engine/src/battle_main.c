@@ -5630,16 +5630,15 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
                         | ((GetMonData(mon, MON_DATA_SPDEF_IV) & 1) << 5);
             }
 
-            u32 hpTypes[NUMBER_OF_MON_TYPES] = {0};
+            enum Type hpTypes[NUMBER_OF_MON_TYPES];
             u32 i, hpTypeCount = 0;
             for (i = 0; i < NUMBER_OF_MON_TYPES; i++)
             {
                 if (gTypesInfo[i].isHiddenPowerType)
                     hpTypes[hpTypeCount++] = i;
             }
-            // Divide all 64 IV parity patterns evenly across the eligible types.
-            moveType = (hpTypeCount * typeBits) / 64;
-            return hpTypes[moveType];
+            // Map the 64 IV parity patterns onto the eligible types in enum order.
+            return hpTypeCount ? hpTypes[(hpTypeCount * typeBits) / 64] : TYPE_NONE;
         }
         break;
     case EFFECT_CHANGE_TYPE_ON_ITEM:

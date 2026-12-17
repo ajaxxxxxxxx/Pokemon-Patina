@@ -1852,31 +1852,8 @@ static s32 GetSwitchinWeatherImpact(enum BattlerId battler)
     u32 weather = AI_GetSwitchinWeather(battler);
 
     // Damage
-    if (holdEffect != HOLD_EFFECT_SAFETY_GOGGLES && ability != ABILITY_MAGIC_GUARD && ability != ABILITY_OVERCOAT)
-    {
-        if ((weather  & B_WEATHER_HAIL)
-         && !IS_BATTLER_OF_TYPE(battler, TYPE_ICE)
-         && ability != ABILITY_SNOW_CLOAK && ability != ABILITY_ICE_BODY)
-        {
-            weatherImpact = maxHP / 16;
-            if (weatherImpact == 0)
-                weatherImpact = 1;
-        }
-        else if ((weather & B_WEATHER_ACID_RAIN)
-            && !IS_BATTLER_ANY_TYPE(battler, TYPE_ACID, TYPE_POISON, TYPE_GROUND)
-            && !IS_BATTLER_OF_TYPE(battler, TYPE_WATER))
-        {
-            weatherImpact = max(1, maxHP / 16);
-        }
-        else if ((weather  & B_WEATHER_SANDSTORM)
-            && !IS_BATTLER_ANY_TYPE(battler, TYPE_ROCK, TYPE_GROUND, TYPE_STEEL)
-            && ability != ABILITY_SAND_VEIL && ability != ABILITY_SAND_RUSH && ability != ABILITY_SAND_FORCE)
-        {
-            weatherImpact = maxHP / 16;
-            if (weatherImpact == 0)
-                weatherImpact = 1;
-        }
-    }
+    if (AI_TakesWeatherDamage(battler, weather))
+        weatherImpact = max(1, maxHP / 16);
     if ((weather  & B_WEATHER_SUN) && holdEffect != HOLD_EFFECT_UTILITY_UMBRELLA
      && (ability == ABILITY_SOLAR_POWER || ability == ABILITY_DRY_SKIN))
     {

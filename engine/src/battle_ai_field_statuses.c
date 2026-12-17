@@ -296,25 +296,15 @@ static enum FieldEffectOutcome BenefitsFromSun(enum BattlerId battler)
     return FIELD_EFFECT_NEUTRAL;
 }
 
-// Acid Rain uses the same protections as end-turn weather damage.
-static bool32 IsAcidRainImmune(enum BattlerId battler)
-{
-    enum Ability ability = gAiLogicData->abilities[battler];
-    return IS_BATTLER_ANY_TYPE(battler, TYPE_ACID, TYPE_POISON, TYPE_GROUND)
-        || IS_BATTLER_OF_TYPE(battler, TYPE_WATER)
-        || ability == ABILITY_OVERCOAT || ability == ABILITY_MAGIC_GUARD
-        || gAiLogicData->holdEffects[battler] == HOLD_EFFECT_SAFETY_GOGGLES;
-}
-
 static enum FieldEffectOutcome BenefitsFromAcidRain(enum BattlerId battler)
 {
-    if (!IsAcidRainImmune(battler))
+    if (AI_TakesWeatherDamage(battler, B_WEATHER_ACID_RAIN))
         return FIELD_EFFECT_NEGATIVE;
     if (HasMoveWithEffect(battler, EFFECT_WEATHER_BALL))
         return FIELD_EFFECT_POSITIVE;
     for (enum BattlerId foe = 0; foe < gBattlersCount; foe++)
     {
-        if (IsBattlerAlive(foe) && !IsBattlerAlly(battler, foe) && !IsAcidRainImmune(foe))
+        if (IsBattlerAlive(foe) && !IsBattlerAlly(battler, foe) && AI_TakesWeatherDamage(foe, B_WEATHER_ACID_RAIN))
             return FIELD_EFFECT_POSITIVE;
     }
     return FIELD_EFFECT_NEUTRAL;
@@ -357,11 +347,11 @@ static enum FieldEffectOutcome BenefitsFromSandstorm(enum BattlerId battler)
      || HasMoveWithEffect(battler, EFFECT_WEATHER_BALL))
         return FIELD_EFFECT_POSITIVE;
 
-    if (gAiLogicData->holdEffects[battler] == HOLD_EFFECT_SAFETY_GOGGLES || IS_BATTLER_ANY_TYPE(battler, TYPE_ROCK, TYPE_GROUND, TYPE_STEEL) || IS_BATTLER_OF_TYPE(battler, TYPE_CRYSTAL))
+    if (!AI_TakesWeatherDamage(battler, B_WEATHER_SANDSTORM))
     {
-        if (!IS_BATTLER_ANY_TYPE(GetBattlerLeftFoe(battler), TYPE_ROCK, TYPE_GROUND, TYPE_STEEL)
-         && gAiLogicData->holdEffects[GetBattlerLeftFoe(battler)] != HOLD_EFFECT_SAFETY_GOGGLES
-         && !DoesAbilityBenefitFromWeather(gAiLogicData->abilities[GetBattlerLeftFoe(battler)], B_WEATHER_SANDSTORM))
+        enum BattlerId foe = GetBattlerLeftFoe(battler);
+        if (AI_TakesWeatherDamage(foe, B_WEATHER_SANDSTORM)
+         && !DoesAbilityBenefitFromWeather(gAiLogicData->abilities[foe], B_WEATHER_SANDSTORM))
             return FIELD_EFFECT_POSITIVE;
         else
             return BenefitsFromStrongWinds(battler);

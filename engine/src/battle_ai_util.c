@@ -73,24 +73,13 @@ bool32 AI_IsBattlerGrounded(enum BattlerId battler)
     return IsBattlerGrounded(battler, gAiLogicData->abilities[battler], gAiLogicData->holdEffects[battler]);
 }
 
-static bool32 AI_CanBattlerHitBothFoesInTerrain(enum BattlerId battler, enum Move move, enum BattleMoveEffects effect)
-{
-    return effect == EFFECT_TERRAIN_BOOST
-        && GetMoveTerrainBoost_HitsBothFoes(move)
-        && IsBattlerTerrainAffected(battler, gAiLogicData->abilities[battler], gAiLogicData->holdEffects[battler], GetMoveTerrainBoost_Terrain(move), gFieldTimers.terrain);
-}
-
 enum MoveTarget AI_GetBattlerMoveTargetType(enum BattlerId battler, enum Move move)
 {
-    enum BattleMoveEffects effect = GetMoveEffect(move);
-    if (effect == EFFECT_CURSE && !IS_BATTLER_OF_TYPE(battler, TYPE_GHOST) && !IS_BATTLER_OF_TYPE(battler, TYPE_MAGIC))
-        return TARGET_USER;
-    if (AI_CanBattlerHitBothFoesInTerrain(battler, move, effect))
-        return TARGET_BOTH;
-    if (effect == EFFECT_TERA_STARSTORM && gBattleMons[battler].species == SPECIES_TERAPAGOS_STELLAR)
+    if (GetMoveEffect(move) == EFFECT_TERRAIN_BOOST && GetMoveTerrainBoost_HitsBothFoes(move)
+     && IsBattlerTerrainAffected(battler, gAiLogicData->abilities[battler], gAiLogicData->holdEffects[battler], GetMoveTerrainBoost_Terrain(move), gFieldTimers.terrain))
         return TARGET_BOTH;
 
-    return GetMoveTarget(move);
+    return GetBattlerMoveSelectionTargetType(battler, move);
 }
 
 u32 AI_GetDefaultDamageRollForContext(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum MoveSlot moveIndex, struct AiLogicData *aiData, u32 aiRoll)
@@ -3628,78 +3617,21 @@ static u32 GetPoisonDamage(enum BattlerId battlerId)
     return damage;
 }
 
-static bool32 DoesBattlerTakeSandstormDamage(enum BattlerId battlerId, enum Ability ability)
+bool32 AI_TakesWeatherDamage(enum BattlerId battler, u32 weather)
 {
-    if (!(AI_GetWeather() & B_WEATHER_SANDSTORM))
-        return FALSE;
-
-    if (!IS_BATTLER_ANY_TYPE(battlerId, TYPE_ROCK, TYPE_GROUND, TYPE_STEEL)
-      && ability != ABILITY_SAND_VEIL
-      && ability != ABILITY_SAND_FORCE
-      && ability != ABILITY_SAND_RUSH
-      && ability != ABILITY_MAGIC_GUARD
-      && ability != ABILITY_OVERCOAT)
-        return TRUE;
-    return FALSE;
+    enum Ability ability = gAiLogicData->abilities[battler];
+    return ability != ABILITY_MAGIC_GUARD
+        && IsBattlerExposedToWeatherDamage(battler, weather, ability, gAiLogicData->holdEffects[battler]);
 }
 
-static bool32 DoesBattlerTakeHailDamage(enum BattlerId battlerId, enum Ability ability)
+static u32 GetWeatherDamage(enum BattlerId battler)
 {
-    if (!(AI_GetWeather() & B_WEATHER_HAIL))
-        return FALSE;
-
-    if (!IS_BATTLER_OF_TYPE(battlerId, TYPE_ICE)
-      && ability != ABILITY_SNOW_CLOAK
-      && ability != ABILITY_ICE_BODY
-      && ability != ABILITY_MAGIC_GUARD
-      && ability != ABILITY_OVERCOAT)
-        return TRUE;
-    return FALSE;
-}
-
-static u32 GetWeatherDamage(enum BattlerId battlerId)
-{
-    enum Ability ability = gAiLogicData->abilities[battlerId];
-    enum HoldEffect holdEffect = gAiLogicData->holdEffects[battlerId];
-    u32 damage = 0;
-    u32 weather = AI_GetWeather();
-    if (!weather)
+    if (gBattleMons[battler].volatiles.semiInvulnerable == STATE_UNDERGROUND
+     || gBattleMons[battler].volatiles.semiInvulnerable == STATE_UNDERWATER
+     || !AI_TakesWeatherDamage(battler, AI_GetWeather()))
         return 0;
 
-    if ((weather & B_WEATHER_ACID_RAIN)
-     && !IS_BATTLER_ANY_TYPE(battlerId, TYPE_ACID, TYPE_POISON, TYPE_GROUND)
-     && !IS_BATTLER_OF_TYPE(battlerId, TYPE_WATER)
-     && ability != ABILITY_OVERCOAT && ability != ABILITY_MAGIC_GUARD
-     && holdEffect != HOLD_EFFECT_SAFETY_GOGGLES
-     && gBattleMons[battlerId].volatiles.semiInvulnerable != STATE_UNDERGROUND
-     && gBattleMons[battlerId].volatiles.semiInvulnerable != STATE_UNDERWATER)
-        return max(1, GetNonDynamaxMaxHP(battlerId) / 16);
-
-    if (weather & B_WEATHER_SANDSTORM)
-    {
-        if (DoesBattlerTakeSandstormDamage(battlerId, ability)
-          && gBattleMons[battlerId].volatiles.semiInvulnerable != STATE_UNDERGROUND
-          && gBattleMons[battlerId].volatiles.semiInvulnerable != STATE_UNDERWATER
-          && holdEffect != HOLD_EFFECT_SAFETY_GOGGLES)
-        {
-            damage = GetNonDynamaxMaxHP(battlerId) / 16;
-            if (damage == 0)
-                damage = 1;
-        }
-    }
-    if ((weather & B_WEATHER_HAIL) && ability != ABILITY_ICE_BODY)
-    {
-        if (DoesBattlerTakeHailDamage(battlerId, ability)
-          && gBattleMons[battlerId].volatiles.semiInvulnerable != STATE_UNDERGROUND
-          && gBattleMons[battlerId].volatiles.semiInvulnerable != STATE_UNDERWATER
-          && holdEffect != HOLD_EFFECT_SAFETY_GOGGLES)
-        {
-            damage = GetNonDynamaxMaxHP(battlerId) / 16;
-            if (damage == 0)
-                damage = 1;
-        }
-    }
-    return damage;
+    return max(1, GetNonDynamaxMaxHP(battler) / 16);
 }
 
 u32 GetBattlerSecondaryDamage(enum BattlerId battlerId)

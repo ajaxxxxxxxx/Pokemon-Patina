@@ -66,6 +66,7 @@ struct AccuracyCalc
 
 void HandleAction_ThrowBall(void);
 enum BattleWeather GetBattleWeather(u32 weather);
+bool32 IsBattlerExposedToWeatherDamage(enum BattlerId battler, u32 weather, enum Ability ability, enum HoldEffect holdEffect);
 bool32 EndOrContinueWeather(void);
 enum DamageCategory GetReflectDamageMoveDamageCategory(enum BattlerId battler, enum Move move);
 bool32 ShouldTeraShellDistortTypeMatchups(struct DamageContext *ctx);

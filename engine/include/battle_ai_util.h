@@ -135,6 +135,7 @@ enum Ability AI_DecideKnownAbilityForTurn(enum BattlerId battlerId);
 enum HoldEffect AI_DecideHoldEffectForTurn(enum BattlerId battlerId);
 bool32 DoesBattlerIgnoreAbilityChecks(enum BattlerId battlerAtk, enum Ability atkAbility, enum Move move);
 u32 AI_GetWeather(void);
+bool32 AI_TakesWeatherDamage(enum BattlerId battler, u32 weather);
 u32 AI_GetFocusingLensWeather(enum BattlerId battler);
 u32 AI_GetSwitchinWeather(enum BattlerId battler);
 u32 AI_GetSwitchinTerrain(enum BattlerId battler);
