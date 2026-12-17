@@ -934,10 +934,11 @@ static void PutAiPartyText(struct BattleDebugMenu *data)
 {
     u32 i, j, count;
     u8 *text = Alloc(0x50), *txtPtr;
-    struct AiPartyMon *aiMons = gAiPartyData->mons[GetBattlerSide(data->aiBattlerId)];
+    enum BattleTrainer trainer = GetBattlerTrainer(data->aiBattlerId);
+    struct AiPartyMon *aiMons = gAiPartyData->mons[trainer];
 
     FillWindowPixelBuffer(data->aiMovesWindowId, 0x11);
-    count = gAiPartyData->count[GetBattlerSide(data->aiBattlerId)];
+    count = gAiPartyData->count[trainer];
     for (i = 0; i < count; i++)
     {
         if (aiMons[i].wasSentInBattle)
@@ -1050,6 +1051,7 @@ static void Task_ShowAiKnowledge(u8 taskId)
 static void Task_ShowAiParty(u8 taskId)
 {
     u32 i, ailment;
+    enum BattleTrainer trainer;
     struct WindowTemplate winTemplate;
     struct AiPartyMon *aiMons;
     struct BattleDebugMenu *data = GetStructPtr(taskId);
@@ -1063,8 +1065,9 @@ static void Task_ShowAiParty(u8 taskId)
         LoadMonIconPalettes();
         LoadPartyMenuAilmentGfx();
         data->aiBattlerId = data->battlerId;
-        aiMons = gAiPartyData->mons[GetBattlerSide(data->aiBattlerId)];
-        for (i = 0; i < gAiPartyData->count[GetBattlerSide(data->aiBattlerId)]; i++)
+        trainer = GetBattlerTrainer(data->aiBattlerId);
+        aiMons = gAiPartyData->mons[trainer];
+        for (i = 0; i < gAiPartyData->count[trainer]; i++)
         {
             enum Species species = SPECIES_NONE; // Question mark
             if (aiMons[i].wasSentInBattle && aiMons[i].species)

@@ -621,9 +621,8 @@ enum MoveSlot BattleAI_ChooseMoveIndex(enum BattlerId battler)
     return chosen.moveIndex;
 }
 
-static void CopyBattlerDataToAIParty(u32 bPosition, enum BattleTrainer trainer)
+static void CopyBattlerDataToAIParty(enum BattlerId battler)
 {
-    enum BattlerId battler = GetBattlerAtPosition(bPosition);
     struct AiPartyMon *aiMon = GetRecordedPartyMonData(battler);
     struct BattlePokemon *bMon = &gBattleMons[battler];
 
@@ -649,15 +648,15 @@ void Ai_InitPartyStruct(void)
         gAiPartyData->count[trainer] = TrainerHasParty(trainer) ? CalculatePartyCount(trainer) : 0;
 
     // Save first 2 or 4(in doubles) mons
-    CopyBattlerDataToAIParty(B_POSITION_PLAYER_LEFT, GetTrainerFromBattlePosition(B_POSITION_PLAYER_LEFT));
+    CopyBattlerDataToAIParty(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT));
     if (IsDoubleBattle())
-        CopyBattlerDataToAIParty(B_POSITION_PLAYER_RIGHT, GetTrainerFromBattlePosition(B_POSITION_PLAYER_RIGHT));
+        CopyBattlerDataToAIParty(GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT));
 
     // If player's partner is AI, save opponent mons
     if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
     {
-        CopyBattlerDataToAIParty(B_POSITION_OPPONENT_LEFT, GetTrainerFromBattlePosition(B_POSITION_OPPONENT_LEFT));
-        CopyBattlerDataToAIParty(B_POSITION_OPPONENT_RIGHT, GetTrainerFromBattlePosition(B_POSITION_OPPONENT_RIGHT));
+        CopyBattlerDataToAIParty(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT));
+        CopyBattlerDataToAIParty(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT));
     }
 
     // Find fainted mons
@@ -698,7 +697,6 @@ void Ai_InitPartyStruct(void)
 
 void Ai_UpdateSwitchInData(enum BattlerId battler)
 {
-    enum BattleTrainer trainer = GetBattlerTrainer(battler);
     struct AiPartyMon *aiMon = GetRecordedPartyMonData(battler);
 
     // See if the switched-in mon has been already in battle
@@ -721,7 +719,7 @@ void Ai_UpdateSwitchInData(enum BattlerId battler)
         ClearBattlerMoveHistory(battler);
         ClearBattlerAbilityHistory(battler);
         ClearBattlerItemEffectHistory(battler);
-        CopyBattlerDataToAIParty(GetBattlerPosition(battler), trainer);
+        CopyBattlerDataToAIParty(battler);
     }
 }
 

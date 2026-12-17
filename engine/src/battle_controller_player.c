@@ -2439,12 +2439,13 @@ static u32 CheckTypeEffectiveness(enum BattlerId battlerAtk, enum BattlerId batt
 
     bool32 alwaysConsider = IsBattlerAlly(battlerAtk, battlerDef) || IsAiFlagPresent(AI_FLAG_OMNISCIENT);
 
-    if (GetRecordedPartyMonData(battlerDef)->ability != ABILITY_NONE || alwaysConsider)
+    const struct AiPartyMon *recorded = alwaysConsider ? NULL : GetRecordedPartyMonData(battlerDef);
+    if (alwaysConsider || recorded->ability != ABILITY_NONE)
     {
         ctx.abilities[ctx.battlerDef] = GetBattlerAbility(battlerDef);
     }
 
-    if (GetRecordedPartyMonData(battlerDef)->holdEffect != HOLD_EFFECT_NONE || alwaysConsider)
+    if (alwaysConsider || recorded->holdEffect != HOLD_EFFECT_NONE)
     {
         ctx.holdEffects[ctx.battlerDef] = GetBattlerHoldEffect(battlerDef);
     }
