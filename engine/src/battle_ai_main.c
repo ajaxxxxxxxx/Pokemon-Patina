@@ -993,7 +993,7 @@ static void DoAIScoreProcessing(enum BattlerId battlerAtk, enum BattlerId battle
     for (u32 i = 0; i < MAX_MON_MOVES; i++)
     {
         enum Move move = gBattleMons[battlerAtk].moves[i];
-        if (move != MOVE_NONE && move != MOVE_UNAVAILABLE && AI_IsMoveBlockedByInsistent(battlerAtk, move))
+        if (IsMoveValid(move) && AI_IsMoveBlockedByInsistent(battlerAtk, move))
             gAiThinkingStruct->score[i] = 0;
     }
 }

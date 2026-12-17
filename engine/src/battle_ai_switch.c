@@ -1445,13 +1445,8 @@ void GetBestMonDynFuncExample(struct SwitchAiContext *switchContext)
 
 static bool32 CanBattlerConsiderSwitch(enum BattlerId battler)
 {
-    if (gBattleMons[battler].volatiles.wrapped)
-        return FALSE;
-    if (gBattleMons[battler].volatiles.escapePrevention)
-        return FALSE;
-    if (gBattleMons[battler].volatiles.root)
-        return FALSE;
-    if (gBattleStruct->battlerState[battler].commanderSpecies)
+    // Reuse the engine's volatile escape checks, including Jaw Lock.
+    if (!CanBattlerEscape(battler))
         return FALSE;
     if (HasAnyBattleFlags(BATTLE_TYPE_ARENA))
         return FALSE;

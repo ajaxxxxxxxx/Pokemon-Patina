@@ -524,7 +524,7 @@ static enum CancelerResult CancelerChoiceLock(struct BattleCalcValues *cv)
     enum HoldEffect holdEffect = GetBattlerHoldEffect(cv->battlerAtk);
 
     if (gChosenMove != MOVE_STRUGGLE
-     && (*choicedMoveAtk == MOVE_NONE || *choicedMoveAtk == MOVE_UNAVAILABLE)
+     && !IsMoveValid(*choicedMoveAtk)
      && (IsHoldEffectChoice(holdEffect) || cv->abilities[cv->battlerAtk] == ABILITY_GORILLA_TACTICS))
         *choicedMoveAtk = gChosenMove;
 
@@ -4438,7 +4438,7 @@ static enum MoveEndResult MoveEndDamagedEffectsBlock(struct BattleCalcValues *cv
                 break;
             case DAMAGED_EFFECTS_BLOCK_BEAK_BLAST:
                 if (IsBattlerUsingBeakBlast(battlerDef)
-                 && IsMoveMakingContact(cv->battlerAtk, battlerDef, cv->abilities[cv->battlerAtk], cv->holdEffects[cv->battlerAtk], cv->move)
+                 && !CanBattlerAvoidContactEffects(cv->battlerAtk, battlerDef, cv->abilities[cv->battlerAtk], cv->holdEffects[cv->battlerAtk], cv->move)
                  && CanBeBurned(cv->battlerAtk, cv->battlerAtk, cv->abilities[cv->battlerAtk]))
                 {
                     gBattleMons[cv->battlerAtk].status1 = STATUS1_BURN;
@@ -4686,7 +4686,11 @@ static enum MoveEndResult MoveEndUpdateLastMoves(struct BattleCalcValues *cv)
         {
             if (!gSpecialStatuses[cv->battlerAtk].dancerUsedMove)
             {
-                gLastMoves[cv->battlerAtk] = gChosenMove;
+                enum Move chosenMoveByPosition = GetBattlerChosenMove(cv->battlerAtk);
+                if (MoveHasAdditionalEffectSelf(chosenMoveByPosition, MOVE_EFFECT_SNATCH))
+                    gLastMoves[cv->battlerAtk] = chosenMoveByPosition;
+                else
+                    gLastMoves[cv->battlerAtk] = gChosenMove;
                 gLastResultingMoves[cv->battlerAtk] = cv->move;
                 if (IsSoundMove(cv->move))
                     gBattleMons[cv->battlerAtk].volatiles.usedSoundThisTurn = TRUE;
@@ -4703,7 +4707,7 @@ static enum MoveEndResult MoveEndUpdateLastMoves(struct BattleCalcValues *cv)
         {
             if (!gBattleStruct->unableToUseMove
              && !IsBattlerUnaffectedByMove(battlerDef)
-             && gChosenMove != MOVE_UNAVAILABLE
+             && IsMoveValid(gChosenMove)
              && !gSpecialStatuses[cv->battlerAtk].dancerUsedMove)
             {
                 gLastUsedMove = cv->move;
@@ -6509,7 +6513,7 @@ static enum MoveResult StatChangeBeforeChange(struct BattleCalcValues *cv)
             gBattlescriptCurrInstr = BattleScript_ButItFailed;
             return MOVE_RESULT_FAILURE;
         }
-        if (WillAnyStatChange() || gBattleMons[cv->battlerAtk].status1 != 0)
+        if (gBattleMons[cv->battlerAtk].status1 != 0)
         {
             u32 status = gBattleMons[cv->battlerAtk].status1;
             if (status & STATUS1_SLEEP)
@@ -6533,10 +6537,15 @@ static enum MoveResult StatChangeBeforeChange(struct BattleCalcValues *cv)
             if (cv->move == MOVE_FOCUSING_LENS)
                 gBattleStruct->moveResultFlags[cv->battlerAtk] = MOVE_RESULT_ATTEMPT_STAT_CHANGE;
             gBattleScripting.battler = cv->battlerAtk;
-            gBattleMons[gBattlerAttacker].status1 = 0;
+            gBattleMons[cv->battlerAtk].status1 = 0;
             BtlController_EmitSetMonData(cv->battlerAtk, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0, sizeof(gBattleMons[cv->battlerAtk].status1), &gBattleMons[cv->battlerAtk].status1);
             MarkBattlerForControllerExec(cv->battlerAtk);
             BattleScriptCall(BattleScript_TakeHeart);
+            return MOVE_RESULT_RUN_SCRIPT_INCREMENT;
+        }
+        else if (WillAnyStatChange())
+        {
+            BattleScriptCall(BattleScript_PlayMoveAnim);
             return MOVE_RESULT_RUN_SCRIPT_INCREMENT;
         }
         break;
@@ -6854,7 +6863,7 @@ static enum Move GetMirrorMoveMove(void)
     }
 
     move = gBattleStruct->lastTakenMove[gBattlerAttacker];
-    if ((move == MOVE_NONE || move == MOVE_UNAVAILABLE) && validMovesCount != 0)
+    if (!IsMoveValid(move) && validMovesCount != 0)
         move = validMoves[Random() % validMovesCount];
 
     // The submove canceler handles Z conversion after recording the base move.

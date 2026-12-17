@@ -611,18 +611,18 @@ SINGLE_BATTLE_TEST("Future Sight type is changed by Normalize when user is on fi
 DOUBLE_BATTLE_TEST("Future Sight doesn't print an erroneous failure message in doubles")
 {
     GIVEN {
-        ASSUME(GetSpeciesType(SPECIES_POOCHYENA, 0) == TYPE_DARK);
-        PLAYER(SPECIES_WOBBUFFET);
+        ASSUME(GetSpeciesType(SPECIES_GASTLY, 0) == TYPE_GHOST);
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_NORMALIZE); }
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_POOCHYENA);
+        OPPONENT(SPECIES_GASTLY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_FUTURE_SIGHT, target: opponentLeft); }
         TURN {}
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, playerLeft);
-        NOT MESSAGE("It doesn't affect the opposing Poochyena…");
+        NOT MESSAGE("It doesn't affect the opposing Gastly…");
     }
 }
 

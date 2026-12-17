@@ -26,3 +26,5 @@ Integration base: 67cfd391517ab258f605391a9accfcb87b0ec19d
 Existing generation selections and Patina type chart unchanged. Inverse terrain participation remains physical grounding; inverse type effectiveness does not invert ability/item immunities. Spooky terrain and other Patina type modifiers remain intact. Iron Ball documentation reflects upstream neutral Ground behavior. No gameplay changes to EXP split/share or personal progression cap.
 
 Static source comparison only. Full compilation and test execution remain pending the consolidated validation batch. No test execution or workflow dispatch in this batch.
+
+Clarification for future batches: inverse battles are recurring encounter-specific battles, not Patina's default format. Batch 9's inverse corrections apply when such a battle is selected.

@@ -1085,7 +1085,7 @@ static void HandleSetEffectEerieSpell(struct BattleCalcValues *cv, struct SetEff
 {
     enum Move moveToReduce = gLastMoves[se->effectBattler];
 
-    if (moveToReduce == MOVE_NONE || moveToReduce == MOVE_UNAVAILABLE)
+    if (!IsMoveValid(moveToReduce))
         return;
 
     if (IsMaxMove(moveToReduce))
@@ -2209,7 +2209,7 @@ static void HandleSetEffectDisable(struct BattleCalcValues *cv, struct SetEffect
         BattleScriptPushAndSet(se->script, BattleScript_AromaVeilProtectsRet);
     }
     else if (gBattleMons[se->effectBattler].volatiles.disabledMove != MOVE_NONE
-          || moveToDisable == MOVE_NONE
+          || !IsMoveValid(moveToDisable)
           || !HasBattlerValidMoveToDisable(se->effectBattler, moveToDisable))
     {
         SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
@@ -2713,8 +2713,7 @@ static void HandleSetEffectSketch(struct BattleCalcValues *cv, struct SetEffect 
     enum Move moveToSketch = gLastPrintedMoves[se->effectBattler];
 
     if (gBattleMons[cv->battlerAtk].volatiles.transformed
-     || moveToSketch == MOVE_UNAVAILABLE
-     || moveToSketch == MOVE_NONE
+     || !IsMoveValid(moveToSketch)
      || !CanMoveBeSketched(cv->battlerAtk, moveToSketch)
      || IsMoveSketchBanned(moveToSketch))
     {
@@ -3756,12 +3755,12 @@ static void HandleSetEffectAfterYou(struct BattleCalcValues *cv, struct SetEffec
 
 static void HandleSetEffectReflectType(struct BattleCalcValues *cv, struct SetEffect *se)
 {
-    enum Species targetBaseSpecies = GetBaseSpecies(gBattleMons[se->effectBattler].species);
+    enum Species userBaseSpecies = GetBaseSpecies(gBattleMons[cv->battlerAtk].species);
     enum Type targetTypes[3];
     GetBattlerTypes(se->effectBattler, FALSE, targetTypes);
 
-    bool32 speciesTypeImmutable = targetBaseSpecies == SPECIES_ARCEUS
-                               || targetBaseSpecies == SPECIES_SILVALLY;
+    bool32 speciesTypeImmutable = userBaseSpecies == SPECIES_ARCEUS
+                               || userBaseSpecies == SPECIES_SILVALLY;
 
     bool32 isTeraActive = GetActiveGimmick(cv->battlerAtk) == GIMMICK_TERA;
 
