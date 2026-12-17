@@ -77,19 +77,25 @@ SINGLE_BATTLE_TEST("Stone Axe sets up hazards after any ability activation")
     }
 }
 
-SINGLE_BATTLE_TEST("Stone Axe fails to set up hazards if user faints")
+SINGLE_BATTLE_TEST("Stone Axe hazard placement after user faints follows configured timing")
 {
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) { HP(1); }
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_ROCKY_HELMET); }
+        OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_STONE_AXE); SEND_OUT(player, 1); }
+        TURN { SWITCH(opponent, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STONE_AXE, player);
         ITEM_POPUP(opponent, ITEM_ROCKY_HELMET);
         HP_BAR(player);
-        NOT MESSAGE("Pointed stones float in the air on the opposing side!");
+        SEND_IN_MESSAGE("Wobbuffet");
+        if (GetConfig(B_FAINT_MOVE_EFFECT_TIMING) >= GEN_CHAMPIONS)
+            HP_BAR(opponent);
+        else
+            NOT HP_BAR(opponent);
     }
 }
 

@@ -355,3 +355,25 @@ DOUBLE_BATTLE_TEST("Patina Secret Ward charges the user rather than the ally")
         EXPECT_EQ(playerRight->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE + 3);
     }
 }
+
+SINGLE_BATTLE_TEST("Patina Tar Pit traps at the shared binding-move timing only on a hit")
+{
+    bool32 protect;
+    PARAMETRIZE { protect = FALSE; }
+    PARAMETRIZE { protect = TRUE; }
+    GIVEN {
+        ASSUME(MoveHasAdditionalEffect(MOVE_TAR_PIT, MOVE_EFFECT_WRAP));
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(100); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(50); MaxHP(500); HP(500); }
+    } WHEN {
+        TURN {
+            if (protect)
+                MOVE(opponent, MOVE_PROTECT);
+            MOVE(player, MOVE_TAR_PIT, hit: TRUE, criticalHit: FALSE);
+        }
+    } THEN {
+        EXPECT_EQ(!!opponent->volatiles.wrapped, !protect);
+        if (!protect)
+            EXPECT_EQ(opponent->volatiles.wrappedMove, MOVE_TAR_PIT);
+    }
+}

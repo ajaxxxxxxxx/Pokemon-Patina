@@ -66,3 +66,20 @@ SINGLE_BATTLE_TEST("Patina Persistent extends terrain from five to seven turns")
         MESSAGE("The magic terrain faded.");
     }
 }
+
+SINGLE_BATTLE_TEST("Patina Insistent recognizes terrain removal at the new effect timing")
+{
+    enum Ability ability;
+    PARAMETRIZE { ability = ABILITY_TELEPATHY; }
+    PARAMETRIZE { ability = ABILITY_INSISTENT; }
+    GIVEN {
+        ASSUME(MoveHasAdditionalEffect(MOVE_ICE_SPINNER, MOVE_EFFECT_REMOVE_TERRAIN));
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ability); Speed(100); MaxHP(500); HP(500); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(50); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_ENCHANTED_TERRAIN); }
+        TURN { MOVE(opponent, MOVE_ICE_SPINNER, hit: TRUE, criticalHit: FALSE); }
+    } THEN {
+        EXPECT_EQ((u32)gFieldTimers.terrain, ability == ABILITY_INSISTENT ? B_TERRAIN_ENCHANTED : B_TERRAIN_NONE);
+    }
+}
