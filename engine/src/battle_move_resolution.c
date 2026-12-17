@@ -4095,10 +4095,7 @@ static bool32 IsDamageMoveSelfStatChange(bool32 isSelf, enum MoveEffect moveEffe
 // Resolve the Magic-user spell after damage, not in the pre-attack Brick Break path.
 static bool32 TryMagicMysticalFireScreens(struct BattleCalcValues *cv, enum BattlerId effectBattler)
 {
-    if ((cv->move != MOVE_STRIP_COATING
-      && (cv->move != MOVE_MYSTICAL_FIRE
-       || !IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC)
-       || !IsSpellMove(cv->move)))
+    if (!MoveBreaksScreensAfterHit(cv->battlerAtk, cv->move)
      || !ShouldApplyAfterHitEffects(cv->battlerAtk, effectBattler)
      || !IsBattlerTurnDamaged(effectBattler, INCLUDING_SUBSTITUTES))
         return FALSE;

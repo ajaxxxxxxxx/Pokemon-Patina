@@ -3012,11 +3012,11 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     case EFFECT_OVERWRITE_TYPE:
     {
         enum Type types[3];
-        enum Type typeArg = GetMoveArgType(move);
+        enum Type replacement[3];
 
         GetBattlerTypes(battlerDef, FALSE, types);
         if (PartnerMoveIsSameAsAttacker(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove)
-            || (types[0] == typeArg && types[1] == typeArg && types[2] == TYPE_MYSTERY))
+            || !GetMoveTypeOverwriteResult(battlerAtk, move, GetMoveArgType(move), types, replacement))
             ADJUST_SCORE(-10);    // target type is already the same
         break;
     }
@@ -4144,13 +4144,17 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 }
                 break;
             case EFFECT_OVERWRITE_TYPE:
+            {
+                enum Type types[3], replacement[3];
+                GetBattlerTypes(battlerAtkPartner, FALSE, types);
                 if (atkPartnerAbility == ABILITY_WONDER_GUARD
-                 && !IS_BATTLER_OF_TYPE(battlerAtkPartner, GetMoveArgType(move))
+                 && GetMoveTypeOverwriteResult(battlerAtk, move, GetMoveArgType(move), types, replacement)
                  && GetActiveGimmick(battlerAtkPartner) != GIMMICK_TERA)
                 {
                     RETURN_SCORE_PLUS(WEAK_EFFECT);
                 }
                 break;
+            }
             case EFFECT_INSTRUCT:
                 {
                     enum Move instructedMove = aiData->lastUsedMove[battlerAtkPartner];
@@ -4842,11 +4846,11 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     case MOVE_HARMONIZE:
         if (HasDamagingMoveOfType(battlerAtk, TYPE_SOUND))
             ADJUST_SCORE(WEAK_EFFECT);
-        if (HasBattlerSideMoveSuperEffectiveAgainstType(battlerAtk, battlerDef, TYPE_SOUND))
+        if (HasBattlerSideMoveSuperEffectiveAfterTypeOverwrite(battlerAtk, battlerDef, move))
             ADJUST_SCORE(DECENT_EFFECT);
         return score;
     case MOVE_NEUTRALIZE:
-        if (HasBattlerSideMoveSuperEffectiveAgainstType(battlerAtk, battlerDef, TYPE_NORMAL))
+        if (HasBattlerSideMoveSuperEffectiveAfterTypeOverwrite(battlerAtk, battlerDef, move))
             ADJUST_SCORE(DECENT_EFFECT);
         return score;
     case MOVE_RESONATE:
@@ -4867,8 +4871,10 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         if (ShouldBoostCritRate(battlerAtk, battlerDef))
             ADJUST_SCORE(GOOD_EFFECT);
         return score;
+    case MOVE_MYSTICAL_FIRE:
     case MOVE_STRIP_COATING:
-        if (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_SCREEN_ANY)
+        if (MoveBreaksScreensAfterHit(battlerAtk, move)
+         && (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_SCREEN_ANY))
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case MOVE_SHATTER:
@@ -5910,7 +5916,6 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
                 ADJUST_SCORE(BAD_EFFECT);
         }
         break;
-        break;
     case EFFECT_TRICK_ROOM:
         if (!(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_POWERFUL_STATUS))
         {
@@ -6001,7 +6006,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_OVERWRITE_TYPE:
-        if (HasBattlerSideMoveSuperEffectiveAgainstType(battlerAtk, battlerDef, GetMoveArgType(move)))
+        if (HasBattlerSideMoveSuperEffectiveAfterTypeOverwrite(battlerAtk, battlerDef, move))
             ADJUST_SCORE(DECENT_EFFECT); // Get some super effective moves
         break;
     case EFFECT_THIRD_TYPE:

@@ -186,3 +186,48 @@ AI_SINGLE_BATTLE_TEST("Patina Prismatic Burst AI damage is deterministic")
         EXPECT_EQ(effectiveness1, effectiveness2);
     }
 }
+
+SINGLE_BATTLE_TEST("Patina shared overwrite projection preserves other target types")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_CELEBRATE); }
+    } THEN {
+        const enum Type types[3] = {TYPE_POISON, TYPE_GHOST, TYPE_FLYING};
+        enum Type replacement[3];
+        EXPECT(GetMoveTypeOverwriteResult(B_BATTLER_0, MOVE_HARMONIZE, TYPE_SOUND, types, replacement));
+        EXPECT_EQ(replacement[0], TYPE_SOUND);
+        EXPECT_EQ(replacement[1], TYPE_GHOST);
+        EXPECT_EQ(replacement[2], TYPE_FLYING);
+        EXPECT(GetMoveTypeOverwriteResult(B_BATTLER_0, MOVE_NEUTRALIZE, TYPE_NORMAL, types, replacement));
+        EXPECT_EQ(replacement[0], TYPE_NORMAL);
+        EXPECT_EQ(replacement[1], TYPE_GHOST);
+        EXPECT_EQ(replacement[2], TYPE_FLYING);
+        EXPECT(!GetMoveTypeOverwriteResult(B_BATTLER_0, MOVE_DEHARMONIZE, TYPE_NORMAL, types, replacement));
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Magic Powder projection and post-hit screen removal respect Magic typing")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_DELPHOX);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_CELEBRATE); }
+    } THEN {
+        const enum Type types[3] = {TYPE_WATER, TYPE_FLYING, TYPE_MYSTERY};
+        enum Type replacement[3];
+        EXPECT(GetMoveTypeOverwriteResult(B_BATTLER_0, MOVE_MAGIC_POWDER, TYPE_PSYCHIC, types, replacement));
+        EXPECT_EQ(replacement[0], TYPE_PSYCHIC);
+        EXPECT_EQ(replacement[1], TYPE_PSYCHIC);
+        EXPECT(GetMoveTypeOverwriteResult(B_BATTLER_1, MOVE_MAGIC_POWDER, TYPE_PSYCHIC, types, replacement));
+        EXPECT_EQ(replacement[0], TYPE_MAGIC);
+        EXPECT_EQ(replacement[1], TYPE_MAGIC);
+        EXPECT_EQ(replacement[2], TYPE_MYSTERY);
+        EXPECT(!MoveBreaksScreensAfterHit(B_BATTLER_0, MOVE_MYSTICAL_FIRE));
+        EXPECT(MoveBreaksScreensAfterHit(B_BATTLER_1, MOVE_MYSTICAL_FIRE));
+        EXPECT(MoveBreaksScreensAfterHit(B_BATTLER_0, MOVE_STRIP_COATING));
+    }
+}

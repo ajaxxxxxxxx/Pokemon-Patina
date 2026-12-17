@@ -10249,6 +10249,43 @@ void GetBattlerTypes(enum BattlerId battler, bool32 ignoreTera, enum Type types[
     }
 }
 
+// Pure type projection shared by move resolution and AI coverage evaluation.
+bool32 GetMoveTypeOverwriteResult(enum BattlerId battlerAtk, enum Move move, enum Type typeToSet, const enum Type types[3], enum Type replacement[3])
+{
+    for (u32 i = 0; i < 3; i++)
+        replacement[i] = types[i];
+
+    switch (move)
+    {
+    case MOVE_HARMONIZE:
+        replacement[0] = TYPE_SOUND;
+        if (types[1] == types[0])
+            replacement[1] = TYPE_SOUND;
+        break;
+    case MOVE_DEHARMONIZE:
+    case MOVE_NEUTRALIZE:
+        for (u32 i = 0; i < 3; i++)
+            if ((move == MOVE_DEHARMONIZE && types[i] == TYPE_SOUND)
+             || (move == MOVE_NEUTRALIZE && (types[i] == TYPE_ACID || types[i] == TYPE_POISON)))
+                replacement[i] = TYPE_NORMAL;
+        break;
+    default:
+        if (move == MOVE_MAGIC_POWDER && IS_BATTLER_OF_TYPE(battlerAtk, TYPE_MAGIC))
+            typeToSet = TYPE_MAGIC;
+        replacement[0] = replacement[1] = typeToSet;
+        replacement[2] = TYPE_MYSTERY;
+        // Ordinary overwrites fail if the two main types already match.
+        return types[0] != typeToSet || types[1] != typeToSet;
+    }
+    return replacement[0] != types[0] || replacement[1] != types[1] || replacement[2] != types[2];
+}
+
+bool32 MoveBreaksScreensAfterHit(enum BattlerId battlerAtk, enum Move move)
+{
+    return move == MOVE_STRIP_COATING
+        || (move == MOVE_MYSTICAL_FIRE && IS_BATTLER_OF_TYPE(battlerAtk, TYPE_MAGIC) && IsSpellMove(move));
+}
+
 void RemoveBattlerType(enum BattlerId battler, enum Type type)
 {
     u32 i;

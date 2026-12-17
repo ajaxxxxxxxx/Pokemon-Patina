@@ -3005,7 +3005,7 @@ bool32 HasBattlerSideMoveWithEffect(enum BattlerId battler, enum BattleMoveEffec
     return FALSE;
 }
 
-static bool32 HasDamagingMoveSuperEffectiveAgainstType(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Type newType)
+static bool32 HasDamagingMoveSuperEffectiveAgainstTypes(enum BattlerId battlerAtk, enum BattlerId battlerDef, const enum Type types[3])
 {
     enum Move *moves = GetMovesArray(battlerAtk);
     enum Type savedTypes[3];
@@ -3014,15 +3014,14 @@ static bool32 HasDamagingMoveSuperEffectiveAgainstType(enum BattlerId battlerAtk
 
     // Change target to the new type
     AI_StoreBattlerTypes(battlerDef, savedTypes);
-    gBattleMons[battlerDef].types[0] = newType;
-    gBattleMons[battlerDef].types[1] = newType;
-    gBattleMons[battlerDef].types[2] = TYPE_MYSTERY;
+    for (u32 i = 0; i < 3; i++)
+        gBattleMons[battlerDef].types[i] = types[i];
 
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
         enum Move move = moves[moveIndex];
 
-        if (IsMoveUnusable(moveIndex, move, moveLimitations) || IsBattleMoveStatus(move))
+        if (IsMoveUnusable(moveIndex, move, moveLimitations) || GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
             continue;
         if (AI_GetMoveEffectiveness(move, battlerAtk, battlerDef) >= UQ_4_12(2.0))
         {
@@ -3036,14 +3035,18 @@ static bool32 HasDamagingMoveSuperEffectiveAgainstType(enum BattlerId battlerAtk
     return result;
 }
 
-// Checks if the user or its partner has a damaging super-effective move against the given type
-bool32 HasBattlerSideMoveSuperEffectiveAgainstType(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Type newType)
+// Checks usable coverage against the actual projected target types.
+bool32 HasBattlerSideMoveSuperEffectiveAfterTypeOverwrite(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
 {
-    enum BattlerId partner = GetPartnerBattler(battlerAtk);
+    enum Type types[3], replacement[3];
+    GetBattlerTypes(battlerDef, FALSE, types);
+    if (!GetMoveTypeOverwriteResult(battlerAtk, move, GetMoveArgType(move), types, replacement))
+        return FALSE;
 
-    if (HasDamagingMoveSuperEffectiveAgainstType(battlerAtk, battlerDef, newType))
+    if (HasDamagingMoveSuperEffectiveAgainstTypes(battlerAtk, battlerDef, replacement))
         return TRUE;
-    if (IsBattlerAlive(partner) && HasDamagingMoveSuperEffectiveAgainstType(partner, battlerDef, newType))
+    if (HasPartnerIgnoreFlags(battlerAtk)
+     && HasDamagingMoveSuperEffectiveAgainstTypes(GetPartnerBattler(battlerAtk), battlerDef, replacement))
         return TRUE;
     return FALSE;
 }
@@ -4555,6 +4558,8 @@ static u32 GetAIEffectGroup(enum BattleMoveEffects effect)
 static u32 GetAIEffectGroupFromMove(enum BattlerId battler, enum Move move)
 {
     u32 aiEffect = GetAIEffectGroup(GetMoveEffect(move));
+    if (MoveBreaksScreensAfterHit(battler, move))
+        aiEffect |= AI_EFFECT_BREAK_SCREENS;
 
     u32 additionalEffectCount = GetMoveAdditionalEffectCount(move);
     for (u32 effectIndex = 0; effectIndex < additionalEffectCount; effectIndex++)
@@ -4576,6 +4581,9 @@ static u32 GetAIEffectGroupFromMove(enum BattlerId battler, enum Move move)
         case MOVE_EFFECT_GRASSY_TERRAIN:
         case MOVE_EFFECT_MISTY_TERRAIN:
         case MOVE_EFFECT_PSYCHIC_TERRAIN:
+        case MOVE_EFFECT_CORROSIVE_TERRAIN:
+        case MOVE_EFFECT_ENCHANTED_TERRAIN:
+        case MOVE_EFFECT_SPOOKY_TERRAIN:
             aiEffect |= AI_EFFECT_TERRAIN;
             break;
         case MOVE_EFFECT_DEFOG:
