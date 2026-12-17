@@ -587,10 +587,12 @@ static enum CancelerResult CancelerCallSubmove(struct BattleCalcValues *cv)
 
     if (calledMove != MOVE_NONE)
     {
+        // Resolve a copied Max Move to its ordinary move before recording or converting it.
+        if (cv->moveEffect == EFFECT_COPYCAT && IsMaxMove(calledMove))
+            calledMove = gBattleStruct->lastUsedBaseMove;
+        gBattleStruct->baseMove = calledMove;
         if (GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE && GetMoveCategory(calledMove) != DAMAGE_CATEGORY_STATUS)
             calledMove = GetTypeBasedZMove(calledMove);
-        if (cv->moveEffect == EFFECT_COPYCAT && IsMaxMove(calledMove))
-            calledMove = gBattleStruct->dynamax.lastUsedBaseMove;
 
         gBattleStruct->submoveAnnouncement = SUBMOVE_SUCCESS;
         gCalledMove = calledMove;
@@ -4704,8 +4706,7 @@ static enum MoveEndResult MoveEndUpdateLastMoves(struct BattleCalcValues *cv)
              && !gSpecialStatuses[cv->battlerAtk].dancerUsedMove)
             {
                 gLastUsedMove = cv->move;
-                if (IsMaxMove(cv->move))
-                    gBattleStruct->dynamax.lastUsedBaseMove = gBattleStruct->dynamax.baseMoves[cv->battlerAtk];
+                gBattleStruct->lastUsedBaseMove = gBattleStruct->baseMove;
             }
 
             if (cv->battlerAtk == battlerDef || IsBattlerMoveResultSet(battlerDef, MOVE_RESULT_NOT_TARGETED))
@@ -6968,9 +6969,7 @@ static enum Move GetMirrorMoveMove(void)
     if ((move == MOVE_NONE || move == MOVE_UNAVAILABLE) && validMovesCount != 0)
         move = validMoves[Random() % validMovesCount];
 
-    if (GetActiveGimmick(gBattlerAttacker) == GIMMICK_Z_MOVE && GetMoveCategory(move) != DAMAGE_CATEGORY_STATUS)
-        move = GetTypeBasedZMove(move);
-
+    // The submove canceler handles Z conversion after recording the base move.
     return move;
 }
 

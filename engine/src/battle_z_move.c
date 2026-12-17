@@ -1,6 +1,8 @@
 #include "global.h"
 #include "malloc.h"
 #include "battle.h"
+#include "battle_main.h"
+#include "battle_util.h"
 #include "pokemon.h"
 #include "battle_ai_record.h"
 #include "battle_controllers.h"
@@ -113,6 +115,9 @@ bool32 IsZMove(enum Move move)
 
 bool32 CanUseZMove(enum BattlerId battler)
 {
+    if (!TESTING && !B_Z_MOVE)
+        return FALSE;
+
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
     enum BattlerPosition position = GetBattlerPosition(battler);
 
@@ -142,6 +147,15 @@ bool32 CanUseZMove(enum BattlerId battler)
     return TRUE;
 }
 
+static enum Move GetZMoveForType(enum Type moveType)
+{
+    if (moveType >= NUMBER_OF_MON_TYPES)
+        moveType = TYPE_MYSTERY;
+    if (gTypesInfo[moveType].zMove == MOVE_NONE)
+        return gTypesInfo[TYPE_NONE].zMove;
+    return gTypesInfo[moveType].zMove;
+}
+
 enum Move GetUsableZMove(enum BattlerId battler, enum Move move)
 {
     enum Item item = gBattleMons[battler].item;
@@ -154,7 +168,17 @@ enum Move GetUsableZMove(enum BattlerId battler, enum Move move)
             return zMove;  // Signature z move exists
 
         if (move != MOVE_NONE && zMove != MOVE_Z_STATUS && GetMoveType(move) == GetItemSecondaryId(item))
+        {
+            // Direct Z-Weather Ball uses current weather; eligibility still uses its base type.
+            // Resolve without reading/writing the global type from another move or battler.
+            if (GetMoveEffect(move) == EFFECT_WEATHER_BALL)
+            {
+                enum Type type = GetDynamicMoveType(GetBattlerMon(battler), move, battler,
+                    GetBattlerAbility(battler), holdEffect, MON_IN_BATTLE);
+                return GetZMoveForType(type == TYPE_NONE ? GetMoveType(move) : type);
+            }
             return GetTypeBasedZMove(move);
+        }
     }
 
     return MOVE_NONE;
@@ -173,7 +197,7 @@ bool32 IsViableZMove(enum BattlerId battler, enum Move move)
 
     item = gBattleMons[battler].item;
 
-    if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_Z_MOVE)
+    if (GetUsableGimmick(battler) != GIMMICK_Z_MOVE)
         return FALSE;
 
     for (moveSlotIndex = 0; moveSlotIndex < MAX_MON_MOVES; moveSlotIndex++)
@@ -204,27 +228,16 @@ bool32 IsViableZMove(enum BattlerId battler, enum Move move)
     return FALSE;
 }
 
-void AssignUsableZMoves(enum BattlerId battler, enum Move *moves)
+bool32 TryChangeZTrigger(enum BattlerId battler, enum MoveSlot moveSlot)
 {
-    u32 i;
-    gBattleStruct->zmove.possibleZMoves[battler] = 0;
-    for (i = 0; i < MAX_MON_MOVES; i++)
-    {
-        if (moves[i] != MOVE_NONE && IsViableZMove(battler, moves[i]))
-            gBattleStruct->zmove.possibleZMoves[battler] |= 1u << i;
-    }
-}
+    bool32 viableZMove = IsViableZMove(battler, gBattleMons[battler].moves[moveSlot]);
 
-bool32 TryChangeZTrigger(enum BattlerId battler, enum MoveSlot moveIndex)
-{
-    bool32 viableZMove = (gBattleStruct->zmove.possibleZMoves[battler] & (1u << moveIndex)) != 0;
-
-    if (gBattleStruct->zmove.viable && !viableZMove)
+    if (gBattleStruct->zMoveViable && !viableZMove)
         HideGimmickTriggerSprite();   // Was a viable z move, now is not -> slide out
-    else if (!gBattleStruct->zmove.viable && viableZMove)
+    else if (!gBattleStruct->zMoveViable && viableZMove)
         CreateGimmickTriggerSprite(battler);   // Was not a viable z move, now is -> slide back in
 
-    gBattleStruct->zmove.viable = viableZMove;
+    gBattleStruct->zMoveViable = viableZMove;
 
     return viableZMove;
 }
@@ -245,19 +258,9 @@ enum Move GetSignatureZMove(enum Move move, enum Species species, enum Item item
 
 enum Move GetTypeBasedZMove(enum Move move)
 {
-    enum Type moveType = GetMoveType(move);
-
-    if (moveType >= NUMBER_OF_MON_TYPES)
-        moveType = TYPE_MYSTERY;
-
-    // Z-Weather Ball changes types, however Revelation Dance, -ate ability affected moves, and Hidden Power do not
-    if (gBattleStruct->dynamicMoveType && GetMoveEffect(move) == EFFECT_WEATHER_BALL)
-        moveType = gBattleStruct->dynamicMoveType;
-
-    // Get Z-Move from type
-    if (gTypesInfo[moveType].zMove == MOVE_NONE) // failsafe
-        return gTypesInfo[0].zMove;
-    return gTypesInfo[moveType].zMove;
+    // Called attacks (including called Weather Ball) convert from their base type.
+    // Direct Weather Ball is handled in GetUsableZMove.
+    return GetZMoveForType(GetMoveType(move));
 }
 
 bool32 MoveSelectionDisplayZMove(enum Move zmove, enum BattlerId battler)
@@ -267,7 +270,7 @@ bool32 MoveSelectionDisplayZMove(enum Move zmove, enum BattlerId battler)
     enum Move move = moveInfo->moves[gMoveSelectionCursor[battler]];
 
     PlaySE(SE_SELECT);
-    gBattleStruct->zmove.viewing = TRUE;
+    gBattleStruct->zMoveViewing = TRUE;
     if (zmove != MOVE_NONE)
     {
         // Clear move slots
@@ -523,7 +526,7 @@ void SetZEffect(const u8 *nextInstr)
         }
         break;
     case Z_EFFECT_RESTORE_REPLACEMENT_HP:
-        gBattleStruct->zmove.healReplacement |= 1u << gBattlerAttacker;
+        gBattleStruct->battlerState[gBattlerAttacker].zMoveHealReplacement = TRUE;
         BattleScriptPush(nextInstr);
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_Z_HP_TRAP;
         gBattlescriptCurrInstr = BattleScript_ZEffectPrintString;

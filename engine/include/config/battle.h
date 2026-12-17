@@ -388,6 +388,12 @@
 #define B_CATCH_SWAP_INTO_PARTY     GEN_6 // In Gen7+, the option to swap caught Pokémon into the party will appear, allowing you to send a different Pokémon to the Box.
 #define B_CATCH_SWAP_CHECK_HMS      TRUE       // If set to TRUE, the catch swap feature above will prevent returning Pokémon to the Box if they know HMs.
 
+// Gimmick activation gates (tests still exercise all gimmicks).
+#define B_MEGA      TRUE
+#define B_Z_MOVE    TRUE
+#define B_DYNAMAX   FALSE // Patina does not enable Dynamax battles.
+#define B_TERASTAL  TRUE  // Retain existing orb and explicit trainer eligibility checks.
+
 // Other settings
 #define B_MULTI_BATTLE_WHITEOUT         GEN_LATEST // In Gen4+, Multi Battles end when the player as well as their partner don't have any Pokémon left.
 #define B_EVOLUTION_AFTER_WHITEOUT      GEN_LATEST // In Gen6+, Pokémon that qualify for evolution after battle will evolve even if the player loses.

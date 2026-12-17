@@ -359,6 +359,8 @@ SINGLE_BATTLE_TEST("(Z-MOVE) Z-Weather Ball transforms into different Z-Moves ba
     PARAMETRIZE { weatherMove = MOVE_SUNNY_DAY;   zMove = gTypesInfo[TYPE_FIRE].zMove; }
     PARAMETRIZE { weatherMove = MOVE_SANDSTORM;   zMove = gTypesInfo[TYPE_ROCK].zMove; }
     PARAMETRIZE { weatherMove = MOVE_HAIL;        zMove = gTypesInfo[TYPE_ICE].zMove; }
+    PARAMETRIZE { weatherMove = MOVE_ACID_RAIN;   zMove = gTypesInfo[TYPE_ACID].zMove; }
+    PARAMETRIZE { weatherMove = MOVE_METEOR_SHOWER; zMove = gTypesInfo[TYPE_COSMIC].zMove; }
     GIVEN {
         ASSUME(GetMoveType(MOVE_WEATHER_BALL) == TYPE_NORMAL);
         PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_NORMALIUM_Z); }
@@ -1052,6 +1054,51 @@ SINGLE_BATTLE_TEST("Z-Move: Z-SleepTalk triggers the z-move of the randomly chos
         TURN { MOVE(player, MOVE_SLEEP_TALK, gimmick: GIMMICK_Z_MOVE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, gTypesInfo[type].zMove, player);
+    }
+}
+
+SINGLE_BATTLE_TEST("Z-Move: Z-Copycat preserves the called move's Z-Move power", s16 damage)
+{
+    enum Move move;
+    PARAMETRIZE { move = MOVE_MEGA_KICK; }
+    PARAMETRIZE { move = MOVE_COPYCAT; }
+
+    GIVEN {
+        ASSUME(GetMovePower(MOVE_MEGA_KICK) == 120);
+        ASSUME(GetMoveType(MOVE_MEGA_KICK) == TYPE_NORMAL);
+        ASSUME(GetMoveType(MOVE_COPYCAT) == TYPE_NORMAL);
+        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_NORMALIUM_Z); Speed(1); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_MEGA_KICK); MOVE(player, move, gimmick: GIMMICK_Z_MOVE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_MEGA_KICK, opponent);
+        HP_BAR(player);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, player);
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_EQ(results[0].damage, results[1].damage);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina: Z-Metronome resolves the called attack rather than the Magic status caller")
+{
+    enum Move calledMove;
+    enum Type calledType;
+    PARAMETRIZE { calledMove = MOVE_SCRATCH; calledType = TYPE_NORMAL; }
+    PARAMETRIZE { calledMove = MOVE_FLAMETHROWER; calledType = TYPE_FIRE; }
+
+    GIVEN {
+        ASSUME(GetMoveType(MOVE_METRONOME) == TYPE_MAGIC);
+        ASSUME(GetMoveType(calledMove) == calledType);
+        PLAYER(SPECIES_UNOWN) { Item(ITEM_MAGICIUM_Z); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_METRONOME, gimmick: GIMMICK_Z_MOVE, WITH_RNG(RNG_METRONOME, calledMove)); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ZMOVE_ACTIVATE, player);
+        ANIMATION(ANIM_TYPE_MOVE, gTypesInfo[calledType].zMove, player);
+        HP_BAR(opponent);
     }
 }
 

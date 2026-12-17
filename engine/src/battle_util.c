@@ -640,7 +640,7 @@ void HandleAction_UseMove(void)
     }
 
     SetTypeBeforeUsingMove(gChosenMove, gBattlerAttacker, GetBattlerAbility(gBattlerAttacker), GetBattlerHoldEffect(gBattlerAttacker));
-    gBattleStruct->baseMove = gCurrentMove;
+    gBattleStruct->baseMove = gBattleStruct->baseMoves[gBattlerAttacker] = gCurrentMove;
 
     // check Z-Move used
     if (gimmick == GIMMICK_Z_MOVE
@@ -1353,7 +1353,7 @@ static bool32 SetCantSelectScript(enum BattlerId battler, enum Move move, const 
 static bool32 IsGimmickChosenForAction(enum BattlerId battler, enum Gimmick gimmick)
 {
     return (gBattleResources->bufferB[battler][2] & RET_GIMMICK)
-         && gBattleStruct->gimmick.usableGimmick[battler] == gimmick;
+         && GetUsableGimmick(battler) == gimmick;
 }
 
 u32 TrySetCantSelectMoveBattleScript(enum BattlerId battler)
@@ -4862,8 +4862,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 gBattleStruct->battlerState[battler].commandingDondozo = TRUE;
                 gBattleStruct->battlerState[partner].commanderSpecies = gBattleMons[battler].species;
                 gBattleMons[battler].volatiles.semiInvulnerable = STATE_COMMANDER;
-                if ((gBattleStruct->gimmick.toActivate & (1u << battler)) && gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_NONE)
-                    gBattleStruct->gimmick.toActivate &= ~(1u << battler);
+                if (gBattleStruct->gimmick.toActivate[battler] != GIMMICK_NONE)
+                    gBattleStruct->gimmick.toActivate[battler] = GIMMICK_NONE;
 
                 struct Volatiles *vol = &gBattleMons[battler].volatiles;
                 if (vol->confusionTimer > 0 && vol->confusionTimer != PERMANENT_VOLATILE)
@@ -6766,6 +6766,7 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
          || GetConfig(B_RETURN_FRUSTRATION_DMG) >= GEN_3)
             basePower = 1;
     }
+
     return basePower;
 }
 
@@ -8932,6 +8933,9 @@ bool32 DoesSpeciesUseHoldItemToChangeForm(enum Species species, enum Item heldIt
 
 bool32 CanMegaEvolve(enum BattlerId battler)
 {
+    if (!TESTING && !B_MEGA)
+        return FALSE;
+
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
     enum BattlerPosition position = GetBattlerPosition(battler);
 
@@ -8973,6 +8977,9 @@ bool32 CanMegaEvolve(enum BattlerId battler)
 
 bool32 CanUltraBurst(enum BattlerId battler)
 {
+    if (!TESTING && !B_Z_MOVE)
+        return FALSE;
+
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
     enum BattlerPosition position = GetBattlerPosition(battler);
 
@@ -9567,7 +9574,27 @@ void SetDynamicMoveCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef
         {
         case GIMMICK_DYNAMAX:
         case GIMMICK_Z_MOVE:
-            gBattleStruct->dynamicMoveCategory = GetMoveCategory(GetBattlerChosenMove(battlerAtk));
+            if (IsZMove(move) || IsMaxMove(move))
+            {
+                enum Move baseMove = gBattleStruct->baseMove;
+                switch (GetMoveEffect(baseMove))
+                {
+                case EFFECT_HIDDEN_POWER:
+                case EFFECT_PHOTON_GEYSER:
+                    gBattleStruct->dynamicMoveCategory = GetCategoryBasedOnStats(battlerAtk);
+                    break;
+                case EFFECT_SHELL_SIDE_ARM:
+                    gBattleStruct->dynamicMoveCategory = gBattleStruct->shellSideArmCategory[battlerAtk][battlerDef];
+                    break;
+                default:
+                    gBattleStruct->dynamicMoveCategory = GetMoveCategory(baseMove);
+                    break;
+                }
+            }
+            else
+            {
+                gBattleStruct->dynamicMoveCategory = GetMoveCategory(move);
+            }
             break;
         default:
             break;
