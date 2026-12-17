@@ -4,6 +4,7 @@
 #include "battle_ai_main.h"
 #include "battle_ai_switch.h"
 #include "battle_ai_util.h"
+#include "battle_gimmick.h"
 #include "battle_util.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -1544,6 +1545,143 @@ void GetShouldSwitchMoveData(struct SwitchAiContext *switchContext)
     }
 }
 
+// A party slot models Imposter. PARTY_SLOT_NONE models using Transform in place.
+// Use the AI's predicted move only. The previous attack is not a prediction.
+s32 AI_CopyScore(enum BattlerId user, enum BattlerId foe, enum PartySlot slot)
+{
+    bool32 switching = slot != PARTY_SLOT_NONE;
+    enum Move move = GetPredictedMove(user, foe, gAiLogicData);
+    s32 gains = 0, losses = 0;
+    if (gBattleMons[foe].volatiles.transformed || gBattleMons[foe].volatiles.substitute
+     || IsSemiInvulnerable(foe, CHECK_ALL))
+        return -10;
+    if (IsBattlerPredictedToSwitch(foe))
+        return 0;
+
+    for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
+    {
+        s32 delta = (s32)gBattleMons[foe].statStages[stat] - DEFAULT_STAT_STAGE;
+        if (delta > 0)
+            gains += delta;
+        else
+            losses -= delta;
+    }
+    if (losses >= 2)
+        return -8;
+
+    s32 score = gains >= 2 ? 3 : 0;
+    if (!IsMoveValid(move) || IsBattleMoveStatus(move))
+        return score;
+
+    // Simulate separate attacker and defender slots. HP and item stay with the copier.
+    struct BattlePokemon original = gBattleMons[user];
+    enum Ability ability = gAiLogicData->abilities[user];
+    enum HoldEffect held = gAiLogicData->holdEffects[user];
+    enum Item item = gAiLogicData->items[user];
+    enum PartySlot oldSlot = gBattlerPartyIndexes[user];
+    u32 hazards = 0;
+    if (switching)
+    {
+        struct Pokemon *mon = &GetBattlerParty(user)[slot];
+        gBattlerPartyIndexes[user] = slot;
+        PokemonToBattleMon(mon, &gBattleMons[user]);
+        CopyMonAbilityAndTypesToBattleMon(user, mon);
+        gAiLogicData->items[user] = gBattleMons[user].item;
+        gAiLogicData->abilities[user] = ABILITY_IMPOSTER;
+        gAiLogicData->holdEffects[user] = GetItemHoldEffect(gBattleMons[user].item);
+        hazards = GetSwitchinHazardsDamage(user);
+    }
+    struct BattlePokemon *copy = &gBattleMons[user];
+    u32 hp = copy->hp;
+    bool32 redCard = copy->item == ITEM_RED_CARD;
+    copy->species = gBattleMons[foe].species;
+    copy->defense = gBattleMons[foe].defense;
+    copy->spDefense = gBattleMons[foe].spDefense;
+    copy->attack = gBattleMons[foe].attack;
+    copy->spAttack = gBattleMons[foe].spAttack;
+    copy->speed = gBattleMons[foe].speed;
+    for (u32 i = 0; i < ARRAY_COUNT(copy->types); i++)
+        copy->types[i] = gBattleMons[foe].types[i];
+    for (u32 i = 0; i < ARRAY_COUNT(copy->statStages); i++)
+        copy->statStages[i] = gBattleMons[foe].statStages[i];
+    copy->ability = gAiLogicData->abilities[user] = gAiLogicData->abilities[foe];
+    uq4_12_t effectiveness = UQ_4_12(1.0);
+    struct SimulatedDamage damage = AI_CalcDamageSaveBattlers(move, foe, user, &effectiveness, GIMMICK_NONE, GIMMICK_NONE);
+    gBattleMons[user] = original;
+    gAiLogicData->abilities[user] = ability;
+    gAiLogicData->items[user] = item;
+    gAiLogicData->holdEffects[user] = held;
+    gBattlerPartyIndexes[user] = oldSlot;
+
+    if (effectiveness > UQ_4_12(1.0) || (switching && hazards + damage.maximum >= hp))
+        return -8;
+    if (!switching && AI_IsSlower(user, foe, MOVE_TRANSFORM, move, CONSIDER_PRIORITY))
+    {
+        u32 index = GetMoveIndex(foe, move);
+        if (index < MAX_MON_MOVES && AI_GetDamage(foe, user, index, AI_DEFENDING, gAiLogicData) >= hp)
+            return -8;
+    }
+    if (effectiveness < UQ_4_12(1.0))
+    {
+        score += effectiveness == 0 ? 3 : 2;
+        if (switching && redCard && effectiveness && damage.maximum && CountUsablePartyMons(foe))
+            score++;
+    }
+    return score;
+}
+
+void AI_PrepareImposterScores(enum BattlerId battler)
+{
+    if (IsDoubleBattle())
+        return;
+    struct Pokemon *party = GetBattlerParty(battler);
+    s32 count = GetAILastPartyIndex(battler);
+    for (enum PartySlot slot = PARTY_SLOT_0; slot < count; slot++)
+    {
+        gAiLogicData->imposterScore[slot] = 0;
+        if (slot != gBattlerPartyIndexes[battler] && IsMonValidAndAliveForBattle(&party[slot])
+         && GetPartyMonAbilityForSwitchCalc(battler, slot, &party[slot]) == ABILITY_IMPOSTER)
+            gAiLogicData->imposterScore[slot] = AI_CopyScore(battler, GetOppositeBattler(battler), slot);
+    }
+}
+
+// Reserve Illusion for a predicted quiet turn. Free replacements bypass this check.
+bool32 AI_AvoidVoluntarySwitch(enum BattlerId battler, enum PartySlot slot)
+{
+    if (IsDoubleBattle() || gAiLogicData->aiPredictionInProgress || slot >= PARTY_SIZE)
+        return FALSE;
+    enum BattlerId foe = GetOppositeBattler(battler);
+    enum Ability ability = GetPartyMonAbilityForSwitchCalc(battler, slot, &GetBattlerParty(battler)[slot]);
+    if (ability == ABILITY_ILLUSION)
+    {
+        enum Move move = GetPredictedMove(battler, foe, gAiLogicData);
+        return !IsBattlerPredictedToSwitch(foe) && (!IsMoveValid(move) || !IsBattleMoveStatus(move));
+    }
+    if (ability == ABILITY_IMPOSTER)
+        return gAiLogicData->imposterScore[slot] < 0;
+    return FALSE;
+}
+
+static bool32 TryImposterSwitch(struct SwitchAiContext *ctx)
+{
+    if (IsDoubleBattle() || gAiLogicData->aiPredictionInProgress
+     || !(gAiThinkingStruct->aiFlags[ctx->battler] & AI_FLAG_SMART_SWITCHING)
+     || !gAiLogicData->predictingMove || IsBattlerPredictedToSwitch(ctx->opposingBattler))
+        return FALSE;
+
+    for (enum PartySlot slot = PARTY_SLOT_0; slot < ctx->lastId; slot++)
+    {
+        if (!(ctx->eligiblePartyMons & (1u << slot))
+         || GetPartyMonAbilityForSwitchCalc(ctx->battler, slot, &ctx->party[slot]) != ABILITY_IMPOSTER)
+            continue;
+        s32 value = gAiLogicData->imposterScore[slot];
+        if (value >= 5 && !AiExpectsToFaintPlayer(ctx->battler)
+         && (value >= 6 || !ctx->canBattlerWin1v1))
+            return SetSwitchinAndSwitch(ctx->battler, slot);
+    }
+    return FALSE;
+}
+
 void GetShouldSwitchPartyMonEligibility(struct SwitchAiContext *switchContext)
 {
     for (enum PartySlot monIndex = PARTY_SLOT_0; monIndex < switchContext->lastId; monIndex++)
@@ -1555,6 +1693,8 @@ void GetShouldSwitchPartyMonEligibility(struct SwitchAiContext *switchContext)
         if (IsPartyMonPlannedToBeSwitchedInByPartner(monIndex, switchContext->battler))
             continue;
         if (IsAceMon(switchContext->battler, monIndex))
+            continue;
+        if (AI_AvoidVoluntarySwitch(switchContext->battler, monIndex))
             continue;
         switchContext->eligiblePartyMons |= (1u << monIndex);
     }
@@ -1599,6 +1739,8 @@ bool32 ShouldSwitch(enum BattlerId battler)
         return TRUE;
     if ((gAiThinkingStruct->aiFlags[switchContext.battler] & AI_FLAG_SMART_SWITCHING) && (CanMonSurviveHazardSwitchin(&switchContext) == FALSE))
         return FALSE;
+    if (TryImposterSwitch(&switchContext))
+        return TRUE;
     if (ShouldSwitchIfTrapperInParty(&switchContext))
         return TRUE;
     if (FindMonThatAbsorbsOpponentsMove(&switchContext))
@@ -2385,6 +2527,9 @@ static enum PartySlot GetBestMonIntegrated(struct SwitchAiContext *switchContext
         // Check if partner wants to use this mon already
         if (IsPartyMonPlannedToBeSwitchedInByPartner(monIndex, switchContext->battler))
             continue;
+        if (switchContext->switchType == SWITCH_MID_BATTLE_OPTIONAL
+         && AI_AvoidVoluntarySwitch(switchContext->battler, monIndex))
+            continue;
         // Save Ace Pokemon for last
         if (IsAceMon(switchContext->battler, monIndex))
         {
@@ -2656,6 +2801,9 @@ static enum PartySlot GetBestMonVanilla(struct SwitchAiContext *switchContext)
             continue;
         // Check if partner wants to use this mon already
         if (IsPartyMonPlannedToBeSwitchedInByPartner(monIndex, switchContext->battler))
+            continue;
+        if (switchContext->switchType == SWITCH_MID_BATTLE_OPTIONAL
+         && AI_AvoidVoluntarySwitch(switchContext->battler, monIndex))
             continue;
         // Save Ace Pokemon for last
         if (IsAceMon(switchContext->battler, monIndex))

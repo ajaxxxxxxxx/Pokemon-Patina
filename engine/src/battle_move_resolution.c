@@ -4688,6 +4688,32 @@ static enum MoveEndResult MoveEndSetValuesForOpposingSide(struct BattleCalcValue
     return MOVEEND_RESULT_CONTINUE;
 }
 
+static void RecordFieldAction(enum BattlerId battler, enum Move move)
+{
+    struct PartyState *state = GetBattlerPartyState(battler);
+    switch (GetMoveEffect(move))
+    {
+    case EFFECT_STICKY_WEB:
+    case EFFECT_STEALTH_ROCK:
+    case EFFECT_SPIKES:
+    case EFFECT_TOXIC_SPIKES:
+        state->setEntryHazard = TRUE;
+        break;
+    case EFFECT_LIGHT_SCREEN:
+    case EFFECT_REFLECT:
+    case EFFECT_AURORA_VEIL:
+    case EFFECT_TAILWIND:
+    case EFFECT_WEATHER:
+    case EFFECT_TERRAIN:
+    case EFFECT_TRICK_ROOM:
+        break;
+    default:
+        return;
+    }
+    if (state->fieldActions < 2)
+        state->fieldActions++;
+}
+
 static enum MoveEndResult MoveEndUpdateLastMoves(struct BattleCalcValues *cv)
 {
     if (!IsOnPlayerSide(cv->battlerAtk))
@@ -4715,6 +4741,9 @@ static enum MoveEndResult MoveEndUpdateLastMoves(struct BattleCalcValues *cv)
                 else
                     gLastMoves[cv->battlerAtk] = gChosenMove;
                 gLastResultingMoves[cv->battlerAtk] = cv->move;
+                if (!IsDoubleBattle() && !IsBattlerUnaffectedByMove(gBattlerTarget)
+                 && !gBattleMons[cv->battlerAtk].volatiles.transformed)
+                    RecordFieldAction(cv->battlerAtk, cv->move);
                 if (IsSoundMove(cv->move))
                     gBattleMons[cv->battlerAtk].volatiles.usedSoundThisTurn = TRUE;
                 gLastUsedMoveType[cv->battlerAtk] = GetBattleMoveType(cv->move);

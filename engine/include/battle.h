@@ -257,6 +257,7 @@ struct AiLogicData
     enum PartySlot monToSwitchInId[MAX_BATTLERS_COUNT]; // ID of the mon to switch in.
     enum PartySlot mostSuitableMonId[MAX_BATTLERS_COUNT]; // Stores result of GetMostSuitableMonToSwitchInto, which decides which generic mon the AI would switch into if they decide to switch. This can be overruled by specific mons found in ShouldSwitch; the final resulting mon is stored in AI_monToSwitchIntoId.
     enum Move predictedMove[MAX_BATTLERS_COUNT];
+    s8 imposterScore[PARTY_SIZE]; // Rebuilt for the current singles decision before simulating switches.
     u8 resistBerryAffected[MAX_BATTLERS_COUNT][MAX_BATTLERS_COUNT][MAX_MON_MOVES]; // Tracks whether currently calc'd move is affected by a resist berry into given target
 
     // Flags
@@ -555,7 +556,8 @@ struct PartyState
     u32 sentOut:1;
     u32 isKnockedOff:1;
     u32 freezeTurns:2;
-    u32 padding:3;
+    u32 fieldActions:2; // Successful field control moves, capped at two
+    u32 setEntryHazard:1;
     enum Item usedHeldItem;
 };
 

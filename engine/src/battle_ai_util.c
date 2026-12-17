@@ -5359,6 +5359,15 @@ bool32 ShouldUseZMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
 
     if (IsViableZMove(battlerAtk, chosenMove))
     {
+        if (!IsDoubleBattle() && (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_ENIGMA)
+         && gBattleMons[battlerAtk].species == SPECIES_SMEARGLE)
+        {
+            return chosenMove == MOVE_TRANSFORM
+                && !gBattleMons[battlerAtk].volatiles.transformed
+                && GetBattlerPartyState(battlerAtk)->setEntryHazard
+                && !IsBattlerAtMaxHp(battlerAtk)
+                && AI_CopyScore(battlerAtk, battlerDef, PARTY_SLOT_NONE) >= 0;
+        }
         enum BattleMoveEffects baseEffect = GetMoveEffect(chosenMove);
         bool32 isEager = FALSE; // more likely to use a z move than typical
 

@@ -419,6 +419,7 @@ void ComputeAiBattlerDecisions(enum BattlerId battler)
     gAiLogicData->predictingMove = (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_PREDICT_MOVE) ? RandomPercentage(RNG_AI_PREDICT_MOVE, PREDICT_MOVE_CHANCE) : FALSE;
 
     // AI's switching data
+    AI_PrepareImposterScores(battler);
     enum SwitchType switchType = (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_RISKY) ? SWITCH_AFTER_KO : SWITCH_MID_BATTLE_OPTIONAL; // Risky AI switches aggressively even mid battle
     gAiLogicData->mostSuitableMonId[battler] = GetMostSuitableMonToSwitchInto(battler, switchType);
 
@@ -540,6 +541,8 @@ void AI_TrySwitchOrUseItem(enum BattlerId battler)
                             continue;
                         if (IsAceMon(battler, partyCandidate))
                             continue;
+                        if (AI_AvoidVoluntarySwitch(battler, partyCandidate))
+                            continue;
                         monToSwitchId = partyCandidate;
                         break;
                     }
@@ -579,7 +582,12 @@ void AI_TrySwitchOrUseItem(enum BattlerId battler)
                 gBattleStruct->AI_monToSwitchIntoId[battler] = monToSwitchId;
             }
 
-            if (gBattleStruct->AI_monToSwitchIntoId[battler] != PARTY_SIZE)
+            if (AI_AvoidVoluntarySwitch(battler, gBattleStruct->AI_monToSwitchIntoId[battler]))
+            {
+                gBattleStruct->AI_monToSwitchIntoId[battler] = PARTY_SLOT_NONE;
+                gAiLogicData->shouldSwitch &= ~(1u << battler);
+            }
+            else if (gBattleStruct->AI_monToSwitchIntoId[battler] != PARTY_SIZE)
             {
                 BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_SWITCH, 0);
                 SetAIUsingGimmick(battler, NO_GIMMICK);
@@ -2532,6 +2540,16 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
           || gBattleMons[battlerDef].volatiles.transformed
           || gBattleMons[battlerDef].volatiles.substitute) //Leave out Illusion b/c AI is supposed to be fooled
             ADJUST_SCORE(-10);
+        else if (!IsDoubleBattle() && !aiData->aiPredictionInProgress)
+        {
+            s32 value = AI_CopyScore(battlerAtk, battlerDef, PARTY_SLOT_NONE);
+            if (value >= 0 && gBattleMons[battlerAtk].species == SPECIES_SMEARGLE)
+            {
+                struct PartyState *state = GetBattlerPartyState(battlerAtk);
+                value += state->fieldActions >= 2 ? 4 : state->fieldActions;
+            }
+            ADJUST_SCORE(value);
+        }
         break;
     case EFFECT_SPITE:
     case EFFECT_MIMIC:

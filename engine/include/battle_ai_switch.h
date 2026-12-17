@@ -89,6 +89,8 @@ enum PartySlot GetMostSuitableMonToSwitchInto(enum BattlerId battler, enum Switc
 bool32 ShouldSwitch(enum BattlerId battler);
 void ModifySwitchAfterMoveScoring(enum BattlerId battler);
 enum PartySlot AI_SelectRevivalBlessingMon(enum BattlerId battler);
+void AI_PrepareImposterScores(enum BattlerId battler);
+bool32 AI_AvoidVoluntarySwitch(enum BattlerId battler, enum PartySlot slot);
 bool32 IsSwitchinValid(enum BattlerId battler);
 bool32 IsAceMon(enum BattlerId battler, enum PartySlot monPartyId);
 uq4_12_t GetBattlerTypeMatchup(enum BattlerId opposingBattler, enum BattlerId battler);

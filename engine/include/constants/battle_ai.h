@@ -46,6 +46,8 @@
 #define AI_FLAG_MOVE_OMNISCIENCE            AI_FLAG(36)  // AI knows the player's moves
 #define AI_FLAG_DEEP_PARTNER_THINKING       AI_FLAG(37)  // AI will consider its partner's highest scoring moves as determined by looping partner scoring with each of its own moves assumed to be clicked (high impact on AI thinking time).
 
+#define AI_FLAG_ENIGMA                     AI_FLAG(38)  // Reserve Z-Transform for recovery after setting hazards.
+
 // The following options are enough to have a basic/smart trainer. Any other addtion could make the trainer worse/better depending on the flag
 #define AI_FLAG_BASIC_TRAINER         (AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY)
 #define AI_FLAG_SMART_TRAINER         (AI_FLAG_BASIC_TRAINER | AI_FLAG_OMNISCIENT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES | AI_FLAG_PP_STALL_PREVENTION | AI_FLAG_SMART_TERA | AI_FLAG_RANDOMIZE_SWITCHIN)

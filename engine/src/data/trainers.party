@@ -18904,15 +18904,18 @@ Pic: Juggler Frlg
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer / Smart Switching / HP Aware
+AI: Basic Trainer / Smart Switching / HP Aware / Predict Move / Predict Switch / Enigma
 Party Size: 6
 
-SPECIES_DITTO @ ITEM_QUICK_CLAW
+SPECIES_SMEARGLE @ ITEM_MAGICIUM_Z
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-Nature: NATURE_HARDY
+Nature: NATURE_JOLLY
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_IMPOSTER
+Ability: ABILITY_OWN_TEMPO
+- MOVE_NIGHT_SHADE
+- MOVE_STEALTH_ROCK
+- MOVE_STICKY_WEB
 - MOVE_TRANSFORM
 
 SPECIES_ZOROARK @ ITEM_AIR_BALLOON
@@ -18926,15 +18929,12 @@ Ability: ABILITY_ILLUSION
 - MOVE_NASTY_PLOT
 - MOVE_U_TURN
 
-SPECIES_SMEARGLE @ ITEM_BRIGHT_POWDER
+SPECIES_DITTO @ ITEM_RED_CARD
 Level: 50
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-Nature: NATURE_JOLLY
+Nature: NATURE_HARDY
 EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Ability: ABILITY_OWN_TEMPO
-- MOVE_NIGHT_SHADE
-- MOVE_SPORE
-- MOVE_STICKY_WEB
+Ability: ABILITY_IMPOSTER
 - MOVE_TRANSFORM
 
 SPECIES_MIMIKYU @ ITEM_LIFE_ORB
