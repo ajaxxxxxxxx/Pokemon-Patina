@@ -1451,12 +1451,26 @@ static bool32 CanBattlerConsiderSwitch(enum BattlerId battler)
         return FALSE;
     if (gBattleMons[battler].volatiles.root)
         return FALSE;
-    if (IsAbilityPreventingEscape(battler))
-        return FALSE;
     if (gBattleStruct->battlerState[battler].commanderSpecies)
         return FALSE;
     if (HasAnyBattleFlags(BATTLE_TYPE_ARENA))
         return FALSE;
+
+    // Match the engine's Ghost escape and generation-specific Shadow Tag rules,
+    // but use the AI's own ability knowledge and grounding evaluation.
+    if (!(GetConfig(B_GHOSTS_ESCAPE) >= GEN_6 && IS_BATTLER_OF_TYPE(battler, TYPE_GHOST)))
+    {
+        enum BattlerId opposingBattler = GetOppositeBattler(battler);
+
+        if (AI_IsAbilityOnSide(opposingBattler, ABILITY_SHADOW_TAG)
+         && (B_SHADOW_TAG_ESCAPE <= GEN_3 || gAiLogicData->abilities[battler] != ABILITY_SHADOW_TAG))
+            return FALSE;
+        if (AI_IsAbilityOnSide(opposingBattler, ABILITY_ARENA_TRAP) && AI_IsBattlerGrounded(battler))
+            return FALSE;
+        if (AI_IsAbilityOnSide(opposingBattler, ABILITY_MAGNET_PULL) && IS_BATTLER_OF_TYPE(battler, TYPE_STEEL))
+            return FALSE;
+    }
+
     return TRUE;
 }
 

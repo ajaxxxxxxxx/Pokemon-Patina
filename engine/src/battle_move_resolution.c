@@ -2529,7 +2529,7 @@ static enum CancelerResult CancelerSubstitute(struct BattleCalcValues *cv)
 
     for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
     {
-        if (ShouldSkipFailureCheckOnBattler(cv->battlerDef))
+        if (ShouldSkipFailureCheckOnBattler(battler))
             continue;
 
         if (IsSubstituteProtected(cv->battlerAtk, battler, cv->abilities[cv->battlerAtk], cv->move))
@@ -3416,8 +3416,8 @@ static enum MoveEndResult MoveEndSetValues(struct BattleCalcValues *cv)
 
         if (damage > INT32_MAX - gBattleStruct->accumulatedDamage)
             gBattleStruct->accumulatedDamage = INT32_MAX;
-
-        gBattleStruct->accumulatedDamage += damage;
+        else
+            gBattleStruct->accumulatedDamage += damage;
     }
 
     gBattleStruct->eventState.moveEndBattler = 0;
@@ -5076,7 +5076,10 @@ static enum MoveEndResult MoveEndFirstMoveBlock(struct BattleCalcValues *cv)
             }
             else
             {
-                SetPassiveDamageAmount(cv->battlerAtk, gBattleStruct->accumulatedDamage * max(1, GetMoveRecoil(cv->move)) / 100);
+                // Split before multiplying so even saturated accumulated damage cannot overflow.
+                u32 percent = max(1, GetMoveRecoil(cv->move));
+                u32 damage = gBattleStruct->accumulatedDamage;
+                SetPassiveDamageAmount(cv->battlerAtk, damage / 100 * percent + damage % 100 * percent / 100);
             }
             TryUpdateEvolutionTracker(IF_RECOIL_DAMAGE_GE, gBattleStruct->passiveHpUpdate[cv->battlerAtk], MOVE_NONE);
             BattleScriptCall(BattleScript_MoveEffectRecoil);

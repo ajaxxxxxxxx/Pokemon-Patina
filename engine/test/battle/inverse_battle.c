@@ -158,3 +158,60 @@ SINGLE_BATTLE_TEST("Inverse battle reverses type matchups")
         EXPECT_EQ(opponent->ability, ABILITY_INSOMNIA);
     }
 }
+
+SINGLE_BATTLE_TEST("Inverse battles flying types are still unaffected by terrains")
+{
+    enum Species species;
+    PARAMETRIZE { species = SPECIES_PIDGEY; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; }
+    GIVEN {
+        ASSUME(GetMoveEffect(MOVE_SPORE) == EFFECT_NON_VOLATILE_STATUS);
+        ASSUME(GetMoveNonVolatileStatus(MOVE_SPORE) == MOVE_EFFECT_SLEEP);
+        ASSUME(IsSpeciesOfType(SPECIES_PIDGEY, TYPE_FLYING));
+        FLAG_SET(B_FLAG_INVERSE_BATTLE);
+        PLAYER(SPECIES_TAPU_KOKO) { Ability(ABILITY_ELECTRIC_SURGE); }
+        OPPONENT(species);
+    } WHEN {
+        TURN { MOVE(player, MOVE_SPORE); }
+    } SCENE {
+        if (species == SPECIES_PIDGEY) {
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
+        } else {
+            NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
+        }
+    }
+}
+
+SINGLE_BATTLE_TEST("Inverse Ground effectiveness distinguishes Flying typing from other airborne effects")
+{
+    enum Item item;
+    PARAMETRIZE { item = ITEM_NONE; }
+    PARAMETRIZE { item = ITEM_IRON_BALL; }
+    PARAMETRIZE { item = ITEM_AIR_BALLOON; }
+    GIVEN {
+        FLAG_SET(B_FLAG_INVERSE_BATTLE);
+        ASSUME(GetItemHoldEffect(ITEM_IRON_BALL) == HOLD_EFFECT_IRON_BALL);
+        ASSUME(GetItemHoldEffect(ITEM_AIR_BALLOON) == HOLD_EFFECT_AIR_BALLOON);
+        ASSUME(GetMoveType(MOVE_MUD_SLAP) == TYPE_GROUND);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_TORNADUS) { Ability(ABILITY_RUN_AWAY); Item(item); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_MUD_SLAP); }
+    } SCENE {
+        if (item != ITEM_AIR_BALLOON) {
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_MUD_SLAP, player);
+            if (item == ITEM_IRON_BALL)
+                EFFECTIVENESS_SE(opponent, SE_EFFECTIVE);
+            else
+                EFFECTIVENESS_SE(opponent, SE_SUPER_EFFECTIVE);
+            HP_BAR(opponent);
+        } else {
+            NOT HP_BAR(opponent);
+        }
+    } THEN {
+        if (item == ITEM_AIR_BALLOON)
+            EXPECT_EQ(opponent->hp, opponent->maxHP);
+        else
+            EXPECT_LT(opponent->hp, opponent->maxHP);
+    }
+}
