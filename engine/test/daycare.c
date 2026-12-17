@@ -1518,7 +1518,7 @@ TEST("(Daycare) Whismur inherits Hypersonic from Zebstrika")
     EXPECT_EQ(inherited, TRUE);
 }
 
-TEST("(Daycare) Exploud can copy Snore but not Hypersonic with Mirror Herb")
+TEST("(Daycare) Exploud can copy Hypersonic and Snore with Mirror Herb")
 {
     ZeroPlayerPartyMons();
     memset(&gSaveBlock1Ptr->daycare, 0, sizeof(gSaveBlock1Ptr->daycare));
@@ -1533,6 +1533,6 @@ TEST("(Daycare) Exploud can copy Snore but not Hypersonic with Mirror Herb")
     StoreSelectedPokemonInDaycare();
     gSpecialVar_0x8004 = 0;
     TakePokemonFromDaycare();
-    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE2), MOVE_SNORE);
-    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE3), MOVE_NONE);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE2), MOVE_HYPERSONIC);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE3), MOVE_SNORE);
 }

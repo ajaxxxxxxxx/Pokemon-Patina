@@ -195,8 +195,6 @@ static void TransferEggMovesFromBoxmonToBoxmon(struct BoxPokemon *receiver, stru
         enum Move moveToGive = GetBoxMonData(giver, MON_DATA_MOVE1 + i);
         if (moveToGive == MOVE_NONE)
             break;
-        if (IsBreedingOnlyEggMove(eggSpecies, moveToGive))
-            continue;
         if (BoxMonKnowsMove(receiver, moveToGive))
             continue;
         for (u32 j = 0; eggMoveLearnset[j] != MOVE_UNAVAILABLE; j++)

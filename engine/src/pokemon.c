@@ -3304,11 +3304,6 @@ const u16 *GetSpeciesEggMoves(enum Species species)
     return learnset;
 }
 
-bool32 IsBreedingOnlyEggMove(enum Species eggSpecies, enum Move move)
-{
-    return eggSpecies == SPECIES_WHISMUR && move == MOVE_HYPERSONIC;
-}
-
 //only used in test assumptions at the moment
 bool32 SpeciesHasEggMove(enum Species species, enum Move move)
 {
