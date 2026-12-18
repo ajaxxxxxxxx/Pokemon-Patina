@@ -198,7 +198,7 @@ SINGLE_BATTLE_TEST("Patina Mega field abilities establish terrain or preserve en
         TURN { MOVE(player, MOVE_CELEBRATE); }
     } THEN {
         if (species == SPECIES_JINXIEON)
-            EXPECT_EQ(gFieldTimers.terrain, B_TERRAIN_ENCHANTED);
+            EXPECT(gFieldTimers.terrain == B_TERRAIN_ENCHANTED);
         if (species == SPECIES_LOAMEON)
             EXPECT(gBattleWeather & B_WEATHER_SANDSTORM);
         if (species == SPECIES_ZIRCEON)
