@@ -5763,7 +5763,7 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         {
             battleScript = BattleScript_DoesntAffectScripting;
         }
-        else if (abilityDef == ABILITY_MAGMA_ARMOR)
+        else if (abilityDef == ABILITY_MAGMA_ARMOR || abilityDef == ABILITY_THICK_BARK)
         {
             abilityAffected = TRUE;
             battleScript = BattleScript_DoesntAffectScripting;
@@ -9471,7 +9471,6 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
             outcome = IMMUNITY_STATUS_CLEARED;
         }
         break;
-    case ABILITY_THICK_BARK:
     case ABILITY_THICK_FAT:
     case ABILITY_OVERCOAT:
     case ABILITY_FLASH_FIRE:
@@ -9484,6 +9483,14 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
             break;
         }
         break;
+    case ABILITY_THICK_BARK:
+        if (gBattleMons[battler].status1 & STATUS1_BURN)
+        {
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_BURN;
+            outcome = IMMUNITY_STATUS_CLEARED;
+            break;
+        }
+        [[fallthrough]];
     case ABILITY_MAGMA_ARMOR:
         if (gBattleMons[battler].status1 & STATUS1_FREEZE)
         {

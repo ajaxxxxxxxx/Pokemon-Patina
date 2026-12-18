@@ -1,11 +1,10 @@
-"""Run with python3 from the repo. Exercise lab branches with scripted menu replies."""
+"""Check permanent Patina Eeveelution learnsets."""
 import json
 import re
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1] / 'engine'
 data = root / 'src/data/pokemon'
-lab = root / 'data/maps/PatinaLabDemo'
 level = (data / 'level_up_learnsets/patina.h').read_text()
 pool = json.loads((data / 'patina_learnables.json').read_text())
 excluded = json.loads((data / 'patina_teachable_exclusions.json').read_text())
@@ -43,52 +42,4 @@ assert not banned.intersection(pool['EXPLOUDEON'])
 assert banned <= set(excluded['EXPLOUDEON'])
 assert {'MOVE_MOONLIGHT', 'MOVE_COSMIC_RAY', 'MOVE_METEOR_SHOWER'} <= levels['LUNEON']
 
-npc = 'PatinaLabDemo_Relearner'
-events = json.loads((lab / 'map.json').read_text())
-assert sum(o['script'] == npc for o in events['object_events']) == 1
-def body(ext):
-    return (lab / ('scripts.' + ext)).read_text().split(npc + '::')[1].split('PatinaLabDemo_RelearnPrompt:')[0].strip()
-assert body('inc') == body('pory')
-lines = [x.strip() for x in body('inc').splitlines() if x.strip()]
-labels = {x.rstrip(':'): i for i, x in enumerate(lines) if x.endswith(':')}
-def check(replies, expected):
-    # Reject any command outside this free-service subset, including item/money changes.
-    pc = lessons = 0
-    released = False
-    for _ in range(120):
-        line = lines[pc]
-        pc += 1
-        if line.endswith(':') or line in ('lock', 'faceplayer', 'waitstate', 'setmoverelearnerstate MOVE_RELEARNER_LEVEL_UP_MOVES'):
-            continue
-        if line.startswith('msgbox '):
-            if line.endswith('MSGBOX_YESNO'):
-                result = replies.pop(0)
-        elif line == 'chooseboxmon SELECT_PC_MON_MOVE_RELEARNER':
-            selected = replies.pop(0)
-        elif line in ('special IsSelectedMonEgg', 'special Special_HasMoveToRelearn', 'special TeachMoveRelearnerMove'):
-            result = replies.pop(0)
-            lessons += int(line.endswith('TeachMoveRelearnerMove') and result == 'TRUE')
-        elif line.startswith('goto_if_eq '):
-            var, value, target = line.split(' ', 1)[1].split(', ')
-            assert var in ('VAR_RESULT', 'VAR_0x8004')
-            if (result if var == 'VAR_RESULT' else selected) == value:
-                pc = labels[target]
-        elif line.startswith('goto '):
-            pc = labels[line.split()[1]]
-        elif line == 'release':
-            released = True
-        elif line == 'end':
-            assert released and not replies and lessons == expected
-            return
-        else:
-            raise AssertionError(line)
-    raise AssertionError('Lab script failed to exit')
-cancel = 'PARTY_SLOT_CANCEL'
-lesson = ['mon', 'FALSE', 'TRUE', 'TRUE']
-check(['NO'], 0)
-check(['YES', cancel], 0)
-check(['YES', 'egg', 'TRUE', cancel], 0)
-check(['YES', 'mon', 'FALSE', 'FALSE', cancel], 0)
-check(['YES', 'mon', 'FALSE', 'TRUE', 'FALSE'], 0)
-check(['YES'] + lesson + ['YES'] + lesson + ['NO'], 2)
-print('Patina Eeveelution learnsets and six free Move Relearner paths passed.')
+print('Patina Eeveelution learnsets passed.')

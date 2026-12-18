@@ -96,6 +96,25 @@ SINGLE_BATTLE_TEST("Patina Thick Bark cures a preexisting burn and blocks a fres
     }
 }
 
+SINGLE_BATTLE_TEST("Patina Thick Bark cures and prevents both Frozen and Frostbite")
+{
+    u32 status;
+    enum MoveEffect effect;
+    PARAMETRIZE { status = STATUS1_FREEZE; effect = MOVE_EFFECT_FREEZE; }
+    PARAMETRIZE { status = STATUS1_FROSTBITE; effect = MOVE_EFFECT_FROSTBITE; }
+    GIVEN {
+        PLAYER(SPECIES_LEAFEON) { Item(ITEM_EEVEEITE); Status1(status); }
+        OPPONENT(SPECIES_MAGIKARP);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+    } THEN {
+        EXPECT_EQ(player->ability, ABILITY_THICK_BARK);
+        EXPECT_EQ(player->status1 & STATUS1_ICY_ANY, 0);
+        EXPECT(CanSetNonVolatileStatus(B_BATTLER_1, B_BATTLER_0, ABILITY_NONE, ABILITY_NONE, effect, CHECK_TRIGGER));
+        EXPECT(!CanSetNonVolatileStatus(B_BATTLER_1, B_BATTLER_0, ABILITY_NONE, player->ability, effect, CHECK_TRIGGER));
+    }
+}
+
 SINGLE_BATTLE_TEST("Patina Acidify converts Tackle with STAB and the modern ate bonus", s16 damage)
 {
     enum Ability ability;

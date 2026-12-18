@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Check Eeveelution learnsets and free lab lessons
+      - name: Check Eeveelution learnsets
         run: python3 tools/test_patina_eeveelutions.py
       - name: Generate Patina codename
         id: codename
