@@ -15,7 +15,7 @@ SINGLE_BATTLE_TEST("Patina: failed Sticky Web does not count as a second success
         TURN { MOVE(player, MOVE_STICKY_WEB); MOVE(opponent, MOVE_CELEBRATE); }
     } THEN {
         EXPECT(GetBattlerPartyState(B_BATTLER_0)->setEntryHazard);
-        EXPECT_EQ(GetBattlerPartyState(B_BATTLER_0)->fieldActions, 1);
+        EXPECT_EQ((u32)GetBattlerPartyState(B_BATTLER_0)->fieldActions, 1);
     }
 }
 
@@ -31,7 +31,7 @@ SINGLE_BATTLE_TEST("Patina: field setup belongs to the setter and persists acros
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_CELEBRATE); }
         TURN { SWITCH(player, 0); MOVE(opponent, MOVE_CELEBRATE); }
     } THEN {
-        EXPECT_EQ(GetBattlerPartyState(B_BATTLER_0)->fieldActions, 2);
+        EXPECT_EQ((u32)GetBattlerPartyState(B_BATTLER_0)->fieldActions, 2);
         EXPECT(!GetBattlerPartyState(B_BATTLER_1)->setEntryHazard);
     }
 }
