@@ -95,7 +95,7 @@ static bool32 CanSetNonVolatile(struct BattleCalcValues *cv, struct SetEffect *s
 static void HandleSetEffectNonVolatile(struct BattleCalcValues *cv, struct SetEffect *se)
 {
     if (cv->move == MOVE_WILL_O_WISP && se->moveEffect == MOVE_EFFECT_BURN
-     && IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC)
+     && CanUseEnhancedSpell(cv->battlerAtk, cv->move, cv->abilities[cv->battlerAtk])
      && !(gBattleMons[se->effectBattler].status1 & STATUS1_ANY)
      && !CanSetNonVolatile(cv, se, CHECK_TRIGGER))
         se->moveEffect = MOVE_EFFECT_FROSTBITE;
@@ -450,7 +450,7 @@ static void HandleSetEffectCurse(struct BattleCalcValues *cv, struct SetEffect *
     // Ghost takes priority, including Ghost/Magic dual types.
     if (!IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_GHOST))
     {
-        if (IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC))
+        if (CanUseEnhancedSpell(cv->battlerAtk, cv->move, cv->abilities[cv->battlerAtk]))
             HandleSetEffectOverwriteAbility(cv, se);
         return;
     }
@@ -537,7 +537,7 @@ static void HandleSetEffectClearSmog(struct BattleCalcValues *cv, struct SetEffe
     }
     if (cv->move == MOVE_MAGIC_POWDER)
     {
-        if (!IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC) || stat == NUM_BATTLE_STATS)
+        if (!CanUseEnhancedSpell(cv->battlerAtk, cv->move, cv->abilities[cv->battlerAtk]) || stat == NUM_BATTLE_STATS)
         {
             se->effectFailed = TRUE;
             return;
@@ -2176,7 +2176,7 @@ static void HandleSetEffectDisable(struct BattleCalcValues *cv, struct SetEffect
 {
     enum BattlerId aromaVeilBattler = B_BATTLER_0;
     enum Move moveToDisable = gLastMoves[se->effectBattler];
-    if (cv->move == MOVE_CONFUSE_RAY && !IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC))
+    if (cv->move == MOVE_CONFUSE_RAY && !CanUseEnhancedSpell(cv->battlerAtk, cv->move, cv->abilities[cv->battlerAtk]))
     {
         se->effectFailed = TRUE;
         return;
@@ -3252,7 +3252,7 @@ static void HandleSetEffectOverwriteAbility(struct BattleCalcValues *cv, struct 
     enum Ability overwriteAbility = se->additionalEffect->argument.overwriteAbility;
     enum StringID stringAbility = STRINGID_PKMNACQUIREDABILITY;
 
-    if (cv->move == MOVE_CURSE && IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC)
+    if (cv->move == MOVE_CURSE && CanUseEnhancedSpell(cv->battlerAtk, cv->move, cv->abilities[cv->battlerAtk])
      && !IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_GHOST))
     {
         static const enum Ability curseAbilities[] = {
@@ -3649,7 +3649,7 @@ static void HandleSetEffectOverwriteType(struct BattleCalcValues *cv, struct Set
                          || cv->abilities[se->effectBattler] == ABILITY_RKS_SYSTEM
                          || GetActiveGimmick(se->effectBattler) == GIMMICK_TERA;
         enum Type replacement[3];
-        bool32 changed = !immutable && GetMoveTypeOverwriteResult(cv->battlerAtk, cv->move, se->additionalEffect->argument.type, types, replacement);
+        bool32 changed = !immutable && GetMoveTypeOverwriteResultForAbility(cv->battlerAtk, cv->move, se->additionalEffect->argument.type, types, replacement, cv->abilities[cv->battlerAtk]);
         if ((cv->move == MOVE_NEUTRALIZE && !changed)
          || (cv->move == MOVE_HARMONIZE && immutable)
          || (cv->move == MOVE_DEHARMONIZE && !changed && gFieldTimers.deharmonizeTimer))
@@ -3678,7 +3678,7 @@ static void HandleSetEffectOverwriteType(struct BattleCalcValues *cv, struct Set
         return;
     }
     enum Type replacement[3];
-    bool32 changed = GetMoveTypeOverwriteResult(cv->battlerAtk, cv->move, se->additionalEffect->argument.type, types, replacement);
+    bool32 changed = GetMoveTypeOverwriteResultForAbility(cv->battlerAtk, cv->move, se->additionalEffect->argument.type, types, replacement, cv->abilities[cv->battlerAtk]);
     enum Type typeToSet = replacement[0];
 
     if (cv->abilities[se->effectBattler] == ABILITY_MULTITYPE

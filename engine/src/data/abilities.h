@@ -2637,6 +2637,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 10,
     },
 
+    [ABILITY_SPELL_PRISM] =
+    {
+        .name = _("Spell Prism"),
+        .description = COMPOUND_STRING("Unlocks Magic spell effects."),
+        .aiRating = 7,
+    },
+
     [ABILITY_ENCHANTED_SURGE] =
     {
         .name = _("Enchanted Surge"),

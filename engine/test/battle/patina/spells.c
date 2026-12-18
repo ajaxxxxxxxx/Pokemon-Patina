@@ -107,18 +107,21 @@ SINGLE_BATTLE_TEST("Patina Magic Powder resets target stat stages only for Magic
 AI_SINGLE_BATTLE_TEST("Patina AI spell eligibility preserves base effects and gates Magic-exclusive effects")
 {
     enum Species species;
-    PARAMETRIZE { species = SPECIES_DELPHOX; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; }
+    enum Ability ability;
+    PARAMETRIZE { species = SPECIES_DELPHOX; ability = ABILITY_BLAZE; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_SHADOW_TAG; }
+    PARAMETRIZE { species = SPECIES_ZIRCEON; ability = ABILITY_SPELL_PRISM; }
+    PARAMETRIZE { species = SPECIES_ZIRCEON; ability = ABILITY_STURDY; }
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_VIABILITY);
         PLAYER(SPECIES_EEVEE) { Moves(MOVE_CELEBRATE); }
-        OPPONENT(species) { Moves(MOVE_HEX, MOVE_OMINOUS_WIND, MOVE_CONFUSE_RAY, MOVE_MAGIC_POWDER); }
+        OPPONENT(species) { Ability(ability); Moves(MOVE_HEX, MOVE_OMINOUS_WIND, MOVE_CONFUSE_RAY, MOVE_MAGIC_POWDER); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); }
     } THEN {
         const enum Move moves[] = {MOVE_HEX, MOVE_OMINOUS_WIND, MOVE_CONFUSE_RAY, MOVE_MAGIC_POWDER};
         const enum MoveEffect exclusive[] = {MOVE_EFFECT_RANDOM_FROM_LIST, MOVE_EFFECT_RANDOM_COMBAT_STAT_MINUS, MOVE_EFFECT_DISABLE, MOVE_EFFECT_CLEAR_SMOG};
-        bool32 magic = species == SPECIES_DELPHOX;
+        bool32 magic = species == SPECIES_DELPHOX || ability == ABILITY_SPELL_PRISM;
         for (u32 i = 0; i < ARRAY_COUNT(moves); i++)
         {
             bool32 found = FALSE;
@@ -130,7 +133,7 @@ AI_SINGLE_BATTLE_TEST("Patina AI spell eligibility preserves base effects and ga
                 // Test the exact guaranteed-effect gate used by AI scoring.
                 struct AdditionalEffect guaranteed = *effect;
                 guaranteed.chance = 100;
-                EXPECT_EQ(MoveEffectIsGuaranteed(B_BATTLER_1, ABILITY_NONE, &guaranteed, moves[i]), eligible);
+                EXPECT_EQ(MoveEffectIsGuaranteed(B_BATTLER_1, ability, &guaranteed, moves[i]), eligible);
                 if (effect->moveEffect == exclusive[i])
                     found = TRUE;
             }
@@ -209,5 +212,60 @@ DOUBLE_BATTLE_TEST("Patina Mystical Fire resolves its spell against the actual r
         TURN { MOVE(playerLeft, MOVE_MYSTICAL_FIRE, target: opponentRight, hit: TRUE, criticalHit: FALSE); }
     } THEN {
         EXPECT_EQ(!!(gSideStatuses[B_SIDE_OPPONENT] & SIDE_STATUS_LIGHTSCREEN), species != SPECIES_DELPHOX);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Spell Prism enables Magical Leaf protection bypass only while active")
+{
+    enum Ability ability, opposingAbility;
+    PARAMETRIZE { ability = ABILITY_SPELL_PRISM; opposingAbility = ABILITY_SHADOW_TAG; }
+    PARAMETRIZE { ability = ABILITY_STURDY; opposingAbility = ABILITY_SHADOW_TAG; }
+    PARAMETRIZE { ability = ABILITY_SPELL_PRISM; opposingAbility = ABILITY_NEUTRALIZING_GAS; }
+    GIVEN {
+        PLAYER(SPECIES_ZIRCEON) { Ability(ability); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(opposingAbility); MaxHP(500); HP(500); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_MAGICAL_LEAF); }
+    } THEN {
+        if (ability == ABILITY_SPELL_PRISM && opposingAbility != ABILITY_NEUTRALIZING_GAS)
+            EXPECT_LT(opponent->hp, 500);
+        else
+            EXPECT_EQ(opponent->hp, 500);
+        EXPECT_EQ(player->types[0], TYPE_CRYSTAL);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Spell Prism gives Magic Powder its substitute bypass, stat reset and Magic typing")
+{
+    enum Ability ability;
+    PARAMETRIZE { ability = ABILITY_SPELL_PRISM; }
+    PARAMETRIZE { ability = ABILITY_STURDY; }
+    GIVEN {
+        PLAYER(SPECIES_ZIRCEON) { Ability(ability); }
+        OPPONENT(SPECIES_EEVEE) { MaxHP(320); HP(320); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_SUBSTITUTE); }
+        TURN { MOVE(opponent, MOVE_HARDEN); }
+        TURN { MOVE(player, MOVE_MAGIC_POWDER, hit: TRUE); }
+    } THEN {
+        EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE + (ability != ABILITY_SPELL_PRISM));
+        EXPECT_EQ(opponent->types[0], ability == ABILITY_SPELL_PRISM ? TYPE_MAGIC : TYPE_NORMAL);
+        EXPECT_EQ(player->types[0], TYPE_CRYSTAL);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Spell Prism does not qualify the user as Magic for non-Spell moves")
+{
+    GIVEN {
+        PLAYER(SPECIES_ZIRCEON) { Ability(ABILITY_SPELL_PRISM); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN {}
+    } THEN {
+        EXPECT(CanUseEnhancedSpell(B_BATTLER_0, MOVE_MAGICAL_LEAF, ABILITY_SPELL_PRISM));
+        EXPECT(!CanUseEnhancedSpell(B_BATTLER_0, MOVE_THUNDERBOLT, ABILITY_SPELL_PRISM));
+        EXPECT(!CanUseEnhancedSpell(B_BATTLER_0, MOVE_MAGICAL_LEAF, ABILITY_NONE));
+        EXPECT_EQ(player->types[0], TYPE_CRYSTAL);
+        EXPECT_EQ(player->types[1], TYPE_CRYSTAL);
     }
 }

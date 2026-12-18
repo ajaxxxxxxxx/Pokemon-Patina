@@ -79,7 +79,7 @@ enum MoveTarget AI_GetBattlerMoveTargetType(enum BattlerId battler, enum Move mo
      && IsBattlerTerrainAffected(battler, gAiLogicData->abilities[battler], gAiLogicData->holdEffects[battler], GetMoveTerrainBoost_Terrain(move), gFieldTimers.terrain))
         return TARGET_BOTH;
 
-    return GetBattlerMoveSelectionTargetType(battler, move);
+    return GetBattlerMoveSelectionTargetTypeForAbility(battler, move, gAiLogicData->abilities[battler]);
 }
 
 u32 AI_GetDefaultDamageRollForContext(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum MoveSlot moveIndex, struct AiLogicData *aiData, u32 aiRoll)
@@ -1134,7 +1134,7 @@ static bool32 AI_IsMoveEffectInPlus(enum BattlerId battlerAtk, enum BattlerId ba
     for (u32 effectIndex = 0; effectIndex < additionalEffectCount; effectIndex++)
     {
         const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(move, effectIndex);
-        if (!IsSpellAdditionalEffectEligible(battlerAtk, move, additionalEffect))
+        if (!IsSpellAdditionalEffectEligibleForAbility(battlerAtk, move, additionalEffect, gAiLogicData->abilities[battlerAtk]))
             continue;
         // Consider move effects that target self
         if (additionalEffect->self)
@@ -1291,7 +1291,7 @@ static bool32 AI_IsMoveEffectInMinus(enum BattlerId battlerAtk, enum BattlerId b
         for (u32 effectIndex = 0; effectIndex < additionalEffectCount; effectIndex++)
         {
             const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(move, effectIndex);
-            if (!IsSpellAdditionalEffectEligible(battlerAtk, move, additionalEffect))
+            if (!IsSpellAdditionalEffectEligibleForAbility(battlerAtk, move, additionalEffect, gAiLogicData->abilities[battlerAtk]))
                 continue;
             switch (additionalEffect->moveEffect)
             {
@@ -3029,7 +3029,7 @@ bool32 HasBattlerSideMoveSuperEffectiveAfterTypeOverwrite(enum BattlerId battler
 {
     enum Type types[3], replacement[3];
     GetBattlerTypes(battlerDef, FALSE, types);
-    if (!GetMoveTypeOverwriteResult(battlerAtk, move, GetMoveArgType(move), types, replacement))
+    if (!GetMoveTypeOverwriteResultForAbility(battlerAtk, move, GetMoveArgType(move), types, replacement, gAiLogicData->abilities[battlerAtk]))
         return FALSE;
 
     if (HasDamagingMoveSuperEffectiveAgainstTypes(battlerAtk, battlerDef, replacement))
@@ -4490,14 +4490,14 @@ static u32 GetAIEffectGroup(enum BattleMoveEffects effect)
 static u32 GetAIEffectGroupFromMove(enum BattlerId battler, enum Move move)
 {
     u32 aiEffect = GetAIEffectGroup(GetMoveEffect(move));
-    if (MoveBreaksScreensAfterHit(battler, move))
+    if (MoveBreaksScreensAfterHitForAbility(battler, move, gAiLogicData->abilities[battler]))
         aiEffect |= AI_EFFECT_BREAK_SCREENS;
 
     u32 additionalEffectCount = GetMoveAdditionalEffectCount(move);
     for (u32 effectIndex = 0; effectIndex < additionalEffectCount; effectIndex++)
     {
         const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(move, effectIndex);
-        if (!IsSpellAdditionalEffectEligible(battler, move, additionalEffect))
+        if (!IsSpellAdditionalEffectEligibleForAbility(battler, move, additionalEffect, gAiLogicData->abilities[battler]))
             continue;
         switch (additionalEffect->moveEffect)
         {

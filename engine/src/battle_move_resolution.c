@@ -2804,7 +2804,7 @@ static enum CancelerResult CancelerStatusEffects(struct BattleCalcValues *cv)
         while (i < numAdditionalEffects)
         {
             const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(cv->move, i);
-            if (!IsSpellAdditionalEffectEligible(cv->battlerAtk, cv->move, additionalEffect))
+            if (!IsSpellAdditionalEffectEligibleForAbility(cv->battlerAtk, cv->move, additionalEffect, cv->abilities[cv->battlerAtk]))
             {
                 i++;
                 continue;
@@ -4118,7 +4118,7 @@ static bool32 IsDamageMoveSelfStatChange(bool32 isSelf, enum MoveEffect moveEffe
 // Resolve the Magic-user spell after damage, not in the pre-attack Brick Break path.
 static bool32 TryMagicMysticalFireScreens(struct BattleCalcValues *cv, enum BattlerId effectBattler)
 {
-    if (!MoveBreaksScreensAfterHit(cv->battlerAtk, cv->move)
+    if (!MoveBreaksScreensAfterHitForAbility(cv->battlerAtk, cv->move, cv->abilities[cv->battlerAtk])
      || !ShouldApplyAfterHitEffects(cv->battlerAtk, effectBattler)
      || !IsBattlerTurnDamaged(effectBattler, INCLUDING_SUBSTITUTES))
         return FALSE;
@@ -4201,7 +4201,7 @@ static enum MoveEndResult MoveEndAdditionalEffects(struct BattleCalcValues *cv)
                 }
                 break;
             case TRUE:
-                if (!IsSpellAdditionalEffectEligible(cv->battlerAtk, cv->move, additionalEffect))
+                if (!IsSpellAdditionalEffectEligibleForAbility(cv->battlerAtk, cv->move, additionalEffect, cv->abilities[cv->battlerAtk]))
                 {
                     gBattleStruct->additionalEffectsCounter++;
                     continue;
@@ -7194,7 +7194,7 @@ static void UpdateStallMons(struct BattleCalcValues *cv)
 
 static bool32 IsStatChangeMove(enum BattlerId battlerAtk, enum Move move)
 {
-    if (GetMoveEffect(move) == EFFECT_CURSE && (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GHOST) || IS_BATTLER_OF_TYPE(battlerAtk, TYPE_MAGIC)))
+    if (GetMoveEffect(move) == EFFECT_CURSE && (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GHOST) || CanUseEnhancedSpell(battlerAtk, move, GetBattlerAbility(battlerAtk))))
         return FALSE;
 
     if (GetMoveEffect(move) == EFFECT_ACUPRESSURE)

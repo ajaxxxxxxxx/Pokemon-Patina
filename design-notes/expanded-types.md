@@ -28,7 +28,7 @@ These identities do not prescribe offensive or defensive roles. Species, move an
 
 ## Type-dependent move specialization
 
-Curse is a precedent: a move may behave differently depending on its user's current type. The implemented Spell flag is independent of move typing, as is the existing soundMove flag. Magic and Sound users may unlock individually defined alternate or enhanced effects, including selected Z-Move effects inherited from the base move. Preserve elemental coverage types; flags do not automatically grant STAB or alter typing. Do not assume every flagged move receives a bonus. Favor technical utility over blanket damage multipliers; Boomburst already strong. Consider Magic/Ghost Curse precedence, Magic/Sound overlap, type changes, Z-Move base identity, ability interactions, AI evaluation, descriptions and testing. Implemented specializations and pending proposals are distinguished below.
+Curse is a precedent: a move may behave differently depending on its user's current type. The implemented Spell flag is independent of move typing, as is the existing soundMove flag. Magic and Sound users may unlock individually defined alternate or enhanced effects, including selected Z-Move effects inherited from the base move. Preserve elemental coverage types; flags do not automatically grant STAB or alter typing. Do not assume every flagged move receives a bonus. Mega Zirceon's Spell Prism grants only the existing Magic-user bonuses on Spell-flagged moves, respecting ability suppression and Ghost-first Curse precedence; it is not Magic typing or STAB and does not qualify for type-dependent field or held-item effects. Favor technical utility over blanket damage multipliers; Boomburst already strong. Consider Magic/Ghost Curse precedence, Magic/Sound overlap, type changes, Z-Move base identity, ability interactions, AI evaluation, descriptions and testing. Implemented specializations and pending proposals are distinguished below.
 
 ## Existing terrain inventory
 
@@ -36,7 +36,7 @@ The four original terrains (Grassy, Misty, Electric, Psychic), alongside the imp
 
 ## Implemented Spell membership
 
-21 flagged moves: Confuse Ray, Curse, Will-O-Wisp, Aromatherapy, Magical Leaf, Ominous Wind, Hex, Mystical Fire, Dazzling Gleam, Spirit Shackle, Magic Powder, Sparkle, Sorcery, Arcane Blast, Spellstorm, Wand Strike, Hex Strike, Charm Strike, Arcane Impact, Quick Spell, Incantation.
+22 flagged moves: Confuse Ray, Curse, Will-O-Wisp, Aromatherapy, Magical Leaf, Ominous Wind, Hex, Mystical Fire, Dazzling Gleam, Spirit Shackle, Magic Powder, Sparkle, Sorcery, Arcane Blast, Spellstorm, Wand Strike, Hex Strike, Charm Strike, Arcane Impact, Quick Spell, Incantation, Prismatic Burst.
 
 Destiny Bond, Sing and Heal Bell are not Spell-flagged in this baseline. Forest's Curse, Hypnosis and Trick remain unflagged. Additional flags require a separate decision.
 

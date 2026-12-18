@@ -6198,7 +6198,7 @@ bool32 IsBattlerProtected(struct BattleCalcValues *cv)
     if (IsCraftyShieldProtected(cv->battlerAtk, cv->battlerDef, cv->move))
         isProtected = TRUE;
     else if (MoveIgnoresProtect(cv->move)
-          || (cv->move == MOVE_MAGICAL_LEAF && IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC)
+          || (cv->move == MOVE_MAGICAL_LEAF && CanUseEnhancedSpell(cv->battlerAtk, cv->move, cv->abilities[cv->battlerAtk])
               && gProtectStructs[cv->battlerDef].protected != PROTECT_MAX_GUARD))
         isProtected = FALSE;
     else if (IsSideProtected(cv->battlerDef, PROTECT_WIDE_GUARD)
@@ -7548,7 +7548,7 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
         defStage = DEFAULT_STAT_STAGE;
     // certain moves also ignore stat changes
     if (MoveIgnoresDefenseEvasionStages(move)
-     || (move == MOVE_MAGICAL_LEAF && IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_MAGIC) && defStage > DEFAULT_STAT_STAGE && !usesDefStat))
+     || (move == MOVE_MAGICAL_LEAF && CanUseEnhancedSpell(ctx->battlerAtk, move, ctx->abilities[ctx->battlerAtk]) && defStage > DEFAULT_STAT_STAGE && !usesDefStat))
         defStage = DEFAULT_STAT_STAGE;
 
     defStat *= gStatStageRatios[defStage][0];
@@ -7692,7 +7692,7 @@ static inline s32 CalculateBaseDamage(u32 power, u32 userFinalAttack, u32 level,
 
 static inline uq4_12_t GetTargetDamageModifier(struct DamageContext *ctx)
 {
-    if (ctx->move == MOVE_DAZZLING_GLEAM && IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_MAGIC))
+    if (ctx->move == MOVE_DAZZLING_GLEAM && CanUseEnhancedSpell(ctx->battlerAtk, ctx->move, ctx->abilities[ctx->battlerAtk]))
         return UQ_4_12(1.0);
     if (IsDoubleBattle())
     {
@@ -10011,15 +10011,22 @@ static u32 CanBattlerHitBothFoesInTerrain(enum BattlerId battler, enum Move move
         && IsBattlerTerrainAffected(battler, GetBattlerAbility(battler), GetBattlerHoldEffect(battler), GetMoveTerrainBoost_Terrain(move), gFieldTimers.terrain);
 }
 
-enum MoveTarget GetBattlerMoveSelectionTargetType(enum BattlerId battler, enum Move move)
+enum MoveTarget GetBattlerMoveSelectionTargetTypeForAbility(enum BattlerId battler, enum Move move, enum Ability ability)
 {
     enum BattleMoveEffects effect = GetMoveEffect(move);
-    if (effect == EFFECT_CURSE && !IS_BATTLER_ANY_TYPE(battler, TYPE_GHOST, TYPE_MAGIC))
+    if (effect == EFFECT_CURSE && !IS_BATTLER_OF_TYPE(battler, TYPE_GHOST) && !CanUseEnhancedSpell(battler, move, ability))
         return TARGET_USER;
     if (effect == EFFECT_TERA_STARSTORM && gBattleMons[battler].species == SPECIES_TERAPAGOS_STELLAR)
         return TARGET_BOTH;
 
     return GetMoveTarget(move);
+}
+
+enum MoveTarget GetBattlerMoveSelectionTargetType(enum BattlerId battler, enum Move move)
+{
+    // Only Curse needs the effective ability for selection; other moves need no extra lookup.
+    enum Ability ability = GetMoveEffect(move) == EFFECT_CURSE ? GetBattlerAbility(battler) : ABILITY_NONE;
+    return GetBattlerMoveSelectionTargetTypeForAbility(battler, move, ability);
 }
 
 enum MoveTarget GetBattlerMoveTargetType(enum BattlerId battler, enum Move move)
@@ -10123,15 +10130,27 @@ bool32 AreBattlersOfSameGender(enum BattlerId battler1, enum BattlerId battler2)
     return (gender1 != MON_GENDERLESS && gender2 != MON_GENDERLESS && gender1 == gender2);
 }
 
+// This is deliberately a move-scoped predicate, not an extra type.
+bool32 CanUseEnhancedSpell(enum BattlerId battler, enum Move move, enum Ability ability)
+{
+    return IsSpellMove(move)
+        && (IS_BATTLER_OF_TYPE(battler, TYPE_MAGIC) || ability == ABILITY_SPELL_PRISM);
+}
+
 // Spell-exclusive effects must use the same eligibility in battle resolution and AI.
-bool32 IsSpellAdditionalEffectEligible(enum BattlerId battler, enum Move move, const struct AdditionalEffect *additionalEffect)
+bool32 IsSpellAdditionalEffectEligibleForAbility(enum BattlerId battler, enum Move move, const struct AdditionalEffect *additionalEffect, enum Ability ability)
 {
     if (((move == MOVE_HEX || move == MOVE_PRISMATIC_BURST) && additionalEffect->moveEffect == MOVE_EFFECT_RANDOM_FROM_LIST)
      || (move == MOVE_OMINOUS_WIND && additionalEffect->moveEffect == MOVE_EFFECT_RANDOM_COMBAT_STAT_MINUS)
      || (move == MOVE_CONFUSE_RAY && additionalEffect->moveEffect == MOVE_EFFECT_DISABLE)
      || (move == MOVE_MAGIC_POWDER && additionalEffect->moveEffect == MOVE_EFFECT_CLEAR_SMOG))
-        return IS_BATTLER_OF_TYPE(battler, TYPE_MAGIC);
+        return CanUseEnhancedSpell(battler, move, ability);
     return TRUE;
+}
+
+bool32 IsSpellAdditionalEffectEligible(enum BattlerId battler, enum Move move, const struct AdditionalEffect *additionalEffect)
+{
+    return IsSpellAdditionalEffectEligibleForAbility(battler, move, additionalEffect, IsSpellMove(move) ? GetBattlerAbility(battler) : ABILITY_NONE);
 }
 
 u32 CalcSecondaryEffectChance(enum BattlerId battler, enum Ability battlerAbility, const struct AdditionalEffect *additionalEffect, enum Move move)
@@ -10160,7 +10179,7 @@ u32 CalcSecondaryEffectChance(enum BattlerId battler, enum Ability battlerAbilit
 
 bool32 MoveEffectIsGuaranteed(enum BattlerId battler, enum Ability battlerAbility, const struct AdditionalEffect *additionalEffect, enum Move move)
 {
-    return IsSpellAdditionalEffectEligible(battler, move, additionalEffect)
+    return IsSpellAdditionalEffectEligibleForAbility(battler, move, additionalEffect, battlerAbility)
         && (additionalEffect->chance == 0 || CalcSecondaryEffectChance(battler, battlerAbility, additionalEffect, move) >= 100);
 }
 
@@ -10303,7 +10322,7 @@ void GetBattlerTypes(enum BattlerId battler, bool32 ignoreTera, enum Type types[
 }
 
 // Pure type projection shared by move resolution and AI coverage evaluation.
-bool32 GetMoveTypeOverwriteResult(enum BattlerId battlerAtk, enum Move move, enum Type typeToSet, const enum Type types[3], enum Type replacement[3])
+bool32 GetMoveTypeOverwriteResultForAbility(enum BattlerId battlerAtk, enum Move move, enum Type typeToSet, const enum Type types[3], enum Type replacement[3], enum Ability ability)
 {
     for (u32 i = 0; i < 3; i++)
         replacement[i] = types[i];
@@ -10323,7 +10342,7 @@ bool32 GetMoveTypeOverwriteResult(enum BattlerId battlerAtk, enum Move move, enu
                 replacement[i] = TYPE_NORMAL;
         break;
     default:
-        if (move == MOVE_MAGIC_POWDER && IS_BATTLER_OF_TYPE(battlerAtk, TYPE_MAGIC))
+        if (move == MOVE_MAGIC_POWDER && CanUseEnhancedSpell(battlerAtk, move, ability))
             typeToSet = TYPE_MAGIC;
         replacement[0] = replacement[1] = typeToSet;
         replacement[2] = TYPE_MYSTERY;
@@ -10333,10 +10352,20 @@ bool32 GetMoveTypeOverwriteResult(enum BattlerId battlerAtk, enum Move move, enu
     return replacement[0] != types[0] || replacement[1] != types[1] || replacement[2] != types[2];
 }
 
-bool32 MoveBreaksScreensAfterHit(enum BattlerId battlerAtk, enum Move move)
+bool32 GetMoveTypeOverwriteResult(enum BattlerId battlerAtk, enum Move move, enum Type typeToSet, const enum Type types[3], enum Type replacement[3])
+{
+    return GetMoveTypeOverwriteResultForAbility(battlerAtk, move, typeToSet, types, replacement, move == MOVE_MAGIC_POWDER ? GetBattlerAbility(battlerAtk) : ABILITY_NONE);
+}
+
+bool32 MoveBreaksScreensAfterHitForAbility(enum BattlerId battlerAtk, enum Move move, enum Ability ability)
 {
     return move == MOVE_STRIP_COATING
-        || (move == MOVE_MYSTICAL_FIRE && IS_BATTLER_OF_TYPE(battlerAtk, TYPE_MAGIC) && IsSpellMove(move));
+        || (move == MOVE_MYSTICAL_FIRE && CanUseEnhancedSpell(battlerAtk, move, ability));
+}
+
+bool32 MoveBreaksScreensAfterHit(enum BattlerId battlerAtk, enum Move move)
+{
+    return MoveBreaksScreensAfterHitForAbility(battlerAtk, move, move == MOVE_MYSTICAL_FIRE ? GetBattlerAbility(battlerAtk) : ABILITY_NONE);
 }
 
 void RemoveBattlerType(enum BattlerId battler, enum Type type)
@@ -11067,7 +11096,7 @@ bool32 CanMoveSkipAccuracyCalc(struct BattleCalcValues *cv, u32 weather, enum Re
         effect = TRUE;
     }
     else if (GetMoveAccuracy(cv->move) == 0
-          || (cv->move == MOVE_WILL_O_WISP && IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_MAGIC)))
+          || (cv->move == MOVE_WILL_O_WISP && CanUseEnhancedSpell(cv->battlerAtk, cv->move, cv->abilities[cv->battlerAtk])))
     {
         effect = TRUE;
     }

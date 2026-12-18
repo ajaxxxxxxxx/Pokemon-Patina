@@ -76,3 +76,21 @@ SINGLE_BATTLE_TEST("Patina Meteor Shower boosts special defense of Cosmic and Ma
         EXPECT_EQ(results[10].damage, results[11].damage);
     }
 }
+
+SINGLE_BATTLE_TEST("Patina Spell Prism does not grant Meteor Shower's special-defense type bonus", s16 damage)
+{
+    enum Move weather;
+    PARAMETRIZE { weather = MOVE_CELEBRATE; }
+    PARAMETRIZE { weather = MOVE_METEOR_SHOWER; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_ZIRCEON) { Ability(ABILITY_SPELL_PRISM); MaxHP(500); HP(500); }
+    } WHEN {
+        TURN { MOVE(player, weather); }
+        TURN { MOVE(player, MOVE_SWIFT, hit: TRUE, criticalHit: FALSE); }
+    } SCENE {
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_EQ(results[0].damage, results[1].damage);
+    }
+}

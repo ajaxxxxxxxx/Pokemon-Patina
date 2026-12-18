@@ -46,3 +46,20 @@ SINGLE_BATTLE_TEST("Patina Familial Bond uses a quarter-strength second hit")
         EXPECT_MUL_EQ(damage[0], Q_4_12(0.25), damage[1]);
     }
 }
+
+SINGLE_BATTLE_TEST("Patina Zirceon's Starfall weather persists when Eeveeite grants Spell Prism")
+{
+    GIVEN {
+        PLAYER(SPECIES_ZIRCEON) { Ability(ABILITY_STARFALL); Item(ITEM_EEVEEITE); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_CURSE, gimmick: GIMMICK_MEGA, hit: TRUE); }
+    } THEN {
+        EXPECT_EQ(player->species, SPECIES_ZIRCEON_MEGA);
+        EXPECT_EQ(player->ability, ABILITY_SPELL_PRISM);
+        EXPECT_NE(opponent->ability, ABILITY_SHADOW_TAG);
+        EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
+        EXPECT_EQ(player->types[0], TYPE_CRYSTAL);
+        EXPECT(gBattleWeather & B_WEATHER_METEOR_SHOWER);
+    }
+}

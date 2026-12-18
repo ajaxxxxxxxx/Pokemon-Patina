@@ -1917,7 +1917,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 ADJUST_SCORE(-10);
             }
         }
-        else if (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_MAGIC))
+        else if (CanUseEnhancedSpell(battlerAtk, move, aiData->abilities[battlerAtk]))
         {
             if (gAbilitiesInfo[aiData->abilities[battlerDef]].cantBeOverwritten
              || aiData->holdEffects[battlerDef] == HOLD_EFFECT_ABILITY_SHIELD)
@@ -3045,7 +3045,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 
         GetBattlerTypes(battlerDef, FALSE, types);
         if (PartnerMoveIsSameAsAttacker(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove)
-            || !GetMoveTypeOverwriteResult(battlerAtk, move, GetMoveArgType(move), types, replacement))
+            || !GetMoveTypeOverwriteResultForAbility(battlerAtk, move, GetMoveArgType(move), types, replacement, aiData->abilities[battlerAtk]))
             ADJUST_SCORE(-10);    // target type is already the same
         break;
     }
@@ -4170,7 +4170,7 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 enum Type types[3], replacement[3];
                 GetBattlerTypes(battlerAtkPartner, FALSE, types);
                 if (atkPartnerAbility == ABILITY_WONDER_GUARD
-                 && GetMoveTypeOverwriteResult(battlerAtk, move, GetMoveArgType(move), types, replacement)
+                 && GetMoveTypeOverwriteResultForAbility(battlerAtk, move, GetMoveArgType(move), types, replacement, aiData->abilities[battlerAtk])
                  && GetActiveGimmick(battlerAtkPartner) != GIMMICK_TERA)
                 {
                     RETURN_SCORE_PLUS(WEAK_EFFECT);
@@ -4895,7 +4895,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         return score;
     case MOVE_MYSTICAL_FIRE:
     case MOVE_STRIP_COATING:
-        if (MoveBreaksScreensAfterHit(battlerAtk, move)
+        if (MoveBreaksScreensAfterHitForAbility(battlerAtk, move, aiData->abilities[battlerAtk])
          && (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_SCREEN_ANY))
             ADJUST_SCORE(DECENT_EFFECT);
         break;
@@ -5021,7 +5021,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             else
                 ADJUST_SCORE(WEAK_EFFECT);
         }
-        else if (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_MAGIC))
+        else if (CanUseEnhancedSpell(battlerAtk, move, aiData->abilities[battlerAtk]))
         {
             // Random replacement is not a guaranteed improvement; avoid self-buff scoring.
             if (!IsTargetingPartner(battlerAtk, battlerDef))
@@ -6751,7 +6751,7 @@ static s32 AI_Risky(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum M
         for (u32 effectIndex = 0; effectIndex < additionalEffectCount; effectIndex++)
         {
             const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(move, effectIndex);
-            if (!IsSpellAdditionalEffectEligible(battlerAtk, move, additionalEffect))
+            if (!IsSpellAdditionalEffectEligibleForAbility(battlerAtk, move, additionalEffect, gAiLogicData->abilities[battlerAtk]))
                 continue;
             switch (additionalEffect->moveEffect)
             {

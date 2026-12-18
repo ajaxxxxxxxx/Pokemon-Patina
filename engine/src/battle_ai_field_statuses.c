@@ -585,7 +585,7 @@ static bool32 HasEnchantedTerrainBenefit(enum BattlerId battler)
         for (u32 j = 0; j < GetMoveAdditionalEffectCount(move); j++)
         {
             const struct AdditionalEffect *effect = GetMoveAdditionalEffectById(move, j);
-            if (IsSpellAdditionalEffectEligible(battler, move, effect)
+            if (IsSpellAdditionalEffectEligibleForAbility(battler, move, effect, gAiLogicData->abilities[battler])
              && effect->chance > 0 && effect->chance < 100 && effect->moveEffect != MOVE_EFFECT_FLINCH)
                 return TRUE;
         }
