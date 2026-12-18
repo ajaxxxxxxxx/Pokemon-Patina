@@ -1,7 +1,7 @@
 # Sidequests
 
 ## Eevee collection
-Acquire one of every Eeveelution to unlock Eeveeite. The current roster includes twenty-one Eeveelutions covering the original eighteen types, Acid, Crystal (Zirceon), and Magic (Jinxieon); Sound and Cosmic remain unrepresented. The same stone Mega Evolves every Eeveelution. Zirceon evolves with the Shiny Stone and Mega Evolves with Eeveeite; Jinxieon's provisional route is the Dawn Stone; it also Mega Evolves with Eeveeite. Include Zirceon and Jinxieon when finalizing the all-Eeveelutions collection requirement. Heritage Revival is the proposed quest sponsor. Simultaneous ownership rather than Pokedex registration is a proposed requirement, not finalized. No mandatory sponsorship; sponsors can make breeding and item acquisition easier. See [Pokemon](pokemon.md).
+Acquire one of every Eeveelution to unlock Eeveeite. The current roster includes twenty-two Eeveelutions covering the original eighteen types, Acid, Crystal (Zirceon), Magic (Jinxieon), and Cosmic (Luneon); Sound remains unrepresented. The same stone Mega Evolves every Eeveelution. Zirceon evolves with the Shiny Stone and Mega Evolves with Eeveeite; Jinxieon's provisional route is the Dawn Stone; it also Mega Evolves with Eeveeite. Luneon evolves with the Moon Stone and Mega Evolves with Eeveeite. Include Zirceon, Jinxieon and Luneon when finalizing the all-Eeveelutions collection requirement. Heritage Revival is the proposed quest sponsor. Simultaneous ownership rather than Pokedex registration is a proposed requirement, not finalized. No mandatory sponsorship; sponsors can make breeding and item acquisition easier. See [Pokemon](pokemon.md).
 
 ## Abandoned Eeveelutions
 

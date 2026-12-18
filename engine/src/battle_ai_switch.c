@@ -3101,6 +3101,10 @@ static void SetBattlerStatStagesForSwitchin(enum BattlerId battler, enum Battler
     case ABILITY_DOWNLOAD:
         gBattleMons[battler].statStages[GetDownloadStat(battler)] += 1;
         break;
+    case ABILITY_AUSPEX:
+        if (IsBattlerAlive(opposingBattler) || (IsDoubleBattle() && IsBattlerAlive(GetPartnerBattler(opposingBattler))))
+            gBattleMons[battler].statStages[GetAuspexStat(battler)] += 1;
+        break;
     case ABILITY_INTIMIDATE:
         if (CanLowerStat(battler, opposingBattler, gAiLogicData, STAT_ATK))
         {

@@ -81,3 +81,57 @@ SINGLE_BATTLE_TEST("Patina Jinxieon Mega Evolves from each base ability into mon
         EXPECT_EQ(player->types[0], TYPE_MAGIC);
     }
 }
+
+SINGLE_BATTLE_TEST("Patina Mega Luneon Auspex raises the defense matching the foe's higher offense")
+{
+    u16 atk, spAtk;
+    enum Stat raised;
+    PARAMETRIZE { atk = 200; spAtk = 100; raised = STAT_DEF; }
+    PARAMETRIZE { atk = 100; spAtk = 200; raised = STAT_SPDEF; }
+    PARAMETRIZE { atk = 100; spAtk = 100; raised = STAT_SPDEF; }
+    GIVEN {
+        PLAYER(SPECIES_LUNEON) { Item(ITEM_EEVEEITE); Ability(ABILITY_REGENERATOR); }
+        OPPONENT(SPECIES_WOBBUFFET) { Attack(atk); SpAttack(spAtk); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA, hit: TRUE); }
+    } SCENE {
+        ABILITY_POPUP(player, ABILITY_AUSPEX);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
+    } THEN {
+        EXPECT_EQ(player->species, SPECIES_LUNEON_MEGA);
+        EXPECT_EQ(player->ability, ABILITY_AUSPEX);
+        EXPECT_EQ(player->types[0], TYPE_COSMIC);
+        EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE + (raised == STAT_DEF));
+        EXPECT_EQ(player->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE + (raised == STAT_SPDEF));
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Auspex compares current offensive stat stages rather than base offenses")
+{
+    GIVEN {
+        PLAYER(SPECIES_LUNEON) { Item(ITEM_EEVEEITE); Ability(ABILITY_REGENERATOR); }
+        OPPONENT(SPECIES_WOBBUFFET) { Attack(100); SpAttack(150); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_SWORDS_DANCE); }
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA, hit: TRUE); }
+    } THEN {
+        EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 2);
+        EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 1);
+        EXPECT_EQ(player->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Patina Auspex compares both living opponents' combined offensive stats")
+{
+    GIVEN {
+        PLAYER(SPECIES_LUNEON) { Item(ITEM_EEVEEITE); Ability(ABILITY_FRIEND_GUARD); }
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_WOBBUFFET) { Attack(200); SpAttack(100); }
+        OPPONENT(SPECIES_WOBBUFFET) { Attack(80); SpAttack(200); }
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA, hit: TRUE); }
+    } THEN {
+        EXPECT_EQ(playerLeft->statStages[STAT_DEF], DEFAULT_STAT_STAGE);
+        EXPECT_EQ(playerLeft->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE + 1);
+    }
+}

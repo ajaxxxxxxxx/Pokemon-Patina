@@ -1112,3 +1112,18 @@ Author(s): vshoal
 URL: https://www.fusiondex.org/sprite/pif/444.147/
 In-game asset: Inchid (male) front battle sprite, engine/graphics/pokemon/inchid/anim_front.png. Indexed to Axew normal/shiny palettes; shared Substitute rear placeholder. Integrated at project owner's direction.
 FUSIONDEX DEVELOPER REFERENCE ART END
+
+Asset: assets/Fusiondex/136.196a.png
+Artist: fluttershy0471
+URL: https://www.fusiondex.org/sprite/pif/136.196a/
+In-game asset: Luneon front (also provisional Mega Luneon front), engine/graphics/pokemon/luneon/anim_front.png. Custom celestial normal/shiny palettes; Substitute rear placeholder. Integrated at project owner's direction.
+
+Asset: assets/Fusiondex/197.391.png
+Artist: dragodigitalstudios
+URL: https://www.fusiondex.org/sprite/pif/197.391/
+In-game asset: Mega Litheon front, engine/graphics/pokemon/litheon/mega/anim_front.png and anim_front_gba.png. Indexed to Golem normal/shiny palette orders. Rear source assets/Fusiondex/197.391back.png supplied by project owner; rear artist not independently identified. Integrated at project owner's direction.
+
+Asset: assets/Fusiondex/391.197.png
+Artist: dragodigitalstudios
+URL: https://www.fusiondex.org/sprite/pif/391.197/
+In-game asset: Litheon front, engine/graphics/pokemon/litheon/anim_front.png and anim_front_gba.png. Indexed to Golem normal/shiny palette orders. Rear source assets/Fusiondex/391.197Back.png supplied by project owner; rear artist not independently identified. Integrated at project owner's direction.

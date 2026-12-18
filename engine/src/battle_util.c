@@ -3019,6 +3019,31 @@ static bool32 TryDancer(void)
     return FALSE;
 }
 
+enum Stat GetAuspexStat(enum BattlerId battler)
+{
+    enum BattlerId opposingBattler;
+    u32 opposingAtk = 0, opposingSpAtk = 0;
+
+    opposingBattler = GetOppositeBattler(battler);
+    for (u32 i = 0; i < 2; opposingBattler ^= BIT_FLANK, i++)
+    {
+        if (IsBattlerAlive(opposingBattler))
+        {
+            opposingAtk += gBattleMons[opposingBattler].attack
+                        * gStatStageRatios[gBattleMons[opposingBattler].statStages[STAT_ATK]][0]
+                        / gStatStageRatios[gBattleMons[opposingBattler].statStages[STAT_ATK]][1];
+            opposingSpAtk += gBattleMons[opposingBattler].spAttack
+                            * gStatStageRatios[gBattleMons[opposingBattler].statStages[STAT_SPATK]][0]
+                            / gStatStageRatios[gBattleMons[opposingBattler].statStages[STAT_SPATK]][1];
+        }
+    }
+
+    if (opposingAtk > opposingSpAtk)
+        return STAT_DEF;
+    else
+        return STAT_SPDEF;
+}
+
 u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum Ability ability, enum Move move, bool32 shouldAbilityTrigger)
 {
     u32 effect = 0;
@@ -3262,9 +3287,10 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
             break;
         case ABILITY_DOWNLOAD:
-            if (shouldAbilityTrigger)
+        case ABILITY_AUSPEX:
+            if (shouldAbilityTrigger && (gLastUsedAbility != ABILITY_AUSPEX || !IsOpposingSideEmpty(battler)))
             {
-                enum Stat statId = GetDownloadStat(battler);
+                enum Stat statId = gLastUsedAbility == ABILITY_AUSPEX ? GetAuspexStat(battler) : GetDownloadStat(battler);
 
                 if (CompareStat(battler, statId, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility))
                 {

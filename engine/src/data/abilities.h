@@ -2637,6 +2637,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 10,
     },
 
+    [ABILITY_AUSPEX] =
+    {
+        .name = _("Auspex"),
+        .description = COMPOUND_STRING("Ups defense based on foe."),
+        .aiRating = 8,
+    },
+
     [ABILITY_SPELL_PRISM] =
     {
         .name = _("Spell Prism"),

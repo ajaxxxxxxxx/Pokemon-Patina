@@ -358,6 +358,7 @@ enum __attribute__((packed)) Ability
     ABILITY_ENCHANTED_SURGE,
     ABILITY_FAMILIAL_BOND,
     ABILITY_SPELL_PRISM,
+    ABILITY_AUSPEX,
     ABILITIES_COUNT,
 };
 

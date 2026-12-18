@@ -88,7 +88,7 @@ Precision Sting supports low-power utility and status attacks. Preserve original
 
 ## Eeveelutions
 
-Twenty-one Eeveelutions currently represent the original eighteen types, Acid, Crystal, and Magic; Sound and Cosmic remain unrepresented. Every evolution has 525 BST using the traditional permutation of 130,110,95,65,65,60. Eevee's base mechanics are unchanged except for its expanded evolution routes. Collect one of each evolution for Eeveeite; see [sidequests](sidequests.md). All twenty-one Mega Eeveelutions retain monotype and have 625 BST; Zirceon and Jinxieon use the traditional permutation for their base forms.
+Twenty-two Eeveelutions currently represent the original eighteen types, Acid, Crystal, Magic, and Cosmic; Sound remains unrepresented. Every evolution has 525 BST using the traditional permutation of 130,110,95,65,65,60. Eevee's base mechanics are unchanged except for its expanded evolution routes. Collect one of each evolution for Eeveeite; see [sidequests](sidequests.md). All twenty-two Mega Eeveelutions retain monotype and have 625 BST; Zirceon, Jinxieon and Luneon use the traditional permutation for their base forms.
 
 | Pokemon | Type | Evolution method / status | Stats / ability notes |
 |---|---|---|---|
@@ -113,6 +113,7 @@ Twenty-one Eeveelutions currently represent the original eighteen types, Acid, C
 | Erodeon | Acid | High friendship + level up while Corroded or in Acid Rain | **110/60/65/95/130/65 (525)**; Caustic Body / HA Acidify; abilities established; species working name Erodeon |
 | Zirceon | Crystal | Shiny Stone | **65/65/95/110/130/60 (525)**; Sturdy / Mirror Armor / HA Starfall |
 | Jinxieon | Magic | Dawn Stone (provisional) | **95/60/65/130/65/110 (525)**; Prankster / Magician / HA Magic Guard (approved) |
+| Luneon | Cosmic | Moon Stone | **110/60/130/65/95/65 (525)**; Friend Guard / Regenerator / HA Synchronize |
 | Mega Familieon (Mega Eevee) | Normal | Eeveeite; established | **130/90/100/90/100/115 (625)**; Familial Bond |
 | Mega Vaporeon | Water | Established | 130/65/105/130/135/60 (625); Lightning Rod |
 | Mega Jolteon | Electric | Established | 65/75/75/140/110/160 (625); Levitate |
@@ -134,6 +135,7 @@ Twenty-one Eeveelutions currently represent the original eighteen types, Acid, C
 | Mega Erodeon | Acid | Established | 110/60/120/95/175/65 (625); Acidic Atmosphere (working ability name) |
 | Mega Zirceon | Crystal | Eeveeite | **65/65/125/145/165/60 (625)**; Spell Prism |
 | Mega Jinxieon | Magic | Eeveeite | **95/60/95/150/95/130 (625)**; Enchanted Surge (approved) |
+| Mega Luneon | Cosmic | Eeveeite | **110/70/180/95/105/65 (625)**; Auspex (provisional spread) |
 
 **Jinxieon (approved name):** fast special Magic caster with Prankster, Magician or hidden Magic Guard; its Mega form sets Magic Terrain with Enchanted Surge. Both forms share a level-up learnset containing all 22 currently Spell-flagged moves, as well as existing support and Magic moves; inherited Eevee teachables and egg moves. Mega stats and abilities approved. Dawn Stone route retained. Custom normal/shiny palettes based on Galarian Rapidash, violet body and luminous mint/pink accent mane, shiny mint body and predominantly violet mane.
 
@@ -145,9 +147,13 @@ Mega Vaporeon retains the owner-approved FusionDex 134.134 front artwork by emis
 
 Additional owner-selected battle fronts: Charmite (151.48) and Charmoth (151.12) use Meadow Vivillon normal/shiny palettes. Sunflarea (192.192; corrected spelling from Sumflarea) has custom Fire/Grass normal/shiny palettes. Champeon (384.133) uses Riolu, Erodeon (134.503) uses the Patinian Cloyster palette pair, Noxeon (135.135b) uses Arbok palettes in both index orders, and Spectreon (165.196) uses Alolan Marowak with a teal ghostlight tail. All are single 64×64 indexed poses duplicated in 64×128 front sheets; shared Substitute backs until rear art is supplied. [New battle front preview](../assets/previews/fusiondex-charm-sun-vee.png).
 
+**Luneon (provisional name and stat distribution):** Moon Stone evolution, defensive Cosmic specialist. Friend Guard supports allies; Regenerator supports pivoting; hidden Synchronize reflects eligible status. Mega evolves with Eeveeite into Auspex. Preliminary learnset emphasizes Cosmic attacks, Moonlight, screens, Cosmic Power, Gravity, Meteor Shower, Wish and Lunar Blessing, with inherited Eevee teachables/egg moves. Flaeon 136.196a by fluttershy0471 is reindexed to custom muted indigo/lavender and bright meteor-trail colors, with a teal/pink shiny. Mega Luneon temporarily shares its front graphic; both use a Substitute rear placeholder. Litheon (391.197) and Mega Litheon (197.391) now have matching owner-supplied rear art and both Golem palette index orders. [Battle art preview](../assets/previews/fusiondex-litheon-luneon.png).
+
 Names established: Familieon, Champeon, Zephyreon, Noxeon, Loameon, Litheon, Papileon, Spectreon, Ferreon, Drakeon and Zirceon. Jinxieon is the established Magic name. Erodeon is the provisional Acid name. The eleven earlier new base stat spreads and ability assignments are established; Zirceon is the twelfth, with the traditional 525/625 BST and an established ability and learnset direction; Jinxieon is the thirteenth, with approved abilities, Mega stat spread and complete Spell learnset. Evolution triggers require priority/conflict checks. Additional high-friendship level-up evolution routes in specialized Safari habitats for Noxeon, Loameon, Litheon, Papileon, Spectreon and Erodeon are planned; existing item/status routes remain available. See [Safari habitats](progression-and-player-access.md#specialized-safari-habitats) and [sidequests](sidequests.md#abandoned-eeveelutions). Mega Familieon uses one large Eevee surrounded by chibi Eeveelutions. A single shared Mega Stone for every Eeveelution is a candidate approach. Universal Wonder Guard is exploratory, not selected; its effectiveness varies sharply with type weaknesses. Mega Vaporeon cannot hold a separate held item with Eeveeite. Fur Coat Umbreon, terrain setters and weather setters require balance testing. Mega Sylveon's loss of Pixilate is an intentional tradeoff for Dazzling's team-wide protection against opposing priority moves.
 
 ## Custom abilities
+
+- **Auspex:** upon entering battle or gaining the ability through Mega Evolution or ordinary ability changes, raises Defense if the opposing active Pokémon's current stage-adjusted Attack exceeds Special Attack; otherwise raises Special Defense. Doubles sum the living opponents' respective offenses, matching Download's comparison convention; ties favor Special Defense. Uses shared switch-in stat-change machinery, including ability suppression/stat caps, and its result is modeled by the switch-in AI.
 
 - **Prevailing Wind (future design goal; not for demo):** establishes ordinary Tailwind for the user's side upon Mega Evolution or entry into battle, equivalent to using the Tailwind move (four turns, doubles Speed). Tailwind persists for its remaining duration after the user leaves or faints; use ordinary Tailwind behavior when already active.
 - **Thick Bark:** halves incoming Ice-, Bug-, Acid- and Poison-type attack damage, following Thick Fat-style mechanics; Fire is unaffected. Mega Leafeon's ability.

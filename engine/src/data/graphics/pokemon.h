@@ -28034,4 +28034,21 @@ const u32 gMonFrontPic_Noxeon[] = INCGFX_U32("graphics/pokemon/noxeon/anim_front
 const u32 gMonFrontPic_Noxeon[] = INCGFX_U32("graphics/pokemon/noxeon/anim_front_gba.png", ".4bpp.smol");
 #endif
 const u32 gMonFrontPic_Spectreon[] = INCGFX_U32("graphics/pokemon/spectreon/anim_front.png", ".4bpp.smol");
+#if !P_GBA_STYLE_SPECIES_GFX
+const u32 gMonFrontPic_Litheon[] = INCGFX_U32("graphics/pokemon/litheon/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_Litheon[] = INCGFX_U32("graphics/pokemon/litheon/back.png", ".4bpp.smol");
+#else
+const u32 gMonFrontPic_Litheon[] = INCGFX_U32("graphics/pokemon/litheon/anim_front_gba.png", ".4bpp.smol");
+const u32 gMonBackPic_Litheon[] = INCGFX_U32("graphics/pokemon/litheon/back_gba.png", ".4bpp.smol");
+#endif
+#if !P_GBA_STYLE_SPECIES_GFX
+const u32 gMonFrontPic_LitheonMega[] = INCGFX_U32("graphics/pokemon/litheon/mega/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_LitheonMega[] = INCGFX_U32("graphics/pokemon/litheon/mega/back.png", ".4bpp.smol");
+#else
+const u32 gMonFrontPic_LitheonMega[] = INCGFX_U32("graphics/pokemon/litheon/mega/anim_front_gba.png", ".4bpp.smol");
+const u32 gMonBackPic_LitheonMega[] = INCGFX_U32("graphics/pokemon/litheon/mega/back_gba.png", ".4bpp.smol");
+#endif
+const u32 gMonFrontPic_Luneon[] = INCGFX_U32("graphics/pokemon/luneon/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Luneon[] = INCGFX_U16("graphics/pokemon/luneon/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Luneon[] = INCGFX_U16("graphics/pokemon/luneon/shiny.pal", ".gbapal");
 // PATINA FUSIONDEX FRONT ASSETS END
