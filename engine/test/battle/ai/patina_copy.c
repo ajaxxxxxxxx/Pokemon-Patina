@@ -147,9 +147,11 @@ AI_SINGLE_BATTLE_TEST("Patina: Enigma can spend Magicium Z on Sparkle copied by 
         OPPONENT(SPECIES_SMEARGLE) { Item(ITEM_MAGICIUM_Z); Moves(MOVE_TRANSFORM); Speed(30); MaxHP(300); HP(300); }
     } WHEN {
         TURN { MOVE(player, MOVE_SPARKLE); EXPECT_MOVE(opponent, MOVE_TRANSFORM, gimmick: GIMMICK_NONE); }
-        TURN { MOVE(player, MOVE_SPARKLE); EXPECT_MOVE(opponent, MOVE_SPARKLE, gimmick: GIMMICK_Z_MOVE); }
+        // Named expectations are resolved against the initial moveset before Transform.
+        TURN { MOVE(player, MOVE_SPARKLE); EXPECT_MOVE(opponent, moveSlot: 0, gimmick: GIMMICK_Z_MOVE); }
     } THEN {
         EXPECT(gBattleMons[B_BATTLER_1].volatiles.transformed);
+        EXPECT_EQ(gBattleMons[B_BATTLER_1].moves[0], MOVE_SPARKLE);
         EXPECT(HasTrainerUsedGimmick(B_BATTLER_1, GIMMICK_Z_MOVE));
     }
 }
