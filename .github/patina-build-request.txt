@@ -1,1 +1,1 @@
-Retry demo after registering East Clearing trainer IDs at d3ca1903704fee7308cb33d83cacc828adc48cf3
+Build PatinaExpandedTypes demo from 57e000666b931ab91b36732c95c83ffe380b6a8f
