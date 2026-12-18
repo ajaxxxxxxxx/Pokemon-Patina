@@ -18966,3 +18966,962 @@ Ability: ABILITY_WONDER_GUARD
 - MOVE_X_SCISSOR
 - MOVE_WILL_O_WISP
 - MOVE_PROTECT
+
+=== TRAINER_PATINADEMO2_ACID_S4 ===
+Name: Corrosion
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_CORROSAUR @ ITEM_ACIDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_REGENERATOR
+- MOVE_DRAGON_CLAW
+- MOVE_CORROSIVE_JET
+- MOVE_CHEMICAL_CONTAMINATION
+- MOVE_CRUNCH
+
+SPECIES_SHUCKLE_PATINA @ ITEM_ACIDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_STURDY
+- MOVE_STICKY_WEB
+- MOVE_INFESTATION
+- MOVE_CAUSTIC_SPIT
+- MOVE_POWER_SPLIT
+
+SPECIES_BEEDRILL_PATINA @ ITEM_BEEDRILLITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_TECHNICIAN
+- MOVE_CORROSIVE_CLAW
+- MOVE_FELL_STINGER
+- MOVE_AGILITY
+- MOVE_BUG_BUZZ
+
+=== TRAINER_PATINADEMO2_ACID_S5 ===
+Name: Corrosion
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_NOXEON @ ITEM_POISONIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_CORROSION
+- MOVE_TOXIC
+- MOVE_VENOSHOCK
+- MOVE_TOXIC_SPIKES
+- MOVE_SLUDGE_BOMB
+
+SPECIES_TOGECHYMIC @ ITEM_ACIDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SERENE_GRACE
+- MOVE_MOONBLAST
+- MOVE_CORROSIVE_JET
+- MOVE_WISH
+- MOVE_CHEMICAL_CONTAMINATION
+
+SPECIES_HOUNDOOM_PATINA @ ITEM_HOUNDOOMINITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_INTIMIDATE
+- MOVE_CORROSIVE_JET
+- MOVE_FOUL_PLAY
+- MOVE_ACID_SPRAY
+- MOVE_CLEAR_SMOG
+
+=== TRAINER_PATINADEMO2_ACID_D4 ===
+Name: Corrosion
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_TOGECIDIC @ ITEM_ACIDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SERENE_GRACE
+- MOVE_FOLLOW_ME
+- MOVE_CAUSTIC_SPRAY
+- MOVE_DAZZLING_GLEAM
+- MOVE_WISH
+
+SPECIES_ACIDCOIL @ ITEM_ACIDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SHED_SKIN
+- MOVE_DRAGON_PULSE
+- MOVE_CORROSIVE_JET
+- MOVE_ACID_ARMOR
+- MOVE_CRUNCH
+
+SPECIES_GASTRODON_PATINA_EAST @ ITEM_ACIDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_STORM_DRAIN
+- MOVE_EARTH_POWER
+- MOVE_CORROSIVE_JET
+- MOVE_POWER_GEM
+- MOVE_ACID_RAIN
+
+SPECIES_VAPOREON @ ITEM_EEVEEITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_WATER_ABSORB
+- MOVE_MUDDY_WATER
+- MOVE_AURORA_BEAM
+- MOVE_AQUA_RING
+- MOVE_HAZE
+
+=== TRAINER_PATINADEMO2_ACID_D5 ===
+Name: Corrosion
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_INCHID @ ITEM_ACIDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SHIELD_DUST
+- MOVE_EROSION
+- MOVE_BABY_DOLL_EYES
+- MOVE_PROTECT
+- MOVE_DAZZLING_GLEAM
+
+SPECIES_ERODEON @ ITEM_ACIDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_CAUSTIC_BODY
+- MOVE_CORROSIVE_JET
+- MOVE_ACID_DRIZZLE
+- MOVE_CHEMICAL_CONTAMINATION
+- MOVE_ACID_ARMOR
+
+SPECIES_CORSOLA_PATINA @ ITEM_ACIDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_NATURAL_CURE
+- MOVE_CORROSIVE_JET
+- MOVE_EARTH_POWER
+- MOVE_POWER_GEM
+- MOVE_RECOVER
+
+SPECIES_BEEDRILL_PATINA @ ITEM_BEEDRILLITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_TECHNICIAN
+- MOVE_CORROSIVE_CLAW
+- MOVE_FELL_STINGER
+- MOVE_AGILITY
+- MOVE_BUG_BUZZ
+
+=== TRAINER_PATINADEMO2_MAGIC_S4 ===
+Name: Evocation
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_JINXIEON @ ITEM_EEVEEITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_PRANKSTER
+- MOVE_ARCANE_BLAST
+- MOVE_MYSTICAL_FIRE
+- MOVE_SECRET_WARD
+- MOVE_MAGIC_POWDER
+
+SPECIES_CHARMOTH @ ITEM_BUGINIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_MAGIC_BOUNCE
+- MOVE_QUIVER_DANCE
+- MOVE_BUG_BUZZ
+- MOVE_DAZZLING_GLEAM
+- MOVE_POLLEN_PUFF
+
+SPECIES_VESPIQUEN_PATINA @ ITEM_MAGICIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_HUGE_POWER
+- MOVE_ATTACK_ORDER
+- MOVE_CHARM_STRIKE
+- MOVE_HEAL_ORDER
+- MOVE_POISON_JAB
+
+=== TRAINER_PATINADEMO2_MAGIC_D4 ===
+Name: Evocation
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_CHARMITE @ ITEM_BUGINIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_MAGIC_BOUNCE
+- MOVE_TAILWIND
+- MOVE_HELPING_HAND
+- MOVE_POLLEN_PUFF
+- MOVE_DAZZLING_GLEAM
+
+SPECIES_DELPHOX @ ITEM_DELPHOXITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_BLAZE
+- MOVE_ARCANE_BLAST
+- MOVE_FLAMETHROWER
+- MOVE_LIGHT_SCREEN
+- MOVE_PSYSHOCK
+
+SPECIES_SUNFLAREA @ ITEM_FIRIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_DROUGHT
+- MOVE_FLAMETHROWER
+- MOVE_GIGA_DRAIN
+- MOVE_SYNTHESIS
+- MOVE_WEATHER_BALL
+
+SPECIES_HATTERENE @ ITEM_MAGICIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_MAGIC_BOUNCE
+- MOVE_ARCANE_BLAST
+- MOVE_PSYCHIC
+- MOVE_DAZZLING_GLEAM
+- MOVE_CALM_MIND
+
+=== TRAINER_PATINADEMO2_SOUND_S4 ===
+Name: Resonance
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_SQUAWKABILLY_GREEN @ ITEM_SOUNDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_INTIMIDATE
+- MOVE_UPROAR
+- MOVE_BRAVE_BIRD
+- MOVE_TAUNT
+- MOVE_ROOST
+
+SPECIES_EXPLOUD @ ITEM_SOUNDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SOUNDPROOF
+- MOVE_SONIC_WAVE
+- MOVE_STOMP
+- MOVE_CRUNCH
+- MOVE_SUPERSONIC
+
+SPECIES_CHIMECHO @ ITEM_CHIMECHITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_LEVITATE
+- MOVE_SONIC_WAVE
+- MOVE_EXTRASENSORY
+- MOVE_SAFEGUARD
+- MOVE_ENCHANTED_TERRAIN
+
+=== TRAINER_PATINADEMO2_SOUND_D4 ===
+Name: Resonance
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_AUDINO @ ITEM_AUDINITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_HEALER
+- MOVE_ROUND
+- MOVE_HEAL_PULSE
+- MOVE_TORCH_SONG
+- MOVE_SIMPLE_BEAM
+
+SPECIES_TOUCANNON @ ITEM_SOUNDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SKILL_LINK
+- MOVE_RESONANT_PUNCH
+- MOVE_DRILL_PECK
+- MOVE_BULLET_SEED
+- MOVE_HYPER_VOICE
+
+SPECIES_NOIVERN @ ITEM_SOUNDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_INFILTRATOR
+- MOVE_SONIC_WAVE
+- MOVE_AIR_SLASH
+- MOVE_SUPER_FANG
+- MOVE_ROOST
+
+SPECIES_RILLABOOM @ ITEM_SOUNDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_GRASSY_SURGE
+- MOVE_SONIC_SLAM
+- MOVE_WOOD_HAMMER
+- MOVE_RESONANT_PUNCH
+- MOVE_EAR_SPLITTER
+
+=== TRAINER_PATINADEMO2_SOUND_S5 ===
+Name: Resonance
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_JOLTEON @ ITEM_EEVEEITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_VOLT_ABSORB
+- MOVE_THUNDERBOLT
+- MOVE_PIN_MISSILE
+- MOVE_THUNDER_WAVE
+- MOVE_AGILITY
+
+SPECIES_KLINKLANG @ ITEM_SOUNDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_PLUS
+- MOVE_RESONANT_PUNCH
+- MOVE_GEAR_GRIND
+- MOVE_DISCHARGE
+- MOVE_SHIFT_GEAR
+
+SPECIES_WAILORD @ ITEM_SOUNDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_WATER_VEIL
+- MOVE_SONIC_WAVE
+- MOVE_SPARKLING_ARIA
+- MOVE_HYPER_VOICE
+- MOVE_AQUA_RING
+
+=== TRAINER_PATINADEMO2_CRYSTAL_S4 ===
+Name: Crystal
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_ZIRCEON @ ITEM_EEVEEITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_STURDY
+- MOVE_NASTY_PLOT
+- MOVE_PRISMATIC_BURST
+- MOVE_MYSTICAL_FIRE
+- MOVE_SOLAR_PRISM
+
+SPECIES_CARBINK @ ITEM_CRYSTALLIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_STURDY
+- MOVE_CRYSTAL_BEAM
+- MOVE_ROCK_SLIDE
+- MOVE_STEALTH_ROCK
+- MOVE_POWER_GEM
+
+SPECIES_CRYOGONAL @ ITEM_CRYSTALLIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_LEVITATE
+- MOVE_ICE_BEAM
+- MOVE_CRYSTAL_BEAM
+- MOVE_RECOVER
+- MOVE_REFLECT
+
+=== TRAINER_PATINADEMO2_CRYSTAL_S5 ===
+Name: Crystal
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_LITHEON @ ITEM_EEVEEITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SKILL_LINK
+- MOVE_ROCK_BLAST
+- MOVE_ROCK_POLISH
+- MOVE_STEALTH_ROCK
+- MOVE_STONE_EDGE
+
+SPECIES_NIHILEGO @ ITEM_CRYSTALLIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_BEAST_BOOST
+- MOVE_CRYSTAL_BEAM
+- MOVE_VENOSHOCK
+- MOVE_TOXIC_SPIKES
+- MOVE_POWER_GEM
+
+SPECIES_SANDSLASH_ALOLA @ ITEM_CRYSTALLIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SNOW_CLOAK
+- MOVE_CRYSTAL_LANCE
+- MOVE_ICICLE_CRASH
+- MOVE_IRON_HEAD
+- MOVE_FOCUSING_LENS
+
+=== TRAINER_PATINADEMO2_CRYSTAL_D4 ===
+Name: Crystal
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_GLACEON @ ITEM_EEVEEITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_ICE_BODY
+- MOVE_ICE_BEAM
+- MOVE_FREEZE_DRY
+- MOVE_SNOWSCAPE
+- MOVE_BLIZZARD
+
+SPECIES_CRYOGONAL @ ITEM_CRYSTALLIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_LEVITATE
+- MOVE_ICE_BEAM
+- MOVE_CRYSTAL_BEAM
+- MOVE_RECOVER
+- MOVE_REFLECT
+
+SPECIES_CARBINK @ ITEM_CRYSTALLIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_STURDY
+- MOVE_CRYSTAL_BEAM
+- MOVE_ROCK_SLIDE
+- MOVE_STEALTH_ROCK
+- MOVE_POWER_GEM
+
+SPECIES_SANDSLASH_ALOLA @ ITEM_CRYSTALLIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SNOW_CLOAK
+- MOVE_CRYSTAL_LANCE
+- MOVE_ICICLE_CRASH
+- MOVE_IRON_HEAD
+- MOVE_FOCUSING_LENS
+
+=== TRAINER_PATINADEMO2_CRYSTAL_D5 ===
+Name: Crystal
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_FERREON @ ITEM_EEVEEITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_CLEAR_BODY
+- MOVE_IRON_HEAD
+- MOVE_IRON_DEFENSE
+- MOVE_METAL_BURST
+- MOVE_HEAVY_SLAM
+
+SPECIES_CARBINK @ ITEM_CRYSTALLIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_STURDY
+- MOVE_CRYSTAL_BEAM
+- MOVE_ROCK_SLIDE
+- MOVE_STEALTH_ROCK
+- MOVE_POWER_GEM
+
+SPECIES_NIHILEGO @ ITEM_CRYSTALLIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_BEAST_BOOST
+- MOVE_CRYSTAL_BEAM
+- MOVE_VENOSHOCK
+- MOVE_TOXIC_SPIKES
+- MOVE_POWER_GEM
+
+SPECIES_CRYOGONAL @ ITEM_CRYSTALLIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_LEVITATE
+- MOVE_ICE_BEAM
+- MOVE_CRYSTAL_BEAM
+- MOVE_RECOVER
+- MOVE_REFLECT
+
+=== TRAINER_PATINADEMO2_COSMIC_S4 ===
+Name: Cosmos
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_UMBREON @ ITEM_EEVEEITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SYNCHRONIZE
+- MOVE_DARK_PULSE
+- MOVE_MOONLIGHT
+- MOVE_CONFUSE_RAY
+- MOVE_SNARL
+
+SPECIES_CELEBI_PATINA @ ITEM_COSMIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_NATURAL_CURE
+- MOVE_COSMIC_RAY
+- MOVE_SLUDGE_BOMB
+- MOVE_STRENGTH_SAP
+- MOVE_LEECH_SEED
+
+SPECIES_BEHEEYEM @ ITEM_COSMIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_TELEPATHY
+- MOVE_FUTURE_SIGHT
+- MOVE_ZEN_HEADBUTT
+- MOVE_HEADBUTT
+- MOVE_RECOVER
+
+=== TRAINER_PATINADEMO2_COSMIC_D4 ===
+Name: Cosmos
+Class: Scientist FRLG
+Pic: Scientist FRLG
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_LUNEON @ ITEM_EEVEEITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_FRIEND_GUARD
+- MOVE_COSMIC_CLAW
+- MOVE_MOONLIGHT
+- MOVE_LIGHT_SCREEN
+- MOVE_REFLECT
+
+SPECIES_JIRACHI @ ITEM_COSMIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SERENE_GRACE
+- MOVE_COSMIC_RAY
+- MOVE_METEOR_MASH
+- MOVE_GRAVITY
+- MOVE_ZEN_HEADBUTT
+
+SPECIES_CELEBI @ ITEM_COSMIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_NATURAL_CURE
+- MOVE_COSMIC_RAY
+- MOVE_LIFE_DEW
+- MOVE_ANCIENT_POWER
+- MOVE_LEECH_SEED
+
+SPECIES_DEOXYS_ATTACK @ ITEM_COSMIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_PRESSURE
+- MOVE_FUTURE_SIGHT
+- MOVE_PSYCHIC
+- MOVE_SUPERPOWER
+- MOVE_TAUNT
+
+=== TRAINER_PATINADEMO2_REGIONAL_S4 ===
+Name: Regional
+Class: Pokefan
+Pic: Brendan
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_MILTANK_PATINA @ ITEM_DARKINIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_TOXIC_DEBRIS
+- MOVE_NUZZLE
+- MOVE_CRUNCH
+- MOVE_MILK_DRINK
+- MOVE_POISON_JAB
+
+SPECIES_DRAKEON @ ITEM_DRAGONIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SHED_SKIN
+- MOVE_DRAGON_DANCE
+- MOVE_DRAGON_CLAW
+- MOVE_BREAKING_SWIPE
+- MOVE_OUTRAGE
+
+SPECIES_CRUCIBELLE @ ITEM_CRUCIBELLITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_JOLLY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_REGENERATOR
+- MOVE_ROCK_BLAST
+- MOVE_POISON_JAB
+- MOVE_COIL
+- MOVE_TOXIC_SPIKES
+
+=== TRAINER_PATINADEMO2_REGIONAL_S5 ===
+Name: Regional
+Class: Pokefan
+Pic: Brendan
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_SPECTREON @ ITEM_GHOSTIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_CURSED_BODY
+- MOVE_WILL_O_WISP
+- MOVE_HEX
+- MOVE_SHADOW_SNEAK
+- MOVE_DESTINY_BOND
+
+SPECIES_DUDUNSPARCE_PATINA @ ITEM_ACIDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SERENE_GRACE
+- MOVE_CORROSIVE_CLAW
+- MOVE_COIL
+- MOVE_DRAGON_RUSH
+- MOVE_DOUBLE_EDGE
+
+SPECIES_FAMILIEON @ ITEM_EEVEEITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_JOLLY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_ADAPTABILITY
+- MOVE_DOUBLE_EDGE
+- MOVE_QUICK_ATTACK
+- MOVE_WORK_UP
+- MOVE_HEADBUTT
+
+=== TRAINER_PATINADEMO2_REGIONAL_S6 ===
+Name: Regional
+Class: Pokefan
+Pic: Brendan
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 3
+
+SPECIES_CHAMPEON @ ITEM_FIGHTINIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_JOLLY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_GUTS
+- MOVE_CLOSE_COMBAT
+- MOVE_MACH_PUNCH
+- MOVE_BULK_UP
+- MOVE_DETECT
+
+SPECIES_GASTRODON_PATINA_EAST @ ITEM_ACIDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_MODEST
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_STORM_DRAIN
+- MOVE_EARTH_POWER
+- MOVE_CORROSIVE_JET
+- MOVE_POWER_GEM
+- MOVE_ACID_RAIN
+
+SPECIES_FERALIGATR @ ITEM_FERALIGITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SHEER_FORCE
+- MOVE_LIQUIDATION
+- MOVE_CRUNCH
+- MOVE_PSYCHIC_FANGS
+- MOVE_AQUA_JET
+
+=== TRAINER_PATINADEMO2_REGIONAL_D4 ===
+Name: Regional
+Class: Pokefan
+Pic: Brendan
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_PAPILEON @ ITEM_EEVEEITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_SHIELD_DUST
+- MOVE_RAGE_POWDER
+- MOVE_POLLEN_PUFF
+- MOVE_BUG_BUZZ
+- MOVE_QUIVER_DANCE
+
+SPECIES_MILTANK_PATINA @ ITEM_DARKINIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_TOXIC_DEBRIS
+- MOVE_NUZZLE
+- MOVE_CRUNCH
+- MOVE_MILK_DRINK
+- MOVE_POISON_JAB
+
+SPECIES_VESPIQUEN_PATINA @ ITEM_MAGICIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_HUGE_POWER
+- MOVE_ATTACK_ORDER
+- MOVE_CHARM_STRIKE
+- MOVE_HEAL_ORDER
+- MOVE_POISON_JAB
+
+SPECIES_SNEASLER_PATINA @ ITEM_ACIDIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_JOLLY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_TOUGH_CLAWS
+- MOVE_CORROSIVE_PUNCH
+- MOVE_CLOSE_COMBAT
+- MOVE_HONE_CLAWS
+- MOVE_SLASH
+
+=== TRAINER_PATINADEMO2_REGIONAL_D5 ===
+Name: Regional
+Class: Pokefan
+Pic: Brendan
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / HP Aware
+Party Size: 4
+
+SPECIES_ZEPHYREON @ ITEM_FLYINIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_TIMID
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_GALE_WINGS
+- MOVE_AIR_SLASH
+- MOVE_TAILWIND
+- MOVE_ROOST
+- MOVE_HURRICANE
+
+SPECIES_COMBEE_PATINA @ ITEM_MAGICIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_PICKUP
+- MOVE_SPARKLE
+- MOVE_STRUGGLE_BUG
+- MOVE_GUST
+- MOVE_BUG_BITE
+
+SPECIES_MILTANK_PATINA @ ITEM_DARKINIUM_Z
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_TOXIC_DEBRIS
+- MOVE_NUZZLE
+- MOVE_CRUNCH
+- MOVE_MILK_DRINK
+- MOVE_POISON_JAB
+
+SPECIES_BLASTOISE @ ITEM_BLASTOISINITE
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: NATURE_ADAMANT
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_TORRENT
+- MOVE_AQUA_TAIL
+- MOVE_IRON_HEAD
+- MOVE_BITE
+- MOVE_IRON_DEFENSE
