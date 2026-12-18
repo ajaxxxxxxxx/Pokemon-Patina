@@ -6671,7 +6671,7 @@ static const u16 sCaustolaEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 
-static const u16 sSumflareaEggMoveLearnset[] = {
+static const u16 sSunflareaEggMoveLearnset[] = {
     MOVE_GRASS_WHISTLE,
     MOVE_ENCORE,
     MOVE_LEECH_SEED,

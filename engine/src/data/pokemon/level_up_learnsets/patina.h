@@ -725,7 +725,7 @@ static const struct LevelUpMove sCaustolaLevelUpLearnset[] = {
     { LEVEL_UP_MOVE_END, 0 },
 };
 
-static const struct LevelUpMove sSumflareaLevelUpLearnset[] = {
+static const struct LevelUpMove sSunflareaLevelUpLearnset[] = {
     { MOVE_ABSORB, 1 },
     { MOVE_EMBER, 1 },
     { MOVE_GROWTH, 1 },

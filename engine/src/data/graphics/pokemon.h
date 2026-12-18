@@ -28019,4 +28019,19 @@ const u32 gMonFrontPic_Jinxieon[] = INCGFX_U32("graphics/pokemon/jinxieon/anim_f
 const u32 gMonFrontPic_JinxieonMega[] = INCGFX_U32("graphics/pokemon/jinxieon/mega/anim_front.png", ".4bpp.smol");
 const u16 gMonPalette_Jinxieon[] = INCGFX_U16("graphics/pokemon/jinxieon/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_Jinxieon[] = INCGFX_U16("graphics/pokemon/jinxieon/shiny.pal", ".gbapal");
+const u32 gMonFrontPic_Charmite[] = INCGFX_U32("graphics/pokemon/charmite/anim_front.png", ".4bpp.smol");
+const u32 gMonFrontPic_Charmoth[] = INCGFX_U32("graphics/pokemon/charmoth/anim_front.png", ".4bpp.smol");
+const u32 gMonFrontPic_Sunflarea[] = INCGFX_U32("graphics/pokemon/sunflarea/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Sunflarea[] = INCGFX_U16("graphics/pokemon/sunflarea/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Sunflarea[] = INCGFX_U16("graphics/pokemon/sunflarea/shiny.pal", ".gbapal");
+const u32 gMonFrontPic_Champeon[] = INCGFX_U32("graphics/pokemon/champeon/anim_front.png", ".4bpp.smol");
+const u32 gMonFrontPic_Erodeon[] = INCGFX_U32("graphics/pokemon/erodeon/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Erodeon[] = INCGFX_U16("graphics/pokemon/erodeon/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Erodeon[] = INCGFX_U16("graphics/pokemon/erodeon/shiny.pal", ".gbapal");
+#if !P_GBA_STYLE_SPECIES_GFX
+const u32 gMonFrontPic_Noxeon[] = INCGFX_U32("graphics/pokemon/noxeon/anim_front.png", ".4bpp.smol");
+#else
+const u32 gMonFrontPic_Noxeon[] = INCGFX_U32("graphics/pokemon/noxeon/anim_front_gba.png", ".4bpp.smol");
+#endif
+const u32 gMonFrontPic_Spectreon[] = INCGFX_U32("graphics/pokemon/spectreon/anim_front.png", ".4bpp.smol");
 // PATINA FUSIONDEX FRONT ASSETS END

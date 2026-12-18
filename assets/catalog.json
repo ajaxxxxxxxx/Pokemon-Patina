@@ -69987,13 +69987,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "erodeon",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/134.503/",
     "artist": "cathartic_innuendo",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -70006,14 +70008,40 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/erodeon/anim_front.png",
+          "git_blob_sha": "0b04b3175feb41d46a1ebbbedbbadcb78bfc5c77",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/erodeon/shiny.pal",
+          "git_blob_sha": "361df648c9e596b4d62a668834ca918e3280150c",
+          "role": "palette",
+          "variant": "shiny",
+          "generation": null
+        },
+        {
+          "path": "engine/graphics/pokemon/erodeon/normal.pal",
+          "git_blob_sha": "7f97995b752d97c7a8574be50b00f77c0c48cb15",
+          "role": "palette",
+          "variant": "normal",
+          "generation": null
         }
-      ]
+      ],
+      "preview": "assets/previews/fusiondex-charm-sun-vee.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Erodeon front registered. Native-pixel crop and nearest-neighbor fit to 64×64 frames, indexed to Patinian Cloyster-derived normal/shiny palette pair (lime/jade/amber; shiny coral/violet/blue); shared Substitute rear graphic with species palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
   },
   {
     "id": "fusiondex_135.135",
@@ -70120,13 +70148,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "noxeon",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/135.135b/",
     "artist": "venick3269",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -70139,14 +70169,37 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/noxeon/anim_front.png",
+          "git_blob_sha": "e913f4ccc94159c68f8cc843a9ddef68830a53e3",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/noxeon/anim_front_gba.png",
+          "git_blob_sha": "e5cb8baca7b4f917f818a10f2965be91684b654b",
+          "role": "front",
+          "variant": "gba_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/fusiondex-charm-sun-vee.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Noxeon front registered. Native-pixel crop and nearest-neighbor fit to 64×64 frames, indexed to Arbok normal/shiny palettes in both DS-style and GBA-style index orders; shared Substitute rear graphic with species palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
   },
   {
     "id": "fusiondex_136.134",
@@ -70354,13 +70407,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "charmoth",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/151.12/",
     "artist": "swonkfish",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -70373,14 +70428,76 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/charmoth/anim_front.png",
+          "git_blob_sha": "42d5620bc45d490581c711a7d55d9c1a2e1e25e7",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/fusiondex-charm-sun-vee.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Charmoth front registered. Native-pixel crop and nearest-neighbor fit to 64×64 frames, indexed to Meadow Vivillon normal/shiny palettes; shared Substitute rear graphic with species palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
+  },
+  {
+    "id": "fusiondex_151.48",
+    "description": "FusionDex sprite 151.48",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "charmite",
+      "front_registered",
+      "substitute_back_placeholder"
+    ],
+    "status": "used",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/151.48/",
+    "artist": "totodile.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/151.48.png",
+          "git_blob_sha": "bec1dec8a7528258e91c5296d33686ff9d29f66f",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/charmite/anim_front.png",
+          "git_blob_sha": "c24f32df857a54bfffe65b086c587c586ccd0e8d",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        }
+      ],
+      "preview": "assets/previews/fusiondex-charm-sun-vee.png"
+    },
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Charmite front registered. Native-pixel crop and nearest-neighbor fit to 64×64 frames, indexed to Meadow Vivillon normal/shiny palettes; shared Substitute rear graphic with species palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
   },
   {
     "id": "fusiondex_165.133",
@@ -70462,13 +70579,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "spectreon",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/165.196/",
     "artist": "camiska",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -70481,14 +70600,26 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/spectreon/anim_front.png",
+          "git_blob_sha": "25dcf460c7ec807f20b1ef3cc0a9bde364e4fbe9",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/fusiondex-charm-sun-vee.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Spectreon front registered. Native-pixel crop and nearest-neighbor fit to 64×64 frames, indexed to Alolan Marowak normal/shiny palettes with teal ghostlight tail; shared Substitute rear graphic with species palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
   },
   {
     "id": "fusiondex_165.290",
@@ -70699,6 +70830,70 @@
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
     "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_192.192",
+    "description": "FusionDex sprite 192.192",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "sunflarea",
+      "front_registered",
+      "substitute_back_placeholder"
+    ],
+    "status": "used",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/192.192/",
+    "artist": "allseeing",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/192.192.png",
+          "git_blob_sha": "dbbfa8c04c9d2c26e767398874931207759adb82",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/sunflarea/anim_front.png",
+          "git_blob_sha": "1d3e8cdd495235622b361650dcb83055df061e09",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/sunflarea/shiny.pal",
+          "git_blob_sha": "e28d6510851f63a2a2d3112b91d95b4563ab9e41",
+          "role": "palette",
+          "variant": "shiny",
+          "generation": null
+        },
+        {
+          "path": "engine/graphics/pokemon/sunflarea/normal.pal",
+          "git_blob_sha": "d19e3b6b9dafd281f93ba5c9c820ebd38c9b1bc2",
+          "role": "palette",
+          "variant": "normal",
+          "generation": null
+        }
+      ],
+      "preview": "assets/previews/fusiondex-charm-sun-vee.png"
+    },
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Sunflarea front registered. Native-pixel crop and nearest-neighbor fit to 64×64 frames, indexed to custom Fire/Grass normal/shiny palettes: orange-red petals, gold sun disk and leaf-green foliage; shiny violet-blue petals and mint foliage; shared Substitute rear graphic with species palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
   },
   {
     "id": "fusiondex_197.12",
@@ -71305,13 +71500,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "champeon",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/384.133/",
     "artist": "alexander19345599",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -71324,14 +71521,26 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/champeon/anim_front.png",
+          "git_blob_sha": "52df65d82617dffaeebbf8c9a3d6dfd2188fda3c",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/fusiondex-charm-sun-vee.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Champeon front registered. Native-pixel crop and nearest-neighbor fit to 64×64 frames, indexed to Riolu normal/shiny palettes; shared Substitute rear graphic with species palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
   },
   {
     "id": "fusiondex_444.147",
