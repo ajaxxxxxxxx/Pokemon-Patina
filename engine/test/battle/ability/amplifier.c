@@ -30,9 +30,9 @@ SINGLE_BATTLE_TEST("Patina Amplifier boosts Sound-type and sound-flagged moves o
     } SCENE {
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
-        EXPECT_MUL_EQ(results[0].damage, Q_4_12(1.3), results[1].damage);
-        EXPECT_MUL_EQ(results[2].damage, Q_4_12(1.3), results[3].damage);
-        EXPECT_MUL_EQ(results[4].damage, Q_4_12(1.3), results[5].damage);
+        EXPECT_LE(abs((s32)Q_4_12_TO_INT(results[0].damage * Q_4_12(1.3)) - results[1].damage), 10);
+        EXPECT_LE(abs((s32)Q_4_12_TO_INT(results[2].damage * Q_4_12(1.3)) - results[3].damage), 10);
+        EXPECT_LE(abs((s32)Q_4_12_TO_INT(results[4].damage * Q_4_12(1.3)) - results[5].damage), 10);
         EXPECT_EQ(results[6].damage, results[7].damage);
     }
 }

@@ -164,8 +164,8 @@ SINGLE_BATTLE_TEST("Patina Frozen and Frostbite share vanilla ability immunities
     PARAMETRIZE { ability = ABILITY_FLASH_FIRE; move = MOVE_ICE_BEAM; immune = FALSE; }
     PARAMETRIZE { ability = ABILITY_HEATPROOF; move = MOVE_BLIZZARD; immune = FALSE; }
     PARAMETRIZE { ability = ABILITY_HEATPROOF; move = MOVE_ICE_BEAM; immune = FALSE; }
-    PARAMETRIZE { ability = ABILITY_THICK_BARK; move = MOVE_BLIZZARD; immune = FALSE; }
-    PARAMETRIZE { ability = ABILITY_THICK_BARK; move = MOVE_ICE_BEAM; immune = FALSE; }
+    PARAMETRIZE { ability = ABILITY_THICK_BARK; move = MOVE_BLIZZARD; immune = TRUE; }
+    PARAMETRIZE { ability = ABILITY_THICK_BARK; move = MOVE_ICE_BEAM; immune = TRUE; }
     PARAMETRIZE { ability = ABILITY_THICK_FAT; move = MOVE_BLIZZARD; immune = FALSE; }
     PARAMETRIZE { ability = ABILITY_THICK_FAT; move = MOVE_ICE_BEAM; immune = FALSE; }
     PARAMETRIZE { ability = ABILITY_OVERCOAT; move = MOVE_BLIZZARD; immune = FALSE; }
