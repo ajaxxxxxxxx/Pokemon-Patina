@@ -359,6 +359,7 @@ enum __attribute__((packed)) Ability
     ABILITY_FAMILIAL_BOND,
     ABILITY_SPELL_PRISM,
     ABILITY_AUSPEX,
+    ABILITY_AMPLIFIER,
     ABILITIES_COUNT,
 };
 

@@ -2922,6 +2922,14 @@ static const u16 sPatinaLUNEONMegaForms[] = {
     FORM_SPECIES_END,
 };
 
+static const u16 sPatinaEXPLOUDEONMegaForms[] = {
+    SPECIES_EXPLOUDEON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_EXPLOUDEON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
 static const u16 sCapCrucibelleForms[] = {
     SPECIES_CRUCIBELLE,
 #if P_MEGA_EVOLUTIONS

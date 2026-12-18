@@ -71669,7 +71669,7 @@
       "fusiondex",
       "mega_litheon",
       "front_registered",
-      "back_registered"
+      "substitute_back_placeholder"
     ],
     "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
@@ -71702,9 +71702,9 @@
         },
         {
           "path": "engine/graphics/pokemon/litheon/mega/anim_front.png",
-          "git_blob_sha": "b3c125541ca9f3e30c8b579cbb686192b7ea8c88",
+          "git_blob_sha": "bbf7fc4c04234861a0fda87a25e5c46a3df182df",
           "role": "front",
-          "variant": "ds_style",
+          "variant": "shared_gba_ds",
           "generation": null,
           "size": [
             64,
@@ -71712,48 +71712,29 @@
           ]
         },
         {
-          "path": "engine/graphics/pokemon/litheon/mega/back.png",
-          "git_blob_sha": "4ce8474d668379310d11d85b7dda6c39b075a29a",
-          "role": "back",
-          "variant": "ds_style",
-          "generation": null,
-          "size": [
-            64,
-            64
-          ]
+          "path": "engine/graphics/pokemon/litheon/normal.pal",
+          "git_blob_sha": "6e60a47bb5a4f4b499b45a0d7eda04a7ba8abd0f",
+          "role": "palette",
+          "variant": "normal",
+          "generation": null
         },
         {
-          "path": "engine/graphics/pokemon/litheon/mega/anim_front_gba.png",
-          "git_blob_sha": "0491f6cece92060ca8f3ea9500996b87362b00ec",
-          "role": "front",
-          "variant": "gba_style",
-          "generation": null,
-          "size": [
-            64,
-            128
-          ]
-        },
-        {
-          "path": "engine/graphics/pokemon/litheon/mega/back_gba.png",
-          "git_blob_sha": "c723272b61cbf7f7fb7941c7c555bdeb4200b33e",
-          "role": "back",
-          "variant": "gba_style",
-          "generation": null,
-          "size": [
-            64,
-            64
-          ]
+          "path": "engine/graphics/pokemon/litheon/shiny.pal",
+          "git_blob_sha": "23de797a7b73af1de7fdbc5c04b27415270e9459",
+          "role": "palette",
+          "variant": "shiny",
+          "generation": null
         }
       ],
       "preview": "assets/previews/fusiondex-litheon-luneon.png"
     },
-    "battle_back": true,
-    "pairing_status": "front_and_back_registered",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [
       "Rock"
     ],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Mega Litheon source front and separately owner-supplied rear indexed to Golem's normal/shiny palettes in each engine style. Rear artist not independently identified; retained supplied pose and shadow. Original source unchanged."
+    "notes": "Mega Litheon front registered using the shared slate/sandstone normal and lapis/pyrite shiny palette pair. Owner-supplied rear reference preserved but not registered; Substitute rear placeholder. Single shared indexed 4bpp front works for both graphics styles."
   },
   {
     "id": "fusiondex_391.197",
@@ -71765,7 +71746,7 @@
       "fusiondex",
       "litheon",
       "front_registered",
-      "back_registered"
+      "substitute_back_placeholder"
     ],
     "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
@@ -71798,9 +71779,9 @@
         },
         {
           "path": "engine/graphics/pokemon/litheon/anim_front.png",
-          "git_blob_sha": "7984c68b544627bfc3d4c85a60bda17e710920f9",
+          "git_blob_sha": "5130e5acd001cbe96cc1c56a0de673503953f772",
           "role": "front",
-          "variant": "ds_style",
+          "variant": "shared_gba_ds",
           "generation": null,
           "size": [
             64,
@@ -71808,47 +71789,28 @@
           ]
         },
         {
-          "path": "engine/graphics/pokemon/litheon/back.png",
-          "git_blob_sha": "99cde22fac7dab8f5d251e31510c1cdecd822ff6",
-          "role": "back",
-          "variant": "ds_style",
-          "generation": null,
-          "size": [
-            64,
-            64
-          ]
+          "path": "engine/graphics/pokemon/litheon/normal.pal",
+          "git_blob_sha": "6e60a47bb5a4f4b499b45a0d7eda04a7ba8abd0f",
+          "role": "palette",
+          "variant": "normal",
+          "generation": null
         },
         {
-          "path": "engine/graphics/pokemon/litheon/anim_front_gba.png",
-          "git_blob_sha": "3ad764d3c4f25f5caba64b6eb4de0aab362611e8",
-          "role": "front",
-          "variant": "gba_style",
-          "generation": null,
-          "size": [
-            64,
-            128
-          ]
-        },
-        {
-          "path": "engine/graphics/pokemon/litheon/back_gba.png",
-          "git_blob_sha": "997a9292b5ff19c77e2212352b7317d4a3364b85",
-          "role": "back",
-          "variant": "gba_style",
-          "generation": null,
-          "size": [
-            64,
-            64
-          ]
+          "path": "engine/graphics/pokemon/litheon/shiny.pal",
+          "git_blob_sha": "23de797a7b73af1de7fdbc5c04b27415270e9459",
+          "role": "palette",
+          "variant": "shiny",
+          "generation": null
         }
       ],
       "preview": "assets/previews/fusiondex-litheon-luneon.png"
     },
-    "battle_back": true,
-    "pairing_status": "front_and_back_registered",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [
       "Rock"
     ],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Litheon source front and separately owner-supplied rear indexed to Golem's normal/shiny palettes in each engine style. Rear artist not independently identified; retained supplied pose and shadow. Original source unchanged."
+    "notes": "Litheon front registered using the shared slate/sandstone normal and lapis/pyrite shiny palette pair. Owner-supplied rear reference preserved but not registered; Substitute rear placeholder. Single shared indexed 4bpp front works for both graphics styles."
   }
 ]

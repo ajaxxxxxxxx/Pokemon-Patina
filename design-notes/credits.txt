@@ -1121,9 +1121,9 @@ In-game asset: Luneon front (also provisional Mega Luneon front), engine/graphic
 Asset: assets/Fusiondex/197.391.png
 Artist: dragodigitalstudios
 URL: https://www.fusiondex.org/sprite/pif/197.391/
-In-game asset: Mega Litheon front, engine/graphics/pokemon/litheon/mega/anim_front.png and anim_front_gba.png. Indexed to Golem normal/shiny palette orders. Rear source assets/Fusiondex/197.391back.png supplied by project owner; rear artist not independently identified. Integrated at project owner's direction.
+In-game asset: Mega Litheon front, engine/graphics/pokemon/litheon/mega/anim_front.png. Reindexed to shared Litheon slate/sandstone normal and lapis/pyrite shiny palettes, based on Golem index roles. Rear source assets/Fusiondex/197.391back.png supplied by project owner but archived and not used in-game; rear artist not independently identified. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/391.197.png
 Artist: dragodigitalstudios
 URL: https://www.fusiondex.org/sprite/pif/391.197/
-In-game asset: Litheon front, engine/graphics/pokemon/litheon/anim_front.png and anim_front_gba.png. Indexed to Golem normal/shiny palette orders. Rear source assets/Fusiondex/391.197Back.png supplied by project owner; rear artist not independently identified. Integrated at project owner's direction.
+In-game asset: Litheon front, engine/graphics/pokemon/litheon/anim_front.png. Reindexed to shared Litheon slate/sandstone normal and lapis/pyrite shiny palettes, based on Golem index roles. Rear source assets/Fusiondex/391.197Back.png supplied by project owner but archived and not used in-game; rear artist not independently identified. Integrated at project owner's direction.

@@ -1,5 +1,5 @@
-"""Reindex the selected source art, including supplied shadowed rears.
-Run from the repository with Pillow installed. No rear poses are synthesized.
+"""Reindex selected Litheon and Luneon front source art.
+Run from the repository with Pillow installed. Rear sprites are deliberately not generated.
 """
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -8,30 +8,31 @@ ROOT=Path(__file__).resolve().parents[1]
 GFX=ROOT/'engine/graphics/pokemon'
 SRC=ROOT/'assets/Fusiondex'
 PREVIEW=ROOT/'assets/previews/fusiondex-litheon-luneon.png'
-# Golem's DS palette indexes: body olive ramp 6–9; rock ramp 10–13.
-# The GBA variant permutes these and the red/gray indexes.
-GBA={0:0,1:1,2:2,3:14,4:4,5:3,6:5,7:6,8:7,9:8,10:9,11:10,12:11,13:12,15:15}
+# Retain the Golem-derived semantic indexes while replacing the palette.
+# Normal: slate body/plate ramp (6–9), sandstone and burnt ochre (10–13).
+# Shiny: deep lapis-lazuli body/plates, golden pyrite veining.
+LITH_NORMAL=[
+ (152,208,160),(248,240,222),(192,196,200),(104,108,120),
+ (224,80,64),(120,32,24),(152,164,172),(104,116,128),
+ (64,76,88),(40,44,56),(240,208,160),(208,160,112),
+ (152,104,72),(88,64,48),(248,0,248),(16,16,24),
+]
+LITH_SHINY=[
+ (152,208,160),(248,248,224),(192,208,248),(88,104,176),
+ (240,88,100),(104,24,40),(88,144,224),(56,96,184),
+ (40,56,128),(24,32,80),(248,224,120),(216,168,64),
+ (160,112,40),(96,64,24),(248,0,248),(16,16,24),
+]
 LITHEON={
  (0,0,0):15,(65,65,65):9,(106,106,106):8,(197,205,213):10,
  (156,156,172):11,(255,255,255):1,(106,189,255):6,(139,139,139):7,
  (63,148,216):7,(65,74,82):13,(106,106,123):12,(0,90,166):8,(123,131,148):12,
 }
-LITHEON_BACK={
- (0,0,0):15,(1,1,1):15,(14,14,14):9,(121,129,137):11,
- (54,54,70):13,(0,3,5):15,(255,255,255):1,(8,91,157):8,
- (37,37,37):9,(0,37,67):9,(13,13,30):15,(22,30,47):13,
-}
 MEGA={
  (98,98,123):7,(16,16,16):15,(65,65,82):8,(41,49,74):9,
- (65,65,65):13,(106,106,106):12,(172,172,172):11,(238,213,82):10,
- (180,148,41):11,(130,126,116):12,(252,233,133):1,(82,82,0):13,
+ (65,65,65):9,(106,106,106):8,(172,172,172):6,(238,213,82):10,
+ (180,148,41):11,(130,126,116):7,(252,233,133):1,(82,82,0):13,
  (85,1,0):5,(106,32,16):5,(172,65,74):4,(0,0,0):15,(255,255,255):1,
-}
-MEGA_BACK={
- (28,28,53):9,(3,3,3):15,(13,13,30):15,(1,9,34):15,
- (14,14,14):15,(34,34,34):13,(98,98,98):12,(186,161,30):11,
- (88,68,0):13,(52,48,38):13,(221,202,102):10,(19,19,0):15,
- (15,0,0):15,(26,5,0):5,(94,0,8):5,(0,0,0):15,(255,255,255):1,
 }
 # Muted indigo and lavender body; separate gold/cyan orbit with violet trail.
 COSMIC_NORMAL=[
@@ -90,29 +91,27 @@ def save(f,p,front):
  assert r.getpalette()[:48]==o.getpalette()[:48]
  if front:assert r.crop((0,0,64,64)).tobytes()==r.crop((0,64,64,128)).tobytes()
 def draw_preview():
- o=Image.new('RGB',(820,730),'#e5ebe7');d=ImageDraw.Draw(o)
- d.text((18,12),'Patina - Litheon and Luneon battle art',font=ImageFont.load_default(size=25),fill='#263333')
- for n,(name,folder,suffix) in enumerate([('Litheon','litheon','_gba'),('Mega Litheon','litheon/mega','_gba'),('Luneon (Mega front provisional)','luneon','')]):
-  y=53+224*n
-  d.rounded_rectangle((10,y,810,y+215),radius=8,fill='white')
-  d.text((24,y+8),name,font=ImageFont.load_default(size=18),fill='#263333')
-  pals=[read(GFX/('golem' if suffix else folder)/f'{p}{suffix}.pal') for p in ('normal','shiny')]
-  for j,(pose,kind) in enumerate([('anim_front','Normal front'),('back','Normal rear'),('anim_front','Shiny front'),('back','Shiny rear')]):
-   p=GFX/folder/f'{pose}{suffix}.png'
-   if not p.exists():continue
-   f=Image.open(p).crop((0,0,64,64));f.putpalette([x for c in pals[j//2] for x in c]);f.info['transparency']=0
-   pic=f.convert('RGBA').resize((160,160),Image.Resampling.NEAREST)
-   x=36+j*192
-   o.paste(pic,(x,y+35),pic);d.text((x+80,y+196),kind,anchor='mm',font=ImageFont.load_default(size=13),fill='#263333')
+ o=Image.new('RGB',(650,760),'#e5ebe7');d=ImageDraw.Draw(o)
+ d.text((16,12),'Patina - Slate / sandstone and lapis lazuli',font=ImageFont.load_default(size=24),fill='#263333')
+ for n,(name,folder) in enumerate([('Litheon','litheon'),('Mega Litheon','litheon/mega'),('Luneon (Mega front provisional)','luneon')]):
+  y=53+230*n
+  d.rounded_rectangle((10,y,640,y+220),radius=8,fill='white')
+  d.text((24,y+9),name,font=ImageFont.load_default(size=18),fill='#263333')
+  pals=[read(GFX/('litheon' if folder.startswith('litheon') else folder)/f'{pal}.pal') for pal in ('normal','shiny')]
+  for j,(pal,kind) in enumerate(zip(pals,('Normal','Shiny'))):
+   f=Image.open(GFX/folder/'anim_front.png').crop((0,0,64,64))
+   f.putpalette([x for c in pal for x in c]);f.info['transparency']=0
+   pic=f.convert('RGBA').resize((176,176),Image.Resampling.NEAREST)
+   x=70+j*300
+   o.paste(pic,(x,y+28),pic);d.text((x+88,y+207),kind,anchor='mm',font=ImageFont.load_default(size=14),fill='#263333')
  PREVIEW.parent.mkdir(parents=True,exist_ok=True);o.save(PREVIEW)
+
 def main():
- for folder,f,b,fm,bm in [('litheon','391.197.png','391.197Back.png',LITHEON,LITHEON_BACK),('litheon/mega','197.391.png','197.391back.png',MEGA,MEGA_BACK)]:
-  for suffix in ('','_gba'):
-   p=read(GFX/'golem'/f'normal{suffix}.pal')
-   for name,m,front in [(f,fm,True),(b,bm,False)]:
-    if suffix:m={c:GBA[i] for c,i in m.items()}
-    frame=fit(name,m,p);save(frame,GFX/folder/f'{"anim_front" if front else "back"}{suffix}.png',front)
-    print(folder,suffix,front,frame.getbbox())
+ write(GFX/'litheon/normal.pal',LITH_NORMAL);write(GFX/'litheon/shiny.pal',LITH_SHINY)
+ for folder,src,mapping in [('litheon','391.197.png',LITHEON),('litheon/mega','197.391.png',MEGA)]:
+  f=fit(src,mapping,LITH_NORMAL)
+  save(f,GFX/folder/'anim_front.png',True)
+  print(folder,f.getbbox())
  write(GFX/'luneon/normal.pal',COSMIC_NORMAL);write(GFX/'luneon/shiny.pal',COSMIC_SHINY)
  frame=fit('136.196a.png',COSMIC,COSMIC_NORMAL);save(frame,GFX/'luneon/anim_front.png',True)
  print('luneon',frame.getbbox())

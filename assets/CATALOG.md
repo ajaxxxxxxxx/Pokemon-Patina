@@ -1079,7 +1079,7 @@ Possible types are palette heuristics, not assigned typing. Pairing is filename-
 
 ## FusionDex sprite references
 
-[Open the labeled preview sheet](contact_sheets/fusiondex-preview.png). Exact source filenames, including variant suffixes, are preserved. Individual credits and URLs are recorded below and in [the central credits ledger](../design-notes/credits.txt). Selected front graphics are registered at the project owner's direction (134.134 source permission expressly confirmed); the remaining assets are developer-only references. No blanket source reuse permission is asserted. [Normal/shiny front preview](previews/fusiondex-fronts.png). [Papileon and Familieon front/back comparison](previews/fusiondex-backs.png). [Dragon/Acid/Magic battle fronts](previews/dragon-magic-fronts.png). [Fairy/Acid Togepi branch palette comparison](previews/togechymic-palettes.png). [Charm family, Sunflarea and Eeveelution front preview](previews/fusiondex-charm-sun-vee.png). Rear drawings supplied by the project owner; separate rear artist credits are not known.
+[Open the labeled preview sheet](contact_sheets/fusiondex-preview.png). Exact source filenames, including variant suffixes, are preserved. Individual credits and URLs are recorded below and in [the central credits ledger](../design-notes/credits.txt). Selected front graphics are registered at the project owner's direction (134.134 source permission expressly confirmed); the remaining assets are developer-only references. No blanket source reuse permission is asserted. [Normal/shiny front preview](previews/fusiondex-fronts.png). [Papileon and Familieon front/back comparison](previews/fusiondex-backs.png). [Dragon/Acid/Magic battle fronts](previews/dragon-magic-fronts.png). [Fairy/Acid Togepi branch palette comparison](previews/togechymic-palettes.png). [Charm family, Sunflarea and Eeveelution front preview](previews/fusiondex-charm-sun-vee.png). [Litheon slate/sandstone and lapis front comparison](previews/fusiondex-litheon-luneon.png). Rear drawings supplied by the project owner; separate rear artist credits are not known.
 
 | File | Sprite artist(s) | Source |
 |---|---|---|
@@ -1122,7 +1122,7 @@ Possible types are palette heuristics, not assigned typing. Pairing is filename-
 | [197.12a.png](Fusiondex/197.12a.png) | budailya | [FusionDex 197.12a](https://www.fusiondex.org/sprite/pif/197.12a/) |
 | [197.12b.png](Fusiondex/197.12b.png) | budailya | [FusionDex 197.12b](https://www.fusiondex.org/sprite/pif/197.12b/) |
 | [197.197a.png](Fusiondex/197.197a.png) — used: Mega Umbreon front | gwenegade | [FusionDex 197.197a](https://www.fusiondex.org/sprite/pif/197.197a/) |
-| [197.391.png](Fusiondex/197.391.png) — used: Mega Litheon front; [owner-supplied rear](Fusiondex/197.391back.png) | dragodigitalstudios | [FusionDex 197.391](https://www.fusiondex.org/sprite/pif/197.391/) |
+| [197.391.png](Fusiondex/197.391.png) — used: Mega Litheon front (slate/lapis); [archived, unused owner-supplied rear](Fusiondex/197.391back.png) | dragodigitalstudios | [FusionDex 197.391](https://www.fusiondex.org/sprite/pif/197.391/) |
 | [208.133a.png](Fusiondex/208.133a.png) — used: Zirceon front | shell\_x33 | [FusionDex 208.133a](https://www.fusiondex.org/sprite/pif/208.133a/) |
 | [208.271.png](Fusiondex/208.271.png) — used: Mega Zirceon front | carny.le.loup | [FusionDex 208.271](https://www.fusiondex.org/sprite/pif/208.271/) |
 | [213.176.png](Fusiondex/213.176.png) — used: Togecidic front (Fairy/Acid palettes) | scorpioof and \_testrun\_ | [FusionDex 213.176](https://www.fusiondex.org/sprite/pif/213.176/) |
@@ -1131,5 +1131,5 @@ Possible types are palette heuristics, not assigned typing. Pairing is filename-
 | [333.271b.png](Fusiondex/333.271b.png) — used: Mega Ferreon front | mammuth\_89 | [FusionDex 333.271b](https://www.fusiondex.org/sprite/pif/333.271b/) |
 | [342.295b.png](Fusiondex/342.295b.png) | cathartic\_innuendo | [FusionDex 342.295b](https://www.fusiondex.org/sprite/pif/342.295b/) |
 | [384.133.png](Fusiondex/384.133.png) — used: Champeon front | alexander19345599 | [FusionDex 384.133](https://www.fusiondex.org/sprite/pif/384.133/) |
-| [391.197.png](Fusiondex/391.197.png) — used: Litheon front; [owner-supplied rear](Fusiondex/391.197Back.png) | dragodigitalstudios | [FusionDex 391.197](https://www.fusiondex.org/sprite/pif/391.197/) |
+| [391.197.png](Fusiondex/391.197.png) — used: Litheon front (slate/lapis); [archived, unused owner-supplied rear](Fusiondex/391.197Back.png) | dragodigitalstudios | [FusionDex 391.197](https://www.fusiondex.org/sprite/pif/391.197/) |
 | [444.147.png](Fusiondex/444.147.png) — used: Inchid (male) front | vshoal | [FusionDex 444.147](https://www.fusiondex.org/sprite/pif/444.147/) |

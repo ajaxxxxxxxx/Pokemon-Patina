@@ -2637,6 +2637,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 10,
     },
 
+    [ABILITY_AMPLIFIER] =
+    {
+        .name = _("Amplifier"),
+        .description = COMPOUND_STRING("Boosts Sound-type & sound moves."),
+        .aiRating = 9,
+    },
+
     [ABILITY_AUSPEX] =
     {
         .name = _("Auspex"),
