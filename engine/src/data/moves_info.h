@@ -23110,9 +23110,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .battleAnimScript = gBattleAnimMove_TwinkleTackle,
     },
-    [MOVE_CATACLYSMIC_CRESCENDO] =
+    [MOVE_WONDERWALL] =
     {
-        .name = COMPOUND_STRING("Cataclysm Crescendo"),
+        .name = COMPOUND_STRING("Wonderwall"),
         .description = COMPOUND_STRING(
             "Unleashes Sound energy on\n"
             "the foe. Power varies."),
@@ -23235,6 +23235,33 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             .speed = 2,
             .spAtk = 2,
             .spDef = 2,
+        }),
+        .battleAnimScript = gBattleAnimMove_ExtremeEvoboost,
+    },
+    [MOVE_FRANTIC_EVOBOOST] =
+    {
+        .name = COMPOUND_STRING("Frantic Evoboost"),
+        .description = COMPOUND_STRING(
+            "Raises Atk, Def, Sp. Atk,\n"
+            "Sp. Def and Speed by one."),
+        .effect = EFFECT_EXTREME_EVOBOOST,
+        .power = 0,
+        .type = TYPE_NORMAL,
+        .accuracy = 0,
+        .pp = 1,
+        .target = TARGET_USER,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .snatchAffected = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
+            .attack = 1,
+            .defense = 1,
+            .speed = 1,
+            .spAtk = 1,
+            .spDef = 1,
         }),
         .battleAnimScript = gBattleAnimMove_ExtremeEvoboost,
     },

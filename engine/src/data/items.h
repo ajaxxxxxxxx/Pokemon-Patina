@@ -8098,9 +8098,9 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
         .description = COMPOUND_STRING(
-            "Eevee/Familieon:\n"
-            "upgrades Last\n"
-            "Resort."),
+            "Upgrades Last\n"
+            "Resort for Eevee\n"
+            "and its evolutions."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,

@@ -29,6 +29,7 @@ for name in names:
     assert 0 < len(entries) < capacity - 1, name
     assert list(map(int, (v for _, v in entries))) == sorted(int(v) for _, v in entries), name
     levels[key] = {m for m, _ in entries}
+    assert 'MOVE_LAST_RESORT' in levels[key], name
 
 spells = {b.split(']')[0] for b in (root / 'src/data/moves_info.h').read_text().split('\n    [')[1:] if '.spellMove = TRUE' in b}
 assert 'MOVE_CURSE' in spells

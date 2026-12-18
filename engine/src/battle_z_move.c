@@ -94,6 +94,28 @@ static const struct SignatureZMove sSignatureZMoves[] =
     {SPECIES_PIKACHU,                 ITEM_PIKANIUM_Z,           MOVE_VOLT_TACKLE,         MOVE_CATASTROPIKA},
     {SPECIES_EEVEE,                   ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_EXTREME_EVOBOOST},
     {SPECIES_FAMILIEON,               ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_EXTREME_EVOBOOST},
+    {SPECIES_VAPOREON,                ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_JOLTEON,                 ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_FLAREON,                 ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_ESPEON,                  ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_UMBREON,                 ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_LEAFEON,                 ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_GLACEON,                 ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_SYLVEON,                 ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_CHAMPEON,                ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_ZEPHYREON,               ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_NOXEON,                  ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_LOAMEON,                 ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_LITHEON,                 ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_PAPILEON,                ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_SPECTREON,               ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_FERREON,                 ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_DRAKEON,                 ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_ERODEON,                 ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_ZIRCEON,                 ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_JINXIEON,                ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_LUNEON,                  ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
+    {SPECIES_EXPLOUDEON,              ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_FRANTIC_EVOBOOST},
     {SPECIES_SNORLAX,                 ITEM_SNORLIUM_Z,           MOVE_GIGA_IMPACT,         MOVE_PULVERIZING_PANCAKE},
 };
 
@@ -370,7 +392,7 @@ bool32 MoveSelectionDisplayZMove(enum Move zmove, enum BattlerId battler)
         }
         else if (GetMoveEffect(zmove) == EFFECT_EXTREME_EVOBOOST)
         {
-            StringCopy(gDisplayedStringBattle, sText_StatsPlus2);
+            StringCopy(gDisplayedStringBattle, zmove == MOVE_FRANTIC_EVOBOOST ? sText_StatsPlus : sText_StatsPlus2);
             BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_NAME_3);
             StringCopy(gDisplayedStringBattle, GetMoveName(zmove));
         }

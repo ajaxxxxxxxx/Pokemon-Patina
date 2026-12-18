@@ -960,6 +960,7 @@ static const struct LevelUpMove sSpectreonLevelUpLearnset[] = {
     { MOVE_WILL_O_WISP, 33 },
     { MOVE_SHADOW_BALL, 37 },
     { MOVE_PHANTOM_FORCE, 41 },
+    { MOVE_LAST_RESORT, 41 },
     { MOVE_DESTINY_BOND, 45 },
     { MOVE_GRUDGE, 55 },
     { LEVEL_UP_MOVE_END, 0 },
