@@ -70343,7 +70343,8 @@
       "fusiondex",
       "togechymic",
       "front_registered",
-      "substitute_back_placeholder"
+      "substitute_back_placeholder",
+      "palette_tweak_pending"
     ],
     "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
@@ -70381,7 +70382,7 @@
     "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Togechymic front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to Togekiss normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Icons and overworld art unchanged."
+    "notes": "Togechymic front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to Togekiss normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Icons and overworld art unchanged. Follow-up: after front sprite imports, revise the normal and shiny palettes to reflect Togechymic's Fairy/Acid typing."
   },
   {
     "id": "fusiondex_177.12",
@@ -70632,13 +70633,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "zirceon",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/208.133a/",
     "artist": "shell_x33",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -70651,14 +70654,40 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/zirceon/anim_front.png",
+          "git_blob_sha": "2772f0830cbcbe381e3657f2eaf9e136ccafbcba",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/zirceon/normal.pal",
+          "git_blob_sha": "12fd446df9ad220581b7fca0ad2970de43541fab",
+          "role": "palette",
+          "variant": "normal",
+          "generation": null
+        },
+        {
+          "path": "engine/graphics/pokemon/zirceon/shiny.pal",
+          "git_blob_sha": "ba61b6a625b3db3d7f31464549b2b9f9778ef5e7",
+          "role": "palette",
+          "variant": "shiny",
+          "generation": null
         }
-      ]
+      ],
+      "preview": "assets/previews/fusiondex-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Zirceon front registered. Native-pixel crop and nearest-neighbor fit to 64×64 frames, indexed to custom normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Party icon and overworld art are placeholders."
   },
   {
     "id": "fusiondex_208.271",
@@ -70668,13 +70697,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "mega_zirceon",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/208.271/",
     "artist": "carny.le.loup",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -70687,14 +70718,40 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/zirceon/mega/anim_front.png",
+          "git_blob_sha": "8de96ad6bc6df043d648c29948e6b511c306b398",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/zirceon/mega/normal.pal",
+          "git_blob_sha": "6dc93ddf347f6249baabe8417a0306df0fb92d85",
+          "role": "palette",
+          "variant": "normal",
+          "generation": null
+        },
+        {
+          "path": "engine/graphics/pokemon/zirceon/mega/shiny.pal",
+          "git_blob_sha": "ecac2b509cf0ea9570c1172a021f7e8ee963a434",
+          "role": "palette",
+          "variant": "shiny",
+          "generation": null
         }
-      ]
+      ],
+      "preview": "assets/previews/fusiondex-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Mega Zirceon front registered. Native-pixel crop and nearest-neighbor fit to 64×64 frames, indexed to custom normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Party icon and overworld art are placeholders."
   },
   {
     "id": "fusiondex_213.176",
@@ -70851,13 +70908,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "mega_ferreon",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/333.271b/",
     "artist": "mammuth_89",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -70870,14 +70929,37 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/ferreon/mega/anim_front.png",
+          "git_blob_sha": "8b11e308a74c7a46b01c50d17caca8d8720dab39",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/ferreon/mega/anim_front_gba.png",
+          "git_blob_sha": "8e98797446dd309baaa7de81f52ec547381096f3",
+          "role": "front",
+          "variant": "gba_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/fusiondex-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Mega Ferreon front registered. Original-resolution crop and direct nearest-neighbor fit to 64×64 frames, indexed to Aggron normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Party icon and overworld art are placeholders."
   },
   {
     "id": "fusiondex_342.295b",

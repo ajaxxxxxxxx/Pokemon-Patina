@@ -1046,6 +1046,33 @@ static const struct LevelUpMove sErodeonLevelUpLearnset[] = {
     { LEVEL_UP_MOVE_END, 0 },
 };
 
+static const struct LevelUpMove sZirceonLevelUpLearnset[] = {
+    { MOVE_PRISM_GLINT, 0 },
+    { MOVE_TACKLE, 1 },
+    { MOVE_TAIL_WHIP, 1 },
+    { MOVE_GROWL, 1 },
+    { MOVE_HELPING_HAND, 1 },
+    { MOVE_COPYCAT, 1 },
+    { MOVE_BATON_PASS, 1 },
+    { MOVE_TAKE_DOWN, 1 },
+    { MOVE_DOUBLE_EDGE, 1 },
+    { MOVE_CHARM, 1 },
+    { MOVE_HARDEN, 5 },
+    { MOVE_PRISM_GLINT, 9 },
+    { MOVE_QUICK_ATTACK, 13 },
+    { MOVE_CRYSTAL_SHARD, 17 },
+    { MOVE_PRISM_RAY, 20 },
+    { MOVE_LIGHT_SCREEN, 25 },
+    { MOVE_DIAMOND_EDGE, 29 },
+    { MOVE_FOCUSING_LENS, 33 },
+    { MOVE_CRYSTAL_BEAM, 37 },
+    { MOVE_LAST_RESORT, 41 },
+    { MOVE_CRYSTALLIZE, 45 },
+    { MOVE_SOLAR_PRISM, 50 },
+    { MOVE_PRISM_BURST, 55 },
+    { LEVEL_UP_MOVE_END, 0 },
+};
+
 static const struct LevelUpMove sHeliosnoreLevelUpLearnset[] = {
     { MOVE_HEADBUTT, 1 },
     { MOVE_THUNDER_SHOCK, 1 },

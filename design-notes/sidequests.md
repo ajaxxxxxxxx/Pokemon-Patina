@@ -1,7 +1,7 @@
 # Sidequests
 
 ## Eevee collection
-Acquire one of every Eeveelution to unlock Eeveeite. The roster is intended to cover all 19 types including Acid and a dedicated Normal evolution. The same stone is proposed to Mega Evolve every Eeveelution; all nineteen Mega forms have established stats and abilities. Heritage Revival is the proposed quest sponsor. Simultaneous ownership rather than Pokedex registration is a proposed requirement, not finalized. No mandatory sponsorship; sponsors can make breeding and item acquisition easier. See [Pokemon](pokemon.md).
+Acquire one of every Eeveelution to unlock Eeveeite. The current roster includes twenty Eeveelutions covering the original eighteen types, Acid, and Crystal (Zirceon); Magic, Sound and Cosmic remain unrepresented. The same stone Mega Evolves every Eeveelution. Zirceon's mechanics are provisional; include Zirceon when finalizing the all-Eeveelutions collection requirement. Heritage Revival is the proposed quest sponsor. Simultaneous ownership rather than Pokedex registration is a proposed requirement, not finalized. No mandatory sponsorship; sponsors can make breeding and item acquisition easier. See [Pokemon](pokemon.md).
 
 ## Abandoned Eeveelutions
 

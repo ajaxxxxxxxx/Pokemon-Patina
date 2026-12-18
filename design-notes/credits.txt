@@ -1048,10 +1048,12 @@ In-game asset: Mega Umbreon front battle sprite, engine/graphics/pokemon/umbreon
 Asset: assets/Fusiondex/208.133a.png
 Author(s): shell_x33
 URL: https://www.fusiondex.org/sprite/pif/208.133a/
+In-game asset: Zirceon front battle sprite, engine/graphics/pokemon/zirceon/anim_front.png. Indexed to custom normal/shiny palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/208.271.png
 Author(s): carny.le.loup
 URL: https://www.fusiondex.org/sprite/pif/208.271/
+In-game asset: Mega Zirceon front battle sprite, engine/graphics/pokemon/zirceon/mega/anim_front.png. Indexed to custom normal/shiny palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/213.176.png
 Author(s): scorpioof and _testrun_
@@ -1070,6 +1072,7 @@ URL: https://www.fusiondex.org/sprite/pif/295.342/
 Asset: assets/Fusiondex/333.271b.png
 Author(s): mammuth_89
 URL: https://www.fusiondex.org/sprite/pif/333.271b/
+In-game asset: Mega Ferreon front battle sprite, engine/graphics/pokemon/ferreon/mega/anim_front.png, anim_front_gba.png. Indexed to Aggron normal/shiny palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/342.295b.png
 Author(s): cathartic_innuendo

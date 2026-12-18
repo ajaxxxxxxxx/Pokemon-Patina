@@ -1112,19 +1112,19 @@ Possible types are palette heuristics, not assigned typing. Pairing is filename-
 | [165.196.png](Fusiondex/165.196.png) | camiska | [FusionDex 165.196](https://www.fusiondex.org/sprite/pif/165.196/) |
 | [165.290.png](Fusiondex/165.290.png) | soreile.arc | [FusionDex 165.290](https://www.fusiondex.org/sprite/pif/165.290/) |
 | [166.290.png](Fusiondex/166.290.png) | ralliv | [FusionDex 166.290](https://www.fusiondex.org/sprite/pif/166.290/) |
-| [176.213.png](Fusiondex/176.213.png) — used: Togechymic front | mykoloth94 | [FusionDex 176.213](https://www.fusiondex.org/sprite/pif/176.213/) |
+| [176.213.png](Fusiondex/176.213.png) — used: Togechymic front (Fairy/Acid palette pass pending) | mykoloth94 | [FusionDex 176.213](https://www.fusiondex.org/sprite/pif/176.213/) |
 | [177.12.png](Fusiondex/177.12.png) | kephalopods | [FusionDex 177.12](https://www.fusiondex.org/sprite/pif/177.12/) |
 | [178.12.png](Fusiondex/178.12.png) | gor\_asgardian8359 | [FusionDex 178.12](https://www.fusiondex.org/sprite/pif/178.12/) |
 | [197.12.png](Fusiondex/197.12.png) | zippedfluff | [FusionDex 197.12](https://www.fusiondex.org/sprite/pif/197.12/) |
 | [197.12a.png](Fusiondex/197.12a.png) | budailya | [FusionDex 197.12a](https://www.fusiondex.org/sprite/pif/197.12a/) |
 | [197.12b.png](Fusiondex/197.12b.png) | budailya | [FusionDex 197.12b](https://www.fusiondex.org/sprite/pif/197.12b/) |
 | [197.197a.png](Fusiondex/197.197a.png) — used: Mega Umbreon front | gwenegade | [FusionDex 197.197a](https://www.fusiondex.org/sprite/pif/197.197a/) |
-| [208.133a.png](Fusiondex/208.133a.png) | shell\_x33 | [FusionDex 208.133a](https://www.fusiondex.org/sprite/pif/208.133a/) |
-| [208.271.png](Fusiondex/208.271.png) | carny.le.loup | [FusionDex 208.271](https://www.fusiondex.org/sprite/pif/208.271/) |
+| [208.133a.png](Fusiondex/208.133a.png) — used: Zirceon front | shell\_x33 | [FusionDex 208.133a](https://www.fusiondex.org/sprite/pif/208.133a/) |
+| [208.271.png](Fusiondex/208.271.png) — used: Mega Zirceon front | carny.le.loup | [FusionDex 208.271](https://www.fusiondex.org/sprite/pif/208.271/) |
 | [213.176.png](Fusiondex/213.176.png) — used: Togecidic front | scorpioof and \_testrun\_ | [FusionDex 213.176](https://www.fusiondex.org/sprite/pif/213.176/) |
 | [272.272.png](Fusiondex/272.272.png) — used: Mega Glaceon front | zerocipher2.0 | [FusionDex 272.272](https://www.fusiondex.org/sprite/pif/272.272/) |
 | [295.342.png](Fusiondex/295.342.png) | magnus133 | [FusionDex 295.342](https://www.fusiondex.org/sprite/pif/295.342/) |
-| [333.271b.png](Fusiondex/333.271b.png) | mammuth\_89 | [FusionDex 333.271b](https://www.fusiondex.org/sprite/pif/333.271b/) |
+| [333.271b.png](Fusiondex/333.271b.png) — used: Mega Ferreon front | mammuth\_89 | [FusionDex 333.271b](https://www.fusiondex.org/sprite/pif/333.271b/) |
 | [342.295b.png](Fusiondex/342.295b.png) | cathartic\_innuendo | [FusionDex 342.295b](https://www.fusiondex.org/sprite/pif/342.295b/) |
 | [384.133.png](Fusiondex/384.133.png) | alexander19345599 | [FusionDex 384.133](https://www.fusiondex.org/sprite/pif/384.133/) |
 | [444.147.png](Fusiondex/444.147.png) | vshoal | [FusionDex 444.147](https://www.fusiondex.org/sprite/pif/444.147/) |

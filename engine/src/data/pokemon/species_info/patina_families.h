@@ -3954,28 +3954,22 @@
         .pokemonOffset = 18,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Eevee,
-        .frontPicSize = MON_COORDS_SIZE(40, 48),
-        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 9 : 11,
+        .frontPic = gMonFrontPic_FerreonMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 4,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(1, 33),
             ANIMCMD_FRAME(0, 5),
         ),
         .frontAnimId = ANIM_V_STRETCH,
-        .backPic = gMonBackPic_Eevee,
-        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 48) : MON_COORDS_SIZE(56, 48),
-        .backPicYOffset = 10,
-        .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
-        .palette = gMonPalette_Eevee,
-        .shinyPalette = gMonShinyPalette_Eevee,
+        .backPic = gBattleAnimSpriteGfx_SubstituteBack,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Aggron,
+        .shinyPalette = gMonShinyPalette_Aggron,
         .iconSprite = gMonIcon_Eevee,
         .iconPalIndex = 2,
-#if P_GENDER_DIFFERENCES && !P_GBA_STYLE_SPECIES_GFX
-        .frontPicFemale = gMonFrontPic_EeveeF,
-        .frontPicSizeFemale = MON_COORDS_SIZE(40, 48),
-        .backPicFemale = gMonBackPic_EeveeF,
-        .backPicSizeFemale = MON_COORDS_SIZE(56, 48),
-#endif //P_GENDER_DIFFERENCES && !P_GBA_STYLE_SPECIES_GFX
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
         FOOTPRINT(Eevee)
@@ -4785,3 +4779,155 @@
         .teachableLearnset = sCaprifernTeachableLearnset,
         .eggMoveLearnset = sGastrewpodEggMoveLearnset,
     },
+
+    [SPECIES_ZIRCEON] =
+    {
+        .baseHP = 65,
+        .baseAttack = 65,
+        .baseDefense = 95,
+        .baseSpeed = 60,
+        .baseSpAttack = 110,
+        .baseSpDefense = 130,
+        .types = MON_TYPES(TYPE_CRYSTAL),
+        .catchRate = 45,
+        .expYield = 184,
+        .evYield_SpDefense = 1,
+        .genderRatio = PERCENT_FEMALE(12.5),
+        .eggCycles = 35,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_STURDY, ABILITY_NONE, ABILITY_MIRROR_ARMOR },
+        .bodyColor = BODY_COLOR_GRAY,
+        .speciesName = _("Zirceon"),
+        .cryId = CRY_EEVEE,
+        .natDexNum = NATIONAL_DEX_ZIRCEON,
+        .categoryName = _("Crystal"),
+        .height = 3,
+        .weight = 65,
+        .description = COMPOUND_STRING(
+            "Its crystal facets shimmer in\n"
+            "changing light. Their colors reveal\n"
+            "how it feels about its surroundings."),
+        .pokemonScale = 476,
+        .pokemonOffset = 18,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Zirceon,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 33),
+            ANIMCMD_FRAME(0, 5),
+        ),
+        .frontAnimId = ANIM_V_STRETCH,
+        .backPic = gBattleAnimSpriteGfx_SubstituteBack,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Zirceon,
+        .shinyPalette = gMonShinyPalette_Zirceon,
+        .iconSprite = gMonIcon_Eevee,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
+        SHADOW(-2, 2, SHADOW_SIZE_S)
+        FOOTPRINT(Eevee)
+        OVERWORLD(
+            sPicTable_Eevee,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Eevee,
+            gShinyOverworldPalette_Eevee
+        )
+        OVERWORLD_FEMALE(
+            sPicTable_EeveeF,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following
+        )
+        .levelUpLearnset = sZirceonLevelUpLearnset,
+        .teachableLearnset = sZirceonTeachableLearnset,
+        .eggMoveLearnset = sEeveeEggMoveLearnset,
+        .formSpeciesIdTable = sPatinaZIRCEONMegaForms,
+        .formChangeTable = sPatinaZIRCEONMegaChange,
+    },
+
+#if P_MEGA_EVOLUTIONS
+    [SPECIES_ZIRCEON_MEGA] =
+    {
+        .baseHP = 65,
+        .baseAttack = 65,
+        .baseDefense = 125,
+        .baseSpeed = 60,
+        .baseSpAttack = 145,
+        .baseSpDefense = 165,
+        .types = MON_TYPES(TYPE_CRYSTAL),
+        .catchRate = 45,
+        .expYield = 184,
+        .evYield_SpDefense = 1,
+        .genderRatio = PERCENT_FEMALE(12.5),
+        .eggCycles = 35,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_MAGIC_BOUNCE, ABILITY_MAGIC_BOUNCE, ABILITY_MAGIC_BOUNCE },
+        .bodyColor = BODY_COLOR_GRAY,
+        .speciesName = _("Zirceon"),
+        .cryId = CRY_EEVEE,
+        .natDexNum = NATIONAL_DEX_ZIRCEON,
+        .categoryName = _("Crystal"),
+        .height = 3,
+        .weight = 65,
+        .description = COMPOUND_STRING(
+            "Its crystal facets shimmer in\n"
+            "changing light. Their colors reveal\n"
+            "how it feels about its surroundings."),
+        .pokemonScale = 476,
+        .pokemonOffset = 18,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_ZirceonMega,
+        .frontPicSize = MON_COORDS_SIZE(48, 64),
+        .frontPicYOffset = 3,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 33),
+            ANIMCMD_FRAME(0, 5),
+        ),
+        .frontAnimId = ANIM_V_STRETCH,
+        .backPic = gBattleAnimSpriteGfx_SubstituteBack,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_ZirceonMega,
+        .shinyPalette = gMonShinyPalette_ZirceonMega,
+        .iconSprite = gMonIcon_Eevee,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
+        SHADOW(-2, 2, SHADOW_SIZE_S)
+        FOOTPRINT(Eevee)
+        OVERWORLD(
+            sPicTable_Eevee,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Eevee,
+            gShinyOverworldPalette_Eevee
+        )
+        OVERWORLD_FEMALE(
+            sPicTable_EeveeF,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following
+        )
+        .levelUpLearnset = sZirceonLevelUpLearnset,
+        .teachableLearnset = sZirceonTeachableLearnset,
+        .formSpeciesIdTable = sPatinaZIRCEONMegaForms,
+        .formChangeTable = sPatinaZIRCEONMegaChange,
+        .isMegaEvolution = TRUE,
+    },
+#endif // P_MEGA_EVOLUTIONS

@@ -27979,4 +27979,15 @@ const u32 gMonFrontPic_UmbreonMega[] = INCGFX_U32("graphics/pokemon/umbreon/mega
 const u32 gMonFrontPic_UmbreonMega[] = INCGFX_U32("graphics/pokemon/umbreon/mega/anim_front_gba.png", ".4bpp.smol");
 #endif
 const u32 gMonFrontPic_GlaceonMega[] = INCGFX_U32("graphics/pokemon/glaceon/mega/anim_front.png", ".4bpp.smol");
+#if !P_GBA_STYLE_SPECIES_GFX
+const u32 gMonFrontPic_FerreonMega[] = INCGFX_U32("graphics/pokemon/ferreon/mega/anim_front.png", ".4bpp.smol");
+#else
+const u32 gMonFrontPic_FerreonMega[] = INCGFX_U32("graphics/pokemon/ferreon/mega/anim_front_gba.png", ".4bpp.smol");
+#endif
+const u32 gMonFrontPic_Zirceon[] = INCGFX_U32("graphics/pokemon/zirceon/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Zirceon[] = INCGFX_U16("graphics/pokemon/zirceon/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Zirceon[] = INCGFX_U16("graphics/pokemon/zirceon/shiny.pal", ".gbapal");
+const u32 gMonFrontPic_ZirceonMega[] = INCGFX_U32("graphics/pokemon/zirceon/mega/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_ZirceonMega[] = INCGFX_U16("graphics/pokemon/zirceon/mega/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_ZirceonMega[] = INCGFX_U16("graphics/pokemon/zirceon/mega/shiny.pal", ".gbapal");
 // PATINA FUSIONDEX FRONT ASSETS END

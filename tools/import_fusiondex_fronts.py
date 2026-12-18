@@ -21,10 +21,27 @@ FORMS = [
     ('Togechymic', '176.213', 'togechymic', 'togekiss'),
     ('Mega Umbreon', '197.197a', 'umbreon/mega', 'umbreon'),
     ('Mega Glaceon', '272.272', 'glaceon/mega', 'glaceon'),
+    ('Mega Ferreon', '333.271b', 'ferreon/mega', 'aggron'),
+    ('Zirceon', '208.133a', 'zirceon', None),
+    ('Mega Zirceon', '208.271', 'zirceon/mega', None),
 ]
 # Explicitly preserve shared outline, body, accent and highlight families.
 # Index zero is never used for an opaque pixel.
 CUSTOM = {
+    # Multitone silver and dark blue-gray armor; retain the eye's red accents.
+    '208.133a': [
+        (16,16,16),(56,56,80),(64,64,88),(72,96,136),
+        (112,120,144),(120,144,160),(144,160,176),(184,192,200),
+        (184,200,192),(216,216,208),(216,232,216),(184,32,16),
+        (216,80,64),(248,248,248),(152,184,224),
+    ],
+    # Silver body plus eight slots for the faceted rainbow crystal appendages.
+    '208.271': [
+        (16,16,16),(56,56,80),(72,96,136),(120,144,160),
+        (184,200,192),(216,232,216),(248,248,248),(64,80,184),
+        (152,168,240),(144,192,232),(224,248,248),(232,152,200),
+        (208,176,232),(176,104,232),(248,240,176),
+    ],
     '133.133l': [
         (32,32,32),(56,56,80),(64,88,104),(80,96,152),
         (80,152,216),(88,192,232),(152,216,240),(248,248,248),
@@ -39,6 +56,18 @@ CUSTOM = {
     ],
 }
 SHINY = {
+    '208.133a': [
+        (16,16,16),(64,48,80),(80,64,96),(104,88,136),
+        (128,112,152),(152,136,176),(176,152,192),(200,184,216),
+        (208,192,208),(232,216,224),(240,232,240),(40,136,120),
+        (88,208,192),(248,248,248),(184,200,232),
+    ],
+    '208.271': [
+        (16,16,16),(64,48,80),(104,88,136),(152,136,176),
+        (208,192,208),(240,232,240),(248,248,248),(64,144,136),
+        (112,200,200),(152,232,216),(224,248,232),(240,176,120),
+        (232,192,232),(216,128,176),(248,232,168),
+    ],
     '133.133l': [
         (32,32,40),(64,64,88),(80,80,112),(104,80,152),
         (144,128,216),(168,168,240),(200,208,248),(248,248,248),
@@ -73,6 +102,24 @@ TOGECIDIC_GBA = {
 (16,16,16):6,(180,49,41):12,(230,74,65):11,(131,32,0):10,
 (255,255,255):15,(213,205,180):2,
 }
+FERREON_DS = {
+    (0,0,0):3,(9,115,75):2,(49,156,115):1,(82,82,74):11,
+    (0,76,35):11,(59,59,53):2,(106,189,139):6,(106,106,106):10,
+    (176,220,194):14,(131,131,148):9,(189,148,98):7,(205,205,205):5,
+    (139,139,139):9,(164,164,172):6,(238,213,156):5,(131,106,65):10,
+    (98,82,65):11,(57,41,24):3,(90,90,98):2,(249,249,249):4,
+    (90,65,32):11,(9,116,75):2,(148,98,49):10,(172,172,172):7,
+    (106,189,255):8,(255,255,255):4,(145,228,255):8,
+}
+FERREON_GBA = {
+    (0,0,0):15,(9,115,75):1,(49,156,115):3,(82,82,74):1,
+    (0,76,35):5,(59,59,53):5,(106,189,139):4,(106,106,106):2,
+    (176,220,194):9,(131,131,148):3,(189,148,98):8,(205,205,205):9,
+    (139,139,139):3,(164,164,172):4,(238,213,156):9,(131,106,65):6,
+    (98,82,65):1,(57,41,24):5,(90,90,98):1,(249,249,249):10,
+    (90,65,32):5,(9,116,75):1,(148,98,49):6,(172,172,172):4,
+    (106,189,255):14,(255,255,255):10,(145,228,255):14,
+}
 def read_palette(path):
     lines=path.read_text().splitlines()
     assert lines[:3]==['JASC-PAL','0100','16'],path
@@ -90,7 +137,12 @@ def to_indexed(source,palette,semantic=None):
     original=Image.open(source).convert('RGBA')
     assert original.size==(288,288),source
     native=original.resize((96,96),Image.Resampling.NEAREST)
-    assert native.resize(original.size,Image.Resampling.NEAREST).tobytes()==original.tobytes(),source
+    # 333.271b contains nonuniform pixel blocks; fit its original crop directly rather
+    # than introducing an extra, lossy 96x96 sampling step.
+    if source.stem == '333.271b':
+        native=original
+    else:
+        assert native.resize(original.size,Image.Resampling.NEAREST).tobytes()==original.tobytes(),source
     art=native.crop(native.getbbox())
     ratio=min(1,62/art.width,62/art.height)
     art=art.resize((round(art.width*ratio),round(art.height*ratio)),Image.Resampling.NEAREST)
@@ -100,7 +152,7 @@ def to_indexed(source,palette,semantic=None):
     candidates=[i for i in candidates if palette[i]!=(0,0,0) or i==first_black]
     cache={}
     for rgb in set(p[:3] for p in art.getdata() if p[3]>=128):
-        cache[rgb]=semantic[rgb] if semantic is not None else min(candidates,key=lambda i:distance(rgb,palette[i]))
+        cache[rgb]=semantic[rgb] if semantic is not None and rgb in semantic else min(candidates,key=lambda i:distance(rgb,palette[i]))
     tile=Image.new('P',art.size);tile.putpalette(flat(palette))
     tile.putdata([cache[p[:3]] if p[3]>=128 else 0 for p in art.getdata()])
     frame=Image.new('P',(64,64),0);frame.putpalette(flat(palette))
@@ -118,7 +170,7 @@ def render(frame,colors):
     frame=frame.copy();frame.putpalette(flat(colors));frame.info['transparency']=0
     return frame.convert('RGBA').resize((192,192),Image.Resampling.NEAREST)
 def main():
-    sheet=Image.new('RGB',(3*432,3*250+45),'#e8eae8');draw=ImageDraw.Draw(sheet)
+    sheet=Image.new('RGB',(3*432,4*250+45),'#e8eae8');draw=ImageDraw.Draw(sheet)
     font=ImageFont.load_default(size=17);small=ImageFont.load_default(size=13)
     draw.text((20,12),'Patina - FusionDex front battle sprites (normal / shiny)',font=ImageFont.load_default(size=23),fill='#263333')
     for idx,(label,id,folder,parent) in enumerate(FORMS):
@@ -133,7 +185,9 @@ def main():
             normal=read_palette(p/f'normal{suffix}.pal');shiny=read_palette(p/f'shiny{suffix}.pal')
             semantic=(PAPILEON if id in ('12.133','12.197') and not suffix else
                       TOGECIDIC_GBA if id=='213.176' and suffix else
-                      TOGECIDIC_DS if id=='213.176' else None)
+                      TOGECIDIC_DS if id=='213.176' else
+                      FERREON_GBA if id=='333.271b' and suffix else
+                      FERREON_DS if id=='333.271b' else None)
             frame=to_indexed(SOURCES/f'{id}.png',normal,semantic)
             save_frames(frame,out/f'anim_front{suffix}.png')
             bbox=frame.getbbox()
