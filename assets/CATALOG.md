@@ -2,22 +2,40 @@
 
 All records describe converted candidates, not installed engine assets. Search by ID, description, tags, category or source in catalog.json. Descriptions inferred from source art; no official identities implied.
 
+## Screensmith casting shortlist
+
+Selected or preferred visuals only; no new engine registrations. `candidate` means conditional/optional; `reserved_pending_role_assignment` means held for that role without a fixed identity. `assigned_pending_engine_registration` records a visual assignment, not proof of implementation.
+
+| Asset ID | Proposed role | Casting notes |
+|---|---|---|
+| screensmith_forest_02 | Pedigree Laboratories (Tauros/Miltank) gym leader | Selected for the Tauros/Miltank selective-breeding gym. Gardener's potted plant fits pasture care and Pokémon husbandry. |
+| screensmith_forest_08 | Gym leader — conditional | Candidate only if the axe has an explicitly nonviolent practical purpose. Proposal: forest restoration crew leader who clears fallen or dead branches and repairs habitat fencing; establish that the tool is not for Pokémon or people. No gym assignment yet. |
+| screensmith_forest_09 | Professor — existing visual selection | User confirms this is already selected for one professor. Existing Hemlock candidate tag suggests Professor Hemlock; do not assume a new identity or engine registration. |
+| screensmith_forest_13 | Child rival | Selected for one of the three rival children; archetype and name not fixed. |
+| screensmith_forest_14 | Child rival | Selected for a second rival child; archetype and name not fixed. |
+| screensmith_town_03 | Child rival — candidate | Candidate for the remaining rival child; not locked. |
+| screensmith_industrial_06 | Gym leader — most industrially damaged town | Preferred candidate for a gym leader in the region's most industrially polluted/damaged town; Catalyst Industries' weather district is a plausible match, not a finalized town or incumbent/restored-leader assignment. |
+| screensmith_town_16 | Elite Four candidate | Preferred visual candidate for one Elite Four member, no specialty, name or battle order decided. |
+| screensmith_town2_07 | Elite Four candidate | Preferred visual candidate for a different Elite Four member, no specialty, name or battle order decided. |
+
+## Trainer and item assets
+
 | ID | Category | Description | Status |
 |---|---|---|---|
 | screensmith_forest_01 | young_trainers | flower girl green dress blonde | unused |
-| screensmith_forest_02 | town_route_npcs | gardener red hair potted plant | unused |
+| screensmith_forest_02 | town_route_npcs | gardener red hair potted plant | assigned_pending_engine_registration |
 | screensmith_forest_03 | conventional_trainers | male hiker green hat red jacket walking stick | unused |
 | screensmith_forest_04 | conventional_trainers | male hiker orange jacket walking stick | unused |
 | screensmith_forest_05 | young_trainers | female bug catcher net safari hat | unused |
 | screensmith_forest_06 | young_trainers | male bug catcher net safari hat | unused |
 | screensmith_forest_07 | industrial_scientific | male lumberjack red shirt axe | unused |
-| screensmith_forest_08 | industrial_scientific | female lumberjack blue hat axe | unused |
-| screensmith_forest_09 | industrial_scientific | female scientist glasses dark hair flask lab coat | unused |
+| screensmith_forest_08 | industrial_scientific | female lumberjack blue hat axe | candidate |
+| screensmith_forest_09 | industrial_scientific | female scientist glasses dark hair flask lab coat | assigned_pending_engine_registration |
 | screensmith_forest_10 | industrial_scientific | male scientist glasses flask lab coat | unused |
 | screensmith_forest_11 | town_route_npcs | male wild man beard ragged clothes | unused |
 | screensmith_forest_12 | town_route_npcs | male explorer foil hat bottle | unused |
-| screensmith_forest_13 | young_trainers | young boy scout green uniform hat | unused |
-| screensmith_forest_14 | young_trainers | young girl scout green uniform hat | unused |
+| screensmith_forest_13 | young_trainers | young boy scout green uniform hat | reserved_pending_role_assignment |
+| screensmith_forest_14 | young_trainers | young girl scout green uniform hat | reserved_pending_role_assignment |
 | screensmith_forest_15 | administration_services | male park ranger green uniform radio | unused |
 | screensmith_forest_16 | administration_services | female park ranger green uniform map | unused |
 | screensmith_industrial_01 | industrial_scientific | construction worker orange vest road sign | unused |
@@ -25,7 +43,7 @@ All records describe converted candidates, not installed engine assets. Search b
 | screensmith_industrial_03 | industrial_scientific | construction worker white hard hat timber | unused |
 | screensmith_industrial_04 | industrial_scientific | construction supervisor yellow hard hat orange vest | unused |
 | screensmith_industrial_05 | industrial_scientific | miner yellow hard hat pickaxe | unused |
-| screensmith_industrial_06 | industrial_scientific | miner yellow hard hat pickaxe blue overalls | unused |
+| screensmith_industrial_06 | industrial_scientific | miner yellow hard hat pickaxe blue overalls | candidate |
 | screensmith_industrial_07 | industrial_scientific | worker orange hard hat plaid shirt | unused |
 | screensmith_industrial_08 | industrial_scientific | worker green overalls shovel | unused |
 | screensmith_industrial_09 | industrial_scientific | worker grey hard hat red plaid shirt | unused |
@@ -38,7 +56,7 @@ All records describe converted candidates, not installed engine assets. Search b
 | screensmith_industrial_16 | industrial_scientific | worker yellow helmet grey clothing | unused |
 | screensmith_town_01 | young_trainers | blond boy blue jacket | unused |
 | screensmith_town_02 | young_trainers | purple haired girl red dress | unused |
-| screensmith_town_03 | young_trainers | grey haired boy orange sweater | unused |
+| screensmith_town_03 | young_trainers | grey haired boy orange sweater | candidate |
 | screensmith_town_04 | young_trainers | pink haired girl green shirt | unused |
 | screensmith_town_05 | young_trainers | boy red cap green hoodie | unused |
 | screensmith_town_06 | young_trainers | girl straw hat pink dress | unused |
@@ -51,14 +69,14 @@ All records describe converted candidates, not installed engine assets. Search b
 | screensmith_town_13 | town_route_npcs | old man red jacket cane | unused |
 | screensmith_town_14 | young_trainers | boy brown hair green overalls | unused |
 | screensmith_town_15 | young_trainers | girl straw hat pink skirt | unused |
-| screensmith_town_16 | town_route_npcs | elderly woman purple dress glasses | unused |
+| screensmith_town_16 | town_route_npcs | elderly woman purple dress glasses | reserved_pending_role_assignment |
 | screensmith_town2_01 | young_trainers | boy blue cap shorts white shirt | unused |
 | screensmith_town2_02 | town_route_npcs | man dark suit raised hand | unused |
 | screensmith_town2_03 | industrial_scientific | male butcher apron cleaver | unused |
 | screensmith_town2_04 | conventional_trainers | male martial artist blue hair black outfit | unused |
 | screensmith_town2_05 | young_trainers | boy blue cap blue shorts | unused |
 | screensmith_town2_06 | town_route_npcs | woman blonde black outfit | unused |
-| screensmith_town2_07 | industrial_scientific | male muscular worker carrying sack | unused |
+| screensmith_town2_07 | industrial_scientific | male muscular worker carrying sack | reserved_pending_role_assignment |
 | screensmith_town2_08 | conventional_trainers | female martial artist green hair blue outfit | unused |
 | screensmith_town2_09 | town_route_npcs | woman brown hair white blouse bag | unused |
 | screensmith_town2_10 | town_route_npcs | female maid black white apron | unused |
@@ -1058,3 +1076,55 @@ Possible types are palette heuristics, not assigned typing. Pairing is filename-
 | pokemon_library_fakemon_pack__crushy | CRUSHY — Fakemon Pack | direction_unidentified | Review needed |
 | pokemon_library_fakemon_pack__octokinepis | OCTOKINEPIS — Fakemon Pack | direction_unidentified | Review needed |
 | pokemon_library_fakemon_pack__spritzee | SPRITZEE — Fakemon Pack | direction_unidentified | Review needed |
+
+## FusionDex sprite references
+
+[Open the labeled preview sheet](contact_sheets/fusiondex-preview.png). Exact source filenames, including variant suffixes, are preserved. Individual credits and URLs are recorded below and in [the central credits ledger](../design-notes/credits.txt). These are unused visual references; reuse permission is not established.
+
+| File | Sprite artist(s) | Source |
+|---|---|---|
+| [2.508.png](Fusiondex/2.508.png) | cathartic\_innuendo | [FusionDex 2.508](https://www.fusiondex.org/sprite/pif/2.508/) |
+| [12.133.png](Fusiondex/12.133.png) | danniwins | [FusionDex 12.133](https://www.fusiondex.org/sprite/pif/12.133/) |
+| [12.135.png](Fusiondex/12.135.png) | teamama | [FusionDex 12.135](https://www.fusiondex.org/sprite/pif/12.135/) |
+| [12.196.png](Fusiondex/12.196.png) | woodynoodle | [FusionDex 12.196](https://www.fusiondex.org/sprite/pif/12.196/) |
+| [12.197.png](Fusiondex/12.197.png) | phaserock | [FusionDex 12.197](https://www.fusiondex.org/sprite/pif/12.197/) |
+| [12.250.png](Fusiondex/12.250.png) | xenellia | [FusionDex 12.250](https://www.fusiondex.org/sprite/pif/12.250/) |
+| [12.250a.png](Fusiondex/12.250a.png) | xenellia | [FusionDex 12.250a](https://www.fusiondex.org/sprite/pif/12.250a/) |
+| [24.271.png](Fusiondex/24.271.png) | lilactypo | [FusionDex 24.271](https://www.fusiondex.org/sprite/pif/24.271/) |
+| [44.133.png](Fusiondex/44.133.png) | larky\_ | [FusionDex 44.133](https://www.fusiondex.org/sprite/pif/44.133/) |
+| [63.147.png](Fusiondex/63.147.png) | dragoninja54 | [FusionDex 63.147](https://www.fusiondex.org/sprite/pif/63.147/) |
+| [77.134.png](Fusiondex/77.134.png) | cathartic\_innuendo | [FusionDex 77.134](https://www.fusiondex.org/sprite/pif/77.134/) |
+| [133.133i.png](Fusiondex/133.133i.png) | cathartic\_innuendo | [FusionDex 133.133i](https://www.fusiondex.org/sprite/pif/133.133i/) |
+| [133.133l.png](Fusiondex/133.133l.png) | the\_real\_squeesh | [FusionDex 133.133l](https://www.fusiondex.org/sprite/pif/133.133l/) |
+| [134.134.png](Fusiondex/134.134.png) | emisys | [FusionDex 134.134](https://www.fusiondex.org/sprite/pif/134.134/) |
+| [134.134a.png](Fusiondex/134.134a.png) | mischiefbringer | [FusionDex 134.134a](https://www.fusiondex.org/sprite/pif/134.134a/) |
+| [134.503.png](Fusiondex/134.503.png) | cathartic\_innuendo | [FusionDex 134.503](https://www.fusiondex.org/sprite/pif/134.503/) |
+| [135.135.png](Fusiondex/135.135.png) | bizmythe | [FusionDex 135.135](https://www.fusiondex.org/sprite/pif/135.135/) |
+| [135.135a.png](Fusiondex/135.135a.png) | bubbarottweiler | [FusionDex 135.135a](https://www.fusiondex.org/sprite/pif/135.135a/) |
+| [135.135b.png](Fusiondex/135.135b.png) | venick3269 | [FusionDex 135.135b](https://www.fusiondex.org/sprite/pif/135.135b/) |
+| [136.134.png](Fusiondex/136.134.png) | Cici0215 | [FusionDex 136.134](https://www.fusiondex.org/sprite/pif/136.134/) |
+| [147.95.png](Fusiondex/147.95.png) | somememe | [FusionDex 147.95](https://www.fusiondex.org/sprite/pif/147.95/) |
+| [147.444.png](Fusiondex/147.444.png) | luxio. | [FusionDex 147.444](https://www.fusiondex.org/sprite/pif/147.444/) |
+| [151.11.png](Fusiondex/151.11.png) | derd4nny | [FusionDex 151.11](https://www.fusiondex.org/sprite/pif/151.11/) |
+| [151.12.png](Fusiondex/151.12.png) | swonkfish | [FusionDex 151.12](https://www.fusiondex.org/sprite/pif/151.12/) |
+| [165.133.png](Fusiondex/165.133.png) | luxio. | [FusionDex 165.133](https://www.fusiondex.org/sprite/pif/165.133/) |
+| [165.134.png](Fusiondex/165.134.png) | queen\_of\_drift | [FusionDex 165.134](https://www.fusiondex.org/sprite/pif/165.134/) |
+| [165.196.png](Fusiondex/165.196.png) | camiska | [FusionDex 165.196](https://www.fusiondex.org/sprite/pif/165.196/) |
+| [165.290.png](Fusiondex/165.290.png) | soreile.arc | [FusionDex 165.290](https://www.fusiondex.org/sprite/pif/165.290/) |
+| [166.290.png](Fusiondex/166.290.png) | ralliv | [FusionDex 166.290](https://www.fusiondex.org/sprite/pif/166.290/) |
+| [176.213.png](Fusiondex/176.213.png) | mykoloth94 | [FusionDex 176.213](https://www.fusiondex.org/sprite/pif/176.213/) |
+| [177.12.png](Fusiondex/177.12.png) | kephalopods | [FusionDex 177.12](https://www.fusiondex.org/sprite/pif/177.12/) |
+| [178.12.png](Fusiondex/178.12.png) | gor\_asgardian8359 | [FusionDex 178.12](https://www.fusiondex.org/sprite/pif/178.12/) |
+| [197.12.png](Fusiondex/197.12.png) | zippedfluff | [FusionDex 197.12](https://www.fusiondex.org/sprite/pif/197.12/) |
+| [197.12a.png](Fusiondex/197.12a.png) | budailya | [FusionDex 197.12a](https://www.fusiondex.org/sprite/pif/197.12a/) |
+| [197.12b.png](Fusiondex/197.12b.png) | budailya | [FusionDex 197.12b](https://www.fusiondex.org/sprite/pif/197.12b/) |
+| [197.197a.png](Fusiondex/197.197a.png) | gwenegade | [FusionDex 197.197a](https://www.fusiondex.org/sprite/pif/197.197a/) |
+| [208.133a.png](Fusiondex/208.133a.png) | shell\_x33 | [FusionDex 208.133a](https://www.fusiondex.org/sprite/pif/208.133a/) |
+| [208.271.png](Fusiondex/208.271.png) | carny.le.loup | [FusionDex 208.271](https://www.fusiondex.org/sprite/pif/208.271/) |
+| [213.176.png](Fusiondex/213.176.png) | scorpioof and \_testrun\_ | [FusionDex 213.176](https://www.fusiondex.org/sprite/pif/213.176/) |
+| [272.272.png](Fusiondex/272.272.png) | zerocipher2.0 | [FusionDex 272.272](https://www.fusiondex.org/sprite/pif/272.272/) |
+| [295.342.png](Fusiondex/295.342.png) | magnus133 | [FusionDex 295.342](https://www.fusiondex.org/sprite/pif/295.342/) |
+| [333.271b.png](Fusiondex/333.271b.png) | mammuth\_89 | [FusionDex 333.271b](https://www.fusiondex.org/sprite/pif/333.271b/) |
+| [342.295b.png](Fusiondex/342.295b.png) | cathartic\_innuendo | [FusionDex 342.295b](https://www.fusiondex.org/sprite/pif/342.295b/) |
+| [384.133.png](Fusiondex/384.133.png) | alexander19345599 | [FusionDex 384.133](https://www.fusiondex.org/sprite/pif/384.133/) |
+| [444.147.png](Fusiondex/444.147.png) | vshoal | [FusionDex 444.147](https://www.fusiondex.org/sprite/pif/444.147/) |

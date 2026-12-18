@@ -68,9 +68,13 @@
       "red",
       "hair",
       "potted",
-      "plant"
+      "plant",
+      "gym_leader",
+      "pedigree_laboratories",
+      "breeding",
+      "bovine_gym"
     ],
-    "status": "unused",
+    "status": "assigned_pending_engine_registration",
     "source": "ForestNpcs.zip",
     "source_sha256": "219e74457380d5592f40064bb8bdc71899c2499454160ba8abdf10ec60bd669a",
     "artist": "Screen Smith",
@@ -117,7 +121,8 @@
       }
     },
     "battle_back": false,
-    "notes": "Descriptions and animation mapping inferred visually; review before registration."
+    "notes": "Descriptions and animation mapping inferred visually; review before registration. Selected for the Tauros/Miltank selective-breeding gym. Gardener's potted plant fits pasture care and Pokémon husbandry.",
+    "casting_role": "Pedigree Laboratories (Tauros/Miltank) gym leader"
   },
   {
     "id": "screensmith_forest_03",
@@ -434,9 +439,12 @@
       "lumberjack",
       "blue",
       "hat",
-      "axe"
+      "axe",
+      "gym_leader_candidate",
+      "forestry",
+      "conservation"
     ],
-    "status": "unused",
+    "status": "candidate",
     "source": "ForestNpcs.zip",
     "source_sha256": "219e74457380d5592f40064bb8bdc71899c2499454160ba8abdf10ec60bd669a",
     "artist": "Screen Smith",
@@ -483,7 +491,8 @@
       }
     },
     "battle_back": false,
-    "notes": "Descriptions and animation mapping inferred visually; review before registration."
+    "notes": "Descriptions and animation mapping inferred visually; review before registration. Candidate only if the axe has an explicitly nonviolent practical purpose. Proposal: forest restoration crew leader who clears fallen or dead branches and repairs habitat fencing; establish that the tool is not for Pokémon or people. No gym assignment yet.",
+    "casting_role": "Gym leader — conditional"
   },
   {
     "id": "screensmith_forest_09",
@@ -501,9 +510,10 @@
       "professor",
       "hemlock_candidate",
       "laboratory",
-      "researcher"
+      "researcher",
+      "selected_professor"
     ],
-    "status": "unused",
+    "status": "assigned_pending_engine_registration",
     "source": "ForestNpcs.zip",
     "source_sha256": "219e74457380d5592f40064bb8bdc71899c2499454160ba8abdf10ec60bd669a",
     "artist": "Screen Smith",
@@ -550,7 +560,8 @@
       }
     },
     "battle_back": false,
-    "notes": "Descriptions and animation mapping inferred visually; review before registration."
+    "notes": "Descriptions and animation mapping inferred visually; review before registration. User confirms this is already selected for one professor. Existing Hemlock candidate tag suggests Professor Hemlock; do not assume a new identity or engine registration.",
+    "casting_role": "Professor — existing visual selection"
   },
   {
     "id": "screensmith_forest_10",
@@ -744,9 +755,12 @@
       "scout",
       "green",
       "uniform",
-      "hat"
+      "hat",
+      "rival",
+      "child_rival",
+      "reserved"
     ],
-    "status": "unused",
+    "status": "reserved_pending_role_assignment",
     "source": "ForestNpcs.zip",
     "source_sha256": "219e74457380d5592f40064bb8bdc71899c2499454160ba8abdf10ec60bd669a",
     "artist": "Screen Smith",
@@ -793,7 +807,8 @@
       }
     },
     "battle_back": false,
-    "notes": "Descriptions and animation mapping inferred visually; review before registration."
+    "notes": "Descriptions and animation mapping inferred visually; review before registration. Selected for one of the three rival children; archetype and name not fixed.",
+    "casting_role": "Child rival"
   },
   {
     "id": "screensmith_forest_14",
@@ -805,9 +820,12 @@
       "scout",
       "green",
       "uniform",
-      "hat"
+      "hat",
+      "rival",
+      "child_rival",
+      "reserved"
     ],
-    "status": "unused",
+    "status": "reserved_pending_role_assignment",
     "source": "ForestNpcs.zip",
     "source_sha256": "219e74457380d5592f40064bb8bdc71899c2499454160ba8abdf10ec60bd669a",
     "artist": "Screen Smith",
@@ -854,7 +872,8 @@
       }
     },
     "battle_back": false,
-    "notes": "Descriptions and animation mapping inferred visually; review before registration."
+    "notes": "Descriptions and animation mapping inferred visually; review before registration. Selected for a second rival child; archetype and name not fixed.",
+    "casting_role": "Child rival"
   },
   {
     "id": "screensmith_forest_15",
@@ -1294,9 +1313,13 @@
       "hat",
       "pickaxe",
       "blue",
-      "overalls"
+      "overalls",
+      "gym_leader_candidate",
+      "industrial_pollution",
+      "industrial_town",
+      "catalyst_candidate"
     ],
-    "status": "unused",
+    "status": "candidate",
     "source": "MinersConstruction.zip",
     "source_sha256": "eafa07ea1f6b6006a0203c47df63ef5b583a8b8f3b36d4559e7b96de0621486d",
     "artist": "Screen Smith",
@@ -1343,7 +1366,8 @@
       }
     },
     "battle_back": false,
-    "notes": "Descriptions and animation mapping inferred visually; review before registration."
+    "notes": "Descriptions and animation mapping inferred visually; review before registration. Preferred candidate for a gym leader in the region's most industrially polluted/damaged town; Catalyst Industries' weather district is a plausible match, not a finalized town or incumbent/restored-leader assignment.",
+    "casting_role": "Gym leader — most industrially damaged town"
   },
   {
     "id": "screensmith_industrial_07",
@@ -2075,9 +2099,11 @@
       "haired",
       "boy",
       "orange",
-      "sweater"
+      "sweater",
+      "rival_candidate",
+      "child_rival"
     ],
-    "status": "unused",
+    "status": "candidate",
     "source": "Townspeople.zip",
     "source_sha256": "e07aa43feacf34ded7d1bf22642e1aa7620063c64473f02a4d24cdb490c301f1",
     "artist": "Screen Smith",
@@ -2124,7 +2150,8 @@
       }
     },
     "battle_back": false,
-    "notes": "Descriptions and animation mapping inferred visually; review before registration."
+    "notes": "Descriptions and animation mapping inferred visually; review before registration. Candidate for the remaining rival child; not locked.",
+    "casting_role": "Child rival — candidate"
   },
   {
     "id": "screensmith_town_04",
@@ -2856,9 +2883,12 @@
       "woman",
       "purple",
       "dress",
-      "glasses"
+      "glasses",
+      "elite_four",
+      "elite_four_candidate",
+      "reserved"
     ],
-    "status": "unused",
+    "status": "reserved_pending_role_assignment",
     "source": "Townspeople.zip",
     "source_sha256": "e07aa43feacf34ded7d1bf22642e1aa7620063c64473f02a4d24cdb490c301f1",
     "artist": "Screen Smith",
@@ -2905,7 +2935,8 @@
       }
     },
     "battle_back": false,
-    "notes": "Descriptions and animation mapping inferred visually; review before registration."
+    "notes": "Descriptions and animation mapping inferred visually; review before registration. Preferred visual candidate for one Elite Four member, no specialty, name or battle order decided.",
+    "casting_role": "Elite Four candidate"
   },
   {
     "id": "screensmith_town2_01",
@@ -3277,9 +3308,12 @@
       "muscular",
       "worker",
       "carrying",
-      "sack"
+      "sack",
+      "elite_four",
+      "elite_four_candidate",
+      "reserved"
     ],
-    "status": "unused",
+    "status": "reserved_pending_role_assignment",
     "source": "TownsPeople2.zip",
     "source_sha256": "f3cce81461e9c962fd56737519424e8e93b8f077a57abd364014fb8346716bdd",
     "artist": "Screen Smith",
@@ -3326,7 +3360,8 @@
       }
     },
     "battle_back": false,
-    "notes": "Descriptions and animation mapping inferred visually; review before registration."
+    "notes": "Descriptions and animation mapping inferred visually; review before registration. Preferred visual candidate for a different Elite Four member, no specialty, name or battle order decided.",
+    "casting_role": "Elite Four candidate"
   },
   {
     "id": "screensmith_town2_08",
@@ -69095,5 +69130,1625 @@
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
     "notes": "Filename and folder classification only; not visually verified. No engine registration."
+  },
+  {
+    "id": "fusiondex_2.508",
+    "description": "FusionDex sprite 2.508",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/2.508/",
+    "artist": "cathartic_innuendo",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/2.508.png",
+          "git_blob_sha": "150cbab22dc63192cf0699e544c8a1feb78d14c6",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_12.133",
+    "description": "FusionDex sprite 12.133",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/12.133/",
+    "artist": "danniwins",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/12.133.png",
+          "git_blob_sha": "d0fd8b15156f44c84b13fd0d7905b795ac0ece30",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_12.135",
+    "description": "FusionDex sprite 12.135",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/12.135/",
+    "artist": "teamama",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/12.135.png",
+          "git_blob_sha": "64b311dbc1e8db1387dd7fcc548cf62984116adf",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_12.196",
+    "description": "FusionDex sprite 12.196",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/12.196/",
+    "artist": "woodynoodle",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/12.196.png",
+          "git_blob_sha": "1297331aedc3e1e3a5a6962f8dfa0a899b854b4f",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_12.197",
+    "description": "FusionDex sprite 12.197",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/12.197/",
+    "artist": "phaserock",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/12.197.png",
+          "git_blob_sha": "dc8212bea139692877f54e10105aef6a339d462a",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_12.250",
+    "description": "FusionDex sprite 12.250",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/12.250/",
+    "artist": "xenellia",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/12.250.png",
+          "git_blob_sha": "314f58fca046c1e39204a21e3f3b8892b71ffcc0",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_12.250a",
+    "description": "FusionDex sprite 12.250a",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/12.250a/",
+    "artist": "xenellia",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/12.250a.png",
+          "git_blob_sha": "0bf0f6903d90ab89bd850b697c969c862a33fdb1",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_24.271",
+    "description": "FusionDex sprite 24.271",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/24.271/",
+    "artist": "lilactypo",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/24.271.png",
+          "git_blob_sha": "34bbc93d7f395d5d3f76d71e16f2e4daec24a80f",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_44.133",
+    "description": "FusionDex sprite 44.133",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/44.133/",
+    "artist": "larky_",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/44.133.png",
+          "git_blob_sha": "71fb538866cb10372db40b1e4c73194a14341502",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_63.147",
+    "description": "FusionDex sprite 63.147",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/63.147/",
+    "artist": "dragoninja54",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/63.147.png",
+          "git_blob_sha": "b1e5f7e383bd184f9f7fca38a38cf2c6abc19d71",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_77.134",
+    "description": "FusionDex sprite 77.134",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/77.134/",
+    "artist": "cathartic_innuendo",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/77.134.png",
+          "git_blob_sha": "5a324ae581a8d6ed7825de64be54b92542e45185",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_133.133i",
+    "description": "FusionDex sprite 133.133i",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/133.133i/",
+    "artist": "cathartic_innuendo",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/133.133i.png",
+          "git_blob_sha": "67dfc9f85cde33ba29f0ded02730a63c9b178464",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_133.133l",
+    "description": "FusionDex sprite 133.133l",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/133.133l/",
+    "artist": "the_real_squeesh",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/133.133l.png",
+          "git_blob_sha": "a9a414219f8f18d5f3bb60bf8844f9b3135fec17",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_134.134",
+    "description": "FusionDex sprite 134.134",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/134.134/",
+    "artist": "emisys",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/134.134.png",
+          "git_blob_sha": "de29ad9ae63a6123a61b08dbd6229f9e08189e59",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_134.134a",
+    "description": "FusionDex sprite 134.134a",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/134.134a/",
+    "artist": "mischiefbringer",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/134.134a.png",
+          "git_blob_sha": "037564184b9d9df86262c479511a0a9ad03db581",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_134.503",
+    "description": "FusionDex sprite 134.503",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/134.503/",
+    "artist": "cathartic_innuendo",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/134.503.png",
+          "git_blob_sha": "58bdc838b87bd6af0c5ef59ad50e7b21499c19e4",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_135.135",
+    "description": "FusionDex sprite 135.135",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/135.135/",
+    "artist": "bizmythe",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/135.135.png",
+          "git_blob_sha": "7aea6bafff8edb75d6fe9a9b505187a4febd5363",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_135.135a",
+    "description": "FusionDex sprite 135.135a",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/135.135a/",
+    "artist": "bubbarottweiler",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/135.135a.png",
+          "git_blob_sha": "ad31edd771a19ff012f547384e42e9b6c35e3361",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_135.135b",
+    "description": "FusionDex sprite 135.135b",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/135.135b/",
+    "artist": "venick3269",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/135.135b.png",
+          "git_blob_sha": "96056a8b1026e9d7bdc8664d03621ed143d71f7f",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_136.134",
+    "description": "FusionDex sprite 136.134",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/136.134/",
+    "artist": "Cici0215",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/136.134.png",
+          "git_blob_sha": "8d69e87f7a46fb79d75bcc4a33b21593834fef8b",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_147.95",
+    "description": "FusionDex sprite 147.95",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/147.95/",
+    "artist": "somememe",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/147.95.png",
+          "git_blob_sha": "d519daf07f719bc008ba0fdc59ac8fa9ae4f2b2c",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_147.444",
+    "description": "FusionDex sprite 147.444",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/147.444/",
+    "artist": "luxio.",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/147.444.png",
+          "git_blob_sha": "15c271c07683773e0cb321643fdb4aa03b378b5a",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_151.11",
+    "description": "FusionDex sprite 151.11",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/151.11/",
+    "artist": "derd4nny",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/151.11.png",
+          "git_blob_sha": "8ba89f2075906d5eebccd184fb8e40b9e6080d82",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_151.12",
+    "description": "FusionDex sprite 151.12",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/151.12/",
+    "artist": "swonkfish",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/151.12.png",
+          "git_blob_sha": "de8942b6d312328ab0924c3e5f57086866efa28e",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_165.133",
+    "description": "FusionDex sprite 165.133",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/165.133/",
+    "artist": "luxio.",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/165.133.png",
+          "git_blob_sha": "80e82a312e29d1369c29b965d4fd1989fb4cb899",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_165.134",
+    "description": "FusionDex sprite 165.134",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/165.134/",
+    "artist": "queen_of_drift",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/165.134.png",
+          "git_blob_sha": "6b24294b77b893a81316bd1ddf654c8efa888ad7",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_165.196",
+    "description": "FusionDex sprite 165.196",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/165.196/",
+    "artist": "camiska",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/165.196.png",
+          "git_blob_sha": "9eb5429dab475f1e4863f25ea9be7e83c867febb",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_165.290",
+    "description": "FusionDex sprite 165.290",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/165.290/",
+    "artist": "soreile.arc",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/165.290.png",
+          "git_blob_sha": "9e9344662885564ede8423ac75697b040f379504",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_166.290",
+    "description": "FusionDex sprite 166.290",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/166.290/",
+    "artist": "ralliv",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/166.290.png",
+          "git_blob_sha": "438c577b5dc87ba8342d44cd339608fa47f142a5",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_176.213",
+    "description": "FusionDex sprite 176.213",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/176.213/",
+    "artist": "mykoloth94",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/176.213.png",
+          "git_blob_sha": "a46b17a32110904038d4607a23b5c3a0a7897e7d",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_177.12",
+    "description": "FusionDex sprite 177.12",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/177.12/",
+    "artist": "kephalopods",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/177.12.png",
+          "git_blob_sha": "2e5897598508d6f0d2c724daf6381fa109fdc5d4",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_178.12",
+    "description": "FusionDex sprite 178.12",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/178.12/",
+    "artist": "gor_asgardian8359",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/178.12.png",
+          "git_blob_sha": "93e53f26d7ab38b4b82410450a09cd4f3be264c9",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_197.12",
+    "description": "FusionDex sprite 197.12",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/197.12/",
+    "artist": "zippedfluff",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/197.12.png",
+          "git_blob_sha": "6949c32007d695b3de40b9b88950a3e07d434de8",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_197.12a",
+    "description": "FusionDex sprite 197.12a",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/197.12a/",
+    "artist": "budailya",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/197.12a.png",
+          "git_blob_sha": "8e46697a712d1bfcc0c0b753a13bf8e7fdb679f2",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_197.12b",
+    "description": "FusionDex sprite 197.12b",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/197.12b/",
+    "artist": "budailya",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/197.12b.png",
+          "git_blob_sha": "b4c250ad98ba0855a71faa6d1cee40eff08c84f0",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_197.197a",
+    "description": "FusionDex sprite 197.197a",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/197.197a/",
+    "artist": "gwenegade",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/197.197a.png",
+          "git_blob_sha": "b44e7eca4d91fac3e6bed84cc7ecce7081b36eff",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_208.133a",
+    "description": "FusionDex sprite 208.133a",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/208.133a/",
+    "artist": "shell_x33",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/208.133a.png",
+          "git_blob_sha": "0f649ea337ee3529f2b14fe0c966acbf2364aaf6",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_208.271",
+    "description": "FusionDex sprite 208.271",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/208.271/",
+    "artist": "carny.le.loup",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/208.271.png",
+          "git_blob_sha": "a35e8e52fdd8d32461774d005d73ada488998d3d",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_213.176",
+    "description": "FusionDex sprite 213.176",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/213.176/",
+    "artist": "scorpioof and _testrun_",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/213.176.png",
+          "git_blob_sha": "ce68f86c9489369d13204615260931fc40a9216c",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_272.272",
+    "description": "FusionDex sprite 272.272",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/272.272/",
+    "artist": "zerocipher2.0",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/272.272.png",
+          "git_blob_sha": "4bc80fea3efe00500acf56b1cb24cfb518d1d703",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_295.342",
+    "description": "FusionDex sprite 295.342",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/295.342/",
+    "artist": "magnus133",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/295.342.png",
+          "git_blob_sha": "031cd5c849c110ca58642187067c239860de2933",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_333.271b",
+    "description": "FusionDex sprite 333.271b",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/333.271b/",
+    "artist": "mammuth_89",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/333.271b.png",
+          "git_blob_sha": "4299082a71f67777f2f4e9b593b1ffebc0afcd2c",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_342.295b",
+    "description": "FusionDex sprite 342.295b",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/342.295b/",
+    "artist": "cathartic_innuendo",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/342.295b.png",
+          "git_blob_sha": "c1110a01d3e30043c7e647b4233efa397ad083e8",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_384.133",
+    "description": "FusionDex sprite 384.133",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/384.133/",
+    "artist": "alexander19345599",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/384.133.png",
+          "git_blob_sha": "9eae8fc042d39d6b9be812ff3636e2ef716330b3",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+  },
+  {
+    "id": "fusiondex_444.147",
+    "description": "FusionDex sprite 444.147",
+    "category": "pokemon_sprite",
+    "tags": [
+      "pokemon",
+      "sprite_candidate",
+      "fusiondex",
+      "reference_only"
+    ],
+    "status": "unused",
+    "source": "FusionDex / Pokémon Infinite Fusion",
+    "source_url": "https://www.fusiondex.org/sprite/pif/444.147/",
+    "artist": "vshoal",
+    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "assets": {
+      "files": [
+        {
+          "path": "assets/Fusiondex/444.147.png",
+          "git_blob_sha": "e26d80728f0030517d2f4cf9feba6f3879160080",
+          "role": "sprite_reference",
+          "variant": "source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "battle_back": null,
+    "pairing_status": "direction_unidentified",
+    "possible_elemental_types": [],
+    "color_tag_status": "pending_pixel_analysis",
+    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
   }
 ]

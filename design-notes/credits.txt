@@ -884,3 +884,190 @@ Modifications: crop, nearest-neighbor fit, shared indexed GBA palettes, new shin
 PANSYGUM EEVEELUTIONS END
 
 ---
+
+FUSIONDEX DEVELOPER REFERENCE ART BEGIN
+Source: FusionDex (Pokémon Infinite Fusion community sprite packs), https://www.fusiondex.org/about/
+Location: assets/Fusiondex/ (45 user-selected PNG files)
+Status: Developer-only visual references. No engine registration or independent reuse/redistribution license verified. Credits identify sprite artists, not Pokédex-entry authors. The listed URL is specific to the filename and variant suffix. Source sprites unchanged; contact sheet uses nearest-neighbor scaling for preview only.
+Preview: assets/contact_sheets/fusiondex-preview.png
+
+Asset: assets/Fusiondex/2.508.png
+Author(s): cathartic_innuendo
+URL: https://www.fusiondex.org/sprite/pif/2.508/
+
+Asset: assets/Fusiondex/12.133.png
+Author(s): danniwins
+URL: https://www.fusiondex.org/sprite/pif/12.133/
+
+Asset: assets/Fusiondex/12.135.png
+Author(s): teamama
+URL: https://www.fusiondex.org/sprite/pif/12.135/
+
+Asset: assets/Fusiondex/12.196.png
+Author(s): woodynoodle
+URL: https://www.fusiondex.org/sprite/pif/12.196/
+
+Asset: assets/Fusiondex/12.197.png
+Author(s): phaserock
+URL: https://www.fusiondex.org/sprite/pif/12.197/
+
+Asset: assets/Fusiondex/12.250.png
+Author(s): xenellia
+URL: https://www.fusiondex.org/sprite/pif/12.250/
+
+Asset: assets/Fusiondex/12.250a.png
+Author(s): xenellia
+URL: https://www.fusiondex.org/sprite/pif/12.250a/
+
+Asset: assets/Fusiondex/24.271.png
+Author(s): lilactypo
+URL: https://www.fusiondex.org/sprite/pif/24.271/
+
+Asset: assets/Fusiondex/44.133.png
+Author(s): larky_
+URL: https://www.fusiondex.org/sprite/pif/44.133/
+
+Asset: assets/Fusiondex/63.147.png
+Author(s): dragoninja54
+URL: https://www.fusiondex.org/sprite/pif/63.147/
+
+Asset: assets/Fusiondex/77.134.png
+Author(s): cathartic_innuendo
+URL: https://www.fusiondex.org/sprite/pif/77.134/
+
+Asset: assets/Fusiondex/133.133i.png
+Author(s): cathartic_innuendo
+URL: https://www.fusiondex.org/sprite/pif/133.133i/
+
+Asset: assets/Fusiondex/133.133l.png
+Author(s): the_real_squeesh
+URL: https://www.fusiondex.org/sprite/pif/133.133l/
+
+Asset: assets/Fusiondex/134.134.png
+Author(s): emisys
+URL: https://www.fusiondex.org/sprite/pif/134.134/
+
+Asset: assets/Fusiondex/134.134a.png
+Author(s): mischiefbringer
+URL: https://www.fusiondex.org/sprite/pif/134.134a/
+
+Asset: assets/Fusiondex/134.503.png
+Author(s): cathartic_innuendo
+URL: https://www.fusiondex.org/sprite/pif/134.503/
+
+Asset: assets/Fusiondex/135.135.png
+Author(s): bizmythe
+URL: https://www.fusiondex.org/sprite/pif/135.135/
+
+Asset: assets/Fusiondex/135.135a.png
+Author(s): bubbarottweiler
+URL: https://www.fusiondex.org/sprite/pif/135.135a/
+
+Asset: assets/Fusiondex/135.135b.png
+Author(s): venick3269
+URL: https://www.fusiondex.org/sprite/pif/135.135b/
+
+Asset: assets/Fusiondex/136.134.png
+Author(s): Cici0215
+URL: https://www.fusiondex.org/sprite/pif/136.134/
+
+Asset: assets/Fusiondex/147.95.png
+Author(s): somememe
+URL: https://www.fusiondex.org/sprite/pif/147.95/
+
+Asset: assets/Fusiondex/147.444.png
+Author(s): luxio.
+URL: https://www.fusiondex.org/sprite/pif/147.444/
+
+Asset: assets/Fusiondex/151.11.png
+Author(s): derd4nny
+URL: https://www.fusiondex.org/sprite/pif/151.11/
+
+Asset: assets/Fusiondex/151.12.png
+Author(s): swonkfish
+URL: https://www.fusiondex.org/sprite/pif/151.12/
+
+Asset: assets/Fusiondex/165.133.png
+Author(s): luxio.
+URL: https://www.fusiondex.org/sprite/pif/165.133/
+
+Asset: assets/Fusiondex/165.134.png
+Author(s): queen_of_drift
+URL: https://www.fusiondex.org/sprite/pif/165.134/
+
+Asset: assets/Fusiondex/165.196.png
+Author(s): camiska
+URL: https://www.fusiondex.org/sprite/pif/165.196/
+
+Asset: assets/Fusiondex/165.290.png
+Author(s): soreile.arc
+URL: https://www.fusiondex.org/sprite/pif/165.290/
+
+Asset: assets/Fusiondex/166.290.png
+Author(s): ralliv
+URL: https://www.fusiondex.org/sprite/pif/166.290/
+
+Asset: assets/Fusiondex/176.213.png
+Author(s): mykoloth94
+URL: https://www.fusiondex.org/sprite/pif/176.213/
+
+Asset: assets/Fusiondex/177.12.png
+Author(s): kephalopods
+URL: https://www.fusiondex.org/sprite/pif/177.12/
+
+Asset: assets/Fusiondex/178.12.png
+Author(s): gor_asgardian8359
+URL: https://www.fusiondex.org/sprite/pif/178.12/
+
+Asset: assets/Fusiondex/197.12.png
+Author(s): zippedfluff
+URL: https://www.fusiondex.org/sprite/pif/197.12/
+
+Asset: assets/Fusiondex/197.12a.png
+Author(s): budailya
+URL: https://www.fusiondex.org/sprite/pif/197.12a/
+
+Asset: assets/Fusiondex/197.12b.png
+Author(s): budailya
+URL: https://www.fusiondex.org/sprite/pif/197.12b/
+
+Asset: assets/Fusiondex/197.197a.png
+Author(s): gwenegade
+URL: https://www.fusiondex.org/sprite/pif/197.197a/
+
+Asset: assets/Fusiondex/208.133a.png
+Author(s): shell_x33
+URL: https://www.fusiondex.org/sprite/pif/208.133a/
+
+Asset: assets/Fusiondex/208.271.png
+Author(s): carny.le.loup
+URL: https://www.fusiondex.org/sprite/pif/208.271/
+
+Asset: assets/Fusiondex/213.176.png
+Author(s): scorpioof and _testrun_
+URL: https://www.fusiondex.org/sprite/pif/213.176/
+
+Asset: assets/Fusiondex/272.272.png
+Author(s): zerocipher2.0
+URL: https://www.fusiondex.org/sprite/pif/272.272/
+
+Asset: assets/Fusiondex/295.342.png
+Author(s): magnus133
+URL: https://www.fusiondex.org/sprite/pif/295.342/
+
+Asset: assets/Fusiondex/333.271b.png
+Author(s): mammuth_89
+URL: https://www.fusiondex.org/sprite/pif/333.271b/
+
+Asset: assets/Fusiondex/342.295b.png
+Author(s): cathartic_innuendo
+URL: https://www.fusiondex.org/sprite/pif/342.295b/
+
+Asset: assets/Fusiondex/384.133.png
+Author(s): alexander19345599
+URL: https://www.fusiondex.org/sprite/pif/384.133/
+
+Asset: assets/Fusiondex/444.147.png
+Author(s): vshoal
+URL: https://www.fusiondex.org/sprite/pif/444.147/
+FUSIONDEX DEVELOPER REFERENCE ART END
