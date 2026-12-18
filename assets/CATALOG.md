@@ -1079,23 +1079,23 @@ Possible types are palette heuristics, not assigned typing. Pairing is filename-
 
 ## FusionDex sprite references
 
-[Open the labeled preview sheet](contact_sheets/fusiondex-preview.png). Exact source filenames, including variant suffixes, are preserved. Individual credits and URLs are recorded below and in [the central credits ledger](../design-notes/credits.txt). Selected front graphics are registered at the project owner's direction (134.134 source permission expressly confirmed); the remaining assets are developer-only references. No blanket source reuse permission is asserted. [Normal/shiny front preview](previews/fusiondex-fronts.png).
+[Open the labeled preview sheet](contact_sheets/fusiondex-preview.png). Exact source filenames, including variant suffixes, are preserved. Individual credits and URLs are recorded below and in [the central credits ledger](../design-notes/credits.txt). Selected front graphics are registered at the project owner's direction (134.134 source permission expressly confirmed); the remaining assets are developer-only references. No blanket source reuse permission is asserted. [Normal/shiny front preview](previews/fusiondex-fronts.png). [Papileon and Familieon front/back comparison](previews/fusiondex-backs.png). Rear drawings supplied by the project owner; separate rear artist credits are not known.
 
 | File | Sprite artist(s) | Source |
 |---|---|---|
 | [2.508.png](Fusiondex/2.508.png) | cathartic\_innuendo | [FusionDex 2.508](https://www.fusiondex.org/sprite/pif/2.508/) |
-| [12.133.png](Fusiondex/12.133.png) — used: Papileon front | danniwins | [FusionDex 12.133](https://www.fusiondex.org/sprite/pif/12.133/) |
+| [12.133.png](Fusiondex/12.133.png) — used: Papileon front; [owner-supplied rear](Fusiondex/12.133back.png) | danniwins | [FusionDex 12.133](https://www.fusiondex.org/sprite/pif/12.133/) |
 | [12.135.png](Fusiondex/12.135.png) | teamama | [FusionDex 12.135](https://www.fusiondex.org/sprite/pif/12.135/) |
 | [12.196.png](Fusiondex/12.196.png) | woodynoodle | [FusionDex 12.196](https://www.fusiondex.org/sprite/pif/12.196/) |
-| [12.197.png](Fusiondex/12.197.png) — used: Mega Papileon front | phaserock | [FusionDex 12.197](https://www.fusiondex.org/sprite/pif/12.197/) |
+| [12.197.png](Fusiondex/12.197.png) — used: Mega Papileon front; [owner-supplied rear](Fusiondex/12.197back.png) | phaserock | [FusionDex 12.197](https://www.fusiondex.org/sprite/pif/12.197/) |
 | [12.250.png](Fusiondex/12.250.png) | xenellia | [FusionDex 12.250](https://www.fusiondex.org/sprite/pif/12.250/) |
 | [12.250a.png](Fusiondex/12.250a.png) | xenellia | [FusionDex 12.250a](https://www.fusiondex.org/sprite/pif/12.250a/) |
 | [24.271.png](Fusiondex/24.271.png) | lilactypo | [FusionDex 24.271](https://www.fusiondex.org/sprite/pif/24.271/) |
 | [44.133.png](Fusiondex/44.133.png) | larky\_ | [FusionDex 44.133](https://www.fusiondex.org/sprite/pif/44.133/) |
 | [63.147.png](Fusiondex/63.147.png) | dragoninja54 | [FusionDex 63.147](https://www.fusiondex.org/sprite/pif/63.147/) |
 | [77.134.png](Fusiondex/77.134.png) | cathartic\_innuendo | [FusionDex 77.134](https://www.fusiondex.org/sprite/pif/77.134/) |
-| [133.133i.png](Fusiondex/133.133i.png) — used: Mega Familieon front | cathartic\_innuendo | [FusionDex 133.133i](https://www.fusiondex.org/sprite/pif/133.133i/) |
-| [133.133l.png](Fusiondex/133.133l.png) — used: Familieon front | the\_real\_squeesh | [FusionDex 133.133l](https://www.fusiondex.org/sprite/pif/133.133l/) |
+| [133.133i.png](Fusiondex/133.133i.png) — used: Mega Familieon front; [owner-supplied rear](Fusiondex/133.133iback.png) | cathartic\_innuendo | [FusionDex 133.133i](https://www.fusiondex.org/sprite/pif/133.133i/) |
+| [133.133l.png](Fusiondex/133.133l.png) — used: Familieon front; [owner-supplied rear](Fusiondex/133.133lback.png) | the\_real\_squeesh | [FusionDex 133.133l](https://www.fusiondex.org/sprite/pif/133.133l/) |
 | [134.134.png](Fusiondex/134.134.png) — used: Mega Vaporeon front | emisys | [FusionDex 134.134](https://www.fusiondex.org/sprite/pif/134.134/) |
 | [134.134a.png](Fusiondex/134.134a.png) | mischiefbringer | [FusionDex 134.134a](https://www.fusiondex.org/sprite/pif/134.134a/) |
 | [134.503.png](Fusiondex/134.503.png) | cathartic\_innuendo | [FusionDex 134.503](https://www.fusiondex.org/sprite/pif/134.503/) |

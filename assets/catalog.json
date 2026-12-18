@@ -69177,7 +69177,8 @@
       "fusiondex",
       "papileon",
       "front_registered",
-      "substitute_back_placeholder"
+      "back_registered",
+      "owner_supplied_back"
     ],
     "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
@@ -69218,15 +69219,49 @@
             64,
             128
           ]
+        },
+        {
+          "path": "assets/Fusiondex/12.133back.png",
+          "git_blob_sha": "f7cb258877c8c60ffe7579259344c9882e431d8f",
+          "role": "back_reference",
+          "variant": "owner_supplied_source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/papileon/back_gba.png",
+          "git_blob_sha": "15bd680cf735dacbaa2f7deeea8ad1d21e0b6b5a",
+          "role": "back",
+          "variant": "gba_style",
+          "generation": null,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/papileon/back.png",
+          "git_blob_sha": "d261f74bb21ff701d254653c7670f3c8758bcd36",
+          "role": "back",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            64
+          ]
         }
       ],
-      "preview": "assets/previews/fusiondex-fronts.png"
+      "preview": "assets/previews/fusiondex-fronts.png",
+      "back_preview": "assets/previews/fusiondex-backs.png"
     },
-    "battle_back": false,
-    "pairing_status": "front_registered_back_placeholder",
+    "battle_back": true,
+    "pairing_status": "front_and_back_registered",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Papileon front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to Butterfree normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Icons and overworld art unchanged."
+    "notes": "Papileon front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to Butterfree normal/shiny palettes; owner-supplied rear artwork registered as a single 64×64 indexed frame, using that same species palette; shadow color restoration, source silhouette retained. Rear artist not separately identified. Original source unchanged. Icons and overworld art unchanged."
   },
   {
     "id": "fusiondex_12.135",
@@ -69310,7 +69345,8 @@
       "fusiondex",
       "papileon_mega",
       "front_registered",
-      "substitute_back_placeholder"
+      "back_registered",
+      "owner_supplied_back"
     ],
     "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
@@ -69351,15 +69387,49 @@
             64,
             128
           ]
+        },
+        {
+          "path": "assets/Fusiondex/12.197back.png",
+          "git_blob_sha": "ebed6fa7f736a97e1b4c08a1c99c55a53b116868",
+          "role": "back_reference",
+          "variant": "owner_supplied_source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/papileon/mega/back_gba.png",
+          "git_blob_sha": "3ea06a116a5e554d3238992c3bd67ef9539df3d8",
+          "role": "back",
+          "variant": "gba_style",
+          "generation": null,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/papileon/mega/back.png",
+          "git_blob_sha": "08228e51de3ae4c8de4e1d2c42fc80d4f777a074",
+          "role": "back",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            64
+          ]
         }
       ],
-      "preview": "assets/previews/fusiondex-fronts.png"
+      "preview": "assets/previews/fusiondex-fronts.png",
+      "back_preview": "assets/previews/fusiondex-backs.png"
     },
-    "battle_back": false,
-    "pairing_status": "front_registered_back_placeholder",
+    "battle_back": true,
+    "pairing_status": "front_and_back_registered",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Mega Papileon front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to Butterfree normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Icons and overworld art unchanged."
+    "notes": "Mega Papileon front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to Butterfree normal/shiny palettes; owner-supplied rear artwork registered as a single 64×64 indexed frame, using that same species palette; shadow color restoration, source silhouette retained. Rear artist not separately identified. Original source unchanged. Icons and overworld art unchanged."
   },
   {
     "id": "fusiondex_12.250",
@@ -69587,7 +69657,8 @@
       "fusiondex",
       "familieon_mega",
       "front_registered",
-      "substitute_back_placeholder"
+      "back_registered",
+      "owner_supplied_back"
     ],
     "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
@@ -69631,15 +69702,38 @@
           "role": "palette",
           "variant": "shiny",
           "generation": null
+        },
+        {
+          "path": "assets/Fusiondex/133.133iback.png",
+          "git_blob_sha": "06c95b132c36e993867de77673b221f7450ffff8",
+          "role": "back_reference",
+          "variant": "owner_supplied_source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/familieon/mega/back.png",
+          "git_blob_sha": "76af865c628073be403f503f8b831e0adf683c7a",
+          "role": "back",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            64
+          ]
         }
       ],
-      "preview": "assets/previews/fusiondex-fronts.png"
+      "preview": "assets/previews/fusiondex-fronts.png",
+      "back_preview": "assets/previews/fusiondex-backs.png"
     },
-    "battle_back": false,
-    "pairing_status": "front_registered_back_placeholder",
+    "battle_back": true,
+    "pairing_status": "front_and_back_registered",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Mega Familieon front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to custom normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Icons and overworld art unchanged."
+    "notes": "Mega Familieon front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to custom normal/shiny palettes; owner-supplied rear artwork registered as a single 64×64 indexed frame, using that same species palette; shadow color restoration, source silhouette retained. Rear artist not separately identified. Original source unchanged. Icons and overworld art unchanged."
   },
   {
     "id": "fusiondex_133.133l",
@@ -69651,7 +69745,8 @@
       "fusiondex",
       "familieon",
       "front_registered",
-      "substitute_back_placeholder"
+      "back_registered",
+      "owner_supplied_back"
     ],
     "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
@@ -69695,15 +69790,38 @@
           "role": "palette",
           "variant": "shiny",
           "generation": null
+        },
+        {
+          "path": "assets/Fusiondex/133.133lback.png",
+          "git_blob_sha": "f6b4319aabf274125cb074a7b128e07b96c5ff94",
+          "role": "back_reference",
+          "variant": "owner_supplied_source",
+          "generation": null,
+          "size": [
+            288,
+            288
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/familieon/back.png",
+          "git_blob_sha": "319abd0757404ad99da022639b01bd16062b9cd7",
+          "role": "back",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            64
+          ]
         }
       ],
-      "preview": "assets/previews/fusiondex-fronts.png"
+      "preview": "assets/previews/fusiondex-fronts.png",
+      "back_preview": "assets/previews/fusiondex-backs.png"
     },
-    "battle_back": false,
-    "pairing_status": "front_registered_back_placeholder",
+    "battle_back": true,
+    "pairing_status": "front_and_back_registered",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Familieon front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to custom normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Icons and overworld art unchanged."
+    "notes": "Familieon front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to custom normal/shiny palettes; owner-supplied rear artwork registered as a single 64×64 indexed frame, using that same species palette; shadow color restoration, source silhouette retained. Rear artist not separately identified. Original source unchanged. Icons and overworld art unchanged."
   },
   {
     "id": "fusiondex_134.134",

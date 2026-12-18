@@ -27945,21 +27945,27 @@ const u16 gShinyOverworldPalette_Ferreon[] = INCGFX_U16("graphics/pokemon/ferreo
 // PATINA PANSYGUM ASSETS END
 
 // PATINA FUSIONDEX FRONT ASSETS BEGIN
-// All custom fronts are 64x64 frames; rear views use the shared Substitute placeholder.
+// All custom fronts are 64x64 frames; supplied Papileon/Familieon rear views are indexed 64x64 frames.
 #if !P_GBA_STYLE_SPECIES_GFX
 const u32 gMonFrontPic_Papileon[] = INCGFX_U32("graphics/pokemon/papileon/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_Papileon[] = INCGFX_U32("graphics/pokemon/papileon/back.png", ".4bpp.smol");
 #else
 const u32 gMonFrontPic_Papileon[] = INCGFX_U32("graphics/pokemon/papileon/anim_front_gba.png", ".4bpp.smol");
+const u32 gMonBackPic_Papileon[] = INCGFX_U32("graphics/pokemon/papileon/back_gba.png", ".4bpp.smol");
 #endif
 #if !P_GBA_STYLE_SPECIES_GFX
 const u32 gMonFrontPic_PapileonMega[] = INCGFX_U32("graphics/pokemon/papileon/mega/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_PapileonMega[] = INCGFX_U32("graphics/pokemon/papileon/mega/back.png", ".4bpp.smol");
 #else
 const u32 gMonFrontPic_PapileonMega[] = INCGFX_U32("graphics/pokemon/papileon/mega/anim_front_gba.png", ".4bpp.smol");
+const u32 gMonBackPic_PapileonMega[] = INCGFX_U32("graphics/pokemon/papileon/mega/back_gba.png", ".4bpp.smol");
 #endif
 const u32 gMonFrontPic_Familieon[] = INCGFX_U32("graphics/pokemon/familieon/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_Familieon[] = INCGFX_U32("graphics/pokemon/familieon/back.png", ".4bpp.smol");
 const u16 gMonPalette_Familieon[] = INCGFX_U16("graphics/pokemon/familieon/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_Familieon[] = INCGFX_U16("graphics/pokemon/familieon/shiny.pal", ".gbapal");
 const u32 gMonFrontPic_FamilieonMega[] = INCGFX_U32("graphics/pokemon/familieon/mega/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_FamilieonMega[] = INCGFX_U32("graphics/pokemon/familieon/mega/back.png", ".4bpp.smol");
 const u16 gMonPalette_FamilieonMega[] = INCGFX_U16("graphics/pokemon/familieon/mega/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_FamilieonMega[] = INCGFX_U16("graphics/pokemon/familieon/mega/shiny.pal", ".gbapal");
 #if !P_GBA_STYLE_SPECIES_GFX

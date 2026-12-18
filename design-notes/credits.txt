@@ -887,7 +887,7 @@ PANSYGUM EEVEELUTIONS END
 
 FUSIONDEX DEVELOPER REFERENCE ART BEGIN
 Source: FusionDex (Pokémon Infinite Fusion community sprite packs), https://www.fusiondex.org/about/
-Location: assets/Fusiondex/ (45 user-selected PNG files)
+Location: assets/Fusiondex/ (45 user-selected reference PNG files and four owner-supplied rear drawings)
 Status: Selected fronts are integrated at the project owner's direction; 134.134 source permission was expressly confirmed. Other sources remain developer-only references. No blanket independent reuse/redistribution license verified. Credits identify sprite artists, not Pokédex-entry authors. Source sprites unchanged; contact sheet uses nearest-neighbor scaling for preview only.
 Preview: assets/contact_sheets/fusiondex-preview.png
 
@@ -898,7 +898,8 @@ URL: https://www.fusiondex.org/sprite/pif/2.508/
 Asset: assets/Fusiondex/12.133.png
 Author(s): danniwins
 URL: https://www.fusiondex.org/sprite/pif/12.133/
-In-game asset: Papileon front battle sprite, engine/graphics/pokemon/papileon/anim_front.png, anim_front_gba.png. Indexed to Butterfree normal/shiny palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
+In-game asset: Papileon front battle sprite, engine/graphics/pokemon/papileon/anim_front.png, anim_front_gba.png. Indexed to Butterfree normal/shiny palettes. Integrated at project owner's direction.
+Rear reference: assets/Fusiondex/12.133back.png (supplied by project owner; rear artist not separately identified). In-game rear: engine/graphics/pokemon/papileon/back.png, back_gba.png; matching normal/shiny palettes. Original front artist credit retained.
 
 Asset: assets/Fusiondex/12.135.png
 Author(s): teamama
@@ -911,7 +912,8 @@ URL: https://www.fusiondex.org/sprite/pif/12.196/
 Asset: assets/Fusiondex/12.197.png
 Author(s): phaserock
 URL: https://www.fusiondex.org/sprite/pif/12.197/
-In-game asset: Mega Papileon front battle sprite, engine/graphics/pokemon/papileon/mega/anim_front.png, anim_front_gba.png. Indexed to Butterfree normal/shiny palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
+In-game asset: Mega Papileon front battle sprite, engine/graphics/pokemon/papileon/mega/anim_front.png, anim_front_gba.png. Indexed to Butterfree normal/shiny palettes. Integrated at project owner's direction.
+Rear reference: assets/Fusiondex/12.197back.png (supplied by project owner; rear artist not separately identified). In-game rear: engine/graphics/pokemon/papileon/mega/back.png, back_gba.png; matching normal/shiny palettes. Original front artist credit retained.
 
 Asset: assets/Fusiondex/12.250.png
 Author(s): xenellia
@@ -940,12 +942,14 @@ URL: https://www.fusiondex.org/sprite/pif/77.134/
 Asset: assets/Fusiondex/133.133i.png
 Author(s): cathartic_innuendo
 URL: https://www.fusiondex.org/sprite/pif/133.133i/
-In-game asset: Mega Familieon front battle sprite, engine/graphics/pokemon/familieon/mega/anim_front.png. Indexed to custom normal/shiny Familieon palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
+In-game asset: Mega Familieon front battle sprite, engine/graphics/pokemon/familieon/mega/anim_front.png. Indexed to custom normal/shiny Familieon palettes. Integrated at project owner's direction.
+Rear reference: assets/Fusiondex/133.133iback.png (supplied by project owner; rear artist not separately identified). In-game rear: engine/graphics/pokemon/familieon/mega/back.png; matching normal/shiny palettes. Original front artist credit retained.
 
 Asset: assets/Fusiondex/133.133l.png
 Author(s): the_real_squeesh
 URL: https://www.fusiondex.org/sprite/pif/133.133l/
-In-game asset: Familieon front battle sprite, engine/graphics/pokemon/familieon/anim_front.png. Indexed to custom normal/shiny Familieon palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
+In-game asset: Familieon front battle sprite, engine/graphics/pokemon/familieon/anim_front.png. Indexed to custom normal/shiny Familieon palettes. Integrated at project owner's direction.
+Rear reference: assets/Fusiondex/133.133lback.png (supplied by project owner; rear artist not separately identified). In-game rear: engine/graphics/pokemon/familieon/back.png; matching normal/shiny palettes. Original front artist credit retained.
 
 Asset: assets/Fusiondex/134.134.png
 Author(s): emisys
