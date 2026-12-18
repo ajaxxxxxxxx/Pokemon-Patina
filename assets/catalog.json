@@ -69607,13 +69607,14 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "mega_vaporeon",
+      "front_registered"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/134.134/",
     "artist": "emisys",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner confirms permission for Patina use of this sprite; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -69626,14 +69627,39 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/vaporeon/mega/anim_front.png",
+          "git_blob_sha": "5b7be9a1f73424de392fc38fa9c827d42bb808ee",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/vaporeon/mega/anim_front_gba.png",
+          "git_blob_sha": "0481186926123daf7464723aed510f93b644f05d",
+          "role": "front",
+          "variant": "gba_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/mega-vaporeon-palettes.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
-    "possible_elemental_types": [],
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
+    "possible_elemental_types": [
+      "Water"
+    ],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Original source unchanged. Registered as Mega Vaporeon's front battle sprite; 61x62 opaque area on 64x64 frames with existing Vaporeon indexed normal/shiny palettes, DS style and GBA config fallback. Back sprite and icon are still the base Vaporeon placeholders."
   },
   {
     "id": "fusiondex_134.134a",
