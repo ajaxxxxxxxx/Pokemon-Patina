@@ -17,6 +17,48 @@ PatinaLabDemo_HealPrompt:
 	.string "Welcome! Shall I heal your POKéMON?$"
 PatinaLabDemo_HealDone:
 	.string "Your POKéMON are fully restored!$"
+PatinaLabDemo_Relearner::
+	lock
+	faceplayer
+	msgbox PatinaLabDemo_RelearnPrompt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PatinaLabDemo_RelearnEnd
+PatinaLabDemo_RelearnPick:
+	setmoverelearnerstate MOVE_RELEARNER_LEVEL_UP_MOVES
+	chooseboxmon SELECT_PC_MON_MOVE_RELEARNER
+	waitstate
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, PatinaLabDemo_RelearnEnd
+	special IsSelectedMonEgg
+	goto_if_eq VAR_RESULT, TRUE, PatinaLabDemo_RelearnEgg
+	special Special_HasMoveToRelearn
+	goto_if_eq VAR_RESULT, FALSE, PatinaLabDemo_RelearnEmpty
+	msgbox PatinaLabDemo_RelearnWhich, MSGBOX_DEFAULT
+	special TeachMoveRelearnerMove
+	goto_if_eq VAR_RESULT, FALSE, PatinaLabDemo_RelearnEnd
+	msgbox PatinaLabDemo_RelearnAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PatinaLabDemo_RelearnEnd
+	goto PatinaLabDemo_RelearnPick
+PatinaLabDemo_RelearnEnd:
+	release
+	end
+PatinaLabDemo_RelearnEgg:
+	msgbox PatinaLabDemo_RelearnEggText, MSGBOX_DEFAULT
+	goto PatinaLabDemo_RelearnPick
+PatinaLabDemo_RelearnEmpty:
+	msgbox PatinaLabDemo_RelearnEmptyText, MSGBOX_DEFAULT
+	goto PatinaLabDemo_RelearnPick
+PatinaLabDemo_RelearnPrompt:
+	.string "I'm the Move Relearner!\n"
+	.string "Want a free lesson?$"
+PatinaLabDemo_RelearnWhich:
+	.string "Which move should I teach?$"
+PatinaLabDemo_RelearnAgain:
+	.string "Want another free lesson?$"
+PatinaLabDemo_RelearnEggText:
+	.string "That Egg needs to hatch first!$"
+PatinaLabDemo_RelearnEmptyText:
+	.string "This POKéMON has no moves\n"
+	.string "to remember right now.$"
+
 PatinaLabDemo_Mart::
 	lock
 	faceplayer

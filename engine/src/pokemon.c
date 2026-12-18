@@ -4127,6 +4127,12 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
             if (gender == params[i].arg1)
                 currentCondition = TRUE;
             break;
+        case IF_PATINA_POISONED:
+            currentCondition = (GetMonData(mon, MON_DATA_STATUS) & STATUS1_PSN_ANY) != 0;
+            break;
+        case IF_PATINA_CORRODED:
+            currentCondition = (GetMonData(mon, MON_DATA_STATUS) & STATUS1_CORRODED) != 0;
+            break;
         case IF_MIN_FRIENDSHIP:
             if (friendship >= params[i].arg1)
                 currentCondition = TRUE;

@@ -3704,6 +3704,12 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                     case MON_FEMALE: StringAppend(gStringVar4, COMPOUND_STRING("Female")); break;
                     }
                     break;
+                case IF_PATINA_POISONED:
+                    StringAppend(gStringVar4, COMPOUND_STRING("Poisoned"));
+                    break;
+                case IF_PATINA_CORRODED:
+                    StringAppend(gStringVar4, COMPOUND_STRING("Corroded"));
+                    break;
                 case IF_MIN_FRIENDSHIP:
                     StringAppend(gStringVar4, COMPOUND_STRING("{UP_ARROW_2}friendship"));
                     break;

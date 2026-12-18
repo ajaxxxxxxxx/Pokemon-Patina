@@ -72,7 +72,7 @@ Late-game stall encounter: Power Split / Corrode / U-turn / Erosion. Candidate S
 
 | Pokemon / path | Type | Draft stats (BST) | Evolution and design |
 |---|---|---|---|
-| Togepi → Togecidic → Togechymic | Fairy/Acid (both new stages) | 65/40/85/80/100/35 (405); 95/50/100/120/120/60 (545) | High friendship plus level-up while Corroded or in Acid Rain; then Shiny Stone. Candidate Hustle / Serene Grace / HA Liquid Ooze; cute aesthetic, disruption via Erosion, Caustic Spit, Moonblast, Corrosive Jet |
+| Togepi → Togecidic → Togechymic | Fairy/Acid (both new stages) | 65/40/85/80/100/35 (405); 95/50/100/120/120/60 (545) | High friendship plus level-up while Corroded; then Shiny Stone. Candidate Hustle / Serene Grace / HA Liquid Ooze; cute aesthetic, disruption via Erosion, Caustic Spit, Moonblast, Corrosive Jet |
 | Porygon2 → Porygon-C | Normal/Acid | 85/60/80/125/100/85 (535) | Failed chemical experiment; candidate Chemical Disc, Download / Adaptability / HA Contrary |
 | Patinian Corsola → Caustola | Rock/Acid | 85/45/135/65/135/45 (510) | New species, not Cursola; living chemically adapted reef; candidate Natural Cure / Solid Rock; HA and evolution trigger TBD |
 | Sunflora → Sunflarea | Fire/Grass | 85/35/75/135/110/60 (500) | Special attacker; evolution method TBD; candidate Chlorophyll / Solar Power / Drought |
@@ -117,7 +117,7 @@ Twenty-three Eeveelutions now represent all Patina types: the original eighteen,
 | Exploudeon | Sound | High friendship + level up holding Metronome (provisional) | **130/95/65/65/60/110 (525)**; Aftermath / Sheer Force / HA Reckless (provisional HA) |
 | Mega Familieon (Mega Eevee) | Normal | Eeveeite; established | **130/90/100/90/100/115 (625)**; Familial Bond |
 | Mega Vaporeon | Water | Established | 130/65/105/130/135/60 (625); Lightning Rod |
-| Mega Jolteon | Electric | Established | 65/75/75/140/110/160 (625); Levitate |
+| Mega Jolteon | Electric | Established | 65/65/85/125/125/160 (625); Huge Power |
 | Mega Flareon | Fire | Established | 65/140/60/140/110/110 (625); Sheer Force; mixed attacker with improved Speed |
 | Mega Espeon | Psychic | Established | 65/65/70/175/140/110 (625); Psychic Surge |
 | Mega Umbreon | Dark | Established | 95/115/110/60/185/60 (625); Fur Coat; no Mega points added to Defense |
@@ -125,7 +125,7 @@ Twenty-three Eeveelutions now represent all Patina types: the original eighteen,
 | Mega Glaceon | Ice | Established | 65/60/135/160/110/95 (625); Snow Warning |
 | Mega Sylveon | Fairy | Established | 95/65/100/150/155/60 (625); Dazzling; anti-priority doubles support, alternative to base Pixilate |
 | Mega Champeon | Fighting | Established | 65/160/130/60/100/110 (625); Technician |
-| Mega Zephyreon | Flying | Established | 65/65/85/120/150/140 (625); Prevailing Wind |
+| Mega Zephyreon | Flying | Established | 65/65/85/120/150/140 (625); Insistent |
 | Mega Noxeon | Poison | Established | 95/65/145/100/160/60 (625); Toxic Debris; base Corrosion allows poisoning normally type-immune opponents before Mega Evolution; base Sticky Hold protects removable held items such as Black Sludge |
 | Mega Loameon | Ground | Established | 110/95/130/60/115/115 (625); Sand Force; base Sand Stream establishes sandstorm before Mega Evolution, which benefits from remaining weather duration |
 | Mega Litheon | Rock | Established | 65/140/165/65/130/60 (625); Rock Head; fossil-inspired ability |
@@ -133,7 +133,7 @@ Twenty-three Eeveelutions now represent all Patina types: the original eighteen,
 | Mega Spectreon | Ghost | Established | 65/60/105/160/130/105 (625); Mummy |
 | Mega Ferreon | Steel | Established | 65/120/170/60/145/65 (625); Prism Armor |
 | Mega Drakeon | Dragon | Established | 95/150/75/170/70/65 (625); Technician; mixed attacker with low-power utility, coverage and priority options to compensate for low Speed and modest defenses; priority learnset TBD |
-| Mega Erodeon | Acid | Established | 110/60/120/95/175/65 (625); Acidic Atmosphere (working ability name) |
+| Mega Erodeon | Acid | Established | 110/60/120/95/175/65 (625); Acid Rain (ABILITY_TOX_AIR) |
 | Mega Zirceon | Crystal | Eeveeite | **65/65/125/145/165/60 (625)**; Spell Prism |
 | Mega Jinxieon | Magic | Eeveeite | **95/60/95/150/95/130 (625)**; Enchanted Surge (approved) |
 | Mega Luneon | Cosmic | Eeveeite | **110/70/180/95/105/65 (625)**; Auspex (provisional spread) |
@@ -153,7 +153,7 @@ Additional owner-selected battle fronts: Charmite (151.48) and Charmoth (151.12)
 
 **Exploudeon:** Sound-type high-HP, fast attacker with Aftermath, Sheer Force, and proposed HA Reckless. Mega Exploudeon invests all +100 BST into mixed Attack and Sp. Attack, with Amplifier. The Metronome held-item friendship evolution is provisional. Its shared base/Mega learnset includes 27 of the currently sound-flagged moves: thematic non-signature ones subject to balance exclusions, including Bug Buzz and Metal Sound as vibrational/screeching coverage. Exclude Boomburst (balance), Grass Whistle (plant), Chatter, Relic Song, Sparkling Aria, Clanging Scales, Clangorous Soul, Overdrive, Eerie Spell, Torch Song (prior BST gate), Clangorous Soulblaze (Z move), and reserved Feedback (Whismur line/Chatot). Also learns physical Sound attacks, recoil moves including Hypersonic, low-HP moves Endure, Endeavor, Reversal and Flail, and self-fainting moves Self-Destruct, Explosion, Healing Wish, Memento and Final Gambit. Belly Drum, Boomburst, Feint, Feint Attack, Fake Out and Sucker Punch are excluded; self-fainting rather than feinting is the intended theme. Parting Shot remains as a thematic sound-flagged move. Front/overworld/icon art temporarily uses Eevee; rear uses Substitute pending owner-selected graphics.
 
-Names established: Familieon, Champeon, Zephyreon, Noxeon, Loameon, Litheon, Papileon, Spectreon, Ferreon, Drakeon and Zirceon. Jinxieon is the established Magic name. Erodeon is the provisional Acid name. The eleven earlier new base stat spreads and ability assignments are established; Zirceon is the twelfth, with the traditional 525/625 BST and an established ability and learnset direction; Jinxieon is the thirteenth, with approved abilities, Mega stat spread and complete Spell learnset. Evolution triggers require priority/conflict checks. Additional high-friendship level-up evolution routes in specialized Safari habitats for Noxeon, Loameon, Litheon, Papileon, Spectreon and Erodeon are planned; existing item/status routes remain available. See [Safari habitats](progression-and-player-access.md#specialized-safari-habitats) and [sidequests](sidequests.md#abandoned-eeveelutions). Mega Familieon uses one large Eevee surrounded by chibi Eeveelutions. A single shared Mega Stone for every Eeveelution is a candidate approach. Universal Wonder Guard is exploratory, not selected; its effectiveness varies sharply with type weaknesses. Mega Vaporeon cannot hold a separate held item with Eeveeite. Fur Coat Umbreon, terrain setters and weather setters require balance testing. Mega Sylveon's loss of Pixilate is an intentional tradeoff for Dazzling's team-wide protection against opposing priority moves.
+Names established: Familieon, Champeon, Zephyreon, Noxeon, Loameon, Litheon, Papileon, Spectreon, Ferreon, Drakeon and Zirceon. Jinxieon is the established Magic name. Erodeon is the provisional Acid name. The eleven earlier new base stat spreads and ability assignments are established; Zirceon is the twelfth, with the traditional 525/625 BST and an established ability and learnset direction; Jinxieon is the thirteenth, with approved abilities, Mega stat spread and complete Spell learnset. On friendship level-up, specific held items take priority, followed by poison or bad poison (Noxeon), Corroded (Erodeon), a Fairy move (Sylveon), then day/night (Espeon/Umbreon). Acid Rain alone does not qualify. Additional high-friendship level-up evolution routes in specialized Safari habitats for Noxeon, Loameon, Litheon, Papileon, Spectreon and Erodeon are planned; existing item/status routes remain available. See [Safari habitats](progression-and-player-access.md#specialized-safari-habitats) and [sidequests](sidequests.md#abandoned-eeveelutions). Mega Familieon uses one large Eevee surrounded by chibi Eeveelutions. All Eeveelutions share Eeveeite. Universal Wonder Guard is exploratory, not selected; its effectiveness varies sharply with type weaknesses. Mega Vaporeon cannot hold a separate held item with Eeveeite. Fur Coat Umbreon, terrain setters and weather setters require balance testing. Mega Sylveon's loss of Pixilate is an intentional tradeoff for Dazzling's team-wide protection against opposing priority moves.
 
 ## Custom abilities
 

@@ -750,3 +750,26 @@ TEST("BoxPokemon encryption works")
     EXPECT_EQ(GetMonData(&mon, MON_DATA_DYNAMAX_LEVEL), 3);
     EXPECT_EQ(GetMonData(&mon, MON_DATA_OT_GENDER), 0);
 }
+
+TEST("Patina Eevee status evolutions require friendship and precede Fairy and time routes")
+{
+    struct Pokemon mon;
+    u32 status;
+    u8 friendship;
+    enum Species expected;
+    bool32 fairy, canStop = TRUE;
+    PARAMETRIZE { status = STATUS1_POISON; friendship = 255; fairy = TRUE; expected = SPECIES_NOXEON; }
+    PARAMETRIZE { status = STATUS1_TOXIC_POISON; friendship = 255; fairy = TRUE; expected = SPECIES_NOXEON; }
+    PARAMETRIZE { status = STATUS1_CORRODED; friendship = 255; fairy = TRUE; expected = SPECIES_ERODEON; }
+    PARAMETRIZE { status = STATUS1_POISON; friendship = 255; fairy = FALSE; expected = SPECIES_NOXEON; }
+    PARAMETRIZE { status = STATUS1_CORRODED; friendship = 255; fairy = FALSE; expected = SPECIES_ERODEON; }
+    PARAMETRIZE { status = STATUS1_POISON; friendship = 0; fairy = TRUE; expected = SPECIES_NONE; }
+    PARAMETRIZE { status = STATUS1_CORRODED; friendship = 0; fairy = TRUE; expected = SPECIES_NONE; }
+    PARAMETRIZE { status = 0; friendship = 255; fairy = TRUE; expected = SPECIES_SYLVEON; }
+    CreateMon(&mon, SPECIES_EEVEE, 5, 12345, OTID_STRUCT_PLAYER_ID);
+    SetMonData(&mon, MON_DATA_FRIENDSHIP, &friendship);
+    SetMonData(&mon, MON_DATA_STATUS, &status);
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        SetMonMoveSlot(&mon, slot == 0 && fairy ? MOVE_DAZZLING_GLEAM : MOVE_TACKLE, slot);
+    EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStop, CHECK_EVO), expected);
+}
