@@ -2271,8 +2271,8 @@
         .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_NONE,
-        .palette = gMonPalette_Togetic,
-        .shinyPalette = gMonShinyPalette_Togetic,
+        .palette = gMonPalette_Togecidic,
+        .shinyPalette = gMonShinyPalette_Togecidic,
         .iconSprite = gMonIcon_QuestionMark,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
@@ -2345,8 +2345,8 @@
         .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_NONE,
-        .palette = gMonPalette_Togekiss,
-        .shinyPalette = gMonShinyPalette_Togekiss,
+        .palette = gMonPalette_Togechymic,
+        .shinyPalette = gMonShinyPalette_Togechymic,
         .iconSprite = gMonIcon_QuestionMark,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
@@ -4953,7 +4953,7 @@
     },
 #endif // P_MEGA_EVOLUTIONS
 
-    [SPECIES_MYSTICEON] =
+    [SPECIES_JINXIEON] =
     {
         .baseHP = 95,
         .baseAttack = 60,
@@ -4970,11 +4970,11 @@
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_MAGICIAN, ABILITY_NONE, ABILITY_MAGIC_GUARD },
+        .abilities = { ABILITY_PRANKSTER, ABILITY_MAGICIAN, ABILITY_MAGIC_GUARD },
         .bodyColor = BODY_COLOR_PURPLE,
-        .speciesName = _("Mysticeon"),
+        .speciesName = _("Jinxieon"),
         .cryId = CRY_EEVEE,
-        .natDexNum = NATIONAL_DEX_MYSTICEON,
+        .natDexNum = NATIONAL_DEX_JINXIEON,
         .categoryName = _("Spellcraft"),
         .height = 3,
         .weight = 65,
@@ -4986,7 +4986,7 @@
         .pokemonOffset = 18,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Mysticeon,
+        .frontPic = gMonFrontPic_Jinxieon,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 3,
         .frontAnimFrames = ANIM_FRAMES(
@@ -4998,8 +4998,8 @@
         .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_NONE,
-        .palette = gMonPalette_Mysticeon,
-        .shinyPalette = gMonShinyPalette_Mysticeon,
+        .palette = gMonPalette_Jinxieon,
+        .shinyPalette = gMonShinyPalette_Jinxieon,
         .iconSprite = gMonIcon_Eevee,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
@@ -5021,22 +5021,22 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sMysticeonLevelUpLearnset,
-        .teachableLearnset = sMysticeonTeachableLearnset,
+        .levelUpLearnset = sJinxieonLevelUpLearnset,
+        .teachableLearnset = sJinxieonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
-        .formSpeciesIdTable = sPatinaMYSTICEONMegaForms,
-        .formChangeTable = sPatinaMYSTICEONMegaChange,
+        .formSpeciesIdTable = sPatinaJINXIEONMegaForms,
+        .formChangeTable = sPatinaJINXIEONMegaChange,
     },
 
 #if P_MEGA_EVOLUTIONS
-    [SPECIES_MYSTICEON_MEGA] =
+    [SPECIES_JINXIEON_MEGA] =
     {
         .baseHP = 95,
         .baseAttack = 60,
         .baseDefense = 95,
-        .baseSpeed = 125,
-        .baseSpAttack = 160,
-        .baseSpDefense = 90,
+        .baseSpeed = 130,
+        .baseSpAttack = 150,
+        .baseSpDefense = 95,
         .types = MON_TYPES(TYPE_MAGIC),
         .catchRate = 45,
         .expYield = 184,
@@ -5048,9 +5048,9 @@
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
         .abilities = { ABILITY_ENCHANTED_SURGE, ABILITY_ENCHANTED_SURGE, ABILITY_ENCHANTED_SURGE },
         .bodyColor = BODY_COLOR_PURPLE,
-        .speciesName = _("Mysticeon"),
+        .speciesName = _("Jinxieon"),
         .cryId = CRY_EEVEE,
-        .natDexNum = NATIONAL_DEX_MYSTICEON,
+        .natDexNum = NATIONAL_DEX_JINXIEON,
         .categoryName = _("Spellcraft"),
         .height = 3,
         .weight = 65,
@@ -5062,7 +5062,7 @@
         .pokemonOffset = 18,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_MysticeonMega,
+        .frontPic = gMonFrontPic_JinxieonMega,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 1,
         .frontAnimFrames = ANIM_FRAMES(
@@ -5074,8 +5074,8 @@
         .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_NONE,
-        .palette = gMonPalette_Mysticeon,
-        .shinyPalette = gMonShinyPalette_Mysticeon,
+        .palette = gMonPalette_Jinxieon,
+        .shinyPalette = gMonShinyPalette_Jinxieon,
         .iconSprite = gMonIcon_Eevee,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
@@ -5097,10 +5097,10 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sMysticeonLevelUpLearnset,
-        .teachableLearnset = sMysticeonTeachableLearnset,
-        .formSpeciesIdTable = sPatinaMYSTICEONMegaForms,
-        .formChangeTable = sPatinaMYSTICEONMegaChange,
+        .levelUpLearnset = sJinxieonLevelUpLearnset,
+        .teachableLearnset = sJinxieonTeachableLearnset,
+        .formSpeciesIdTable = sPatinaJINXIEONMegaForms,
+        .formChangeTable = sPatinaJINXIEONMegaChange,
         .isMegaEvolution = TRUE,
     },
 #endif // P_MEGA_EVOLUTIONS

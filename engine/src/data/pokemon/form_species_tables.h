@@ -2906,10 +2906,10 @@ static const u16 sPatinaZIRCEONMegaForms[] = {
     FORM_SPECIES_END,
 };
 
-static const u16 sPatinaMYSTICEONMegaForms[] = {
-    SPECIES_MYSTICEON,
+static const u16 sPatinaJINXIEONMegaForms[] = {
+    SPECIES_JINXIEON,
 #if P_MEGA_EVOLUTIONS
-    SPECIES_MYSTICEON_MEGA,
+    SPECIES_JINXIEON_MEGA,
 #endif
     FORM_SPECIES_END,
 };

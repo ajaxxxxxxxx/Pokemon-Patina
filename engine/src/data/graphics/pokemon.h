@@ -27975,10 +27975,16 @@ const u32 gMonFrontPic_JolteonMega[] = INCGFX_U32("graphics/pokemon/jolteon/mega
 #endif
 #if !P_GBA_STYLE_SPECIES_GFX
 const u32 gMonFrontPic_Togecidic[] = INCGFX_U32("graphics/pokemon/togecidic/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Togecidic[] = INCGFX_U16("graphics/pokemon/togecidic/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Togecidic[] = INCGFX_U16("graphics/pokemon/togecidic/shiny.pal", ".gbapal");
 #else
 const u32 gMonFrontPic_Togecidic[] = INCGFX_U32("graphics/pokemon/togecidic/anim_front_gba.png", ".4bpp.smol");
+const u16 gMonPalette_Togecidic[] = INCGFX_U16("graphics/pokemon/togecidic/normal_gba.pal", ".gbapal");
+const u16 gMonShinyPalette_Togecidic[] = INCGFX_U16("graphics/pokemon/togecidic/shiny_gba.pal", ".gbapal");
 #endif
 const u32 gMonFrontPic_Togechymic[] = INCGFX_U32("graphics/pokemon/togechymic/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Togechymic[] = INCGFX_U16("graphics/pokemon/togechymic/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Togechymic[] = INCGFX_U16("graphics/pokemon/togechymic/shiny.pal", ".gbapal");
 #if !P_GBA_STYLE_SPECIES_GFX
 const u32 gMonFrontPic_UmbreonMega[] = INCGFX_U32("graphics/pokemon/umbreon/mega/anim_front.png", ".4bpp.smol");
 #else
@@ -28009,8 +28015,8 @@ const u32 gMonFrontPic_Corrosaur[] = INCGFX_U32("graphics/pokemon/corrosaur/anim
 #if P_GENDER_DIFFERENCES
 const u32 gMonFrontPic_CorrosaurF[] = INCGFX_U32("graphics/pokemon/corrosaur/anim_front_female.png", ".4bpp.smol");
 #endif
-const u32 gMonFrontPic_Mysticeon[] = INCGFX_U32("graphics/pokemon/mysticeon/anim_front.png", ".4bpp.smol");
-const u32 gMonFrontPic_MysticeonMega[] = INCGFX_U32("graphics/pokemon/mysticeon/mega/anim_front.png", ".4bpp.smol");
-const u16 gMonPalette_Mysticeon[] = INCGFX_U16("graphics/pokemon/mysticeon/normal.pal", ".gbapal");
-const u16 gMonShinyPalette_Mysticeon[] = INCGFX_U16("graphics/pokemon/mysticeon/shiny.pal", ".gbapal");
+const u32 gMonFrontPic_Jinxieon[] = INCGFX_U32("graphics/pokemon/jinxieon/anim_front.png", ".4bpp.smol");
+const u32 gMonFrontPic_JinxieonMega[] = INCGFX_U32("graphics/pokemon/jinxieon/mega/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Jinxieon[] = INCGFX_U16("graphics/pokemon/jinxieon/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Jinxieon[] = INCGFX_U16("graphics/pokemon/jinxieon/shiny.pal", ".gbapal");
 // PATINA FUSIONDEX FRONT ASSETS END

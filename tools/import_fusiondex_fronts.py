@@ -6,6 +6,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from collections import Counter
 import math
+from recolor_togechymic_family import recolor
 
 ROOT = Path(__file__).resolve().parents[1]
 GRAPHICS = ROOT / 'engine/graphics/pokemon'
@@ -189,6 +190,12 @@ def main():
                       FERREON_GBA if id=='333.271b' and suffix else
                       FERREON_DS if id=='333.271b' else None)
             frame=to_indexed(SOURCES/f'{id}.png',normal,semantic)
+            if id in ('213.176', '176.213'):
+                normal=recolor(folder,suffix,normal,False)
+                shiny=recolor(folder,suffix,shiny,True)
+                write_palette(out/f'normal{suffix}.pal',normal)
+                write_palette(out/f'shiny{suffix}.pal',shiny)
+                frame.putpalette(flat(normal))
             save_frames(frame,out/f'anim_front{suffix}.png')
             bbox=frame.getbbox()
             w,h=bbox[2]-bbox[0],bbox[3]-bbox[1]

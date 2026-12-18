@@ -1079,7 +1079,7 @@ Possible types are palette heuristics, not assigned typing. Pairing is filename-
 
 ## FusionDex sprite references
 
-[Open the labeled preview sheet](contact_sheets/fusiondex-preview.png). Exact source filenames, including variant suffixes, are preserved. Individual credits and URLs are recorded below and in [the central credits ledger](../design-notes/credits.txt). Selected front graphics are registered at the project owner's direction (134.134 source permission expressly confirmed); the remaining assets are developer-only references. No blanket source reuse permission is asserted. [Normal/shiny front preview](previews/fusiondex-fronts.png). [Papileon and Familieon front/back comparison](previews/fusiondex-backs.png). [Dragon/Acid/Magic battle fronts](previews/dragon-magic-fronts.png). Rear drawings supplied by the project owner; separate rear artist credits are not known.
+[Open the labeled preview sheet](contact_sheets/fusiondex-preview.png). Exact source filenames, including variant suffixes, are preserved. Individual credits and URLs are recorded below and in [the central credits ledger](../design-notes/credits.txt). Selected front graphics are registered at the project owner's direction (134.134 source permission expressly confirmed); the remaining assets are developer-only references. No blanket source reuse permission is asserted. [Normal/shiny front preview](previews/fusiondex-fronts.png). [Papileon and Familieon front/back comparison](previews/fusiondex-backs.png). [Dragon/Acid/Magic battle fronts](previews/dragon-magic-fronts.png). [Fairy/Acid Togepi branch palette comparison](previews/togechymic-palettes.png). Rear drawings supplied by the project owner; separate rear artist credits are not known.
 
 | File | Sprite artist(s) | Source |
 |---|---|---|
@@ -1093,7 +1093,7 @@ Possible types are palette heuristics, not assigned typing. Pairing is filename-
 | [24.271.png](Fusiondex/24.271.png) — used: Drakeon front | lilactypo | [FusionDex 24.271](https://www.fusiondex.org/sprite/pif/24.271/) |
 | [44.133.png](Fusiondex/44.133.png) | larky\_ | [FusionDex 44.133](https://www.fusiondex.org/sprite/pif/44.133/) |
 | [63.147.png](Fusiondex/63.147.png) — used: Inchid (female) front | dragoninja54 | [FusionDex 63.147](https://www.fusiondex.org/sprite/pif/63.147/) |
-| [77.134.png](Fusiondex/77.134.png) — used: Mysticeon front | cathartic\_innuendo | [FusionDex 77.134](https://www.fusiondex.org/sprite/pif/77.134/) |
+| [77.134.png](Fusiondex/77.134.png) — used: Jinxieon front | cathartic\_innuendo | [FusionDex 77.134](https://www.fusiondex.org/sprite/pif/77.134/) |
 | [133.133i.png](Fusiondex/133.133i.png) — used: Mega Familieon front; [owner-supplied rear](Fusiondex/133.133iback.png) | cathartic\_innuendo | [FusionDex 133.133i](https://www.fusiondex.org/sprite/pif/133.133i/) |
 | [133.133l.png](Fusiondex/133.133l.png) — used: Familieon front; [owner-supplied rear](Fusiondex/133.133lback.png) | the\_real\_squeesh | [FusionDex 133.133l](https://www.fusiondex.org/sprite/pif/133.133l/) |
 | [134.134.png](Fusiondex/134.134.png) — used: Mega Vaporeon front | emisys | [FusionDex 134.134](https://www.fusiondex.org/sprite/pif/134.134/) |
@@ -1102,7 +1102,7 @@ Possible types are palette heuristics, not assigned typing. Pairing is filename-
 | [135.135.png](Fusiondex/135.135.png) | bizmythe | [FusionDex 135.135](https://www.fusiondex.org/sprite/pif/135.135/) |
 | [135.135a.png](Fusiondex/135.135a.png) — used: Mega Jolteon front | bubbarottweiler | [FusionDex 135.135a](https://www.fusiondex.org/sprite/pif/135.135a/) |
 | [135.135b.png](Fusiondex/135.135b.png) | venick3269 | [FusionDex 135.135b](https://www.fusiondex.org/sprite/pif/135.135b/) |
-| [136.134.png](Fusiondex/136.134.png) — used: Mega Mysticeon front | Cici0215 | [FusionDex 136.134](https://www.fusiondex.org/sprite/pif/136.134/) |
+| [136.134.png](Fusiondex/136.134.png) — used: Mega Jinxieon front | Cici0215 | [FusionDex 136.134](https://www.fusiondex.org/sprite/pif/136.134/) |
 | [147.95.png](Fusiondex/147.95.png) — used: Acidcoil (male and female) front | somememe | [FusionDex 147.95](https://www.fusiondex.org/sprite/pif/147.95/) |
 | [147.444.png](Fusiondex/147.444.png) | luxio. | [FusionDex 147.444](https://www.fusiondex.org/sprite/pif/147.444/) |
 | [151.11.png](Fusiondex/151.11.png) | derd4nny | [FusionDex 151.11](https://www.fusiondex.org/sprite/pif/151.11/) |
@@ -1112,7 +1112,7 @@ Possible types are palette heuristics, not assigned typing. Pairing is filename-
 | [165.196.png](Fusiondex/165.196.png) | camiska | [FusionDex 165.196](https://www.fusiondex.org/sprite/pif/165.196/) |
 | [165.290.png](Fusiondex/165.290.png) | soreile.arc | [FusionDex 165.290](https://www.fusiondex.org/sprite/pif/165.290/) |
 | [166.290.png](Fusiondex/166.290.png) | ralliv | [FusionDex 166.290](https://www.fusiondex.org/sprite/pif/166.290/) |
-| [176.213.png](Fusiondex/176.213.png) — used: Togechymic front (Fairy/Acid palette pass pending) | mykoloth94 | [FusionDex 176.213](https://www.fusiondex.org/sprite/pif/176.213/) |
+| [176.213.png](Fusiondex/176.213.png) — used: Togechymic front (Fairy/Acid palettes) | mykoloth94 | [FusionDex 176.213](https://www.fusiondex.org/sprite/pif/176.213/) |
 | [177.12.png](Fusiondex/177.12.png) | kephalopods | [FusionDex 177.12](https://www.fusiondex.org/sprite/pif/177.12/) |
 | [178.12.png](Fusiondex/178.12.png) | gor\_asgardian8359 | [FusionDex 178.12](https://www.fusiondex.org/sprite/pif/178.12/) |
 | [197.12.png](Fusiondex/197.12.png) | zippedfluff | [FusionDex 197.12](https://www.fusiondex.org/sprite/pif/197.12/) |
@@ -1121,7 +1121,7 @@ Possible types are palette heuristics, not assigned typing. Pairing is filename-
 | [197.197a.png](Fusiondex/197.197a.png) — used: Mega Umbreon front | gwenegade | [FusionDex 197.197a](https://www.fusiondex.org/sprite/pif/197.197a/) |
 | [208.133a.png](Fusiondex/208.133a.png) — used: Zirceon front | shell\_x33 | [FusionDex 208.133a](https://www.fusiondex.org/sprite/pif/208.133a/) |
 | [208.271.png](Fusiondex/208.271.png) — used: Mega Zirceon front | carny.le.loup | [FusionDex 208.271](https://www.fusiondex.org/sprite/pif/208.271/) |
-| [213.176.png](Fusiondex/213.176.png) — used: Togecidic front | scorpioof and \_testrun\_ | [FusionDex 213.176](https://www.fusiondex.org/sprite/pif/213.176/) |
+| [213.176.png](Fusiondex/213.176.png) — used: Togecidic front (Fairy/Acid palettes) | scorpioof and \_testrun\_ | [FusionDex 213.176](https://www.fusiondex.org/sprite/pif/213.176/) |
 | [272.272.png](Fusiondex/272.272.png) — used: Mega Glaceon front | zerocipher2.0 | [FusionDex 272.272](https://www.fusiondex.org/sprite/pif/272.272/) |
 | [295.342.png](Fusiondex/295.342.png) — used: Corrosaur (male and female) front | magnus133 | [FusionDex 295.342](https://www.fusiondex.org/sprite/pif/295.342/) |
 | [333.271b.png](Fusiondex/333.271b.png) — used: Mega Ferreon front | mammuth\_89 | [FusionDex 333.271b](https://www.fusiondex.org/sprite/pif/333.271b/) |

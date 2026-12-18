@@ -940,7 +940,7 @@ In-game asset: Inchid (female) front battle sprite, engine/graphics/pokemon/inch
 Asset: assets/Fusiondex/77.134.png
 Author(s): cathartic_innuendo
 URL: https://www.fusiondex.org/sprite/pif/77.134/
-In-game asset: Mysticeon front battle sprite, engine/graphics/pokemon/mysticeon/anim_front.png. Indexed to custom Galarian Rapidash-derived normal/shiny palettes; shared Substitute rear placeholder. Integrated at project owner's direction.
+In-game asset: Jinxieon front battle sprite, engine/graphics/pokemon/jinxieon/anim_front.png. Indexed to custom Galarian Rapidash-derived normal/shiny palettes; shared Substitute rear placeholder. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/133.133i.png
 Author(s): cathartic_innuendo
@@ -985,7 +985,7 @@ URL: https://www.fusiondex.org/sprite/pif/135.135b/
 Asset: assets/Fusiondex/136.134.png
 Author(s): Cici0215
 URL: https://www.fusiondex.org/sprite/pif/136.134/
-In-game asset: Mega Mysticeon front battle sprite, engine/graphics/pokemon/mysticeon/mega/anim_front.png. Indexed to shared Mysticeon Galarian Rapidash-derived normal/shiny palettes; shared Substitute rear placeholder. Integrated at project owner's direction.
+In-game asset: Mega Jinxieon front battle sprite, engine/graphics/pokemon/jinxieon/mega/anim_front.png. Indexed to shared Jinxieon Galarian Rapidash-derived normal/shiny palettes; shared Substitute rear placeholder. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/147.95.png
 Author(s): somememe
@@ -1027,7 +1027,7 @@ URL: https://www.fusiondex.org/sprite/pif/166.290/
 Asset: assets/Fusiondex/176.213.png
 Author(s): mykoloth94
 URL: https://www.fusiondex.org/sprite/pif/176.213/
-In-game asset: Togechymic front battle sprite, engine/graphics/pokemon/togechymic/anim_front.png. Indexed to Togekiss normal/shiny palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
+In-game asset: Togechymic front battle sprite, engine/graphics/pokemon/togechymic/anim_front.png. Indexed to custom Fairy/Acid normal/shiny palettes using the original Togekiss index order; shared Substitute placeholder rear. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/177.12.png
 Author(s): kephalopods
@@ -1067,7 +1067,7 @@ In-game asset: Mega Zirceon front battle sprite, engine/graphics/pokemon/zirceon
 Asset: assets/Fusiondex/213.176.png
 Author(s): scorpioof and _testrun_
 URL: https://www.fusiondex.org/sprite/pif/213.176/
-In-game asset: Togecidic front battle sprite, engine/graphics/pokemon/togecidic/anim_front.png, anim_front_gba.png. Indexed to Togetic normal/shiny palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
+In-game asset: Togecidic front battle sprite, engine/graphics/pokemon/togecidic/anim_front.png, anim_front_gba.png. Indexed to custom Fairy/Acid normal/shiny palettes using the original Togetic index order; shared Substitute placeholder rear. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/272.272.png
 Author(s): zerocipher2.0

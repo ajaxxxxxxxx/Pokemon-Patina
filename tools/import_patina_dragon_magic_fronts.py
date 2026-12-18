@@ -95,8 +95,8 @@ FORMS = [
  ('Acidcoil (male)','147.95','acidcoil','anim_front.png','fraxure',ACIDCOIL_M,None),
  ('Corrosaur (female)','295.342','corrosaur','anim_front_female.png','garchomp',CORROSAUR_F,None),
  ('Corrosaur (male)','295.342','corrosaur','anim_front.png','haxorus',CORROSAUR_M,None),
- ('Mysticeon','77.134','mysticeon','anim_front.png',None,MAGIC_BASE,None),
- ('Mega Mysticeon','136.134','mysticeon/mega','anim_front.png',None,MAGIC_MEGA,None),
+ ('Jinxieon','77.134','jinxieon','anim_front.png',None,MAGIC_BASE,None),
+ ('Mega Jinxieon','136.134','jinxieon/mega','anim_front.png',None,MAGIC_MEGA,None),
 ]
 def read_palette(path):
     a=path.read_text().splitlines()
@@ -155,7 +155,7 @@ def main():
         else:
             normal=MAGIC_NORMAL;shiny=MAGIC_SHINY
             # Both Magic forms share the base form's palette pair.
-            if folder=='mysticeon':
+            if folder=='jinxieon':
                 write_palette(out/'normal.pal',normal);write_palette(out/'shiny.pal',shiny)
         tile=frame(id,mapping,normal,bottom)
         save(tile,out/filename)

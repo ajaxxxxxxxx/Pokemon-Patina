@@ -69648,7 +69648,7 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "mysticeon",
+      "jinxieon",
       "front_registered",
       "substitute_back_placeholder"
     ],
@@ -69671,7 +69671,7 @@
           ]
         },
         {
-          "path": "engine/graphics/pokemon/mysticeon/anim_front.png",
+          "path": "engine/graphics/pokemon/jinxieon/anim_front.png",
           "git_blob_sha": "01dde52b9d71883ee3f75dc983e84b11851ea9c7",
           "role": "front",
           "variant": "ds_style",
@@ -69682,14 +69682,14 @@
           ]
         },
         {
-          "path": "engine/graphics/pokemon/mysticeon/normal.pal",
+          "path": "engine/graphics/pokemon/jinxieon/normal.pal",
           "git_blob_sha": "1e9d83b757ab289800dcfa71b0b0259ddd46839d",
           "role": "palette",
           "variant": "normal",
           "generation": null
         },
         {
-          "path": "engine/graphics/pokemon/mysticeon/shiny.pal",
+          "path": "engine/graphics/pokemon/jinxieon/shiny.pal",
           "git_blob_sha": "db5de5c15e77443d592f7753ddb295bf26973f8e",
           "role": "palette",
           "variant": "shiny",
@@ -69702,7 +69702,7 @@
     "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Mysticeon front registered: native pixel crop and nearest-neighbor fit to 64×64 frames, indexed to custom Galarian Rapidash-derived normal/shiny palettes. Shared Substitute back graphic with species/gender palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
+    "notes": "Jinxieon front registered: native pixel crop and nearest-neighbor fit to 64×64 frames, indexed to custom Galarian Rapidash-derived normal/shiny palettes. Shared Substitute back graphic with species/gender palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
   },
   {
     "id": "fusiondex_133.133i",
@@ -70156,7 +70156,7 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "mysticeon_mega",
+      "jinxieon_mega",
       "front_registered",
       "substitute_back_placeholder"
     ],
@@ -70179,7 +70179,7 @@
           ]
         },
         {
-          "path": "engine/graphics/pokemon/mysticeon/mega/anim_front.png",
+          "path": "engine/graphics/pokemon/jinxieon/mega/anim_front.png",
           "git_blob_sha": "a0fe392b9e8ea2cfe0e2234b571649bbaa34a556",
           "role": "front",
           "variant": "ds_style",
@@ -70190,14 +70190,14 @@
           ]
         },
         {
-          "path": "engine/graphics/pokemon/mysticeon/normal.pal",
+          "path": "engine/graphics/pokemon/jinxieon/normal.pal",
           "git_blob_sha": "1e9d83b757ab289800dcfa71b0b0259ddd46839d",
           "role": "palette",
           "variant": "normal",
           "generation": null
         },
         {
-          "path": "engine/graphics/pokemon/mysticeon/shiny.pal",
+          "path": "engine/graphics/pokemon/jinxieon/shiny.pal",
           "git_blob_sha": "db5de5c15e77443d592f7753ddb295bf26973f8e",
           "role": "palette",
           "variant": "shiny",
@@ -70210,7 +70210,7 @@
     "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Mega Mysticeon front registered: native pixel crop and nearest-neighbor fit to 64×64 frames, indexed to shared Mysticeon Galarian Rapidash-derived normal/shiny palettes. Shared Substitute back graphic with species/gender palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
+    "notes": "Mega Jinxieon front registered: native pixel crop and nearest-neighbor fit to 64×64 frames, indexed to shared Jinxieon Galarian Rapidash-derived normal/shiny palettes. Shared Substitute back graphic with species/gender palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
   },
   {
     "id": "fusiondex_147.95",
@@ -70573,7 +70573,7 @@
       "togechymic",
       "front_registered",
       "substitute_back_placeholder",
-      "palette_tweak_pending"
+      "fairy_acid_palette"
     ],
     "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
@@ -70595,7 +70595,7 @@
         },
         {
           "path": "engine/graphics/pokemon/togechymic/anim_front.png",
-          "git_blob_sha": "64efbc3853fa7351f6d06e1ecd5cde70fb957ddc",
+          "git_blob_sha": "5b17b20cbdcddd35cb8773900d91e57001fb0338",
           "role": "front",
           "variant": "ds_style",
           "generation": null,
@@ -70603,15 +70603,30 @@
             64,
             128
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/togechymic/shiny.pal",
+          "git_blob_sha": "5c0c0661cfeb0ad5b4926dfe97e29b7e46a52187",
+          "role": "palette",
+          "variant": "shiny",
+          "generation": null
+        },
+        {
+          "path": "engine/graphics/pokemon/togechymic/normal.pal",
+          "git_blob_sha": "294bab21d89f9487e559e5085e6dbbd4663b8870",
+          "role": "palette",
+          "variant": "normal",
+          "generation": null
         }
       ],
-      "preview": "assets/previews/fusiondex-fronts.png"
+      "preview": "assets/previews/fusiondex-fronts.png",
+      "palette_preview": "assets/previews/togechymic-palettes.png"
     },
     "battle_back": false,
     "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Togechymic front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to Togekiss normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Icons and overworld art unchanged. Follow-up: after front sprite imports, revise the normal and shiny palettes to reflect Togechymic's Fairy/Acid typing."
+    "notes": "Togechymic front registered; native pixel crop and nearest-neighbor fit to 64×64 frames. Dedicated Fairy/Acid normal and shiny palettes (pink-white body/lime accents; shiny mint body/magenta accents), preserving the original Togekiss palette indices and all front geometry. Shared Substitute rear graphic with species palette. Original source, icons and overworld art unchanged."
   },
   {
     "id": "fusiondex_177.12",
@@ -70992,7 +71007,8 @@
       "fusiondex",
       "togecidic",
       "front_registered",
-      "substitute_back_placeholder"
+      "substitute_back_placeholder",
+      "fairy_acid_palette"
     ],
     "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
@@ -71014,7 +71030,7 @@
         },
         {
           "path": "engine/graphics/pokemon/togecidic/anim_front.png",
-          "git_blob_sha": "ccb0609bc4923e91b2d52a1e8b88ee5784de7de7",
+          "git_blob_sha": "84899040e24b40a4c81b70c9735a397be74717db",
           "role": "front",
           "variant": "ds_style",
           "generation": null,
@@ -71025,7 +71041,7 @@
         },
         {
           "path": "engine/graphics/pokemon/togecidic/anim_front_gba.png",
-          "git_blob_sha": "f7e98287a556d8107069347a50e0bb8a6badf67a",
+          "git_blob_sha": "e2ae4b3edfa690af75ad979f11c8de0f3a988a6e",
           "role": "front",
           "variant": "gba_style",
           "generation": null,
@@ -71033,15 +71049,44 @@
             64,
             128
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/togecidic/shiny_gba.pal",
+          "git_blob_sha": "aec8dcac2b7a28e0e6387b20bf582e22b89dbbbc",
+          "role": "palette",
+          "variant": "shiny_gba",
+          "generation": null
+        },
+        {
+          "path": "engine/graphics/pokemon/togecidic/shiny.pal",
+          "git_blob_sha": "8d97f18eaad8706334e7d0c4fb6f2d6a29d6ae60",
+          "role": "palette",
+          "variant": "shiny",
+          "generation": null
+        },
+        {
+          "path": "engine/graphics/pokemon/togecidic/normal.pal",
+          "git_blob_sha": "9798379cf08adce3af2a82b7727638ea63030467",
+          "role": "palette",
+          "variant": "normal",
+          "generation": null
+        },
+        {
+          "path": "engine/graphics/pokemon/togecidic/normal_gba.pal",
+          "git_blob_sha": "b67e161648fe6b48982454841cf430556066b5f6",
+          "role": "palette",
+          "variant": "normal_gba",
+          "generation": null
         }
       ],
-      "preview": "assets/previews/fusiondex-fronts.png"
+      "preview": "assets/previews/fusiondex-fronts.png",
+      "palette_preview": "assets/previews/togechymic-palettes.png"
     },
     "battle_back": false,
     "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Togecidic front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to Togetic normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Icons and overworld art unchanged."
+    "notes": "Togecidic front registered; native pixel crop and nearest-neighbor fit to 64×64 frames. Dedicated Fairy/Acid normal and shiny palettes (pink-white body/lime accents; shiny mint body/magenta accents), preserving the original Togetic palette indices and all front geometry. Shared Substitute rear graphic with species palette. Original source, icons and overworld art unchanged."
   },
   {
     "id": "fusiondex_272.272",
