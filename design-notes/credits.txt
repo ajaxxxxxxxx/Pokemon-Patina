@@ -888,7 +888,7 @@ PANSYGUM EEVEELUTIONS END
 FUSIONDEX DEVELOPER REFERENCE ART BEGIN
 Source: FusionDex (Pokémon Infinite Fusion community sprite packs), https://www.fusiondex.org/about/
 Location: assets/Fusiondex/ (45 user-selected PNG files)
-Status: Developer-only visual references, except 134.134 (Mega Vaporeon front; permission confirmed by project owner). No blanket independent reuse/redistribution license verified. Credits identify sprite artists, not Pokédex-entry authors. The listed URL is specific to the filename and variant suffix. Source sprites unchanged; contact sheet uses nearest-neighbor scaling for preview only.
+Status: Developer-only visual references, except 134.134 (Mega Vaporeon front and derived rear; source permission confirmed by project owner). No blanket independent reuse/redistribution license verified. Credits identify sprite artists, not Pokédex-entry authors. The listed URL is specific to the filename and variant suffix. Source sprites unchanged; contact sheet uses nearest-neighbor scaling for preview only.
 Preview: assets/contact_sheets/fusiondex-preview.png
 
 Asset: assets/Fusiondex/2.508.png
@@ -946,9 +946,9 @@ URL: https://www.fusiondex.org/sprite/pif/133.133l/
 Asset: assets/Fusiondex/134.134.png
 Author(s): emisys
 URL: https://www.fusiondex.org/sprite/pif/134.134/
-In-game asset: Mega Vaporeon front battle sprite, engine/graphics/pokemon/vaporeon/mega/anim_front.png and anim_front_gba.png.
+In-game asset: Mega Vaporeon front battle sprite and reconstructed rear, engine/graphics/pokemon/vaporeon/mega/anim_front.png, anim_front_gba.png, back.png and back_gba.png.
 Permission: Project owner confirms permission to use this sprite in Patina; no blanket downstream reuse license asserted.
-Modifications: remove transparent source margins, recover 96x96 native pixels, nearest-neighbor fit to 61x62, center on 64x64; map source colors to existing Vaporeon palette indices in both graphics modes and duplicate frame for engine front animation. Existing normal/shiny palettes, back sprite and icon remain unchanged pending matching Mega artwork.
+Modifications: remove transparent source margins, recover 96x96 native pixels, nearest-neighbor fit to 61x62, center on 64x64; map source colors to existing Vaporeon palette indices in both graphics modes and duplicate frame for engine front animation. Rear reconstruction: segmented and reposed source gold fan-tail; bespoke programmatic indexed path drawing for the back of the head, crown/ear fins, frill, dorsal ridge, shoulders, torso and tail connection. No artist-supplied back sprite asserted. Existing Vaporeon normal/shiny palettes remain unchanged; base icon is a placeholder.
 
 Asset: assets/Fusiondex/134.134a.png
 Author(s): mischiefbringer

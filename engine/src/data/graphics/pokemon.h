@@ -5867,12 +5867,14 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Vaporeon[] = INCGFX_U32("graphics/pokemon/vaporeon/anim_front.png", ".4bpp.smol");
     const u32 gMonFrontPic_VaporeonMega[] = INCGFX_U32("graphics/pokemon/vaporeon/mega/anim_front.png", ".4bpp.smol");
+    const u32 gMonBackPic_VaporeonMega[] = INCGFX_U32("graphics/pokemon/vaporeon/mega/back.png", ".4bpp.smol");
     const u16 gMonPalette_Vaporeon[] = INCGFX_U16("graphics/pokemon/vaporeon/normal.pal", ".gbapal");
     const u32 gMonBackPic_Vaporeon[] = INCGFX_U32("graphics/pokemon/vaporeon/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Vaporeon[] = INCGFX_U16("graphics/pokemon/vaporeon/shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Vaporeon[] = INCGFX_U32("graphics/pokemon/vaporeon/anim_front_gba.png", ".4bpp.smol");
     const u32 gMonFrontPic_VaporeonMega[] = INCGFX_U32("graphics/pokemon/vaporeon/mega/anim_front_gba.png", ".4bpp.smol");
+    const u32 gMonBackPic_VaporeonMega[] = INCGFX_U32("graphics/pokemon/vaporeon/mega/back_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Vaporeon[] = INCGFX_U16("graphics/pokemon/vaporeon/normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Vaporeon[] = INCGFX_U32("graphics/pokemon/vaporeon/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Vaporeon[] = INCGFX_U16("graphics/pokemon/vaporeon/shiny_gba.pal", ".gbapal");

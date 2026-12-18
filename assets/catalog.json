@@ -69608,7 +69608,9 @@
       "sprite_candidate",
       "fusiondex",
       "mega_vaporeon",
-      "front_registered"
+      "front_registered",
+      "back_registered",
+      "procedural_rear_reconstruction"
     ],
     "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
@@ -69649,17 +69651,39 @@
             64,
             128
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/vaporeon/mega/back.png",
+          "git_blob_sha": "5eb84d83ccc2083fd53c3b85b54206ab20ba3d81",
+          "role": "back",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/vaporeon/mega/back_gba.png",
+          "git_blob_sha": "3f49db471289497f81348e941916057160a902dd",
+          "role": "back",
+          "variant": "gba_style",
+          "generation": null,
+          "size": [
+            64,
+            64
+          ]
         }
       ],
-      "preview": "assets/previews/mega-vaporeon-palettes.png"
+      "preview": "assets/previews/mega-vaporeon-front-back.png"
     },
-    "battle_back": false,
-    "pairing_status": "front_registered_back_placeholder",
+    "battle_back": true,
+    "pairing_status": "front_back_registered",
     "possible_elemental_types": [
       "Water"
     ],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Original source unchanged. Registered as Mega Vaporeon's front battle sprite; 61x62 opaque area on 64x64 frames with existing Vaporeon indexed normal/shiny palettes, DS style and GBA config fallback. Back sprite and icon are still the base Vaporeon placeholders."
+    "notes": "Original source unchanged. Registered Mega Vaporeon front and bespoke procedural rear sprite; both use 64x64 gameplay frames with existing Vaporeon indexed normal/shiny palettes, DS style and GBA config fallback. The rear reconstructs hidden anatomy with manually authored indexed paths and reposes the approved source fan-tail; it is a tailored approximation, not artist-supplied nor a general front-to-back algorithm. Base icon remains a placeholder."
   },
   {
     "id": "fusiondex_134.134a",

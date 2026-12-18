@@ -1079,7 +1079,7 @@ Possible types are palette heuristics, not assigned typing. Pairing is filename-
 
 ## FusionDex sprite references
 
-[Open the labeled preview sheet](contact_sheets/fusiondex-preview.png). Exact source filenames, including variant suffixes, are preserved. Individual credits and URLs are recorded below and in [the central credits ledger](../design-notes/credits.txt). These are unused visual references except 134.134, now used for Mega Vaporeon's front with owner-confirmed permission. Reuse permission for the other references is not established.
+[Open the labeled preview sheet](contact_sheets/fusiondex-preview.png). Exact source filenames, including variant suffixes, are preserved. Individual credits and URLs are recorded below and in [the central credits ledger](../design-notes/credits.txt). These are unused visual references except 134.134, now used for Mega Vaporeon's front and a derived, procedurally reconstructed rear with owner-confirmed source permission. Reuse permission for the other references is not established.
 
 | File | Sprite artist(s) | Source |
 |---|---|---|
@@ -1096,7 +1096,7 @@ Possible types are palette heuristics, not assigned typing. Pairing is filename-
 | [77.134.png](Fusiondex/77.134.png) | cathartic\_innuendo | [FusionDex 77.134](https://www.fusiondex.org/sprite/pif/77.134/) |
 | [133.133i.png](Fusiondex/133.133i.png) | cathartic\_innuendo | [FusionDex 133.133i](https://www.fusiondex.org/sprite/pif/133.133i/) |
 | [133.133l.png](Fusiondex/133.133l.png) | the\_real\_squeesh | [FusionDex 133.133l](https://www.fusiondex.org/sprite/pif/133.133l/) |
-| [134.134.png](Fusiondex/134.134.png) — used: Mega Vaporeon front ([palette preview](previews/mega-vaporeon-palettes.png)) | emisys | [FusionDex 134.134](https://www.fusiondex.org/sprite/pif/134.134/) |
+| [134.134.png](Fusiondex/134.134.png) — used: Mega Vaporeon front + reconstructed back ([front/back preview](previews/mega-vaporeon-front-back.png)) | emisys | [FusionDex 134.134](https://www.fusiondex.org/sprite/pif/134.134/) |
 | [134.134a.png](Fusiondex/134.134a.png) | mischiefbringer | [FusionDex 134.134a](https://www.fusiondex.org/sprite/pif/134.134a/) |
 | [134.503.png](Fusiondex/134.503.png) | cathartic\_innuendo | [FusionDex 134.503](https://www.fusiondex.org/sprite/pif/134.503/) |
 | [135.135.png](Fusiondex/135.135.png) | bizmythe | [FusionDex 135.135](https://www.fusiondex.org/sprite/pif/135.135/) |
