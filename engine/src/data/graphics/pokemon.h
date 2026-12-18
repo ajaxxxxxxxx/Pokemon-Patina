@@ -5867,14 +5867,12 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Vaporeon[] = INCGFX_U32("graphics/pokemon/vaporeon/anim_front.png", ".4bpp.smol");
     const u32 gMonFrontPic_VaporeonMega[] = INCGFX_U32("graphics/pokemon/vaporeon/mega/anim_front.png", ".4bpp.smol");
-    const u32 gMonBackPic_VaporeonMega[] = INCGFX_U32("graphics/pokemon/vaporeon/mega/back.png", ".4bpp.smol");
     const u16 gMonPalette_Vaporeon[] = INCGFX_U16("graphics/pokemon/vaporeon/normal.pal", ".gbapal");
     const u32 gMonBackPic_Vaporeon[] = INCGFX_U32("graphics/pokemon/vaporeon/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Vaporeon[] = INCGFX_U16("graphics/pokemon/vaporeon/shiny.pal", ".gbapal");
 #else
     const u32 gMonFrontPic_Vaporeon[] = INCGFX_U32("graphics/pokemon/vaporeon/anim_front_gba.png", ".4bpp.smol");
     const u32 gMonFrontPic_VaporeonMega[] = INCGFX_U32("graphics/pokemon/vaporeon/mega/anim_front_gba.png", ".4bpp.smol");
-    const u32 gMonBackPic_VaporeonMega[] = INCGFX_U32("graphics/pokemon/vaporeon/mega/back_gba.png", ".4bpp.smol");
     const u16 gMonPalette_Vaporeon[] = INCGFX_U16("graphics/pokemon/vaporeon/normal_gba.pal", ".gbapal");
     const u32 gMonBackPic_Vaporeon[] = INCGFX_U32("graphics/pokemon/vaporeon/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Vaporeon[] = INCGFX_U16("graphics/pokemon/vaporeon/shiny_gba.pal", ".gbapal");
@@ -27945,3 +27943,40 @@ const u16 gShinyOverworldPalette_Ferreon[] = INCGFX_U16("graphics/pokemon/ferreo
 #endif
 #endif
 // PATINA PANSYGUM ASSETS END
+
+// PATINA FUSIONDEX FRONT ASSETS BEGIN
+// All custom fronts are 64x64 frames; rear views use the shared Substitute placeholder.
+#if !P_GBA_STYLE_SPECIES_GFX
+const u32 gMonFrontPic_Papileon[] = INCGFX_U32("graphics/pokemon/papileon/anim_front.png", ".4bpp.smol");
+#else
+const u32 gMonFrontPic_Papileon[] = INCGFX_U32("graphics/pokemon/papileon/anim_front_gba.png", ".4bpp.smol");
+#endif
+#if !P_GBA_STYLE_SPECIES_GFX
+const u32 gMonFrontPic_PapileonMega[] = INCGFX_U32("graphics/pokemon/papileon/mega/anim_front.png", ".4bpp.smol");
+#else
+const u32 gMonFrontPic_PapileonMega[] = INCGFX_U32("graphics/pokemon/papileon/mega/anim_front_gba.png", ".4bpp.smol");
+#endif
+const u32 gMonFrontPic_Familieon[] = INCGFX_U32("graphics/pokemon/familieon/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Familieon[] = INCGFX_U16("graphics/pokemon/familieon/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Familieon[] = INCGFX_U16("graphics/pokemon/familieon/shiny.pal", ".gbapal");
+const u32 gMonFrontPic_FamilieonMega[] = INCGFX_U32("graphics/pokemon/familieon/mega/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_FamilieonMega[] = INCGFX_U16("graphics/pokemon/familieon/mega/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_FamilieonMega[] = INCGFX_U16("graphics/pokemon/familieon/mega/shiny.pal", ".gbapal");
+#if !P_GBA_STYLE_SPECIES_GFX
+const u32 gMonFrontPic_JolteonMega[] = INCGFX_U32("graphics/pokemon/jolteon/mega/anim_front.png", ".4bpp.smol");
+#else
+const u32 gMonFrontPic_JolteonMega[] = INCGFX_U32("graphics/pokemon/jolteon/mega/anim_front_gba.png", ".4bpp.smol");
+#endif
+#if !P_GBA_STYLE_SPECIES_GFX
+const u32 gMonFrontPic_Togecidic[] = INCGFX_U32("graphics/pokemon/togecidic/anim_front.png", ".4bpp.smol");
+#else
+const u32 gMonFrontPic_Togecidic[] = INCGFX_U32("graphics/pokemon/togecidic/anim_front_gba.png", ".4bpp.smol");
+#endif
+const u32 gMonFrontPic_Togechymic[] = INCGFX_U32("graphics/pokemon/togechymic/anim_front.png", ".4bpp.smol");
+#if !P_GBA_STYLE_SPECIES_GFX
+const u32 gMonFrontPic_UmbreonMega[] = INCGFX_U32("graphics/pokemon/umbreon/mega/anim_front.png", ".4bpp.smol");
+#else
+const u32 gMonFrontPic_UmbreonMega[] = INCGFX_U32("graphics/pokemon/umbreon/mega/anim_front_gba.png", ".4bpp.smol");
+#endif
+const u32 gMonFrontPic_GlaceonMega[] = INCGFX_U32("graphics/pokemon/glaceon/mega/anim_front.png", ".4bpp.smol");
+// PATINA FUSIONDEX FRONT ASSETS END

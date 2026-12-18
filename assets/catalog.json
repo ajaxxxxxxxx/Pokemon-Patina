@@ -69175,13 +69175,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "papileon",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/12.133/",
     "artist": "danniwins",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -69194,14 +69196,37 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/papileon/anim_front.png",
+          "git_blob_sha": "ef7b9a47a694c6a952a9a48642f46a6e115bea16",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/papileon/anim_front_gba.png",
+          "git_blob_sha": "58f49705f465168abd7e0c3e86545d6ff62b4d10",
+          "role": "front",
+          "variant": "gba_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/fusiondex-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Papileon front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to Butterfree normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Icons and overworld art unchanged."
   },
   {
     "id": "fusiondex_12.135",
@@ -69283,13 +69308,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "papileon_mega",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/12.197/",
     "artist": "phaserock",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -69302,14 +69329,37 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/papileon/mega/anim_front.png",
+          "git_blob_sha": "abdcf1003912f36107fa86fe79f1227f40b153b3",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/papileon/mega/anim_front_gba.png",
+          "git_blob_sha": "e5bd418bbb6a938bcf07574120da8efc4ec0fffe",
+          "role": "front",
+          "variant": "gba_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/fusiondex-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Mega Papileon front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to Butterfree normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Icons and overworld art unchanged."
   },
   {
     "id": "fusiondex_12.250",
@@ -69535,13 +69585,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "familieon_mega",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/133.133i/",
     "artist": "cathartic_innuendo",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -69554,14 +69606,40 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/familieon/mega/anim_front.png",
+          "git_blob_sha": "ce0d72e5020c9eb03ab0f545e8f8209d90ff3620",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/familieon/mega/normal.pal",
+          "git_blob_sha": "58e15557805058c926b7897a40e026f26101817c",
+          "role": "palette",
+          "variant": "normal",
+          "generation": null
+        },
+        {
+          "path": "engine/graphics/pokemon/familieon/mega/shiny.pal",
+          "git_blob_sha": "fde27b8c1f0569061c5687e558d9be6ffe4e71f7",
+          "role": "palette",
+          "variant": "shiny",
+          "generation": null
         }
-      ]
+      ],
+      "preview": "assets/previews/fusiondex-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Mega Familieon front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to custom normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Icons and overworld art unchanged."
   },
   {
     "id": "fusiondex_133.133l",
@@ -69571,13 +69649,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "familieon",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/133.133l/",
     "artist": "the_real_squeesh",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -69590,14 +69670,40 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/familieon/anim_front.png",
+          "git_blob_sha": "9984a80009bcd67a00046a93d0e95bf97375d1fc",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/familieon/normal.pal",
+          "git_blob_sha": "f385658f6ef66408d52b10c4307186fecd1b2cf5",
+          "role": "palette",
+          "variant": "normal",
+          "generation": null
+        },
+        {
+          "path": "engine/graphics/pokemon/familieon/shiny.pal",
+          "git_blob_sha": "c55dca243aab151ff2023fc175973462953a401f",
+          "role": "palette",
+          "variant": "shiny",
+          "generation": null
         }
-      ]
+      ],
+      "preview": "assets/previews/fusiondex-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Familieon front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to custom normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Icons and overworld art unchanged."
   },
   {
     "id": "fusiondex_134.134",
@@ -69609,8 +69715,7 @@
       "fusiondex",
       "mega_vaporeon",
       "front_registered",
-      "back_registered",
-      "procedural_rear_reconstruction"
+      "substitute_back_placeholder"
     ],
     "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
@@ -69651,39 +69756,17 @@
             64,
             128
           ]
-        },
-        {
-          "path": "engine/graphics/pokemon/vaporeon/mega/back.png",
-          "git_blob_sha": "5eb84d83ccc2083fd53c3b85b54206ab20ba3d81",
-          "role": "back",
-          "variant": "ds_style",
-          "generation": null,
-          "size": [
-            64,
-            64
-          ]
-        },
-        {
-          "path": "engine/graphics/pokemon/vaporeon/mega/back_gba.png",
-          "git_blob_sha": "3f49db471289497f81348e941916057160a902dd",
-          "role": "back",
-          "variant": "gba_style",
-          "generation": null,
-          "size": [
-            64,
-            64
-          ]
         }
       ],
-      "preview": "assets/previews/mega-vaporeon-front-back.png"
+      "preview": "assets/previews/mega-vaporeon-palettes.png"
     },
-    "battle_back": true,
-    "pairing_status": "front_back_registered",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [
       "Water"
     ],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Original source unchanged. Registered Mega Vaporeon front and bespoke procedural rear sprite; both use 64x64 gameplay frames with existing Vaporeon indexed normal/shiny palettes, DS style and GBA config fallback. The rear reconstructs hidden anatomy with manually authored indexed paths and reposes the approved source fan-tail; it is a tailored approximation, not artist-supplied nor a general front-to-back algorithm. Base icon remains a placeholder."
+    "notes": "Original source unchanged. Registered Mega Vaporeon front with existing Vaporeon indexed normal/shiny palettes, both graphics settings. The existing Substitute placeholder rear is rendered using the same palettes. Generated rear assets and generator removed; base icon remains a placeholder."
   },
   {
     "id": "fusiondex_134.134a",
@@ -69801,13 +69884,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "jolteon_mega",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/135.135a/",
     "artist": "bubbarottweiler",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -69820,14 +69905,37 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/jolteon/mega/anim_front.png",
+          "git_blob_sha": "1f957035840327d5357e435976eb5299dabff650",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/jolteon/mega/anim_front_gba.png",
+          "git_blob_sha": "9a7bab156976603cf8e04874c4bec3dbe13bbae9",
+          "role": "front",
+          "variant": "gba_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/fusiondex-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Mega Jolteon front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to Jolteon normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Icons and overworld art unchanged."
   },
   {
     "id": "fusiondex_135.135b",
@@ -70233,13 +70341,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "togechymic",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/176.213/",
     "artist": "mykoloth94",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -70252,14 +70362,26 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/togechymic/anim_front.png",
+          "git_blob_sha": "64efbc3853fa7351f6d06e1ecd5cde70fb957ddc",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/fusiondex-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Togechymic front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to Togekiss normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Icons and overworld art unchanged."
   },
   {
     "id": "fusiondex_177.12",
@@ -70449,13 +70571,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "umbreon_mega",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/197.197a/",
     "artist": "gwenegade",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -70468,14 +70592,37 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/umbreon/mega/anim_front.png",
+          "git_blob_sha": "fcec5db1bc9e9370ecce3ae1de3498ae386f8677",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/umbreon/mega/anim_front_gba.png",
+          "git_blob_sha": "11b1ace83831f7061b6ee36662b8666f023c25bd",
+          "role": "front",
+          "variant": "gba_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/fusiondex-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Mega Umbreon front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to Umbreon normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Icons and overworld art unchanged."
   },
   {
     "id": "fusiondex_208.133a",
@@ -70557,13 +70704,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "togecidic",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/213.176/",
     "artist": "scorpioof and _testrun_",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -70576,14 +70725,37 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/togecidic/anim_front.png",
+          "git_blob_sha": "ccb0609bc4923e91b2d52a1e8b88ee5784de7de7",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/togecidic/anim_front_gba.png",
+          "git_blob_sha": "f7e98287a556d8107069347a50e0bb8a6badf67a",
+          "role": "front",
+          "variant": "gba_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/fusiondex-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Togecidic front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to Togetic normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Icons and overworld art unchanged."
   },
   {
     "id": "fusiondex_272.272",
@@ -70593,13 +70765,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "glaceon_mega",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/272.272/",
     "artist": "zerocipher2.0",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -70612,14 +70786,26 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/glaceon/mega/anim_front.png",
+          "git_blob_sha": "d9f786594ee458910f76021f74372a19c0cb49b4",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/fusiondex-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Mega Glaceon front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to Glaceon normal/shiny palettes; shared Substitute back graphic with species palette. Original source unchanged. Icons and overworld art unchanged."
   },
   {
     "id": "fusiondex_295.342",

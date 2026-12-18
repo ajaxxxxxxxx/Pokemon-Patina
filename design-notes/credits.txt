@@ -888,7 +888,7 @@ PANSYGUM EEVEELUTIONS END
 FUSIONDEX DEVELOPER REFERENCE ART BEGIN
 Source: FusionDex (Pokémon Infinite Fusion community sprite packs), https://www.fusiondex.org/about/
 Location: assets/Fusiondex/ (45 user-selected PNG files)
-Status: Developer-only visual references, except 134.134 (Mega Vaporeon front and derived rear; source permission confirmed by project owner). No blanket independent reuse/redistribution license verified. Credits identify sprite artists, not Pokédex-entry authors. The listed URL is specific to the filename and variant suffix. Source sprites unchanged; contact sheet uses nearest-neighbor scaling for preview only.
+Status: Selected fronts are integrated at the project owner's direction; 134.134 source permission was expressly confirmed. Other sources remain developer-only references. No blanket independent reuse/redistribution license verified. Credits identify sprite artists, not Pokédex-entry authors. Source sprites unchanged; contact sheet uses nearest-neighbor scaling for preview only.
 Preview: assets/contact_sheets/fusiondex-preview.png
 
 Asset: assets/Fusiondex/2.508.png
@@ -898,6 +898,7 @@ URL: https://www.fusiondex.org/sprite/pif/2.508/
 Asset: assets/Fusiondex/12.133.png
 Author(s): danniwins
 URL: https://www.fusiondex.org/sprite/pif/12.133/
+In-game asset: Papileon front battle sprite, engine/graphics/pokemon/papileon/anim_front.png, anim_front_gba.png. Indexed to Butterfree normal/shiny palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/12.135.png
 Author(s): teamama
@@ -910,6 +911,7 @@ URL: https://www.fusiondex.org/sprite/pif/12.196/
 Asset: assets/Fusiondex/12.197.png
 Author(s): phaserock
 URL: https://www.fusiondex.org/sprite/pif/12.197/
+In-game asset: Mega Papileon front battle sprite, engine/graphics/pokemon/papileon/mega/anim_front.png, anim_front_gba.png. Indexed to Butterfree normal/shiny palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/12.250.png
 Author(s): xenellia
@@ -938,17 +940,19 @@ URL: https://www.fusiondex.org/sprite/pif/77.134/
 Asset: assets/Fusiondex/133.133i.png
 Author(s): cathartic_innuendo
 URL: https://www.fusiondex.org/sprite/pif/133.133i/
+In-game asset: Mega Familieon front battle sprite, engine/graphics/pokemon/familieon/mega/anim_front.png. Indexed to custom normal/shiny Familieon palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/133.133l.png
 Author(s): the_real_squeesh
 URL: https://www.fusiondex.org/sprite/pif/133.133l/
+In-game asset: Familieon front battle sprite, engine/graphics/pokemon/familieon/anim_front.png. Indexed to custom normal/shiny Familieon palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/134.134.png
 Author(s): emisys
 URL: https://www.fusiondex.org/sprite/pif/134.134/
-In-game asset: Mega Vaporeon front battle sprite and reconstructed rear, engine/graphics/pokemon/vaporeon/mega/anim_front.png, anim_front_gba.png, back.png and back_gba.png.
+In-game asset: Mega Vaporeon front battle sprite, engine/graphics/pokemon/vaporeon/mega/anim_front.png and anim_front_gba.png.
 Permission: Project owner confirms permission to use this sprite in Patina; no blanket downstream reuse license asserted.
-Modifications: remove transparent source margins, recover 96x96 native pixels, nearest-neighbor fit to 61x62, center on 64x64; map source colors to existing Vaporeon palette indices in both graphics modes and duplicate frame for engine front animation. Rear reconstruction: segmented and reposed source gold fan-tail; bespoke programmatic indexed path drawing for the back of the head, crown/ear fins, frill, dorsal ridge, shoulders, torso and tail connection. No artist-supplied back sprite asserted. Existing Vaporeon normal/shiny palettes remain unchanged; base icon is a placeholder.
+Modifications: Native-pixel crop, nearest-neighbor fit to 64×64 canvas, existing Vaporeon palette indices and duplicate front frame. Existing Substitute placeholder rear uses Vaporeon's palette; no derived back artwork retained.
 
 Asset: assets/Fusiondex/134.134a.png
 Author(s): mischiefbringer
@@ -965,6 +969,7 @@ URL: https://www.fusiondex.org/sprite/pif/135.135/
 Asset: assets/Fusiondex/135.135a.png
 Author(s): bubbarottweiler
 URL: https://www.fusiondex.org/sprite/pif/135.135a/
+In-game asset: Mega Jolteon front battle sprite, engine/graphics/pokemon/jolteon/mega/anim_front.png, anim_front_gba.png. Indexed to Jolteon normal/shiny palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/135.135b.png
 Author(s): venick3269
@@ -1013,6 +1018,7 @@ URL: https://www.fusiondex.org/sprite/pif/166.290/
 Asset: assets/Fusiondex/176.213.png
 Author(s): mykoloth94
 URL: https://www.fusiondex.org/sprite/pif/176.213/
+In-game asset: Togechymic front battle sprite, engine/graphics/pokemon/togechymic/anim_front.png. Indexed to Togekiss normal/shiny palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/177.12.png
 Author(s): kephalopods
@@ -1037,6 +1043,7 @@ URL: https://www.fusiondex.org/sprite/pif/197.12b/
 Asset: assets/Fusiondex/197.197a.png
 Author(s): gwenegade
 URL: https://www.fusiondex.org/sprite/pif/197.197a/
+In-game asset: Mega Umbreon front battle sprite, engine/graphics/pokemon/umbreon/mega/anim_front.png, anim_front_gba.png. Indexed to Umbreon normal/shiny palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/208.133a.png
 Author(s): shell_x33
@@ -1049,10 +1056,12 @@ URL: https://www.fusiondex.org/sprite/pif/208.271/
 Asset: assets/Fusiondex/213.176.png
 Author(s): scorpioof and _testrun_
 URL: https://www.fusiondex.org/sprite/pif/213.176/
+In-game asset: Togecidic front battle sprite, engine/graphics/pokemon/togecidic/anim_front.png, anim_front_gba.png. Indexed to Togetic normal/shiny palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/272.272.png
 Author(s): zerocipher2.0
 URL: https://www.fusiondex.org/sprite/pif/272.272/
+In-game asset: Mega Glaceon front battle sprite, engine/graphics/pokemon/glaceon/mega/anim_front.png. Indexed to Glaceon normal/shiny palettes; shared Substitute placeholder rear. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/295.342.png
 Author(s): magnus133
