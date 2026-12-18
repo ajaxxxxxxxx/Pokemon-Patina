@@ -3102,8 +3102,16 @@ static void SetBattlerStatStagesForSwitchin(enum BattlerId battler, enum Battler
         gBattleMons[battler].statStages[GetDownloadStat(battler)] += 1;
         break;
     case ABILITY_AUSPEX:
-        if (IsBattlerAlive(opposingBattler) || (IsDoubleBattle() && IsBattlerAlive(GetPartnerBattler(opposingBattler))))
-            gBattleMons[battler].statStages[GetAuspexStat(battler)] += 1;
+        // This routine runs once per foe. Auspex already sums both offenses.
+        if (IsBattlerAlive(opposingBattler)
+         && (!IsDoubleBattle() || opposingBattler < GetPartnerBattler(opposingBattler)
+          || !IsBattlerAlive(GetPartnerBattler(opposingBattler)))
+         && !IsBattlerTerrainAffected(battler, aiAbility, aiHoldEffect, B_TERRAIN_CORROSIVE, fieldStatus))
+        {
+            enum Stat stat = GetAuspexStat(battler);
+            if (gBattleMons[battler].statStages[stat] < MAX_STAT_STAGE)
+                gBattleMons[battler].statStages[stat]++;
+        }
         break;
     case ABILITY_INTIMIDATE:
         if (CanLowerStat(battler, opposingBattler, gAiLogicData, STAT_ATK))
@@ -3261,3 +3269,10 @@ static void SetBattlerVolatilesForSwitchin(enum BattlerId battler, u32 weather, 
         break;
     }
 }
+
+#if TESTING
+void TestPatinaSwitchStages(enum BattlerId battler, enum BattlerId foe)
+{
+    SetBattlerStatStagesForSwitchin(battler, foe, gFieldTimers.terrain);
+}
+#endif

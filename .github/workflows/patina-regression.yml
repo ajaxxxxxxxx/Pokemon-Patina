@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Check Eeveelution learnsets and free lab lessons
+        run: python3 tools/test_patina_eeveelutions.py
       - name: Generate Patina codename
         id: codename
         run: python3 tools/enigma_codename.py --github-output "$GITHUB_OUTPUT" --output engine/codename.txt

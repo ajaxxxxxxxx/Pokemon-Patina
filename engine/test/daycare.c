@@ -16,6 +16,34 @@
     StorePokemonInDaycare(&gParties[B_TRAINER_PLAYER][0], &gSaveBlock1Ptr->daycare.mons[1]);  \
     RUN_OVERWORLD_SCRIPT( special GiveEggFromDaycare; );
 
+TEST("Patina custom Eeveelutions breed down to Eevee with Ditto")
+{
+    enum Species parent;
+    PARAMETRIZE { parent = SPECIES_FAMILIEON; }
+    PARAMETRIZE { parent = SPECIES_CHAMPEON; }
+    PARAMETRIZE { parent = SPECIES_ZEPHYREON; }
+    PARAMETRIZE { parent = SPECIES_NOXEON; }
+    PARAMETRIZE { parent = SPECIES_LOAMEON; }
+    PARAMETRIZE { parent = SPECIES_LITHEON; }
+    PARAMETRIZE { parent = SPECIES_PAPILEON; }
+    PARAMETRIZE { parent = SPECIES_SPECTREON; }
+    PARAMETRIZE { parent = SPECIES_FERREON; }
+    PARAMETRIZE { parent = SPECIES_DRAKEON; }
+    PARAMETRIZE { parent = SPECIES_ERODEON; }
+    PARAMETRIZE { parent = SPECIES_ZIRCEON; }
+    PARAMETRIZE { parent = SPECIES_JINXIEON; }
+    PARAMETRIZE { parent = SPECIES_LUNEON; }
+    PARAMETRIZE { parent = SPECIES_EXPLOUDEON; }
+    ZeroPlayerPartyMons();
+    VarSet(VAR_TEMP_C, parent);
+    RUN_OVERWORLD_SCRIPT(
+        givemon SPECIES_DITTO, 100;
+        givemon VAR_TEMP_C, 100;
+    );
+    STORE_IN_DAYCARE_AND_GET_EGG();
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_EEVEE);
+}
+
 TEST("(Daycare) Pokémon generate Eggs of the lowest member of the evolutionary family")
 {
     ASSUME(P_FAMILY_PIKACHU == TRUE);

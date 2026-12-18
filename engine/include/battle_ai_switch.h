@@ -97,4 +97,8 @@ uq4_12_t GetBattlerTypeMatchup(enum BattlerId opposingBattler, enum BattlerId ba
 uq4_12_t GetTypeMatchupAgainstTypes(enum BattlerId opposingBattler, enum Type defType1, enum Type defType2);
 bool32 CanBattlerWin1v1(u32 hitsToKOAI, u32 hitsToKOPlayer, bool32 isBattlerFirst);
 
+#if TESTING
+void TestPatinaSwitchStages(enum BattlerId battler, enum BattlerId foe);
+#endif
+
 #endif // GUARD_BATTLE_AI_SWITCH_H

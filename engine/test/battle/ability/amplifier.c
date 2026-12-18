@@ -1,7 +1,7 @@
 #include "global.h"
 #include "test/battle.h"
 
-SINGLE_BATTLE_TEST("Amplifier boosts Sound-type and sound-flagged moves once each", s16 damage)
+SINGLE_BATTLE_TEST("Patina Amplifier boosts Sound-type and sound-flagged moves once each", s16 damage)
 {
     enum Move move;
     bool32 suppressed;
@@ -37,7 +37,7 @@ SINGLE_BATTLE_TEST("Amplifier boosts Sound-type and sound-flagged moves once eac
     }
 }
 
-SINGLE_BATTLE_TEST("Amplifier does not reduce incoming sound move damage", s16 damage)
+SINGLE_BATTLE_TEST("Patina Amplifier does not reduce incoming sound move damage", s16 damage)
 {
     bool32 suppressed;
     PARAMETRIZE { suppressed = TRUE; }
@@ -55,7 +55,7 @@ SINGLE_BATTLE_TEST("Amplifier does not reduce incoming sound move damage", s16 d
     }
 }
 
-SINGLE_BATTLE_TEST("Amplifier does not bypass Soundproof for flagged moves or add the sound flag to other Sound-type moves")
+SINGLE_BATTLE_TEST("Patina Amplifier does not bypass Soundproof for flagged moves or add the sound flag to other Sound-type moves")
 {
     GIVEN {
         ASSUME(IsSoundMove(MOVE_HYPER_VOICE));
