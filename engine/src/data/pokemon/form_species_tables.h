@@ -2906,6 +2906,14 @@ static const u16 sPatinaZIRCEONMegaForms[] = {
     FORM_SPECIES_END,
 };
 
+static const u16 sPatinaMYSTICEONMegaForms[] = {
+    SPECIES_MYSTICEON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_MYSTICEON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+
 static const u16 sCapCrucibelleForms[] = {
     SPECIES_CRUCIBELLE,
 #if P_MEGA_EVOLUTIONS

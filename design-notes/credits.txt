@@ -926,6 +926,7 @@ URL: https://www.fusiondex.org/sprite/pif/12.250a/
 Asset: assets/Fusiondex/24.271.png
 Author(s): lilactypo
 URL: https://www.fusiondex.org/sprite/pif/24.271/
+In-game asset: Drakeon front battle sprite, engine/graphics/pokemon/drakeon/anim_front.png. Indexed to Garchomp normal/shiny palettes; shared Substitute rear placeholder. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/44.133.png
 Author(s): larky_
@@ -934,10 +935,12 @@ URL: https://www.fusiondex.org/sprite/pif/44.133/
 Asset: assets/Fusiondex/63.147.png
 Author(s): dragoninja54
 URL: https://www.fusiondex.org/sprite/pif/63.147/
+In-game asset: Inchid (female) front battle sprite, engine/graphics/pokemon/inchid/anim_front_female.png. Indexed to Gible normal/shiny palettes; shared Substitute rear placeholder. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/77.134.png
 Author(s): cathartic_innuendo
 URL: https://www.fusiondex.org/sprite/pif/77.134/
+In-game asset: Mysticeon front battle sprite, engine/graphics/pokemon/mysticeon/anim_front.png. Indexed to custom Galarian Rapidash-derived normal/shiny palettes; shared Substitute rear placeholder. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/133.133i.png
 Author(s): cathartic_innuendo
@@ -982,10 +985,12 @@ URL: https://www.fusiondex.org/sprite/pif/135.135b/
 Asset: assets/Fusiondex/136.134.png
 Author(s): Cici0215
 URL: https://www.fusiondex.org/sprite/pif/136.134/
+In-game asset: Mega Mysticeon front battle sprite, engine/graphics/pokemon/mysticeon/mega/anim_front.png. Indexed to shared Mysticeon Galarian Rapidash-derived normal/shiny palettes; shared Substitute rear placeholder. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/147.95.png
 Author(s): somememe
 URL: https://www.fusiondex.org/sprite/pif/147.95/
+In-game asset: Acidcoil (male and female) front battle sprite, engine/graphics/pokemon/acidcoil/anim_front.png, engine/graphics/pokemon/acidcoil/anim_front_female.png. Indexed to Fraxure male and Gabite female normal/shiny palettes; shared Substitute rear placeholder. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/147.444.png
 Author(s): luxio.
@@ -1072,6 +1077,7 @@ In-game asset: Mega Glaceon front battle sprite, engine/graphics/pokemon/glaceon
 Asset: assets/Fusiondex/295.342.png
 Author(s): magnus133
 URL: https://www.fusiondex.org/sprite/pif/295.342/
+In-game asset: Corrosaur (male and female) front battle sprite, engine/graphics/pokemon/corrosaur/anim_front.png, engine/graphics/pokemon/corrosaur/anim_front_female.png. Indexed to Haxorus male and Garchomp female normal/shiny palettes; shared Substitute rear placeholder. Integrated at project owner's direction.
 
 Asset: assets/Fusiondex/333.271b.png
 Author(s): mammuth_89
@@ -1089,4 +1095,5 @@ URL: https://www.fusiondex.org/sprite/pif/384.133/
 Asset: assets/Fusiondex/444.147.png
 Author(s): vshoal
 URL: https://www.fusiondex.org/sprite/pif/444.147/
+In-game asset: Inchid (male) front battle sprite, engine/graphics/pokemon/inchid/anim_front.png. Indexed to Axew normal/shiny palettes; shared Substitute rear placeholder. Integrated at project owner's direction.
 FUSIONDEX DEVELOPER REFERENCE ART END

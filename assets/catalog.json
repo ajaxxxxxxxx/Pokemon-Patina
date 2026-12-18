@@ -69511,13 +69511,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "drakeon",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/24.271/",
     "artist": "lilactypo",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -69530,14 +69532,26 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/drakeon/anim_front.png",
+          "git_blob_sha": "1962f7500951011452a7c4cef0af7210c5e91dab",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/dragon-magic-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Drakeon front registered: native pixel crop and nearest-neighbor fit to 64×64 frames, indexed to Garchomp normal/shiny palettes. Shared Substitute back graphic with species/gender palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
   },
   {
     "id": "fusiondex_44.133",
@@ -69583,13 +69597,16 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "inchid",
+      "female",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/63.147/",
     "artist": "dragoninja54",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -69602,14 +69619,26 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/inchid/anim_front_female.png",
+          "git_blob_sha": "cfbf29bdd34d958b5adf5a66abe0af6b5b589357",
+          "role": "front",
+          "variant": "female",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/dragon-magic-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Inchid (female) front registered: native pixel crop and nearest-neighbor fit to 64×64 frames, indexed to Gible normal/shiny palettes. Shared Substitute back graphic with species/gender palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
   },
   {
     "id": "fusiondex_77.134",
@@ -69619,13 +69648,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "mysticeon",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/77.134/",
     "artist": "cathartic_innuendo",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -69638,14 +69669,40 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/mysticeon/anim_front.png",
+          "git_blob_sha": "01dde52b9d71883ee3f75dc983e84b11851ea9c7",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/mysticeon/normal.pal",
+          "git_blob_sha": "1e9d83b757ab289800dcfa71b0b0259ddd46839d",
+          "role": "palette",
+          "variant": "normal",
+          "generation": null
+        },
+        {
+          "path": "engine/graphics/pokemon/mysticeon/shiny.pal",
+          "git_blob_sha": "db5de5c15e77443d592f7753ddb295bf26973f8e",
+          "role": "palette",
+          "variant": "shiny",
+          "generation": null
         }
-      ]
+      ],
+      "preview": "assets/previews/dragon-magic-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Mysticeon front registered: native pixel crop and nearest-neighbor fit to 64×64 frames, indexed to custom Galarian Rapidash-derived normal/shiny palettes. Shared Substitute back graphic with species/gender palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
   },
   {
     "id": "fusiondex_133.133i",
@@ -69716,7 +69773,7 @@
         },
         {
           "path": "engine/graphics/pokemon/familieon/mega/back.png",
-          "git_blob_sha": "76af865c628073be403f503f8b831e0adf683c7a",
+          "git_blob_sha": "c61ce42d6cc7f16df417b60e5e6ae46122d03a84",
           "role": "back",
           "variant": "ds_style",
           "generation": null,
@@ -69733,7 +69790,7 @@
     "pairing_status": "front_and_back_registered",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Mega Familieon front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to custom normal/shiny palettes; owner-supplied rear artwork registered as a single 64×64 indexed frame, using that same species palette; shadow color restoration, source silhouette retained. Rear artist not separately identified. Original source unchanged. Icons and overworld art unchanged."
+    "notes": "Mega Familieon front registered. Native pixel crop, nearest-neighbor fit in 64×64 frames, indexed to custom normal/shiny palettes; owner-supplied rear artwork registered as a single 64×64 indexed frame, using that same species palette; shadowed revision preserves the owner's broad dark interior regions and source silhouette. Rear artist not separately identified. Original source unchanged. Icons and overworld art unchanged."
   },
   {
     "id": "fusiondex_133.133l",
@@ -70099,13 +70156,15 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "mysticeon_mega",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/136.134/",
     "artist": "Cici0215",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -70118,14 +70177,40 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/mysticeon/mega/anim_front.png",
+          "git_blob_sha": "a0fe392b9e8ea2cfe0e2234b571649bbaa34a556",
+          "role": "front",
+          "variant": "ds_style",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/mysticeon/normal.pal",
+          "git_blob_sha": "1e9d83b757ab289800dcfa71b0b0259ddd46839d",
+          "role": "palette",
+          "variant": "normal",
+          "generation": null
+        },
+        {
+          "path": "engine/graphics/pokemon/mysticeon/shiny.pal",
+          "git_blob_sha": "db5de5c15e77443d592f7753ddb295bf26973f8e",
+          "role": "palette",
+          "variant": "shiny",
+          "generation": null
         }
-      ]
+      ],
+      "preview": "assets/previews/dragon-magic-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Mega Mysticeon front registered: native pixel crop and nearest-neighbor fit to 64×64 frames, indexed to shared Mysticeon Galarian Rapidash-derived normal/shiny palettes. Shared Substitute back graphic with species/gender palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
   },
   {
     "id": "fusiondex_147.95",
@@ -70135,13 +70220,16 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "acidcoil",
+      "dimorphic",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/147.95/",
     "artist": "somememe",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -70154,14 +70242,37 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/acidcoil/anim_front.png",
+          "git_blob_sha": "80fc280135b06dd76be12eaffd8de1350acf8a54",
+          "role": "front",
+          "variant": "male",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/acidcoil/anim_front_female.png",
+          "git_blob_sha": "15c2b5b85174e11f8315d0eacb019698225c4cac",
+          "role": "front",
+          "variant": "female",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/dragon-magic-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Acidcoil (male and female) front registered: native pixel crop and nearest-neighbor fit to 64×64 frames, indexed to Fraxure male and Gabite female normal/shiny palettes. Shared Substitute back graphic with species/gender palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
   },
   {
     "id": "fusiondex_147.444",
@@ -70990,13 +71101,16 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "corrosaur",
+      "dimorphic",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/295.342/",
     "artist": "magnus133",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -71009,14 +71123,37 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/corrosaur/anim_front.png",
+          "git_blob_sha": "19daa34e3ae52cdb74cbd47da7e0022da031f7df",
+          "role": "front",
+          "variant": "male",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
+        },
+        {
+          "path": "engine/graphics/pokemon/corrosaur/anim_front_female.png",
+          "git_blob_sha": "161c18787919a1af63a7ed7c06a87e501432b190",
+          "role": "front",
+          "variant": "female",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/dragon-magic-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Corrosaur (male and female) front registered: native pixel crop and nearest-neighbor fit to 64×64 frames, indexed to Haxorus male and Garchomp female normal/shiny palettes. Shared Substitute back graphic with species/gender palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
   },
   {
     "id": "fusiondex_333.271b",
@@ -71159,13 +71296,16 @@
       "pokemon",
       "sprite_candidate",
       "fusiondex",
-      "reference_only"
+      "inchid",
+      "male",
+      "front_registered",
+      "substitute_back_placeholder"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "FusionDex / Pokémon Infinite Fusion",
     "source_url": "https://www.fusiondex.org/sprite/pif/444.147/",
     "artist": "vshoal",
-    "license": "Reuse permission and source-specific terms not verified; reference only pending review.",
+    "license": "Project owner directed integration in Patina; no blanket downstream reuse license asserted.",
     "assets": {
       "files": [
         {
@@ -71178,13 +71318,25 @@
             288,
             288
           ]
+        },
+        {
+          "path": "engine/graphics/pokemon/inchid/anim_front.png",
+          "git_blob_sha": "6f78b20c4690d3943465a6a29caa8dd05655cf60",
+          "role": "front",
+          "variant": "male",
+          "generation": null,
+          "size": [
+            64,
+            128
+          ]
         }
-      ]
+      ],
+      "preview": "assets/previews/dragon-magic-fronts.png"
     },
-    "battle_back": null,
-    "pairing_status": "direction_unidentified",
+    "battle_back": false,
+    "pairing_status": "front_registered_back_placeholder",
     "possible_elemental_types": [],
     "color_tag_status": "pending_pixel_analysis",
-    "notes": "Source filename and corresponding sprite listing retained. Not registered as a Patina species or battle sprite."
+    "notes": "Inchid (male) front registered: native pixel crop and nearest-neighbor fit to 64×64 frames, indexed to Axew normal/shiny palettes. Shared Substitute back graphic with species/gender palette; original source unchanged. Party icons and overworld art unchanged or placeholders."
   }
 ]

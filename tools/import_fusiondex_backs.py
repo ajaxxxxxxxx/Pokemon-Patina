@@ -27,8 +27,8 @@ COLORS = {
         (0,27,35):3,(96,96,96):2,(23,19,0):1,(238,228,228):8,
         (64,42,0):11,(99,0,27):15,(136,87,136):14,(163,132,0):10,
         (102,80,80):11,(31,23,0):1,(57,130,156):5,(123,103,0):10},
-    '133.133i': {(0,0,0):1,(206,189,115):4,(95,38,0):7,(0,27,35):12,
-        (99,0,27):6,(41,123,131):10,(124,108,0):8,(136,87,136):14},
+    '133.133i': {(0,0,0):1,(206,189,115):4,(95,38,0):7,(0,27,35):2,
+        (99,0,27):7,(41,123,131):12,(124,108,0):9,(136,87,136):3},
 }
 # Translate by semantic role rather than sharing index numbers across the
 # different Butterfree palettes. Each original front palette remains untouched.
@@ -62,17 +62,8 @@ def shadow_index(id, x, y, distance):
             return 2 if distance == 2 else 3
         if y >= 40 and x <= 28:
             return 11
-    elif id == '133.133i':
-        if y < 22 and x >= 46:
-            return 2 if distance == 2 else 12
-        if x >= 39 and 18 <= y < 38:
-            return 2 if distance == 2 else 3
-        if 15 <= x <= 55 and 37 <= y <= 69:
-            return 12 if distance == 2 else 10
-        if y >= 49 and x >= 55:
-            return 7 if distance == 2 else 5
-        if y >= 67 and 22 <= x <= 54:
-            return 7
+    # Mega Familieon deliberately keeps the owner's broad opaque black
+    # shadow regions instead of restoring the interior color.
     return None
 
 def native_indices(id):

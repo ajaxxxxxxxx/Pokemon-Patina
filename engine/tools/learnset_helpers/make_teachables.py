@@ -241,7 +241,7 @@ def main():
             all_learnables[species] = sorted(set(all_learnables.get(species, [])) | set(moves))
 
     # Teachable-only inheritance preserves existing shared compatibility.
-    for species in ["FAMILIEON","CHAMPEON","ZEPHYREON","NOXEON","LOAMEON","LITHEON","PAPILEON","SPECTREON","FERREON","DRAKEON","ERODEON","ZIRCEON"]:
+    for species in ["FAMILIEON","CHAMPEON","ZEPHYREON","NOXEON","LOAMEON","LITHEON","PAPILEON","SPECTREON","FERREON","DRAKEON","ERODEON","ZIRCEON","MYSTICEON"]:
         all_learnables[species] = sorted(set(all_learnables["EEVEE"]) | set(all_learnables[species]))
     all_learnables["ROTOM_FAN"] = sorted(set(all_learnables["ROTOM"]) | set(all_learnables["ROTOM_FAN"]))
 

@@ -27996,4 +27996,21 @@ const u16 gMonShinyPalette_Zirceon[] = INCGFX_U16("graphics/pokemon/zirceon/shin
 const u32 gMonFrontPic_ZirceonMega[] = INCGFX_U32("graphics/pokemon/zirceon/mega/anim_front.png", ".4bpp.smol");
 const u16 gMonPalette_ZirceonMega[] = INCGFX_U16("graphics/pokemon/zirceon/mega/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_ZirceonMega[] = INCGFX_U16("graphics/pokemon/zirceon/mega/shiny.pal", ".gbapal");
+const u32 gMonFrontPic_Drakeon[] = INCGFX_U32("graphics/pokemon/drakeon/anim_front.png", ".4bpp.smol");
+const u32 gMonFrontPic_Inchid[] = INCGFX_U32("graphics/pokemon/inchid/anim_front.png", ".4bpp.smol");
+#if P_GENDER_DIFFERENCES
+const u32 gMonFrontPic_InchidF[] = INCGFX_U32("graphics/pokemon/inchid/anim_front_female.png", ".4bpp.smol");
+#endif
+const u32 gMonFrontPic_Acidcoil[] = INCGFX_U32("graphics/pokemon/acidcoil/anim_front.png", ".4bpp.smol");
+#if P_GENDER_DIFFERENCES
+const u32 gMonFrontPic_AcidcoilF[] = INCGFX_U32("graphics/pokemon/acidcoil/anim_front_female.png", ".4bpp.smol");
+#endif
+const u32 gMonFrontPic_Corrosaur[] = INCGFX_U32("graphics/pokemon/corrosaur/anim_front.png", ".4bpp.smol");
+#if P_GENDER_DIFFERENCES
+const u32 gMonFrontPic_CorrosaurF[] = INCGFX_U32("graphics/pokemon/corrosaur/anim_front_female.png", ".4bpp.smol");
+#endif
+const u32 gMonFrontPic_Mysticeon[] = INCGFX_U32("graphics/pokemon/mysticeon/anim_front.png", ".4bpp.smol");
+const u32 gMonFrontPic_MysticeonMega[] = INCGFX_U32("graphics/pokemon/mysticeon/mega/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Mysticeon[] = INCGFX_U16("graphics/pokemon/mysticeon/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Mysticeon[] = INCGFX_U16("graphics/pokemon/mysticeon/shiny.pal", ".gbapal");
 // PATINA FUSIONDEX FRONT ASSETS END

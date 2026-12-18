@@ -63,3 +63,17 @@ SINGLE_BATTLE_TEST("Patina Zirceon's Starfall weather persists when Eeveeite gra
         EXPECT(gBattleWeather & B_WEATHER_METEOR_SHOWER);
     }
 }
+
+SINGLE_BATTLE_TEST("Patina Mysticeon Mega Evolves into mono-Magic with Enchanted Surge")
+{
+    GIVEN {
+        PLAYER(SPECIES_MYSTICEON) { Ability(ABILITY_MAGICIAN); Item(ITEM_EEVEEITE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA, hit: TRUE); }
+    } THEN {
+        EXPECT_EQ(player->species, SPECIES_MYSTICEON_MEGA);
+        EXPECT_EQ(player->ability, ABILITY_ENCHANTED_SURGE);
+        EXPECT_EQ(player->types[0], TYPE_MAGIC);
+    }
+}
