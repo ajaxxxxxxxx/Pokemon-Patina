@@ -10,7 +10,7 @@ Eight competing mega-industries, each sponsoring the gym leader of one town. The
 | Pedigree Laboratories | Breeding, tutoring, IV/EV optimization, items | Faster egg hatching, training/tutoring | Optimized competitive breeding |
 | Bountiful | Berries, food and drinks produced for/by Pokemon | Better berry yields and food | Food and agriculture |
 | Victory League | Battling and money | Prize money | Competitive power |
-| PokeWonder | Minigames, pageants, hypermarketing, GO/gacha/lottery satire | Tokens, minigame and lottery perks | Popular mascots and showmanship |
+| PokeWonder | Minigames, pageants, hypermarketing, GO/gacha/lottery satire | Tokens, minigame and lottery perks | Gym 8 — Inverse battles and showmanship |
 | Catalyst Industries | Non-food heavy industry: electricity, manufacturing, extraction, construction | Transport, excavation, industrial items | Industrial utility |
 | Heritage Revival | Heritage restoration, fossils, biotechnology, nostalgia | Fossil restoration, evolution items | Popular starters and fossils |
 
@@ -134,6 +134,99 @@ Illustrative sets (legality and availability TBD):
 - Regional Shuckle: Bug/Acid; Power Split, Corrode, U-turn, Erosion (see [move catalog](acid-type.md#draft-move-catalog)); draft Sturdy / Leftovers. See [Pokemon roster](pokemon.md#regional-shuckle--corroded-disruption-specialist).
 
 Candidate singles leader: Toxapex (Regenerator/Black Sludge), Rotom-Heat (Levitate/Heavy-Duty Boots), Appletun (Thick Fat/Leftovers), Snorlax (Gluttony/Figy Berry), Vatoxic (Levitate/Rocky Helmet), regional Shuckle (replaces prior generic mono-Acid stall slot). Leader use of Shuckle versus subordinate-only use is TBD. Avoid giving every Pokemon Protect and reliable recovery; include offensive pressure. Ensure counters are accessible before the gym.
+
+### Gym 8 — The Spectacle Gym (Wonder Badge)
+
+Final main-story Gym before the Elite Four. All five battles use Inverse Singles. The two lobby challengers are optional. The two staff battles lead into the Leader. Rosters agreed, implementation pending. Levels, supporting sets, dialogue and AI priorities are tuning proposals.
+
+#### Sponsor and dispute
+
+PokeWonder monetizes every new battle feature it can. Encore Entertainment is a proposed name for its broadcasting division. “Every Battle Deserves an Encore!” It sells Mega Evolution merchandise, Z-Move broadcast packages, premium seats, live statistics subscriptions and exclusive battle formats. Its executives chose Inverse rules because watching experienced challengers make mistakes keeps viewers tuned in.
+
+> “Our research shows that audiences are 43% more engaged when a Trainer makes a terrible mistake. Naturally, we've taken steps to encourage that.”
+
+Show the cost backstage. Weather machines run all day. Promotional photographers demand repeat Mega Evolutions. Trainers face penalties for early forfeits and are pressured to keep injured Pokemon onstage until the commercial break. The route to the Pokemon Center goes through the merchandise store.
+
+The former Leader opposes the welfare abuses but dismisses Inverse battling as illegitimate. The incumbent loves the format because overlooked Pokemon can compete at the highest level. A reconciliation path keeps Inverse battles and ends the sponsor's coercive practices. Seeing Vanilluxe, Beartic and Glaceon compete gives the former Leader a reason to reconsider.
+
+> “I've spent years telling Trainers that any Pokemon can become a champion with the right training. Then someone found a way to give these Pokemon their chance, and I called it cheating. I suppose I owe them an apology.”
+
+#### Leader — Snow and Mega Leafeon
+
+Suggested levels 54–56. Use the highest campaign AI tier with prediction and intelligent switching. Each Pokemon has 31 IVs in the two listed stats and 21 in the other four. Each gets 390 EVs and a different held item. EV order is HP / Atk / Def / SpA / SpD / Spe.
+
+| Pokemon | Ability | Item | Nature | 31 IVs | EVs | Proposed moves |
+|---|---|---|---|---|---|---|
+| Vanilluxe | Snow Warning | Icy Rock | Bold | HP, Def | 156/0/130/104/0/0 | Blizzard, Aurora Veil, Flash Cannon, Explosion |
+| Cryogonal | Levitate | Heavy-Duty Boots | Calm | HP, SpD | 156/0/104/0/130/0 | Snowscape, Recover, Rapid Spin, Blizzard |
+| Glaceon | Snow Cloak | Choice Scarf | Timid | SpA, Spe | 0/0/0/156/0/234 | Blizzard, Shadow Ball, Water Pulse, Hyper Voice |
+| Cetitan | Sheer Force | Life Orb | Adamant | HP, Atk | 26/234/104/0/26/0 | Icicle Crash, Liquidation, Body Slam, Earthquake |
+| Beartic | Slush Rush | Choice Band | Jolly | Atk, Spe | 0/204/0/0/0/186 | Icicle Crash, Close Combat, Aqua Jet, Night Slash |
+| Leafeon → Mega Leafeon | Thick Bark (Mega) | Eeveeite | Jolly | Atk, Spe | 0/194/0/0/0/196 | Leaf Blade, X-Scissor, Knock Off, Swords Dance |
+
+Vanilluxe always leads. Favor Aurora Veil under eight-turn Snow unless an immediate KO or switch is better. Explosion can bring in an attacker while screens and Snow are still active. Preserve semi-bulky Cryogonal for hazard removal and a second Snow cycle, especially while Beartic can still sweep. Glaceon supplies fast special damage. Cetitan breaks walls even without weather. Beartic uses Slush Rush and retains priority for when Snow ends. Both Choice users give challengers opportunities to exploit a locked move.
+
+Ice turns its usual Fire, Fighting, Rock and Steel weaknesses into resistances. Snow reinforces physical bulk. Opposing Ice attacks threaten the core, but opposing Ice Pokemon also risk taking super effective damage. Keep the ace out of the advance advertising.
+
+> “You didn't seriously think we'd give away the headliner in the advertisements, did you?”
+
+Mega Leafeon uses the shared Eeveelution stone (`ITEM_EEVEEITE`). Its pure Grass typing, 140 Attack and 115 Speed let it clean up. Leaf Blade punishes Grass, Flying and Dragon opponents that resist Inverse Ice. Ground resists both attacks. Check legal Rock or Poison coverage before finalizing the set, retaining Swords Dance if practical.
+
+#### Gym staff — four specialists and a surprise Mega
+
+Suggested 300 EVs per Pokemon. Each trainer exploits normally disadvantaged offensive or defensive types, then brings in an Ice ace to punish the player's response.
+
+**Staff 1 — Dark and Fairy, level 52.** Grimmsnarl bridges both types. Establish screens, pivot and punish switching. Mega Baxcalibur threatens Dragon Dance behind screens and uses Inverse Dragon attacks against Fairy and Steel.
+
+| Pokemon | Ability | Item | Proposed moves |
+|---|---|---|---|
+| Grimmsnarl | Prankster | Light Clay | Reflect, Light Screen, Parting Shot, Spirit Break |
+| Dachsbun | Well-Baked Body | Leftovers | Wish, Protect, Body Press, Play Rough |
+| Mabosstiff | Stakeout | Choice Band | Crunch, Play Rough, Psychic Fangs, Double-Edge |
+| Hatterene | Magic Bounce | Assault Vest | Psychic, Dazzling Gleam, Mystical Fire, Shadow Ball |
+| Mega Baxcalibur | Thermal Exchange | Baxcalibrite | Dragon Dance, Glaive Rush, Icicle Crash, Earthquake |
+
+**Staff 2 — Normal and Bug, level 53.** Persian and Dubwool establish Normal pressure against Rock, Steel and Ghost. Illumise supports Volbeat's Tail Glow sweep. Mega Glalie changes the matchup by converting familiar Normal moves to Ice with Refrigerate.
+
+| Pokemon | Ability | Item | Proposed moves |
+|---|---|---|---|
+| Persian | Technician | Silk Scarf | Fake Out, Double-Edge, Bite, U-turn |
+| Dubwool | Fluffy | Rocky Helmet | Cotton Guard, Body Press, Body Slam, Rest |
+| Illumise | Prankster | Light Clay | Reflect, Light Screen, Encore, U-turn |
+| Volbeat | Prankster | Focus Sash | Tail Glow, Bug Buzz, Thunderbolt, Shadow Ball |
+| Mega Glalie | Refrigerate | Glalitite | Double-Edge, Ice Shard, Earthquake, Explosion |
+
+> “The contract says I'm supposed to finish with a bang. They were surprisingly specific about that.”
+
+#### Waiting room — optional practice battles
+
+These are fellow challengers asking for help preparing for the Gym. Allow retries until defeated. Suggested 192 EVs per Pokemon.
+
+**Challenger 1 — immunity enthusiast, level 50.** Wonder Guard forces the player to identify inverted weaknesses, especially Grass and Ground against Parasect. Shuckle disrupts field changes and sets hazards. Chatot supplies the finishing power.
+
+> “I've been studying Inverse Battles for three weeks. I think I've finally figured out how to make it practically impossible to hit my Pokemon. Would you mind helping me test something?”
+
+| Pokemon | Ability | Item | Proposed moves |
+|---|---|---|---|
+| Parasect | Wonder Guard | Heavy-Duty Boots | Spore, Leech Seed, X-Scissor, Synthesis |
+| Patinian Shuckle | Insistent | Mental Herb | Sticky Web, Stealth Rock, Toxic, Encore |
+| Chatot | Tangled Feet | Throat Spray | Chatter, Boomburst, Feedback, Nasty Plot |
+
+> After defeat — “Oh. I think I may have spent a little too much time figuring out how to avoid losing.”
+
+**Challenger 2 — setup enthusiast, level 51.** Patinian Liepard creates setup turns. Espathra builds Stored Power with Speed Boost and Calm Mind, punishing conventional Dark switch-ins. Mega Absol Z is the fast physical backup with 154 Attack, 151 Speed and Sharpness.
+
+> “I've got a plan for beating the Gym Leader in fewer than ten turns. Well, theoretically. Could you pretend you're the Gym Leader for a minute?”
+
+| Pokemon | Ability | Item | Proposed moves |
+|---|---|---|---|
+| Patinian Liepard | Prankster | Focus Sash | Thunder Wave, Encore, Taunt, Parting Shot |
+| Espathra | Speed Boost | Leftovers | Protect, Calm Mind, Stored Power, Dazzling Gleam |
+| Mega Absol Z | Sharpness | Absolite Z | Night Slash, Psycho Cut, Sacred Sword, Swords Dance |
+
+> After defeat — “Okay. Eleven turns. I can still make that work.”
+
+Before implementation, audit move and item legality against Patina's current data, including Sacred Sword on Absol and screen access on Illumise. Verify Inverse interactions, weather management and trainer Mega Evolution in battle. Use Absol with Absolite Z for the Dark/Ghost form.
 
 ### Mega Patinian Beedrill — candidate gym leader ace
 Special technical set: Ancient Power / Silver Wind / Ominous Wind / Electroweb, with bulk, Speed and SpA investment. Bug/Acid, Precision Sting (Technician + Serene Grace), see [roster and ability definitions](pokemon.md#alternate-evolution-paths-and-additional-evolutions). The first three attacks each have a 20% chance of an omniboost, Electroweb provides Speed control. Exact gym assignment, EVs and nature TBD. Physical alternate set can exploit prior attrition/hazards/weather with Fell Stinger and Caustic Rush; not the proposed special gym set.
