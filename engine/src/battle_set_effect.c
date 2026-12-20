@@ -3372,6 +3372,14 @@ static void HandleSetEffectSkillSwap(struct BattleCalcValues *cv, struct SetEffe
                 gBattleMons[se->effectBattler].types[1] = typeAtk;
             gBattleMons[cv->battlerAtk].types[0] = typeDef;
             gBattleMons[se->effectBattler].types[0] = typeAtk;
+            if (GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE && gChosenMove == MOVE_TRANSMUTATION)
+            {
+                for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
+                {
+                    s8 temp;
+                    SWAP(gBattleMons[cv->battlerAtk].statStages[stat], gBattleMons[se->effectBattler].statStages[stat], temp);
+                }
+            }
         }
         gLastUsedAbility = abilityDef;
         RemoveAbilityFlags(se->effectBattler);
@@ -3600,6 +3608,29 @@ static void HandleSetEffectAverageStats(struct BattleCalcValues *cv, struct SetE
     {
         if (stats[i].stat)
             AverageBattlerStats(cv->battlerAtk, se->effectBattler, stats[i].enumerator);
+    }
+
+    // A blocked status copy does not undo the ordinary Speed averaging.
+    if (cv->move == MOVE_SAME_TEMPO && gChosenMove == MOVE_SAME_TEMPO
+     && GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE)
+    {
+        u32 status = gBattleMons[cv->battlerAtk].status1;
+        enum MoveEffect effect = GetSynchronizeEffect(status);
+        if (status & STATUS1_FREEZE)
+            effect = MOVE_EFFECT_FREEZE;
+        else if (status & STATUS1_FROSTBITE)
+            effect = MOVE_EFFECT_FROSTBITE;
+        else if (status & STATUS1_CORRODED)
+            effect = MOVE_EFFECT_CORRODED;
+
+        if (effect != MOVE_EFFECT_NONE && !(gBattleMons[se->effectBattler].status1 & STATUS1_ANY)
+         && !IsSafeguardProtected(cv->battlerAtk, se->effectBattler, cv->abilities[cv->battlerAtk])
+         && CanSetNonVolatileStatus(cv->battlerAtk, se->effectBattler, cv->abilities[cv->battlerAtk],
+                                    cv->abilities[se->effectBattler], effect, CHECK_TRIGGER))
+        {
+            SetNonVolatileStatus(cv->battlerAtk, se->effectBattler, effect, se->script, TRIGGER_ON_MOVE);
+            return;
+        }
     }
 
     enum StringID effectString = STRINGID_EMPTYSTRING3;

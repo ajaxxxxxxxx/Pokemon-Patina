@@ -4592,6 +4592,17 @@ BattleScript_ZMoveActivateStatus::
 	setzeffect
 	return
 
+BattleScript_ZCureStatus::
+	clearstatus BS_ATTACKER
+	waitstate
+	updatestatusicon BS_ATTACKER
+	waitstate
+	return
+
+BattleScript_ZWishBoost::
+	trybattlerstatchange BS_SCRIPTING, STAT_CHANGE_SILENT_FAILURE | STAT_CHANGE_CERTAIN
+	return
+
 BattleScript_ZEffectPrintString::
 	printfromtable gZEffectStringIds
 	waitmessage B_WAIT_TIME_LONG

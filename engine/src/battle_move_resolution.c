@@ -554,6 +554,10 @@ static enum CancelerResult CancelerCallSubmove(struct BattleCalcValues *cv)
         calledMove = GetMirrorMoveMove();
         break;
     case EFFECT_METRONOME:
+        // The activation is already spent. Unown calls one ordinary move
+        // without inheriting Z conversion or a second status bonus.
+        if (GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE && IsUnownZMetronome(cv->battlerAtk))
+            SetActiveGimmick(cv->battlerAtk, GIMMICK_NONE);
         calledMove = GetMetronomeMove();
         battleScript = BattleScript_MetronomeAttackstring;
         break;
@@ -1349,9 +1353,17 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
         else
         {
             if (cv->moveEffect == EFFECT_LUNAR_DANCE)
+            {
                 gBattleStruct->battlerState[cv->battlerAtk].storedLunarDance = TRUE;
+                if (GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE && cv->move == gChosenMove)
+                    gBattleStruct->battlerState[cv->battlerAtk].zLunarDance = TRUE;
+            }
             else
+            {
                 gBattleStruct->battlerState[cv->battlerAtk].storedHealingWish = TRUE;
+                if (GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE && cv->move == gChosenMove)
+                    gBattleStruct->battlerState[cv->battlerAtk].zHealingWish = TRUE;
+            }
         }
         break;
     case EFFECT_NATURAL_GIFT:
@@ -6752,16 +6764,28 @@ static enum MoveResult StatChangeTryChange(struct BattleCalcValues *cv)
     if (cv->move == MOVE_LEACH
      && IsBattlerMoveResultSet(gBattlerTarget, MOVE_RESULT_STAT_CHANGED))
     {
-        // The target's actual change succeeded; apply the user's independent boost.
-        // Clear the consumed target queue before invoking the ordinary script pipeline.
-        enum Stat stat = GetHighestStatId(gBattlerTarget);
+        // A blocked or capped drain cannot grant a boost for that stat.
+        u32 affected = 0;
+        for (u32 i = 0; i < gSpecialStatuses[gBattlerTarget].statStageAmount; i++)
+        {
+            const struct StatStages *change = &gSpecialStatuses[gBattlerTarget].statStageQueue[i];
+            if (change->applied)
+                affected |= 1u << change->stat;
+        }
         ClearStatChangeValues();
-        SetStatChange(cv->battlerAtk, stat, 1);
+        for (enum Stat stat = STAT_ATK; stat < NUM_STATS; stat++)
+            if (affected & (1u << stat))
+                SetStatChange(cv->battlerAtk, stat, 1);
         // Consume the success flag so resuming the resolution cannot repeat the boost.
         gBattleStruct->moveResultFlags[gBattlerTarget] &= ~MOVE_RESULT_STAT_CHANGED;
         BattleScriptCall(BattleScript_MoveEffectStatChange);
         return MOVE_RESULT_RUN_SCRIPT;
     }
+
+    // Apply +2 to the original Sp. Atk stage before clearing any remaining drops.
+    if (cv->move == MOVE_CONCENTRATE && gChosenMove == MOVE_CONCENTRATE
+     && GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE)
+        ResetLoweredZStats(cv->battlerAtk);
 
     cv->battlerDef = gBattlerTarget;
     return MOVE_RESULT_DONE;
@@ -6935,7 +6959,8 @@ static enum Move GetMirrorMoveMove(void)
 static bool32 InvalidMetronomeMove(u32 move)
 {
     return GetMoveEffect(move) == EFFECT_PLACEHOLDER
-        || IsMoveMetronomeBanned(move);
+        || IsMoveMetronomeBanned(move)
+        || (GetActiveGimmick(gBattlerAttacker) == GIMMICK_Z_MOVE && IsBattleMoveStatus(move));
 }
 
 static enum Move GetMetronomeMove(void)

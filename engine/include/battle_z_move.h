@@ -20,6 +20,8 @@ bool32 TryChangeZTrigger(enum BattlerId battler, enum MoveSlot moveSlot);
 enum Move GetTypeBasedZMove(enum Move move);
 enum Move GetSignatureZMove(enum Move move, enum Species species, enum Item item);
 bool32 MoveSelectionDisplayZMove(enum Move zmove, enum BattlerId battler);
+bool32 IsUnownZMetronome(enum BattlerId battler);
+void ResetLoweredZStats(enum BattlerId battler);
 void SetZEffect(const u8 *nextInstr);
 u32 GetZMovePower(enum Move move);
 

@@ -204,7 +204,11 @@ bool32 CanAnyStatChange(struct BattleCalcValues *cv, struct StatChange *st)
                 if (cv->battlerDef != gBattlerTarget || cv->battlerDef == cv->battlerAtk)
                     continue;
                 if (cv->move == MOVE_LEACH)
-                    st->stage = st->stat == GetHighestStatId(cv->battlerDef) ? -1 : 0;
+                {
+                    enum Stat first = GetHighestStatId(cv->battlerDef);
+                    bool32 zLeach = gChosenMove == MOVE_LEACH && GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE;
+                    st->stage = (st->stat == first || (zLeach && st->stat == GetHighestStatIdExcept(cv->battlerDef, first))) ? -1 : 0;
+                }
                 else
                     st->stage = gBattleMons[cv->battlerAtk].statStages[st->stat] - DEFAULT_STAT_STAGE;
             }
@@ -471,6 +475,11 @@ static enum StatChangeResult IncreaseStat(struct BattleCalcValues *cv, struct St
 
 static void StatChanged(struct BattleCalcValues *cv, struct StatChange *st, bool32 isMaxStage)
 {
+    if (cv->move == MOVE_LEACH)
+        for (u32 i = 0; i < st->statStageAmount; i++)
+            if (st->statStageQueue[i].stat == st->stat)
+                st->statStageQueue[i].applied = TRUE;
+
     AddBattlerMoveResultFlag(cv->battlerDef, MOVE_RESULT_STAT_CHANGED);
     gBattleScripting.battler = cv->battlerDef;
     gBattleMons[cv->battlerDef].statStages[st->stat] += st->stage;

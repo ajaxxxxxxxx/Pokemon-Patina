@@ -5427,6 +5427,33 @@ bool32 ShouldUseZMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
                 if (GetMovePower(chosenMove) == 0)
                     return FALSE;
                 break;
+            case Z_EFFECT_METRONOME:
+            case Z_EFFECT_WISH_DEFENSES:
+            case Z_EFFECT_DANCE_STATS:
+            case Z_EFFECT_LEACH:
+                return TRUE;
+            case Z_EFFECT_DEFENSES_UP:
+                return IncreaseStatUpScoreContrary(battlerAtk, battlerDef, STAT_DEF, 1) > 0
+                    || IncreaseStatUpScoreContrary(battlerAtk, battlerDef, STAT_SPDEF, 1) > 0;
+            case Z_EFFECT_OFFENSES_UP:
+                return IncreaseStatUpScoreContrary(battlerAtk, battlerDef, STAT_ATK, 1) > 0
+                    || IncreaseStatUpScoreContrary(battlerAtk, battlerDef, STAT_SPATK, 1) > 0;
+            case Z_EFFECT_CRIT_UP_1:
+                return gBattleMons[battlerAtk].volatiles.criticalHitBoost < CRIT_BOOST_TWO_STAGES;
+            case Z_EFFECT_CURE_STATUS:
+                return (gBattleMons[battlerAtk].status1 & STATUS1_ANY) != 0;
+            case Z_EFFECT_COPY_STATUS:
+                return !IsBattlerAlly(battlerAtk, battlerDef) && (gBattleMons[battlerAtk].status1 & STATUS1_ANY)
+                    && !(gBattleMons[battlerDef].status1 & STATUS1_ANY);
+            case Z_EFFECT_SWAP_STAGES:
+                return CountPositiveStatStages(battlerDef) + CountNegativeStatStages(battlerAtk)
+                     > CountPositiveStatStages(battlerAtk) + CountNegativeStatStages(battlerDef);
+            case Z_EFFECT_HEAL_TARGET:
+                return !IsBattlerAtMaxHp(IsBattlerAlly(battlerAtk, battlerDef) ? battlerDef : battlerAtk);
+            case Z_EFFECT_RESET_SIDE:
+                return CountNegativeStatStages(battlerAtk) > 0
+                    || (HasPartnerIgnoreFlags(battlerAtk) && CountNegativeStatStages(GetPartnerBattler(battlerAtk)) > 0);
+            case Z_EFFECT_RESET_AFTER:
             case Z_EFFECT_RESET_STATS:
                 if (CountNegativeStatStages(battlerAtk) > 1)
                     return TRUE;

@@ -5421,13 +5421,18 @@ bool32 IsBattlerTerrainAffected(enum BattlerId battler, enum Ability ability, en
 
 enum Stat GetHighestStatId(enum BattlerId battler)
 {
-    enum Stat highestId = STAT_ATK;
-    bool32 wonderRoom = (gFieldStatuses & STATUS_FIELD_WONDER_ROOM) != 0;
-    u32 highestStat = gBattleMons[battler].attack;
+    return GetHighestStatIdExcept(battler, STAT_HP);
+}
 
-    for (enum Stat stat = STAT_DEF; stat < NUM_STATS; stat++)
+enum Stat GetHighestStatIdExcept(enum BattlerId battler, enum Stat excluded)
+{
+    enum Stat highestId = STAT_HP;
+    bool32 wonderRoom = (gFieldStatuses & STATUS_FIELD_WONDER_ROOM) != 0;
+    u32 highestStat = 0;
+
+    for (enum Stat stat = STAT_ATK; stat < NUM_STATS; stat++)
     {
-        if (stat == STAT_SPEED)
+        if (stat == STAT_SPEED || stat == excluded)
             continue;
 
         u32 statVal;
@@ -5456,7 +5461,7 @@ enum Stat GetHighestStatId(enum BattlerId battler)
         }
     }
 
-    if (gBattleMons[battler].speed > highestStat)
+    if (excluded != STAT_SPEED && gBattleMons[battler].speed > highestStat)
         highestId = STAT_SPEED;
 
     return highestId;

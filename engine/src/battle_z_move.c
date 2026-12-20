@@ -129,6 +129,37 @@ static const u8 sText_HealAllyHP[] = _("Heal Replacement HP");
 static const u8 sText_PowerColon[] = _("Power: ");
 static const u8 sText_NoAdditionalEffect[] = _("No Additional Effect");
 
+static const u8 sText_UnownMetronome[] = _("++ Self, -- Foe");
+static const u8 *const sPatinaZEffects[] =
+{
+    [Z_EFFECT_RESET_AFTER] = COMPOUND_STRING("Reset After Boost"),
+    [Z_EFFECT_DEFENSES_UP] = COMPOUND_STRING("+ Def & Sp. Def"),
+    [Z_EFFECT_CURE_STATUS] = COMPOUND_STRING("Cure Status"),
+    [Z_EFFECT_LEACH] = COMPOUND_STRING("Leach Top 2 Stats"),
+    [Z_EFFECT_METRONOME] = COMPOUND_STRING("Random Z-Attack"),
+    [Z_EFFECT_SWAP_STAGES] = COMPOUND_STRING("Swap Stat Stages"),
+    [Z_EFFECT_HEAL_TARGET] = COMPOUND_STRING("Heal Target"),
+    [Z_EFFECT_COPY_STATUS] = COMPOUND_STRING("Copy Status"),
+    [Z_EFFECT_OFFENSES_UP] = COMPOUND_STRING("+ Atk & Sp. Atk"),
+    [Z_EFFECT_CRIT_UP_1] = COMPOUND_STRING("+ Critical Chance"),
+    [Z_EFFECT_WISH_DEFENSES] = COMPOUND_STRING("+ Ally Defenses"),
+    [Z_EFFECT_DANCE_STATS] = COMPOUND_STRING("+ Ally Stats"),
+    [Z_EFFECT_RESET_SIDE] = COMPOUND_STRING("Reset Side Drops"),
+};
+
+bool32 IsUnownZMetronome(enum BattlerId battler)
+{
+    return gBattleMons[battler].item == ITEM_MAGICIUM_Z
+        && SpeciesToNationalPokedexNum(gBattleMons[battler].species) == NATIONAL_DEX_UNOWN;
+}
+
+void ResetLoweredZStats(enum BattlerId battler)
+{
+    for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
+        if (gBattleMons[battler].statStages[stat] < DEFAULT_STAT_STAGE)
+            gBattleMons[battler].statStages[stat] = DEFAULT_STAT_STAGE;
+}
+
 // Functions
 bool32 IsZMove(enum Move move)
 {
@@ -347,7 +378,7 @@ bool32 MoveSelectionDisplayZMove(enum Move zmove, enum BattlerId battler)
                 gDisplayedStringBattle[0] = CHAR_PLUS;
                 gDisplayedStringBattle[1] = 0;
                 gDisplayedStringBattle[2] = EOS;
-                PREPARE_STAT_BUFFER(gBattleTextBuff1, zEffect - Z_EFFECT_ATK_UP_1 + 1);
+                PREPARE_STAT_BUFFER(gBattleTextBuff1, (zEffect - Z_EFFECT_ATK_UP_1) / 3 + STAT_ATK);
                 ExpandBattleTextBuffPlaceholders(gBattleTextBuff1, gDisplayedStringBattle + 2);
                 break;
             case Z_EFFECT_ATK_UP_2:
@@ -361,7 +392,7 @@ bool32 MoveSelectionDisplayZMove(enum Move zmove, enum BattlerId battler)
                 gDisplayedStringBattle[1] = CHAR_PLUS;
                 gDisplayedStringBattle[2] = 0;
                 gDisplayedStringBattle[3] = EOS;
-                PREPARE_STAT_BUFFER(gBattleTextBuff1, zEffect - Z_EFFECT_ATK_UP_2 + 1);
+                PREPARE_STAT_BUFFER(gBattleTextBuff1, (zEffect - Z_EFFECT_ATK_UP_2) / 3 + STAT_ATK);
                 ExpandBattleTextBuffPlaceholders(gBattleTextBuff1, gDisplayedStringBattle + 3);
                 break;
             case Z_EFFECT_ATK_UP_3:
@@ -376,11 +407,15 @@ bool32 MoveSelectionDisplayZMove(enum Move zmove, enum BattlerId battler)
                 gDisplayedStringBattle[2] = CHAR_PLUS;
                 gDisplayedStringBattle[3] = 0;
                 gDisplayedStringBattle[4] = EOS;
-                PREPARE_STAT_BUFFER(gBattleTextBuff1, zEffect - Z_EFFECT_ATK_UP_3 + 1);
+                PREPARE_STAT_BUFFER(gBattleTextBuff1, (zEffect - Z_EFFECT_ATK_UP_3) / 3 + STAT_ATK);
                 ExpandBattleTextBuffPlaceholders(gBattleTextBuff1, gDisplayedStringBattle + 4);
                 break;
             default:
-                if (B_SHOW_USELESS_Z_MOVE_INFO == TRUE)
+                if (zEffect == Z_EFFECT_METRONOME && IsUnownZMetronome(battler))
+                    StringCopy(gDisplayedStringBattle, sText_UnownMetronome);
+                else if (zEffect < ARRAY_COUNT(sPatinaZEffects) && sPatinaZEffects[zEffect] != NULL)
+                    StringCopy(gDisplayedStringBattle, sPatinaZEffects[zEffect]);
+                else if (B_SHOW_USELESS_Z_MOVE_INFO == TRUE)
                     StringCopy(gDisplayedStringBattle, sText_NoAdditionalEffect);
                 break;
             }
@@ -476,12 +511,43 @@ void SetZEffect(const u8 *nextInstr)
 
     switch (effect)
     {
-    case Z_EFFECT_RESET_STATS:
-        for (i = 0; i < NUM_BATTLE_STATS - 1; i++)
+    case Z_EFFECT_METRONOME:
+        if (!IsUnownZMetronome(gBattlerAttacker))
         {
-            if (gBattleMons[gBattlerAttacker].statStages[i] < DEFAULT_STAT_STAGE)
-                gBattleMons[gBattlerAttacker].statStages[i] = DEFAULT_STAT_STAGE;
+            gBattlescriptCurrInstr = nextInstr;
+            break;
         }
+        {
+            // Resolve an opposing slot before drawing the ordinary submove.
+            enum BattlerId foe = gBattlerTarget;
+            if (foe >= gBattlersCount || GetBattlerSide(foe) == GetBattlerSide(gBattlerAttacker) || !IsBattlerAlive(foe))
+                foe = GetBattleMoveTarget(MOVE_METRONOME, TARGET_DEPENDS);
+            for (i = STAT_ATK; i < NUM_STATS; i++)
+            {
+                SetStatChange(gBattlerAttacker, i, 2);
+                SetStatChange(foe, i, -2);
+            }
+        }
+        BattleScriptPush(nextInstr);
+        gBattlescriptCurrInstr = BattleScript_MoveEffectStatChange;
+        break;
+    case Z_EFFECT_DEFENSES_UP:
+    case Z_EFFECT_OFFENSES_UP:
+        SetStatChange(gBattlerAttacker, effect == Z_EFFECT_DEFENSES_UP ? STAT_DEF : STAT_ATK, 1);
+        SetStatChange(gBattlerAttacker, effect == Z_EFFECT_DEFENSES_UP ? STAT_SPDEF : STAT_SPATK, 1);
+        BattleScriptPush(nextInstr);
+        gBattlescriptCurrInstr = BattleScript_MoveEffectStatChange;
+        break;
+    case Z_EFFECT_CURE_STATUS:
+        gBattlescriptCurrInstr = nextInstr;
+        if (gBattleMons[gBattlerAttacker].status1 & STATUS1_ANY)
+            BattleScriptCall(BattleScript_ZCureStatus);
+        break;
+    case Z_EFFECT_RESET_SIDE:
+    case Z_EFFECT_RESET_STATS:
+        if (effect == Z_EFFECT_RESET_SIDE && IsDoubleBattle() && IsBattlerAlive(GetPartnerBattler(gBattlerAttacker)))
+            ResetLoweredZStats(GetPartnerBattler(gBattlerAttacker));
+        ResetLoweredZStats(gBattlerAttacker);
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_Z_RESET_STATS;
         BattleScriptPush(nextInstr);
         gBattlescriptCurrInstr = BattleScript_ZEffectPrintString;
@@ -514,10 +580,16 @@ void SetZEffect(const u8 *nextInstr)
         }
         break;
     }
+    case Z_EFFECT_CRIT_UP_1:
     case Z_EFFECT_BOOST_CRITS:
-        if (!gBattleMons[gBattlerAttacker].volatiles.criticalHitBoost)
+        if (effect == Z_EFFECT_CRIT_UP_1
+            ? gBattleMons[gBattlerAttacker].volatiles.criticalHitBoost < CRIT_BOOST_TWO_STAGES
+            : !gBattleMons[gBattlerAttacker].volatiles.criticalHitBoost)
         {
-            gBattleMons[gBattlerAttacker].volatiles.criticalHitBoost = CRIT_BOOST_TWO_STAGES;
+            if (effect == Z_EFFECT_CRIT_UP_1)
+                gBattleMons[gBattlerAttacker].volatiles.criticalHitBoost++;
+            else
+                gBattleMons[gBattlerAttacker].volatiles.criticalHitBoost = CRIT_BOOST_TWO_STAGES;
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_Z_BOOST_CRITS;
             BattleScriptPush(nextInstr);
             gBattlescriptCurrInstr = BattleScript_ZEffectPrintString;
@@ -534,10 +606,14 @@ void SetZEffect(const u8 *nextInstr)
         BattleScriptPush(nextInstr);
         gBattlescriptCurrInstr = BattleScript_ZEffectPrintString;
         break;
+    case Z_EFFECT_HEAL_TARGET:
     case Z_EFFECT_RECOVER_HP:
-        if (gBattleMons[gBattlerAttacker].hp != gBattleMons[gBattlerAttacker].maxHP)
+    {
+        enum BattlerId recipient = effect == Z_EFFECT_HEAL_TARGET ? gBattlerTarget : gBattlerAttacker;
+        if (recipient < gBattlersCount && IsBattlerAlive(recipient) && !IsBattlerAtMaxHp(recipient))
         {
-            SetHealAmount(gBattlerAttacker, gBattleMons[gBattlerAttacker].maxHP);
+            gBattleScripting.battler = recipient;
+            SetHealAmount(recipient, gBattleMons[recipient].maxHP);
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_Z_RECOVER_HP;
             BattleScriptPush(nextInstr);
             gBattlescriptCurrInstr = BattleScript_RecoverHPZMove;
@@ -547,6 +623,7 @@ void SetZEffect(const u8 *nextInstr)
             gBattlescriptCurrInstr += Z_EFFECT_BS_LENGTH;
         }
         break;
+    }
     case Z_EFFECT_RESTORE_REPLACEMENT_HP:
         gBattleStruct->battlerState[gBattlerAttacker].zMoveHealReplacement = TRUE;
         BattleScriptPush(nextInstr);

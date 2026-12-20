@@ -1091,7 +1091,7 @@ SINGLE_BATTLE_TEST("Patina: Z-Metronome resolves the called attack rather than t
     GIVEN {
         ASSUME(GetMoveType(MOVE_METRONOME) == TYPE_MAGIC);
         ASSUME(GetMoveType(calledMove) == calledType);
-        PLAYER(SPECIES_UNOWN) { Item(ITEM_MAGICIUM_Z); }
+        PLAYER(SPECIES_CLEFAIRY) { Item(ITEM_MAGICIUM_Z); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_METRONOME, gimmick: GIMMICK_Z_MOVE, WITH_RNG(RNG_METRONOME, calledMove)); }

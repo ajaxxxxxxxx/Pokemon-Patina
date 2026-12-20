@@ -106,7 +106,8 @@ struct ProtectStruct
 
 struct StatStages
 {
-    u8 stat:7;
+    u8 stat:6;
+    u8 applied:1;
     u8 done:1;
     s8 stage;
 };
@@ -539,7 +540,9 @@ struct BattlerState
     u16 isFirstTurn:2; // Starts at 2 on switch in and counts down during end turn
     u32 substituteBlocked:1;
     u16 toxicChainActivates:1;
-    u16 padding:6;
+    u16 zHealingWish:1;
+    u16 zLunarDance:1;
+    u16 padding:4;
     // End of Word
 };
 
