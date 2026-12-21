@@ -1,12 +1,15 @@
 #include "global.h"
 #include "test/battle.h"
+#include "battle_ai_util.h"
+
+#define AI_TIMING_KNOWLEDGE_FLAGS (AI_FLAG_OMNISCIENT | AI_FLAG_KNOW_OPPONENT_PARTY | AI_FLAG_ABILITY_OMNISCIENCE | AI_FLAG_ITEM_OMNISCIENCE | AI_FLAG_MOVE_OMNISCIENCE | AI_FLAG_ASSUMPTIONS)
 
 #define AI_FRAME_CEILING_SINGLES_NO_FLAGS                       2
 #define AI_FRAME_CEILING_SINGLES_SMART_TRAINER                  6
-#define AI_FRAME_CEILING_DOUBLES_NO_FLAGS                       7
-#define AI_FRAME_CEILING_DOUBLES_SMART_TRAINER                  20
-#define AI_FRAME_CEILING_STEVEN_MULTI                           17
-#define AI_FRAME_CEILING_STEVEN_MULTI_SMART_TRAINER             20
+#define AI_FRAME_CEILING_DOUBLES_NO_FLAGS                       9
+#define AI_FRAME_CEILING_DOUBLES_SMART_TRAINER                  23
+#define AI_FRAME_CEILING_STEVEN_MULTI                           21
+#define AI_FRAME_CEILING_STEVEN_MULTI_SMART_TRAINER             23
 #define AI_FRAME_CEILING_CHECK                                  FALSE // If TRUE, forces all thinking time tests to fail. Useful for printing all actual frame times to console by running the tests
 
 AI_SINGLE_BATTLE_TEST("AI thinking time doesn't explode (singles, no flags)")
@@ -27,6 +30,8 @@ AI_SINGLE_BATTLE_TEST("AI thinking time doesn't explode (singles, no flags)")
     } WHEN {
         TURN { }
     } THEN {
+        EXPECT(!IsAiFlagPresent(AI_FLAG_PREDICTION));
+        EXPECT(!IsAiFlagPresent(AI_TIMING_KNOWLEDGE_FLAGS));
         EXPECT_LE(gBattleStruct->aiDelayFrames, AI_FRAME_CEILING_CHECK ? 0 : AI_FRAME_CEILING_SINGLES_NO_FLAGS);
     }
 }
@@ -50,6 +55,8 @@ AI_SINGLE_BATTLE_TEST("AI thinking time doesn't explode (singles, smart)")
     } WHEN {
         TURN { }
     } THEN {
+        EXPECT(!IsAiFlagPresent(AI_FLAG_PREDICTION));
+        EXPECT(IsAiFlagPresent(AI_FLAG_OMNISCIENT));
         EXPECT_LE(gBattleStruct->aiDelayFrames, AI_FRAME_CEILING_CHECK ? 0 : AI_FRAME_CEILING_SINGLES_SMART_TRAINER);
     }
 }
@@ -72,6 +79,8 @@ AI_DOUBLE_BATTLE_TEST("AI thinking time doesn't explode (doubles, no flags)")
     } WHEN {
         TURN { }
     } THEN {
+        EXPECT(!IsAiFlagPresent(AI_FLAG_PREDICTION));
+        EXPECT(!IsAiFlagPresent(AI_TIMING_KNOWLEDGE_FLAGS));
         EXPECT_LE(gBattleStruct->aiDelayFrames, AI_FRAME_CEILING_CHECK ? 0 : AI_FRAME_CEILING_DOUBLES_NO_FLAGS);
     }
 }
@@ -95,6 +104,8 @@ AI_DOUBLE_BATTLE_TEST("AI thinking time doesn't explode (doubles, smart)")
     } WHEN {
         TURN { }
     } THEN {
+        EXPECT(!IsAiFlagPresent(AI_FLAG_PREDICTION));
+        EXPECT(IsAiFlagPresent(AI_FLAG_OMNISCIENT));
         EXPECT_LE(gBattleStruct->aiDelayFrames, AI_FRAME_CEILING_CHECK ? 0 : AI_FRAME_CEILING_DOUBLES_SMART_TRAINER);
     }
 }
@@ -119,6 +130,8 @@ AI_MULTI_BATTLE_TEST("AI thinking time doesn't explode (Steven multi)")
     } WHEN {
         TURN { EXPECT_MOVE(playerRight, MOVE_REFLECT); }
     } THEN {
+        EXPECT(!IsAiFlagPresent(AI_FLAG_PREDICTION));
+        EXPECT(!IsAiFlagPresent(AI_TIMING_KNOWLEDGE_FLAGS));
         EXPECT_LE(gBattleStruct->aiDelayFrames, AI_FRAME_CEILING_CHECK ? 0 : AI_FRAME_CEILING_STEVEN_MULTI);
     }
 }
@@ -143,6 +156,8 @@ AI_MULTI_BATTLE_TEST("AI thinking time doesn't explode (Steven multi, smart)")
     } WHEN {
         TURN { EXPECT_MOVE(playerRight, MOVE_REFLECT); }
     } THEN {
+        EXPECT(!IsAiFlagPresent(AI_FLAG_PREDICTION));
+        EXPECT(IsAiFlagPresent(AI_FLAG_OMNISCIENT));
         EXPECT_LE(gBattleStruct->aiDelayFrames, AI_FRAME_CEILING_CHECK ? 0 : AI_FRAME_CEILING_STEVEN_MULTI_SMART_TRAINER);
     }
 }

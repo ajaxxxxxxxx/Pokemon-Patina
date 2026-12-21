@@ -14,19 +14,20 @@ SINGLE_BATTLE_TEST("Telekinesis makes the target unable to avoid any attacks mad
         #else
         ASSUME_STAT_CHANGE(MOVE_MINIMIZE, evasion: +1);
         #endif
-        ASSUME(GetMoveAccuracy(MOVE_SCREECH) < 100);
+        ASSUME(GetMoveAccuracy(MOVE_TOXIC) > 0 && GetMoveAccuracy(MOVE_TOXIC) < 100);
+        ASSUME(GetMoveNonVolatileStatus(MOVE_TOXIC) == MOVE_EFFECT_TOXIC);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_TELEKINESIS); MOVE(opponent, MOVE_MINIMIZE); }
-        TURN { MOVE(player, MOVE_SCREECH, hit:FALSE); }
+        TURN { MOVE(player, MOVE_TOXIC, hit:FALSE); }
     } SCENE {
         MESSAGE("Wobbuffet used Telekinesis!");
         MESSAGE("The opposing Wynaut was hurled into the air!");
         MESSAGE("The opposing Wynaut used Minimize!");
-        MESSAGE("Wobbuffet used Screech!");
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCREECH, player);
-        NOT MESSAGE("The opposing Wynaut avoided the attack!");
+        MESSAGE("Wobbuffet used Toxic!");
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_TOXIC, player);
+        STATUS_ICON(opponent, badPoison: TRUE);
     }
 }
 

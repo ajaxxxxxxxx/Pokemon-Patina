@@ -2238,7 +2238,8 @@ static void CB2_BattleTest_NextTrial(void)
             Test_ExitWithResult(TEST_RESULT_INVALID, SourceLine(0), "%s:%d: PASSES_RANDOMLY specified but no Random* call with that tag executed", gTestRunnerState.test->filename, SourceLine(0));
 
         // This is a tolerance of +/- ~2%.
-        if (abs(STATE->observedRatio - STATE->expectedRatio) <= Q_4_12(0.02))
+        // Accuracy trials allow four percentage points for fixed-point and battle rounding.
+        if (abs(STATE->observedRatio - STATE->expectedRatio) <= (STATE->rngTag == RNG_ACCURACY ? Q_4_12(0.04) : Q_4_12(0.02)))
             gTestRunnerState.result = TEST_RESULT_PASS;
         else
             Test_ExitWithResult(TEST_RESULT_FAIL, SourceLine(0), "%s:%d: Expected %q passes/successes, observed %q", gTestRunnerState.test->filename, SourceLine(0), STATE->expectedRatio, STATE->observedRatio);

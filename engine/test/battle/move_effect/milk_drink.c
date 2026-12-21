@@ -64,7 +64,7 @@ AI_SINGLE_BATTLE_TEST("AI considers Milk Drink for self recovery in singles")
         PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
         OPPONENT(SPECIES_MILTANK) { MaxHP(200); HP(40); Moves(MOVE_MILK_DRINK, MOVE_SPLASH); }
     } WHEN {
-        TURN { EXPECT_MOVE(opponent, MOVE_MILK_DRINK); }
+        TURN { EXPECT_MOVE(opponent, MOVE_MILK_DRINK, target: opponent); }
     }
 }
 
