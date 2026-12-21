@@ -30,7 +30,7 @@ SINGLE_BATTLE_TEST("Patina Extremophile cures burn, Frozen and Frostbite when ac
     PARAMETRIZE { status = STATUS1_FROSTBITE; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Status1(status); }
+        PLAYER(SPECIES_WOBBUFFET) { Status1(status); Speed(100); }
         OPPONENT(SPECIES_TURTONATOR) { Ability(ABILITY_EXTREMOPHILE); Speed(200); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SKILL_SWAP); }

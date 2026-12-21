@@ -40,7 +40,7 @@ SINGLE_BATTLE_TEST("Patina Z-Leach drains two distinct stats and only rewards su
     PARAMETRIZE { ability = ABILITY_TELEPATHY; }
     PARAMETRIZE { ability = ABILITY_HYPER_CUTTER; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_ACIDIUM_Z); }
+        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_ACIDIUM_Z); Speed(200); }
         OPPONENT(SPECIES_WOBBUFFET) { Ability(ability); Attack(150); Defense(60); SpAttack(50); SpDefense(40); Speed(130); }
     } WHEN {
         TURN { MOVE(player, MOVE_LEACH, gimmick: GIMMICK_Z_MOVE, hit: TRUE); }
@@ -80,8 +80,10 @@ SINGLE_BATTLE_TEST("Patina Unown Z-Metronome calls one ordinary attack or status
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ZMOVE_ACTIVATE, player);
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, player);
         ANIMATION(ANIM_TYPE_MOVE, called, player);
-        NOT ANIMATION(ANIM_TYPE_MOVE, called, player);
-        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, player);
+        NONE_OF {
+            ANIMATION(ANIM_TYPE_MOVE, called, player);
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, player);
+        }
     } THEN {
         EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + (called == MOVE_SWORDS_DANCE ? 4 : 2));
         EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 2);
