@@ -3704,6 +3704,14 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                     case MON_FEMALE: StringAppend(gStringVar4, COMPOUND_STRING("Female")); break;
                     }
                     break;
+                case IF_STATUS_MASK:
+                    if (evolutions[i].params[j].arg1 == STATUS1_CORRODED)
+                        StringAppend(gStringVar4, COMPOUND_STRING("Corroded"));
+                    else if (evolutions[i].params[j].arg1 == STATUS1_PSN_ANY)
+                        StringAppend(gStringVar4, COMPOUND_STRING("Poisoned"));
+                    else
+                        StringAppend(gStringVar4, COMPOUND_STRING("Status condition"));
+                    break;
                 case IF_PATINA_POISONED:
                     StringAppend(gStringVar4, COMPOUND_STRING("Poisoned"));
                     break;
