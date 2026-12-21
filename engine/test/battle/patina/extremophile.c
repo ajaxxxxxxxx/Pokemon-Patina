@@ -10,7 +10,7 @@ SINGLE_BATTLE_TEST("Patina Extremophile blocks burn, Frozen and Frostbite but pe
     PARAMETRIZE { effect = MOVE_EFFECT_FROSTBITE; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_EXTREMOPHILE); }
+        PLAYER(SPECIES_CRADILY) { Ability(ABILITY_EXTREMOPHILE); }
         OPPONENT(SPECIES_MAGIKARP);
     } WHEN {
         TURN { MOVE(opponent, MOVE_WILL_O_WISP, hit: TRUE); }
@@ -31,7 +31,7 @@ SINGLE_BATTLE_TEST("Patina Extremophile cures burn, Frozen and Frostbite when ac
 
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) { Status1(status); }
-        OPPONENT(SPECIES_MAGIKARP) { Ability(ABILITY_EXTREMOPHILE); Speed(200); }
+        OPPONENT(SPECIES_TURTONATOR) { Ability(ABILITY_EXTREMOPHILE); Speed(200); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SKILL_SWAP); }
     } THEN {
@@ -50,7 +50,7 @@ SINGLE_BATTLE_TEST("Patina Extremophile blocks rolled and guaranteed critical hi
 
     GIVEN {
         PLAYER(SPECIES_PINSIR) { Ability(bypass ? ABILITY_MOLD_BREAKER : ABILITY_HYPER_CUTTER); }
-        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_EXTREMOPHILE); }
+        OPPONENT(SPECIES_CRADILY) { Ability(ABILITY_EXTREMOPHILE); }
     } WHEN {
         TURN { MOVE(player, move, hit: TRUE, criticalHit: TRUE); }
     } SCENE {

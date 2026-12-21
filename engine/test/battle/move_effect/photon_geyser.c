@@ -38,11 +38,11 @@ SINGLE_BATTLE_TEST("Photon Geyser can be countered if it is a physical move")
     }
 }
 
-SINGLE_BATTLE_TEST("Photon Geyser ignores ignorable Abilities like Battle Armor")
+SINGLE_BATTLE_TEST("Photon Geyser ignores ignorable Abilities like Extremophile")
 {
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_LAPRAS) { Ability(ABILITY_SHELL_ARMOR); }
+        OPPONENT(SPECIES_LAPRAS) { Ability(ABILITY_EXTREMOPHILE); }
     } WHEN {
         TURN { MOVE(player, MOVE_PHOTON_GEYSER, criticalHit: TRUE); }
     } SCENE {
