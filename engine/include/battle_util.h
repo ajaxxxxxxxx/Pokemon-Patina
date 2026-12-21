@@ -153,6 +153,11 @@ bool32 IsMoveMakingContact(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 bool32 IsBattlerGrounded(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect);
 u32 GetMoveSlot(enum Move *moves, enum Move move);
 u32 GetBattlerWeight(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect);
+static inline bool32 AbilityBlocksCriticalHits(enum Ability ability)
+{
+    return ability == ABILITY_BATTLE_ARMOR || ability == ABILITY_SHELL_ARMOR || ability == ABILITY_EXTREMOPHILE;
+}
+
 u32 GetCriticalHitOdds(u32 critChance);
 s32 CalcCritChanceStage(struct DamageContext *ctx);
 s32 CalcCritChanceStageGen1(struct DamageContext *ctx);

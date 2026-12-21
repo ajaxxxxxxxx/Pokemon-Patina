@@ -5716,7 +5716,7 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         }
         else if (abilityDef == ABILITY_WATER_VEIL || abilityDef == ABILITY_WATER_BUBBLE || abilityDef == ABILITY_DAMP
               || abilityDef == ABILITY_FLASH_FIRE || abilityDef == ABILITY_HEATPROOF
-              || abilityDef == ABILITY_THICK_BARK || abilityDef == ABILITY_THICK_FAT
+              || abilityDef == ABILITY_THICK_BARK || abilityDef == ABILITY_THICK_FAT || abilityDef == ABILITY_EXTREMOPHILE
               || abilityDef == ABILITY_OVERCOAT)
         {
             abilityAffected = TRUE;
@@ -5768,7 +5768,7 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         {
             battleScript = BattleScript_DoesntAffectScripting;
         }
-        else if (abilityDef == ABILITY_MAGMA_ARMOR || abilityDef == ABILITY_THICK_BARK)
+        else if (abilityDef == ABILITY_MAGMA_ARMOR || abilityDef == ABILITY_THICK_BARK || abilityDef == ABILITY_EXTREMOPHILE)
         {
             abilityAffected = TRUE;
             battleScript = BattleScript_DoesntAffectScripting;
@@ -8396,7 +8396,7 @@ s32 CalcCritChanceStage(struct DamageContext *ctx)
             critChance = ARRAY_COUNT(sCriticalHitOdds) - 1;
     }
 
-    if (critChance != CRITICAL_HIT_BLOCKED && (ctx->abilities[ctx->battlerDef] == ABILITY_BATTLE_ARMOR || ctx->abilities[ctx->battlerDef] == ABILITY_SHELL_ARMOR))
+    if (critChance != CRITICAL_HIT_BLOCKED && AbilityBlocksCriticalHits(ctx->abilities[ctx->battlerDef]))
     {
         // Record ability only if move had 100% chance to get a crit
         if (ctx->updateFlags)
@@ -8448,7 +8448,7 @@ s32 CalcCritChanceStageGen1(struct DamageContext *ctx)
     if (critChance > 255)
         critChance = 255;
 
-    if (ctx->abilities[ctx->battlerDef] == ABILITY_BATTLE_ARMOR || ctx->abilities[ctx->battlerDef] == ABILITY_SHELL_ARMOR)
+    if (AbilityBlocksCriticalHits(ctx->abilities[ctx->battlerDef]))
     {
         if (ctx->updateFlags)
             RecordAbilityBattle(ctx->battlerDef, ctx->abilities[ctx->battlerDef]);
@@ -9488,6 +9488,7 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
             break;
         }
         break;
+    case ABILITY_EXTREMOPHILE:
     case ABILITY_THICK_BARK:
         if (gBattleMons[battler].status1 & STATUS1_BURN)
         {

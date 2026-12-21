@@ -1772,7 +1772,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             ADJUST_SCORE(-10);
         return score;
     case MOVE_APPRAISAL:
-        if (gBattleMons[battlerDef].volatiles.appraised || effectiveDef == ABILITY_SHELL_ARMOR || effectiveDef == ABILITY_BATTLE_ARMOR
+        if (gBattleMons[battlerDef].volatiles.appraised || AbilityBlocksCriticalHits(effectiveDef)
          || (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_LUCKY_CHANT))
             ADJUST_SCORE(-10);
         return score;
@@ -2576,7 +2576,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     case EFFECT_LASER_FOCUS:
         if (gBattleMons[battlerAtk].volatiles.laserFocusTimer > 0)
             ADJUST_SCORE(-10);
-        else if (aiData->abilities[battlerDef] == ABILITY_SHELL_ARMOR || aiData->abilities[battlerDef] == ABILITY_BATTLE_ARMOR)
+        else if (AbilityBlocksCriticalHits(aiData->abilities[battlerDef]))
             ADJUST_SCORE(-8);
         break;
     case EFFECT_SKETCH:

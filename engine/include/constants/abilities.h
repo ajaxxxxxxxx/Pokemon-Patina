@@ -360,6 +360,7 @@ enum __attribute__((packed)) Ability
     ABILITY_SPELL_PRISM,
     ABILITY_AUSPEX,
     ABILITY_AMPLIFIER,
+    ABILITY_EXTREMOPHILE,
     ABILITIES_COUNT,
 };
 

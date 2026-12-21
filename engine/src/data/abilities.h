@@ -2637,6 +2637,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 10,
     },
 
+    [ABILITY_EXTREMOPHILE] =
+    {
+        .name = _("Extremophile"),
+        .description = COMPOUND_STRING("Blocks burn, ice status & crits."),
+        .aiRating = 5,
+        .breakable = TRUE,
+    },
+
     [ABILITY_AMPLIFIER] =
     {
         .name = _("Amplifier"),
