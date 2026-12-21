@@ -1,0 +1,74 @@
+name: Patina Regression Tests
+on:
+  push:
+    paths:
+      - '.github/patina-regression-request.txt'
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Test coverage
+        type: choice
+        options:
+          - patina
+          - all
+          - types
+          - codenames
+        default: patina
+permissions:
+  contents: read
+concurrency:
+  group: patina-regression-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Eeveelution learnsets
+        run: python3 tools/test_patina_eeveelutions.py
+      - name: Generate Patina codename
+        id: codename
+        run: python3 tools/enigma_codename.py --github-output "$GITHUB_OUTPUT" --output engine/codename.txt
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3
+      - name: Install Poryscript
+        run: |
+          if find engine/data -name '*.pory' -type f -print -quit | grep -q .; then
+            python3 tools/pory/install.py poryscript
+          fi
+      - name: Run selected native tests
+        working-directory: engine
+        env:
+          SUITE: ${{ inputs.suite }}
+        run: |
+          set -o pipefail
+          chmod +x tools/mgba/mgba-rom-test
+          if [ -z "$SUITE" ]; then
+            SUITE=$(sed -n 's/^suite=//p' ../.github/patina-regression-request.txt | head -n 1)
+            SUITE=${SUITE:-patina}
+          fi
+          case "$SUITE" in
+            patina|all|types|codenames) ;;
+            *) echo "::error::Unknown regression suite: $SUITE"; exit 1 ;;
+          esac
+          echo "Selected regression suite: $SUITE"
+          if [ "$SUITE" = all ]; then
+            make -j2 check 2>&1 | tee patina-regression.log
+          elif [ "$SUITE" = types ]; then
+            make -j2 check PATINA_TEST_CATEGORY=types TESTS="Patina exhaustive standard and inverse type effectiveness" 2>&1 | tee patina-regression.log
+          elif [ "$SUITE" = codenames ]; then
+            make -j2 check PATINA_TEST_CATEGORY=codenames TESTS="Patina Enigma codename banks and random generator fit dialogue" 2>&1 | tee patina-regression.log
+          else
+            make -j2 check TESTS="Patina" 2>&1 | tee patina-regression.log
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: patina-regression-${{ steps.codename.outputs.slug }}
+          path: |
+            engine/patina-regression.log
+            engine/codename.txt
+          if-no-files-found: warn

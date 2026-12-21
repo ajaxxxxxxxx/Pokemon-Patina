@@ -490,7 +490,6 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 601-700")
         // tests exist elsewhere
         case EFFECT_STAT_CHANGE:
         case EFFECT_STUFF_CHEEKS:
-        case EFFECT_GEOMANCY:
         case EFFECT_TERRAIN:
 
         // Skipped on purpose.
@@ -612,6 +611,8 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 801-900")
 
     for (u32 j = moveStart + 1; j <= moveCap; j++)
     {
+        if (j == MOVE_FOCUSING_LENS) // Dedicated matchup tests below.
+            continue;
         effect = GetMoveEffect(j);
 
         switch (effect)
@@ -654,5 +655,42 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 801-900")
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { EXPECT_MOVE(opponentLeft, move); }
+    }
+}
+
+
+AI_SINGLE_BATTLE_TEST("Focusing Lens AI values defensive setup against a physical or special attacker")
+{
+    enum Move attack;
+    PARAMETRIZE { attack = MOVE_SCRATCH; }
+    PARAMETRIZE { attack = MOVE_WATER_GUN; }
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT | AI_FLAG_STALL);
+        PLAYER(SPECIES_FERALIGATR) { Attack(150); SpAttack(150); Speed(50); Moves(attack); }
+        OPPONENT(SPECIES_UMBREON) { Ability(ABILITY_SYNCHRONIZE); MaxHP(180); HP(180); Defense(100); SpDefense(100); Speed(100); Moves(MOVE_FOCUSING_LENS, MOVE_SPLASH); }
+    } WHEN {
+        TURN { MOVE(player, attack); SCORE_GT(opponent, MOVE_FOCUSING_LENS, MOVE_SPLASH); EXPECT_MOVE(opponent, MOVE_FOCUSING_LENS); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Focusing Lens AI values special setup in sunlight")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT);
+        PLAYER(SPECIES_TORKOAL) { Ability(ABILITY_DROUGHT); MaxHP(400); HP(400); SpDefense(150); Attack(80); Speed(100); Moves(MOVE_SCRATCH); }
+        OPPONENT(SPECIES_ESPEON) { Ability(ABILITY_SYNCHRONIZE); MaxHP(200); HP(200); Defense(100); SpAttack(120); Speed(80); Moves(MOVE_FOCUSING_LENS, MOVE_CONFUSION, MOVE_SPLASH); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); SCORE_GT(opponent, MOVE_FOCUSING_LENS, MOVE_SPLASH); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Focusing Lens AI values Meteor Shower status recovery")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT);
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_STARFALL); Moves(MOVE_SPLASH); }
+        OPPONENT(SPECIES_UMBREON) { Ability(ABILITY_SYNCHRONIZE); Status1(STATUS1_BURN); Moves(MOVE_FOCUSING_LENS, MOVE_SPLASH); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SPLASH); SCORE_GT(opponent, MOVE_FOCUSING_LENS, MOVE_SPLASH); EXPECT_MOVE(opponent, MOVE_FOCUSING_LENS); }
     }
 }

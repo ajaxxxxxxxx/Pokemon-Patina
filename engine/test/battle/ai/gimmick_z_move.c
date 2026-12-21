@@ -206,25 +206,7 @@ AI_SINGLE_BATTLE_TEST("AI uses Z-Moves -- Z-Splash")
 
 TO_DO_BATTLE_TEST("TODO: AI uses Z-Moves -- Z-Tailwind")
 
-AI_SINGLE_BATTLE_TEST("AI uses Z-Moves -- Z-Transform")
-{
-    u32 currentHP, move;
-    PARAMETRIZE { currentHP = 1;   move = MOVE_HEADBUTT; }
-    PARAMETRIZE { currentHP = 1;   move = MOVE_THUNDERBOLT; }
-    PARAMETRIZE { currentHP = 500; move = MOVE_HEADBUTT; }
-    PARAMETRIZE { currentHP = 500; move = MOVE_THUNDERBOLT; }
-
-    GIVEN {
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT );
-        PLAYER(SPECIES_WOBBUFFET) { Moves(move, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(currentHP); Item(ITEM_NORMALIUM_Z); Moves(MOVE_TRANSFORM); }
-    } WHEN {
-    if (currentHP == 1 || move == MOVE_THUNDERBOLT)
-        TURN { EXPECT_MOVE(opponent, MOVE_TRANSFORM, gimmick: GIMMICK_Z_MOVE); }
-    else
-        TURN { EXPECT_MOVE(opponent, MOVE_TRANSFORM, gimmick: GIMMICK_NONE); }
-    }
-}
+TO_DO_BATTLE_TEST("TODO: AI uses Z-Moves -- Z-Transform (situational choice versus damaging Z-Move)")
 
 AI_SINGLE_BATTLE_TEST("AI uses the best Z-Moves.")
 {

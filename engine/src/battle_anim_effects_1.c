@@ -1974,6 +1974,32 @@ const union AnimCmd *const gMoonlightSparkleAnimTable[] =
     gMoonlightSparkleAnimCmds,
 };
 
+static void AnimMeteorShowerStarStep(struct Sprite *sprite)
+{
+    sprite->x += 2;
+    sprite->y += 2;
+    if (++sprite->data[0] >= 24)
+        DestroyAnimSprite(sprite);
+}
+
+static void AnimMeteorShowerStar(struct Sprite *sprite)
+{
+    CMD_ARGS(x, y);
+    sprite->x = cmd->x;
+    sprite->y = cmd->y;
+    sprite->data[0] = 0;
+    sprite->callback = AnimMeteorShowerStarStep;
+}
+
+const struct SpriteTemplate gMeteorShowerStarSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_GREEN_SPARKLE,
+    .paletteTag = ANIM_TAG_GREEN_SPARKLE,
+    .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = gMoonlightSparkleAnimTable,
+    .callback = AnimMeteorShowerStar,
+};
+
 const struct SpriteTemplate gMoonlightSparkleSpriteTemplate =
 {
     .tileTag = ANIM_TAG_GREEN_SPARKLE,
@@ -6685,7 +6711,7 @@ static void SwapBattlerMoveData(enum BattlerId battler1, enum BattlerId battler2
     u32 temp;
     enum MoveSlot moveSlotTemp;
     SWAP(gBattleStruct->chosenMovePositions[battler1], gBattleStruct->chosenMovePositions[battler2], moveSlotTemp);
-    SWAP(gChosenMoveByBattler[battler1], gChosenMoveByBattler[battler2], temp);
+    SWAP(gMoveAtSelection[battler1], gMoveAtSelection[battler2], temp);
     SWAP(gBattleStruct->moveTarget[battler1], gBattleStruct->moveTarget[battler2], temp);
     SWAP(gMoveSelectionCursor[battler1], gMoveSelectionCursor[battler2], moveSlotTemp);
     SWAP(gLockedMoves[battler1], gLockedMoves[battler2], temp);
@@ -6722,7 +6748,9 @@ static void AnimTask_AllySwitchDataSwap(u8 taskId)
 
     // Swap those back since they aren't affected by ally switch
     SWAP(gBattleStruct->battlerState[battlerAtk].storedHealingWish, gBattleStruct->battlerState[battlerPartner].storedHealingWish, temp);
+    SWAP(gBattleStruct->battlerState[battlerAtk].zHealingWish, gBattleStruct->battlerState[battlerPartner].zHealingWish, temp);
     SWAP(gBattleStruct->battlerState[battlerAtk].storedLunarDance, gBattleStruct->battlerState[battlerPartner].storedLunarDance, temp);
+    SWAP(gBattleStruct->battlerState[battlerAtk].zLunarDance, gBattleStruct->battlerState[battlerPartner].zLunarDance, temp);
 
     SWAP(gBattleSpritesDataPtr->battlerData[battlerAtk].invisible, gBattleSpritesDataPtr->battlerData[battlerPartner].invisible, temp);
     SWAP(gTransformedPersonalities[battlerAtk], gTransformedPersonalities[battlerPartner], temp);
@@ -6770,7 +6798,7 @@ static void AnimTask_AllySwitchDataSwap(u8 taskId)
         if (!IsBattlerAlly(gBattleStruct->moveTarget[battler], battlerAtk))
             continue;
 
-        if (GetMoveEffect(gChosenMoveByBattler[battler]) == EFFECT_SNIPE_SHOT || ability == ABILITY_PROPELLER_TAIL || ability == ABILITY_STALWART)
+        if (GetMoveEffect(GetBattlerChosenMove(battler)) == EFFECT_SNIPE_SHOT || ability == ABILITY_PROPELLER_TAIL || ability == ABILITY_STALWART)
             gBattleStruct->moveTarget[battler] ^= BIT_FLANK;
     }
 

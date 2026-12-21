@@ -1249,6 +1249,11 @@ static const struct SearchOptionText sDexSearchTypeOptions[] =
     {sText_DexEmptyString, gTypesInfo[TYPE_DRAGON].name},
     {sText_DexEmptyString, gTypesInfo[TYPE_DARK].name},
     {sText_DexEmptyString, gTypesInfo[TYPE_FAIRY].name},
+    {sText_DexEmptyString, gTypesInfo[TYPE_ACID].name},
+    {sText_DexEmptyString, gTypesInfo[TYPE_MAGIC].name},
+    {sText_DexEmptyString, gTypesInfo[TYPE_SOUND].name},
+    {sText_DexEmptyString, gTypesInfo[TYPE_CRYSTAL].name},
+    {sText_DexEmptyString, gTypesInfo[TYPE_COSMIC].name},
     {},
 };
 
@@ -1263,7 +1268,7 @@ static const u8 sOrderOptions[] =
     ORDER_SMALLEST,
 };
 
-static const enum Type sDexSearchTypeIds[NUMBER_OF_MON_TYPES] =
+static const enum Type sDexSearchTypeIds[] =
 {
     TYPE_NONE,
     TYPE_NORMAL,
@@ -1284,6 +1289,11 @@ static const enum Type sDexSearchTypeIds[NUMBER_OF_MON_TYPES] =
     TYPE_DRAGON,
     TYPE_DARK,
     TYPE_FAIRY,
+    TYPE_ACID,
+    TYPE_MAGIC,
+    TYPE_SOUND,
+    TYPE_CRYSTAL,
+    TYPE_COSMIC,
 };
 
 // Number pairs are the task data for tracking the cursor pos and scroll offset of each option list

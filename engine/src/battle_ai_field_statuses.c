@@ -5,6 +5,7 @@
 #include "battle_anim.h"
 #include "battle_ai_field_statuses.h"
 #include "battle_ai_util.h"
+#include "battle_util.h"
 #include "battle_ai_main.h"
 #include "battle_factory.h"
 #include "battle_setup.h"
@@ -35,6 +36,8 @@ static bool32 HasLightSensitiveMove(enum BattlerId battler);
 static enum FieldEffectOutcome BenefitsFromSun(enum BattlerId battler);
 static enum FieldEffectOutcome BenefitsFromSandstorm(enum BattlerId battler);
 static enum FieldEffectOutcome BenefitsFromAcidRain(enum BattlerId battler);
+static enum FieldEffectOutcome BenefitsFromMeteorShower(enum BattlerId battler);
+static enum FieldEffectOutcome BenefitsFromStrongWinds(enum BattlerId battler);
 static enum FieldEffectOutcome BenefitsFromHailOrSnow(enum BattlerId battler, u32 weather);
 static enum FieldEffectOutcome BenefitsFromRain(enum BattlerId battler);
 // The following functions all feed into FieldStatusChecker, which is then called by ShouldSetFieldStatus and ShouldClearFieldStatus.
@@ -43,6 +46,9 @@ static enum FieldEffectOutcome BenefitsFromElectricTerrain(enum BattlerId battle
 static enum FieldEffectOutcome BenefitsFromGrassyTerrain(enum BattlerId battler);
 static enum FieldEffectOutcome BenefitsFromMistyTerrain(enum BattlerId battler);
 static enum FieldEffectOutcome BenefitsFromPsychicTerrain(enum BattlerId battler);
+static enum FieldEffectOutcome BenefitsFromCorrosiveTerrain(enum BattlerId battler);
+static enum FieldEffectOutcome BenefitsFromEnchantedTerrain(enum BattlerId battler);
+static enum FieldEffectOutcome BenefitsFromSpookyTerrain(enum BattlerId battler);
 static enum FieldEffectOutcome BenefitsFromGravity(enum BattlerId battler);
 static enum FieldEffectOutcome BenefitsFromTrickRoom(enum BattlerId battler);
 
@@ -70,7 +76,6 @@ bool32 WeatherChecker(enum BattlerId battler, u32 weather, enum FieldEffectOutco
 
     enum SideBattlers { USER, PARTNER, COUNT };
 
-    enum SideBattlers sideBattlers = USER;
     enum FieldEffectOutcome result[COUNT] = { FIELD_EFFECT_NEUTRAL, FIELD_EFFECT_NEUTRAL };
 
     for (u32 battlerIndex = 0; battlerIndex < gBattlersCount; battlerIndex++)
@@ -78,10 +83,17 @@ bool32 WeatherChecker(enum BattlerId battler, u32 weather, enum FieldEffectOutco
         if (!IsBattlerAlive(battlerIndex) || !IsBattlerAlly(battler, battlerIndex))
             continue;
 
-        if (weather & B_WEATHER_RAIN)
+        enum SideBattlers sideBattlers = battlerIndex == battler ? USER : PARTNER;
+        if (gAiLogicData->abilities[battlerIndex] == ABILITY_FORECAST
+         && gAiLogicData->holdEffects[battlerIndex] != HOLD_EFFECT_SAFETY_GOGGLES
+         && (weather & (B_WEATHER_RAIN | B_WEATHER_SUN | B_WEATHER_ICY_ANY | B_WEATHER_SANDSTORM | B_WEATHER_ACID_RAIN | B_WEATHER_METEOR_SHOWER)))
+            result[sideBattlers] = FIELD_EFFECT_POSITIVE;
+        else if (weather & B_WEATHER_RAIN)
             result[sideBattlers] = BenefitsFromRain(battlerIndex);
         else if (weather & B_WEATHER_SUN)
             result[sideBattlers] = BenefitsFromSun(battlerIndex);
+        else if (weather & B_WEATHER_METEOR_SHOWER)
+            result[sideBattlers] = BenefitsFromMeteorShower(battlerIndex);
         else if (weather & B_WEATHER_ACID_RAIN)
             result[sideBattlers] = BenefitsFromAcidRain(battlerIndex);
         else if (weather & B_WEATHER_SANDSTORM)
@@ -89,22 +101,25 @@ bool32 WeatherChecker(enum BattlerId battler, u32 weather, enum FieldEffectOutco
         else if (weather & B_WEATHER_ICY_ANY)
             result[sideBattlers] = BenefitsFromHailOrSnow(battlerIndex, weather);
 
-        sideBattlers = PARTNER;
+        else if (weather & B_WEATHER_STRONG_WINDS)
+            result[sideBattlers] = BenefitsFromStrongWinds(battlerIndex);
     }
 
-    return result[USER] == desiredResult || result[PARTNER] == desiredResult;
+    return (result[USER] != FIELD_EFFECT_NEUTRAL ? result[USER] : result[PARTNER]) == desiredResult;
 }
 
 bool32 TerrainChecker(enum BattlerId battler, enum BattleTerrain terrain, enum FieldEffectOutcome desiredResult)
 {
     enum FieldEffectOutcome result = FIELD_EFFECT_NEUTRAL;
-    enum FieldEffectOutcome firstResult = FIELD_EFFECT_NEUTRAL;
+    enum FieldEffectOutcome userResult = FIELD_EFFECT_NEUTRAL;
+    enum FieldEffectOutcome partnerResult = FIELD_EFFECT_NEUTRAL;
 
     for (u32 battlerIndex = 0; battlerIndex < gBattlersCount; battlerIndex++)
     {
         if (!IsBattlerAlive(battlerIndex) || !IsBattlerAlly(battler, battlerIndex))
             continue;
 
+        result = FIELD_EFFECT_NEUTRAL;
         switch (terrain)
         {
         case B_TERRAIN_ELECTRIC:
@@ -119,14 +134,25 @@ bool32 TerrainChecker(enum BattlerId battler, enum BattleTerrain terrain, enum F
         case B_TERRAIN_PSYCHIC:
             result = BenefitsFromPsychicTerrain(battlerIndex);
             break;
+        case B_TERRAIN_CORROSIVE:
+            result = BenefitsFromCorrosiveTerrain(battlerIndex);
+            break;
+        case B_TERRAIN_ENCHANTED:
+            result = BenefitsFromEnchantedTerrain(battlerIndex);
+            break;
+        case B_TERRAIN_SPOOKY:
+            result = BenefitsFromSpookyTerrain(battlerIndex);
+            break;
         default:
             break;
         }
+        if (battlerIndex == battler)
+            userResult = result;
+        else
+            partnerResult = result;
     }
 
-    if (firstResult != FIELD_EFFECT_NEUTRAL)
-        return (firstResult == result) && (result == desiredResult);
-    return (result == desiredResult);
+    return (userResult != FIELD_EFFECT_NEUTRAL ? userResult : partnerResult) == desiredResult;
 }
 
 bool32 FieldStatusChecker(enum BattlerId battler, u32 fieldStatus, enum FieldEffectOutcome desiredResult)
@@ -162,7 +188,7 @@ static bool32 DoesAbilityBenefitFromWeather(enum Ability ability, u32 weather)
     switch (ability)
     {
     case ABILITY_FORECAST:
-        return (weather & (B_WEATHER_RAIN | B_WEATHER_SUN | B_WEATHER_ICY_ANY));
+        return (weather & (B_WEATHER_RAIN | B_WEATHER_SUN | B_WEATHER_ICY_ANY | B_WEATHER_SANDSTORM | B_WEATHER_ACID_RAIN | B_WEATHER_METEOR_SHOWER));
     case ABILITY_MAGIC_GUARD:
     case ABILITY_OVERCOAT:
         return (weather & B_WEATHER_DAMAGING_ANY);
@@ -270,25 +296,43 @@ static enum FieldEffectOutcome BenefitsFromSun(enum BattlerId battler)
     return FIELD_EFFECT_NEUTRAL;
 }
 
-// Acid Rain uses the same protections as end-turn weather damage.
-static bool32 IsAcidRainImmune(enum BattlerId battler)
-{
-    enum Ability ability = gAiLogicData->abilities[battler];
-    return IS_BATTLER_ANY_TYPE(battler, TYPE_ACID, TYPE_POISON, TYPE_GROUND)
-        || IS_BATTLER_OF_TYPE(battler, TYPE_WATER)
-        || ability == ABILITY_OVERCOAT || ability == ABILITY_MAGIC_GUARD
-        || gAiLogicData->holdEffects[battler] == HOLD_EFFECT_SAFETY_GOGGLES;
-}
-
 static enum FieldEffectOutcome BenefitsFromAcidRain(enum BattlerId battler)
 {
-    if (!IsAcidRainImmune(battler))
+    if (AI_TakesWeatherDamage(battler, B_WEATHER_ACID_RAIN))
         return FIELD_EFFECT_NEGATIVE;
     if (HasMoveWithEffect(battler, EFFECT_WEATHER_BALL))
         return FIELD_EFFECT_POSITIVE;
     for (enum BattlerId foe = 0; foe < gBattlersCount; foe++)
     {
-        if (IsBattlerAlive(foe) && !IsBattlerAlly(battler, foe) && !IsAcidRainImmune(foe))
+        if (IsBattlerAlive(foe) && !IsBattlerAlly(battler, foe) && AI_TakesWeatherDamage(foe, B_WEATHER_ACID_RAIN))
+            return FIELD_EFFECT_POSITIVE;
+    }
+    return FIELD_EFFECT_NEUTRAL;
+}
+
+// Meteor Shower shares its special bulk bonus with Magic, but recovery with Cosmic.
+static enum FieldEffectOutcome BenefitsFromMeteorShower(enum BattlerId battler)
+{
+    if (IS_BATTLER_OF_TYPE(battler, TYPE_COSMIC)
+     || IS_BATTLER_OF_TYPE(battler, TYPE_MAGIC)
+     || HasMoveWithEffect(battler, EFFECT_MOONLIGHT)
+     || HasMoveWithEffect(battler, EFFECT_WEATHER_BALL)
+     || (HasMove(battler, MOVE_FOCUSING_LENS) && gBattleMons[battler].status1))
+        return FIELD_EFFECT_POSITIVE;
+    if (HasLightSensitiveMove(battler))
+        return FIELD_EFFECT_NEGATIVE;
+    return FIELD_EFFECT_NEUTRAL;
+}
+
+// Sound-type damage is weakened in rain, sandstorm and strong winds.
+static enum FieldEffectOutcome BenefitsFromStrongWinds(enum BattlerId battler)
+{
+    if (HasDamagingMoveOfType(battler, TYPE_SOUND))
+        return FIELD_EFFECT_NEGATIVE;
+    for (enum BattlerId foe = 0; foe < gBattlersCount; foe++)
+    {
+        if (IsBattlerAlive(foe) && !IsBattlerAlly(battler, foe)
+         && HasDamagingMoveOfType(foe, TYPE_SOUND))
             return FIELD_EFFECT_POSITIVE;
     }
     return FIELD_EFFECT_NEUTRAL;
@@ -299,17 +343,18 @@ static enum FieldEffectOutcome BenefitsFromSandstorm(enum BattlerId battler)
 {
     if (DoesAbilityBenefitFromWeather(gAiLogicData->abilities[battler], B_WEATHER_SANDSTORM)
      || IS_BATTLER_OF_TYPE(battler, TYPE_ROCK)
+     || IS_BATTLER_OF_TYPE(battler, TYPE_CRYSTAL)
      || HasMoveWithEffect(battler, EFFECT_WEATHER_BALL))
         return FIELD_EFFECT_POSITIVE;
 
-    if (gAiLogicData->holdEffects[battler] == HOLD_EFFECT_SAFETY_GOGGLES || IS_BATTLER_ANY_TYPE(battler, TYPE_ROCK, TYPE_GROUND, TYPE_STEEL))
+    if (!AI_TakesWeatherDamage(battler, B_WEATHER_SANDSTORM))
     {
-        if (!IS_BATTLER_ANY_TYPE(GetBattlerLeftFoe(battler), TYPE_ROCK, TYPE_GROUND, TYPE_STEEL)
-         && gAiLogicData->holdEffects[GetBattlerLeftFoe(battler)] != HOLD_EFFECT_SAFETY_GOGGLES
-         && !DoesAbilityBenefitFromWeather(gAiLogicData->abilities[GetBattlerLeftFoe(battler)], B_WEATHER_SANDSTORM))
+        enum BattlerId foe = GetBattlerLeftFoe(battler);
+        if (AI_TakesWeatherDamage(foe, B_WEATHER_SANDSTORM)
+         && !DoesAbilityBenefitFromWeather(gAiLogicData->abilities[foe], B_WEATHER_SANDSTORM))
             return FIELD_EFFECT_POSITIVE;
         else
-            return FIELD_EFFECT_NEUTRAL;
+            return BenefitsFromStrongWinds(battler);
     }
 
     return FIELD_EFFECT_NEGATIVE;
@@ -356,7 +401,7 @@ static enum FieldEffectOutcome BenefitsFromRain(enum BattlerId battler)
     if (HasMoveWithFlag(GetBattlerLeftFoe(battler), MoveAlwaysHitsInRain))
         return FIELD_EFFECT_NEGATIVE;
 
-    return FIELD_EFFECT_NEUTRAL;
+    return BenefitsFromStrongWinds(battler);
 }
 
 //TODO: when is electric terrain bad?
@@ -490,6 +535,94 @@ static enum FieldEffectOutcome BenefitsFromPsychicTerrain(enum BattlerId battler
     return FIELD_EFFECT_NEUTRAL;
 }
 
+// Use known moves, just as the stock terrain evaluators do.
+static bool32 HasGroundedSetupMove(enum BattlerId battler)
+{
+    if (!AI_IsBattlerGrounded(battler))
+        return FALSE;
+    enum Move *moves = GetMovesArray(battler);
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (IsMoveValid(moves[i]) && IsBattleMoveStatus(moves[i]) && IsStatRaisingMove(moves[i]))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static enum FieldEffectOutcome BenefitsFromCorrosiveTerrain(enum BattlerId battler)
+{
+    if (HasGroundedSetupMove(battler))
+        return FIELD_EFFECT_NEGATIVE;
+    if (AI_IsBattlerGrounded(battler) && IS_BATTLER_OF_TYPE(battler, TYPE_ACID))
+        return FIELD_EFFECT_POSITIVE;
+    for (enum BattlerId foe = 0; foe < gBattlersCount; foe++)
+    {
+        if (!IsBattlerAlive(foe) || IsBattlerAlly(battler, foe))
+            continue;
+        if (HasGroundedSetupMove(foe))
+            return FIELD_EFFECT_POSITIVE;
+        if (AI_IsBattlerGrounded(foe) && IS_BATTLER_OF_TYPE(foe, TYPE_ACID))
+            return FIELD_EFFECT_NEGATIVE;
+    }
+    return FIELD_EFFECT_NEUTRAL;
+}
+
+static bool32 HasEnchantedTerrainBenefit(enum BattlerId battler)
+{
+    if (!AI_IsBattlerGrounded(battler))
+        return FALSE;
+    enum Move *moves = GetMovesArray(battler);
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = moves[i];
+        if (!IsMoveValid(move))
+            continue;
+        if ((GetMoveType(move) == TYPE_MAGIC || IsSpellMove(move))
+         && GetMoveAccuracy(move) > 0 && GetMoveAccuracy(move) < 100)
+            return TRUE;
+        if (IsSheerForceAffected(move, gAiLogicData->abilities[battler]))
+            continue;
+        for (u32 j = 0; j < GetMoveAdditionalEffectCount(move); j++)
+        {
+            const struct AdditionalEffect *effect = GetMoveAdditionalEffectById(move, j);
+            if (IsSpellAdditionalEffectEligibleForAbility(battler, move, effect, gAiLogicData->abilities[battler])
+             && effect->chance > 0 && effect->chance < 100 && effect->moveEffect != MOVE_EFFECT_FLINCH)
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static enum FieldEffectOutcome BenefitsFromEnchantedTerrain(enum BattlerId battler)
+{
+    bool32 benefit = HasEnchantedTerrainBenefit(battler);
+    for (enum BattlerId foe = 0; foe < gBattlersCount; foe++)
+    {
+        if (IsBattlerAlive(foe) && !IsBattlerAlly(battler, foe) && HasEnchantedTerrainBenefit(foe))
+            return benefit ? FIELD_EFFECT_NEUTRAL : FIELD_EFFECT_NEGATIVE;
+    }
+    return benefit ? FIELD_EFFECT_POSITIVE : FIELD_EFFECT_NEUTRAL;
+}
+
+static enum FieldEffectOutcome BenefitsFromSpookyTerrain(enum BattlerId battler)
+{
+    if (AI_IsBattlerGrounded(battler) && (gBattleMons[battler].status1 & STATUS1_SLEEP))
+        return FIELD_EFFECT_NEGATIVE;
+    for (enum BattlerId foe = 0; foe < gBattlersCount; foe++)
+    {
+        if (!IsBattlerAlive(foe) || IsBattlerAlly(battler, foe))
+            continue;
+        if (AI_IsBattlerGrounded(foe)
+         && ((gBattleMons[foe].status1 & STATUS1_SLEEP)
+          || (IS_BATTLER_OF_TYPE(foe, TYPE_NORMAL) && HasDamagingMoveOfType(battler, TYPE_GHOST))))
+            return FIELD_EFFECT_POSITIVE;
+        if (AI_IsBattlerGrounded(battler) && IS_BATTLER_OF_TYPE(battler, TYPE_NORMAL)
+         && HasDamagingMoveOfType(foe, TYPE_GHOST))
+            return FIELD_EFFECT_NEGATIVE;
+    }
+    return FIELD_EFFECT_NEUTRAL;
+}
+
 static enum FieldEffectOutcome BenefitsFromGravity(enum BattlerId battler)
 {
     if (!AI_IsBattlerGrounded(battler))
@@ -558,8 +691,18 @@ s32 CalcWeatherScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
     s32 score = 0;
     u32 replacementWeather = B_WEATHER_NONE;
 
+    if (IsWeatherActive(B_WEATHER_PRIMAL_ANY) == WEATHER_ACTIVE_BUT_BLOCKED
+     || IsWeatherActive(B_WEATHER_PRIMAL_ANY) == WEATHER_INACTIVE_AND_BLOCKED)
+        return BAD_EFFECT;
+
     switch (GetMoveWeatherType(move))
     {
+    case BATTLE_WEATHER_ACID_RAIN:
+        replacementWeather = B_WEATHER_ACID_RAIN;
+        break;
+    case BATTLE_WEATHER_METEOR_SHOWER:
+        replacementWeather = B_WEATHER_METEOR_SHOWER;
+        break;
     case BATTLE_WEATHER_RAIN:
         replacementWeather = B_WEATHER_RAIN;
         break;
@@ -579,12 +722,13 @@ s32 CalcWeatherScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
         break;
     }
 
-    // Removing harmful Acid Rain is useful even if the new weather is neutral.
-    // Do not reward a replacement that harms either ally or is blocked by primal weather.
+    // Removing harmful weather is useful even if the new weather is neutral.
+    // Do not reward a harmful replacement or one blocked by primal weather.
     if (replacementWeather != B_WEATHER_NONE
-     && (AI_GetWeather() & B_WEATHER_ACID_RAIN)
+     && AI_GetWeather() != B_WEATHER_NONE
+     && !(gBattleWeather & replacementWeather)
      && !(gBattleWeather & B_WEATHER_PRIMAL_ANY)
-     && ShouldClearWeather(battlerAtk, B_WEATHER_ACID_RAIN)
+     && ShouldClearWeather(battlerAtk, AI_GetWeather())
      && !ShouldClearWeather(battlerAtk, replacementWeather))
         score += DECENT_EFFECT;
 
@@ -622,6 +766,12 @@ s32 CalcWeatherScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
             if (HasMoveWithFlag(battlerDef, MoveHas50AccuracyInSun) || HasMoveWithFlag(GetPartnerBattler(battlerDef), MoveHas50AccuracyInSun))
                 score += WEAK_EFFECT;
         }
+        break;
+    case BATTLE_WEATHER_METEOR_SHOWER:
+        if (ShouldSetWeather(battlerAtk, B_WEATHER_METEOR_SHOWER))
+            score += DECENT_EFFECT;
+        if (ShouldSetWeather(battlerDef, B_WEATHER_METEOR_SHOWER))
+            score += BAD_EFFECT;
         break;
     case BATTLE_WEATHER_ACID_RAIN:
         if (ShouldSetWeather(battlerAtk, B_WEATHER_ACID_RAIN))

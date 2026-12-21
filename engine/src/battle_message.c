@@ -190,6 +190,7 @@ static const u8 sText_TerrainReturnedToNormal[] = _("The terrain returned to nor
 
 const u8 *const gBattleStringsTable[STRINGID_COUNT] =
 {
+    [STRINGID_NONE] = COMPOUND_STRING(""),
     [STRINGID_CORRODED_ITEM_CURED] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its corrosion!"),
     [STRINGID_CORRODED_PARTY_CURED] = COMPOUND_STRING("{B_BUFF1}'s corrosion was cured!"),
     [STRINGID_CORRODED_CURED] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s corrosion was cured!"),
@@ -198,6 +199,17 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_ACID_RAIN_DAMAGE] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} is hurt by acid rain!"),
     [STRINGID_ACID_RAIN_END] = COMPOUND_STRING("The acid rain stopped."),
     [STRINGID_ACID_RAIN_CONTINUES] = COMPOUND_STRING("Acid rain continues."),
+    [STRINGID_METEOR_SHOWER_START] = COMPOUND_STRING("A meteor shower began!"),
+    [STRINGID_METEOR_SHOWER_CONTINUES] = COMPOUND_STRING("Meteors streak across the sky."),
+    [STRINGID_CORROSIVE_TERRAIN_START] = COMPOUND_STRING("Acrid terrain covered the ground!"),
+    [STRINGID_CORROSIVE_TERRAIN_END] = COMPOUND_STRING("The acrid terrain faded."),
+    [STRINGID_CORROSIVE_TERRAIN_HEAL] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} recovered HP from the acrid terrain!"),
+    [STRINGID_ENCHANTED_TERRAIN_START] = COMPOUND_STRING("Magic terrain covered the ground!"),
+    [STRINGID_SPOOKY_TERRAIN_START] = COMPOUND_STRING("The ground became spooky!"),
+    [STRINGID_SPOOKY_TERRAIN_END] = COMPOUND_STRING("The spooky terrain faded."),
+    [STRINGID_SPOOKY_TERRAIN_DAMAGE] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} was tormented by bad dreams!"),
+    [STRINGID_ENCHANTED_TERRAIN_END] = COMPOUND_STRING("The magic terrain faded."),
+    [STRINGID_METEOR_SHOWER_END] = COMPOUND_STRING("The meteor shower ended."),
     [STRINGID_ACID_RAIN_START] = COMPOUND_STRING("Acid rain began to fall!"),
     [STRINGID_TRAINER1LOSETEXT]                     = COMPOUND_STRING("{B_TRAINER1_LOSE_TEXT}"),
     [STRINGID_PKMNGAINEDEXP]                        = COMPOUND_STRING("{B_BUFF1} gained{B_BUFF2} {B_BUFF3} Exp. Points!\p"),
@@ -491,6 +503,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_USINGITEMSTATOFPKMNFELL]              = COMPOUND_STRING("The {B_LAST_ITEM} {B_BUFF2}lowered {B_SCR_NAME_WITH_PREFIX2}'s {B_BUFF1}!"), // This string does not exist in Gen 5+. Used to print more info that's otherwise obscured such as using Room Service
     [STRINGID_PKMNUSEDXTOGETPUMPED]                 = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} used the {B_LAST_ITEM} to get pumped!"),
     [STRINGID_PKMNSXMADEYUSELESS]                   = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} made {B_CURRENT_MOVE} useless!"), //not in gen 5+, ability popup
+    [STRINGID_TAR_PIT_TRAPPED] = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX} became trapped in tar!"),
     [STRINGID_PKMNTRAPPEDBYSANDTOMB]                = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX} became trapped by the quicksand!"),
     [STRINGID_EMPTYSTRING4]                         = COMPOUND_STRING(""),
     [STRINGID_ABOOSTED]                             = COMPOUND_STRING(" a boosted"),
@@ -502,7 +515,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_USENEXTPKMN]                          = COMPOUND_STRING("Use next Pokémon?"),
     [STRINGID_PKMNFLEDUSINGITS]                     = COMPOUND_STRING("{PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} fled using its {B_LAST_ITEM}!\p"),
     [STRINGID_PKMNFLEDUSING]                        = COMPOUND_STRING("{PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} fled using {B_ATK_ABILITY}!\p"), //not in gen 5+
-    [STRINGID_PKMNWASDRAGGEDOUT]                    = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} was dragged out!\p"),
+    [STRINGID_PKMNWASDRAGGEDOUT]                    = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX} was dragged out!\p"),
     [STRINGID_PKMNSITEMNORMALIZEDSTATUS]            = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} normalized its status!"), // Not in Gen 5+
     [STRINGID_TRAINER1USEDITEM]                     = COMPOUND_STRING("{B_ATK_TRAINER_NAME_WITH_CLASS} used {B_LAST_ITEM}!"),
     [STRINGID_BOXISFULL]                            = COMPOUND_STRING("The Box is full! You can't catch any more!\p"),
@@ -549,6 +562,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_PKMNSWITCHEDATKANDDEF]                = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX} switched its Attack and Defense!"),
     [STRINGID_PKMNSABILITYSUPPRESSED]               = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX}'s Ability was suppressed!"),
     [STRINGID_SHIELDEDFROMCRITICALHITS]             = COMPOUND_STRING("Lucky Chant shielded {B_ATK_TEAM2} side from critical hits!"), // Currently not present in Champions
+    [STRINGID_SPELLCHANGEDABILITY] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}'s spell gave {B_EFF_NAME_WITH_PREFIX2} {B_DEF_ABILITY}!"),
     [STRINGID_PKMNACQUIREDABILITY]                  = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX} acquired {B_DEF_ABILITY}!"),
     [STRINGID_POISONSPIKESSCATTERED]                = COMPOUND_STRING("Toxic spikes were scattered on the ground all around {B_DEF_TEAM2} side!"),
     [STRINGID_PKMNSWITCHEDSTATCHANGES]              = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} switched stat changes with its target!"),
@@ -593,6 +607,11 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_ATTACKERABILITYSTATRAISE]             = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}'s {B_ATK_ABILITY} {B_BUFF2}raised its {B_BUFF1}!"), // Not in Gen 5+
     [STRINGID_POISONHEALHPUP]                       = COMPOUND_STRING("The poisoning healed {B_ATK_NAME_WITH_PREFIX2} a little bit!"), // Not in Gen 5+
     [STRINGID_BADDREAMSDMG]                         = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} is tormented!"),
+    [STRINGID_INSISTENTENTERS] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} insists on this battle!"),
+    [STRINGID_INSISTENTBLOCKS] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s Insistent prevented the field from changing!"),
+    [STRINGID_SPELLBROKEREFLECT] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}'s spell broke Reflect!"),
+    [STRINGID_SPELLBROKELIGHTSCREEN] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}'s spell broke Light Screen!"),
+    [STRINGID_SPELLBROKEAURORAVEIL] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}'s spell broke Aurora Veil!"),
     [STRINGID_MOLDBREAKERENTERS]                    = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} breaks the mold!"),
     [STRINGID_TERAVOLTENTERS]                       = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} is radiating a bursting aura!"),
     [STRINGID_TURBOBLAZEENTERS]                     = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} is radiating a blazing aura!"),
@@ -914,6 +933,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_S]                                    = COMPOUND_STRING("s"),
     [STRINGID_LOSTSOMEOFITSHP]                      = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} lost some of its HP!"),
     [STRINGID_BELCHCANTUSE]                         = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} hasn't eaten any held Berries, so it can't possibly belch!\p"),
+    [STRINGID_ITEMHADNOEFFECT]                      = COMPOUND_STRING("But it had no effect!"),
 };
 
 const u16 gTrainerUsedItemStringIds[] =
@@ -1007,6 +1027,12 @@ const u16 gTerrainStringIds[B_MSG_TERRAIN_COUNT] =
     [B_MSG_TERRAIN_END_ELECTRIC] = STRINGID_ELECTRICTERRAINENDS,
     [B_MSG_TERRAIN_END_PSYCHIC] = STRINGID_PSYCHICTERRAINENDS,
     [B_MSG_TERRAIN_END_GRASSY] = STRINGID_GRASSYTERRAINENDS,
+    [B_MSG_TERRAIN_SET_CORROSIVE] = STRINGID_CORROSIVE_TERRAIN_START,
+    [B_MSG_TERRAIN_END_CORROSIVE] = STRINGID_CORROSIVE_TERRAIN_END,
+    [B_MSG_TERRAIN_SET_ENCHANTED] = STRINGID_ENCHANTED_TERRAIN_START,
+    [B_MSG_TERRAIN_END_ENCHANTED] = STRINGID_ENCHANTED_TERRAIN_END,
+    [B_MSG_TERRAIN_SET_SPOOKY] = STRINGID_SPOOKY_TERRAIN_START,
+    [B_MSG_TERRAIN_END_SPOOKY] = STRINGID_SPOOKY_TERRAIN_END,
 };
 
 const u16 gTerrainPreventsStringIds[] =
@@ -1051,6 +1077,7 @@ const u16 gSwitchInAbilityStringIds[] =
     [B_MSG_SWITCHIN_CURIOUS_MEDICINE] = STRINGID_CURIOUSMEDICINEENTERS,
     [B_MSG_SWITCHIN_PASTEL_VEIL] = STRINGID_PKMNHEALEDPOISON,
     [B_MSG_SWITCHIN_NEUTRALIZING_GAS] = STRINGID_NEUTRALIZINGGASENTERS,
+    [B_MSG_SWITCHIN_INSISTENT] = STRINGID_INSISTENTENTERS,
 };
 
 const u16 gNoEscapeStringIds[] =
@@ -1064,6 +1091,7 @@ const u16 gNoEscapeStringIds[] =
 
 const u16 gMoveWeatherChangeStringIds[] =
 {
+    [B_MSG_STARTED_METEOR_SHOWER] = STRINGID_METEOR_SHOWER_START,
     [B_MSG_STARTED_ACID_RAIN] = STRINGID_ACID_RAIN_START,
     [B_MSG_STARTED_RAIN]      = STRINGID_STARTEDTORAIN,
     [B_MSG_STARTED_DOWNPOUR]  = STRINGID_DOWNPOURSTARTED, // Unused
@@ -1077,6 +1105,7 @@ const u16 gMoveWeatherChangeStringIds[] =
 
 const u16 gAbilityWeatherChangeStringId[] =
 {
+    [B_MSG_STARTED_METEOR_SHOWER_ABILITY] = STRINGID_METEOR_SHOWER_START,
     [B_MSG_STARTED_TOX_AIR] = STRINGID_ACID_RAIN_START,
     [B_MSG_STARTED_DRIZZLE]        = STRINGID_STARTEDTORAIN,
     [B_MSG_STARTED_SAND_STREAM]    = STRINGID_SANDSTORMBREWED,
@@ -1090,6 +1119,7 @@ const u16 gAbilityWeatherChangeStringId[] =
 
 const u16 gWeatherEndsStringIds[B_MSG_WEATHER_END_COUNT] =
 {
+    [B_MSG_WEATHER_END_METEOR_SHOWER] = STRINGID_METEOR_SHOWER_END,
     [B_MSG_WEATHER_END_ACID_RAIN] = STRINGID_ACID_RAIN_END,
     [B_MSG_WEATHER_END_RAIN]                       = STRINGID_RAINSTOPPED,
     [B_MSG_WEATHER_END_SUN]                        = STRINGID_SUNLIGHTFADED,
@@ -1104,6 +1134,7 @@ const u16 gWeatherEndsStringIds[B_MSG_WEATHER_END_COUNT] =
 
 const u16 gWeatherTurnStringIds[] =
 {
+    [B_MSG_WEATHER_TURN_METEOR_SHOWER] = STRINGID_METEOR_SHOWER_CONTINUES,
     [B_MSG_WEATHER_TURN_ACID_RAIN] = STRINGID_ACID_RAIN_CONTINUES,
     [B_MSG_WEATHER_TURN_RAIN]         = STRINGID_RAINCONTINUES,
     [B_MSG_WEATHER_TURN_DOWNPOUR]     = STRINGID_DOWNPOURCONTINUES,
@@ -1192,6 +1223,7 @@ const u16 gWrappedStringIds[NUM_TRAPPING_MOVES] =
     [B_MSG_WRAPPED_INFESTATION] = STRINGID_INFESTATION,            // MOVE_INFESTATION
     [B_MSG_WRAPPED_SNAP_TRAP]   = STRINGID_PKMNINSNAPTRAP,         // MOVE_SNAP_TRAP
     [B_MSG_WRAPPED_THUNDER_CAGE]= STRINGID_THUNDERCAGETRAPPED,     // MOVE_THUNDER_CAGE
+    [B_MSG_WRAPPED_TAR_PIT] = STRINGID_TAR_PIT_TRAPPED,
 };
 
 const u16 gMistUsedStringIds[] =
@@ -1324,6 +1356,9 @@ const u16 gWeatherStartsStringIds[] =
 
 const u16 gTerrainStartsStringIds[] =
 {
+    [B_MSG_TERRAIN_SET_CORROSIVE] = STRINGID_CORROSIVE_TERRAIN_START,
+    [B_MSG_TERRAIN_SET_ENCHANTED] = STRINGID_ENCHANTED_TERRAIN_START,
+    [B_MSG_TERRAIN_SET_SPOOKY] = STRINGID_SPOOKY_TERRAIN_START,
     [B_MSG_TERRAIN_SET_MISTY]    = STRINGID_MISTSWIRLSAROUND,
     [B_MSG_TERRAIN_SET_ELECTRIC] = STRINGID_ELECTRICCURRENTISRUNNING,
     [B_MSG_TERRAIN_SET_PSYCHIC]  = STRINGID_SEEMSWEIRD,
@@ -3892,7 +3927,7 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
         // We cannot check the actual width of the window because
         // B_WIN_MOVE_NAME_1 and B_WIN_MOVE_NAME_3 are 16 wide for
         // Z-move details.
-        if (gBattleStruct->zmove.viewing && windowId == B_WIN_MOVE_NAME_1)
+        if (gBattleStruct->zMoveViewing && windowId == B_WIN_MOVE_NAME_1)
             printerTemplate.fontId = GetFontIdToFit(text, printerTemplate.fontId, printerTemplate.letterSpacing, 16 * TILE_WIDTH);
         else
             printerTemplate.fontId = GetFontIdToFit(text, printerTemplate.fontId, printerTemplate.letterSpacing, 8 * TILE_WIDTH);
@@ -3947,7 +3982,7 @@ void SetPPNumbersPaletteInMoveSelection(enum BattlerId battler)
     const u16 *palPtr = gPPTextPalette;
     u8 var;
 
-    if (!gBattleStruct->zmove.viewing)
+    if (!gBattleStruct->zMoveViewing)
         var = GetCurrentPPToMaxPPState(chooseMoveStruct->currentPP[gMoveSelectionCursor[battler]],
                          chooseMoveStruct->maxPP[gMoveSelectionCursor[battler]]);
     else

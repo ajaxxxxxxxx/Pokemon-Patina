@@ -809,11 +809,11 @@ static bool8 DoesAbilityPreventStatus(struct Pokemon *mon, u32 status)
     {
     case STATUS1_FREEZE:
     case STATUS1_FROSTBITE:
-        if (ability == ABILITY_MAGMA_ARMOR)
+        if (ability == ABILITY_MAGMA_ARMOR || ability == ABILITY_EXTREMOPHILE)
             ret = TRUE;
         break;
     case STATUS1_BURN:
-        if (ability == ABILITY_WATER_VEIL || ability == ABILITY_WATER_BUBBLE)
+        if (ability == ABILITY_WATER_VEIL || ability == ABILITY_WATER_BUBBLE || ability == ABILITY_EXTREMOPHILE)
             ret = TRUE;
         break;
     case STATUS1_PARALYSIS:

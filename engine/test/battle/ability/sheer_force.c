@@ -434,6 +434,24 @@ static inline bool32 IsMoveSheerForceBoosted(enum Move move)
         case MOVE_BUG_BUZZ:
         case MOVE_BULLDOZE:
         case MOVE_BURNING_JEALOUSY:
+        // Patina moves with qualifying native secondary effects.
+        case MOVE_CORROSIVE_JET:
+        case MOVE_CHEMICAL_TORRENT:
+        case MOVE_ACIDIC_MIST:
+        case MOVE_CAUSTIC_FANG:
+        case MOVE_CORROSIVE_PUNCH:
+        case MOVE_RADICAL_BLAST:
+        case MOVE_EAR_SPLITTER:
+        case MOVE_RESONANT_PUNCH:
+        case MOVE_GLEAM:
+        case MOVE_INCANTATION:
+        case MOVE_COSMIC_RAY:
+        case MOVE_TOXIC_SCRATCH:
+        case MOVE_CAUSTIC_SPIT:
+        case MOVE_EROSION:
+        case MOVE_CAUSTIC_SPRAY:
+        case MOVE_VENOM_SPIT:
+        case MOVE_CORROSIVE_SPIT:
         case MOVE_CHARGE_BEAM:
         case MOVE_CHILLING_WATER:
         case MOVE_CONFUSION:
@@ -448,6 +466,7 @@ static inline bool32 IsMoveSheerForceBoosted(enum Move move)
         case MOVE_ESPER_WING:
         case MOVE_EXTRASENSORY:
         case MOVE_FAKE_OUT:
+        case MOVE_JINX:
         case MOVE_FIRE_BLAST:
         case MOVE_FIRE_FANG:
         case MOVE_FIRE_PUNCH:
@@ -681,15 +700,13 @@ DOUBLE_BATTLE_TEST("Sheer Force only boosts the damage of moves it's supposed to
         }
         else
             TURN { MOVE(playerLeft, move, target: opponentRight); MOVE(opponentLeft, move, target: playerRight); }
+        if (IsTwoTurnMove(move))
+        {
+            TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
+            TURN {}
+        }
         switch (GetMoveEffect(move))
         {
-            case EFFECT_TWO_TURNS_ATTACK:
-            case EFFECT_SEMI_INVULNERABLE:
-            case EFFECT_SOLAR_BEAM:
-            case EFFECT_SKY_DROP:
-                TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
-                TURN {}
-                break;
             case EFFECT_FUTURE_SIGHT:
                 TURN {}
                 TURN {}
@@ -769,15 +786,13 @@ DOUBLE_BATTLE_TEST("Sheer Force only boosts the damage of moves it's supposed to
         }
         else
             TURN { MOVE(playerLeft, move, target: opponentRight); MOVE(opponentLeft, move, target: playerRight); }
+        if (IsTwoTurnMove(move))
+        {
+            TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
+            TURN {}
+        }
         switch (GetMoveEffect(move))
         {
-            case EFFECT_TWO_TURNS_ATTACK:
-            case EFFECT_SEMI_INVULNERABLE:
-            case EFFECT_SOLAR_BEAM:
-            case EFFECT_SKY_DROP:
-                TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
-                TURN {}
-                break;
             case EFFECT_FUTURE_SIGHT:
                 TURN {}
                 TURN {}
@@ -857,15 +872,13 @@ DOUBLE_BATTLE_TEST("Sheer Force only boosts the damage of moves it's supposed to
         }
         else
             TURN { MOVE(playerLeft, move, target: opponentRight); MOVE(opponentLeft, move, target: playerRight); }
+        if (IsTwoTurnMove(move))
+        {
+            TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
+            TURN {}
+        }
         switch (GetMoveEffect(move))
         {
-            case EFFECT_TWO_TURNS_ATTACK:
-            case EFFECT_SEMI_INVULNERABLE:
-            case EFFECT_SOLAR_BEAM:
-            case EFFECT_SKY_DROP:
-                TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
-                TURN {}
-                break;
             case EFFECT_FUTURE_SIGHT:
                 TURN {}
                 TURN {}
@@ -945,15 +958,13 @@ DOUBLE_BATTLE_TEST("Sheer Force only boosts the damage of moves it's supposed to
         }
         else
             TURN { MOVE(playerLeft, move, target: opponentRight); MOVE(opponentLeft, move, target: playerRight); }
+        if (IsTwoTurnMove(move))
+        {
+            TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
+            TURN {}
+        }
         switch (GetMoveEffect(move))
         {
-            case EFFECT_TWO_TURNS_ATTACK:
-            case EFFECT_SEMI_INVULNERABLE:
-            case EFFECT_SOLAR_BEAM:
-            case EFFECT_SKY_DROP:
-                TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
-                TURN {}
-                break;
             case EFFECT_FUTURE_SIGHT:
                 TURN {}
                 TURN {}
@@ -1033,15 +1044,13 @@ DOUBLE_BATTLE_TEST("Sheer Force only boosts the damage of moves it's supposed to
         }
         else
             TURN { MOVE(playerLeft, move, target: opponentRight); MOVE(opponentLeft, move, target: playerRight); }
+        if (IsTwoTurnMove(move))
+        {
+            TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
+            TURN {}
+        }
         switch (GetMoveEffect(move))
         {
-            case EFFECT_TWO_TURNS_ATTACK:
-            case EFFECT_SEMI_INVULNERABLE:
-            case EFFECT_SOLAR_BEAM:
-            case EFFECT_SKY_DROP:
-                TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
-                TURN {}
-                break;
             case EFFECT_FUTURE_SIGHT:
                 TURN {}
                 TURN {}
@@ -1121,15 +1130,13 @@ DOUBLE_BATTLE_TEST("Sheer Force only boosts the damage of moves it's supposed to
         }
         else
             TURN { MOVE(playerLeft, move, target: opponentRight); MOVE(opponentLeft, move, target: playerRight); }
+        if (IsTwoTurnMove(move))
+        {
+            TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
+            TURN {}
+        }
         switch (GetMoveEffect(move))
         {
-            case EFFECT_TWO_TURNS_ATTACK:
-            case EFFECT_SEMI_INVULNERABLE:
-            case EFFECT_SOLAR_BEAM:
-            case EFFECT_SKY_DROP:
-                TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
-                TURN {}
-                break;
             case EFFECT_FUTURE_SIGHT:
                 TURN {}
                 TURN {}
@@ -1209,15 +1216,13 @@ DOUBLE_BATTLE_TEST("Sheer Force only boosts the damage of moves it's supposed to
         }
         else
             TURN { MOVE(playerLeft, move, target: opponentRight); MOVE(opponentLeft, move, target: playerRight); }
+        if (IsTwoTurnMove(move))
+        {
+            TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
+            TURN {}
+        }
         switch (GetMoveEffect(move))
         {
-            case EFFECT_TWO_TURNS_ATTACK:
-            case EFFECT_SEMI_INVULNERABLE:
-            case EFFECT_SOLAR_BEAM:
-            case EFFECT_SKY_DROP:
-                TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
-                TURN {}
-                break;
             case EFFECT_FUTURE_SIGHT:
                 TURN {}
                 TURN {}
@@ -1297,15 +1302,13 @@ DOUBLE_BATTLE_TEST("Sheer Force only boosts the damage of moves it's supposed to
         }
         else
             TURN { MOVE(playerLeft, move, target: opponentRight); MOVE(opponentLeft, move, target: playerRight); }
+        if (IsTwoTurnMove(move))
+        {
+            TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
+            TURN {}
+        }
         switch (GetMoveEffect(move))
         {
-            case EFFECT_TWO_TURNS_ATTACK:
-            case EFFECT_SEMI_INVULNERABLE:
-            case EFFECT_SOLAR_BEAM:
-            case EFFECT_SKY_DROP:
-                TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
-                TURN {}
-                break;
             case EFFECT_FUTURE_SIGHT:
                 TURN {}
                 TURN {}
@@ -1386,15 +1389,13 @@ DOUBLE_BATTLE_TEST("Sheer Force only boosts the damage of moves it's supposed to
         }
         else
             TURN { MOVE(playerLeft, move, target: opponentRight); MOVE(opponentLeft, move, target: playerRight); }
+        if (IsTwoTurnMove(move))
+        {
+            TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
+            TURN {}
+        }
         switch (GetMoveEffect(move))
         {
-            case EFFECT_TWO_TURNS_ATTACK:
-            case EFFECT_SEMI_INVULNERABLE:
-            case EFFECT_SOLAR_BEAM:
-            case EFFECT_SKY_DROP:
-                TURN { SKIP_TURN(playerLeft); SKIP_TURN(opponentLeft); }
-                TURN {}
-                break;
             case EFFECT_FUTURE_SIGHT:
                 TURN {}
                 TURN {}
@@ -1459,5 +1460,47 @@ SINGLE_BATTLE_TEST("Sheer Force doesn't activate Shell Bell")
         NONE_OF {
             HP_BAR(player);
         }
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Sheer Force ignores Hex's spell-only secondary effect", s16 damage)
+{
+    enum Ability ability;
+    PARAMETRIZE { ability = ABILITY_SHEER_FORCE; }
+    PARAMETRIZE { ability = ABILITY_ANGER_POINT; }
+    GIVEN {
+        PLAYER(SPECIES_TAUROS) { Ability(ability); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_HEX, hit: TRUE, criticalHit: FALSE, secondaryEffect: TRUE); }
+    } SCENE {
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } THEN {
+        EXPECT_EQ(opponent->status1, 0);
+    } FINALLY {
+        EXPECT_EQ(results[0].damage, results[1].damage);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Sheer Force boosts Patina Acid attacks and suppresses burn", s16 damage)
+{
+    enum Ability ability;
+    enum Move move;
+    PARAMETRIZE { ability = ABILITY_SHEER_FORCE; move = MOVE_CAUSTIC_SPIT; }
+    PARAMETRIZE { ability = ABILITY_ANGER_POINT; move = MOVE_CAUSTIC_SPIT; }
+    PARAMETRIZE { ability = ABILITY_SHEER_FORCE; move = MOVE_CORROSIVE_JET; }
+    PARAMETRIZE { ability = ABILITY_ANGER_POINT; move = MOVE_CORROSIVE_JET; }
+    GIVEN {
+        PLAYER(SPECIES_TAUROS) { Ability(ability); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, move, hit: TRUE, criticalHit: FALSE, secondaryEffect: TRUE); }
+    } SCENE {
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } THEN {
+        EXPECT_EQ(opponent->status1 & STATUS1_BURN, ability == ABILITY_SHEER_FORCE ? 0 : STATUS1_BURN);
+    } FINALLY {
+        EXPECT_GT(results[0].damage, results[1].damage);
+        EXPECT_GT(results[2].damage, results[3].damage);
     }
 }

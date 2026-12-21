@@ -332,6 +332,11 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
         COMPOUND_STRING("Rain"),
         COMPOUND_STRING("Boosts the damage dealt by Water-type moves by 50% and halves the damage dealt by Fire-type moves.")
     },
+    [INFO_METEOR_SHOWER] =
+    {
+        COMPOUND_STRING("Meteor Shower"),
+        COMPOUND_STRING("Cosmic and Magic gain 50% Sp. Def. Cosmic receives 12.5% more healing. Moonlight heals 12.5% more.")
+    },
     [INFO_ACID_RAIN] =
     {
         COMPOUND_STRING("Acid Rain"),
@@ -666,6 +671,18 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
     {
         COMPOUND_STRING("Strong Winds"),
         COMPOUND_STRING("The power of moves that are super effective against Flying-type Pokémon is decreased.")
+    },
+    [INFO_CORROSIVE_TERRAIN] = {
+        COMPOUND_STRING("Corrosive Terrain"),
+        COMPOUND_STRING("Grounded Acid Pokémon recover HP each turn. Grounded Pokémon cannot raise stats.")
+    },
+    [INFO_SPOOKY_TERRAIN] = {
+        COMPOUND_STRING("Spooky Terrain"),
+        COMPOUND_STRING("Grounded sleeping Pokémon lose 1/8 HP each turn. Grounded Normal types lose Ghost immunity.")
+    },
+    [INFO_ENCHANTED_TERRAIN] = {
+        COMPOUND_STRING("Enchanted Terrain"),
+        COMPOUND_STRING("Grounded users gain Magic and spell accuracy and doubled eligible secondary chances.")
     },
     [INFO_PSYCHIC_TERRAIN] =
     {
@@ -1883,7 +1900,7 @@ static void Detail_PrintMonName(struct PrintText text, struct Pokemon *mon, s32 
 
 static void Detail_DisplayMonGender(struct PrintText text, struct Pokemon *mon, s32 genderX)
 {
-    enum Gender gender = GetMonGender(mon);
+    u32 gender = GetMonGender(mon);
 
     if (gender == MON_MALE || gender == MON_FEMALE)
     {
@@ -2481,6 +2498,7 @@ static enum BattleInfoLabels GetStatusEffectFromWeather(void)
     case BATTLE_WEATHER_FOG:           return INFO_FOG;
     case BATTLE_WEATHER_STRONG_WINDS:  return INFO_STRONG_WINDS;
     case BATTLE_WEATHER_ACID_RAIN:     return INFO_ACID_RAIN;
+    case BATTLE_WEATHER_METEOR_SHOWER: return INFO_METEOR_SHOWER;
     case BATTLE_WEATHER_COUNT:         return INFO_NONE;
     }
 
@@ -2495,6 +2513,9 @@ static enum BattleInfoLabels GetStatusEffectFromTerrain(void)
     case B_TERRAIN_GRASSY:   return INFO_GRASSY_TERRAIN;
     case B_TERRAIN_MISTY:    return INFO_MISTY_TERRAIN;
     case B_TERRAIN_PSYCHIC:  return INFO_PSYCHIC_TERRAIN;
+    case B_TERRAIN_CORROSIVE: return INFO_CORROSIVE_TERRAIN;
+    case B_TERRAIN_ENCHANTED: return INFO_ENCHANTED_TERRAIN;
+    case B_TERRAIN_SPOOKY: return INFO_SPOOKY_TERRAIN;
     case B_TERRAIN_NONE:     return INFO_NONE;
     case B_TERRAIN_COUNT:    return INFO_NONE;
     }

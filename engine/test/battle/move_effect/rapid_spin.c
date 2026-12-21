@@ -119,30 +119,32 @@ SINGLE_BATTLE_TEST("Rapid Spin blows away Wrap and hazards but doesn't raise Spe
     }
 }
 
-SINGLE_BATTLE_TEST("Sheer Force boosted Rapid Spin doesn't trigger Eject Button or Emergency Exit (Gen9-)")
+SINGLE_BATTLE_TEST("Patina: Sheer Force Rapid Spin triggers Eject Button or Emergency Exit")
 {
+    u32 item;
+    PARAMETRIZE { item = ITEM_EJECT_BUTTON; }
+    PARAMETRIZE { item = ITEM_NONE; }
     GIVEN {
-        WITH_CONFIG(B_SPEED_BUFFING_RAPID_SPIN, GEN_9);
-        WITH_CONFIG(B_SHEER_FORCE_TIMING, GEN_9);
         ASSUME(GetMoveEffect(MOVE_RAPID_SPIN) == EFFECT_RAPID_SPIN);
         ASSUME_MOVE_EFFECT_STAT_CHANGE(MOVE_RAPID_SPIN, self: TRUE, speed: 1);
         ASSUME(GetItemHoldEffect(ITEM_EJECT_BUTTON) == HOLD_EFFECT_EJECT_BUTTON);
-        PLAYER(SPECIES_TAUROS) { Ability(ABILITY_SHEER_FORCE); Attack(1); }
-        OPPONENT(SPECIES_GOLISOPOD) { Ability(ABILITY_EMERGENCY_EXIT); Item(ITEM_EJECT_BUTTON); MaxHP(200); HP(101); Defense(999); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_TAUROS) { Ability(ABILITY_SHEER_FORCE); Attack(1); Speed(200); }
+        OPPONENT(SPECIES_GOLISOPOD) { Ability(ABILITY_EMERGENCY_EXIT); Item(item); MaxHP(200); HP(101); Defense(999); Speed(100); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(50); }
     } WHEN {
-        TURN { MOVE(player, MOVE_RAPID_SPIN); MOVE(opponent, MOVE_SCRATCH); }
+        TURN { MOVE(player, MOVE_RAPID_SPIN); MOVE(opponent, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAPID_SPIN, player);
         HP_BAR(opponent);
-        NONE_OF {
+        if (item == ITEM_EJECT_BUTTON) {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
+            MESSAGE("The opposing Golisopod is switched out with the Eject Button!");
+        } else {
             ABILITY_POPUP(opponent, ABILITY_EMERGENCY_EXIT);
         }
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     } THEN {
-        EXPECT_EQ(opponent->species, SPECIES_GOLISOPOD);
-        EXPECT_EQ(opponent->item, ITEM_EJECT_BUTTON);
+        EXPECT_EQ(opponent->species, SPECIES_WOBBUFFET);
+        EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE);
     }
 }
 

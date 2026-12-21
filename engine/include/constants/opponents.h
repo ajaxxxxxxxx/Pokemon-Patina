@@ -862,24 +862,73 @@
 
 // Patina trainer IDs are appended; reserve additional defeated-trainer flags.
 
-#define TRAINER_PATINA_WILD_01                     855
-#define TRAINER_PATINA_WILD_02                     856
-#define TRAINER_PATINA_WILD_03                     857
-#define TRAINER_PATINA_WILD_04                     858
-#define TRAINER_PATINA_WILD_05                     859
-#define TRAINER_PATINA_WILD_06                     860
-#define TRAINER_PATINA_LAB_CORRODED                861
-#define TRAINER_PATINA_LAB_FROSTBITE               862
-#define TRAINER_PATINA_LAB_FROZEN                  863
-#define TRAINER_PATINA_LAB_EEVEE                   864
-#define TRAINER_PATINA_LAB_REGIONAL                865
-#define TRAINER_PATINA_LAB_CAPMON                  866
-#define TRAINER_PATINA_LAB_TOXRAIN                 867
-#define TRAINER_PATINA_LAB_TRICKROOM               868
+#define TRAINER_PATINADEMO2_ACID_S4                   855
+#define TRAINER_PATINADEMO2_ACID_S5                   856
+#define TRAINER_PATINADEMO2_ACID_D4                   857
+#define TRAINER_PATINADEMO2_ACID_D5                   858
+#define TRAINER_PATINADEMO2_MAGIC_S4                  859
+#define TRAINER_PATINADEMO2_MAGIC_D4                  860
+#define TRAINER_PATINADEMO2_SOUND_S4                  861
+#define TRAINER_PATINADEMO2_SOUND_D4                  862
+#define TRAINER_PATINADEMO2_SOUND_S5                  863
+#define TRAINER_PATINADEMO2_CRYSTAL_S4                864
+#define TRAINER_PATINADEMO2_CRYSTAL_S5                865
+#define TRAINER_PATINADEMO2_CRYSTAL_D4                866
+#define TRAINER_PATINADEMO2_CRYSTAL_D5                867
+#define TRAINER_PATINADEMO2_COSMIC_S4                 868
 #define TRAINER_PATINA_LAB_INVERSE                 869
 
-#define TRAINERS_COUNT_EMERALD     870
-#define MAX_TRAINERS_COUNT_EMERALD 880
+#define TRAINER_PATINADEMO2_ACID_S1                   870
+#define TRAINER_PATINADEMO2_ACID_S2                   871
+#define TRAINER_PATINADEMO2_ACID_S3                   872
+#define TRAINER_PATINADEMO2_ACID_D1                   873
+#define TRAINER_PATINADEMO2_ACID_D2                   874
+#define TRAINER_PATINADEMO2_ACID_D3                   875
+#define TRAINER_PATINADEMO2_MAGIC_S1                  876
+#define TRAINER_PATINADEMO2_MAGIC_S2                  877
+#define TRAINER_PATINADEMO2_MAGIC_S3                  878
+#define TRAINER_PATINADEMO2_MAGIC_D1                  879
+#define TRAINER_PATINADEMO2_MAGIC_D2                  880
+#define TRAINER_PATINADEMO2_MAGIC_D3                  881
+#define TRAINER_PATINADEMO2_SOUND_S1                  882
+#define TRAINER_PATINADEMO2_SOUND_S2                  883
+#define TRAINER_PATINADEMO2_SOUND_S3                  884
+#define TRAINER_PATINADEMO2_SOUND_D1                  885
+#define TRAINER_PATINADEMO2_SOUND_D2                  886
+#define TRAINER_PATINADEMO2_SOUND_D3                  887
+#define TRAINER_PATINADEMO2_CRYSTAL_S1                888
+#define TRAINER_PATINADEMO2_CRYSTAL_S2                889
+#define TRAINER_PATINADEMO2_CRYSTAL_S3                890
+#define TRAINER_PATINADEMO2_CRYSTAL_D1                891
+#define TRAINER_PATINADEMO2_CRYSTAL_D2                892
+#define TRAINER_PATINADEMO2_CRYSTAL_D3                893
+#define TRAINER_PATINADEMO2_COSMIC_S1                 894
+#define TRAINER_PATINADEMO2_COSMIC_S2                 895
+#define TRAINER_PATINADEMO2_COSMIC_S3                 896
+#define TRAINER_PATINADEMO2_COSMIC_D1                 897
+#define TRAINER_PATINADEMO2_COSMIC_D2                 898
+#define TRAINER_PATINADEMO2_COSMIC_D3                 899
+#define TRAINER_PATINADEMO2_REGIONAL_S1               900
+#define TRAINER_PATINADEMO2_REGIONAL_S2               901
+#define TRAINER_PATINADEMO2_REGIONAL_S3               902
+#define TRAINER_PATINADEMO2_REGIONAL_D1               903
+#define TRAINER_PATINADEMO2_REGIONAL_D2               904
+#define TRAINER_PATINADEMO2_REGIONAL_D3               905
+
+#define TRAINER_PATINA_CLEARING_OVERACHIEVER       906
+#define TRAINER_PATINA_CLEARING_NATURALIST         907
+#define TRAINER_PATINA_CLEARING_OPPORTUNIST        908
+#define TRAINER_PATINA_CLEARING_ENIGMA             909
+
+#define TRAINER_PATINADEMO2_COSMIC_D4                 910
+#define TRAINER_PATINADEMO2_REGIONAL_S4               911
+#define TRAINER_PATINADEMO2_REGIONAL_S5               912
+#define TRAINER_PATINADEMO2_REGIONAL_S6               913
+#define TRAINER_PATINADEMO2_REGIONAL_D4               914
+#define TRAINER_PATINADEMO2_REGIONAL_D5               915
+
+#define TRAINERS_COUNT_EMERALD     916
+#define MAX_TRAINERS_COUNT_EMERALD 916
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

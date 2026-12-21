@@ -1,32 +1,36 @@
 # Acid type and draft move catalog
 
-Acid is the sole new elemental type. Existing species and move typings are not retroactively changed: Acid and Acid Spray remain Poison-type, for example. New Acid species, regional forms and broader learnset compatibility introduce the type. Acid is a natural element as well as an industrial one.
+Acid is one of five expanded elemental types. Acid and Acid Spray are Acid-type in the current engine; new species, regional forms and broader learnset compatibility introduce the type. Acid is a natural element as well as an industrial one.
 
 ## Type chart
 
 | Existing type | Acid attacks | Attacks against Acid |
 |---|---:|---:|
 | Normal | 0.5 | 1 |
-| Fire | 0.5 | 1 |
+| Fire | 1 | 1 |
 | Water | 0.5 | 2 |
 | Electric | 1 | 1 |
-| Grass | 2 | 0.5 |
+| Grass | 2 | 1 |
 | Ice | 1 | 1 |
-| Fighting | 1 | 1 |
+| Fighting | 1 | 0.5 |
 | Poison | 0.5 | 0.5 |
 | Ground | 0.5 | 2 |
 | Flying | 1 | 1 |
 | Psychic | 1 | 1 |
-| Bug | 2 | 0.5 |
+| Bug | 2 | 1 |
 | Rock | 2 | 0.5 |
-| Ghost | 1 | 1 |
+| Ghost | 0.5 | 1 |
 | Dragon | 0.5 | 1 |
 | Dark | 1 | 1 |
 | Steel | 2 | 0.5 |
 | Fairy | 1 | 1 |
 | Acid | 0 | 0 |
+| Magic | 1 | 1 |
+| Sound | 1 | 1 |
+| Crystal | 1 | 1 |
+| Cosmic | 0.5 | 1 |
 
-Offense: four strengths, six resistances, one immunity. Defense: two weaknesses, five resistances, one immunity. All other matchups are neutral.
+Offense: four strengths, seven resistances, one immunity. Defense: two weaknesses, four resistances, one immunity. All other matchups are neutral.
 
 ## Corroded
 
@@ -36,7 +40,7 @@ Acid, Water, Poison and Ground types are immune.
 
 ## Toxic Beaker
 
-Reusable held item. Acid-type holders restore 1/16 maximum HP in the Black Sludge/Leftovers phase; non-Acid holders become Corroded in the status-orb phase if eligible under ordinary Corroded immunity and major-status rules. Water, Ground and Poison holders that are not Acid-type receive no effect. Acid typing takes precedence for dual types.
+Reusable held item. Acid-type holders restore 1/16 maximum HP in the Black Sludge/Leftovers phase; non-Acid holders become Corroded in the status-orb phase if eligible under ordinary Corroded immunity and major-status rules. Water, Ground and Poison holders that are not Acid-type receive no effect. Acid typing takes precedence for dual types. The in-game description is “Heals Acid types. Corrodes others.”; actual eligibility still follows the immunity rules above.
 
 ## Acid Rain
 
@@ -100,4 +104,4 @@ The canonical evolution paths are in the [Pokemon roster](pokemon.md). Togepi an
 
 ## Implementation
 
-Use existing pokeemerald-expansion effects, animations and logic where suitable. New type chart, UI assets, AI awareness, move/species data, cross-defense attacks and Corroded require implementation and testing. Audit status storage, save compatibility, cures, ability interactions and AI.
+Use existing pokeemerald-expansion effects, animations and logic where suitable. The type chart, UI assets, AI awareness, move/species data, cross-defense attacks and Corroded are implemented in the passing baseline; catalog proposals and future distribution remain subject to review. Audit status storage, save compatibility, cures, ability interactions and AI.

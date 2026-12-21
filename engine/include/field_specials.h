@@ -41,4 +41,11 @@ bool32 CheckPartyHasSpecies(enum Species);
 bool8 CutMoveRuinValleyCheck(void);
 void CutMoveOpenDottedHoleDoor(void);
 
+// dest must have room for ENIGMA_NAME_BUFFER_SIZE bytes.
+#define ENIGMA_NAME_BUFFER_SIZE 32
+u32 GetEnigmaFirstNameCount(void);
+u32 GetEnigmaSecondNameCount(void);
+bool32 FormatEnigmaCodename(u32 first, u32 second, u8 *dest);
+void GenerateEnigmaCodename(void);
+
 #endif // GUARD_FIELD_SPECIALS_H

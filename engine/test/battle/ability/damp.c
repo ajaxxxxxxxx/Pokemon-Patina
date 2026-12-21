@@ -74,3 +74,34 @@ SINGLE_BATTLE_TEST("Damp prevents damage from Aftermath")
 }
 
 //TO_DO_BATTLE_TEST("Damp affects non-adjacent Pokémon (triples)")
+
+SINGLE_BATTLE_TEST("Patina Damp prevents burns from status moves and damaging moves")
+{
+    enum Move move;
+    enum Ability ability;
+    PARAMETRIZE { move = MOVE_WILL_O_WISP; ability = ABILITY_DAMP; }
+    PARAMETRIZE { move = MOVE_WILL_O_WISP; ability = ABILITY_SHADOW_TAG; }
+    PARAMETRIZE { move = MOVE_FLAMETHROWER; ability = ABILITY_DAMP; }
+    PARAMETRIZE { move = MOVE_FLAMETHROWER; ability = ABILITY_SHADOW_TAG; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ability); MaxHP(500); HP(500); }
+    } WHEN {
+        TURN { MOVE(player, move, hit: TRUE, criticalHit: FALSE, secondaryEffect: TRUE); }
+    } THEN {
+        EXPECT_EQ(!!(opponent->status1 & STATUS1_BURN), ability != ABILITY_DAMP);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Damp cures an existing burn when gained")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_DAMP); Speed(100); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); Status1(STATUS1_BURN); Speed(50); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SKILL_SWAP, hit: TRUE); }
+    } THEN {
+        EXPECT_EQ(opponent->ability, ABILITY_DAMP);
+        EXPECT_EQ(opponent->status1 & STATUS1_BURN, 0);
+    }
+}

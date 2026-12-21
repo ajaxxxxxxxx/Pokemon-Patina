@@ -223,6 +223,14 @@ static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues)
             gBattleStruct->battlerState[battler].storedHealingWish = FALSE;
             SetHealAmount(battler, GetNonDynamaxMaxHP(battler));
             gBattleScripting.battler = battler;
+            if (gBattleStruct->battlerState[battler].zHealingWish)
+            {
+                gBattleStruct->battlerState[battler].zHealingWish = FALSE;
+                SetStatChange(battler, STAT_DEF, 1);
+                SetStatChange(battler, STAT_SPDEF, 1);
+                // The restoration script runs first, then returns to the boost.
+                BattleScriptCall(BattleScript_ZWishBoost);
+            }
             BattleScriptCall(BattleScript_HealingWishActivates);
             effect = TRUE;
         }
@@ -231,12 +239,20 @@ static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues)
             gBattleStruct->battlerState[battler].storedLunarDance = FALSE;
             SetHealAmount(battler, GetNonDynamaxMaxHP(battler));
             gBattleScripting.battler = battler;
+            if (gBattleStruct->battlerState[battler].zLunarDance)
+            {
+                gBattleStruct->battlerState[battler].zLunarDance = FALSE;
+                for (enum Stat stat = STAT_ATK; stat < NUM_STATS; stat++)
+                    SetStatChange(battler, stat, 1);
+                // The restoration script runs first, then returns to the boost.
+                BattleScriptCall(BattleScript_ZWishBoost);
+            }
             BattleScriptCall(BattleScript_LunarDanceActivates);
             effect = TRUE;
         }
-        else if (gBattleStruct->zmove.healReplacement & 1u << battler)
+        else if (gBattleStruct->battlerState[battler].zMoveHealReplacement)
         {
-            gBattleStruct->zmove.healReplacement &= ~(1u << battler);
+            gBattleStruct->battlerState[battler].zMoveHealReplacement = FALSE;
             SetHealAmount(battler, GetNonDynamaxMaxHP(battler));
             gBattleScripting.battler = battler;
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_Z_HP_TRAP;

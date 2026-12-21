@@ -46,6 +46,10 @@ static bool32 HandleEndTurnOrder(struct BattleCalcValues *cv, enum BattlerId bat
 static bool32 HandleEndTurnVarious(struct BattleCalcValues *cv, enum BattlerId battler)
 {
     bool32 effect = FALSE;
+    if (gFieldTimers.resonateTimer)
+        gFieldTimers.resonateTimer--;
+    if (gFieldTimers.deharmonizeTimer)
+        gFieldTimers.deharmonizeTimer--;
 
     gBattleStruct->eventState.endTurn++;
 
@@ -73,6 +77,10 @@ static bool32 HandleEndTurnVarious(struct BattleCalcValues *cv, enum BattlerId b
         if (B_CHARGE < GEN_9 && gBattleMons[i].volatiles.chargeTimer > 0)
             gBattleMons[i].volatiles.chargeTimer--;
 
+        gBattleMons[i].volatiles.usedSoundLastTurn = gBattleMons[i].volatiles.usedSoundThisTurn;
+        gBattleMons[i].volatiles.usedSoundThisTurn = FALSE;
+        if (gBattleMons[i].volatiles.harmonizeTimer > 0)
+            gBattleMons[i].volatiles.harmonizeTimer--;
         if (gBattleMons[i].volatiles.laserFocusTimer > 0)
             gBattleMons[i].volatiles.laserFocusTimer--;
 
@@ -122,6 +130,7 @@ static bool32 HandleEndTurnWeatherDamage(struct BattleCalcValues *cv, enum Battl
 
     switch (currBattleWeather)
     {
+    case BATTLE_WEATHER_METEOR_SHOWER:
     case BATTLE_WEATHER_FOG:
     case BATTLE_WEATHER_STRONG_WINDS:
         break;
@@ -143,59 +152,28 @@ static bool32 HandleEndTurnWeatherDamage(struct BattleCalcValues *cv, enum Battl
         }
         break;
     case BATTLE_WEATHER_ACID_RAIN:
-        if (ability != ABILITY_OVERCOAT
-         && !IS_BATTLER_ANY_TYPE(battler, TYPE_ACID, TYPE_POISON, TYPE_GROUND)
-         && !IS_BATTLER_OF_TYPE(battler, TYPE_WATER)
-         && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
-         && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
-         && cv->holdEffects[battler] != HOLD_EFFECT_SAFETY_GOGGLES
-         && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
-        {
-            SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
-            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_ACID_RAIN;
-            BattleScriptCall(BattleScript_DamagingWeather);
-            effect = TRUE;
-        }
-        break;
     case BATTLE_WEATHER_SANDSTORM:
-        if (ability != ABILITY_SAND_VEIL
-         && ability != ABILITY_SAND_FORCE
-         && ability != ABILITY_SAND_RUSH
-         && ability != ABILITY_OVERCOAT
-         && !IS_BATTLER_ANY_TYPE(battler, TYPE_ROCK, TYPE_GROUND, TYPE_STEEL)
-         && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
-         && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
-         && cv->holdEffects[battler] != HOLD_EFFECT_SAFETY_GOGGLES
-         && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
-        {
-            SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
-            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SANDSTORM;
-            BattleScriptCall(BattleScript_DamagingWeather);
-            effect = TRUE;
-        }
-        break;
     case BATTLE_WEATHER_HAIL:
     case BATTLE_WEATHER_SNOW:
-        if (ability == ABILITY_ICE_BODY)
+        if ((currBattleWeather == BATTLE_WEATHER_HAIL || currBattleWeather == BATTLE_WEATHER_SNOW) && ability == ABILITY_ICE_BODY)
         {
             if (AbilityBattleEffects(ABILITYEFFECT_ENDTURN, battler, ability, MOVE_NONE, TRUE))
                 effect = TRUE;
         }
-        else if (currBattleWeather == BATTLE_WEATHER_HAIL)
+        else if (IsBattlerExposedToWeatherDamage(battler, 1u << currBattleWeather, ability, cv->holdEffects[battler])
+              && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
+              && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
+              && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
         {
-            if (ability != ABILITY_SNOW_CLOAK
-             && ability != ABILITY_OVERCOAT
-             && !IS_BATTLER_OF_TYPE(battler, TYPE_ICE)
-             && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
-             && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
-             && cv->holdEffects[battler] != HOLD_EFFECT_SAFETY_GOGGLES
-             && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
-            {
-                SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+            SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+            if (currBattleWeather == BATTLE_WEATHER_ACID_RAIN)
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_ACID_RAIN;
+            else if (currBattleWeather == BATTLE_WEATHER_SANDSTORM)
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SANDSTORM;
+            else
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_HAIL;
-                BattleScriptCall(BattleScript_DamagingWeather);
-                effect = TRUE;
-            }
+            BattleScriptCall(BattleScript_DamagingWeather);
+            effect = TRUE;
         }
         break;
     case BATTLE_WEATHER_NONE:
@@ -239,7 +217,7 @@ static bool32 HandleEndTurnAffection(struct BattleCalcValues *cv, enum BattlerId
      || !IsOnPlayerSide(battler))
         return effect;
 
-    if (GetBattlerAffectionHearts(gBattlerAttacker) >= AFFECTION_FOUR_HEARTS && (Random() % 100 < 20))
+    if (GetBattlerAffectionHearts(battler) >= AFFECTION_FOUR_HEARTS && (Random() % 100 < 20))
     {
         gBattleCommunication[MULTISTRING_CHOOSER] = 1;
         BattleScriptCall(BattleScript_AffectionBasedStatusHeal);
@@ -426,14 +404,15 @@ static bool32 HandleEndTurnFirstEventBlock(struct BattleCalcValues *cv, enum Bat
         gBattleStruct->eventState.endTurnBlock++;
         break;
     case FIRST_EVENT_BLOCK_GRASSY_TERRAIN_HEAL:
-        if (gFieldTimers.terrain == B_TERRAIN_GRASSY
+        if ((gFieldTimers.terrain == B_TERRAIN_GRASSY
+          || (gFieldTimers.terrain == B_TERRAIN_CORROSIVE && IS_BATTLER_OF_TYPE(battler, TYPE_ACID)))
          && !IsBattlerAtMaxHp(battler)
          && !gBattleMons[battler].volatiles.healBlockTimer
          && !IsSemiInvulnerable(battler, CHECK_ALL)
          && IsBattlerGrounded(battler, cv->abilities[battler], cv->holdEffects[battler]))
         {
             SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
-            BattleScriptCall(BattleScript_GrassyTerrainHeals);
+            BattleScriptCall(gFieldTimers.terrain == B_TERRAIN_CORROSIVE ? BattleScript_CorrosiveTerrainHeals : BattleScript_GrassyTerrainHeals);
             effect = TRUE;
         }
         gBattleStruct->eventState.endTurnBlock++;
@@ -682,6 +661,21 @@ static bool32 HandleEndTurnNightmare(struct BattleCalcValues *cv, enum BattlerId
     }
 
     return effect;
+}
+
+static bool32 HandleEndTurnSpookyTerrain(struct BattleCalcValues *cv, enum BattlerId battler)
+{
+    gBattleStruct->eventState.endTurnBattler++;
+    if (IsBattlerPresent(battler)
+     && IsBattlerTerrainAffected(battler, cv->abilities[battler], cv->holdEffects[battler], B_TERRAIN_SPOOKY, gFieldTimers.terrain)
+     && IsAsleepOrComatose(battler, cv->abilities[battler])
+     && !IsAbilityAndRecord(battler, cv->abilities[battler], ABILITY_MAGIC_GUARD))
+    {
+        SetPassiveDamageAmount(battler, max(1, GetNonDynamaxMaxHP(battler) / 8));
+        BattleScriptCall(BattleScript_SpookyTerrainDamage);
+        return TRUE;
+    }
+    return FALSE;
 }
 
 static bool32 HandleEndTurnCurse(struct BattleCalcValues *cv, enum BattlerId battler)
@@ -1337,7 +1331,7 @@ static bool32 HandleEndTurnThirdEventBlock(struct BattleCalcValues *cv, enum Bat
                     gBattleMons[gEffectBattler].volatiles.nightmare = FALSE;
                     gBattleCommunication[MULTISTRING_CHOOSER] = 1;
                     BattleScriptCall(BattleScript_MonWokeUpInUproar);
-                    BtlController_EmitSetMonData(gEffectBattler, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0, 4, &gBattleMons[gBattlerAttacker].status1);
+                    BtlController_EmitSetMonData(gEffectBattler, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0, sizeof(gBattleMons[gEffectBattler].status1), &gBattleMons[gEffectBattler].status1);
                     MarkBattlerForControllerExec(gEffectBattler);
                     effect = TRUE;
                     break;
@@ -1584,13 +1578,13 @@ static bool32 HandleEndTurnDynamax(struct BattleCalcValues *cv, enum BattlerId b
     gBattleStruct->eventState.endTurnBattler++;
 
     if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX
-     && gBattleStruct->dynamax.dynamaxTurns[battler] > 0)
+     && gBattleStruct->dynamaxTurns[battler] > 0)
     {
-        if (--gBattleStruct->dynamax.dynamaxTurns[battler] == 0
+        if (--gBattleStruct->dynamaxTurns[battler] == 0
          || (gBattleOutcome == B_OUTCOME_WON && IsOnPlayerSide(battler) && !HasAnyBattleFlags(BATTLE_TYPE_LINK)))
         {
             gBattleScripting.battler = battler;
-            gBattleStruct->dynamax.dynamaxTurns[battler] = 0;
+            gBattleStruct->dynamaxTurns[battler] = 0;
             UndoDynamax(battler);
             BattleScriptCall(BattleScript_DynamaxEnds);
             effect = TRUE;
@@ -1620,6 +1614,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(struct BattleCalcValues *cv, enu
     [ENDTURN_FROSTBITE] = HandleEndTurnFrostbite,
     [ENDTURN_CORRODED] = HandleEndTurnCorroded,
     [ENDTURN_NIGHTMARE] = HandleEndTurnNightmare,
+    [ENDTURN_SPOOKY_TERRAIN] = HandleEndTurnSpookyTerrain,
     [ENDTURN_CURSE] = HandleEndTurnCurse,
     [ENDTURN_WRAP] = HandleEndTurnWrap,
     [ENDTURN_SALT_CURE] = HandleEndTurnSaltCure,

@@ -1106,13 +1106,6 @@ BattleScript_TwoTurnMoveCharging::
 	twoturnmoveschargestringandanimation
 	return
 
-BattleScript_TwoTurnMovesSecondTurnRet:
-	setbyte sB_ANIM_TURN, 1
-	setbyte sB_ANIM_TARGETS_HIT, 0
-	clearvolatile BS_ATTACKER, VOLATILE_MULTIPLETURNS
-	clearsemiinvulnerablebit @ only for moves with EFFECT_SEMI_INVULNERABLE/EFFECT_SKY_DROP
-	return
-
 BattleScript_SkyDropTargetTooHeavy::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_TARGETTOOHEAVY
@@ -2085,22 +2078,17 @@ BattleScript_BideNoEnergyToAttack::
 
 BattleScript_RoarSuccessSwitch::
 	call BattleScript_RoarSuccessRet
-	getswitchedmondata BS_TARGET
-	switchindataupdate BS_TARGET
+	getswitchedmondata BS_EFFECT_BATTLER
+	switchindataupdate BS_EFFECT_BATTLER
 	trytoclearprimalweather
 	flushtextbox
-	switchinanim BS_TARGET, FALSE, FALSE
+	savetarget @ for some reason switchinanim changes target value
+	switchinanim BS_EFFECT_BATTLER, FALSE, FALSE
 	waitstate
 	printstring STRINGID_PKMNWASDRAGGEDOUT
-	switchineffects BS_TARGET
+	switchineffects BS_EFFECT_BATTLER
 	switchinevents
-	jumpifbyte CMP_EQUAL, sSWITCH_CASE, B_SWITCH_RED_CARD, BattleScript_RoarSuccessSwitch_Ret
-	setbyte sSWITCH_CASE, B_SWITCH_NORMAL
-	return
-BattleScript_RoarSuccessSwitch_Ret:
-	swapattackerwithtarget  @ continuation of RedCardActivates
 	restoretarget
-	restoreattacker
 	setbyte sSWITCH_CASE, B_SWITCH_NORMAL
 	return
 
@@ -2116,9 +2104,9 @@ BattleScript_RoarSuccessRet:
 	attackanimation
 	waitanimation
 BattleScript_RoarSuccessRet_Ret:
-	returntoball BS_TARGET, FALSE
+	returntoball BS_EFFECT_BATTLER, FALSE
 	waitstate
-	switchoutabilities BS_TARGET
+	switchoutabilities BS_EFFECT_BATTLER
 	return
 
 BattleScript_MistProtected::
@@ -3005,6 +2993,12 @@ BattleScript_MoveUsedIsInLoveCantAttack::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 
+BattleScript_SpookyTerrainDamage::
+	printstring STRINGID_SPOOKY_TERRAIN_DAMAGE
+	waitmessage B_WAIT_TIME_LONG
+	volatileanimation BS_ATTACKER, VOLATILE_NIGHTMARE
+	goto BattleScript_DoTurnDmg
+
 BattleScript_NightmareTurnDmg::
 	printstring STRINGID_PKMNLOCKEDINNIGHTMARE
 	waitmessage B_WAIT_TIME_LONG
@@ -3532,6 +3526,24 @@ BattleScript_MistySurgeActivates::
 	call BattleScript_ActivateTerrainEffects
 	return
 
+BattleScript_CorrosiveSurgeActivates::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_CORROSIVE_TERRAIN_START
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_SCRIPTING, B_ANIM_RESTORE_BG
+	call BattleScript_ActivateTerrainEffects
+	return
+
+BattleScript_EnchantedSurgeActivates::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_ENCHANTED_TERRAIN_START
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_SCRIPTING, B_ANIM_RESTORE_BG
+	call BattleScript_ActivateTerrainEffects
+	return
+
 BattleScript_GrassySurgeActivates::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp
@@ -3674,6 +3686,33 @@ BattleScript_IceFaceNullsDamage::
 	call BattleScript_BattlerFormChangeWithString
 	return
 
+BattleScript_InsistentBlocks::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_INSISTENTBLOCKS
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
+BattleScript_MagicBreakScreens::
+	jumpifbyte CMP_BITMASK, cMULTISTRING_CHOOSER, B_MSG_BREAK_REFLECT, BattleScript_MagicBreakReflect
+BattleScript_MagicBreakLightScreenCheck:
+	jumpifbyte CMP_BITMASK, cMULTISTRING_CHOOSER, B_MSG_BREAK_LIGHT_SCREEN, BattleScript_MagicBreakLightScreen
+BattleScript_MagicBreakAuroraVeilCheck:
+	jumpifbyte CMP_BITMASK, cMULTISTRING_CHOOSER, B_MSG_BREAK_AURORA_VEIL, BattleScript_MagicBreakAuroraVeil
+	return
+BattleScript_MagicBreakReflect:
+	printstring STRINGID_SPELLBROKEREFLECT
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MagicBreakLightScreenCheck
+BattleScript_MagicBreakLightScreen:
+	printstring STRINGID_SPELLBROKELIGHTSCREEN
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MagicBreakAuroraVeilCheck
+BattleScript_MagicBreakAuroraVeil:
+	printstring STRINGID_SPELLBROKEAURORAVEIL
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_PokemonCannotUseMove::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp
@@ -3685,6 +3724,14 @@ BattleScript_MoveUsedPsychicTerrainPrevents::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PSYCHICTERRAINPREVENTS
 	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_CorrosiveTerrainHeals::
+	playanimation BS_ATTACKER, B_ANIM_SIMPLE_HEAL
+	printstring STRINGID_CORROSIVE_TERRAIN_HEAL
+	waitmessage B_WAIT_TIME_LONG
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
 	return
 
 BattleScript_GrassyTerrainHeals::
@@ -3819,7 +3866,7 @@ BattleScript_FriskActivates::
 BattleScript_ImposterActivates::
 	call BattleScript_AbilityPopUp
 	transformdataexecution
-	playmoveanimation MOVE_TRANSFORM
+	playmoveanimation MOVE_TRANSFORM, BS_EFFECT_BATTLER, BS_SCRIPTING
 	waitanimation
 	printstring STRINGID_IMPOSTERTRANSFORM
 	waitmessage B_WAIT_TIME_LONG
@@ -4545,6 +4592,17 @@ BattleScript_ZMoveActivateStatus::
 	setzeffect
 	return
 
+BattleScript_ZCureStatus::
+	clearstatus BS_ATTACKER
+	waitstate
+	updatestatusicon BS_ATTACKER
+	waitstate
+	return
+
+BattleScript_ZWishBoost::
+	trybattlerstatchange BS_SCRIPTING, STAT_CHANGE_SILENT_FAILURE | STAT_CHANGE_CERTAIN
+	return
+
 BattleScript_ZEffectPrintString::
 	printfromtable gZEffectStringIds
 	waitmessage B_WAIT_TIME_LONG
@@ -4604,8 +4662,6 @@ BattleScript_RedCardActivationNoSwitch::
 	waitmessage B_WAIT_TIME_LONG
 	destroyitempopup
 	removeitem BS_SCRIPTING
-	restoretarget
-	restoreattacker
 	return
 
 BattleScript_RedCardActivates::
@@ -4613,14 +4669,13 @@ BattleScript_RedCardActivates::
 	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT
 	printstring STRINGID_REDCARDACTIVATE
 	waitmessage B_WAIT_TIME_LONG
-	swapattackerwithtarget
 	jumpifvolatile BS_EFFECT_BATTLER, VOLATILE_ROOT, BattleScript_RedCardIngrain
 	jumpifability BS_EFFECT_BATTLER, ABILITY_SUCTION_CUPS, BattleScript_RedCardSuctionCups
 	jumpiftargetdynamaxed BattleScript_RedCardDynamaxed
 	removeitem BS_SCRIPTING
 	setbyte sSWITCH_CASE, B_SWITCH_RED_CARD
 	forcerandomswitch BattleScript_RedCardEnd
-	@ changes the current battle script. the rest happens in BattleScript_RoarSuccessSwitch_Ret, if switch is successful
+	@ changes the current battle script. the rest happens in BattleScript_RoarSuccessSwitch, if switch is successful
 BattleScript_RedCardIngrain:
 	printstring STRINGID_PKMNANCHOREDITSELF
 BattleScript_RedCardIngrainContinue:
@@ -4636,8 +4691,6 @@ BattleScript_RedCardDynamaxed:
 	goto BattleScript_RedCardIngrainContinue
 
 BattleScript_RedCardEnd:
-	restoretarget
-	restoreattacker
 	return
 
 BattleScript_EjectItemActivates::
@@ -4824,6 +4877,16 @@ BattleScript_PokemonCantUseTheMove::
 	goto BattleScript_MoveEnd
 
 
+BattleScript_BattlerAvoidedAttack_ItemPopup::
+	call BattleScript_ItemPopUpScriptingNoFlush
+	pause B_WAIT_TIME_SHORT
+	printstring STRINGID_BATTLERAVOIDEDATTACK
+	waitmessage B_WAIT_TIME_LONG
+	destroyitempopup
+	return
+
+BattleScript_BattlerAvoidedAttack_AbilityPopUp::
+	call BattleScript_AbilityPopUp
 BattleScript_BattlerAvoidedAttack::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_BATTLERAVOIDEDATTACK

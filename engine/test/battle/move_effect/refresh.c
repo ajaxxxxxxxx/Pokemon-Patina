@@ -40,20 +40,18 @@ SINGLE_BATTLE_TEST("Refresh cures the user of burn, frostbite, poison, and paral
     }
 }
 
-SINGLE_BATTLE_TEST("Refresh does not cure the user of Freeze")
+SINGLE_BATTLE_TEST("Patina Refresh cures Frozen")
 {
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_FREEZE); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(player, MOVE_REFRESH, WITH_RNG(RNG_FROZEN, TRUE)); }
+        TURN { MOVE(player, MOVE_REFRESH, WITH_RNG(RNG_PARALYSIS, FALSE)); }
     } SCENE {
-        MESSAGE("Wobbuffet used Refresh!");
-        NONE_OF {
-            ANIMATION(ANIM_TYPE_MOVE, MOVE_REFRESH, player);
-            STATUS_ICON(player, none: TRUE);
-        }
-        MESSAGE("But it failed!");
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_REFRESH, player);
+        STATUS_ICON(player, none: TRUE);
+    } THEN {
+        EXPECT_EQ(player->status1 & STATUS1_FREEZE, 0);
     }
 }
 
@@ -67,7 +65,6 @@ SINGLE_BATTLE_TEST("Refresh does not cure sleep when used by Sleep Talk")
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_SLEEP_TALK, MOVE_REFRESH); }
     } WHEN {
         TURN { MOVE(player, MOVE_SPORE); MOVE(opponent, MOVE_SLEEP_TALK); }
-        TURN { MOVE(player, MOVE_SPORE); MOVE(opponent, MOVE_REFRESH); }
     } SCENE {
         MESSAGE("Wobbuffet used Spore!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
@@ -77,9 +74,11 @@ SINGLE_BATTLE_TEST("Refresh does not cure sleep when used by Sleep Talk")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SLEEP_TALK, opponent);
         MESSAGE("The opposing Wobbuffet used Refresh!");
         NONE_OF {
-            ANIMATION(ANIM_TYPE_MOVE, MOVE_REFRESH, player);
-            STATUS_ICON(player, none: TRUE);
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_REFRESH, opponent);
+            STATUS_ICON(opponent, none: TRUE);
         }
         MESSAGE("But it failed!");
+    } THEN {
+        EXPECT(opponent->status1 & STATUS1_SLEEP);
     }
 }

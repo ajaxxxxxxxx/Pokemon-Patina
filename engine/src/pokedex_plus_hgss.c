@@ -3704,6 +3704,12 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                     case MON_FEMALE: StringAppend(gStringVar4, COMPOUND_STRING("Female")); break;
                     }
                     break;
+                case IF_PATINA_POISONED:
+                    StringAppend(gStringVar4, COMPOUND_STRING("Poisoned"));
+                    break;
+                case IF_PATINA_CORRODED:
+                    StringAppend(gStringVar4, COMPOUND_STRING("Corroded"));
+                    break;
                 case IF_MIN_FRIENDSHIP:
                     StringAppend(gStringVar4, COMPOUND_STRING("{UP_ARROW_2}friendship"));
                     break;
@@ -4783,11 +4789,10 @@ static void TryLoadDarkModeArrowPalette(void)
         return;
 
     u32 index = IndexOfSpritePaletteTag(gSpritePalette_Arrow.tag);
-    u32 colorArrow = RGB2GBA(72, 72, 72);
-    u32 colorOutline = RGB2GBA(24, 24, 24);
 
-    LoadPalette(&colorArrow, OBJ_PLTT_ID(index) + 1, sizeof(colorArrow));
-    LoadPalette(&colorOutline, OBJ_PLTT_ID(index) + 2, sizeof(colorOutline));
+    u16 color[3] = {RGB2GBA(72, 72, 72), RGB2GBA(24, 24, 24), 0};
+
+    LoadPalette(color, OBJ_PLTT_ID(index) + 1, sizeof(color));
 }
 
 static void FillCryMeterWindowTilemapWithBg(void)

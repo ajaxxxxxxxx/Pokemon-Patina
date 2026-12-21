@@ -158,17 +158,17 @@ SINGLE_BATTLE_TEST("Toxic Spikes are removed by grounded Poison-type Pokémon on
     enum Move move = MOVE_CELEBRATE;
     bool32 grounded;
     PARAMETRIZE { species = SPECIES_EKANS; grounded = TRUE; }
-    PARAMETRIZE { species = SPECIES_ZUBAT; grounded = FALSE; }
-    PARAMETRIZE { species = SPECIES_ZUBAT; item = ITEM_IRON_BALL; grounded = TRUE; }
-    PARAMETRIZE { species = SPECIES_ZUBAT; move = MOVE_GRAVITY; grounded = TRUE; }
-    PARAMETRIZE { species = SPECIES_ZUBAT; move = MOVE_INGRAIN; grounded = TRUE; }
+    PARAMETRIZE { species = SPECIES_GASTLY; grounded = FALSE; }
+    PARAMETRIZE { species = SPECIES_GASTLY; item = ITEM_IRON_BALL; grounded = TRUE; }
+    PARAMETRIZE { species = SPECIES_GASTLY; move = MOVE_GRAVITY; grounded = TRUE; }
+    PARAMETRIZE { species = SPECIES_GASTLY; move = MOVE_INGRAIN; grounded = TRUE; }
     GIVEN {
         ASSUME(GetSpeciesType(SPECIES_EKANS, 0) == TYPE_POISON);
-        ASSUME(GetSpeciesType(SPECIES_ZUBAT, 0) == TYPE_POISON);
-        ASSUME(GetSpeciesType(SPECIES_ZUBAT, 1) == TYPE_FLYING);
+        ASSUME(GetSpeciesType(SPECIES_GASTLY, 0) == TYPE_GHOST);
+        ASSUME(GetSpeciesType(SPECIES_GASTLY, 1) == TYPE_POISON);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(species) { Item(item); }
+        OPPONENT(species) { Item(item); Ability(species == SPECIES_GASTLY ? ABILITY_LEVITATE : ABILITY_INTIMIDATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_TOXIC_SPIKES); MOVE(opponent, move); }
         TURN { MOVE(opponent, MOVE_BATON_PASS); SEND_OUT(opponent, 1); }

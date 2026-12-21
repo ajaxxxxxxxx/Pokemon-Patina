@@ -199,18 +199,37 @@ bool32 CanAnyStatChange(struct BattleCalcValues *cv, struct StatChange *st)
         for (enum Stat j = STAT_ATK; j < NUM_BATTLE_STATS; j++)
         {
             st->stat = sAccurateStatOrder[j];
-            st->stage = GetStatStage(st->stat, additionalEffect);
+            if (cv->move == MOVE_LEACH || cv->move == MOVE_REDSHIFT)
+            {
+                if (cv->battlerDef != gBattlerTarget || cv->battlerDef == cv->battlerAtk)
+                    continue;
+                if (cv->move == MOVE_LEACH)
+                {
+                    enum Stat first = GetHighestStatId(cv->battlerDef);
+                    bool32 zLeach = gChosenMove == MOVE_LEACH && GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE;
+                    st->stage = (st->stat == first || (zLeach && st->stat == GetHighestStatIdExcept(cv->battlerDef, first))) ? -1 : 0;
+                }
+                else
+                    st->stage = gBattleMons[cv->battlerAtk].statStages[st->stat] - DEFAULT_STAT_STAGE;
+            }
+            else
+                st->stage = cv->move == MOVE_FOCUSING_LENS
+                ? GetFocusingLensStatStage(st->stat, GetWeather())
+                : GetStatStage(st->stat, additionalEffect);
 
             if (st->stage == 0)
                 continue;
 
-            if (additionalEffect->moveEffect == STAT_CHANGE_EFFECT_MINUS)
+            if (additionalEffect->moveEffect == STAT_CHANGE_EFFECT_MINUS && cv->move != MOVE_LEACH && cv->move != MOVE_REDSHIFT)
                 st->stage = -1 * st->stage;
 
             AdjustStatStage(cv, st);
             SetStatChange(cv->battlerDef, st->stat, st->stage);
 
             if (statChangeBlockedOnBattler) // Still need to collect stats for proper failure
+                continue;
+
+            if (st->stage > 0 && IsBattlerTerrainAffected(cv->battlerDef, cv->abilities[cv->battlerDef], cv->holdEffects[cv->battlerDef], B_TERRAIN_CORROSIVE, gFieldTimers.terrain))
                 continue;
 
             // Workaround for contrary
@@ -237,6 +256,12 @@ bool32 CanAnyStatChange(struct BattleCalcValues *cv, struct StatChange *st)
             canAnyStatChange = TRUE;
         }
     }
+
+    // Redshift can cleanse the user even when all incoming changes are blocked.
+    if (cv->move == MOVE_REDSHIFT && !statChangeBlockedOnBattler
+     && cv->battlerDef == gBattlerTarget && cv->battlerDef != cv->battlerAtk
+     && gSpecialStatuses[cv->battlerDef].statStageAmount != 0)
+        return TRUE;
 
     return canAnyStatChange;
 }
@@ -368,6 +393,9 @@ static enum StatChangeResult DecreaseStat(struct BattleCalcValues *cv, struct St
 
 static enum StatChangeResult IncreaseStat(struct BattleCalcValues *cv, struct StatChange *st)
 {
+    if (IsBattlerTerrainAffected(cv->battlerDef, cv->abilities[cv->battlerDef], cv->holdEffects[cv->battlerDef], B_TERRAIN_CORROSIVE, gFieldTimers.terrain))
+        return STAT_CHANGE_DIDNT_WORK;
+
     u32 currStage = gBattleMons[cv->battlerDef].statStages[st->stat];
     bool32 isMaxStage = st->stage >= 12;
 
@@ -447,6 +475,11 @@ static enum StatChangeResult IncreaseStat(struct BattleCalcValues *cv, struct St
 
 static void StatChanged(struct BattleCalcValues *cv, struct StatChange *st, bool32 isMaxStage)
 {
+    if (cv->move == MOVE_LEACH)
+        for (u32 i = 0; i < st->statStageAmount; i++)
+            if (st->statStageQueue[i].stat == st->stat)
+                st->statStageQueue[i].applied = TRUE;
+
     AddBattlerMoveResultFlag(cv->battlerDef, MOVE_RESULT_STAT_CHANGED);
     gBattleScripting.battler = cv->battlerDef;
     gBattleMons[cv->battlerDef].statStages[st->stat] += st->stage;
@@ -889,6 +922,15 @@ bool32 ShouldDefiantCompetitiveActivate(enum BattlerId battler, enum Ability abi
 
     // only activate Defiant/Competitive if Web was setup by foe
     return gSideTimers[side].stickyWebBattlerSide != side;
+}
+
+u32 GetFocusingLensStatStage(enum Stat stat, u32 weather)
+{
+    if (weather & B_WEATHER_SUN)
+        return stat == STAT_SPATK || stat == STAT_SPEED;
+    if (weather & B_WEATHER_METEOR_SHOWER)
+        return stat == STAT_SPDEF;
+    return stat == STAT_DEF || stat == STAT_SPDEF;
 }
 
 u32 GetStatStage(enum Stat stat, const struct AdditionalEffect *additionalEffect)

@@ -85,6 +85,16 @@ const struct SpriteTemplate gRainDropSpriteTemplate =
     .callback = AnimRainDrop,
 };
 
+// Sandstorm's actual palette, with the original rain tiles and animation.
+static const struct SpriteTemplate sAcidRainDropSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_RAIN_DROPS,
+    .paletteTag = ANIM_TAG_FLYING_DIRT,
+    .oam = &gOamData_AffineOff_ObjNormal_16x32,
+    .anims = sAnims_RainDrop,
+    .callback = AnimRainDrop,
+};
+
 static const union AffineAnimCmd sAffineAnim_WaterBubbleProjectile[] =
 {
     AFFINEANIMCMD_FRAME(0xFFFB, 0xFFFB, 0, 10),
@@ -616,37 +626,39 @@ static void AnimKnockOffAquaTailStep(struct Sprite *sprite)
 }
 
 #define tRaindropSpawnTimer    data[0]
-#define tRaindropUnused        data[1]
+#define tRaindropAcidPalette   data[1]
 #define tRaindropSpawnInterval data[2]
 #define tRaindropSpawnDuration data[3] // number of frames over which we spawn raindrops
 
 void AnimTask_CreateRaindrops(u8 taskId)
 {
-    if (!TryLoadSpriteAssets(&gRainDropSpriteTemplate))
+    if (gTasks[taskId].tRaindropSpawnTimer == 0)
+    {
+        gTasks[taskId].tRaindropAcidPalette   = gBattleAnimArgs[0];
+        gTasks[taskId].tRaindropSpawnInterval = gBattleAnimArgs[1];
+        gTasks[taskId].tRaindropSpawnDuration = gBattleAnimArgs[2];
+    }
+
+    const struct SpriteTemplate *template = gTasks[taskId].tRaindropAcidPalette
+        ? &sAcidRainDropSpriteTemplate : &gRainDropSpriteTemplate;
+    if (!TryLoadSpriteAssets(template))
     {
         DestroyAnimVisualTask(taskId);
         return;
-    }
-
-    if (gTasks[taskId].tRaindropSpawnTimer == 0)
-    {
-        gTasks[taskId].tRaindropUnused        = gBattleAnimArgs[0];
-        gTasks[taskId].tRaindropSpawnInterval = gBattleAnimArgs[1];
-        gTasks[taskId].tRaindropSpawnDuration = gBattleAnimArgs[2];
     }
     gTasks[taskId].tRaindropSpawnTimer++;
     if (gTasks[taskId].tRaindropSpawnTimer % gTasks[taskId].tRaindropSpawnInterval == 1)
     {
         u32 x = Random2() % DISPLAY_WIDTH;
         u32 y = Random2() % (DISPLAY_HEIGHT / 2);
-        CreateSprite(&gRainDropSpriteTemplate, x, y, 4);
+        CreateSprite(template, x, y, 4);
     }
     if (gTasks[taskId].tRaindropSpawnTimer == gTasks[taskId].tRaindropSpawnDuration)
         DestroyAnimVisualTask(taskId);
 }
 
 #undef tRaindropSpawnTimer
-#undef tRaindropUnused
+#undef tRaindropAcidPalette
 #undef tRaindropSpawnInterval
 #undef tRaindropSpawnDuration
 

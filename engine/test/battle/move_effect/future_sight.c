@@ -14,6 +14,7 @@ ASSUMPTIONS
     ASSUME(GetMovePower(FUTURE_SIGHT_EQUIVALENT) == GetMovePower(MOVE_FUTURE_SIGHT));
     ASSUME(GetMoveCategory(FUTURE_SIGHT_EQUIVALENT) == GetMoveCategory(MOVE_FUTURE_SIGHT));
     ASSUME(GetMoveEffect(MOVE_FUTURE_SIGHT) == EFFECT_FUTURE_SIGHT);
+    ASSUME(GetMoveType(MOVE_FUTURE_SIGHT) == TYPE_COSMIC);
     ASSUME(GetMovePower(MOVE_FUTURE_SIGHT) > 0);
 }
 
@@ -111,7 +112,7 @@ SINGLE_BATTLE_TEST("Future Sight receives STAB from party mon (Gen 5+)")
     s16 futureSightDmg;
 
     GIVEN {
-        PLAYER(SPECIES_RALTS);
+        PLAYER(SPECIES_ELGYEM);
         PLAYER(SPECIES_RAICHU);
         OPPONENT(SPECIES_REGICE);
     } WHEN {
@@ -168,7 +169,7 @@ SINGLE_BATTLE_TEST("Future Sight is not affected by type effectiveness (Gen 2-4)
     }
 }
 
-SINGLE_BATTLE_TEST("Future Sight is affected by type effectiveness (Gen 5+)")
+SINGLE_BATTLE_TEST("Cosmic Future Sight hits Dark types instead of being immune (Gen 5+)")
 {
     GIVEN {
         PLAYER(SPECIES_PIKACHU);
@@ -184,8 +185,7 @@ SINGLE_BATTLE_TEST("Future Sight is affected by type effectiveness (Gen 5+)")
         ANIMATION(ANIM_TYPE_MOVE, FUTURE_SIGHT_EQUIVALENT, player);
         HP_BAR(opponent);
         MESSAGE("The opposing Houndoom took the Future Sight attack!");
-        MESSAGE("It doesn't affect the opposing Houndoom…");
-        NOT HP_BAR(opponent);
+        HP_BAR(opponent);
     }
 }
 
@@ -394,7 +394,7 @@ SINGLE_BATTLE_TEST("Future Sight does not trigger Cursed Body")
     }
 }
 
-SINGLE_BATTLE_TEST("Future Sight flying type attacker in party receives no boost from Psychic Terrain", s16 damage)
+SINGLE_BATTLE_TEST("Cosmic Future Sight receives no Psychic Terrain boost regardless of grounding", s16 damage)
 {
     bool32 terrain;
     enum Species species;
@@ -421,11 +421,7 @@ SINGLE_BATTLE_TEST("Future Sight flying type attacker in party receives no boost
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
         EXPECT_EQ(results[0].damage, results[1].damage);
-        if (B_TERRAIN_TYPE_BOOST >= GEN_8) {
-            EXPECT_MUL_EQ(results[2].damage, Q_4_12(1.3), results[3].damage);
-        } else {
-            EXPECT_MUL_EQ(results[2].damage, Q_4_12(1.5), results[3].damage);
-        }
+        EXPECT_EQ(results[2].damage, results[3].damage);
     }
 }
 
@@ -615,18 +611,18 @@ SINGLE_BATTLE_TEST("Future Sight type is changed by Normalize when user is on fi
 DOUBLE_BATTLE_TEST("Future Sight doesn't print an erroneous failure message in doubles")
 {
     GIVEN {
-        ASSUME(GetSpeciesType(SPECIES_POOCHYENA, 0) == TYPE_DARK);
-        PLAYER(SPECIES_WOBBUFFET);
+        ASSUME(GetSpeciesType(SPECIES_GASTLY, 0) == TYPE_GHOST);
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_NORMALIZE); }
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_POOCHYENA);
+        OPPONENT(SPECIES_GASTLY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_FUTURE_SIGHT, target: opponentLeft); }
         TURN {}
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, playerLeft);
-        NOT MESSAGE("It doesn't affect the opposing Poochyena…");
+        NOT MESSAGE("It doesn't affect the opposing Gastly…");
     }
 }
 

@@ -289,6 +289,10 @@ enum CriticalHitBoost
     F(VOLATILE_TAUNT_TIMER,                 tauntTimer,                    (u32, B_TAUNT_TIMER)) \
     F(VOLATILE_TORMENT_TIMER,               tormentTimer,                  (u32, B_TORMENT_TIMER)) \
     F(VOLATILE_LASER_FOCUS_TIMER,           laserFocusTimer,               (u32, B_LASER_FOCUS_TIMER)) \
+    F(VOLATILE_APPRAISED,                   appraised,                    (u32, 1)) \
+    F(VOLATILE_HARMONIZE_TIMER,             harmonizeTimer,               (u32, 2)) \
+    F(VOLATILE_USED_SOUND_THIS_TURN,        usedSoundThisTurn,            (u32, 1)) \
+    F(VOLATILE_USED_SOUND_LAST_TURN,        usedSoundLastTurn,            (u32, 1)) \
     F(VOLATILE_THROAT_CHOP_TIMER,           throatChopTimer,               (u32, B_THROAT_CHOP_TIMER)) \
     F(VOLATILE_WRAP_TURNS,                  wrapTurns,                     (u32, B_WRAP_TURNS)) \
     F(VOLATILE_SYRUP_BOMB_TIMER,            syrupBombTimer,                (u32, B_SYRUP_BOMB_TIMER)) \
@@ -431,6 +435,9 @@ enum BattleTerrain
     B_TERRAIN_MISTY,
     B_TERRAIN_ELECTRIC,
     B_TERRAIN_PSYCHIC,
+    B_TERRAIN_CORROSIVE,
+    B_TERRAIN_ENCHANTED,
+    B_TERRAIN_SPOOKY,
     B_TERRAIN_COUNT,
 };
 
@@ -498,6 +505,7 @@ enum BattleWeather
     BATTLE_WEATHER_FOG,
     BATTLE_WEATHER_STRONG_WINDS,
     BATTLE_WEATHER_ACID_RAIN,
+    BATTLE_WEATHER_METEOR_SHOWER,
     BATTLE_WEATHER_COUNT,
 };
 
@@ -516,12 +524,13 @@ enum BattleWeather
 #define B_WEATHER_FOG           (1 << BATTLE_WEATHER_FOG)
 #define B_WEATHER_STRONG_WINDS  (1 << BATTLE_WEATHER_STRONG_WINDS)
 #define B_WEATHER_ACID_RAIN     (1 << BATTLE_WEATHER_ACID_RAIN)
+#define B_WEATHER_METEOR_SHOWER (1 << BATTLE_WEATHER_METEOR_SHOWER)
 
 #define B_WEATHER_DAMAGING_ANY  (B_WEATHER_HAIL | B_WEATHER_SANDSTORM | B_WEATHER_ACID_RAIN)
 #define B_WEATHER_ICY_ANY       (B_WEATHER_HAIL | B_WEATHER_SNOW)
 #define B_WEATHER_LOW_LIGHT     (B_WEATHER_FOG | B_WEATHER_ICY_ANY | B_WEATHER_RAIN | B_WEATHER_SANDSTORM)
 #define B_WEATHER_PRIMAL_ANY    (B_WEATHER_RAIN_PRIMAL | B_WEATHER_SUN_PRIMAL | B_WEATHER_STRONG_WINDS)
-#define B_WEATHER_ANY           (B_WEATHER_RAIN | B_WEATHER_SANDSTORM | B_WEATHER_SUN | B_WEATHER_ICY_ANY | B_WEATHER_STRONG_WINDS | B_WEATHER_FOG | B_WEATHER_ACID_RAIN)
+#define B_WEATHER_ANY           (B_WEATHER_RAIN | B_WEATHER_SANDSTORM | B_WEATHER_SUN | B_WEATHER_ICY_ANY | B_WEATHER_STRONG_WINDS | B_WEATHER_FOG | B_WEATHER_ACID_RAIN | B_WEATHER_METEOR_SHOWER)
 
 // Battle environment defines for gBattleEnvironment.
 enum BattleEnvironments
@@ -771,6 +780,15 @@ enum VictoryCatch
     VICTORY_CATCH_START,
     VICTORY_CATCH_OPEN_BAG,
     VICTORY_CATCH_FAINTED,
+};
+
+enum AccuracyPopupType
+{
+    ACCURACY_POPUP_MOVE_LANDS, // No pop-up
+    ACCURACY_POPUP_NO_POPUP,
+    ACCURACY_POPUP_ATTACKER_ABILITY,
+    ACCURACY_POPUP_DEFENDER_ABILITY,
+    ACCURACY_POPUP_DEFENDER_ITEM,
 };
 
 #endif // GUARD_CONSTANTS_BATTLE_H

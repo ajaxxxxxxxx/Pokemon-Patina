@@ -196,16 +196,16 @@ SINGLE_BATTLE_TEST("Conversion 2 fails if the move used is of typeless damage (G
     GIVEN {
         WITH_CONFIG(B_UPDATED_CONVERSION_2, GEN_5);
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_ENTEI);
+        OPPONENT(SPECIES_GROWLITHE);
     } WHEN {
         TURN { MOVE(opponent, MOVE_BURN_UP); }
         TURN { MOVE(opponent, MOVE_REVELATION_DANCE); }
         TURN { MOVE(player, MOVE_CONVERSION_2); }
     } SCENE {
         // turn 1
-        MESSAGE("The opposing Entei used Burn Up!");
+        MESSAGE("The opposing Growlithe used Burn Up!");
         // turn 2
-        MESSAGE("The opposing Entei used Revelation Dance!");
+        MESSAGE("The opposing Growlithe used Revelation Dance!");
         // turn 3
         MESSAGE("Wobbuffet used Conversion 2!");
         MESSAGE("But it failed!");

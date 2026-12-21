@@ -840,7 +840,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .baseSpeed     = 60,
         .baseSpAttack  = 75,
         .baseSpDefense = 75,
-        .types = MON_TYPES(TYPE_NORMAL, TYPE_FLYING),
+        .types = MON_TYPES(TYPE_SOUND, TYPE_FLYING),
         .catchRate = 45,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_8) ? 243 : 218,
         .evYield_Attack = 3,
@@ -4705,7 +4705,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
 
 #if P_FAMILY_MINIOR
 #define MINIOR_MISC_INFO(color)                                             \
-        .types = MON_TYPES(TYPE_ROCK, TYPE_FLYING),                         \
+        .types = MON_TYPES(TYPE_ROCK, TYPE_COSMIC),                         \
         .catchRate = 30,                                                    \
         .expYield = 154,                                                    \
         .evYield_Defense = 1,                                               \
@@ -4924,7 +4924,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MONSTER, EGG_GROUP_DRAGON),
-        .abilities = { ABILITY_SHELL_ARMOR, ABILITY_NONE, ABILITY_NONE },
+        .abilities = { ABILITY_EXTREMOPHILE, ABILITY_DRAGONIZE, ABILITY_PUNK_ROCK },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Turtonator"),
         .cryId = CRY_TURTONATOR,
@@ -5495,7 +5495,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         FOOTPRINT(Drampa)
         OVERWORLD(
             sPicTable_Drampa,
-            SIZE_32x32,
+            SIZE_64x64,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
@@ -6503,7 +6503,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .baseSpeed     = 103,
         .baseSpAttack  = 127,
         .baseSpDefense = 131,
-        .types = MON_TYPES(TYPE_ROCK, TYPE_POISON),
+        .types = MON_TYPES(TYPE_CRYSTAL, TYPE_POISON),
         .catchRate = 45,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_8) ? 285 : 257,
         .evYield_SpDefense = 3,

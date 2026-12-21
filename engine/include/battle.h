@@ -106,7 +106,8 @@ struct ProtectStruct
 
 struct StatStages
 {
-    u8 stat:7;
+    u8 stat:6;
+    u8 applied:1;
     u8 done:1;
     s8 stage;
 };
@@ -186,6 +187,8 @@ struct SideTimer
 
 struct FieldTimer
 {
+    u8 resonateTimer;
+    u8 deharmonizeTimer;
     u8 mudSportTimer;
     u8 waterSportTimer;
     u8 wonderRoomTimer;
@@ -255,6 +258,7 @@ struct AiLogicData
     enum PartySlot monToSwitchInId[MAX_BATTLERS_COUNT]; // ID of the mon to switch in.
     enum PartySlot mostSuitableMonId[MAX_BATTLERS_COUNT]; // Stores result of GetMostSuitableMonToSwitchInto, which decides which generic mon the AI would switch into if they decide to switch. This can be overruled by specific mons found in ShouldSwitch; the final resulting mon is stored in AI_monToSwitchIntoId.
     enum Move predictedMove[MAX_BATTLERS_COUNT];
+    s8 imposterScore[PARTY_SIZE]; // Rebuilt for the current singles decision before simulating switches.
     u8 resistBerryAffected[MAX_BATTLERS_COUNT][MAX_BATTLERS_COUNT][MAX_MON_MOVES]; // Tracks whether currently calc'd move is affected by a resist berry into given target
 
     // Flags
@@ -462,29 +466,12 @@ struct Illusion
     struct Pokemon *mon;
 };
 
-struct ZMoveData
-{
-    u8 viable:1;   // current move can become a z move
-    u8 viewing:1;  // if player is viewing the z move name instead of regular moves
-    u8 healReplacement:6;
-    u8 possibleZMoves[MAX_BATTLERS_COUNT];
-    u16 baseMoves[MAX_BATTLERS_COUNT];
-};
-
-struct DynamaxData
-{
-    u16 dynamaxTurns[MAX_BATTLERS_COUNT];
-    u16 baseMoves[MAX_BATTLERS_COUNT]; // base move of Max Move
-    u16 lastUsedBaseMove;
-};
-
 struct BattleGimmickData
 {
-    u8 usableGimmick[MAX_BATTLERS_COUNT];                // first usable gimmick that can be selected for each battler
     bool8 playerSelect;                                  // used to toggle trigger and update battle UI
     u8 triggerSpriteId;
     u8 indicatorSpriteId[MAX_BATTLERS_COUNT];
-    u8 toActivate;                                       // stores whether a battler should transform at start of turn as bitfield
+    enum Gimmick toActivate[MAX_BATTLERS_COUNT];
     u8 activatedThisTurn;                                // stores whether a battler activated a gimmick this turn as bitfield
     u8 activeGimmick[MAX_BATTLE_TRAINERS][PARTY_SIZE];   // stores the active gimmick for each party member
     bool8 activated[MAX_BATTLERS_COUNT][GIMMICKS_COUNT]; // stores whether a trainer has used gimmick
@@ -534,7 +521,7 @@ struct BattlerState
     u32 forcedSwitch:1;
     u32 storedHealingWish:1;
     u32 storedLunarDance:1;
-    u32 usedEjectItem:1;
+    u32 zMoveHealReplacement:1;
     u32 sleepClauseEffectExempt:1; // Stores whether effect should be exempt from triggering Sleep Clause (Effect Spore)
     u32 usedMicleBerry:1;
     u32 pursuitTarget:1;
@@ -551,9 +538,11 @@ struct BattlerState
     u16 notOnField:1;
     u16 originalBattlerPartyId:4;
     u16 isFirstTurn:2; // Starts at 2 on switch in and counts down during end turn
+    u32 substituteBlocked:1;
     u16 toxicChainActivates:1;
-    u16 substituteBlocked:1;
-    u16 padding:6;
+    u16 zHealingWish:1;
+    u16 zLunarDance:1;
+    u16 padding:4;
     // End of Word
 };
 
@@ -570,7 +559,8 @@ struct PartyState
     u32 sentOut:1;
     u32 isKnockedOff:1;
     u32 freezeTurns:2;
-    u32 padding:3;
+    u32 fieldActions:2; // Successful field control moves, capped at two
+    u32 setEntryHazard:1;
     enum Item usedHeldItem;
 };
 
@@ -603,6 +593,7 @@ struct BattleStruct
     struct EventStates eventState;
     struct FutureSight futureSight[MAX_BATTLERS_COUNT];
     struct Wish wish[MAX_BATTLERS_COUNT];
+    u16 dynamaxTurns[MAX_BATTLERS_COUNT];
     u16 moveTarget[MAX_BATTLERS_COUNT];
     u8 faintCounter[MAX_BATTLE_TRAINERS]; // Supreme Overload / Last Respects
     u32 expShareExpValue;
@@ -614,7 +605,9 @@ struct BattleStruct
     enum PartySlot expGetterMonId;
     u8 expOrderId:3;
     u8 teamGotExpMsgPrinted:1; // The 'Rest of your team got msg' has been printed.
-    u8 padding0:4;
+    u8 zMoveViable:4;
+    u8 zMoveViewing:4;
+    u8 padding0:2;
     u8 givenExpMons[2]; // Bits for enemy party's Pokémon that gave exp to player's party.
     u8 expSentInMons; // As bits for player party mons - not including exp share mons.
     u8 wildVictorySong;
@@ -668,9 +661,8 @@ struct BattleStruct
     } multiBuffer;
     u8 battlerKOAnimsRunning:3;
     u8 ignoreOrbFailure:1; // Toxic / Flame orb aren't prevented by Safeguard / Flower Veil
-    u8 toxicChainPriority:1; // If Toxic Chain will trigger on target, all other non volatiles will be blocked
     u8 messagePrinted:1; // To prevented repeated attackmessages (Perish Song)
-    u8 padding4:2;
+    u8 padding4:3;
     struct BattleTvMovePoints tvMovePoints;
     struct BattleTv tv;
     enum PartySlot AI_monToSwitchIntoId[MAX_BATTLERS_COUNT];
@@ -689,9 +681,9 @@ struct BattleStruct
     u8 savedAttackerCount:4;
     u8 savedBattlerOrderIndexCount;
     u8 abilityPopUpSpriteIds[MAX_BATTLERS_COUNT][NUM_BATTLE_SIDES];    // two per battler
+    enum Move baseMoves[MAX_BATTLERS_COUNT]; // ordinary move selected at execution (including Max/Z source)
     enum Move baseMove; // z-move / dynamax base move
-    struct ZMoveData zmove;
-    struct DynamaxData dynamax;
+    enum Move lastUsedBaseMove;
     struct BattleGimmickData gimmick;
     const u8 *trainerSlideMsg;
     enum Ability tracedAbility[MAX_BATTLERS_COUNT];
@@ -1071,7 +1063,8 @@ extern u16 gLastResultingMoves[MAX_BATTLERS_COUNT];
 extern u16 gLockedMoves[MAX_BATTLERS_COUNT];
 extern u16 gLastUsedMove;
 extern u8 gLastHitBy[MAX_BATTLERS_COUNT];
-extern u16 gChosenMoveByBattler[MAX_BATTLERS_COUNT];
+// Selection-time identity only: detects a move slot overwritten before its action executes.
+extern u16 gMoveAtSelection[MAX_BATTLERS_COUNT];
 extern u32 gHitMarker;
 extern u8 gBideTarget[MAX_BATTLERS_COUNT];
 extern u32 gSideStatuses[NUM_BATTLE_SIDES];

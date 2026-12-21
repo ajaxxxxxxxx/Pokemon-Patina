@@ -88,17 +88,17 @@ SINGLE_BATTLE_TEST("Palafin returns to Zero form upon battle end")
     }
 }
 
-SINGLE_BATTLE_TEST("Shaymin retains Land form if it was frozen or frostbitten in battle")
+SINGLE_BATTLE_TEST("Patina Shaymin retains Land form if Frozen in battle")
 {
     GIVEN {
-        ASSUME(MoveHasAdditionalEffect(MOVE_POWDER_SNOW, MOVE_EFFECT_FREEZE_OR_FROSTBITE));
+        ASSUME(MoveHasAdditionalEffect(MOVE_FREEZE_DRY, MOVE_EFFECT_FREEZE));
         PLAYER(SPECIES_SHAYMIN_SKY);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(opponent, MOVE_POWDER_SNOW); }
+        TURN { MOVE(opponent, MOVE_FREEZE_DRY, hit: TRUE, secondaryEffect: TRUE); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_POWDER_SNOW, opponent);
-        FREEZE_OR_FROSTBURN_STATUS(player, TRUE);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FREEZE_DRY, opponent);
+        STATUS_ICON(player, freeze: TRUE);
         NOT HP_BAR(player); // Regression caused by Mimikyu form change
         MESSAGE("Shaymin transformed!");
     } THEN {

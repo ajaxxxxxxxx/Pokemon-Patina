@@ -79,7 +79,7 @@ SINGLE_BATTLE_TEST("Arena Trap doesn't prevent switch outs via Shed Shell")
     }
 }
 
-WILD_BATTLE_TEST("Arena Trap prevents switching but Run Away allows fleeing")
+WILD_BATTLE_TEST("Run Away allows switching and fleeing through Arena Trap")
 {
     GIVEN {
         PLAYER(SPECIES_RATTATA) { Ability(ABILITY_RUN_AWAY); }
@@ -88,8 +88,7 @@ WILD_BATTLE_TEST("Arena Trap prevents switching but Run Away allows fleeing")
         TURN { MOVE(player, MOVE_CELEBRATE); }
     } THEN {
         enum BattlerId battler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
-        enum BattlerId trapper = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-        EXPECT_EQ(IsAbilityPreventingEscape(battler), trapper + 1);
+        EXPECT_EQ(IsAbilityPreventingEscape(battler), 0);
         EXPECT_EQ(IsRunningFromBattleImpossible(battler), BATTLE_RUN_SUCCESS);
     }
 }

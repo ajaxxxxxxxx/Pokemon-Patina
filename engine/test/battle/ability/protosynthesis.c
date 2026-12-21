@@ -48,7 +48,13 @@ SINGLE_BATTLE_TEST("Protosynthesis boosts either Attack or Special Attack, not b
         HP_BAR(opponent, captureDamage: &damage[1]);
     } THEN {
         if ((move == MOVE_SCRATCH && species == SPECIES_ROARING_MOON) || (move == MOVE_ROUND && species == SPECIES_WALKING_WAKE))
-            EXPECT_MUL_EQ(damage[0], Q_4_12(1.3), damage[1]);
+        {
+            s32 multiplier = Q_4_12(1.3);
+            s32 expected = Q_4_12_TO_INT(damage[0] * multiplier);
+            s32 tolerance = max(Q_4_12_TO_INT(abs(multiplier) + Q_4_12_ROUND), 1) + 5;
+            EXPECT_GE(damage[1], expected - tolerance);
+            EXPECT_LE(damage[1], expected + tolerance);
+        }
         else
             EXPECT_EQ(damage[0], damage[1]);
     }

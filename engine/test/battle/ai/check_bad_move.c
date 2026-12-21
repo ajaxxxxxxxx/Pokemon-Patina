@@ -105,7 +105,7 @@ AI_DOUBLE_BATTLE_TEST("AI attacks the target of its active Mind Reader or Lock-O
 AI_SINGLE_BATTLE_TEST("AI sees No Guard affects semi-invulnerable moves")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_PHANTOM_FORCE) == EFFECT_SEMI_INVULNERABLE);
+        ASSUME(IsTwoTurnSemiInvulnerableMove(MOVE_PHANTOM_FORCE));
         ASSUME(GetMovePower(MOVE_PHANTOM_FORCE) == GetMovePower(MOVE_SPECTRAL_THIEF));
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT);
         PLAYER(SPECIES_GOLURK) { Ability(ABILITY_NO_GUARD); Moves(MOVE_DYNAMIC_PUNCH, MOVE_CELEBRATE); }
@@ -124,7 +124,7 @@ AI_SINGLE_BATTLE_TEST("AI predicts semi-invulnerable entry and chooses a move th
 
     PASSES_RANDOMLY(PREDICT_MOVE_CHANCE, 100, RNG_AI_PREDICT_MOVE);
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_DIVE) == EFFECT_SEMI_INVULNERABLE);
+        ASSUME(IsTwoTurnSemiInvulnerableMove(MOVE_DIVE));
         ASSUME(GetTwoTurnMoveSemiInvulnerability(MOVE_DIVE) == STATE_UNDERWATER);
         ASSUME(!MoveDamagesUnderWater(MOVE_THUNDERBOLT));
         ASSUME(MoveDamagesUnderWater(MOVE_SURF));
@@ -344,6 +344,11 @@ AI_SINGLE_BATTLE_TEST("AI avoids Thunder Wave when it can not paralyse target")
     PARAMETRIZE { species = SPECIES_NACLI; ability = ABILITY_PURIFYING_SALT; }
     PARAMETRIZE { species = SPECIES_PIKACHU; ability = ABILITY_STATIC; }
 
+    PARAMETRIZE { species = SPECIES_PLUSLE; ability = ABILITY_LIGHTNING_ROD; }
+    PARAMETRIZE { species = SPECIES_PACHIRISU; ability = ABILITY_VOLT_ABSORB; }
+    PARAMETRIZE { species = SPECIES_ELECTIVIRE; ability = ABILITY_MOTOR_DRIVE; }
+    PARAMETRIZE { species = SPECIES_GEODUDE_ALOLA; ability = ABILITY_GALVANIZE; }
+
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_THUNDER_WAVE) == EFFECT_NON_VOLATILE_STATUS);
         ASSUME(GetMoveNonVolatileStatus(MOVE_THUNDER_WAVE) == MOVE_EFFECT_PARALYSIS);
@@ -351,7 +356,7 @@ AI_SINGLE_BATTLE_TEST("AI avoids Thunder Wave when it can not paralyse target")
         PLAYER(species) { Ability(ability); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE, MOVE_THUNDER_WAVE); }
     } WHEN {
-        TURN { SCORE_EQ(opponent, MOVE_CELEBRATE, MOVE_THUNDER_WAVE); } // Both get -10
+        TURN { SCORE_LT(opponent, MOVE_THUNDER_WAVE, MOVE_CELEBRATE); NOT_EXPECT_MOVE(opponent, MOVE_THUNDER_WAVE); } // An immune target should never be preferred.
     }
 }
 
@@ -374,7 +379,7 @@ AI_SINGLE_BATTLE_TEST("AI avoids Will-o-Wisp when it can not burn target")
         PLAYER(species) { Ability(ability); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE, MOVE_WILL_O_WISP); }
     } WHEN {
-        TURN { SCORE_EQ(opponent, MOVE_CELEBRATE, MOVE_WILL_O_WISP); } // Both get -10
+        TURN { if (ability == ABILITY_COMATOSE) { SCORE_LT(opponent, MOVE_WILL_O_WISP, MOVE_CELEBRATE); NOT_EXPECT_MOVE(opponent, MOVE_WILL_O_WISP); } else { SCORE_EQ(opponent, MOVE_CELEBRATE, MOVE_WILL_O_WISP); } }
     }
 }
 
@@ -395,7 +400,7 @@ AI_SINGLE_BATTLE_TEST("AI avoids hypnosis when it can not put target to sleep")
         PLAYER(species) { Ability(ability); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE, MOVE_HYPNOSIS); }
     } WHEN {
-        TURN { SCORE_EQ(opponent, MOVE_CELEBRATE, MOVE_HYPNOSIS); } // Both get -10
+        TURN { if (ability == ABILITY_COMATOSE) { SCORE_LT(opponent, MOVE_HYPNOSIS, MOVE_CELEBRATE); NOT_EXPECT_MOVE(opponent, MOVE_HYPNOSIS); } else { SCORE_EQ(opponent, MOVE_CELEBRATE, MOVE_HYPNOSIS); } }
     }
 }
 
@@ -416,6 +421,6 @@ AI_SINGLE_BATTLE_TEST("AI avoids toxic when it can not poison target")
         PLAYER(species) { Ability(ability); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE, MOVE_TOXIC); }
     } WHEN {
-        TURN { SCORE_EQ(opponent, MOVE_CELEBRATE, MOVE_TOXIC); } // Both get -10
+        TURN { if (ability == ABILITY_COMATOSE) { SCORE_LT(opponent, MOVE_TOXIC, MOVE_CELEBRATE); NOT_EXPECT_MOVE(opponent, MOVE_TOXIC); } else { SCORE_EQ(opponent, MOVE_CELEBRATE, MOVE_TOXIC); } }
     }
 }

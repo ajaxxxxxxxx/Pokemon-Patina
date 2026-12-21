@@ -73,24 +73,13 @@ bool32 AI_IsBattlerGrounded(enum BattlerId battler)
     return IsBattlerGrounded(battler, gAiLogicData->abilities[battler], gAiLogicData->holdEffects[battler]);
 }
 
-static bool32 AI_CanBattlerHitBothFoesInTerrain(enum BattlerId battler, enum Move move, enum BattleMoveEffects effect)
-{
-    return effect == EFFECT_TERRAIN_BOOST
-        && GetMoveTerrainBoost_HitsBothFoes(move)
-        && IsBattlerTerrainAffected(battler, gAiLogicData->abilities[battler], gAiLogicData->holdEffects[battler], GetMoveTerrainBoost_Terrain(move), gFieldTimers.terrain);
-}
-
 enum MoveTarget AI_GetBattlerMoveTargetType(enum BattlerId battler, enum Move move)
 {
-    enum BattleMoveEffects effect = GetMoveEffect(move);
-    if (effect == EFFECT_CURSE && !IS_BATTLER_OF_TYPE(battler, TYPE_GHOST))
-        return TARGET_USER;
-    if (AI_CanBattlerHitBothFoesInTerrain(battler, move, effect))
-        return TARGET_BOTH;
-    if (effect == EFFECT_TERA_STARSTORM && gBattleMons[battler].species == SPECIES_TERAPAGOS_STELLAR)
+    if (GetMoveEffect(move) == EFFECT_TERRAIN_BOOST && GetMoveTerrainBoost_HitsBothFoes(move)
+     && IsBattlerTerrainAffected(battler, gAiLogicData->abilities[battler], gAiLogicData->holdEffects[battler], GetMoveTerrainBoost_Terrain(move), gFieldTimers.terrain))
         return TARGET_BOTH;
 
-    return GetMoveTarget(move);
+    return GetBattlerMoveSelectionTargetTypeForAbility(battler, move, gAiLogicData->abilities[battler]);
 }
 
 u32 AI_GetDefaultDamageRollForContext(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum MoveSlot moveIndex, struct AiLogicData *aiData, u32 aiRoll)
@@ -502,7 +491,7 @@ bool32 IsTruantMonVulnerable(enum BattlerId battlerAI, enum BattlerId opposingBa
         enum BattleMoveEffects effect = GetMoveEffect(move);
         if (effect == EFFECT_PROTECT && move != MOVE_ENDURE)
             return TRUE;
-        if (effect == EFFECT_SEMI_INVULNERABLE && AI_IsSlower(battlerAI, opposingBattler, GetAIChosenMove(battlerAI), predictedMove, CONSIDER_PRIORITY))
+        if (IsTwoTurnSemiInvulnerableMove(move) && AI_IsSlower(battlerAI, opposingBattler, GetAIChosenMove(battlerAI), predictedMove, CONSIDER_PRIORITY))
             return TRUE;
     }
     return FALSE;
@@ -811,14 +800,15 @@ static inline void CalcDynamicMoveDamage(struct DamageContext *ctx, struct Simul
             random *= RandomUniform(RNG_AI_DMG_ROLL_RANDOM, 2, 5);
         }
     }
-    else if (ctx->abilities[ctx->battlerAtk] == ABILITY_PARENTAL_BOND
+    else if ((ctx->abilities[ctx->battlerAtk] == ABILITY_PARENTAL_BOND
+           || ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND)
           && strikeCount == 0
           && !AI_IsDoubleSpreadMove(ctx->battlerAtk, ctx->move))
     {
-        median  += median  / (B_PARENTAL_BOND_DMG >= GEN_7 ? 4 : 2);
-        minimum += minimum / (B_PARENTAL_BOND_DMG >= GEN_7 ? 4 : 2);
-        maximum += maximum / (B_PARENTAL_BOND_DMG >= GEN_7 ? 4 : 2);
-        random  += random  / (B_PARENTAL_BOND_DMG >= GEN_7 ? 4 : 2);
+        median  += median  / (ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND || B_PARENTAL_BOND_DMG >= GEN_7 ? 4 : 2);
+        minimum += minimum / (ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND || B_PARENTAL_BOND_DMG >= GEN_7 ? 4 : 2);
+        maximum += maximum / (ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND || B_PARENTAL_BOND_DMG >= GEN_7 ? 4 : 2);
+        random  += random  / (ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND || B_PARENTAL_BOND_DMG >= GEN_7 ? 4 : 2);
     }
 
     if (median == 0)
@@ -923,6 +913,13 @@ static void AI_ApplyModifiersAfterDmgRoll(struct DamageContext *ctx, struct Simu
     simDamage->random = HandleKOThroughBerryReduction(ctx, simDamage->random);
 }
 
+void AI_SetTypeBeforeUsingMove(enum Move move, enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect)
+{
+    SetTypeBeforeUsingMove(move == MOVE_PRISMATIC_BURST ? MOVE_NONE : move, battler, ability, holdEffect);
+    if (move == MOVE_PRISMATIC_BURST)
+        gBattleStruct->dynamicMoveType = TYPE_CRYSTAL;
+}
+
 struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
     struct SimulatedDamage simDamage = {0};
@@ -987,12 +984,44 @@ struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId
         ctx.holdEffects[battler] = aiData->holdEffects[battler];
     }
 
+    // Type setup clears the dynamic category; resolve category after type.
+    AI_SetTypeBeforeUsingMove(move, battlerAtk, ctx.abilities[battlerAtk], ctx.holdEffects[battlerAtk]);
     SetDynamicMoveCategory(battlerAtk, battlerDef, move);
-    SetTypeBeforeUsingMove(move, battlerAtk, ctx.abilities[battlerAtk], ctx.holdEffects[battlerAtk]);
 
     ctx.moveType = GetBattleMoveType(move);
     ctx.isCrit = ShouldCalcCritDamage(&ctx);
     ctx.typeEffectivenessModifier = aiCalc->typeEffectiveness = CalcTypeEffectivenessMultiplier(&ctx);
+    if (move == MOVE_PRISMATIC_BURST)
+    {
+        static const enum Type elements[] = { TYPE_FIRE, TYPE_WATER, TYPE_ELECTRIC, TYPE_ICE, TYPE_GRASS };
+        u32 sumMin = 0, sumMedian = 0, sumMax = 0, sumRandom = 0, sumEffectiveness = 0;
+        for (u32 i = 0; i < ARRAY_COUNT(elements); i++)
+        {
+            struct SimulatedDamage roll = {0};
+            ctx.moveType = gBattleStruct->dynamicMoveType = elements[i];
+            ctx.typeEffectivenessModifier = CalcTypeEffectivenessMultiplier(&ctx);
+            sumEffectiveness += ctx.typeEffectivenessModifier;
+            if (ctx.typeEffectivenessModifier && !IsDamageMoveUnusable(&ctx))
+            {
+                u32 damage = CalculateMoveDamageVars(&ctx);
+                roll.minimum = GetDamageByRollType(damage, DMG_ROLL_LOWEST);
+                roll.median = GetDamageByRollType(damage, DMG_ROLL_MEDIAN);
+                roll.maximum = GetDamageByRollType(damage, DMG_ROLL_HIGHEST);
+                roll.random = roll.median;
+                AI_ApplyModifiersAfterDmgRoll(&ctx, &roll);
+            }
+            sumMin += roll.minimum;
+            sumMedian += roll.median;
+            sumMax += roll.maximum;
+            sumRandom += roll.random;
+        }
+        simDamage.minimum = sumMin / ARRAY_COUNT(elements);
+        simDamage.median = sumMedian / ARRAY_COUNT(elements);
+        simDamage.maximum = sumMax / ARRAY_COUNT(elements);
+        simDamage.random = sumRandom / ARRAY_COUNT(elements);
+        aiCalc->typeEffectiveness = sumEffectiveness / ARRAY_COUNT(elements);
+        goto cleanup;
+    }
 
     u32 movePower = GetMovePower(move);
 
@@ -1046,6 +1075,7 @@ struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId
         simDamage.random = 0;
     }
 
+cleanup:
     // Undo temporary settings
     if (toggledGimmickAtk)
         SetActiveGimmick(battlerAtk, GIMMICK_NONE);
@@ -1104,6 +1134,8 @@ static bool32 AI_IsMoveEffectInPlus(enum BattlerId battlerAtk, enum BattlerId ba
     for (u32 effectIndex = 0; effectIndex < additionalEffectCount; effectIndex++)
     {
         const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(move, effectIndex);
+        if (!IsSpellAdditionalEffectEligibleForAbility(battlerAtk, move, additionalEffect, gAiLogicData->abilities[battlerAtk]))
+            continue;
         // Consider move effects that target self
         if (additionalEffect->self)
         {
@@ -1228,6 +1260,16 @@ static bool32 AI_IsMoveEffectInMinus(enum BattlerId battlerAtk, enum BattlerId b
     if (IsExplosionMove(move))
         return TRUE;
 
+    if (IsTwoTurnSemiInvulnerableMove(move))
+    {
+        if (abilityAtk == ABILITY_NO_GUARD || abilityDef == ABILITY_NO_GUARD)
+        {
+            if (gAiLogicData->holdEffects[battlerAtk] != HOLD_EFFECT_POWER_HERB)
+                return TRUE;
+        }
+        return FALSE;
+    }
+
     switch (GetMoveEffect(move))
     {
     case EFFECT_MAX_HP_50_RECOIL:
@@ -1239,13 +1281,6 @@ static bool32 AI_IsMoveEffectInMinus(enum BattlerId battlerAtk, enum BattlerId b
         if (AI_IsDamagedByRecoil(battlerAtk))
             return TRUE;
         break;
-    case EFFECT_SEMI_INVULNERABLE:
-        if (abilityAtk == ABILITY_NO_GUARD || abilityDef == ABILITY_NO_GUARD)
-        {
-            if (gAiLogicData->holdEffects[battlerAtk] != HOLD_EFFECT_POWER_HERB)
-                return TRUE;
-        }
-        break;
     case EFFECT_DREAM_EATER:
         if (abilityDef == ABILITY_LIQUID_OOZE && GetConfig(B_DREAM_EATER_LIQUID_OOZE) >= GEN_5)
             return TRUE;
@@ -1256,6 +1291,8 @@ static bool32 AI_IsMoveEffectInMinus(enum BattlerId battlerAtk, enum BattlerId b
         for (u32 effectIndex = 0; effectIndex < additionalEffectCount; effectIndex++)
         {
             const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(move, effectIndex);
+            if (!IsSpellAdditionalEffectEligibleForAbility(battlerAtk, move, additionalEffect, gAiLogicData->abilities[battlerAtk]))
+                continue;
             switch (additionalEffect->moveEffect)
             {
             case MOVE_EFFECT_ABSORB:
@@ -1419,10 +1456,21 @@ uq4_12_t AI_GetMoveEffectiveness(enum Move move, enum BattlerId battlerAtk, enum
     ctx.holdEffects[ctx.battlerAtk] = gAiLogicData->holdEffects[battlerAtk];
     ctx.holdEffects[ctx.battlerDef] = gAiLogicData->holdEffects[battlerDef];
 
-    SetTypeBeforeUsingMove(move, battlerAtk, ctx.abilities[battlerAtk], ctx.holdEffects[battlerAtk]);
+    AI_SetTypeBeforeUsingMove(move, battlerAtk, ctx.abilities[battlerAtk], ctx.holdEffects[battlerAtk]);
     ctx.moveType = GetBattleMoveType(move);
     typeEffectiveness = CalcTypeEffectivenessMultiplier(&ctx);
-
+    if (move == MOVE_PRISMATIC_BURST)
+    {
+        static const enum Type elements[] = { TYPE_FIRE, TYPE_WATER, TYPE_ELECTRIC, TYPE_ICE, TYPE_GRASS };
+        u32 total = 0;
+        for (u32 i = 0; i < ARRAY_COUNT(elements); i++)
+        {
+            ctx.moveType = gBattleStruct->dynamicMoveType = elements[i];
+            total += CalcTypeEffectivenessMultiplier(&ctx);
+        }
+        typeEffectiveness = total / ARRAY_COUNT(elements);
+        gBattleStruct->dynamicMoveType = TYPE_NONE;
+    }
 
     RestoreBattlerData(battlerAtk);
     RestoreBattlerData(battlerDef);
@@ -1504,7 +1552,7 @@ bool32 CanEndureHit(enum BattlerId battler, enum BattlerId battlerTarget, enum M
     if (!IsBattlerAtMaxHp(battlerTarget) || IsMultiHitMove(move))
         return FALSE;
 
-    if (gAiLogicData->abilities[battler] == ABILITY_PARENTAL_BOND && AI_IsDoubleSpreadMove(battler, move))
+    if ((gAiLogicData->abilities[battler] == ABILITY_PARENTAL_BOND || gAiLogicData->abilities[battler] == ABILITY_FAMILIAL_BOND) && AI_IsDoubleSpreadMove(battler, move))
         return FALSE;
 
     if (GetMoveStrikeCount(move) > 1 && !DragonDartsHitsBothTargets(battler, battlerTarget, move))
@@ -1931,6 +1979,71 @@ u32 AI_GetWeather(void)
     return gBattleWeather;
 }
 
+// Only use allied plans already available to the doubles AI.
+u32 AI_GetFocusingLensWeather(enum BattlerId battler)
+{
+    u32 weather = AI_GetWeather();
+    if (!IsDoubleBattle())
+        return weather;
+
+    enum BattlerId partner = GetPartnerBattler(battler);
+    if (!IsBattlerAlive(partner) || !BattlerHasAi(partner))
+        return weather;
+
+    enum PartySlot slot = gBattleStruct->monToSwitchIntoId[partner];
+    bool32 switching = slot < PARTY_SIZE && slot != gBattlerPartyIndexes[partner];
+    enum Ability incoming = ABILITY_NONE;
+    if (switching)
+        incoming = GetMonAbility(&GetBattlerParty(partner)[slot]);
+
+    for (enum BattlerId i = 0; i < gBattlersCount; i++)
+    {
+        if (!IsBattlerAlive(i))
+            continue;
+        enum Ability ability = (i == partner && switching) ? incoming : gAiLogicData->abilities[i];
+        if (ability == ABILITY_CLOUD_NINE || ability == ABILITY_AIR_LOCK)
+            return B_WEATHER_NONE;
+    }
+
+    if (gBattleStruct->overworldWeatherPresent || (gBattleWeather & B_WEATHER_PRIMAL_ANY))
+        return gBattleWeather;
+
+    if (switching)
+    {
+        switch (incoming)
+        {
+        case ABILITY_DROUGHT:
+        case ABILITY_ORICHALCUM_PULSE: return B_WEATHER_SUN_NORMAL;
+        case ABILITY_STARFALL: return B_WEATHER_METEOR_SHOWER;
+        case ABILITY_DRIZZLE: return B_WEATHER_RAIN_NORMAL;
+        case ABILITY_TOX_AIR: return B_WEATHER_ACID_RAIN;
+        case ABILITY_SAND_STREAM: return B_WEATHER_SANDSTORM;
+        case ABILITY_SNOW_WARNING: return GetConfig(B_SNOW_WARNING) >= GEN_9 ? B_WEATHER_SNOW : B_WEATHER_HAIL;
+        default: return gBattleWeather;
+        }
+    }
+
+    // Insistent preserves an established field; avoid speculative replacement.
+    if (weather != B_WEATHER_NONE)
+    {
+        for (enum BattlerId i = 0; i < gBattlersCount; i++)
+            if (IsBattlerAlive(i) && gAiLogicData->abilities[i] == ABILITY_INSISTENT)
+                return weather;
+    }
+
+    enum Move move = gAiLogicData->partnerMove;
+    if (move == MOVE_NONE || move == MOVE_UNAVAILABLE
+     || GetMoveEffect(move) != EFFECT_WEATHER
+     || gAiLogicData->speedStats[partner] <= gAiLogicData->speedStats[battler]
+     || !AI_IsFaster(partner, battler, move, MOVE_FOCUSING_LENS, CONSIDER_PRIORITY))
+        return weather;
+
+    enum BattleWeather next = GetMoveWeatherType(move);
+    if (next > BATTLE_WEATHER_NONE && next < BATTLE_WEATHER_COUNT)
+        return 1u << next;
+    return weather;
+}
+
 u32 AI_GetSwitchinWeather(enum BattlerId battler)
 {
     enum Ability ability = gAiLogicData->abilities[battler];
@@ -1951,6 +2064,8 @@ u32 AI_GetSwitchinWeather(enum BattlerId battler)
     case ABILITY_DROUGHT:
     case ABILITY_ORICHALCUM_PULSE:
         return B_WEATHER_SUN_NORMAL;
+    case ABILITY_STARFALL:
+        return B_WEATHER_METEOR_SHOWER;
     case ABILITY_TOX_AIR:
         return B_WEATHER_ACID_RAIN;
     case ABILITY_SAND_STREAM:
@@ -1975,6 +2090,12 @@ u32 AI_GetSwitchinTerrain(enum BattlerId battler)
     case ABILITY_ELECTRIC_SURGE:
     case ABILITY_HADRON_ENGINE:
         newTerrain = B_TERRAIN_ELECTRIC;
+        break;
+    case ABILITY_CORROSIVE_SURGE:
+        newTerrain = B_TERRAIN_CORROSIVE;
+        break;
+    case ABILITY_ENCHANTED_SURGE:
+        newTerrain = B_TERRAIN_ENCHANTED;
         break;
     case ABILITY_GRASSY_SURGE:
         newTerrain = B_TERRAIN_GRASSY;
@@ -2243,7 +2364,7 @@ bool32 ShouldRaiseAnyStat(enum BattlerId battlerAtk, enum BattlerId battlerDef)
 
 bool32 ShouldSetWeather(enum BattlerId battler, u32 weather)
 {
-    if (AI_GetWeather() & weather)
+    if (!AI_WeatherHasEffect() || (AI_GetWeather() & weather))
         return FALSE;
 
     return WeatherChecker(battler, weather, FIELD_EFFECT_POSITIVE);
@@ -2738,6 +2859,26 @@ bool32 ShouldTriggerSpicySprayForBurn(enum BattlerId battlerAtk, enum Move move,
     return ShouldSelfInflictBurnForBenefit(battlerAtk, aiData->abilities[battlerAtk]);
 }
 
+// Resolve stat-dependent categories without mutating the current move's battle state.
+static enum DamageCategory AI_GetStatDependentCategory(enum BattlerId battler, enum Move move)
+{
+    switch (GetMoveEffect(move))
+    {
+    case EFFECT_HIDDEN_POWER:
+    case EFFECT_PHOTON_GEYSER:
+        return GetCategoryBasedOnStats(battler);
+    default:
+        return GetMoveCategory(move);
+    }
+}
+
+static enum Type AI_GetResolvedMoveType(enum BattlerId battler, enum Move move)
+{
+    enum Type type = GetDynamicMoveType(GetBattlerMon(battler), move, battler,
+        gAiLogicData->abilities[battler], gAiLogicData->holdEffects[battler], MON_IN_BATTLE);
+    return type == TYPE_NONE ? GetMoveType(move) : type;
+}
+
 bool32 HasPhysicalBestMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum DamageCalcContext calcContext)
 {
     enum Move atkBestMoves[MAX_MON_MOVES] = {MOVE_NONE};
@@ -2751,7 +2892,7 @@ bool32 HasPhysicalBestMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         }
         else
         {
-            if (GetBattleMoveCategory(atkBestMoves[moveIndex]) == DAMAGE_CATEGORY_SPECIAL)
+            if (AI_GetStatDependentCategory(battlerAtk, atkBestMoves[moveIndex]) == DAMAGE_CATEGORY_SPECIAL)
             {
                 bestMoveIsPhysical = FALSE;
                 break;
@@ -2783,7 +2924,7 @@ bool32 HasOnlyMovesWithCategory(enum BattlerId battlerId, enum DamageCategory ca
     {
         if (onlyOffensive && IsBattleMoveStatus(moves[moveIndex]))
             continue;
-        if (IsMoveValid(moves[moveIndex]) && GetBattleMoveCategory(moves[moveIndex]) != category)
+        if (IsMoveValid(moves[moveIndex]) && AI_GetStatDependentCategory(battlerId, moves[moveIndex]) != category)
             return FALSE;
     }
 
@@ -2796,7 +2937,7 @@ bool32 HasMoveWithCategory(enum BattlerId battler, enum DamageCategory category)
 
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
-        if (IsMoveValid(moves[moveIndex]) && GetBattleMoveCategory(moves[moveIndex]) == category)
+        if (IsMoveValid(moves[moveIndex]) && AI_GetStatDependentCategory(battler, moves[moveIndex]) == category)
             return TRUE;
     }
     return FALSE;
@@ -2808,7 +2949,7 @@ bool32 HasMoveWithType(enum BattlerId battler, enum Type type)
 
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
-        if (IsMoveValid(moves[moveIndex]) && GetMoveType(moves[moveIndex]) == type)
+        if (IsMoveValid(moves[moveIndex]) && AI_GetResolvedMoveType(battler, moves[moveIndex]) == type)
             return TRUE;
     }
 
@@ -2853,7 +2994,7 @@ bool32 HasBattlerSideMoveWithEffect(enum BattlerId battler, enum BattleMoveEffec
     return FALSE;
 }
 
-static bool32 HasDamagingMoveSuperEffectiveAgainstType(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Type newType)
+static bool32 HasDamagingMoveSuperEffectiveAgainstTypes(enum BattlerId battlerAtk, enum BattlerId battlerDef, const enum Type types[3])
 {
     enum Move *moves = GetMovesArray(battlerAtk);
     enum Type savedTypes[3];
@@ -2862,15 +3003,14 @@ static bool32 HasDamagingMoveSuperEffectiveAgainstType(enum BattlerId battlerAtk
 
     // Change target to the new type
     AI_StoreBattlerTypes(battlerDef, savedTypes);
-    gBattleMons[battlerDef].types[0] = newType;
-    gBattleMons[battlerDef].types[1] = newType;
-    gBattleMons[battlerDef].types[2] = TYPE_MYSTERY;
+    for (u32 i = 0; i < 3; i++)
+        gBattleMons[battlerDef].types[i] = types[i];
 
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
         enum Move move = moves[moveIndex];
 
-        if (IsMoveUnusable(moveIndex, move, moveLimitations) || IsBattleMoveStatus(move))
+        if (IsMoveUnusable(moveIndex, move, moveLimitations) || GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
             continue;
         if (AI_GetMoveEffectiveness(move, battlerAtk, battlerDef) >= UQ_4_12(2.0))
         {
@@ -2884,14 +3024,18 @@ static bool32 HasDamagingMoveSuperEffectiveAgainstType(enum BattlerId battlerAtk
     return result;
 }
 
-// Checks if the user or its partner has a damaging super-effective move against the given type
-bool32 HasBattlerSideMoveSuperEffectiveAgainstType(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Type newType)
+// Checks usable coverage against the actual projected target types.
+bool32 HasBattlerSideMoveSuperEffectiveAfterTypeOverwrite(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
 {
-    enum BattlerId partner = GetPartnerBattler(battlerAtk);
+    enum Type types[3], replacement[3];
+    GetBattlerTypes(battlerDef, FALSE, types);
+    if (!GetMoveTypeOverwriteResultForAbility(battlerAtk, move, GetMoveArgType(move), types, replacement, gAiLogicData->abilities[battlerAtk]))
+        return FALSE;
 
-    if (HasDamagingMoveSuperEffectiveAgainstType(battlerAtk, battlerDef, newType))
+    if (HasDamagingMoveSuperEffectiveAgainstTypes(battlerAtk, battlerDef, replacement))
         return TRUE;
-    if (IsBattlerAlive(partner) && HasDamagingMoveSuperEffectiveAgainstType(partner, battlerDef, newType))
+    if (HasPartnerIgnoreFlags(battlerAtk)
+     && HasDamagingMoveSuperEffectiveAgainstTypes(GetPartnerBattler(battlerAtk), battlerDef, replacement))
         return TRUE;
     return FALSE;
 }
@@ -2929,7 +3073,7 @@ bool32 HasBattlerSideUsedMoveWithEffect(enum BattlerId battler, enum BattleMoveE
 
             if (aiEffect != AI_EFFECT_NONE)
             {
-                if (GetAIEffectGroupFromMove(battler, gBattleHistory->usedMoves[GetPartnerBattler(battler)][moveIndex]) & aiEffect)
+                if (GetAIEffectGroupFromMove(GetPartnerBattler(battler), gBattleHistory->usedMoves[GetPartnerBattler(battler)][moveIndex]) & aiEffect)
                     return TRUE;
             }
         }
@@ -3346,9 +3490,7 @@ bool32 HasDamagingMoveOfType(enum BattlerId battler, enum Type type)
         {
             enum Type moveType = GetDynamicMoveType(GetBattlerMon(battler), moves[moveIndex], battler, ability, holdEffect, MON_IN_BATTLE);
 
-            if (moveType != TYPE_NONE && type == moveType)
-                return TRUE;
-            if (GetMoveType(moves[moveIndex]) == type)
+            if ((moveType != TYPE_NONE ? moveType : GetMoveType(moves[moveIndex])) == type)
                 return TRUE;
             if (GetMoveEffect(moves[moveIndex]) == EFFECT_NATURE_POWER && GetMoveType(GetNaturePowerMove()) == type)
                 return TRUE;
@@ -3382,7 +3524,7 @@ bool32 IsTwoTurnNotSemiInvulnerableMove(enum BattlerId battlerAtk, enum Move mov
         .moveEffect = GetMoveEffect(move),
     };
 
-    if (!gBattleMoveEffects[cv.moveEffect].twoTurnEffect)
+    if (!IsTwoTurnMove(move))
         return FALSE;
 
     for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
@@ -3475,78 +3617,21 @@ static u32 GetPoisonDamage(enum BattlerId battlerId)
     return damage;
 }
 
-static bool32 DoesBattlerTakeSandstormDamage(enum BattlerId battlerId, enum Ability ability)
+bool32 AI_TakesWeatherDamage(enum BattlerId battler, u32 weather)
 {
-    if (!(AI_GetWeather() & B_WEATHER_SANDSTORM))
-        return FALSE;
-
-    if (!IS_BATTLER_ANY_TYPE(battlerId, TYPE_ROCK, TYPE_GROUND, TYPE_STEEL)
-      && ability != ABILITY_SAND_VEIL
-      && ability != ABILITY_SAND_FORCE
-      && ability != ABILITY_SAND_RUSH
-      && ability != ABILITY_MAGIC_GUARD
-      && ability != ABILITY_OVERCOAT)
-        return TRUE;
-    return FALSE;
+    enum Ability ability = gAiLogicData->abilities[battler];
+    return ability != ABILITY_MAGIC_GUARD
+        && IsBattlerExposedToWeatherDamage(battler, weather, ability, gAiLogicData->holdEffects[battler]);
 }
 
-static bool32 DoesBattlerTakeHailDamage(enum BattlerId battlerId, enum Ability ability)
+static u32 GetWeatherDamage(enum BattlerId battler)
 {
-    if (!(AI_GetWeather() & B_WEATHER_HAIL))
-        return FALSE;
-
-    if (!IS_BATTLER_OF_TYPE(battlerId, TYPE_ICE)
-      && ability != ABILITY_SNOW_CLOAK
-      && ability != ABILITY_ICE_BODY
-      && ability != ABILITY_MAGIC_GUARD
-      && ability != ABILITY_OVERCOAT)
-        return TRUE;
-    return FALSE;
-}
-
-static u32 GetWeatherDamage(enum BattlerId battlerId)
-{
-    enum Ability ability = gAiLogicData->abilities[battlerId];
-    enum HoldEffect holdEffect = gAiLogicData->holdEffects[battlerId];
-    u32 damage = 0;
-    u32 weather = AI_GetWeather();
-    if (!weather)
+    if (gBattleMons[battler].volatiles.semiInvulnerable == STATE_UNDERGROUND
+     || gBattleMons[battler].volatiles.semiInvulnerable == STATE_UNDERWATER
+     || !AI_TakesWeatherDamage(battler, AI_GetWeather()))
         return 0;
 
-    if ((weather & B_WEATHER_ACID_RAIN)
-     && !IS_BATTLER_ANY_TYPE(battlerId, TYPE_ACID, TYPE_POISON, TYPE_GROUND)
-     && !IS_BATTLER_OF_TYPE(battlerId, TYPE_WATER)
-     && ability != ABILITY_OVERCOAT && ability != ABILITY_MAGIC_GUARD
-     && holdEffect != HOLD_EFFECT_SAFETY_GOGGLES
-     && gBattleMons[battlerId].volatiles.semiInvulnerable != STATE_UNDERGROUND
-     && gBattleMons[battlerId].volatiles.semiInvulnerable != STATE_UNDERWATER)
-        return max(1, GetNonDynamaxMaxHP(battlerId) / 16);
-
-    if (weather & B_WEATHER_SANDSTORM)
-    {
-        if (DoesBattlerTakeSandstormDamage(battlerId, ability)
-          && gBattleMons[battlerId].volatiles.semiInvulnerable != STATE_UNDERGROUND
-          && gBattleMons[battlerId].volatiles.semiInvulnerable != STATE_UNDERWATER
-          && holdEffect != HOLD_EFFECT_SAFETY_GOGGLES)
-        {
-            damage = GetNonDynamaxMaxHP(battlerId) / 16;
-            if (damage == 0)
-                damage = 1;
-        }
-    }
-    if ((weather & B_WEATHER_HAIL) && ability != ABILITY_ICE_BODY)
-    {
-        if (DoesBattlerTakeHailDamage(battlerId, ability)
-          && gBattleMons[battlerId].volatiles.semiInvulnerable != STATE_UNDERGROUND
-          && gBattleMons[battlerId].volatiles.semiInvulnerable != STATE_UNDERWATER
-          && holdEffect != HOLD_EFFECT_SAFETY_GOGGLES)
-        {
-            damage = GetNonDynamaxMaxHP(battlerId) / 16;
-            if (damage == 0)
-                damage = 1;
-        }
-    }
-    return damage;
+    return max(1, GetNonDynamaxMaxHP(battler) / 16);
 }
 
 u32 GetBattlerSecondaryDamage(enum BattlerId battlerId)
@@ -3562,6 +3647,10 @@ u32 GetBattlerSecondaryDamage(enum BattlerId battlerId)
      + GetTrapDamage(battlerId)
      + GetPoisonDamage(battlerId)
      + GetWeatherDamage(battlerId);
+
+    if (IsBattlerTerrainAffected(battlerId, gAiLogicData->abilities[battlerId], gAiLogicData->holdEffects[battlerId], B_TERRAIN_SPOOKY, gFieldTimers.terrain)
+     && IsAsleepOrComatose(battlerId, gAiLogicData->abilities[battlerId]))
+        secondaryDamage += max(1, GetNonDynamaxMaxHP(battlerId) / 8);
 
     return secondaryDamage;
 }
@@ -3749,53 +3838,27 @@ bool32 ShouldBurn(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Abi
         return TRUE;
 }
 
+// Freeze and paralysis share strategic speed-control checks, but not immunities.
+static bool32 ShouldInflictSpeedControl(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityDef, bool32 canInflict)
+{
+    if (!canInflict)
+        return FALSE;
+    if (DoesBattlerBenefitFromAllVolatileStatus(battlerDef, abilityDef)
+     && (abilityDef != ABILITY_MAGIC_GUARD
+      || HasMoveWithEffect(battlerDef, EFFECT_FACADE)
+      || HasMoveWithEffect(battlerDef, EFFECT_PSYCHO_SHIFT)))
+        return battlerAtk == battlerDef;
+    return battlerAtk != battlerDef;
+}
+
 bool32 ShouldFreezeOrFrostbite(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityDef)
 {
-    if (!B_USE_FROSTBITE)
-    {
-        if (CanBeFrozen(battlerAtk, battlerDef, abilityDef))
-        {
-            if (battlerAtk == battlerDef) // Targeting self
-                return FALSE;
-            else
-                return TRUE;
-        }
-        return FALSE;
-    }
-    else
-    {
-        // Battler can be frostbitten and has move/ability that synergizes with being frostbitten
-        if (CanBeFrozen(battlerAtk, battlerDef, abilityDef)
-            && DoesBattlerBenefitFromAllVolatileStatus(battlerDef, abilityDef))
-        {
-            if (battlerAtk == battlerDef) // Targeting self
-                return TRUE;
-            else
-                return FALSE;
-        }
-
-        if (battlerAtk == battlerDef)
-            return FALSE;
-        else
-            return TRUE;
-    }
+    return ShouldInflictSpeedControl(battlerAtk, battlerDef, abilityDef, CanBeFrozen(battlerAtk, battlerDef, abilityDef));
 }
 
 bool32 ShouldParalyze(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityDef)
 {
-    // Battler can be paralyzed and has move/ability that synergizes with being paralyzed
-    if (CanBeParalyzed(battlerAtk, battlerDef, abilityDef) && (
-        DoesBattlerBenefitFromAllVolatileStatus(battlerDef, abilityDef)))
-    {
-        if (battlerAtk == battlerDef) // Targeting self
-            return TRUE;
-        else
-            return FALSE;
-    }
-    if (battlerAtk == battlerDef)
-        return FALSE;
-    else
-        return TRUE;
+    return ShouldInflictSpeedControl(battlerAtk, battlerDef, abilityDef, CanBeParalyzed(battlerAtk, battlerDef, abilityDef));
 }
 
 bool32 AI_CanPoison(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability defAbility, enum Move move, enum Move partnerMove)
@@ -4242,10 +4305,24 @@ static bool32 ShouldCureStatusInternal(enum BattlerId battlerAtk, enum BattlerId
         }
     }
 
-/*
-    if (status & STATUS1_PARALYSIS)
+    // Magic Guard prevents residual damage, not speed loss or skipped turns.
+    if (status & STATUS1_SPEED_CONTROL)
+    {
+        if (aiData->abilities[battlerDef] == ABILITY_MAGIC_GUARD)
+            isHarmless = HasMoveWithEffect(battlerDef, EFFECT_FACADE)
+                      || HasMoveWithEffect(battlerDef, EFFECT_PSYCHO_SHIFT);
+    }
+
+    // Frostbite still halves special damage through Magic Guard.
     if (status & STATUS1_FROSTBITE)
-*/
+    {
+        if (HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_SPECIAL))
+            isHarmless = FALSE;
+        else if (aiData->abilities[battlerDef] == ABILITY_MAGIC_GUARD)
+            isHarmless = TRUE;
+        else if (gBattleMons[battlerDef].hp <= max(1, gBattleMons[battlerDef].maxHP / ((GetConfig(B_BURN_DAMAGE) >= GEN_7 || GetConfig(B_BURN_DAMAGE) == GEN_1) ? 16 : 8)))
+            isHarmless = FALSE;
+    }
 
     if (isHarmless)
     {
@@ -4413,15 +4490,22 @@ static u32 GetAIEffectGroup(enum BattleMoveEffects effect)
 static u32 GetAIEffectGroupFromMove(enum BattlerId battler, enum Move move)
 {
     u32 aiEffect = GetAIEffectGroup(GetMoveEffect(move));
+    if (MoveBreaksScreensAfterHitForAbility(battler, move, gAiLogicData->abilities[battler]))
+        aiEffect |= AI_EFFECT_BREAK_SCREENS;
 
     u32 additionalEffectCount = GetMoveAdditionalEffectCount(move);
     for (u32 effectIndex = 0; effectIndex < additionalEffectCount; effectIndex++)
     {
-        switch (GetMoveAdditionalEffectById(move, effectIndex)->moveEffect)
+        const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(move, effectIndex);
+        if (!IsSpellAdditionalEffectEligibleForAbility(battler, move, additionalEffect, gAiLogicData->abilities[battler]))
+            continue;
+        switch (additionalEffect->moveEffect)
         {
         case MOVE_EFFECT_SUN:
         case MOVE_EFFECT_RAIN:
         case MOVE_EFFECT_SANDSTORM:
+        case MOVE_EFFECT_METEOR_SHOWER:
+        case MOVE_EFFECT_ACID_RAIN:
         case MOVE_EFFECT_HAIL:
             aiEffect |= AI_EFFECT_WEATHER;
             break;
@@ -4429,6 +4513,9 @@ static u32 GetAIEffectGroupFromMove(enum BattlerId battler, enum Move move)
         case MOVE_EFFECT_GRASSY_TERRAIN:
         case MOVE_EFFECT_MISTY_TERRAIN:
         case MOVE_EFFECT_PSYCHIC_TERRAIN:
+        case MOVE_EFFECT_CORROSIVE_TERRAIN:
+        case MOVE_EFFECT_ENCHANTED_TERRAIN:
+        case MOVE_EFFECT_SPOOKY_TERRAIN:
             aiEffect |= AI_EFFECT_TERRAIN;
             break;
         case MOVE_EFFECT_DEFOG:
@@ -4852,7 +4939,7 @@ static bool32 HasMoveThatChangesKOThreshold(enum BattlerId battlerId, u32 noOfHi
     return FALSE;
 }
 
-static enum AIScore IncreaseStatUpScoreInternal(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Stat statId, s32 stages, bool32 considerContrary)
+static enum AIScore IncreaseStatUpScoreInternal(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Stat statId, s32 stages, bool32 considerContrary, bool32 stageAdjusted)
 {
     enum AIScore tempScore = NO_INCREASE;
     u32 noOfHitsToFaint = NoOfHitsForTargetToFaintBattler(battlerDef, battlerAtk, AI_SHOULD_SETUP_DEFENDING, DONT_CONSIDER_ENDURE);
@@ -4880,7 +4967,7 @@ static enum AIScore IncreaseStatUpScoreInternal(enum BattlerId battlerAtk, enum 
         return NO_INCREASE;
 
     // Stat stages are effectively doubled under Simple.
-    if (gAiLogicData->abilities[battlerAtk] == ABILITY_SIMPLE)
+    if (!stageAdjusted && gAiLogicData->abilities[battlerAtk] == ABILITY_SIMPLE)
         stages *= 2;
 
     // Predicting switch
@@ -5009,12 +5096,12 @@ bool32 HasHPForDamagingSetup(enum BattlerId battlerAtk, enum BattlerId battlerDe
 
 enum AIScore IncreaseStatUpScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Stat stat, s32 stage)
 {
-    return IncreaseStatUpScoreInternal(battlerAtk, battlerDef, stat, stage, TRUE);
+    return IncreaseStatUpScoreInternal(battlerAtk, battlerDef, stat, stage, TRUE, FALSE);
 }
 
 enum AIScore IncreaseStatUpScoreContrary(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Stat stat, s32 stage)
 {
-    return IncreaseStatUpScoreInternal(battlerAtk, battlerDef, stat, stage, FALSE);
+    return IncreaseStatUpScoreInternal(battlerAtk, battlerDef, stat, stage, FALSE, FALSE);
 }
 
 void IncreasePoisonScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 *score)
@@ -5161,7 +5248,9 @@ void IncreaseConfusionScore(enum BattlerId battlerAtk, enum BattlerId battlerDef
 
 void IncreaseFrostbiteScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 *score)
 {
-    if ((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
+    if (((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
+     || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_FRZ
+     || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_STATUS)
         return;
 
     if (AI_CanGiveFrostbite(battlerAtk, battlerDef, gAiLogicData->abilities[battlerDef], GetPartnerBattler(battlerAtk), move, gAiLogicData->partnerMove))
@@ -5192,6 +5281,9 @@ void IncreaseFrostbiteScore(enum BattlerId battlerAtk, enum BattlerId battlerDef
             else
                 ADJUST_SCORE_PTR(WEAK_EFFECT);
         }
+
+        else if (gAiLogicData->abilities[battlerDef] != ABILITY_MAGIC_GUARD)
+            ADJUST_SCORE_PTR(WEAK_EFFECT); // Residual damage even against physical attackers.
 
         if (IsPowerBasedOnStatus(battlerAtk, EFFECT_DOUBLE_POWER_ON_ARG_STATUS, STATUS1_FROSTBITE)
           || IsPowerBasedOnStatus(GetPartnerBattler(battlerAtk), EFFECT_DOUBLE_POWER_ON_ARG_STATUS, STATUS1_FROSTBITE))
@@ -5248,7 +5340,11 @@ bool32 IsConsideringZMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
     if (GetMovePower(move) == 0 && GetMoveZEffect(move) == Z_EFFECT_NONE)
         return FALSE;
 
-    return gBattleStruct->gimmick.usableGimmick[battlerAtk] == GIMMICK_Z_MOVE && ShouldUseZMove(battlerAtk, battlerDef, move);
+    // Edge case for Last Resort since the gimmick is active for ai calcs
+    if (GetActiveGimmick(battlerAtk) == GIMMICK_Z_MOVE)
+        return TRUE;
+
+    return GetUsableGimmick(battlerAtk) == GIMMICK_Z_MOVE && ShouldUseZMove(battlerAtk, battlerDef, move);
 }
 
 //TODO - this could use some more sophisticated logic
@@ -5263,6 +5359,19 @@ bool32 ShouldUseZMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
 
     if (IsViableZMove(battlerAtk, chosenMove))
     {
+        if (!IsDoubleBattle() && (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_ENIGMA)
+         && gBattleMons[battlerAtk].species == SPECIES_SMEARGLE
+         && !gBattleMons[battlerAtk].volatiles.transformed)
+        {
+            // The setup requirement expires once ordinary Transform has succeeded.
+            return chosenMove == MOVE_TRANSFORM
+                && !gBattleMons[battlerDef].volatiles.transformed
+                && !gBattleMons[battlerDef].volatiles.substitute
+                && !IsSemiInvulnerable(battlerDef, CHECK_ALL)
+                && GetBattlerPartyState(battlerAtk)->setEntryHazard
+                && !IsBattlerAtMaxHp(battlerAtk)
+                && AI_CopyScore(battlerAtk, battlerDef, PARTY_SLOT_NONE) >= 0;
+        }
         enum BattleMoveEffects baseEffect = GetMoveEffect(chosenMove);
         bool32 isEager = FALSE; // more likely to use a z move than typical
 
@@ -5318,6 +5427,33 @@ bool32 ShouldUseZMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
                 if (GetMovePower(chosenMove) == 0)
                     return FALSE;
                 break;
+            case Z_EFFECT_METRONOME:
+            case Z_EFFECT_WISH_DEFENSES:
+            case Z_EFFECT_DANCE_STATS:
+            case Z_EFFECT_LEACH:
+                return TRUE;
+            case Z_EFFECT_DEFENSES_UP:
+                return IncreaseStatUpScoreContrary(battlerAtk, battlerDef, STAT_DEF, 1) > 0
+                    || IncreaseStatUpScoreContrary(battlerAtk, battlerDef, STAT_SPDEF, 1) > 0;
+            case Z_EFFECT_OFFENSES_UP:
+                return IncreaseStatUpScoreContrary(battlerAtk, battlerDef, STAT_ATK, 1) > 0
+                    || IncreaseStatUpScoreContrary(battlerAtk, battlerDef, STAT_SPATK, 1) > 0;
+            case Z_EFFECT_CRIT_UP_1:
+                return gBattleMons[battlerAtk].volatiles.criticalHitBoost < CRIT_BOOST_TWO_STAGES;
+            case Z_EFFECT_CURE_STATUS:
+                return (gBattleMons[battlerAtk].status1 & STATUS1_ANY) != 0;
+            case Z_EFFECT_COPY_STATUS:
+                return !IsBattlerAlly(battlerAtk, battlerDef) && (gBattleMons[battlerAtk].status1 & STATUS1_ANY)
+                    && !(gBattleMons[battlerDef].status1 & STATUS1_ANY);
+            case Z_EFFECT_SWAP_STAGES:
+                return CountPositiveStatStages(battlerDef) + CountNegativeStatStages(battlerAtk)
+                     > CountPositiveStatStages(battlerAtk) + CountNegativeStatStages(battlerDef);
+            case Z_EFFECT_HEAL_TARGET:
+                return !IsBattlerAtMaxHp(IsBattlerAlly(battlerAtk, battlerDef) ? battlerDef : battlerAtk);
+            case Z_EFFECT_RESET_SIDE:
+                return CountNegativeStatStages(battlerAtk) > 0
+                    || (HasPartnerIgnoreFlags(battlerAtk) && CountNegativeStatStages(GetPartnerBattler(battlerAtk)) > 0);
+            case Z_EFFECT_RESET_AFTER:
             case Z_EFFECT_RESET_STATS:
                 if (CountNegativeStatStages(battlerAtk) > 1)
                     return TRUE;
@@ -5452,10 +5588,10 @@ enum AIConsiderGimmick ShouldTeraFromCalcs(enum BattlerId battler, enum BattlerI
 
 void DecideTerastal(enum BattlerId battler)
 {
-    if (!CanTerastallize(battler))
+    if (GetUsableGimmick(battler) != GIMMICK_TERA)
         return;
 
-    if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_TERA)
+    if (!CanTerastallize(battler))
         return;
 
     if (!(gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SMART_TERA))
@@ -5490,8 +5626,8 @@ void DecideTerastal(enum BattlerId battler)
     };
 
     struct AiCalcValues aiCalcWithTera = {
-        .gimmickAtk = gBattleStruct->gimmick.usableGimmick[opposingBattler],
-        .gimmickDef = gBattleStruct->gimmick.usableGimmick[battler],
+        .gimmickAtk = GetUsableGimmick(opposingBattler),
+        .gimmickDef = GetUsableGimmick(battler),
         .weather = weather,
         .terrain = gFieldTimers.terrain,
     };
@@ -6502,11 +6638,92 @@ s32 GetStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enu
     return tempScore;
 }
 
+// Estimate the change from cached damage, without rerunning the damage engine.
+static u32 LensStageNumerator(s32 stage)
+{
+    return stage >= DEFAULT_STAT_STAGE ? 2 + stage - DEFAULT_STAT_STAGE : 2;
+}
+
+static u32 LensStageDenominator(s32 stage)
+{
+    return stage < DEFAULT_STAT_STAGE ? 2 + DEFAULT_STAT_STAGE - stage : 2;
+}
+
+static u32 LensScale(u32 value, s32 before, s32 after, bool32 inverse)
+{
+    u32 numerator = LensStageNumerator(after) * LensStageDenominator(before);
+    u32 denominator = LensStageDenominator(after) * LensStageNumerator(before);
+    return inverse ? value * denominator / numerator : value * numerator / denominator;
+}
+
+static s32 LensThresholdScore(enum BattlerId user, enum BattlerId foe, enum Stat stat, s32 stages)
+{
+    s32 before = gBattleMons[user].statStages[stat];
+    s32 after = min(MAX_STAT_STAGE, before + stages);
+    if (before >= MAX_STAT_STAGE - 2 || after <= before)
+        return 0;
+
+    if (stat == STAT_SPEED)
+    {
+        u32 speed = gAiLogicData->speedStats[user];
+        u32 foeSpeed = gAiLogicData->speedStats[foe];
+        if (!(gFieldStatuses & STATUS_FIELD_TRICK_ROOM)
+         && speed < foeSpeed && LensScale(speed, before, after, FALSE) > foeSpeed)
+            return WEAK_EFFECT;
+        return 0;
+    }
+
+    bool32 defensive = stat == STAT_DEF || stat == STAT_SPDEF;
+    enum BattlerId attacker = defensive ? foe : user;
+    enum BattlerId target = defensive ? user : foe;
+    enum Move *moves = GetMovesArray(attacker);
+    u32 best = 0, boostedBest = 0;
+    u32 hp = gBattleMons[target].hp;
+    if (gAiLogicData->abilities[foe] == ABILITY_UNAWARE || hp == 0)
+        return 0;
+
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = moves[i];
+        if (IsMoveUnusable(i, move, gAiLogicData->moveLimitations[attacker]) || IsBattleMoveStatus(move))
+            continue;
+        u32 damage = AI_GetDamage(attacker, target, i, defensive ? AI_DEFENDING : AI_ATTACKING, gAiLogicData);
+        u32 adjusted = damage;
+        enum BattleMoveEffects effect = GetMoveEffect(move);
+        bool32 physical = IsBattleMovePhysical(move);
+        bool32 usesDefense = effect == EFFECT_PSYSHOCK || (physical && effect != EFFECT_OSMOTIC_STRIKE);
+        if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM)
+            usesDefense = !usesDefense;
+        if (GetMovePower(move) > 1
+         && ((defensive && ((stat == STAT_DEF) == usesDefense))
+          || (!defensive && stat == STAT_SPATK && !physical && effect != EFFECT_BODY_PRESS)))
+            adjusted = damage ? max(1, LensScale(damage, before, after, defensive)) : 0;
+        best = max(best, damage);
+        boostedBest = max(boostedBest, adjusted);
+    }
+
+    if (best == 0 || boostedBest == 0 || best == boostedBest)
+        return 0;
+    u32 oldHits = (hp + best - 1) / best;
+    u32 newHits = (hp + boostedBest - 1) / boostedBest;
+    if (defensive)
+        return newHits > oldHits && oldHits <= 4 ? WEAK_EFFECT : 0;
+    return oldHits > newHits && newHits <= 3 ? WEAK_EFFECT : 0;
+}
+
 s32 GetSelfStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
 {
     s32 tempScore = 0;
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(move);
+    u32 lensWeather = move == MOVE_FOCUSING_LENS ? AI_GetFocusingLensWeather(battlerAtk) : B_WEATHER_NONE;
 
+    // Self-targeted Lens must assess an opposing battler.
+    if (move == MOVE_FOCUSING_LENS && IsBattlerAlly(battlerAtk, battlerDef))
+    {
+        battlerDef = GetOppositeBattler(battlerAtk);
+        if (!IsBattlerAlive(battlerDef) && IsDoubleBattle())
+            battlerDef = GetPartnerBattler(battlerDef);
+    }
     // This is technically already included in IncreaseStatUpScore
     if (!ShouldRaiseAnyStat(battlerAtk, battlerDef))
         return NO_INCREASE;
@@ -6521,7 +6738,7 @@ s32 GetSelfStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 
         for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
         {
-            s32 stage = GetStatStage(stat, effect);
+            s32 stage = move == MOVE_FOCUSING_LENS ? GetFocusingLensStatStage(stat, lensWeather) : GetStatStage(stat, effect);
 
             if (stage == 0)
                 continue;
@@ -6531,11 +6748,18 @@ s32 GetSelfStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 
             stage = AI_GetAdjustedStatStage(battlerAtk, move, stage);
 
+            if (stage > 0 && IsBattlerTerrainAffected(battlerAtk, gAiLogicData->abilities[battlerAtk], gAiLogicData->holdEffects[battlerAtk], B_TERRAIN_CORROSIVE, gFieldTimers.terrain))
+                continue;
+
             if (stage > 0)
             {
-                // The function handles Simple which it does not need in this case, but it is harmless
-                // Also a lot of recalculating happening in there, can be optimized later (should be split in 2 parts)
-                tempScore += IncreaseStatUpScoreContrary(battlerAtk, battlerDef, stat, stage);
+                // Simple and Contrary have already been applied.
+                s32 statScore = IncreaseStatUpScoreInternal(battlerAtk, battlerDef, stat, stage, FALSE, TRUE);
+                if (move == MOVE_FOCUSING_LENS && statScore > 0 && tempScore + statScore < BEST_EFFECT)
+                    statScore += LensThresholdScore(battlerAtk, battlerDef, stat, stage);
+                tempScore += statScore;
+                if (move == MOVE_FOCUSING_LENS && tempScore >= BEST_EFFECT)
+                    return BEST_EFFECT;
             }
             else if (stage < 0)
             {
@@ -6565,6 +6789,27 @@ s32 GetSelfStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 s32 GetFoeStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
 {
     s32 score = 0;
+    if (move == MOVE_LEACH)
+    {
+        enum Stat stat = GetHighestStatId(battlerDef);
+        if (!AI_CanAnyStatChange(battlerAtk, battlerDef, move))
+            return NO_INCREASE;
+        if (gAiLogicData->abilities[battlerDef] == ABILITY_CONTRARY || gAiLogicData->abilities[battlerDef] == ABILITY_MIRROR_ARMOR)
+            return WORST_EFFECT;
+        score = IncreaseStatDownScore(battlerAtk, battlerDef, stat);
+        if (!IsBattlerTerrainAffected(battlerAtk, gAiLogicData->abilities[battlerAtk], gAiLogicData->holdEffects[battlerAtk], B_TERRAIN_CORROSIVE, gFieldTimers.terrain))
+            score += IncreaseStatUpScore(battlerAtk, battlerDef, stat, 1);
+        return min(score, BEST_EFFECT);
+    }
+    if (move == MOVE_REDSHIFT)
+    {
+        // Losing boosts and removing debuffs are evaluated independently of target protection.
+        s32 positive = CountPositiveStatStages(battlerAtk);
+        s32 negative = CountNegativeStatStages(battlerAtk);
+        if (positive >= negative)
+            return WORST_EFFECT;
+        return min(BEST_EFFECT, DECENT_EFFECT + negative - positive);
+    }
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(move);
 
     for (u32 effectIndex = 0; effectIndex < numAdditionalEffects; effectIndex++)
@@ -6585,6 +6830,9 @@ s32 GetFoeStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
 
             if (stage > 0)
             {
+                if (move == MOVE_DISSOLVE && stat == STAT_EVASION
+                 && !IsBattlerTerrainAffected(battlerDef, gAiLogicData->abilities[battlerDef], gAiLogicData->holdEffects[battlerDef], B_TERRAIN_CORROSIVE, gFieldTimers.terrain))
+                    score -= DECENT_EFFECT;
                 if ((stat == STAT_ATK && HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_PHYSICAL))
                  || (stat == STAT_SPATK && HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_SPECIAL)))
                     return -10; // Don't decrease any stats since the price might be to high
@@ -6753,7 +7001,11 @@ bool32 AI_CanAnyStatChange(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     if (AI_CanStatChangeBePrevented(&cv))
         return FALSE;
 
+    if (move == MOVE_REDSHIFT)
+        return CountPositiveStatStages(battlerAtk) || CountNegativeStatStages(battlerAtk);
+
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(move);
+    u32 lensWeather = move == MOVE_FOCUSING_LENS ? AI_GetFocusingLensWeather(battlerAtk) : B_WEATHER_NONE;
 
     for (u32 effectIndex = 0; effectIndex < numAdditionalEffects; effectIndex++)
     {
@@ -6762,7 +7014,8 @@ bool32 AI_CanAnyStatChange(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
         {
             st.stat = stat;
-            st.stage = GetStatStage(stat, effect);
+            st.stage = move == MOVE_LEACH ? (stat == GetHighestStatId(battlerDef) ? 1 : 0)
+                : move == MOVE_FOCUSING_LENS ? GetFocusingLensStatStage(stat, lensWeather) : GetStatStage(stat, effect);
 
             if (st.stage == 0)
                 continue;
@@ -6770,8 +7023,10 @@ bool32 AI_CanAnyStatChange(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             if (effect->moveEffect == STAT_CHANGE_EFFECT_MINUS)
                 st.stage = -1 * st.stage;
 
-            st.stage = AI_GetAdjustedStatStage(battlerDef, move, st.stage);
+            AdjustStatStage(&cv, &st);
 
+            if (st.stage > 0 && IsBattlerTerrainAffected(battlerDef, cv.abilities[battlerDef], cv.holdEffects[battlerDef], B_TERRAIN_CORROSIVE, gFieldTimers.terrain))
+                continue;
             if (CanStatChange(&cv, &st))
                 return TRUE;
         }

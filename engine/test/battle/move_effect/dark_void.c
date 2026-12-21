@@ -6,22 +6,22 @@ ASSUMPTIONS
     ASSUME(GetMoveEffect(MOVE_DARK_VOID) == EFFECT_DARK_VOID);
 }
 
-SINGLE_BATTLE_TEST("Dark Void inflicts 1-3 turns of sleep (Gen9-)")
+SINGLE_BATTLE_TEST("Dark Void inflicts 1-4 turns of sleep (Patina Gen 4)")
 {
     u32 turns, count;
-    ASSUME(B_SLEEP_TURNS >= GEN_5);
     PARAMETRIZE { turns = 1; }
     PARAMETRIZE { turns = 2; }
     PARAMETRIZE { turns = 3; }
-    PASSES_RANDOMLY(1, 3, RNG_SLEEP_TURNS);
+    PARAMETRIZE { turns = 4; }
+    PASSES_RANDOMLY(1, 4, RNG_SLEEP_TURNS);
     GIVEN {
-        WITH_CONFIG(B_SLEEP_TURNS, GEN_9);
-        PLAYER(SPECIES_DARKRAI);
-        OPPONENT(SPECIES_WOBBUFFET);
+        ASSUME(B_SLEEP_TURNS == GEN_4);
+        PLAYER(SPECIES_DARKRAI) { Speed(100); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(50); }
     } WHEN {
-        TURN { MOVE(player, MOVE_DARK_VOID); MOVE(opponent, MOVE_CELEBRATE); }
+        TURN { MOVE(player, MOVE_DARK_VOID, hit: TRUE); MOVE(opponent, MOVE_CELEBRATE); }
         for (count = 0; count < turns; ++count)
-            TURN {}
+            TURN { MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DARK_VOID, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
@@ -29,12 +29,15 @@ SINGLE_BATTLE_TEST("Dark Void inflicts 1-3 turns of sleep (Gen9-)")
         STATUS_ICON(opponent, sleep: TRUE);
         for (count = 0; count < turns; ++count)
         {
-            if (count < turns - 1)
-                MESSAGE("The opposing Wobbuffet is fast asleep.");
+            MESSAGE("The opposing Wobbuffet is fast asleep.");
+            NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
         }
         MESSAGE("The opposing Wobbuffet woke up!");
         STATUS_ICON(opponent, none: TRUE);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
+    } THEN {
+        EXPECT_EQ(opponent->status1 & STATUS1_SLEEP, 0);
     }
 }
 
@@ -51,10 +54,7 @@ SINGLE_BATTLE_TEST("Dark Void can only be used by Darkrai in Gen 7+")
         PLAYER(species);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        if (succeeds)
-            TURN { MOVE(player, MOVE_DARK_VOID, hit: TRUE); }
-        else
-            TURN { MOVE(player, MOVE_DARK_VOID); }
+        TURN { MOVE(player, MOVE_DARK_VOID); }
     } SCENE {
         if (succeeds)
             ANIMATION(ANIM_TYPE_MOVE, MOVE_DARK_VOID, player);
@@ -91,7 +91,7 @@ SINGLE_BATTLE_TEST("Dark Void can be used by a Pokémon transformed into Darkrai
         OPPONENT(SPECIES_DARKRAI) { Moves(MOVE_CELEBRATE, MOVE_DARK_VOID); }
     } WHEN {
         TURN { MOVE(player, MOVE_TRANSFORM); }
-        TURN { MOVE(player, MOVE_DARK_VOID, hit: TRUE); }
+        TURN { MOVE(player, MOVE_DARK_VOID); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TRANSFORM, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DARK_VOID, player);

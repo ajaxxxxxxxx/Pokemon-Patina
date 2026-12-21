@@ -523,6 +523,28 @@ static const u16 sPsyduckEggMoveLearnset[] = {
     MOVE_CLEAR_SMOG,
     MOVE_UNAVAILABLE,
 };
+
+static const u16 sPsyduckPatinaEggMoveLearnset[] = {
+    MOVE_HYPNOSIS,
+    MOVE_PSYBEAM,
+    MOVE_FORESIGHT,
+    MOVE_FUTURE_SIGHT,
+    MOVE_CROSS_CHOP,
+    MOVE_REFRESH,
+    MOVE_CONFUSE_RAY,
+    MOVE_YAWN,
+    MOVE_MUD_BOMB,
+    MOVE_ENCORE,
+    MOVE_SECRET_POWER,
+    MOVE_SLEEP_TALK,
+    MOVE_SYNCHRONOISE,
+    MOVE_SIMPLE_BEAM,
+    MOVE_CLEAR_SMOG,
+    MOVE_HYDRO_PUMP,
+    MOVE_PSYCHIC,
+    MOVE_AQUA_TAIL,
+    MOVE_UNAVAILABLE,
+};
 #endif //P_FAMILY_PSYDUCK
 
 #if P_FAMILY_MANKEY
@@ -2462,6 +2484,27 @@ static const u16 sMiltankEggMoveLearnset[] = {
     MOVE_NATURAL_GIFT,
     MOVE_HEART_STAMP,
     MOVE_BELCH,
+    MOVE_STOCKPILE,
+    MOVE_SPIT_UP,
+    MOVE_SWALLOW,
+    MOVE_GASTRO_ACID,
+    MOVE_UNAVAILABLE,
+};
+
+static const u16 sMiltankPatinaEggMoveLearnset[] = {
+    MOVE_PRESENT,
+    MOVE_REVERSAL,
+    MOVE_SEISMIC_TOSS,
+    MOVE_ENDURE,
+    MOVE_CURSE,
+    MOVE_SLEEP_TALK,
+    MOVE_DIZZY_PUNCH,
+    MOVE_HAMMER_ARM,
+    MOVE_DOUBLE_EDGE,
+    MOVE_PUNISHMENT,
+    MOVE_NATURAL_GIFT,
+    MOVE_HEART_STAMP,
+    MOVE_BELCH,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_MILTANK
@@ -2759,6 +2802,7 @@ static const u16 sWhismurEggMoveLearnset[] = {
     MOVE_CIRCLE_THROW,
     MOVE_DISARMING_VOICE,
     MOVE_WHIRLWIND,
+    MOVE_HYPERSONIC,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_WHISMUR
@@ -6627,7 +6671,7 @@ static const u16 sCaustolaEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 
-static const u16 sSumflareaEggMoveLearnset[] = {
+static const u16 sSunflareaEggMoveLearnset[] = {
     MOVE_GRASS_WHISTLE,
     MOVE_ENCORE,
     MOVE_LEECH_SEED,

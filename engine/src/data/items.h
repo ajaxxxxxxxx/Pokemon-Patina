@@ -8002,15 +8002,105 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_PikaniumZ,
     },
 
+    [ITEM_ACIDIUM_Z] =
+    {
+        .name = ITEM_NAME("Acidium Z"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        .description = COMPOUND_STRING(
+            "Upgrades Acid-\n"
+            "type moves to\n"
+            "Z-Moves."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_Z_CRYSTAL,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_ACID,
+        .iconPic = gItemIcon_GrassiumZ,
+        .iconPalette = gItemIconPalette_GrassiumZ,
+    },
+
+    [ITEM_MAGICIUM_Z] =
+    {
+        .name = ITEM_NAME("Magicium Z"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        .description = COMPOUND_STRING(
+            "Upgrades Magic-\n"
+            "type moves to\n"
+            "Z-Moves."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_Z_CRYSTAL,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_MAGIC,
+        .iconPic = gItemIcon_PsychiumZ,
+        .iconPalette = gItemIconPalette_PsychiumZ,
+    },
+
+    [ITEM_SOUNDIUM_Z] =
+    {
+        .name = ITEM_NAME("Soundium Z"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        .description = COMPOUND_STRING(
+            "Upgrades Sound-\n"
+            "type moves to\n"
+            "Z-Moves."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_Z_CRYSTAL,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_SOUND,
+        .iconPic = gItemIcon_ElectriumZ,
+        .iconPalette = gItemIconPalette_ElectriumZ,
+    },
+
+    [ITEM_CRYSTALLIUM_Z] =
+    {
+        .name = ITEM_NAME("Crystallium Z"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        .description = COMPOUND_STRING(
+            "Upgrades Crystal-\n"
+            "type moves to\n"
+            "Z-Moves."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_Z_CRYSTAL,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_CRYSTAL,
+        .iconPic = gItemIcon_SteeliumZ,
+        .iconPalette = gItemIconPalette_SteeliumZ,
+    },
+
+    [ITEM_COSMIUM_Z] =
+    {
+        .name = ITEM_NAME("Cosmium Z"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        .description = COMPOUND_STRING(
+            "Upgrades Cosmic-\n"
+            "type moves to\n"
+            "Z-Moves."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_Z_CRYSTAL,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_COSMIC,
+        .iconPic = gItemIcon_DragoniumZ,
+        .iconPalette = gItemIconPalette_DragoniumZ,
+    },
+
     [ITEM_EEVIUM_Z] =
     {
         .name = ITEM_NAME("Eevium Z"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
         .description = COMPOUND_STRING(
-            "Upgrades Eevee's\n"
-            "Last Resort\n"
-            "to a Z-Move."),
+            "Upgrades Last\n"
+            "Resort for Eevee\n"
+            "and its evolutions."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -9431,8 +9521,7 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_TOXIC_BEAKER,
         .description = COMPOUND_STRING(
             "Heals Acid types.\n"
-            "Corrodes other\n"
-            "susceptible holders."),
+            "Corrodes others."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -13074,7 +13163,7 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("TM51"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Fires corrosive acid\n"
+            "Fires caustic acid\n"
             "at the target."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
@@ -13101,7 +13190,7 @@ const struct ItemInfo gItemsInfo[] =
         .price = 3000,
         .description = COMPOUND_STRING(
             "Powerful acid beam.\n"
-            "Lowers user's Sp. Atk."),
+            "Lowers own Sp. Atk."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13113,8 +13202,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("TM54"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Hurls chemicals at\n"
-            "the foe 2 to 5 times."),
+            "Hits the foe\n"
+            "2 to 5 times."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13139,8 +13228,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("TM56"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Summons damaging\n"
-            "acid rain for 5 turns."),
+            "Starts acid rain\n"
+            "for 5 turns."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13151,7 +13240,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("TM57"),
         .price = 3000,
-        .description = COMPOUND_STRING("Hot air strikes foes.\nMay cause a burn."),
+        .description = COMPOUND_STRING("Hot air hits foes.\nMay burn."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,

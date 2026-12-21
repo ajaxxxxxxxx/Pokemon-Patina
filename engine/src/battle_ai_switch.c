@@ -4,6 +4,7 @@
 #include "battle_ai_main.h"
 #include "battle_ai_switch.h"
 #include "battle_ai_util.h"
+#include "battle_gimmick.h"
 #include "battle_util.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -88,7 +89,7 @@ static void InitializeSwitchinCandidate(enum BattlerId switchinBattler, enum Par
 
     for (enum BattlerId battlerIndex = 0; battlerIndex < gBattlersCount; battlerIndex++)
     {
-        // NOTE: at time of writing, no AI switch logic is dependent up battler -> ally and/or ally -> battler damage being updated 
+        // NOTE: at time of writing, no AI switch logic is dependent up battler -> ally and/or ally -> battler damage being updated
         if (switchinBattler == battlerIndex || IsBattlerAlly(switchinBattler, battlerIndex) || !IsBattlerAlive(battlerIndex))
             continue;
         SetBattlerStatStagesForSwitchin(switchinBattler, battlerIndex, switchinTerrain);
@@ -140,7 +141,7 @@ static void GetIncomingHealInfo(enum BattlerId battler, struct IncomingHealInfo 
     }
 
     // Z-Parting Shot / Z-Memento heal after hazards on switch-in
-    if (gBattleStruct->zmove.healReplacement)
+    if (gBattleStruct->battlerState[battler].zMoveHealReplacement)
     {
         healInfo->hasHealing = TRUE;
         healInfo->healAfterHazards = TRUE;
@@ -676,8 +677,6 @@ static bool32 FindMonThatAbsorbsOpponentsMove(struct SwitchAiContext *switchCont
 // Ideally this is replaced with predicted moves being factored into switchin 1v1 calcs instead, and this can be seen as a "free" switch there; future work :)
 static bool32 ShouldSwitchIfOpponentChargingOrInvulnerable(struct SwitchAiContext *switchContext)
 {
-    enum BattleMoveEffects effect = GetMoveEffect(switchContext->incomingMove);
-
     if (IsDoubleBattle() || !(gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_SMART_SWITCHING))
         return FALSE;
 
@@ -685,7 +684,7 @@ static bool32 ShouldSwitchIfOpponentChargingOrInvulnerable(struct SwitchAiContex
     // First turn of Fly/Dive/Bounce/Sky Drop: move is selected this turn but user is not yet semi-invulnerable.
     // Opponent is already semi-invulnerable.
     if (!(IsTwoTurnNotSemiInvulnerableMove(switchContext->opposingBattler, switchContext->incomingMove)
-        || ((effect == EFFECT_SEMI_INVULNERABLE || effect == EFFECT_SKY_DROP) && !IsSemiInvulnerable(switchContext->opposingBattler, CHECK_ALL))
+        || (IsTwoTurnSemiInvulnerableMove(switchContext->incomingMove) && !IsSemiInvulnerable(switchContext->opposingBattler, CHECK_ALL))
         || IsSemiInvulnerable(switchContext->opposingBattler, CHECK_ALL)))
     {
         return FALSE;
@@ -1141,7 +1140,7 @@ static bool32 CanMonSurviveHazardSwitchin(struct SwitchAiContext *switchContext)
     hazardDamage = GetSwitchinHazardsDamage(switchContext->battler);
 
     // Battler will faint to hazards, check to see if another mon can clear them
-    if (hazardDamage > battlerHp)
+    if (hazardDamage >= battlerHp)
     {
         for (enum PartySlot monIndex = PARTY_SLOT_0; monIndex < switchContext->lastId; monIndex++)
         {
@@ -1292,13 +1291,14 @@ static bool32 ShouldSwitchIfRelevantStatsLowered(struct SwitchAiContext *switchC
 {
     enum BattlerId battler = switchContext->battler;
     s32 bestStage = 0;
+    s32 bestNeutralStage = 0;
+    s32 immuneStage = 0;
+    bool32 hasLoweredImmuneAttack = FALSE;
+    bool32 hasNeutralAttack = FALSE;
     bool32 hasAttack = FALSE;
 
     if (!(gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SMART_SWITCHING)
-     || gAiLogicData->mostSuitableMonId[battler] == PARTY_SLOT_NONE
-     || switchContext->canBattlerWin1v1
-     || switchContext->hasImportantStatusMove
-     || switchContext->hasStatRaised)
+     || switchContext->eligiblePartyMons == 0)
         return FALSE;
 
     // A mixed attacker can stay if it retains an effective, unaffected attack.
@@ -1310,21 +1310,42 @@ static bool32 ShouldSwitchIfRelevantStatsLowered(struct SwitchAiContext *switchC
             continue;
 
         bool32 viable = FALSE;
+        bool32 neutral = FALSE;
         for (enum BattlerId target = 0; target < gBattlersCount; target++)
         {
             if (IsBattlerAlly(battler, target) || !IsBattlerAlive(target))
                 continue;
-            if (gAiLogicData->effectiveness[battler][target][i] >= UQ_4_12(1.0))
+            if (gAiLogicData->effectiveness[battler][target][i] > UQ_4_12(0.0))
                 viable = TRUE;
+            if (gAiLogicData->effectiveness[battler][target][i] >= UQ_4_12(1.0))
+                neutral = TRUE;
         }
+        // Even resisted or immune-only coverage can justify resetting a lowered attack.
+        // An unaffected attack that cannot hit any foe is not a reason to stay.
         if (!viable)
+        {
+            enum Stat stat = GetSwitchAiAttackStat(move);
+            if (stat != STAT_HP && gBattleMons[battler].statStages[stat] < DEFAULT_STAT_STAGE)
+            {
+                // Remember lowered attacks only as a fallback if no usable attack exists.
+                hasLoweredImmuneAttack = TRUE;
+                if (gBattleMons[battler].statStages[stat] > immuneStage)
+                    immuneStage = gBattleMons[battler].statStages[stat];
+            }
             continue;
+        }
 
         enum Stat stat = GetSwitchAiAttackStat(move);
         s32 stage = stat == STAT_HP ? DEFAULT_STAT_STAGE : gBattleMons[battler].statStages[stat];
         if (stage > bestStage)
             bestStage = stage;
         hasAttack = TRUE;
+        if (neutral)
+        {
+            hasNeutralAttack = TRUE;
+            if (stage > bestNeutralStage)
+                bestNeutralStage = stage;
+        }
     }
 
     s32 relevantStage = GetRelevantDefensiveStage(battler);
@@ -1347,18 +1368,43 @@ static bool32 ShouldSwitchIfRelevantStatsLowered(struct SwitchAiContext *switchC
                 relevantStage = speedStage;
         }
     }
-    if (hasAttack && bestStage < relevantStage)
-        relevantStage = bestStage;
+    // Prefer neutral coverage when assessing whether an unaffected attack justifies staying.
+    if (hasNeutralAttack)
+        bestStage = bestNeutralStage;
+    // Preserve useful support options when only offense is compromised.
+    if (!switchContext->hasImportantStatusMove)
+    {
+        if (hasAttack && bestStage < relevantStage)
+            relevantStage = bestStage;
+        else if (!hasAttack && hasLoweredImmuneAttack && immuneStage < relevantStage)
+            relevantStage = immuneStage;
+    }
     if (relevantStage > DEFAULT_STAT_STAGE - 2)
         return FALSE;
 
     if (relevantStage == DEFAULT_STAT_STAGE - 2)
     {
-        if (RandomPercentage(RNG_AI_SWITCH_STATS_LOWERED, GetSwitchChance(SHOULD_SWITCH_ATTACKING_STAT_MINUS_TWO)) || gAiLogicData->aiPredictionInProgress)
+        if (gAiLogicData->mostSuitableMonId[battler] != PARTY_SLOT_NONE
+         && (RandomPercentage(RNG_AI_SWITCH_STATS_LOWERED, GetSwitchChance(SHOULD_SWITCH_ATTACKING_STAT_MINUS_TWO)) || gAiLogicData->aiPredictionInProgress))
             return SetSwitchinAndSwitch(battler, PARTY_SLOT_NONE);
     }
     else if (RandomPercentage(RNG_AI_SWITCH_STATS_LOWERED, GetSwitchChance(SHOULD_SWITCH_ATTACKING_STAT_MINUS_THREE_PLUS)))
-        return SetSwitchinAndSwitch(battler, PARTY_SLOT_NONE);
+    {
+        // Severe relevant losses justify a reset even without a favorable matchup.
+        // Keep the normal replacement ranking when available, otherwise select an
+        // eligible reserve explicitly (never an active, fainted or reserved mon).
+        if (gAiLogicData->mostSuitableMonId[battler] != PARTY_SLOT_NONE)
+            return SetSwitchinAndSwitch(battler, PARTY_SLOT_NONE);
+
+        enum PartySlot fallback = GetMostSuitableMonToSwitchInto(battler, switchContext->switchType);
+        if (fallback < PARTY_SIZE && (switchContext->eligiblePartyMons & (1u << fallback)))
+            return SetSwitchinAndSwitch(battler, fallback);
+        for (enum PartySlot slot = PARTY_SLOT_0; slot < switchContext->lastId; slot++)
+        {
+            if (switchContext->eligiblePartyMons & (1u << slot))
+                return SetSwitchinAndSwitch(battler, slot);
+        }
+    }
 
     return FALSE;
 }
@@ -1400,18 +1446,26 @@ void GetBestMonDynFuncExample(struct SwitchAiContext *switchContext)
 
 static bool32 CanBattlerConsiderSwitch(enum BattlerId battler)
 {
-    if (gBattleMons[battler].volatiles.wrapped)
-        return FALSE;
-    if (gBattleMons[battler].volatiles.escapePrevention)
-        return FALSE;
-    if (gBattleMons[battler].volatiles.root)
-        return FALSE;
-    if (IsAbilityPreventingEscape(battler))
-        return FALSE;
-    if (gBattleStruct->battlerState[battler].commanderSpecies)
+    // Reuse the engine's volatile escape checks, including Jaw Lock.
+    if (!CanBattlerEscape(battler))
         return FALSE;
     if (HasAnyBattleFlags(BATTLE_TYPE_ARENA))
         return FALSE;
+
+    // Use the same escape exemptions as the AI's trapping evaluation.
+    if (!AI_CanBattlerEscape(battler))
+    {
+        enum BattlerId opposingBattler = GetOppositeBattler(battler);
+
+        if (AI_IsAbilityOnSide(opposingBattler, ABILITY_SHADOW_TAG)
+         && (B_SHADOW_TAG_ESCAPE <= GEN_3 || gAiLogicData->abilities[battler] != ABILITY_SHADOW_TAG))
+            return FALSE;
+        if (AI_IsAbilityOnSide(opposingBattler, ABILITY_ARENA_TRAP) && AI_IsBattlerGrounded(battler))
+            return FALSE;
+        if (AI_IsAbilityOnSide(opposingBattler, ABILITY_MAGNET_PULL) && IS_BATTLER_OF_TYPE(battler, TYPE_STEEL))
+            return FALSE;
+    }
+
     return TRUE;
 }
 
@@ -1462,6 +1516,7 @@ void GetShouldSwitchMoveData(struct SwitchAiContext *switchContext)
             || nonVolatileStatus == MOVE_EFFECT_TOXIC
             || nonVolatileStatus == MOVE_EFFECT_PARALYSIS
             || nonVolatileStatus == MOVE_EFFECT_FREEZE
+            || nonVolatileStatus == MOVE_EFFECT_FROSTBITE
             || nonVolatileStatus == MOVE_EFFECT_CORRODED
             || nonVolatileStatus == MOVE_EFFECT_BURN
             || aiMoveEffect == EFFECT_YAWN
@@ -1490,6 +1545,157 @@ void GetShouldSwitchMoveData(struct SwitchAiContext *switchContext)
     }
 }
 
+// Forecast state is shared, but permission to use it belongs to this trainer.
+// A missed prediction roll must leave normal move scores and switches intact.
+static bool32 AI_HasCopyPrediction(enum BattlerId user, enum BattlerId foe)
+{
+    return !IsDoubleBattle() && !gAiLogicData->aiPredictionInProgress
+        && (gAiThinkingStruct->aiFlags[user] & AI_FLAG_PREDICT_MOVE)
+        && gAiLogicData->predictingMove
+        && IsMoveValid(GetPredictedMove(user, foe, gAiLogicData))
+        && !IsBattlerPredictedToSwitch(foe);
+}
+
+// A party slot models Imposter. PARTY_SLOT_NONE models using Transform in place.
+// Use the AI's predicted move only. The previous attack is not a prediction.
+s32 AI_CopyScore(enum BattlerId user, enum BattlerId foe, enum PartySlot slot)
+{
+    if (!AI_HasCopyPrediction(user, foe))
+        return 0;
+    bool32 switching = slot != PARTY_SLOT_NONE;
+    enum Move move = GetPredictedMove(user, foe, gAiLogicData);
+    s32 gains = 0, losses = 0;
+    if (gBattleMons[foe].volatiles.transformed || gBattleMons[foe].volatiles.substitute
+     || IsSemiInvulnerable(foe, CHECK_ALL))
+        return -10;
+    for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
+    {
+        s32 delta = (s32)gBattleMons[foe].statStages[stat] - DEFAULT_STAT_STAGE;
+        if (delta > 0)
+            gains += delta;
+        else
+            losses -= delta;
+    }
+    if (losses >= 2)
+        return -8;
+
+    s32 score = gains >= 2 ? 3 : 0;
+    if (!switching && gBattleMons[user].species == SPECIES_SMEARGLE)
+    {
+        struct PartyState *state = GetBattlerPartyState(user);
+        score += state->fieldActions >= 2 ? 4 : state->fieldActions;
+    }
+    if (IsBattleMoveStatus(move))
+        return score;
+
+    // Simulate separate attacker and defender slots. HP and item stay with the copier.
+    struct BattlePokemon original = gBattleMons[user];
+    enum Ability ability = gAiLogicData->abilities[user];
+    enum HoldEffect held = gAiLogicData->holdEffects[user];
+    enum Item item = gAiLogicData->items[user];
+    enum PartySlot oldSlot = gBattlerPartyIndexes[user];
+    u32 hazards = 0;
+    if (switching)
+    {
+        struct Pokemon *mon = &GetBattlerParty(user)[slot];
+        gBattlerPartyIndexes[user] = slot;
+        PokemonToBattleMon(mon, &gBattleMons[user]);
+        CopyMonAbilityAndTypesToBattleMon(user, mon);
+        gAiLogicData->items[user] = gBattleMons[user].item;
+        gAiLogicData->abilities[user] = ABILITY_IMPOSTER;
+        gAiLogicData->holdEffects[user] = GetItemHoldEffect(gBattleMons[user].item);
+        hazards = GetSwitchinHazardsDamage(user);
+    }
+    struct BattlePokemon *copy = &gBattleMons[user];
+    u32 hp = copy->hp;
+    bool32 redCard = copy->item == ITEM_RED_CARD;
+    copy->species = gBattleMons[foe].species;
+    copy->defense = gBattleMons[foe].defense;
+    copy->spDefense = gBattleMons[foe].spDefense;
+    copy->attack = gBattleMons[foe].attack;
+    copy->spAttack = gBattleMons[foe].spAttack;
+    copy->speed = gBattleMons[foe].speed;
+    for (u32 i = 0; i < ARRAY_COUNT(copy->types); i++)
+        copy->types[i] = gBattleMons[foe].types[i];
+    for (u32 i = 0; i < ARRAY_COUNT(copy->statStages); i++)
+        copy->statStages[i] = gBattleMons[foe].statStages[i];
+    copy->ability = gAiLogicData->abilities[user] = gAiLogicData->abilities[foe];
+    uq4_12_t effectiveness = UQ_4_12(1.0);
+    struct SimulatedDamage damage = AI_CalcDamageSaveBattlers(move, foe, user, &effectiveness, GIMMICK_NONE, GIMMICK_NONE);
+    gBattleMons[user] = original;
+    gAiLogicData->abilities[user] = ability;
+    gAiLogicData->items[user] = item;
+    gAiLogicData->holdEffects[user] = held;
+    gBattlerPartyIndexes[user] = oldSlot;
+
+    if (effectiveness > UQ_4_12(1.0) || (switching && hazards + damage.maximum >= hp))
+        return -8;
+    if (!switching && AI_IsSlower(user, foe, MOVE_TRANSFORM, move, CONSIDER_PRIORITY))
+    {
+        u32 index = GetMoveIndex(foe, move);
+        if (index < MAX_MON_MOVES && AI_GetDamage(foe, user, index, AI_DEFENDING, gAiLogicData) >= hp)
+            return -8;
+    }
+    if (effectiveness < UQ_4_12(1.0))
+    {
+        score += effectiveness == 0 ? 3 : 2;
+        if (switching && redCard && effectiveness && damage.maximum && CountUsablePartyMons(foe))
+            score++;
+    }
+    return score;
+}
+
+void AI_PrepareImposterScores(enum BattlerId battler)
+{
+    if (!AI_HasCopyPrediction(battler, GetOppositeBattler(battler)))
+        return;
+    struct Pokemon *party = GetBattlerParty(battler);
+    s32 count = GetAILastPartyIndex(battler);
+    for (enum PartySlot slot = PARTY_SLOT_0; slot < count; slot++)
+    {
+        gAiLogicData->imposterScore[slot] = 0;
+        if (slot != gBattlerPartyIndexes[battler] && IsMonValidAndAliveForBattle(&party[slot])
+         && GetPartyMonAbilityForSwitchCalc(battler, slot, &party[slot]) == ABILITY_IMPOSTER)
+            gAiLogicData->imposterScore[slot] = AI_CopyScore(battler, GetOppositeBattler(battler), slot);
+    }
+}
+
+// Only veto Illusion on a predicted attack. Unknown turns use the ordinary switch AI.
+bool32 AI_AvoidVoluntarySwitch(enum BattlerId battler, enum PartySlot slot)
+{
+    enum BattlerId foe = GetOppositeBattler(battler);
+    if (slot >= PARTY_SIZE || !AI_HasCopyPrediction(battler, foe))
+        return FALSE;
+    enum Ability ability = GetPartyMonAbilityForSwitchCalc(battler, slot, &GetBattlerParty(battler)[slot]);
+    if (ability == ABILITY_ILLUSION)
+    {
+        enum Move move = GetPredictedMove(battler, foe, gAiLogicData);
+        return !IsBattleMoveStatus(move);
+    }
+    if (ability == ABILITY_IMPOSTER)
+        return gAiLogicData->imposterScore[slot] < 0;
+    return FALSE;
+}
+
+static bool32 TryImposterSwitch(struct SwitchAiContext *ctx)
+{
+    if (!(gAiThinkingStruct->aiFlags[ctx->battler] & AI_FLAG_SMART_SWITCHING)
+     || !AI_HasCopyPrediction(ctx->battler, ctx->opposingBattler))
+        return FALSE;
+
+    for (enum PartySlot slot = PARTY_SLOT_0; slot < ctx->lastId; slot++)
+    {
+        if (!(ctx->eligiblePartyMons & (1u << slot))
+         || GetPartyMonAbilityForSwitchCalc(ctx->battler, slot, &ctx->party[slot]) != ABILITY_IMPOSTER)
+            continue;
+        s32 value = gAiLogicData->imposterScore[slot];
+        if (value >= 5 && !AiExpectsToFaintPlayer(ctx->battler)
+         && (value >= 6 || !ctx->canBattlerWin1v1))
+            return SetSwitchinAndSwitch(ctx->battler, slot);
+    }
+    return FALSE;
+}
+
 void GetShouldSwitchPartyMonEligibility(struct SwitchAiContext *switchContext)
 {
     for (enum PartySlot monIndex = PARTY_SLOT_0; monIndex < switchContext->lastId; monIndex++)
@@ -1501,6 +1707,8 @@ void GetShouldSwitchPartyMonEligibility(struct SwitchAiContext *switchContext)
         if (IsPartyMonPlannedToBeSwitchedInByPartner(monIndex, switchContext->battler))
             continue;
         if (IsAceMon(switchContext->battler, monIndex))
+            continue;
+        if (AI_AvoidVoluntarySwitch(switchContext->battler, monIndex))
             continue;
         switchContext->eligiblePartyMons |= (1u << monIndex);
     }
@@ -1545,6 +1753,8 @@ bool32 ShouldSwitch(enum BattlerId battler)
         return TRUE;
     if ((gAiThinkingStruct->aiFlags[switchContext.battler] & AI_FLAG_SMART_SWITCHING) && (CanMonSurviveHazardSwitchin(&switchContext) == FALSE))
         return FALSE;
+    if (TryImposterSwitch(&switchContext))
+        return TRUE;
     if (ShouldSwitchIfTrapperInParty(&switchContext))
         return TRUE;
     if (FindMonThatAbsorbsOpponentsMove(&switchContext))
@@ -1798,31 +2008,8 @@ static s32 GetSwitchinWeatherImpact(enum BattlerId battler)
     u32 weather = AI_GetSwitchinWeather(battler);
 
     // Damage
-    if (holdEffect != HOLD_EFFECT_SAFETY_GOGGLES && ability != ABILITY_MAGIC_GUARD && ability != ABILITY_OVERCOAT)
-    {
-        if ((weather  & B_WEATHER_HAIL)
-         && !IS_BATTLER_OF_TYPE(battler, TYPE_ICE)
-         && ability != ABILITY_SNOW_CLOAK && ability != ABILITY_ICE_BODY)
-        {
-            weatherImpact = maxHP / 16;
-            if (weatherImpact == 0)
-                weatherImpact = 1;
-        }
-        else if ((weather & B_WEATHER_ACID_RAIN)
-            && !IS_BATTLER_ANY_TYPE(battler, TYPE_ACID, TYPE_POISON, TYPE_GROUND)
-            && !IS_BATTLER_OF_TYPE(battler, TYPE_WATER))
-        {
-            weatherImpact = max(1, maxHP / 16);
-        }
-        else if ((weather  & B_WEATHER_SANDSTORM)
-            && !IS_BATTLER_ANY_TYPE(battler, TYPE_ROCK, TYPE_GROUND, TYPE_STEEL)
-            && ability != ABILITY_SAND_VEIL && ability != ABILITY_SAND_RUSH && ability != ABILITY_SAND_FORCE)
-        {
-            weatherImpact = maxHP / 16;
-            if (weatherImpact == 0)
-                weatherImpact = 1;
-        }
-    }
+    if (AI_TakesWeatherDamage(battler, weather))
+        weatherImpact = max(1, maxHP / 16);
     if ((weather  & B_WEATHER_SUN) && holdEffect != HOLD_EFFECT_UTILITY_UMBRELLA
      && (ability == ABILITY_SOLAR_POWER || ability == ABILITY_DRY_SKIN))
     {
@@ -2354,6 +2541,9 @@ static enum PartySlot GetBestMonIntegrated(struct SwitchAiContext *switchContext
         // Check if partner wants to use this mon already
         if (IsPartyMonPlannedToBeSwitchedInByPartner(monIndex, switchContext->battler))
             continue;
+        if (switchContext->switchType == SWITCH_MID_BATTLE_OPTIONAL
+         && AI_AvoidVoluntarySwitch(switchContext->battler, monIndex))
+            continue;
         // Save Ace Pokemon for last
         if (IsAceMon(switchContext->battler, monIndex))
         {
@@ -2625,6 +2815,9 @@ static enum PartySlot GetBestMonVanilla(struct SwitchAiContext *switchContext)
             continue;
         // Check if partner wants to use this mon already
         if (IsPartyMonPlannedToBeSwitchedInByPartner(monIndex, switchContext->battler))
+            continue;
+        if (switchContext->switchType == SWITCH_MID_BATTLE_OPTIONAL
+         && AI_AvoidVoluntarySwitch(switchContext->battler, monIndex))
             continue;
         // Save Ace Pokemon for last
         if (IsAceMon(switchContext->battler, monIndex))
@@ -2908,6 +3101,18 @@ static void SetBattlerStatStagesForSwitchin(enum BattlerId battler, enum Battler
     case ABILITY_DOWNLOAD:
         gBattleMons[battler].statStages[GetDownloadStat(battler)] += 1;
         break;
+    case ABILITY_AUSPEX:
+        // This routine runs once per foe. Auspex already sums both offenses.
+        if (IsBattlerAlive(opposingBattler)
+         && (!IsDoubleBattle() || opposingBattler < GetPartnerBattler(opposingBattler)
+          || !IsBattlerAlive(GetPartnerBattler(opposingBattler)))
+         && !IsBattlerTerrainAffected(battler, aiAbility, aiHoldEffect, B_TERRAIN_CORROSIVE, fieldStatus))
+        {
+            enum Stat stat = GetAuspexStat(battler);
+            if (gBattleMons[battler].statStages[stat] < MAX_STAT_STAGE)
+                gBattleMons[battler].statStages[stat]++;
+        }
+        break;
     case ABILITY_INTIMIDATE:
         if (CanLowerStat(battler, opposingBattler, gAiLogicData, STAT_ATK))
         {
@@ -3064,3 +3269,10 @@ static void SetBattlerVolatilesForSwitchin(enum BattlerId battler, u32 weather, 
         break;
     }
 }
+
+#if TESTING
+void TestPatinaSwitchStages(enum BattlerId battler, enum BattlerId foe)
+{
+    SetBattlerStatStagesForSwitchin(battler, foe, gFieldTimers.terrain);
+}
+#endif

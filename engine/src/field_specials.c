@@ -960,7 +960,7 @@ u8 GetPlayerTrainerIdOnesDigit(void)
 
 void GetPlayerBigGuyGirlString(void)
 {
-    if (gSaveBlock2Ptr->playerGender == MALE)
+    if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
         StringCopy(gStringVar1, sText_BigGuy);
     else
         StringCopy(gStringVar1, sText_BigGirl);
@@ -968,7 +968,7 @@ void GetPlayerBigGuyGirlString(void)
 
 void GetRivalSonDaughterString(void)
 {
-    if (gSaveBlock2Ptr->playerGender == MALE)
+    if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
         StringCopy(gStringVar1, sText_Daughter);
     else
         StringCopy(gStringVar1, sText_Son);
@@ -1362,6 +1362,7 @@ void SpawnCameraObject(void)
                                                   gSaveBlock1Ptr->pos.y + MAP_OFFSET,
                                                   ELEVATION_DEFAULT);
     gObjectEvents[obj].invisible = TRUE;
+	gObjectEvents[obj].disableFloorGroundEffects = TRUE;
     CameraObjectSetFollowedSpriteId(gObjectEvents[obj].spriteId);
 }
 
@@ -2911,7 +2912,7 @@ void SetBattleTowerLinkPlayerGfx(void)
     u8 i;
     for (i = 0; i < 2; i++)
     {
-        if (gLinkPlayers[i].gender == MALE)
+        if (gLinkPlayers[i].gender == TRAINER_GENDER_MALE)
             VarSet(VAR_OBJ_GFX_ID_F - i, PLAYER_AVATAR_GFX_MALE_NORMAL);
         else
             VarSet(VAR_OBJ_GFX_ID_F - i, PLAYER_AVATAR_GFX_FEMALE_NORMAL);
@@ -3390,7 +3391,7 @@ static void Task_DeoxysRockInteraction(u8 taskId)
 static void ChangeDeoxysRockLevel(u8 rockLevel)
 {
     u8 paletteNum = IndexOfSpritePaletteTag(OBJ_EVENT_PAL_TAG_BIRTH_ISLAND_STONE);
-    LoadPalette(&sDeoxysRockPalettes[rockLevel], OBJ_PLTT_ID(paletteNum), PLTT_SIZEOF(4));
+    LoadPalette(sDeoxysRockPalettes[rockLevel], OBJ_PLTT_ID(paletteNum), PLTT_SIZEOF(4));
     UpdateSpritePaletteWithWeather(paletteNum, FALSE);
 
     if (rockLevel == 0)
@@ -3450,7 +3451,7 @@ void IncrementBirthIslandRockStepCount(void)
 void SetDeoxysRockPalette(void)
 {
     u32 paletteNum = IndexOfSpritePaletteTag(OBJ_EVENT_PAL_TAG_BIRTH_ISLAND_STONE);
-    LoadPalette(&sDeoxysRockPalettes[(u8)VarGet(VAR_DEOXYS_ROCK_LEVEL)], OBJ_PLTT_ID(paletteNum), PLTT_SIZEOF(4));
+    LoadPalette(sDeoxysRockPalettes[(u8)VarGet(VAR_DEOXYS_ROCK_LEVEL)], OBJ_PLTT_ID(paletteNum), PLTT_SIZEOF(4));
     // Set faded to all black, weather blending handled during fade-in
     CpuFill16(RGB_BLACK, &gPlttBufferFaded[OBJ_PLTT_ID(paletteNum)], PLTT_SIZE_4BPP);
 }
@@ -5763,4 +5764,210 @@ bool8 CheckAddCoins(void)
         return FALSE;
     else
         return TRUE;
+}
+
+// Enigma's encounter-local codename. Measure with the field dialogue font,
+// including the separating space and exclamation mark.
+static const u8 sEnigmaFirstNames[][16] =
+{
+    _("Silent"),
+    _("Crimson"),
+    _("Silver"),
+    _("Golden"),
+    _("Midnight"),
+    _("Shadow"),
+    _("Phantom"),
+    _("Wandering"),
+    _("Laughing"),
+    _("Sleeping"),
+    _("Restless"),
+    _("Furious"),
+    _("Velvet"),
+    _("Iron"),
+    _("Copper"),
+    _("Rusty"),
+    _("Ancient"),
+    _("Broken"),
+    _("Clever"),
+    _("Dancing"),
+    _("Electric"),
+    _("Frozen"),
+    _("Hollow"),
+    _("Invisible"),
+    _("Lucky"),
+    _("Mysterious"),
+    _("Patient"),
+    _("Raging"),
+    _("Scarlet"),
+    _("Thunderous"),
+    _("Unseen"),
+    _("Wild"),
+    _("Hardy"),
+    _("Lonely"),
+    _("Brave"),
+    _("Adamant"),
+    _("Naughty"),
+    _("Bold"),
+    _("Docile"),
+    _("Relaxed"),
+    _("Impish"),
+    _("Lax"),
+    _("Timid"),
+    _("Hasty"),
+    _("Serious"),
+    _("Jolly"),
+    _("Naive"),
+    _("Modest"),
+    _("Mild"),
+    _("Quiet"),
+    _("Bashful"),
+    _("Rash"),
+    _("Calm"),
+    _("Gentle"),
+    _("Sassy"),
+    _("Careful"),
+    _("Quirky"),
+    _("Revolver"),
+    _("Psycho"),
+    _("Venom"),
+    _("Punished"),
+    _("Solid"),
+    _("Liquid"),
+};
+
+static const u8 sEnigmaSecondNames[][16] =
+{
+    _("Squirtle"),
+    _("Magikarp"),
+    _("Ditto"),
+    _("Snivy"),
+    _("Seviper"),
+    _("Zigzagoon"),
+    _("Zangoose"),
+    _("Lapras"),
+    _("Octillery"),
+    _("Caterpie"),
+    _("Kakuna"),
+    _("Ariados"),
+    _("Mawile"),
+    _("Tauros"),
+    _("Shuckle"),
+    _("Chatot"),
+    _("Spinda"),
+    _("Slowbro"),
+    _("Snorlax"),
+    _("Ralts"),
+    _("Haunter"),
+    _("Scyther"),
+    _("Pikachu"),
+    _("Bulbasaur"),
+    _("Metapod"),
+    _("Beedrill"),
+    _("Pidgey"),
+    _("Rattata"),
+    _("Arbok"),
+    _("Sandshrew"),
+    _("Clefairy"),
+    _("Vulpix"),
+    _("Ninetales"),
+    _("Jigglypuff"),
+    _("Zubat"),
+    _("Diglett"),
+    _("Meowth"),
+    _("Psyduck"),
+    _("Mankey"),
+    _("Growlithe"),
+    _("Poliwag"),
+    _("Machop"),
+    _("Bellsprout"),
+    _("Tentacool"),
+    _("Geodude"),
+    _("Ponyta"),
+    _("Magnemite"),
+    _("Grimer"),
+    _("Shellder"),
+    _("Onix"),
+    _("Drowzee"),
+    _("Exeggcute"),
+    _("Cubone"),
+    _("Lickitung"),
+    _("Koffing"),
+    _("Rhydon"),
+    _("Chansey"),
+    _("Tangela"),
+    _("Kangaskhan"),
+    _("Horsea"),
+    _("Goldeen"),
+    _("Staryu"),
+    _("Jynx"),
+    _("Gyarados"),
+    _("Eevee"),
+    _("Porygon"),
+    _("Omanyte"),
+    _("Kabuto"),
+    _("Aerodactyl"),
+    _("Dratini"),
+    _("Furret"),
+    _("Noctowl"),
+    _("Sudowoodo"),
+    _("Wooper"),
+    _("Murkrow"),
+    _("Wobbuffet"),
+    _("Dunsparce"),
+    _("Steelix"),
+    _("Qwilfish"),
+    _("Sneasel"),
+    _("Slugma"),
+    _("Corsola"),
+    _("Delibird"),
+    _("Houndoom"),
+    _("Smeargle"),
+    _("Miltank"),
+    _("Ludicolo"),
+    _("Kecleon"),
+    _("Buneary"),
+    _("Mamoswine"),
+    _("Aegislash"),
+};
+
+#define ENIGMA_NAME_MAX_WIDTH (27 * 8 - 8)
+#define ENIGMA_NAME_ATTEMPTS 32
+
+STATIC_ASSERT(sizeof(sEnigmaFirstNames[0]) + sizeof(sEnigmaSecondNames[0]) <= ENIGMA_NAME_BUFFER_SIZE && ENIGMA_NAME_BUFFER_SIZE <= sizeof(gStringVar1), EnigmaNameBufferFits);
+
+u32 GetEnigmaFirstNameCount(void)
+{
+    return ARRAY_COUNT(sEnigmaFirstNames);
+}
+
+u32 GetEnigmaSecondNameCount(void)
+{
+    return ARRAY_COUNT(sEnigmaSecondNames);
+}
+
+// Returns FALSE for an invalid index or a name that does not fit.
+bool32 FormatEnigmaCodename(u32 first, u32 second, u8 *dest)
+{
+    u8 *end;
+    if (first >= GetEnigmaFirstNameCount() || second >= GetEnigmaSecondNameCount())
+        return FALSE;
+    end = StringCopy(dest, sEnigmaFirstNames[first]);
+    end = StringCopy(end, COMPOUND_STRING(" "));
+    end = StringCopy(end, sEnigmaSecondNames[second]);
+    StringCopy(end, COMPOUND_STRING("!"));
+    return GetStringWidth(FONT_NARROW, dest, 0) <= ENIGMA_NAME_MAX_WIDTH;
+}
+
+void GenerateEnigmaCodename(void)
+{
+    u32 i;
+    for (i = 0; i < ENIGMA_NAME_ATTEMPTS; i++)
+    {
+        u32 first = Random() % GetEnigmaFirstNameCount();
+        u32 second = Random() % GetEnigmaSecondNameCount();
+        if (FormatEnigmaCodename(first, second, gStringVar1))
+            return;
+    }
+    // Bounded fallback even if the name banks are expanded in the future.
+    StringCopy(gStringVar1, COMPOUND_STRING("Silent Pikachu!"));
 }

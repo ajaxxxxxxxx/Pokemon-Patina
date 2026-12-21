@@ -737,6 +737,19 @@ static u32 BattleTest_RandomUniform(enum RandomTag tag, u32 lo, u32 hi, bool32 (
     if (IsTieBreakTag(tag))
         SanitizeTieCounts();
 
+    if (tag == RNG_ACCURACY && turn)
+    {
+        switch (turn->hit)
+        {
+            case 2:
+                return hi;
+            case 1:
+                return lo;
+            default:
+                break;
+        }
+    }
+
     //trials
     switch (tag)
     {
@@ -775,6 +788,10 @@ static u32 BattleTest_RandomUniform(enum RandomTag tag, u32 lo, u32 hi, bool32 (
     if (tag && tag == STATE->rngTag)
         return RandomUniformTrials(tag, lo, hi, reject, caller);
     }
+
+    // Non-random accuracy tests default to a hit, as before the popup refactor.
+    if (tag == RNG_ACCURACY)
+        return hi;
 
     //default
     return RandomUniformDefaultValue(tag, lo, hi, reject, caller);

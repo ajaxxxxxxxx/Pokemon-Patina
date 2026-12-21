@@ -82,11 +82,15 @@ SINGLE_BATTLE_TEST("Slow Start halves Body Press damage", s16 damage)
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_BODY_PRESS) == EFFECT_BODY_PRESS);
         ASSUME(GetMoveCategory(MOVE_BODY_PRESS) == DAMAGE_CATEGORY_PHYSICAL);
-        PLAYER(SPECIES_VAROOM) { Ability(ability); Defense(200); }
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); }
+        PLAYER(SPECIES_REGIGIGAS) { Ability(ability); Defense(200); }
         OPPONENT(SPECIES_WOBBUFFET) { Defense(100); }
     } WHEN {
+        TURN { SWITCH(player, 1); }
         TURN { MOVE(player, MOVE_BODY_PRESS); }
     } SCENE {
+        if (ability == ABILITY_SLOW_START)
+            ABILITY_POPUP(player, ABILITY_SLOW_START);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BODY_PRESS, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
@@ -111,5 +115,34 @@ SINGLE_BATTLE_TEST("Slow Start halves Foul Play damage", s16 damage)
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
         EXPECT_MUL_EQ(results[0].damage, Q_4_12(0.5), results[1].damage);
+    }
+}
+
+SINGLE_BATTLE_TEST("Patina Slow Start reduces Body Press and Scratch until timer expires", s16 early, s16 late)
+{
+    enum Move move;
+    PARAMETRIZE { move = MOVE_BODY_PRESS; }
+    PARAMETRIZE { move = MOVE_SCRATCH; }
+    GIVEN {
+        ASSUME(GetMoveCategory(move) == DAMAGE_CATEGORY_PHYSICAL);
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); }
+        PLAYER(SPECIES_REGIGIGAS) { Ability(ABILITY_SLOW_START); Attack(200); Defense(200); }
+        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(1000); HP(1000); Defense(100); }
+    } WHEN {
+        TURN { SWITCH(player, 1); }
+        TURN { MOVE(player, move); }
+        TURN {}
+        TURN {}
+        TURN {}
+        TURN { MOVE(player, move); }
+    } SCENE {
+        ABILITY_POPUP(player, ABILITY_SLOW_START);
+        ANIMATION(ANIM_TYPE_MOVE, move, player);
+        HP_BAR(opponent, captureDamage: &results[i].early);
+        ANIMATION(ANIM_TYPE_MOVE, move, player);
+        HP_BAR(opponent, captureDamage: &results[i].late);
+    } THEN {
+        EXPECT_MUL_EQ(results[i].late, Q_4_12(0.5), results[i].early);
+        EXPECT_EQ((u32)player->volatiles.slowStartTimer, 0u);
     }
 }

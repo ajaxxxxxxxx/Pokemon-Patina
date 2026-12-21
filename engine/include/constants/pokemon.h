@@ -26,6 +26,10 @@ enum __attribute__((packed)) Type
     TYPE_FAIRY = 19,
     TYPE_STELLAR = 20,
     TYPE_ACID = 21,
+    TYPE_MAGIC = 22,
+    TYPE_SOUND = 23,
+    TYPE_CRYSTAL = 24,
+    TYPE_COSMIC = 25,
     NUMBER_OF_MON_TYPES
 };
 
@@ -319,6 +323,8 @@ enum EvolutionConditions {
     IF_BAG_ITEM_COUNT,                  // The Player has the specific amount of an item in the bag. It then removes those items.
     IF_REGION,                          // The Player is in the specific region.
     IF_NOT_REGION,                      // The Player is NOT in the specific region.
+    IF_PATINA_POISONED,
+    IF_PATINA_CORRODED,
     IF_STATUS_MASK,                     // Pokémon has any of the specified persistent status bits.
     CONDITIONS_END
 };

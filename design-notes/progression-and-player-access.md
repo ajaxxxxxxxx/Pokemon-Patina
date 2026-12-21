@@ -1,8 +1,8 @@
 # Player progression and competitive access
 
-## Hard badge-based level caps
+## Dynamic badge-based soft level cap
 
-| Badges held | Next challenge | Gym ace target level | Player cap |
+| Badges held | Next challenge | Gym ace target level | Soft cap |
 |---:|---|---:|---:|
 | 0 | Gym 1 | 15 | 20 |
 | 1 | Gym 2 | 25 | 30 |
@@ -12,26 +12,30 @@
 | 5 | Gym 6 | 65 | 70 |
 | 6 | Gym 7 | 75 | 80 |
 | 7 | Gym 8 | 85 | 90 |
-| 8 | League/postgame | 100 | 100 |
+| 8 | League | 100 | 90 |
+| League cleared | Postgame | — | 100 |
 
-Hard cap = min(100, 20 + 10 * badge count). Stop experience at the exact threshold for the cap; discard overflow and do not bank it. Rare Candies and Exp. Candies must respect the cap. EV and friendship gains remain possible at cap. Badge acquisition immediately unlocks the next cap. Level-up evolutions must remain possible at cap when all other requirements are met; proposed eligibility check when the Pokemon would otherwise gain XP, with safeguards for canceled evolutions, minimum levels, friendship, held items, and location/weather/status requirements. No obedience-based substitute for the hard cap. Policy for catching, receiving or trading Pokemon above cap remains TBD.
+There is no hard badge-based level cap. Pokémon can gain levels above the soft cap, up to the ordinary maximum of 100. Rare Candies and Exp. Candies are not restricted by badge progression. Badge acquisition immediately updates the soft cap (the eighth badge retains 90); the League clear flag unlocks 100. No XP overflow is discarded because of badge progression, and ordinary level-up evolutions remain available. This replaces the earlier hard-cap and tiered catch-up proposals.
 
 Use these bands to plan route encounters, trainer levels, gym teams and resource availability. Suggested common wild encounters per gym: 3–12, then 13–22, 23–32, 33–42, 43–52, 53–62, 63–72, 73–82; ordinary trainer ranges 5–13, then 15–23, 25–33, 35–43, 45–53, 55–63, 65–73, 75–83. These are guidelines, not mandatory restrictions.
 
-## Adaptive party-wide Exp. Share
+## Early weather gym access — Hemlock's research assignment
 
-Award catch-up XP individually based on the recipient's level gap below the current badge cap, not simply relative to the defeated opponent. No held item required. Preserve ordinary participation/shared XP rules as the baseline, then multiply each eligible recipient's award by the following factor:
+The environmental-control gym is Gym 1 or Gym 2 (exact placement TBD). Professor Hemlock sends the player to investigate the district's persistent weather anomalies as a research assistant. Recovering and delivering all three Weather Goggles components is required to reopen the gym: scientists assemble them for safe access to a hazardous section of their facility. The gym reopening is presented as the apparent quest conclusion. Only after defeating its leader does the player learn of Team Gild's second break-in and theft of Castform; Catalyst Labs does not request its return. The theft does not revoke access. Rescue and returning to neutralize the weather-control device with Castform wearing the assembled Weather Goggles are optional parallel objectives, never mandatory gates for League progression. The assembled goggles must remain accessible to unsponsored players after the mandatory delivery. Full environmental restoration is a hidden prerequisite for persuading Suicune much later, not a badge gate. See [Castform narrative arc](narrative-outline.md#early-environmental-plot--castform-and-the-weather-gym).
 
-| Levels below cap | Multiplier |
-|---:|---:|
-| 0 or above cap | 0x |
-| 1–5 | 1x |
-| 6–10 | 2x |
-| 11–20 | 3x |
-| 21–30 | 5x |
-| 31+ | 10x |
+## Experience distribution and adaptive Exp. Share
 
-The aggressive curve compensates for nonlinear XP requirements and makes late-game captures and team changes viable without excessive grinding. Proposed implementation: determine factor at each XP award, multiply using sufficiently wide arithmetic, clamp at the cap XP threshold for that species' growth curve, and test multi-level gains, level-up moves/evolutions and candy handling. Exact rounding and interaction with existing scaled XP, traded bonuses, Lucky Egg and fainted members TBD.
+The Exp. Share is a toggleable key item, off by default. Wild battles use the normal base XP pool; trainer battles multiply it by 1.5. With Exp. Share off, split the pool evenly among eligible participants. With it on, divide half among participants and half among eligible party members, including participants. A participant receives both allocations.
+
+Combine each recipient's allocations, apply the existing individual XP bonuses and opponent-relative level scaling, then apply the soft-cap modifier once, using that recipient's own level before the award:
+
+| Recipient level | XP multiplier |
+|---|---:|
+| Strictly below half the current soft cap | 1.5x |
+| At least half the soft cap, up to and including the soft cap | 1x |
+| Strictly above the soft cap | 0.5x |
+
+Integer arithmetic truncates fractions. A lead Pokémon's level never changes the soft-cap multiplier of another recipient. The postgame cap of 100 retains catch-up XP below level 50. Capture XP and ordinary individual bonuses remain enabled. Fainted Pokémon and eggs remain ineligible under the existing battle rules.
 
 ## Competitive access milestone — before Gym 6
 
@@ -78,7 +82,13 @@ The mandatory pre-Gym-6 road-closure investigation requires entering Second Chan
 
 ## Postgame gym progression
 
-After the League, all eight gyms reopen with revamped subordinate and leader battles; the incumbent or reinstated former leader depends on the historical badge petition quest. Historical badges are separate quest inventory items from the eight original progression badge flags, so surrendering or returning a historical badge does not reduce the player's level cap. Defeating a reinstated leader awards the historical badge again, allowing delayed legendary prerequisites to be satisfied. Timing relative to the Mewtwo gauntlet, repeatability and precise difficulty TBD. See [historical badge collection](sidequests.md#historical-badge-collection).
+After defeating Grand Champion Enigma and entering the Hall of Fame, the player is Champion. Enigma explains the League needs a few days to reorganize and directs the player to visit all eight gyms once reopened. The Elite Four reinstates former leaders with successful petitions; incumbents otherwise remain. All gyms reopen with revamped subordinate and leader battles regardless of sponsorship and quest outcomes. The player certifies each gym by defeating its new/postgame leader. Track eight persistent certification flags independently of original badge progression and historical badge inventory. Defeating a reinstated leader awards their historical badge again, permitting delayed legendary prerequisites.
+
+All eight certifications unlock repeatable Elite Four challenges/title defenses against former Champion Enigma, who promises "I plan on making you work to keep your title. See you again soon." Losing a rematch should not revoke the title, certifications or content access. Exact rematch difficulty, teams, rewards, reopening trigger and timing relative to Mewtwo gauntlet TBD. Prefer a story milestone over a mandatory real-world RTC wait; the few days are narrative timing, not a fixed clock requirement. Keep the Mewtwo plot and ordinary postgame access independent unless a later design decision specifies otherwise. See [Champion handover](narrative-outline.md#champion-handover--eight-individual-gym-assessments).
+
+### Battle Facility special encounters
+
+The three recurring Hemlock recruits and Magician Enigma are special facility opponents. Their facility teams may differ from campaign rosters; the Opportunist eventually uses an all-fossil team including Patina-original fossils and signature Archeops. Post-League eligibility for these special encounters is proposed, not a restriction on the existing pre-Gym-6 competitive facility access milestone. Exact unlocks, frequency, team sizes under facility rules, sets and rewards TBD. See [rival designs](narrative-outline.md#recurring-rivals--hemlocks-recruits-and-magician-enigma-locked-design).
 
 ## Sponsored traversal and fishing equipment
 

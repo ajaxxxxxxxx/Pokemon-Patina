@@ -216,6 +216,7 @@ static const u8* const sBattleAnims_General[NUM_B_ANIMS_GENERAL] =
     [B_ANIM_SMOKEBALL_ESCAPE]       = gBattleAnimGeneral_SmokeballEscape,
     [B_ANIM_HANGED_ON]              = gBattleAnimGeneral_HangedOn,
     [B_ANIM_RAIN_CONTINUES]         = gBattleAnimGeneral_Rain,
+    [B_ANIM_ACID_RAIN_CONTINUES]    = gBattleAnimGeneral_AcidRain,
     [B_ANIM_SUN_CONTINUES]          = gBattleAnimGeneral_Sun,
     [B_ANIM_SANDSTORM_CONTINUES]    = gBattleAnimGeneral_Sandstorm,
     [B_ANIM_HAIL_CONTINUES]         = gBattleAnimGeneral_Hail,
@@ -243,6 +244,7 @@ static const u8* const sBattleAnims_General[NUM_B_ANIMS_GENERAL] =
     [B_ANIM_ZMOVE_ACTIVATE]         = gBattleAnimGeneral_ZMoveActivate,
     [B_ANIM_AFFECTION_HANGED_ON]    = gBattleAnimGeneral_AffectionHangedOn,
     [B_ANIM_SNOW_CONTINUES]         = gBattleAnimGeneral_Snow,
+    [B_ANIM_METEOR_SHOWER_CONTINUES] = gBattleAnimGeneral_MeteorShower,
     [B_ANIM_ULTRA_BURST]            = gBattleAnimGeneral_UltraBurst,
     [B_ANIM_SALT_CURE_DAMAGE]       = gBattleAnimGeneral_SaltCureDamage,
     [B_ANIM_DYNAMAX_GROWTH]         = gBattleAnimGeneral_DynamaxGrowth,
@@ -317,8 +319,6 @@ void ClearBattleAnimationVars(void)
 
 void DoMoveAnim(enum Move move)
 {
-    gBattleAnimAttacker = gBattlerAttacker;
-    gBattleAnimTarget = gBattlerTarget;
     // Make sure the anim target of moves hitting everyone is at the opposite side.
     if (GetBattlerMoveTargetType(gBattleAnimAttacker, move) == TARGET_FOES_AND_ALLY && IsDoubleBattle())
     {

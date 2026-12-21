@@ -96,7 +96,7 @@ SINGLE_BATTLE_TEST("Color Change changes the type when a Pokemon is hit by Futur
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, player);
         MESSAGE("The opposing Kecleon took the Future Sight attack!");
         ABILITY_POPUP(opponent, ABILITY_COLOR_CHANGE);
-        MESSAGE("The opposing Kecleon's type changed to Psychic!");
+        MESSAGE("The opposing Kecleon's type changed to Cosmic!");
     }
 }
 
@@ -113,7 +113,7 @@ SINGLE_BATTLE_TEST("Color Change changes the type when a Pokemon is hit by Doom 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DOOM_DESIRE, player);
         MESSAGE("The opposing Kecleon took the Doom Desire attack!");
         ABILITY_POPUP(opponent, ABILITY_COLOR_CHANGE);
-        MESSAGE("The opposing Kecleon's type changed to Steel!");
+        MESSAGE("The opposing Kecleon's type changed to Cosmic!");
     }
 }
 
@@ -174,31 +174,16 @@ SINGLE_BATTLE_TEST("Color Change does not change the type to Normal when a Pokem
     }
 }
 
-SINGLE_BATTLE_TEST("Color Change does not activate if move is boosted by Sheer Force (Gen9)")
+SINGLE_BATTLE_TEST("Color Change activates after a Sheer Force boosted hit")
 {
     GIVEN {
-        WITH_CONFIG(B_SHEER_FORCE_TIMING, GEN_9);
         PLAYER(SPECIES_KECLEON) { Ability(ABILITY_COLOR_CHANGE); }
         OPPONENT(SPECIES_NIDOKING) { Ability(ABILITY_SHEER_FORCE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_EMBER); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EMBER, opponent);
-        NOT ABILITY_POPUP(player, ABILITY_COLOR_CHANGE);
-    }
-}
-
-SINGLE_BATTLE_TEST("Color Change does activate if move is boosted by Sheer Force (Champions)")
-{
-    KNOWN_FAILING;
-    GIVEN {
-        WITH_CONFIG(B_SHEER_FORCE_TIMING, GEN_CHAMPIONS);
-        PLAYER(SPECIES_KECLEON) { Ability(ABILITY_COLOR_CHANGE); }
-        OPPONENT(SPECIES_NIDOKING) { Ability(ABILITY_SHEER_FORCE); }
-    } WHEN {
-        TURN { MOVE(opponent, MOVE_EMBER); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_EMBER, opponent);
+        NOT STATUS_ICON(player, burn: TRUE);
         ABILITY_POPUP(player, ABILITY_COLOR_CHANGE);
     }
 }

@@ -134,15 +134,19 @@ SINGLE_BATTLE_TEST("Body Press is influenced by Attack modifiers other than stat
     PARAMETRIZE { species = SPECIES_WOBBUFFET;              ability = ABILITY_SHADOW_TAG;      item = ITEM_NONE;        status = STATUS1_BURN; maxHP = 100; hp = 100; }
     PARAMETRIZE { species = SPECIES_SWELLOW;                ability = ABILITY_GUTS;            item = ITEM_NONE;        status = STATUS1_BURN; maxHP = 100; hp = 100; }
     PARAMETRIZE { species = SPECIES_ARCHEOPS;               ability = ABILITY_DEFEATIST;       item = ITEM_NONE;        status = STATUS1_NONE; maxHP = 100; hp = 50;  }
-    PARAMETRIZE { species = SPECIES_REGIGIGAS;              ability = ABILITY_SLOW_START;      item = ITEM_NONE;        status = STATUS1_NONE; maxHP = 100; hp = 100; }
+    // Slow Start is covered separately with matched species and timer controls in ability/slow_start.c.
 
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_CHOICE_BAND) == HOLD_EFFECT_CHOICE_BAND);
-        PLAYER(species) { Ability(ability); Item(item); Status1(status); MaxHP(maxHP); HP(hp); Attack(100); Defense(100); }
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); }
+        PLAYER(species) { Ability(ability); Item(item); Status1(status); MaxHP(maxHP); HP(hp); Attack(ability == ABILITY_DEFEATIST ? 50 : 100); Defense(100); }
         OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); Defense(100); }
     } WHEN {
+        TURN { SWITCH(player, 1); }
         TURN { MOVE(player, MOVE_BODY_PRESS); }
     } SCENE {
+        if (ability == ABILITY_SLOW_START)
+            ABILITY_POPUP(player, ABILITY_SLOW_START);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BODY_PRESS, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
@@ -151,8 +155,8 @@ SINGLE_BATTLE_TEST("Body Press is influenced by Attack modifiers other than stat
         EXPECT_MUL_EQ(results[0].damage, Q_4_12(1.5), results[3].damage);
         EXPECT_MUL_EQ(results[0].damage, Q_4_12(0.5), results[4].damage);
         EXPECT_MUL_EQ(results[0].damage, Q_4_12(1.5), results[5].damage);
+        // Defeatist swaps Attack and Defense at half HP: Body Press uses the original Attack (50).
         EXPECT_MUL_EQ(results[0].damage, Q_4_12(0.5), results[6].damage);
-        EXPECT_MUL_EQ(results[0].damage, Q_4_12(0.5), results[7].damage);
     }
 }
 

@@ -114,12 +114,12 @@ SINGLE_BATTLE_TEST("(TERA) Terastallization's 60 BP floor occurs after Technicia
     PARAMETRIZE { tera = GIMMICK_TERA; }
     GIVEN {
         ASSUME(GetMovePower(MOVE_MEGA_DRAIN) == 40);
-        PLAYER(SPECIES_MR_MIME) { Ability(ABILITY_TECHNICIAN); TeraType(TYPE_GRASS); }
+        PLAYER(SPECIES_GOTHITELLE) { Ability(ABILITY_TECHNICIAN); TeraType(TYPE_GRASS); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(player, MOVE_MEGA_DRAIN, gimmick: tera); }
+        TURN { MOVE(player, MOVE_MEGA_DRAIN, gimmick: tera, hit: TRUE, criticalHit: FALSE); }
     } SCENE {
-        MESSAGE("Mr. Mime used Mega Drain!");
+        MESSAGE("Gothitelle used Mega Drain!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MEGA_DRAIN, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {

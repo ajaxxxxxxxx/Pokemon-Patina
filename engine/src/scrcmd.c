@@ -68,6 +68,7 @@
 #include "constants/comparison_operators.h"
 #include "constants/event_objects.h"
 #include "constants/map_types.h"
+#include "constants/maps.h"
 #include "constants/party_menu.h"
 
 typedef u16 (*SpecialFunc)(void);
@@ -1749,11 +1750,32 @@ bool8 ScrCmd_messageinstant(struct ScriptContext *ctx)
     return FALSE;
 }
 
+// The demo lab's long informational signs can be dismissed mid-message.
+static EWRAM_DATA bool8 sPatinaSignCanceled = FALSE;
+
+static bool8 WaitForPatinaSignMessage(void)
+{
+    if (JOY_NEW(B_BUTTON))
+    {
+        DeactivateSingleTextPrinter(0, WINDOW_TEXT_PRINTER);
+        StopFieldMessage();
+        sPatinaSignCanceled = TRUE;
+        return TRUE;
+    }
+    return IsFieldMessageBoxHidden();
+}
+
 bool8 ScrCmd_waitmessage(struct ScriptContext *ctx)
 {
     Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
 
-    SetupNativeScript(ctx, IsFieldMessageBoxHidden);
+    sPatinaSignCanceled = FALSE;
+    if (gMsgIsSignPost
+     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_PATINA_LAB_DEMO)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_PATINA_LAB_DEMO))
+        SetupNativeScript(ctx, WaitForPatinaSignMessage);
+    else
+        SetupNativeScript(ctx, IsFieldMessageBoxHidden);
     return TRUE;
 }
 
@@ -1767,6 +1789,11 @@ bool8 ScrCmd_closemessage(struct ScriptContext *ctx)
 
 static bool8 WaitForAorBPress(void)
 {
+    if (sPatinaSignCanceled)
+    {
+        sPatinaSignCanceled = FALSE;
+        return TRUE;
+    }
     if (JOY_NEW(A_BUTTON))
         return TRUE;
     if (JOY_NEW(B_BUTTON))

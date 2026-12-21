@@ -153,15 +153,15 @@ SINGLE_BATTLE_TEST("Galvanize doesn't affect Hidden Power's type")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_HIDDEN_POWER) == EFFECT_HIDDEN_POWER);
-        ASSUME(gTypesInfo[TYPE_ELECTRIC].isHiddenPowerType == TRUE);
-        ASSUME(GetSpeciesType(SPECIES_DIGLETT, 0) == TYPE_GROUND);
-        PLAYER(SPECIES_GEODUDE_ALOLA) { Ability(ABILITY_GALVANIZE); HPIV(31); AttackIV(31); DefenseIV(31); SpAttackIV(30); SpDefenseIV(31); SpeedIV(30); } // HP Water
-        OPPONENT(SPECIES_VAPOREON) { Ability(ABILITY_WATER_ABSORB); }
+        ASSUME(gTypesInfo[TYPE_WATER].isHiddenPowerType == TRUE);
+        PLAYER(SPECIES_GEODUDE_ALOLA) { Ability(ABILITY_GALVANIZE); HPIV(31); AttackIV(31); DefenseIV(30); SpAttackIV(31); SpDefenseIV(30); SpeedIV(31); } // HP Water
+        OPPONENT(SPECIES_VAPOREON) { Ability(ABILITY_WATER_ABSORB); HP(50); }
     } WHEN {
-        TURN { MOVE(player, MOVE_HIDDEN_POWER); }
+        TURN { MOVE(player, MOVE_HIDDEN_POWER, hit: TRUE); }
     } SCENE {
         NOT { ANIMATION(ANIM_TYPE_MOVE, MOVE_HIDDEN_POWER, player); }
-        MESSAGE("It doesn't affect the opposing Vaporeon…");
+        ABILITY_POPUP(opponent, ABILITY_WATER_ABSORB);
+        HP_BAR(opponent);
     }
 }
 

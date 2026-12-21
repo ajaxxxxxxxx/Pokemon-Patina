@@ -154,6 +154,50 @@ const union AnimCmd sSpriteAnim_TypeIcon_Fairy[] =
     ANIMCMD_END
 };
 
+// Each 8x16 icon occupies two 4bpp tiles. Preserve the ten upstream cells.
+enum
+{
+    TYPE_ICON_TILES_PER_FRAME = 2,
+    TYPE_ICON_BASE_FRAMES = 10,
+    TYPE_ICON_1_ACID_FRAME = TYPE_ICON_BASE_FRAMES,
+    TYPE_ICON_1_SOUND_FRAME,
+    TYPE_ICON_1_CRYSTAL_FRAME,
+    TYPE_ICON_1_FRAME_COUNT,
+    TYPE_ICON_2_MAGIC_FRAME = TYPE_ICON_BASE_FRAMES,
+    TYPE_ICON_2_COSMIC_FRAME,
+    TYPE_ICON_2_FRAME_COUNT,
+};
+
+const union AnimCmd sSpriteAnim_TypeIcon_Acid[] =
+{
+    ANIMCMD_FRAME(TYPE_ICON_1_ACID_FRAME * TYPE_ICON_TILES_PER_FRAME, 0),
+    ANIMCMD_END
+};
+
+const union AnimCmd sSpriteAnim_TypeIcon_Magic[] =
+{
+    ANIMCMD_FRAME(TYPE_ICON_2_MAGIC_FRAME * TYPE_ICON_TILES_PER_FRAME, 0),
+    ANIMCMD_END
+};
+
+const union AnimCmd sSpriteAnim_TypeIcon_Sound[] =
+{
+    ANIMCMD_FRAME(TYPE_ICON_1_SOUND_FRAME * TYPE_ICON_TILES_PER_FRAME, 0),
+    ANIMCMD_END
+};
+
+const union AnimCmd sSpriteAnim_TypeIcon_Crystal[] =
+{
+    ANIMCMD_FRAME(TYPE_ICON_1_CRYSTAL_FRAME * TYPE_ICON_TILES_PER_FRAME, 0),
+    ANIMCMD_END
+};
+
+const union AnimCmd sSpriteAnim_TypeIcon_Cosmic[] =
+{
+    ANIMCMD_FRAME(TYPE_ICON_2_COSMIC_FRAME * TYPE_ICON_TILES_PER_FRAME, 0),
+    ANIMCMD_END
+};
+
 const union AnimCmd *const sSpriteAnimTable_TypeIcons[] =
 {
     [TYPE_NONE] =       sSpriteAnim_TypeIcon_Mystery,
@@ -161,7 +205,11 @@ const union AnimCmd *const sSpriteAnimTable_TypeIcons[] =
     [TYPE_FIGHTING] =   sSpriteAnim_TypeIcon_Fighting,
     [TYPE_FLYING] =     sSpriteAnim_TypeIcon_Flying,
     [TYPE_POISON] =     sSpriteAnim_TypeIcon_Poison,
-    [TYPE_ACID] =       sSpriteAnim_TypeIcon_Poison,
+    [TYPE_ACID] = sSpriteAnim_TypeIcon_Acid,
+    [TYPE_MAGIC] = sSpriteAnim_TypeIcon_Magic,
+    [TYPE_SOUND] = sSpriteAnim_TypeIcon_Sound,
+    [TYPE_CRYSTAL] = sSpriteAnim_TypeIcon_Crystal,
+    [TYPE_COSMIC] = sSpriteAnim_TypeIcon_Cosmic,
     [TYPE_GROUND] =     sSpriteAnim_TypeIcon_Ground,
     [TYPE_ROCK] =       sSpriteAnim_TypeIcon_Rock,
     [TYPE_BUG] =        sSpriteAnim_TypeIcon_Bug,
@@ -204,14 +252,14 @@ const struct OamData sOamData_TypeIcons =
 const struct CompressedSpriteSheet sSpriteSheet_TypeIcons2 =
 {
     .data = gBattleIcons_Gfx2,
-    .size = (8*16) * 9,
+    .size = TILE_SIZE_4BPP * TYPE_ICON_TILES_PER_FRAME * TYPE_ICON_2_FRAME_COUNT,
     .tag = TYPE_ICON_TAG_2,
 };
 
 const struct CompressedSpriteSheet sSpriteSheet_TypeIcons1 =
 {
     .data = gBattleIcons_Gfx1,
-    .size = (8*16) * 10,
+    .size = TILE_SIZE_4BPP * TYPE_ICON_TILES_PER_FRAME * TYPE_ICON_1_FRAME_COUNT,
     .tag = TYPE_ICON_TAG,
 };
 

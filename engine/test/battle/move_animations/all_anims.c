@@ -287,7 +287,7 @@ static void DoublesWhen(enum Move move, struct BattlePokemon *attacker, struct B
         else if (variation == 4)
             TURN { MOVE(attacker, MOVE_MISTY_TERRAIN); }
     }
-    else if (gBattleMoveEffects[gMovesInfo[move].effect].twoTurnEffect)
+    else if (IsTwoTurnMove(move))
     {
         TURN { MOVE(attacker, move, target: target); }
     }
@@ -345,7 +345,7 @@ static void DoublesWhen(enum Move move, struct BattlePokemon *attacker, struct B
         {
             MOVE(attacker, move, target: attacker);
         }
-        else if (gBattleMoveEffects[gMovesInfo[move].effect].twoTurnEffect)
+        else if (IsTwoTurnMove(move))
         {
             MOVE(target, MOVE_LAST_RESORT, target: attacker);
             SKIP_TURN(attacker);
@@ -519,7 +519,7 @@ static void WhenSingles(enum Move move, struct BattlePokemon *attacker, struct B
         else if (variation == 4)
             TURN { MOVE(attacker, MOVE_MISTY_TERRAIN); }
     }
-    else if (gBattleMoveEffects[gMovesInfo[move].effect].twoTurnEffect)
+    else if (IsTwoTurnMove(move))
     {
         TURN { MOVE(attacker, move); }
     }
@@ -570,7 +570,7 @@ static void WhenSingles(enum Move move, struct BattlePokemon *attacker, struct B
         {
             MOVE(attacker, move, target: attacker);
         }
-        else if (gBattleMoveEffects[gMovesInfo[move].effect].twoTurnEffect)
+        else if (IsTwoTurnMove(move))
         {
             MOVE(defender, MOVE_HELPING_HAND);
             SKIP_TURN(attacker);
@@ -3004,18 +3004,20 @@ DOUBLE_BATTLE_TEST("Move Animations work Gen9")
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND, MOVE_CELEBRATE);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        OPPONENT(GetMoveEffect(move) == EFFECT_OVERWRITE_TYPE ? SPECIES_LAPRAS : SPECIES_WOBBUFFET) {
+        OPPONENT(move == MOVE_NEUTRALIZE ? SPECIES_ARBOK : GetMoveEffect(move) == EFFECT_OVERWRITE_TYPE ? SPECIES_LAPRAS : SPECIES_WOBBUFFET) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW)
                 Item(ITEM_ORAN_BERRY);
         }
-        OPPONENT(GetMoveEffect(move) == EFFECT_OVERWRITE_TYPE ? SPECIES_LAPRAS : SPECIES_WOBBUFFET) {
+        OPPONENT(move == MOVE_NEUTRALIZE ? SPECIES_ARBOK : GetMoveEffect(move) == EFFECT_OVERWRITE_TYPE ? SPECIES_LAPRAS : SPECIES_WOBBUFFET) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW)
                 Item(ITEM_ORAN_BERRY);
         }
         OPPONENT(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
+        if (move == MOVE_REDSHIFT)
+            TURN { MOVE(attacker, MOVE_SWORDS_DANCE); }
         DoublesWhen(move, attacker, target, ignore1, ignore2, variation);
     } SCENE {
         DoublesScene(move, attacker);

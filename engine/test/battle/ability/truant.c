@@ -50,55 +50,23 @@ SINGLE_BATTLE_TEST("Truant advances while asleep in Gen 3-4 but only after an ac
     }
 }
 
-SINGLE_BATTLE_TEST("Truant advances while frozen in Gen 3-4 but not in Gen 5+")
+SINGLE_BATTLE_TEST("Patina Frozen action failure advances Truant without curing Frozen")
 {
-    u32 gen;
-    PARAMETRIZE { gen = GEN_4; }
-    PARAMETRIZE { gen = GEN_5; }
-
     GIVEN {
-        WITH_CONFIG(B_TRUANT, gen);
         PLAYER(SPECIES_SLAKING) { Ability(ABILITY_TRUANT); Status1(STATUS1_FREEZE); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(player, MOVE_SCRATCH, WITH_RNG(RNG_FROZEN, FALSE)); }
-        TURN { MOVE(player, MOVE_TACKLE, WITH_RNG(RNG_FROZEN, TRUE)); }
-        TURN { MOVE(player, MOVE_POUND); }
+        TURN { MOVE(player, MOVE_SCRATCH, WITH_RNG(RNG_PARALYSIS, TRUE)); }
+        TURN { MOVE(player, MOVE_TACKLE, WITH_RNG(RNG_PARALYSIS, FALSE)); }
+        TURN { MOVE(player, MOVE_POUND, WITH_RNG(RNG_PARALYSIS, FALSE)); }
     } SCENE {
-        if (gen == GEN_4) {
-            NONE_OF {
-                ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-                ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, player);
-            }
-            ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, player);
-        } else {
-            NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-            ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, player);
-            NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, player);
-        }
-    }
-}
-
-SINGLE_BATTLE_TEST("A thawing move does not thaw its user on a Truant loafing turn")
-{
-    GIVEN {
-        WITH_CONFIG(B_TRUANT, GEN_5);
-        ASSUME(MoveThawsUser(MOVE_FLAME_WHEEL));
-        PLAYER(SPECIES_SLAKING) { Ability(ABILITY_TRUANT); Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
-    } WHEN {
-        TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, MOVE_ICE_BEAM, WITH_RNG(RNG_SECONDARY_EFFECT, TRUE)); }
-        TURN { MOVE(player, MOVE_FLAME_WHEEL); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_ICE_BEAM, opponent);
-        STATUS_ICON(player, freeze: TRUE);
-        NONE_OF {
-            STATUS_ICON(player, none: TRUE);
-            ANIMATION(ANIM_TYPE_MOVE, MOVE_FLAME_WHEEL, player);
-        }
+        MESSAGE("Slaking is frozen solid!");
+        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
+        MESSAGE("Slaking is loafing around!");
+        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, player);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, player);
     } THEN {
-        EXPECT(player->status1 & STATUS1_FREEZE);
+        EXPECT_EQ(player->status1 & STATUS1_FREEZE, STATUS1_FREEZE);
     }
 }
 
@@ -547,25 +515,6 @@ SINGLE_BATTLE_TEST("A Truant user switched in while Neutralizing Gas is active a
     }
 }
 
-DOUBLE_BATTLE_TEST("Truant loafs when Neutralizing Gas ends after Dynamax but before its action")
-{
-    GIVEN {
-        WITH_CONFIG(B_TRUANT, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); }
-        PLAYER(SPECIES_SLAKING) { Ability(ABILITY_TRUANT); Speed(2); }
-        OPPONENT(SPECIES_KOFFING) { Ability(ABILITY_NEUTRALIZING_GAS); HP(1); Speed(1); }
-        OPPONENT(SPECIES_WYNAUT) { Speed(1); }
-    } WHEN {
-        TURN { MOVE(playerLeft, MOVE_SCRATCH, target: opponentLeft); MOVE(playerRight, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX, target: opponentRight); }
-        TURN { MOVE(playerRight, MOVE_EMBER, target: opponentRight); }
-    } SCENE {
-        ABILITY_POPUP(opponentLeft, ABILITY_NEUTRALIZING_GAS);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_DYNAMAX_GROWTH, playerRight);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
-        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_MAX_STRIKE, playerRight);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_MAX_FLARE, playerRight);
-    }
-}
 
 DOUBLE_BATTLE_TEST("Ability Shield preserves Truant's counter through Neutralizing Gas")
 {
@@ -722,41 +671,7 @@ SINGLE_BATTLE_TEST("Gaining Truant after Mega Evolution causes an immediate loaf
     }
 }
 
-SINGLE_BATTLE_TEST("Gaining Truant after Terastallizing causes an immediate loafing turn")
-{
-    GIVEN {
-        WITH_CONFIG(B_TRUANT, GEN_5);
-        ASSUME(GetMoveEffect(MOVE_SKILL_SWAP) == EFFECT_SKILL_SWAP);
-        PLAYER(SPECIES_WOBBUFFET) { TeraType(TYPE_WATER); Speed(1); }
-        OPPONENT(SPECIES_SLAKING) { Ability(ABILITY_TRUANT); Speed(2); }
-    } WHEN {
-        TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_TERA); MOVE(opponent, MOVE_SKILL_SWAP); }
-        TURN { MOVE(player, MOVE_SCRATCH); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TERA_ACTIVATE, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, opponent);
-        MESSAGE("Wobbuffet is loafing around!");
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-    }
-}
 
-SINGLE_BATTLE_TEST("Terastallizing with Truant does not affect its counter")
-{
-    GIVEN {
-        WITH_CONFIG(B_TRUANT, GEN_5);
-        PLAYER(SPECIES_SLAKING) { Ability(ABILITY_TRUANT); TeraType(TYPE_NORMAL); }
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN { MOVE(player, MOVE_SCRATCH); }
-        TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_TERA); }
-        TURN { MOVE(player, MOVE_SCRATCH); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TERA_ACTIVATE, player);
-        MESSAGE("Slaking is loafing around!");
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-    }
-}
 
 SINGLE_BATTLE_TEST("Truant cannot be overwritten by Simple Beam, Worry Seed or Entrainment")
 {

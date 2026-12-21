@@ -42,14 +42,14 @@ SINGLE_BATTLE_TEST("Magnet Rise fails if the user is Grounded by Smack Down")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SMACK_DOWN) == EFFECT_SMACK_DOWN);
-        ASSUME(gSpeciesInfo[SPECIES_XATU].types[0] == TYPE_FLYING || gSpeciesInfo[SPECIES_XATU].types[1] == TYPE_FLYING);
-        PLAYER(SPECIES_XATU);
-        OPPONENT(SPECIES_WYNAUT);
+        ASSUME(gSpeciesInfo[SPECIES_PIDGEY].types[0] == TYPE_FLYING || gSpeciesInfo[SPECIES_PIDGEY].types[1] == TYPE_FLYING);
+        PLAYER(SPECIES_PIDGEY) { Ability(ABILITY_KEEN_EYE); Speed(10); }
+        OPPONENT(SPECIES_WYNAUT) { Speed(20); }
     } WHEN {
-        TURN { MOVE(opponent, MOVE_SMACK_DOWN); MOVE(player, MOVE_MAGNET_RISE); }
+        TURN { MOVE(opponent, MOVE_SMACK_DOWN, hit: TRUE); MOVE(player, MOVE_MAGNET_RISE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SMACK_DOWN, opponent);
-        MESSAGE("Xatu fell straight down!");
+        MESSAGE("Pidgey fell straight down!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_MAGNET_RISE, player);
     }
 }

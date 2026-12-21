@@ -70,5 +70,5 @@ void ClearBattlerItemEffectHistory(enum BattlerId battlerId)
 
 struct AiPartyMon *GetRecordedPartyMonData(enum BattlerId battler)
 {
-    return &gAiPartyData->mons[GetBattlerSide(battler)][gBattlerPartyIndexes[battler]];
+    return &gAiPartyData->mons[GetBattlerTrainer(battler)][gBattlerPartyIndexes[battler]];
 }

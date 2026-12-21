@@ -22,7 +22,6 @@
 #include "overworld.h"
 #include "ow_abilities.h"
 #include "item.h"
-#include "regions.h"
 #include "malloc.h"
 #include "constants/form_change_types.h"
 #include "constants/items.h"
@@ -926,9 +925,7 @@ static enum Species DetermineEggSpeciesAndParentSlots(struct DayCare *daycare, u
 {
     u32 i;
     enum Species species[DAYCARE_MON_COUNT];
-    bool32 hasMotherEverstone, hasFatherEverstone, motherIsForeign, fatherIsForeign;
-    enum Species motherEggSpecies, fatherEggSpecies, eggSpecies;
-    enum Region currentRegion = GetCurrentRegion();
+    enum Species eggSpecies;
 
     for (i = 0; i < DAYCARE_MON_COUNT; i++)
     {
@@ -945,21 +942,11 @@ static enum Species DetermineEggSpeciesAndParentSlots(struct DayCare *daycare, u
         }
     }
 
-    motherEggSpecies = GetEggSpecies(species[parentSlots[0]]);
-    fatherEggSpecies = GetEggSpecies(species[parentSlots[1]]);
-    hasMotherEverstone = GetItemHoldEffect(GetBoxMonData(&daycare->mons[parentSlots[0]].mon, MON_DATA_HELD_ITEM)) == HOLD_EFFECT_PREVENT_EVOLVE;
-    hasFatherEverstone = GetItemHoldEffect(GetBoxMonData(&daycare->mons[parentSlots[1]].mon, MON_DATA_HELD_ITEM)) == HOLD_EFFECT_PREVENT_EVOLVE;
-    motherIsForeign = IsSpeciesForeignRegionalForm(motherEggSpecies, currentRegion);
-    fatherIsForeign = IsSpeciesForeignRegionalForm(fatherEggSpecies, currentRegion);
-
-    if (hasMotherEverstone)
-        eggSpecies = motherEggSpecies;
-    else if (fatherIsForeign && hasFatherEverstone && GetBaseSpecies(motherEggSpecies) == GetBaseSpecies(fatherEggSpecies))
-        eggSpecies = fatherEggSpecies;
-    else if (motherIsForeign)
-        eggSpecies = GetRegionalFormByRegion(motherEggSpecies, currentRegion);
-    else
-        eggSpecies = motherEggSpecies;
+    // Patina: the mother (or non-Ditto parent) passes down its evolutionary
+    // line and regional form regardless of the breeding location or Everstone.
+    // Parent slot 0 still refers to that parent here, before the Ditto slot
+    // adjustment for egg move inheritance below.
+    eggSpecies = GetEggSpecies(species[parentSlots[0]]);
 
     for (u32 i = 0; i < ARRAY_COUNT(sGenderDivergentSpecies); i++)
     {
@@ -1337,23 +1324,21 @@ void SetDaycareCompatibilityString(void)
     StringCopy(gStringVar4, sCompatibilityMessages[whichString]);
 }
 
-bool8 NameHasGenderSymbol(const u8 *name, u8 genderRatio)
+bool32 NameHasMatchingGenderSymbol(const u8 *name, u8 genderRatio)
 {
-    u8 i;
-    u8 symbolsCount[GENDER_COUNT];
-    symbolsCount[MALE] = symbolsCount[FEMALE] = 0;
+    u8 symbolsCount[2] = {0};
 
-    for (i = 0; name[i] != EOS; i++)
+    for (u32 i = 0; name[i] != EOS; i++)
     {
         if (name[i] == CHAR_MALE)
-            symbolsCount[MALE]++;
+            symbolsCount[0]++;
         if (name[i] == CHAR_FEMALE)
-            symbolsCount[FEMALE]++;
+            symbolsCount[1]++;
     }
 
-    if (genderRatio == MON_MALE   && symbolsCount[MALE] != 0 && symbolsCount[FEMALE] == 0)
+    if (genderRatio == MON_MALE   && symbolsCount[0] != 0 && symbolsCount[1] == 0)
         return TRUE;
-    if (genderRatio == MON_FEMALE && symbolsCount[FEMALE] != 0 && symbolsCount[MALE] == 0)
+    if (genderRatio == MON_FEMALE && symbolsCount[1] != 0 && symbolsCount[0] == 0)
         return TRUE;
 
     return FALSE;
@@ -1361,18 +1346,12 @@ bool8 NameHasGenderSymbol(const u8 *name, u8 genderRatio)
 
 static u8 *AppendGenderSymbol(u8 *name, u8 gender)
 {
-    if (gender == MON_MALE)
-    {
-        if (!NameHasGenderSymbol(name, MON_MALE))
-            return StringAppend(name, gText_MaleSymbol4);
-    }
-    else if (gender == MON_FEMALE)
-    {
-        if (!NameHasGenderSymbol(name, MON_FEMALE))
-            return StringAppend(name, gText_FemaleSymbol4);
-    }
-
-    return StringAppend(name, gText_GenderlessSymbol);
+    if (gender == MON_GENDERLESS || NameHasMatchingGenderSymbol(name, gender))
+        return StringAppend(name, gText_GenderlessSymbol);
+    else if (gender == MON_MALE)
+        return StringAppend(name, gText_MaleSymbol4);
+    else // gender == MON_FEMALE
+        return StringAppend(name, gText_FemaleSymbol4);
 }
 
 static u8 *AppendMonGenderSymbol(u8 *name, struct BoxPokemon *boxMon)

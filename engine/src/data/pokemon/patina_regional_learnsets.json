@@ -26,8 +26,16 @@
         "MOVE_CAUSTIC_RUSH"
       ],
       [
+        20,
+        "MOVE_CAUSTIC_FANG"
+      ],
+      [
         32,
         "MOVE_CHEMICAL_BARRAGE"
+      ],
+      [
+        36,
+        "MOVE_CORROSIVE_CLAW"
       ],
       [
         41,
@@ -56,6 +64,10 @@
       [
         4,
         "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        12,
+        "MOVE_CAUSTIC_RUSH"
       ],
       [
         23,
@@ -100,6 +112,10 @@
         "MOVE_CAUSTIC_SPIT"
       ],
       [
+        12,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
         35,
         "MOVE_CAUSTIC_SPRAY"
       ],
@@ -128,7 +144,8 @@
       "MOVE_CAUSTIC_RUSH",
       "MOVE_CAUSTIC_COATING",
       "MOVE_CORROSIVE_CLAW",
-      "MOVE_CHEMICAL_CONTAMINATION"
+      "MOVE_CHEMICAL_CONTAMINATION",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
       [
@@ -138,6 +155,14 @@
       [
         12,
         "MOVE_CAUSTIC_RUSH"
+      ],
+      [
+        16,
+        "MOVE_ETCH"
+      ],
+      [
+        22,
+        "MOVE_TAR_PIT"
       ],
       [
         24,
@@ -165,7 +190,8 @@
       "MOVE_CAUSTIC_COATING",
       "MOVE_CORROSIVE_CLAW",
       "MOVE_CHEMICAL_BARRAGE",
-      "MOVE_CHEMICAL_CONTAMINATION"
+      "MOVE_CHEMICAL_CONTAMINATION",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
       [
@@ -179,6 +205,14 @@
       [
         12,
         "MOVE_CAUSTIC_RUSH"
+      ],
+      [
+        16,
+        "MOVE_ETCH"
+      ],
+      [
+        22,
+        "MOVE_TAR_PIT"
       ],
       [
         26,
@@ -210,8 +244,16 @@
         "MOVE_CAUSTIC_SPIT"
       ],
       [
+        13,
+        "MOVE_EROSION"
+      ],
+      [
         17,
         "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        21,
+        "MOVE_INGRAIN"
       ],
       [
         25,
@@ -240,8 +282,16 @@
         "MOVE_CAUSTIC_SPIT"
       ],
       [
+        13,
+        "MOVE_EROSION"
+      ],
+      [
         17,
         "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        21,
+        "MOVE_INGRAIN"
       ],
       [
         29,
@@ -301,6 +351,14 @@
       [
         1,
         "MOVE_ACID_RAIN"
+      ],
+      [
+        1,
+        "MOVE_EROSION"
+      ],
+      [
+        1,
+        "MOVE_INGRAIN"
       ]
     ]
   },
@@ -317,6 +375,10 @@
       [
         4,
         "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        12,
+        "MOVE_CORROSIVE_SPIT"
       ],
       [
         16,
@@ -348,6 +410,10 @@
       [
         1,
         "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        12,
+        "MOVE_CORROSIVE_SPIT"
       ],
       [
         16,
@@ -383,7 +449,8 @@
       "MOVE_CHEMICAL_CONTAMINATION",
       "MOVE_THUNDER_FANG",
       "MOVE_FIRE_PUNCH",
-      "MOVE_SUCKER_PUNCH"
+      "MOVE_SUCKER_PUNCH",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
       [
@@ -399,8 +466,16 @@
         "MOVE_CAUSTIC_COATING"
       ],
       [
+        16,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
         20,
         "MOVE_CORROSIVE_PUNCH"
+      ],
+      [
+        22,
+        "MOVE_TAR_PIT"
       ],
       [
         32,
@@ -427,7 +502,8 @@
       "MOVE_ACID_RAIN",
       "MOVE_THUNDER_FANG",
       "MOVE_FIRE_PUNCH",
-      "MOVE_SUCKER_PUNCH"
+      "MOVE_SUCKER_PUNCH",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
       [
@@ -443,8 +519,16 @@
         "MOVE_CAUSTIC_COATING"
       ],
       [
+        16,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
         20,
         "MOVE_CORROSIVE_PUNCH"
+      ],
+      [
+        22,
+        "MOVE_TAR_PIT"
       ],
       [
         28,
@@ -491,7 +575,8 @@
     "add": [
       "MOVE_CHEMICAL_BARRAGE",
       "MOVE_CAUSTIC_COATING",
-      "MOVE_RADICAL_BLAST"
+      "MOVE_RADICAL_BLAST",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
       [
@@ -499,12 +584,24 @@
         "MOVE_CAUSTIC_SPIT"
       ],
       [
+        12,
+        "MOVE_ETCH"
+      ],
+      [
         16,
         "MOVE_CAUSTIC_RUSH"
       ],
       [
+        22,
+        "MOVE_TAR_PIT"
+      ],
+      [
         24,
         "MOVE_CAUSTIC_SPRAY"
+      ],
+      [
+        30,
+        "MOVE_CAUSTIC_COATING"
       ],
       [
         36,
@@ -537,7 +634,8 @@
       "MOVE_CORROSIVE_JET",
       "MOVE_ACIDIC_MIST",
       "MOVE_CAUSTIC_COATING",
-      "MOVE_RADICAL_BLAST"
+      "MOVE_RADICAL_BLAST",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
       [
@@ -559,6 +657,18 @@
       [
         1,
         "MOVE_RADICAL_BLAST"
+      ],
+      [
+        1,
+        "MOVE_ETCH"
+      ],
+      [
+        1,
+        "MOVE_CAUSTIC_COATING"
+      ],
+      [
+        22,
+        "MOVE_TAR_PIT"
       ]
     ]
   },
@@ -808,6 +918,10 @@
         "MOVE_CORROSIVE_SPIT"
       ],
       [
+        9,
+        "MOVE_CONFUSION"
+      ],
+      [
         12,
         "MOVE_THUNDER_WAVE"
       ],
@@ -822,6 +936,10 @@
       [
         24,
         "MOVE_OMINOUS_WIND"
+      ],
+      [
+        28,
+        "MOVE_PSYCHIC_NOISE"
       ],
       [
         32,
@@ -922,6 +1040,10 @@
       [
         1,
         "MOVE_CORROSIVE_JET"
+      ],
+      [
+        1,
+        "MOVE_CONFUSION"
       ]
     ]
   },
@@ -957,8 +1079,16 @@
         "MOVE_CAUSTIC_COATING"
       ],
       [
+        20,
+        "MOVE_INFESTATION"
+      ],
+      [
         25,
         "MOVE_CHEMICAL_CONTAMINATION"
+      ],
+      [
+        30,
+        "MOVE_ENDURE"
       ],
       [
         35,
@@ -1024,6 +1154,10 @@
       [
         23,
         "MOVE_AGILITY"
+      ],
+      [
+        27,
+        "MOVE_HEADBUTT"
       ],
       [
         30,
@@ -1107,6 +1241,10 @@
       [
         23,
         "MOVE_AGILITY"
+      ],
+      [
+        27,
+        "MOVE_HEADBUTT"
       ],
       [
         30,
@@ -1334,8 +1472,16 @@
         "MOVE_CAUSTIC_SPIT"
       ],
       [
+        6,
+        "MOVE_ROCK_SMASH"
+      ],
+      [
         8,
         "MOVE_CAUSTIC_RUSH"
+      ],
+      [
+        12,
+        "MOVE_DOUBLE_KICK"
       ],
       [
         16,
@@ -1390,6 +1536,10 @@
         "MOVE_CAUSTIC_RUSH"
       ],
       [
+        12,
+        "MOVE_DOUBLE_KICK"
+      ],
+      [
         16,
         "MOVE_CAUSTIC_FANG"
       ],
@@ -1434,6 +1584,10 @@
       [
         5,
         "MOVE_CAUSTIC_SPIT"
+      ],
+      [
+        10,
+        "MOVE_EROSION"
       ],
       [
         15,
@@ -1513,6 +1667,10 @@
         "MOVE_ACID_SPRAY"
       ],
       [
+        16,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
         19,
         "MOVE_CAUSTIC_SPRAY"
       ],
@@ -1589,6 +1747,10 @@
         "MOVE_ACID_SPRAY"
       ],
       [
+        16,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
         19,
         "MOVE_CAUSTIC_SPRAY"
       ],
@@ -1623,108 +1785,132 @@
     "symbol": "CelebiPatina",
     "base_symbol": "Celebi",
     "remove": [
-      "MOVE_CONFUSION",
       "MOVE_DAZZLING_GLEAM",
       "MOVE_EXPANDING_FORCE",
-      "MOVE_FUTURE_SIGHT",
       "MOVE_HEALING_WISH",
       "MOVE_HEAL_BELL",
       "MOVE_LIFE_DEW",
-      "MOVE_PSYCHIC",
       "MOVE_PSYCHO_CUT",
-      "MOVE_ZEN_HEADBUTT"
+      "MOVE_ZEN_HEADBUTT",
+      "MOVE_LUNAR_BLESSING",
+      "MOVE_PURIFY",
+      "MOVE_AROMATHERAPY"
     ],
     "add": [
-      "MOVE_CORROSIVE_SPIT",
-      "MOVE_CAUSTIC_SPRAY",
-      "MOVE_CAUSTIC_COATING",
-      "MOVE_CHEMICAL_CONTAMINATION",
-      "MOVE_ACIDIC_MIST",
-      "MOVE_CORROSIVE_JET",
-      "MOVE_ACID_RAIN",
-      "MOVE_CHEMICAL_TORRENT",
-      "MOVE_CAUSTIC_BEAM",
-      "MOVE_SNARL",
+      "MOVE_AIR_CUTTER",
+      "MOVE_AIR_SLASH",
+      "MOVE_ARCANE_BLAST",
+      "MOVE_BATON_PASS",
+      "MOVE_CALM_MIND",
+      "MOVE_CLEAR_SMOG",
+      "MOVE_CONFUSION",
+      "MOVE_COSMIC_RAY",
       "MOVE_DARK_PULSE",
+      "MOVE_ENCHANTED_TERRAIN",
+      "MOVE_ENERGY_BALL",
       "MOVE_FOUL_PLAY",
-      "MOVE_OMINOUS_WIND",
+      "MOVE_FUTURE_SIGHT",
+      "MOVE_GIGA_DRAIN",
+      "MOVE_GRAVITY",
+      "MOVE_HEAL_BLOCK",
       "MOVE_HEX",
+      "MOVE_LEECH_SEED",
+      "MOVE_MAGICAL_LEAF",
+      "MOVE_METEOR_SHOWER",
+      "MOVE_MOONLIGHT",
+      "MOVE_OMINOUS_WIND",
+      "MOVE_POISON_GAS",
+      "MOVE_POISON_POWDER",
+      "MOVE_PROTECT",
+      "MOVE_PSYCHIC",
+      "MOVE_RAIN_DANCE",
+      "MOVE_RECOVER",
       "MOVE_SHADOW_BALL",
-      "MOVE_TRI_ATTACK",
-      "MOVE_WEATHER_BALL",
+      "MOVE_SLUDGE",
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_SLUDGE_WAVE",
+      "MOVE_SNARL",
+      "MOVE_SORCERY",
+      "MOVE_SPARKLE",
+      "MOVE_SPELLSTORM",
+      "MOVE_STARDUST",
+      "MOVE_STAR_PULSE",
       "MOVE_STRENGTH_SAP",
       "MOVE_SUNNY_DAY",
-      "MOVE_RAIN_DANCE"
+      "MOVE_SUPERNOVA",
+      "MOVE_SWIFT",
+      "MOVE_TAILWIND",
+      "MOVE_TOXIC",
+      "MOVE_TOXIC_SPIKES",
+      "MOVE_TRI_ATTACK",
+      "MOVE_VENOM_DRENCH",
+      "MOVE_VENOM_SPIT",
+      "MOVE_VENOSHOCK",
+      "MOVE_WEATHER_BALL",
+      "MOVE_WISH"
     ],
     "level_add": [
       [
         1,
-        "MOVE_CORROSIVE_SPIT"
+        "MOVE_VENOM_SPIT"
       ],
       [
-        10,
-        "MOVE_CAUSTIC_SPRAY"
-      ],
-      [
-        12,
-        "MOVE_SNARL"
+        8,
+        "MOVE_SLUDGE"
       ],
       [
         15,
-        "MOVE_OMINOUS_WIND"
+        "MOVE_POISON_GAS"
       ],
       [
         20,
-        "MOVE_CAUSTIC_COATING"
+        "MOVE_CLEAR_SMOG"
       ],
       [
-        25,
-        "MOVE_HEX"
+        26,
+        "MOVE_VENOSHOCK"
       ],
       [
         30,
-        "MOVE_CHEMICAL_CONTAMINATION"
+        "MOVE_SLUDGE_BOMB"
       ],
       [
         35,
-        "MOVE_WEATHER_BALL"
+        "MOVE_GRAVITY"
       ],
       [
-        40,
-        "MOVE_ACIDIC_MIST"
-      ],
-      [
-        42,
-        "MOVE_FOUL_PLAY"
-      ],
-      [
-        45,
+        38,
         "MOVE_STRENGTH_SAP"
       ],
       [
-        50,
-        "MOVE_CORROSIVE_JET"
+        42,
+        "MOVE_HEX"
       ],
       [
-        55,
-        "MOVE_TRI_ATTACK"
+        48,
+        "MOVE_VENOM_DRENCH"
+      ],
+      [
+        52,
+        "MOVE_SLUDGE_WAVE"
       ],
       [
         60,
-        "MOVE_ACID_RAIN"
+        "MOVE_MOONLIGHT"
       ],
       [
         65,
-        "MOVE_DARK_PULSE"
-      ],
-      [
-        70,
-        "MOVE_CHEMICAL_TORRENT"
-      ],
-      [
-        80,
-        "MOVE_CAUSTIC_BEAM"
+        "MOVE_SPELLSTORM"
       ]
+    ],
+    "level_remove": [
+      "MOVE_MAGICAL_LEAF",
+      "MOVE_POISON_POWDER",
+      "MOVE_GIGA_DRAIN",
+      "MOVE_ENERGY_BALL",
+      "MOVE_HEALING_WISH",
+      "MOVE_LEAF_STORM",
+      "MOVE_LUNAR_BLESSING"
     ]
   },
   "SHELLOS_PATINA": {
@@ -1753,7 +1939,8 @@
       "MOVE_CHEMICAL_CONTAMINATION",
       "MOVE_ACID_RAIN",
       "MOVE_RAIN_DANCE",
-      "MOVE_SANDSTORM"
+      "MOVE_SANDSTORM",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
       [
@@ -1765,12 +1952,20 @@
         "MOVE_CORROSIVE_SPIT"
       ],
       [
+        12,
+        "MOVE_MUD_SHOT"
+      ],
+      [
         15,
         "MOVE_CAUSTIC_SPRAY"
       ],
       [
         22,
         "MOVE_CAUSTIC_COATING"
+      ],
+      [
+        22,
+        "MOVE_TAR_PIT"
       ],
       [
         28,
@@ -1819,7 +2014,8 @@
       "MOVE_RAIN_DANCE",
       "MOVE_SANDSTORM",
       "MOVE_OVERHEAT",
-      "MOVE_HEAT_WAVE"
+      "MOVE_HEAT_WAVE",
+      "MOVE_TAR_PIT"
     ],
     "level_add": [
       [
@@ -1831,12 +2027,20 @@
         "MOVE_CORROSIVE_SPIT"
       ],
       [
+        12,
+        "MOVE_MUD_SHOT"
+      ],
+      [
         15,
         "MOVE_CAUSTIC_SPRAY"
       ],
       [
         22,
         "MOVE_CAUSTIC_COATING"
+      ],
+      [
+        22,
+        "MOVE_TAR_PIT"
       ],
       [
         28,
@@ -1909,6 +2113,10 @@
       [
         18,
         "MOVE_CAUSTIC_FANG"
+      ],
+      [
+        20,
+        "MOVE_RAZOR_LEAF"
       ],
       [
         24,
@@ -2117,12 +2325,20 @@
         "MOVE_CORROSIVE_SPIT"
       ],
       [
+        14,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
         18,
         "MOVE_CAUSTIC_SPRAY"
       ],
       [
         26,
         "MOVE_CORROSIVE_PUNCH"
+      ],
+      [
+        30,
+        "MOVE_CORROSIVE_CLAW"
       ],
       [
         34,
@@ -2249,6 +2465,327 @@
       [
         46,
         "MOVE_MOONBLAST"
+      ]
+    ]
+  },
+  "PSYDUCK_PATINA": {
+    "base": "PSYDUCK",
+    "symbol": "PsyduckPatina",
+    "base_symbol": "Psyduck",
+    "remove": [
+      "MOVE_WATER_GUN",
+      "MOVE_WATER_PULSE",
+      "MOVE_HYDRO_PUMP",
+      "MOVE_SURF",
+      "MOVE_SCALD",
+      "MOVE_MUDDY_WATER",
+      "MOVE_DIVE",
+      "MOVE_WATERFALL",
+      "MOVE_BRINE",
+      "MOVE_BUBBLE",
+      "MOVE_BUBBLE_BEAM",
+      "MOVE_SOAK",
+      "MOVE_PSYCHIC",
+      "MOVE_PSYSHOCK",
+      "MOVE_FUTURE_SIGHT",
+      "MOVE_CALM_MIND",
+      "MOVE_NASTY_PLOT",
+      "MOVE_PSYBEAM"
+    ],
+    "add": [
+      "MOVE_TAUNT",
+      "MOVE_KNOCK_OFF",
+      "MOVE_THIEF",
+      "MOVE_ZEN_HEADBUTT",
+      "MOVE_AQUA_TAIL",
+      "MOVE_CORRODE",
+      "MOVE_CORROSIVE_TERRAIN",
+      "MOVE_TAR_PIT"
+    ],
+    "level_add": [
+      [
+        3,
+        "MOVE_ETCH"
+      ],
+      [
+        7,
+        "MOVE_BITE"
+      ],
+      [
+        13,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
+        16,
+        "MOVE_TAR_PIT"
+      ],
+      [
+        20,
+        "MOVE_CAUSTIC_FANG"
+      ],
+      [
+        27,
+        "MOVE_ASSURANCE"
+      ],
+      [
+        32,
+        "MOVE_CORROSIVE_CLAW"
+      ]
+    ]
+  },
+  "GOLDUCK_PATINA": {
+    "base": "GOLDUCK",
+    "symbol": "GolduckPatina",
+    "base_symbol": "Golduck",
+    "remove": [
+      "MOVE_WATER_GUN",
+      "MOVE_WATER_PULSE",
+      "MOVE_HYDRO_PUMP",
+      "MOVE_SURF",
+      "MOVE_SCALD",
+      "MOVE_MUDDY_WATER",
+      "MOVE_DIVE",
+      "MOVE_WATERFALL",
+      "MOVE_BRINE",
+      "MOVE_BUBBLE",
+      "MOVE_BUBBLE_BEAM",
+      "MOVE_SOAK",
+      "MOVE_PSYCHIC",
+      "MOVE_PSYSHOCK",
+      "MOVE_FUTURE_SIGHT",
+      "MOVE_CALM_MIND",
+      "MOVE_NASTY_PLOT",
+      "MOVE_PSYBEAM"
+    ],
+    "add": [
+      "MOVE_TAUNT",
+      "MOVE_KNOCK_OFF",
+      "MOVE_THIEF",
+      "MOVE_ZEN_HEADBUTT",
+      "MOVE_AQUA_TAIL",
+      "MOVE_CORRODE",
+      "MOVE_CORROSIVE_TERRAIN",
+      "MOVE_CRUNCH",
+      "MOVE_CORROSIVE_PUNCH",
+      "MOVE_DISSOLVING_STRIKE",
+      "MOVE_TAR_PIT"
+    ],
+    "level_add": [
+      [
+        0,
+        "MOVE_CORROSIVE_CLAW"
+      ],
+      [
+        3,
+        "MOVE_ETCH"
+      ],
+      [
+        7,
+        "MOVE_BITE"
+      ],
+      [
+        13,
+        "MOVE_CAUSTIC_RUSH"
+      ],
+      [
+        19,
+        "MOVE_TAR_PIT"
+      ],
+      [
+        20,
+        "MOVE_CAUSTIC_FANG"
+      ],
+      [
+        27,
+        "MOVE_ASSURANCE"
+      ],
+      [
+        37,
+        "MOVE_CRUNCH"
+      ],
+      [
+        43,
+        "MOVE_CORROSIVE_PUNCH"
+      ],
+      [
+        50,
+        "MOVE_CORROSIVE_TERRAIN"
+      ],
+      [
+        56,
+        "MOVE_DISSOLVING_STRIKE"
+      ]
+    ]
+  },
+  "MILTANK_PATINA": {
+    "base": "MILTANK",
+    "symbol": "MiltankPatina",
+    "base_symbol": "Miltank",
+    "remove": [
+      "MOVE_HEAL_BELL",
+      "MOVE_HELPING_HAND",
+      "MOVE_EARTHQUAKE",
+      "MOVE_BULLDOZE",
+      "MOVE_HIGH_HORSEPOWER",
+      "MOVE_STOMPING_TANTRUM",
+      "MOVE_STEALTH_ROCK",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_SUCKER_PUNCH",
+      "MOVE_TOXIC_SPIKES",
+      "MOVE_STOCKPILE",
+      "MOVE_SPIT_UP",
+      "MOVE_SWALLOW",
+      "MOVE_GASTRO_ACID",
+      "MOVE_AFTER_YOU"
+    ],
+    "add": [
+      "MOVE_BITE",
+      "MOVE_CRUNCH",
+      "MOVE_PAYBACK",
+      "MOVE_KNOCK_OFF",
+      "MOVE_LASH_OUT",
+      "MOVE_ASSURANCE",
+      "MOVE_SNARL",
+      "MOVE_DARK_PULSE",
+      "MOVE_TAUNT",
+      "MOVE_POISON_GAS",
+      "MOVE_POISON_FANG",
+      "MOVE_POISON_JAB",
+      "MOVE_GUNK_SHOT",
+      "MOVE_SLUDGE",
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_BELCH",
+      "MOVE_VENOSHOCK",
+      "MOVE_TOXIC",
+      "MOVE_CLEAR_SMOG",
+      "MOVE_ACID",
+      "MOVE_ACID_SPRAY",
+      "MOVE_ACID_ARMOR",
+      "MOVE_NUZZLE"
+    ],
+    "level_add": [
+      [
+        1,
+        "MOVE_BITE"
+      ],
+      [
+        5,
+        "MOVE_ACID"
+      ],
+      [
+        8,
+        "MOVE_POISON_GAS"
+      ],
+      [
+        12,
+        "MOVE_NUZZLE"
+      ],
+      [
+        16,
+        "MOVE_ASSURANCE"
+      ],
+      [
+        20,
+        "MOVE_ACID_SPRAY"
+      ],
+      [
+        24,
+        "MOVE_POISON_FANG"
+      ],
+      [
+        28,
+        "MOVE_SNARL"
+      ],
+      [
+        32,
+        "MOVE_POISON_JAB"
+      ],
+      [
+        36,
+        "MOVE_CRUNCH"
+      ],
+      [
+        40,
+        "MOVE_CLEAR_SMOG"
+      ],
+      [
+        44,
+        "MOVE_ACID_ARMOR"
+      ],
+      [
+        48,
+        "MOVE_SLUDGE_BOMB"
+      ],
+      [
+        52,
+        "MOVE_GUNK_SHOT"
+      ],
+      [
+        56,
+        "MOVE_BELCH"
+      ]
+    ]
+  },
+  "VESPIQUEN_PATINA": {
+    "base": "VESPIQUEN",
+    "symbol": "VespiquenPatina",
+    "base_symbol": "Vespiquen",
+    "remove": [
+      "MOVE_AIR_SLASH",
+      "MOVE_HURRICANE"
+    ],
+    "add": [
+      "MOVE_SPARKLE",
+      "MOVE_WAND_STRIKE",
+      "MOVE_QUICK_SPELL",
+      "MOVE_HEX_STRIKE",
+      "MOVE_MAGIC_POWDER",
+      "MOVE_SORCERY",
+      "MOVE_MYSTICAL_FIRE",
+      "MOVE_ENCHANTED_TERRAIN",
+      "MOVE_CHARM_STRIKE",
+      "MOVE_ARCANE_BLAST"
+    ],
+    "level_add": [
+      [
+        1,
+        "MOVE_SPARKLE"
+      ],
+      [
+        1,
+        "MOVE_WAND_STRIKE"
+      ],
+      [
+        12,
+        "MOVE_QUICK_SPELL"
+      ],
+      [
+        20,
+        "MOVE_HEX_STRIKE"
+      ],
+      [
+        24,
+        "MOVE_MAGIC_POWDER"
+      ],
+      [
+        28,
+        "MOVE_SORCERY"
+      ],
+      [
+        32,
+        "MOVE_MYSTICAL_FIRE"
+      ],
+      [
+        36,
+        "MOVE_ENCHANTED_TERRAIN"
+      ],
+      [
+        40,
+        "MOVE_CHARM_STRIKE"
+      ],
+      [
+        44,
+        "MOVE_ARCANE_BLAST"
       ]
     ]
   }

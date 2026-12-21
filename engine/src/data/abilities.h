@@ -49,8 +49,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_DAMP] =
     {
         .name = _("Damp"),
-        .description = COMPOUND_STRING("Prevents self-destruction."),
-        .aiRating = 2,
+        .description = COMPOUND_STRING("Blocks blasts, debris, burn."),
+        .aiRating = 4,
         .breakable = TRUE,
     },
 
@@ -163,7 +163,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_OWN_TEMPO] =
     {
         .name = _("Own Tempo"),
-        .description = COMPOUND_STRING("Prevents confusion."),
+        .description = COMPOUND_STRING("Blocks confusion and tempo moves."),
         .aiRating = 3,
         .breakable = TRUE,
     },
@@ -472,8 +472,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_FORECAST] =
     {
         .name = _("Forecast"),
-        .description = COMPOUND_STRING("Changes with the weather."),
-        .aiRating = 6,
+        .description = COMPOUND_STRING("Changes form and gains\nweather-based boosts."),
+        .aiRating = 8,
         .cantBeCopied = TRUE,
         .cantBeTraced = B_UPDATED_ABILITY_DATA >= GEN_4,
         .failsOnImposter = B_UPDATED_ABILITY_DATA >= GEN_5,
@@ -1014,7 +1014,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_DEFEATIST] =
     {
         .name = _("Defeatist"),
-        .description = COMPOUND_STRING("Halves offenses at half HP."),
+        .description = COMPOUND_STRING("Swaps offenses and defenses at half HP."),
         .aiRating = -1,
     },
 
@@ -2555,7 +2555,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_SPECIAL_ORDER] =
     {
         .name = _("Special Order"),
-        .description = COMPOUND_STRING("Unimplemented."),
+        .description = COMPOUND_STRING("Raises Sp. Atk on entry."),
+        .aiRating = 3,
     },
 
     [ABILITY_CAUSTIC_BODY] =
@@ -2613,6 +2614,63 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Persistent"),
         .description = COMPOUND_STRING("Field effects last 2 extra turns."),
         .aiRating = 6,
+    },
+
+    [ABILITY_STARFALL] =
+    {
+        .name = _("Starfall"),
+        .description = COMPOUND_STRING("Summons a meteor shower."),
+        .aiRating = 8,
+    },
+
+    [ABILITY_CORROSIVE_SURGE] =
+    {
+        .name = _("Corrosive Surge"),
+        .description = COMPOUND_STRING("Makes the field corrosive."),
+        .aiRating = 8,
+    },
+
+    [ABILITY_FAMILIAL_BOND] =
+    {
+        .name = _("Familial Bond"),
+        .description = COMPOUND_STRING("Strikes twice."),
+        .aiRating = 10,
+    },
+
+    [ABILITY_EXTREMOPHILE] =
+    {
+        .name = _("Extremophile"),
+        .description = COMPOUND_STRING("Blocks burn, ice status & crits."),
+        .aiRating = 5,
+        .breakable = TRUE,
+    },
+
+    [ABILITY_AMPLIFIER] =
+    {
+        .name = _("Amplifier"),
+        .description = COMPOUND_STRING("Boosts Sound-type & sound moves."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_AUSPEX] =
+    {
+        .name = _("Auspex"),
+        .description = COMPOUND_STRING("Ups defense based on foe."),
+        .aiRating = 8,
+    },
+
+    [ABILITY_SPELL_PRISM] =
+    {
+        .name = _("Spell Prism"),
+        .description = COMPOUND_STRING("Unlocks Magic spell effects."),
+        .aiRating = 7,
+    },
+
+    [ABILITY_ENCHANTED_SURGE] =
+    {
+        .name = _("Enchanted Surge"),
+        .description = COMPOUND_STRING("Makes the field enchanted."),
+        .aiRating = 8,
     },
 
     [ABILITY_TOX_AIR] =
