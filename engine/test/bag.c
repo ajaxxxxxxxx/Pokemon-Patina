@@ -18,6 +18,12 @@ TEST("Patina Poke Tools require the kit and the corresponding badge without a pa
     for (u32 i = FIELD_MOVE_CUT; i <= FIELD_MOVE_WATERFALL; i++)
     {
         enum FieldMove move = (enum FieldMove)i;
+        if (move == FIELD_MOVE_FLASH)
+        {
+            EXPECT(IsFieldMoveUnlocked(move));
+            EXPECT(!CanUsePokeTool(move));
+            continue;
+        }
         u16 badge = FLAG_BADGE01_GET + gFieldMoveInfo[move].arg;
         FlagClear(badge);
         EXPECT(!CanUsePokeTool(move));

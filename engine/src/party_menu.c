@@ -186,6 +186,7 @@ struct PartyMenuInternal
     u32 spriteIdCancelPokeball:7;
     u32 messageId:14;
     u8 windowId[3];
+    enum FieldMove selectedFieldMove;
     u8 actions[8];
     u8 numActions;
     // In vanilla Emerald, only the first 0xB0 hwords (0x160 bytes) are actually used.
@@ -474,6 +475,7 @@ static void CursorCb_Register(u8);
 static void CursorCb_Trade1(u8);
 static void CursorCb_Trade2(u8);
 static void CursorCb_Toss(u8);
+static void ApplyPartyRecovery(u8 taskId, u8 target);
 static void CursorCb_FieldMove(u8);
 static void CursorCb_CatalogBulb(u8);
 static void CursorCb_CatalogOven(u8);
@@ -1538,7 +1540,7 @@ static void HandleChooseMonSelection(u8 taskId, s8 *slotPtr)
             if (IsSelectedMonNotEgg((u8 *)slotPtr))
             {
                 PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
-                Task_TryUseSoftboiledOnPartyMon(taskId);
+                ApplyPartyRecovery(taskId, gPartyMenu.slotId2);
             }
             break;
         case PARTY_ACTION_USE_ITEM:
@@ -2902,16 +2904,18 @@ static u8 DisplaySelectionWindow(u8 windowType)
     {
         const u8 *text;
         u8 fontColorsId = 3;
+        u8 font = FONT_NORMAL;
 
         if (sPartyMenuInternal->actions[i] >= MENU_FIELD_MOVES)
+        {
             fontColorsId = 4;
-
-        if (sPartyMenuInternal->actions[i] >= MENU_FIELD_MOVES)
             text = GetMoveName(FieldMove_GetMoveId(sPartyMenuInternal->actions[i] - MENU_FIELD_MOVES));
+            font = GetFontIdToFit(text, FONT_NORMAL, letterSpacing, 80 - cursorDimension);
+        }
         else
             text = sCursorOptions[sPartyMenuInternal->actions[i]].text;
 
-        AddTextPrinterParameterized4(sPartyMenuInternal->windowId[0], FONT_NORMAL, cursorDimension, (i * 16) + 1, letterSpacing, 0, sFontColorTable[fontColorsId], 0, text);
+        AddTextPrinterParameterized4(sPartyMenuInternal->windowId[0], font, cursorDimension, (i * 16) + 1, letterSpacing, 0, sFontColorTable[fontColorsId], 0, text);
     }
 
     InitMenuInUpperLeftCorner(sPartyMenuInternal->windowId[0], sPartyMenuInternal->numActions, 0, TRUE);
@@ -4104,14 +4108,59 @@ static void Task_HandleSpinTradeYesNoInput(u8 taskId)
     }
 }
 
+static const u8 sText_FieldMoveUnavailable[] = _("Needs PP and an awake,\nconscious user.");
+static const u8 sText_FieldRecovery[] = _("{STR_VAR_1} used {STR_VAR_2}!");
+
+static void ApplyPartyRecovery(u8 taskId, u8 target)
+{
+    u8 user = gPartyMenu.slotId;
+    enum FieldMove move = sPartyMenuInternal->selectedFieldMove;
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
+    bool32 success = TryFieldRecovery(party, user, target, move);
+
+    if (gPartyMenu.action == PARTY_ACTION_SOFTBOILED)
+    {
+        gPartyMenu.action = PARTY_ACTION_CHOOSE_MON;
+        AnimatePartySlot(user, 0);
+        gPartyMenu.slotId = target;
+        AnimatePartySlot(target, 1);
+    }
+
+    if (success)
+    {
+        PlaySE(SE_USE_ITEM);
+        for (u32 i = 0; i < PARTY_SIZE; i++)
+        {
+            if (!GetMonData(&party[i], MON_DATA_HP) || GetMonData(&party[i], MON_DATA_IS_EGG))
+                continue;
+            struct PartyMenuBox *box = &sPartyMenuBoxes[i];
+            SetPartyMonAilmentGfx(&party[i], box);
+            DisplayPartyPokemonLevelCheck(&party[i], box, 1);
+            DisplayPartyPokemonHPCheck(&party[i], box, 1);
+            DisplayPartyPokemonHPBarCheck(&party[i], box);
+            UpdatePartyMonHPBar(box->monSpriteId, &party[i]);
+        }
+        ScheduleBgCopyTilemapToVram(0);
+        GetMonNickname(&party[user], gStringVar1);
+        StringCopy(gStringVar2, GetMoveName(FieldMove_GetMoveId(move)));
+        StringExpandPlaceholders(gStringVar4, sText_FieldRecovery);
+        DisplayPartyMenuMessage(gStringVar4, TRUE);
+    }
+    else
+    {
+        DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
+    }
+    gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+}
+
 static void CursorCb_FieldMove(u8 taskId)
 {
-    u8 fieldMove = sPartyMenuInternal->actions[Menu_GetCursorPos()] - MENU_FIELD_MOVES;
+    enum FieldMove fieldMove = sPartyMenuInternal->actions[Menu_GetCursorPos()] - MENU_FIELD_MOVES;
     const struct MapHeader *mapHeader;
 
+    struct Pokemon *user = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
     PlaySE(SE_SELECT);
-    if (gFieldMoveInfo[fieldMove].fieldMoveFunc == NULL)
-        return;
+    sPartyMenuInternal->selectedFieldMove = fieldMove;
 
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
@@ -4127,14 +4176,28 @@ static void CursorCb_FieldMove(u8 taskId)
         DisplayPartyMenuMessage(FieldMove_GetLockedMessage(fieldMove), TRUE);
         gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
     }
+    else if (gFieldMoveInfo[fieldMove].usesPP && !CanUseFieldMove(user, fieldMove))
+    {
+        DisplayPartyMenuMessage(sText_FieldMoveUnavailable, TRUE);
+        gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+    }
+    else if (gFieldMoveInfo[fieldMove].recovery)
+    {
+        if (!gFieldMoveInfo[fieldMove].chooseTarget)
+        {
+            ApplyPartyRecovery(taskId, gPartyMenu.slotId);
+            return;
+        }
+        gPartyMenu.action = PARTY_ACTION_SOFTBOILED;
+        gPartyMenu.slotId2 = gPartyMenu.slotId;
+        AnimatePartySlot(gPartyMenu.slotId, 1);
+        DisplayPartyMenuStdMessage(PARTY_MSG_USE_ON_WHICH_MON);
+        gTasks[taskId].func = Task_HandleChooseMonInput;
+    }
     else if (SetUpFieldMove(fieldMove) == TRUE)
     {
         switch (fieldMove)
         {
-        case FIELD_MOVE_MILK_DRINK:
-        case FIELD_MOVE_SOFT_BOILED:
-            ChooseMonForSoftboiled(taskId);
-            break;
         case FIELD_MOVE_TELEPORT:
             mapHeader = Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->lastHealLocation.mapGroup, gSaveBlock1Ptr->lastHealLocation.mapNum);
             GetMapNameGeneric(gStringVar1, mapHeader->regionMapSectionId);
@@ -4154,6 +4217,9 @@ static void CursorCb_FieldMove(u8 taskId)
             Task_ClosePartyMenu(taskId);
             break;
         default:
+            // Sweet Scent can still fail after the animation.
+            if (gFieldMoveInfo[fieldMove].usesPP && fieldMove != FIELD_MOVE_SWEET_SCENT)
+                SpendFieldMovePP(user, fieldMove);
             gPartyMenu.exitCallback = CB2_ReturnToField;
             Task_ClosePartyMenu(taskId);
             break;
@@ -4198,6 +4264,7 @@ static void Task_HandleFieldMoveExitAreaYesNoInput(u8 taskId)
     switch (Menu_ProcessInputNoWrapClearOnChoose())
     {
     case 0:
+        SpendFieldMovePP(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], sPartyMenuInternal->selectedFieldMove);
         gPartyMenu.exitCallback = CB2_ReturnToField;
         Task_ClosePartyMenu(taskId);
         break;

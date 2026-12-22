@@ -14267,9 +14267,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Poké Tools"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "Badges unlock tools.\n"
-            "Use for Flash or Fly.\n"
-            "Press A at obstacles."),
+            "Field tools.\n"
+            "Use to fly or\n"
+            "press A nearby."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,

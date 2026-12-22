@@ -26,7 +26,9 @@ struct FieldMoveInfo
     u32 partyMsgID:7;
     u32 arg:8;
     u32 hideIfLocked:1;
-    u32 padding:3;
+    u32 recovery:1;
+    u32 chooseTarget:1;
+    u32 usesPP:1;
 };
 
 extern const struct FieldMoveInfo gFieldMoveInfo[];
@@ -34,7 +36,7 @@ extern const struct FieldMoveUnlock gFieldMoveUnlocks[];
 
 static inline bool32 SetUpFieldMove(enum FieldMove fieldMove)
 {
-    return gFieldMoveInfo[fieldMove].fieldMoveFunc();
+    return gFieldMoveInfo[fieldMove].fieldMoveFunc != NULL && gFieldMoveInfo[fieldMove].fieldMoveFunc();
 }
 
 static inline bool32 IsFieldMoveUnlocked(enum FieldMove fieldMove)
@@ -42,6 +44,9 @@ static inline bool32 IsFieldMoveUnlocked(enum FieldMove fieldMove)
     return gFieldMoveUnlocks[gFieldMoveInfo[fieldMove].unlockType].isUnlockedFunc(fieldMove);
 }
 
+bool32 CanUseFieldMove(struct Pokemon *mon, enum FieldMove fieldMove);
+bool32 SpendFieldMovePP(struct Pokemon *mon, enum FieldMove fieldMove);
+bool32 TryFieldRecovery(struct Pokemon *party, u32 user, u32 target, enum FieldMove fieldMove);
 bool32 CanUsePokeTool(enum FieldMove fieldMove);
 
 static inline const u8 *FieldMove_GetLockedMessage(enum FieldMove fieldMove)

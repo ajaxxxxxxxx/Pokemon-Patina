@@ -516,6 +516,33 @@ Text_WantToSurface:
 	.string "Light is filtering down from above.\n"
 	.string "Would you like to use DIVE?$"
 
+EventScript_UseHeadbutt::
+	lockall
+	bufferpartymonnick STR_VAR_1, VAR_RESULT
+	buffermovename STR_VAR_2, MOVE_HEADBUTT
+	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_HEADBUTT
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 6
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	callnative HeadbuttWildEncounter
+	goto_if_eq VAR_RESULT, FALSE, EventScript_EmptyHeadbutt
+	waitstate
+	releaseall
+	end
+
+EventScript_EmptyHeadbutt:
+	msgbox Text_EmptyHeadbutt, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Text_EmptyHeadbutt:
+	.string "Nothing fell out of the tree.$"
+
 EventScript_FailSweetScent::
 	msgbox Text_FailSweetScent, MSGBOX_SIGN
 	end
@@ -525,6 +552,7 @@ Text_FailSweetScent:
 
 EventScript_UseDefog::
 	lockall
+	copyvar VAR_0x8007, VAR_RESULT
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
 	buffermovename STR_VAR_2, MOVE_DEFOG
 	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
@@ -534,7 +562,7 @@ EventScript_UseDefog::
 	setflag FLAG_SAFE_FOLLOWER_MOVEMENT
 	call_if_eq VAR_0x8004, TRUE, EventScript_FollowerFieldMove
 	waitmovement 0
-	setfieldeffectargument 0, VAR_RESULT
+	setfieldeffectargument 0, VAR_0x8007
 	dofieldeffect FLDEFF_DEFOG
 	waitstate
 	releaseall

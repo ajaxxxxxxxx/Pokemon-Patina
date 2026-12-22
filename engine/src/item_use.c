@@ -743,14 +743,6 @@ static void Task_UsePokeToolsOnField(u8 taskId)
     DestroyTask(taskId);
     if (CanUsePokeTool(FIELD_MOVE_ROCK_SMASH) && ShouldDoBrailleRegirockEffect())
         DoBrailleRegirockEffect();
-    else if (CanUsePokeTool(FIELD_MOVE_FLASH) && ShouldDoBrailleRegisteelEffect())
-        DoBrailleRegisteelEffect();
-    else
-    {
-        PlaySE(SE_M_REFLECT);
-        FlagSet(FLAG_SYS_USE_FLASH);
-        ScriptContext_SetupScript(EventScript_UseFlash);
-    }
 }
 
 static void Task_OpenToolFlyMap(u8 taskId)
@@ -772,9 +764,7 @@ void ItemUseOutOfBattle_PokeTools(u8 taskId)
         return;
     }
 
-    if ((CanUsePokeTool(FIELD_MOVE_ROCK_SMASH) && ShouldDoBrailleRegirockEffect())
-     || (CanUsePokeTool(FIELD_MOVE_FLASH) && (ShouldDoBrailleRegisteelEffect()
-         || (gMapHeader.cave && !FlagGet(FLAG_SYS_USE_FLASH)))))
+    if (CanUsePokeTool(FIELD_MOVE_ROCK_SMASH) && ShouldDoBrailleRegirockEffect())
     {
         sItemUseOnFieldCB = Task_UsePokeToolsOnField;
         SetUpItemUseOnFieldCallback(taskId);
@@ -795,7 +785,7 @@ void ItemUseOutOfBattle_PokeTools(u8 taskId)
     }
     else
     {
-        static const u8 sHelp[] = _("Press A at obstacles or B to surface.\pUse the kit to light caves or fly.\nBadges unlock each tool.{PAUSE_UNTIL_PRESS}");
+        static const u8 sHelp[] = _("A at obstacles. B to surface.\pUse the kit outdoors to fly.\nBadges unlock each tool.{PAUSE_UNTIL_PRESS}");
         DisplayCannotUseItemMessage(taskId, registered, sHelp);
     }
 }

@@ -11,11 +11,10 @@
 #include "constants/moves.h"
 #include "constants/party_menu.h"
 
-// Only the original eight field moves have tools. Keep map and badge rules
-// in the same handlers as the party moves, without inventing a party slot.
+// Flash remains a learned move even when the player owns the kit.
 bool32 CanUsePokeTool(enum FieldMove fieldMove)
 {
-    return (u32)fieldMove <= FIELD_MOVE_WATERFALL
+    return (u32)fieldMove <= FIELD_MOVE_WATERFALL && fieldMove != FIELD_MOVE_FLASH
         && IsFieldMoveUnlocked(fieldMove)
         && CheckBagHasItem(ITEM_POKE_TOOLS, 1);
 }
@@ -61,6 +60,10 @@ const struct FieldMoveUnlock gFieldMoveUnlocks[FIELD_MOVE_UNLOCK_COUNT] =
 
 #define FLAG_TO_BADGE(flag) flag - FLAG_BADGE01_GET
 
+#define RECOVERY_MOVE(name, selectTarget) \
+    [FIELD_MOVE_##name] = { .moveID = MOVE_##name, .unlockType = ALWAYS_UNLOCKED, \
+        .usesPP = TRUE, .recovery = TRUE, .chooseTarget = selectTarget }
+
 const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
 {
     [FIELD_MOVE_CUT] =
@@ -75,10 +78,10 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     [FIELD_MOVE_FLASH] =
     {
         .fieldMoveFunc = SetUpFieldMove_Flash,
-        .unlockType = BADGE_UNLOCK,
+        .unlockType = ALWAYS_UNLOCKED,
+        .usesPP = TRUE,
         .moveID = MOVE_FLASH,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
-        .arg = IS_FRLG ? FLAG_TO_BADGE(FLAG_BADGE01_GET) : FLAG_TO_BADGE(FLAG_BADGE02_GET),
     },
 
     [FIELD_MOVE_ROCK_SMASH] =
@@ -139,6 +142,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     {
         .fieldMoveFunc = SetUpFieldMove_Teleport,
         .unlockType = ALWAYS_UNLOCKED,
+        .usesPP = TRUE,
         .moveID = MOVE_TELEPORT,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
     },
@@ -147,6 +151,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     {
         .fieldMoveFunc = SetUpFieldMove_Dig,
         .unlockType = ALWAYS_UNLOCKED,
+        .usesPP = TRUE,
         .moveID = MOVE_DIG,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
     },
@@ -159,26 +164,11 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
     },
 
-    [FIELD_MOVE_MILK_DRINK] =
-    {
-        .fieldMoveFunc = SetUpFieldMove_SoftBoiled,
-        .unlockType = ALWAYS_UNLOCKED,
-        .moveID = MOVE_MILK_DRINK,
-        .partyMsgID = PARTY_MSG_NOT_ENOUGH_HP,
-    },
-
-    [FIELD_MOVE_SOFT_BOILED] =
-    {
-        .fieldMoveFunc = SetUpFieldMove_SoftBoiled,
-        .unlockType = ALWAYS_UNLOCKED,
-        .moveID = MOVE_SOFT_BOILED,
-        .partyMsgID = PARTY_MSG_NOT_ENOUGH_HP,
-    },
-
     [FIELD_MOVE_SWEET_SCENT] =
     {
         .fieldMoveFunc = SetUpFieldMove_SweetScent,
         .unlockType = ALWAYS_UNLOCKED,
+        .usesPP = TRUE,
         .moveID = MOVE_SWEET_SCENT,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
     },
@@ -202,8 +192,40 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
 #else
         .unlockType = CANT_UNLOCK,
 #endif
+        .usesPP = TRUE,
         .moveID = MOVE_DEFOG,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
         .hideIfLocked = TRUE,
     },
+    [FIELD_MOVE_HEADBUTT] =
+    {
+        .fieldMoveFunc = SetUpFieldMove_Headbutt,
+        .unlockType = ALWAYS_UNLOCKED,
+        .usesPP = TRUE,
+        .moveID = MOVE_HEADBUTT,
+        .partyMsgID = PARTY_MSG_CANT_USE_HERE,
+    },
+    RECOVERY_MOVE(RECOVER, FALSE),
+    RECOVERY_MOVE(ROOST, FALSE),
+    RECOVERY_MOVE(SLACK_OFF, FALSE),
+    RECOVERY_MOVE(HEAL_ORDER, FALSE),
+    RECOVERY_MOVE(SHORE_UP, FALSE),
+    RECOVERY_MOVE(SYNTHESIS, FALSE),
+    RECOVERY_MOVE(MORNING_SUN, FALSE),
+    RECOVERY_MOVE(MOONLIGHT, FALSE),
+    RECOVERY_MOVE(REST, FALSE),
+    RECOVERY_MOVE(REFRESH, FALSE),
+    RECOVERY_MOVE(TAKE_HEART, FALSE),
+    RECOVERY_MOVE(AROMATHERAPY, FALSE),
+    RECOVERY_MOVE(HEAL_BELL, FALSE),
+    RECOVERY_MOVE(HEAL_PULSE, TRUE),
+    RECOVERY_MOVE(FLORAL_HEALING, TRUE),
+    RECOVERY_MOVE(WISH, TRUE),
+    RECOVERY_MOVE(LIFE_DEW, TRUE),
+    RECOVERY_MOVE(JUNGLE_HEALING, TRUE),
+    RECOVERY_MOVE(LUNAR_BLESSING, TRUE),
+    RECOVERY_MOVE(PURIFY, TRUE),
+    RECOVERY_MOVE(MILK_DRINK, TRUE),
+    RECOVERY_MOVE(SOFT_BOILED, TRUE),
 };
+#undef RECOVERY_MOVE

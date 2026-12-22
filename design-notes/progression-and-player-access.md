@@ -164,7 +164,9 @@ Exclude Present, Wake-Up Slap, Smelling Salts, Pollen Puff, Sparkling Aria, revi
 
 ## Poké Tools prototype on the development branch
 
-The following eight-tool layout documents the earlier implementation for testing. The seven-service campaign design above supersedes it. The submenu, story events and field move changes are planned work.
+The current prototype has seven tool functions and the 28 learned moves above. The service submenu, specialist names, Abra Pass travel effects and storage story remain planned work. Flash and Defog are learned moves without badge requirements.
+
+For Headbutt, face a cuttable tree or a closed large tree interaction tile and select the move in the party menu. A test tree stands at (3, 1) in Patina Wilds. The provisional rule gives a 50% encounter chance per strike. Combee, Pineco, Hoothoot, Aipom, Burmy, Heracross and regional Combee share equal odds. Levels follow local land encounters, falling back to level 5 if unavailable.
 
 The demo gives the player one reusable Key Item in the starting sequence. Use
 `giveitem ITEM_POKE_TOOLS, 1` when placing it in the campaign. The kit uses
@@ -174,7 +176,6 @@ HM discs or additional save flags are required. Learned moves still work.
 | Badge | Tool | Control |
 | --- | --- | --- |
 | 1 | Shears | A at a cuttable tree |
-| 2 | Lamp | Use Poké Tools in a dark cave |
 | 3 | Drill | A at a breakable rock |
 | 4 | Power gloves | A at a boulder, then push |
 | 5 | Surfboard | A facing surfable water |
@@ -182,7 +183,7 @@ HM discs or additional save flags are required. Learned moves still work.
 | 7 | Dive gear | A over a dive spot, B to surface |
 | 8 | Jet drive | A while surfing north into a waterfall |
 
-Use the kit in the correct puzzle positions in Desert Ruins and Ancient Tomb.
+Use the drill in Desert Ruins and learned Flash in Ancient Tomb.
 The drill gets normal rock drops without a party ability bonus. Optional grass
 cutting from the party menu remains a learned move feature.
 
