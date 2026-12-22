@@ -263,7 +263,7 @@ AI_SINGLE_BATTLE_TEST("Patina ordinary trainers know damaging STAB and observed 
     } WHEN {
         TURN { MOVE(player, MOVE_TACKLE); }
     } THEN {
-        enum Move *known = GetMovesArray(B_POSITION_PLAYER_LEFT);
+        enum Move *known = GetMovesArray(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT));
         EXPECT_EQ(known[0], MOVE_TACKLE);
         EXPECT_EQ(known[1], MOVE_FLAMETHROWER);
         EXPECT_EQ(known[2], MOVE_NONE);
