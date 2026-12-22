@@ -46,7 +46,7 @@ Reusable held item. Acid-type holders restore 1/16 maximum HP in the Black Sludg
 
 Sandstorm-like residual damage except Acid, Poison, Ground and Water types are immune. The Acid/Flying cloud/storm family and Vitriol have an ability that establishes this weather (working name Acidic Atmosphere); it is Vitriol's sole ability.
 
-Draft baseline: damage equal to 1/16 maximum HP at end of turn; five turns of ordinary ability-set weather; immunity if either defensive type qualifies. No automatic type damage bonus, defensive bonus or additional status effect. Ability and weather-extending item names, move parameters, immunity abilities/items, field visuals and exact weather interactions remain TBD. May add a weather-extending held item. May add it to the list of durations extended by the CAPmon Fidgit and its ability "Persistent."
+Draft baseline: damage equal to 1/16 maximum HP at end of turn; five turns of ordinary ability-set weather; immunity if either defensive type qualifies. No automatic type damage bonus, defensive bonus or additional status effect. Ability and weather-extending item names, move parameters, immunity abilities/items, field visuals and exact weather interactions remain TBD. May add a weather-extending held item. Persistent extends Acid Rain by two turns.
 
 Weather Ball should become Acid-type in Acid Rain. Plans to implement Acid/Ground and Toxic Rain/Sandstorm for Castform.
 

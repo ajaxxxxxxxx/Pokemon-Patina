@@ -1276,9 +1276,7 @@ static s32 GetRelevantDefensiveStage(enum BattlerId battler)
             u32 damage = AI_GetDamage(foe, battler, i, AI_DEFENDING, gAiLogicData);
             if (damage == 0 || damage * 3 < gBattleMons[battler].hp)
                 continue;
-            enum Stat stat = IsBattleMovePhysical(move) || GetMoveEffect(move) == EFFECT_PSYSHOCK ? STAT_DEF : STAT_SPDEF;
-            if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM)
-                stat = stat == STAT_DEF ? STAT_SPDEF : STAT_DEF;
+            enum Stat stat = AI_GetDefendingStat(move);
             s32 stage = gBattleMons[battler].statStages[stat];
             if (stage < worstStage)
                 worstStage = stage;

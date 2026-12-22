@@ -341,26 +341,6 @@
       "https://www.smogon.com/forums/threads/movepool-revisions-revenankh.75585/"
     ]
   },
-  "flox": {
-    "design": "Scepticskep",
-    "dex": "Ixkukul",
-    "sprite": "breadstickslug (published original sprite set)",
-    "shiny": "samirsin (published original shiny set)",
-    "sources": [
-      "https://www.smogon.com/forums/threads/cap-35-prevo-final-product.3776855/"
-    ]
-  },
-  "shox": {
-    "design": "Amamama",
-    "stats": "Amamama (original spread)",
-    "sprite": "breadstickslug (published original sprite set)",
-    "concept": "Reviloja753",
-    "leadership": "kenn; ausma; SHSP; Brambane; Earthflax",
-    "movepool": "Wulfanator (2.0 movepool)",
-    "sources": [
-      "https://www.smogon.com/forums/threads/cap-35-final-product-2-0-release.3756039/"
-    ]
-  },
   "smogecko": {
     "design": "Kyrads",
     "movepool": "G-Luke (original)",
@@ -467,23 +447,6 @@
       "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
       "https://www.smogon.com/forums/threads/smogons-first-create-a-pokemon-reflections-opinions-and-closing.35326/",
       "https://www.smogon.com/forums/threads/cap-revision-syclant-final-thread.48130/"
-    ]
-  },
-  "breezi": {
-    "leadership": "Birkal (final product compilation)",
-    "sources": [
-      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
-      "https://www.smogon.com/forums/threads/breezi-final-product.3488792/"
-    ]
-  },
-  "fidgit": {
-    "leadership": "Sunday",
-    "concept": "Aldaron; Magmortified",
-    "stats": "gengod (original)",
-    "movepool": "X-Act (original)",
-    "sources": [
-      "https://www.smogon.com/forums/threads/encaplopedia-the-complete-reference-index-for-create-a-pok%C3%A9mon.48782/",
-      "https://www.smogon.com/dex/sv/pokemon/fidgit/"
     ]
   }
 }

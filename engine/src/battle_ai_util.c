@@ -99,6 +99,17 @@ u32 AI_GetDefaultDamageRollForContext(enum BattlerId battlerAtk, enum BattlerId 
     }
 }
 
+// Keep switch decisions and Focusing Lens aligned with the damage calculation.
+enum Stat AI_GetDefendingStat(enum Move move)
+{
+    enum BattleMoveEffects effect = GetMoveEffect(move);
+    bool32 usesDefense = effect == EFFECT_PSYSHOCK
+                      || (effect != EFFECT_OSMOTIC_STRIKE && IsBattleMovePhysical(move));
+    if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM)
+        usesDefense = !usesDefense;
+    return usesDefense ? STAT_DEF : STAT_SPDEF;
+}
+
 u32 AI_GetDamage(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum MoveSlot moveIndex, enum DamageCalcContext calcContext, struct AiLogicData *aiData)
 {
     if (calcContext == AI_ATTACKING && BattlerHasAi(battlerAtk))
@@ -6691,11 +6702,8 @@ static s32 LensThresholdScore(enum BattlerId user, enum BattlerId foe, enum Stat
         u32 adjusted = damage;
         enum BattleMoveEffects effect = GetMoveEffect(move);
         bool32 physical = IsBattleMovePhysical(move);
-        bool32 usesDefense = effect == EFFECT_PSYSHOCK || (physical && effect != EFFECT_OSMOTIC_STRIKE);
-        if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM)
-            usesDefense = !usesDefense;
         if (GetMovePower(move) > 1
-         && ((defensive && ((stat == STAT_DEF) == usesDefense))
+         && ((defensive && stat == AI_GetDefendingStat(move))
           || (!defensive && stat == STAT_SPATK && !physical && effect != EFFECT_BODY_PRESS)))
             adjusted = damage ? max(1, LensScale(damage, before, after, defensive)) : 0;
         best = max(best, damage);

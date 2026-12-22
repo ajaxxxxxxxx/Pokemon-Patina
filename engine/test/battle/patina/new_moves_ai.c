@@ -231,3 +231,42 @@ SINGLE_BATTLE_TEST("Patina Magic Powder projection and post-hit screen removal r
         EXPECT(MoveBreaksScreensAfterHit(B_BATTLER_0, MOVE_STRIP_COATING));
     }
 }
+
+SINGLE_BATTLE_TEST("Patina AI evaluates defensive stats for cross-category attacks under Wonder Room")
+{
+    bool32 room;
+    PARAMETRIZE { room = FALSE; }
+    PARAMETRIZE { room = TRUE; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, room ? MOVE_WONDER_ROOM : MOVE_CELEBRATE); }
+    } THEN {
+        EXPECT_EQ(AI_GetDefendingStat(MOVE_OSMOTIC_STRIKE), room ? STAT_DEF : STAT_SPDEF);
+        EXPECT_EQ(AI_GetDefendingStat(MOVE_CAUSTIC_SQUALL), room ? STAT_DEF : STAT_SPDEF);
+        EXPECT_EQ(AI_GetDefendingStat(MOVE_PSYSHOCK), room ? STAT_SPDEF : STAT_DEF);
+        EXPECT_EQ(AI_GetDefendingStat(MOVE_TACKLE), room ? STAT_SPDEF : STAT_DEF);
+        EXPECT_EQ(AI_GetDefendingStat(MOVE_EMBER), room ? STAT_DEF : STAT_SPDEF);
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Patina ordinary trainers know damaging STAB and observed moves only")
+{
+    u64 flags;
+    PARAMETRIZE { flags = AI_FLAG_CHECK_BAD_MOVE; }
+    PARAMETRIZE { flags = AI_FLAG_BASIC_TRAINER; }
+    GIVEN {
+        AI_FLAGS(flags | AI_FLAG_ASSUME_STAB);
+        PLAYER(SPECIES_TYPHLOSION) { Moves(MOVE_TACKLE, MOVE_FLAMETHROWER, MOVE_THUNDER_PUNCH, MOVE_WILL_O_WISP); }
+        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_TACKLE); }
+    } THEN {
+        enum Move *known = GetMovesArray(B_POSITION_PLAYER_LEFT);
+        EXPECT_EQ(known[0], MOVE_TACKLE);
+        EXPECT_EQ(known[1], MOVE_FLAMETHROWER);
+        EXPECT_EQ(known[2], MOVE_NONE);
+        EXPECT_EQ(known[3], MOVE_NONE);
+    }
+}

@@ -139,16 +139,6 @@ const u32 gMonFrontPic_CapRevenankh[] = INCGFX_U32("graphics/pokemon/cap/revenan
 const u32 gMonBackPic_CapRevenankh[] = INCGFX_U32("graphics/pokemon/cap/revenankh/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapRevenankh[] = INCGFX_U16("graphics/pokemon/cap/revenankh/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapRevenankh[] = INCGFX_U16("graphics/pokemon/cap/revenankh/shiny.pal", ".gbapal");
-// CAP flox
-const u32 gMonFrontPic_CapFlox[] = INCGFX_U32("graphics/pokemon/cap/flox/anim_front.png", ".4bpp.smol");
-const u32 gMonBackPic_CapFlox[] = INCGFX_U32("graphics/pokemon/cap/flox/back.png", ".4bpp.smol");
-const u16 gMonPalette_CapFlox[] = INCGFX_U16("graphics/pokemon/cap/flox/normal.pal", ".gbapal");
-const u16 gMonShinyPalette_CapFlox[] = INCGFX_U16("graphics/pokemon/cap/flox/shiny.pal", ".gbapal");
-// CAP shox
-const u32 gMonFrontPic_CapShox[] = INCGFX_U32("graphics/pokemon/cap/shox/anim_front.png", ".4bpp.smol");
-const u32 gMonBackPic_CapShox[] = INCGFX_U32("graphics/pokemon/cap/shox/back.png", ".4bpp.smol");
-const u16 gMonPalette_CapShox[] = INCGFX_U16("graphics/pokemon/cap/shox/normal.pal", ".gbapal");
-const u16 gMonShinyPalette_CapShox[] = INCGFX_U16("graphics/pokemon/cap/shox/shiny.pal", ".gbapal");
 // CAP smogecko
 const u32 gMonFrontPic_CapSmogecko[] = INCGFX_U32("graphics/pokemon/cap/smogecko/anim_front.png", ".4bpp.smol");
 const u32 gMonBackPic_CapSmogecko[] = INCGFX_U32("graphics/pokemon/cap/smogecko/back.png", ".4bpp.smol");
@@ -209,16 +199,6 @@ const u32 gMonFrontPic_CapSyclant[] = INCGFX_U32("graphics/pokemon/cap/syclant/a
 const u32 gMonBackPic_CapSyclant[] = INCGFX_U32("graphics/pokemon/cap/syclant/back.png", ".4bpp.smol");
 const u16 gMonPalette_CapSyclant[] = INCGFX_U16("graphics/pokemon/cap/syclant/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_CapSyclant[] = INCGFX_U16("graphics/pokemon/cap/syclant/shiny.pal", ".gbapal");
-// CAP breezi
-const u32 gMonFrontPic_CapBreezi[] = INCGFX_U32("graphics/pokemon/cap/breezi/anim_front.png", ".4bpp.smol");
-const u32 gMonBackPic_CapBreezi[] = INCGFX_U32("graphics/pokemon/cap/breezi/back.png", ".4bpp.smol");
-const u16 gMonPalette_CapBreezi[] = INCGFX_U16("graphics/pokemon/cap/breezi/normal.pal", ".gbapal");
-const u16 gMonShinyPalette_CapBreezi[] = INCGFX_U16("graphics/pokemon/cap/breezi/shiny.pal", ".gbapal");
-// CAP fidgit
-const u32 gMonFrontPic_CapFidgit[] = INCGFX_U32("graphics/pokemon/cap/fidgit/anim_front.png", ".4bpp.smol");
-const u32 gMonBackPic_CapFidgit[] = INCGFX_U32("graphics/pokemon/cap/fidgit/back.png", ".4bpp.smol");
-const u16 gMonPalette_CapFidgit[] = INCGFX_U16("graphics/pokemon/cap/fidgit/normal.pal", ".gbapal");
-const u16 gMonShinyPalette_CapFidgit[] = INCGFX_U16("graphics/pokemon/cap/fidgit/shiny.pal", ".gbapal");
 
 // CAP MENU ICONS BEGIN
 const u8 gMonIcon_CapCrucibelle[] = INCGFX_U8("graphics/pokemon/crucibelle/icon.png", ".4bpp.rlfast");
@@ -248,8 +228,6 @@ const u8 gMonIcon_CapEmbirch[] = INCGFX_U8("graphics/pokemon/embirch/icon.png", 
 const u8 gMonIcon_CapFlarelm[] = INCGFX_U8("graphics/pokemon/flarelm/icon.png", ".4bpp.rlfast");
 const u8 gMonIcon_CapPyroak[] = INCGFX_U8("graphics/pokemon/pyroak/icon.png", ".4bpp.rlfast");
 const u8 gMonIcon_CapRevenankh[] = INCGFX_U8("graphics/pokemon/revenankh/icon.png", ".4bpp.rlfast");
-const u8 gMonIcon_CapFlox[] = INCGFX_U8("graphics/pokemon/flox/icon.png", ".4bpp.rlfast");
-const u8 gMonIcon_CapShox[] = INCGFX_U8("graphics/pokemon/shox/icon.png", ".4bpp.rlfast");
 const u8 gMonIcon_CapSmogecko[] = INCGFX_U8("graphics/pokemon/smogecko/icon.png", ".4bpp.rlfast");
 const u8 gMonIcon_CapSmoguana[] = INCGFX_U8("graphics/pokemon/smoguana/icon.png", ".4bpp.rlfast");
 const u8 gMonIcon_CapSmokomodo[] = INCGFX_U8("graphics/pokemon/smokomodo/icon.png", ".4bpp.rlfast");
@@ -263,6 +241,4 @@ const u8 gMonIcon_CapVolkraken[] = INCGFX_U8("graphics/pokemon/volkraken/icon.pn
 const u8 gMonIcon_CapCrucibelleMega[] = INCGFX_U8("graphics/pokemon/crucibelle/mega/icon.png", ".4bpp.rlfast");
 const u8 gMonIcon_CapSyclar[] = INCGFX_U8("graphics/pokemon/syclar/icon.png", ".4bpp.rlfast");
 const u8 gMonIcon_CapSyclant[] = INCGFX_U8("graphics/pokemon/syclant/icon.png", ".4bpp.rlfast");
-const u8 gMonIcon_CapBreezi[] = INCGFX_U8("graphics/pokemon/breezi/icon.png", ".4bpp.rlfast");
-const u8 gMonIcon_CapFidgit[] = INCGFX_U8("graphics/pokemon/fidgit/icon.png", ".4bpp.rlfast");
 // CAP MENU ICONS END

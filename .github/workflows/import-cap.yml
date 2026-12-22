@@ -20,13 +20,19 @@ jobs:
           python-version: '3.12'
       - run: pip install -r tools/cap_import/requirements.txt
       - run: python tools/cap_import/test_import_cap.py
+      - name: Validate retained family on push
+        if: github.event_name == 'push'
+        run: |
+          python tools/cap_import/check_assets.py protowatt
+          python tools/cap_import/check_assets.py krilowatt
       - name: Import test family and validate generated files
+        if: github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for species in breezi fidgit; do
+          for species in protowatt krilowatt; do
             python tools/cap_import/import_cap.py "$species"
             python tools/cap_import/import_cap.py "$species" --apply
             python tools/cap_import/check_assets.py "$species"
@@ -37,7 +43,7 @@ jobs:
           done
           git push origin HEAD:main
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         with:
           include-hidden-files: true
           name: cap-import-reports
