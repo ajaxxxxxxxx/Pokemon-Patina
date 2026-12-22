@@ -1,4 +1,5 @@
 #include "global.h"
+#include "braille_puzzles.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
@@ -56,8 +57,6 @@ static const u8 sRegicePathCoords[][2] =
 };
 
 static void Task_SealedChamberShakingEffect(u8);
-static void DoBrailleRegirockEffect(void);
-static void DoBrailleRegisteelEffect(void);
 
 bool8 ShouldDoBrailleDigEffect(void)
 {
@@ -202,7 +201,7 @@ void UseRegirockHm_Callback(void)
     DoBrailleRegirockEffect();
 }
 
-static void DoBrailleRegirockEffect(void)
+void DoBrailleRegirockEffect(void)
 {
     MapGridSetMetatileIdAt(7 + MAP_OFFSET, 19 + MAP_OFFSET, METATILE_Cave_SealedChamberEntrance_TopLeft);
     MapGridSetMetatileIdAt(8 + MAP_OFFSET, 19 + MAP_OFFSET, METATILE_Cave_SealedChamberEntrance_TopMid);
@@ -242,7 +241,7 @@ void UseRegisteelHm_Callback(void)
     DoBrailleRegisteelEffect();
 }
 
-static void DoBrailleRegisteelEffect(void)
+void DoBrailleRegisteelEffect(void)
 {
     MapGridSetMetatileIdAt(7 + MAP_OFFSET, 19 + MAP_OFFSET, METATILE_Cave_SealedChamberEntrance_TopLeft);
     MapGridSetMetatileIdAt(8 + MAP_OFFSET, 19 + MAP_OFFSET, METATILE_Cave_SealedChamberEntrance_TopMid);

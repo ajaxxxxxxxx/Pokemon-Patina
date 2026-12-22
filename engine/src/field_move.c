@@ -3,11 +3,27 @@
 #include "field_move.h"
 #include "fldeff.h"
 #include "fldeff_misc.h"
+#include "item.h"
+#include "script.h"
 #include "party_menu.h"
 #include "strings.h"
 #include "constants/field_move.h"
 #include "constants/moves.h"
 #include "constants/party_menu.h"
+
+// Only the original eight field moves have tools. Keep map and badge rules
+// in the same handlers as the party moves, without inventing a party slot.
+bool32 CanUsePokeTool(enum FieldMove fieldMove)
+{
+    return (u32)fieldMove <= FIELD_MOVE_WATERFALL
+        && IsFieldMoveUnlocked(fieldMove)
+        && CheckBagHasItem(ITEM_POKE_TOOLS, 1);
+}
+
+void CheckPokeTool(struct ScriptContext *ctx)
+{
+    gSpecialVar_Result = CanUsePokeTool(ScriptReadByte(ctx));
+}
 
 static bool32 IsAlwaysFalse(enum FieldMove fieldMove)
 {

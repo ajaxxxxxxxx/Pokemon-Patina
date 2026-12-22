@@ -93,3 +93,31 @@ The three recurring Hemlock recruits and Magician Enigma are special facility op
 ## Sponsored traversal and fishing equipment
 
 The highest-quality fishing rod and fastest bicycle are exclusive sponsorship benefits. Lower-quality fishing rods and a standard bicycle remain available without sponsorship. Proposed assignments: Eden Reserve provides the Super Rod; Catalyst Industries provides the High-speed Bike. Exact item names, speeds, fishing encounter differences, acquisition timing and handling on loss of sponsorship remain TBD. Unsponsored equipment must permit all mandatory story traversal.
+
+## Poké Tools
+
+The demo gives the player one reusable Key Item in the starting sequence. Use
+`giveitem ITEM_POKE_TOOLS, 1` when placing it in the campaign. The kit uses
+the same badge checks as the field moves. No party compatibility, move slots,
+HM discs or additional save flags are required. Learned moves still work.
+
+| Badge | Tool | Control |
+| --- | --- | --- |
+| 1 | Shears | A at a cuttable tree |
+| 2 | Lamp | Use Poké Tools in a dark cave |
+| 3 | Drill | A at a breakable rock |
+| 4 | Power gloves | A at a boulder, then push |
+| 5 | Surfboard | A facing surfable water |
+| 6 | Flight | Use Poké Tools outside and choose a Fly destination |
+| 7 | Dive gear | A over a dive spot, B to surface |
+| 8 | Jet drive | A while surfing north into a waterfall |
+
+Use the kit in the correct puzzle positions in Desert Ruins and Ancient Tomb.
+The drill gets normal rock drops without a party ability bonus. Optional grass
+cutting from the party menu remains a learned move feature.
+
+For a field check, use a party with no HMs. Cancel each prompt, repeat and
+accept, then confirm movement resumes. Check the Fly map from the bag and
+registered shortcut, both on cancel and after landing. Test a complete dive
+and surface cycle, a waterfall, and a rock encounter. Repeat without the
+relevant badge to verify the obstacle stays locked.

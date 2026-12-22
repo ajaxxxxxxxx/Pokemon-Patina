@@ -1,6 +1,77 @@
+@ Keep obstacle removal, encounter rolls and water movement in the original scripts.
+EventScript_ToolCutTree:
+	msgbox Text_ToolCut, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_CancelCut
+	closemessage
+	incrementgamestat GAME_STAT_USED_CUT
+	playse SE_M_CUT
+	setvar VAR_0x8004, FALSE
+	goto EventScript_CutTreeDown
+
+EventScript_ToolRockSmash:
+	msgbox Text_ToolRock, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_CancelSmash
+	closemessage
+	incrementgamestat GAME_STAT_USED_ROCK_SMASH
+	playse SE_M_ROCK_THROW
+	setvar VAR_0x8004, FALSE
+	setvar VAR_0x8006, PARTY_SIZE
+	goto EventScript_SmashRock
+
+EventScript_ToolStrengthBoulder:
+	msgbox Text_ToolStrength, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_CancelStrength
+	setflag FLAG_SYS_USE_STRENGTH
+	msgbox Text_ToolStrengthReady, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EventScript_ToolUseWaterfall:
+	msgbox Text_ToolWaterfall, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_EndWaterfall
+	closemessage
+	setfieldeffectargument 0, PARTY_SIZE
+	goto EventScript_RideWaterfall
+
+EventScript_ToolUseDive:
+	msgbox Text_ToolDive, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_EndDive
+	closemessage
+	hidefollowernpc
+	setfieldeffectargument 0, PARTY_SIZE
+	setfieldeffectargument 1, 1
+	dofieldeffect FLDEFF_USE_DIVE
+	goto EventScript_EndDive
+
+EventScript_ToolUseDiveUnderwater:
+	msgbox Text_ToolSurface, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_NoSurface
+	closemessage
+	setfieldeffectargument 0, PARTY_SIZE
+	setfieldeffectargument 1, 1
+	goto EventScript_SurfaceWithGear
+
+Text_ToolCut:
+	.string "Trim this tree with the shears?$"
+Text_ToolRock:
+	.string "Break this rock with the drill?$"
+Text_ToolStrength:
+	.string "Put on the power gloves?$"
+Text_ToolStrengthReady:
+	.string "You can push boulders now!$"
+Text_ToolWaterfall:
+	.string "Use the jet drive to climb\n"
+	.string "the waterfall?$"
+Text_ToolDive:
+	.string "Put on the dive gear and dive?$"
+Text_ToolSurface:
+	.string "Use the dive gear to surface?$"
+
 @ Interact with cuttable tree
 EventScript_CutTree::
 	lockall
+	checkpoketool FIELD_MOVE_CUT
+	goto_if_eq VAR_RESULT, TRUE, EventScript_ToolCutTree
 	checkfieldmove FIELD_MOVE_CUT, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CheckTreeCantCut
 	setfieldeffectargument 0, VAR_RESULT
@@ -63,6 +134,8 @@ EventScript_UseRockSmash::
 @ Interact with smashable rock
 EventScript_RockSmash::
 	lockall
+	checkpoketool FIELD_MOVE_ROCK_SMASH
+	goto_if_eq VAR_RESULT, TRUE, EventScript_ToolRockSmash
 	checkfieldmove FIELD_MOVE_ROCK_SMASH, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSmashRock
 	setfieldeffectargument 0, VAR_RESULT
@@ -239,6 +312,8 @@ Text_CantSmash:
 EventScript_StrengthBoulder::
 	lockall
 	goto_if_set FLAG_SYS_USE_STRENGTH, EventScript_CheckActivatedBoulder
+	checkpoketool FIELD_MOVE_STRENGTH
+	goto_if_eq VAR_RESULT, TRUE, EventScript_ToolStrengthBoulder
 	checkfieldmove FIELD_MOVE_STRENGTH, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantStrength
 	setfieldeffectargument 0, VAR_RESULT
@@ -298,6 +373,8 @@ Text_StrengthActivated:
 
 EventScript_UseWaterfall::
 	lockall
+	checkpoketool FIELD_MOVE_WATERFALL
+	goto_if_eq VAR_RESULT, TRUE, EventScript_ToolUseWaterfall
 	checkfieldmove FIELD_MOVE_WATERFALL
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantWaterfall
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
@@ -305,6 +382,7 @@ EventScript_UseWaterfall::
 	msgbox Text_WantToWaterfall, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_EndWaterfall
 	msgbox Text_MonUsedWaterfall, MSGBOX_DEFAULT
+EventScript_RideWaterfall:
 	hidefollowernpc
 	dofieldeffect FLDEFF_USE_WATERFALL
 	callnative FollowerNPC_WarpSetEnd
@@ -333,6 +411,8 @@ Text_MonUsedWaterfall:
 
 EventScript_UseDive::
 	lockall
+	checkpoketool FIELD_MOVE_DIVE
+	goto_if_eq VAR_RESULT, TRUE, EventScript_ToolUseDive
 	checkfieldmove FIELD_MOVE_DIVE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantDive
 	copyvar 0x8004 VAR_RESULT
@@ -360,6 +440,8 @@ EventScript_EndDive::
 
 EventScript_UseDiveUnderwater::
 	lockall
+	checkpoketool FIELD_MOVE_DIVE
+	goto_if_eq VAR_RESULT, TRUE, EventScript_ToolUseDiveUnderwater
 	checkfieldmove FIELD_MOVE_DIVE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSurface
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
@@ -368,6 +450,7 @@ EventScript_UseDiveUnderwater::
 	msgbox Text_WantToSurface, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_NoSurface
 	msgbox Text_MonUsedDive, MSGBOX_DEFAULT
+EventScript_SurfaceWithGear:
 	hidefollowernpc
 	dofieldeffect FLDEFF_USE_DIVE
 	goto EventScript_EndSurface

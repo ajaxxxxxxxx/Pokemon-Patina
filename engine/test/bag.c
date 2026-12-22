@@ -1,10 +1,36 @@
 #include "global.h"
 #include "battle.h"
 #include "event_data.h"
+#include "field_move.h"
+#include "ow_abilities.h"
 #include "item_menu.h"
 #include "pokemon.h"
 #include "test/overworld_script.h"
 #include "test/test.h"
+
+TEST("Patina Poke Tools require the kit and the corresponding badge without a party user")
+{
+    EXPECT_EQ(GetItemPocket(ITEM_POKE_TOOLS), POCKET_KEY_ITEMS);
+    FlagSet(FLAG_BADGE01_GET);
+    EXPECT(!CanUsePokeTool(FIELD_MOVE_CUT));
+    FlagClear(FLAG_BADGE01_GET);
+    RUN_OVERWORLD_SCRIPT(additem ITEM_POKE_TOOLS;);
+    for (u32 i = FIELD_MOVE_CUT; i <= FIELD_MOVE_WATERFALL; i++)
+    {
+        enum FieldMove move = (enum FieldMove)i;
+        u16 badge = FLAG_BADGE01_GET + gFieldMoveInfo[move].arg;
+        FlagClear(badge);
+        EXPECT(!CanUsePokeTool(move));
+        FlagSet(badge);
+        EXPECT(CanUsePokeTool(move));
+        FlagClear(badge);
+    }
+    EXPECT(!CanUsePokeTool(FIELD_MOVE_DIG));
+    EXPECT(!CanUsePokeTool(FIELD_MOVE_TELEPORT));
+    EXPECT(!DoesRockSmashUserHaveIncreasedItemLikelihood(PARTY_SIZE));
+    EXPECT(!DoesRockSmashUserHaveIncreasedItemRarity(PARTY_SIZE));
+    EXPECT(CheckBagHasItem(ITEM_POKE_TOOLS, 1));
+}
 
 TEST("TMs and HMs are sorted correctly in the bag")
 {

@@ -8,6 +8,9 @@
 #include "berry.h"
 #include "berry_powder.h"
 #include "bike.h"
+#include "braille_puzzles.h"
+#include "field_move.h"
+#include "region_map.h"
 #include "coins.h"
 #include "data.h"
 #include "event_data.h"
@@ -732,6 +735,68 @@ static void Task_OpenRegisteredPokeblockCase(u8 taskId)
         CleanupOverworldWindowsAndTilemaps();
         OpenPokeblockCase(PBLOCK_CASE_FIELD, CB2_ReturnToField);
         DestroyTask(taskId);
+    }
+}
+
+static void Task_UsePokeToolsOnField(u8 taskId)
+{
+    DestroyTask(taskId);
+    if (CanUsePokeTool(FIELD_MOVE_ROCK_SMASH) && ShouldDoBrailleRegirockEffect())
+        DoBrailleRegirockEffect();
+    else if (CanUsePokeTool(FIELD_MOVE_FLASH) && ShouldDoBrailleRegisteelEffect())
+        DoBrailleRegisteelEffect();
+    else
+    {
+        PlaySE(SE_M_REFLECT);
+        FlagSet(FLAG_SYS_USE_FLASH);
+        ScriptContext_SetupScript(EventScript_UseFlash);
+    }
+}
+
+static void Task_OpenToolFlyMap(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        CleanupOverworldWindowsAndTilemaps();
+        SetMainCallback2(CB2_OpenFlyMap);
+        DestroyTask(taskId);
+    }
+}
+
+void ItemUseOutOfBattle_PokeTools(u8 taskId)
+{
+    bool8 registered = gTasks[taskId].tUsingRegisteredKeyItem;
+    if (MenuHelpers_IsLinkActive() || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
+    {
+        DisplayDadsAdviceCannotUseItemMessage(taskId, registered);
+        return;
+    }
+
+    if ((CanUsePokeTool(FIELD_MOVE_ROCK_SMASH) && ShouldDoBrailleRegirockEffect())
+     || (CanUsePokeTool(FIELD_MOVE_FLASH) && (ShouldDoBrailleRegisteelEffect()
+         || (gMapHeader.cave && !FlagGet(FLAG_SYS_USE_FLASH)))))
+    {
+        sItemUseOnFieldCB = Task_UsePokeToolsOnField;
+        SetUpItemUseOnFieldCallback(taskId);
+    }
+    else if (CanUsePokeTool(FIELD_MOVE_FLY) && SetUpFieldMove_Fly())
+    {
+        gSkipShowMonAnim = TRUE;
+        if (registered)
+        {
+            FadeScreen(FADE_TO_BLACK, 0);
+            gTasks[taskId].func = Task_OpenToolFlyMap;
+        }
+        else
+        {
+            gBagMenu->newScreenCallback = CB2_OpenFlyMap;
+            Task_FadeAndCloseBagMenu(taskId);
+        }
+    }
+    else
+    {
+        static const u8 sHelp[] = _("Press A at obstacles or B to surface.\pUse the kit to light caves or fly.\nBadges unlock each tool.{PAUSE_UNTIL_PRESS}");
+        DisplayCannotUseItemMessage(taskId, registered, sHelp);
     }
 }
 

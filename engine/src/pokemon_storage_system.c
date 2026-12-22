@@ -6626,6 +6626,13 @@ static void GetRestrictedReleaseMoves(u16 *moves)
 {
     s32 i;
 
+    // The kit can replace all four restricted moves once their badges unlock.
+    if (CheckBagHasItem(ITEM_POKE_TOOLS, 1))
+    {
+        *moves = MOVES_COUNT;
+        return;
+    }
+
     for (i = 0; i < ARRAY_COUNT(sRestrictedReleaseMoves); i++)
     {
         if (sRestrictedReleaseMoves[i].mapGroup == MAP_GROUPS_COUNT

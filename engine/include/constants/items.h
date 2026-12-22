@@ -1061,6 +1061,7 @@ enum __attribute__((packed)) Item
     ITEM_SOUNDIUM_Z = 880,
     ITEM_CRYSTALLIUM_Z = 881,
     ITEM_COSMIUM_Z = 882,
+    ITEM_POKE_TOOLS = 883,
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
