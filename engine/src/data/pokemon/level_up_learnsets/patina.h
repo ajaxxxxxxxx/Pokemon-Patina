@@ -767,6 +767,7 @@ static const struct LevelUpMove sFamilieonLevelUpLearnset[] = {
     { MOVE_WORK_UP, 25 },
     { MOVE_TRI_ATTACK, 29 },
     { MOVE_BATON_PASS, 33 },
+    { MOVE_FLURRY, 33 },
     { MOVE_HYPER_VOICE, 37 },
     { MOVE_LAST_RESORT, 41 },
     { MOVE_PSYCH_UP, 45 },

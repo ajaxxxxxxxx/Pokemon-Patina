@@ -521,6 +521,7 @@ static const u16 sPsyduckEggMoveLearnset[] = {
     MOVE_SYNCHRONOISE,
     MOVE_SIMPLE_BEAM,
     MOVE_CLEAR_SMOG,
+    MOVE_FLURRY,
     MOVE_UNAVAILABLE,
 };
 
@@ -1711,6 +1712,7 @@ static const u16 sChinchouEggMoveLearnset[] = {
     MOVE_BRINE,
     MOVE_WATER_PULSE,
     MOVE_SOAK,
+    MOVE_FLURRY,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_CHINCHOU
@@ -3710,6 +3712,7 @@ static const u16 sSnoruntEggMoveLearnset[] = {
     MOVE_HEX,
     MOVE_FAKE_TEARS,
     MOVE_SWITCHEROO,
+    MOVE_FLURRY,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SNORUNT
@@ -3729,6 +3732,7 @@ static const u16 sSphealEggMoveLearnset[] = {
     MOVE_SLEEP_TALK,
     MOVE_WATER_PULSE,
     MOVE_BELLY_DRUM,
+    MOVE_FLURRY,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SPHEAL
@@ -4297,6 +4301,7 @@ static const u16 sFinneonEggMoveLearnset[] = {
     MOVE_AURORA_BEAM,
     MOVE_SIGNAL_BEAM,
     MOVE_CONFUSE_RAY,
+    MOVE_FLURRY,
     MOVE_UNAVAILABLE,
 };
 
@@ -4312,6 +4317,7 @@ static const u16 sFinneonPatinaEggMoveLearnset[] = {
     MOVE_BRINE,
     MOVE_AURORA_BEAM,
     MOVE_CONFUSE_RAY,
+    MOVE_FLURRY,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_FINNEON
@@ -6268,6 +6274,7 @@ static const u16 sSnomEggMoveLearnset[] = {
     MOVE_FAIRY_WIND,
     MOVE_MIRROR_COAT,
     MOVE_BUG_BITE,
+    MOVE_FLURRY,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SNOM
