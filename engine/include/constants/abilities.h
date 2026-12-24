@@ -361,6 +361,7 @@ enum __attribute__((packed)) Ability
     ABILITY_AUSPEX,
     ABILITY_AMPLIFIER,
     ABILITY_EXTREMOPHILE,
+    ABILITY_GIFT_GIVER,
     ABILITIES_COUNT,
 };
 

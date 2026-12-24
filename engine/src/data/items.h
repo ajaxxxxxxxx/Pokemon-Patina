@@ -9951,6 +9951,24 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_QuickClaw,
     },
 
+    [ITEM_PRESENTS] =
+    {
+        .name = ITEM_NAME("Presents"),
+        .price = 5000,
+        .holdEffect = HOLD_EFFECT_FRIENDSHIP_UP,
+        .description = COMPOUND_STRING(
+            "Shifts Delibird's\n"
+            "stats. Others grow\n"
+            "friendly faster."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_Presents,
+        .iconPalette = gItemIconPalette_Presents,
+    },
+
     [ITEM_SOOTHE_BELL] =
     {
         .name = ITEM_NAME("Soothe Bell"),

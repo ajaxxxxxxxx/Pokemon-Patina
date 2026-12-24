@@ -2967,3 +2967,9 @@ static const u16 sPatinaVESPIQUENForms[] = {
     SPECIES_VESPIQUEN_PATINA,
     FORM_SPECIES_END,
 };
+
+#if P_FAMILY_DELIBIRD
+static const u16 sDelibirdFormSpeciesIdTable[] = {
+    SPECIES_DELIBIRD, SPECIES_DELIBIRD_CINDER, SPECIES_DELIBIRD_BRINE, FORM_SPECIES_END
+};
+#endif

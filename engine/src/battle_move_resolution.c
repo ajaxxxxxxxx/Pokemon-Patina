@@ -2741,8 +2741,69 @@ static bool32 ShouldSkipBattlerForDamage(enum BattlerId battlerAtk, enum Battler
     return FALSE;
 }
 
+// Resolve once after accuracy and immunity checks, before damage is calculated.
+static enum CancelerResult ResolvePoweredPresent(struct BattleCalcValues *cv)
+{
+    enum BattlerId user = cv->battlerAtk;
+    enum BattlerId target = gBattlerTarget;
+    enum BattleSide side = GetBattlerSide(target);
+
+    if (IsBattlerMoveResultSet(target, MOVE_RESULT_INVALID_TARGET)
+     || GetProtectType(gProtectStructs[target].protected) == PROTECT_TYPE_SINGLE)
+        return CANCELER_RESULT_SUCCESS;
+
+    if (cv->move == MOVE_SURPRISE)
+    {
+        if (!(gSideStatuses[side] & (SIDE_STATUS_REFLECT | SIDE_STATUS_LIGHTSCREEN)))
+            return CANCELER_RESULT_SUCCESS;
+        gBattleCommunication[MULTISTRING_CHOOSER] =
+            (gSideTimers[side].reflectTimer ? B_MSG_BREAK_REFLECT : 0)
+          | (gSideTimers[side].lightscreenTimer ? B_MSG_BREAK_LIGHT_SCREEN : 0);
+        gSideTimers[side].reflectTimer = 0;
+        gSideTimers[side].lightscreenTimer = 0;
+        gSideStatuses[side] &= ~(SIDE_STATUS_REFLECT | SIDE_STATUS_LIGHTSCREEN);
+        BattleScriptCall(BattleScript_MagicBreakScreens);
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
+    }
+
+    bool32 substitute = DoesSubstituteBlockMove(user, target, cv->move) && gBattleMons[target].volatiles.substituteHP;
+    if (cv->move == MOVE_LUMP_OF_COAL)
+    {
+        if (substitute)
+            return CANCELER_RESULT_SUCCESS;
+        // Confiscation transfers signed stages, including accuracy and evasion.
+        for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
+        {
+            s32 value = gBattleMons[user].statStages[stat] + gBattleMons[target].statStages[stat] - DEFAULT_STAT_STAGE;
+            gBattleMons[user].statStages[stat] = max(MIN_STAT_STAGE, min(MAX_STAT_STAGE, value));
+            gBattleMons[target].statStages[stat] = DEFAULT_STAT_STAGE;
+        }
+        return CANCELER_RESULT_SUCCESS;
+    }
+
+    // Roll with replacement. Combine repeated rolls before entering the normal
+    // stat-change machinery so a repeated stat is never discarded as processed.
+    u8 raises[NUM_STATS] = {0}, drops[NUM_STATS] = {0};
+    for (u32 i = 0; i < 3; i++)
+        raises[RandomUniform(RNG_PRESENTS_RAISE, STAT_ATK, NUM_STATS - 1)]++;
+    for (u32 i = 0; i < 3; i++)
+        drops[RandomUniform(RNG_PRESENTS_LOWER, STAT_ATK, NUM_STATS - 1)]++;
+    for (enum Stat stat = STAT_ATK; stat < NUM_STATS; stat++)
+    {
+        if (raises[stat])
+            SetStatChange(user, stat, raises[stat]);
+        if (drops[stat] && !substitute)
+            SetStatChange(target, stat, -drops[stat]);
+    }
+    BattleScriptCall(BattleScript_MoveEffectStatChange);
+    return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
+}
+
 static enum CancelerResult CancelerBeforeAttackMoveEffect(struct BattleCalcValues *cv)
 {
+    if (cv->move == MOVE_SURPRISE || cv->move == MOVE_LUMP_OF_COAL || cv->move == MOVE_PRESENTS_PRESENTS)
+        return ResolvePoweredPresent(cv);
+
     if (cv->isStatusMove) return CANCELER_RESULT_SUCCESS;
 
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(cv->move);
@@ -4052,6 +4113,10 @@ static bool32 ShouldApplyAfterHitEffects(enum BattlerId battlerAtk, enum Battler
 
 static bool32 CanApplyAdditionalEffect(enum BattlerId battlerAtk, enum BattlerId effectBattler, const struct AdditionalEffect *additionalEffect, enum SetEffectTimings timing)
 {
+    if ((gCurrentMove == MOVE_SURPRISE || gCurrentMove == MOVE_LUMP_OF_COAL)
+     && GetProtectType(gProtectStructs[effectBattler].protected) == PROTECT_TYPE_SINGLE)
+        return FALSE;
+
     if (additionalEffect->timing != timing)
         return FALSE;
 
@@ -4177,6 +4242,25 @@ static enum MoveEndResult MoveEndAdditionalEffects(struct BattleCalcValues *cv)
          && effectBattler != cv->battlerAtk
          && ShouldApplyAfterHitEffects(cv->battlerAtk, effectBattler))
         {
+            // Only the spent Normalium Z can be displaced. Never put a crystal
+            // on a wild target. Keep the original in the party's lost-item log.
+            if (cv->move == MOVE_PRESENTS_PRESENTS
+             && !gBattleStruct->battlerState[effectBattler].substituteBlocked
+             && gBattleMons[cv->battlerAtk].item == ITEM_NORMALIUM_Z
+             && gBattleMons[effectBattler].item != ITEM_NONE
+             && cv->abilities[effectBattler] != ABILITY_STICKY_HOLD
+             && IsBattlerTurnDamaged(effectBattler, EXCLUDING_SUBSTITUTES)
+             && GetProtectType(gProtectStructs[effectBattler].protected) != PROTECT_TYPE_SINGLE
+             && CanStealItem(cv->battlerAtk, effectBattler, gBattleMons[effectBattler].item))
+            {
+                struct LostItem *original = GetLostItemState(GetBattlerTrainer(cv->battlerAtk), gBattlerPartyIndexes[cv->battlerAtk]);
+                original->restoreAfterBattle = TRUE;
+                gEffectBattler = effectBattler;
+                StealTargetItem(cv->battlerAtk, effectBattler, ITEM_NONE, FALSE);
+                BattleScriptCall(BattleScript_ItemSteal);
+                return MOVEEND_RESULT_RUN_SCRIPT;
+            }
+
             if (cv->move == MOVE_SHATTER
              && IsBattlerTurnDamaged(effectBattler, EXCLUDING_SUBSTITUTES)
              && gBattleMons[effectBattler].statStages[STAT_DEF] > DEFAULT_STAT_STAGE)

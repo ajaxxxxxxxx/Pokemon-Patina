@@ -4895,6 +4895,10 @@ s32 CalculateFriendshipBonuses(struct Pokemon *mon, s32 modifier, enum HoldEffec
 {
     s32 bonus = 0;
 
+    if (itemHoldEffect == HOLD_EFFECT_FRIENDSHIP_UP && GetMonData(mon, MON_DATA_HELD_ITEM) == ITEM_PRESENTS
+     && gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)].natDexNum == NATIONAL_DEX_DELIBIRD)
+        itemHoldEffect = HOLD_EFFECT_NONE;
+
     if ((modifier > 0) && (itemHoldEffect == HOLD_EFFECT_FRIENDSHIP_UP))
         bonus += 150 * modifier / 100;
     else

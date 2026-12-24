@@ -2637,6 +2637,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 10,
     },
 
+    [ABILITY_GIFT_GIVER] =
+    {
+        .name = _("Gift Giver"),
+        .description = COMPOUND_STRING("Status moves get +2 priority."),
+        .aiRating = 9,
+    },
+
     [ABILITY_EXTREMOPHILE] =
     {
         .name = _("Extremophile"),

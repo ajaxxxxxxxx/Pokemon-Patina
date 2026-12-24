@@ -14,6 +14,8 @@
 #include "constants/battle_string_ids.h"
 #include "constants/abilities.h"
 #include "constants/items.h"
+#include "constants/hold_effects.h"
+#include "constants/species.h"
 #include "constants/moves.h"
 
 static enum BattlerId GetBattlerSideForMessage(enum BattleSide side)
@@ -1302,6 +1304,41 @@ static bool32 HandleEndTurnTerrain(struct BattleCalcValues *cv, enum BattlerId b
     return FALSE;
 }
 
+static bool32 TryDelibirdPresents(enum BattlerId battler)
+{
+    enum Species species = gBattleMons[battler].species;
+    if (gBattleMons[battler].item != ITEM_PRESENTS
+     || (species != SPECIES_DELIBIRD && species != SPECIES_DELIBIRD_CINDER && species != SPECIES_DELIBIRD_BRINE)
+     || GetBattlerHoldEffect(battler) != HOLD_EFFECT_FRIENDSHIP_UP)
+        return FALSE;
+
+    // Use separate eligible pools so capped stats and a lone eligible stat
+    // cannot cause a reroll loop. This item never replaces the holder's ability.
+    enum Stat pool[NUM_STATS];
+    enum Stat raised = STAT_HP;
+    u32 count = 0;
+    for (enum Stat stat = STAT_ATK; stat < NUM_STATS; stat++)
+        if (gBattleMons[battler].statStages[stat] < MAX_STAT_STAGE)
+            pool[count++] = stat;
+    if (count)
+    {
+        raised = pool[RandomUniform(RNG_MOODY_INCREASE, 0, count - 1)];
+        SetStatChange(battler, raised, 2);
+    }
+
+    count = 0;
+    for (enum Stat stat = STAT_ATK; stat < NUM_STATS; stat++)
+        if (stat != raised && gBattleMons[battler].statStages[stat] > MIN_STAT_STAGE)
+            pool[count++] = stat;
+    if (count)
+        SetStatChange(battler, pool[RandomUniform(RNG_MOODY_DECREASE, 0, count - 1)], -1);
+
+    gBattlerAttacker = gBattlerTarget = gBattleScripting.battler = battler;
+    gLastUsedItem = ITEM_PRESENTS;
+    BattleScriptCall(BattleScript_PresentsStatChange);
+    return TRUE;
+}
+
 static bool32 HandleEndTurnThirdEventBlock(struct BattleCalcValues *cv, enum BattlerId battler)
 {
     bool32 effect = FALSE;
@@ -1390,7 +1427,8 @@ static bool32 HandleEndTurnThirdEventBlock(struct BattleCalcValues *cv, enum Bat
         break;
     }
     case THIRD_EVENT_BLOCK_ITEMS:
-        if (ItemBattleEffects(battler, 0, cv->holdEffects[battler], IsOrbsWhiteHerbActivation))
+        if (TryDelibirdPresents(battler)
+         || ItemBattleEffects(battler, 0, cv->holdEffects[battler], IsOrbsWhiteHerbActivation))
             effect = TRUE;
         gBattleStruct->eventState.endTurnBlock = 0;
         gBattleStruct->eventState.endTurnBattler++;

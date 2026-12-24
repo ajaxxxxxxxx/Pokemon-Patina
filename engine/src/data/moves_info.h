@@ -23242,6 +23242,73 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         }),
         .battleAnimScript = gBattleAnimMove_ExtremeEvoboost,
     },
+    [MOVE_SURPRISE] =
+    {
+        .name = COMPOUND_STRING("Surprise!"),
+        .description = COMPOUND_STRING("Breaks screens, bypasses\nSp. Def boosts and flinches."),
+        .effect = EFFECT_HIT,
+        .power = 180,
+        .type = TYPE_MAGIC,
+        .accuracy = 0,
+        .pp = 1,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .spellMove = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 100,
+        }),
+        .battleAnimScript = gBattleAnimMove_MagicPowder,
+    },
+    [MOVE_LUMP_OF_COAL] =
+    {
+        .name = COMPOUND_STRING("Lump of Coal"),
+        .description = COMPOUND_STRING("Takes stat changes, knocks\noff an item and burns."),
+        .effect = EFFECT_HIT,
+        .power = 140,
+        .type = TYPE_FIRE,
+        .accuracy = 0,
+        .pp = 1,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_KNOCK_OFF,
+            .timing = TIMING_EFFECT_FIRST_BLOCK,
+        }, {
+            .moveEffect = MOVE_EFFECT_BURN,
+            .chance = 100,
+        }),
+        .battleAnimScript = gBattleAnimMove_HeatCrash,
+    },
+    [MOVE_PRESENTS_PRESENTS] =
+    {
+        .name = COMPOUND_STRING("Presents, Presents!"),
+        .description = COMPOUND_STRING("Boosts user, weakens foe\nand steals the foe's item."),
+        .effect = EFFECT_HIT,
+        .power = 180,
+        .type = TYPE_NORMAL,
+        .accuracy = 0,
+        .pp = 1,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .battleAnimScript = gBattleAnimMove_Present,
+    },
+    [MOVE_FLURRY] =
+    {
+        .name = COMPOUND_STRING("Flurry"),
+        .description = COMPOUND_STRING("A sudden flurry of snow\nthat strikes first."),
+        .effect = EFFECT_HIT,
+        .power = 40,
+        .type = TYPE_ICE,
+        .accuracy = 100,
+        .pp = 30,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .priority = 1,
+        .contestEffect = CONTEST_EFFECT_NEXT_APPEAL_EARLIER,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .battleAnimScript = gBattleAnimMove_IceShard,
+    },
     [MOVE_FRANTIC_EVOBOOST] =
     {
         .name = COMPOUND_STRING("Frantic Evoboost"),

@@ -6551,6 +6551,8 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
     switch (GetActiveGimmick(battlerAtk))
     {
     case GIMMICK_Z_MOVE:
+        if (move == MOVE_SURPRISE || move == MOVE_LUMP_OF_COAL || move == MOVE_PRESENTS_PRESENTS)
+            return basePower;
         return GetZMovePower(ctx->baseMove);
     case GIMMICK_DYNAMAX:
         return GetMaxMovePower(ctx->baseMove, ctx->move);
@@ -7584,6 +7586,7 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
         defStage = DEFAULT_STAT_STAGE;
     // certain moves also ignore stat changes
     if (MoveIgnoresDefenseEvasionStages(move)
+     || (move == MOVE_SURPRISE && defStage > DEFAULT_STAT_STAGE && !usesDefStat)
      || (move == MOVE_MAGICAL_LEAF && CanUseEnhancedSpell(ctx->battlerAtk, move, ctx->abilities[ctx->battlerAtk]) && defStage > DEFAULT_STAT_STAGE && !usesDefStat))
         defStage = DEFAULT_STAT_STAGE;
 
@@ -9672,6 +9675,11 @@ void SetDynamicMoveCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef
         {
         case GIMMICK_DYNAMAX:
         case GIMMICK_Z_MOVE:
+            if (move == MOVE_SURPRISE)
+            {
+                gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_SPECIAL;
+                break;
+            }
             if (IsZMove(move) || IsMaxMove(move))
             {
                 enum Move baseMove = gBattleStruct->baseMove;

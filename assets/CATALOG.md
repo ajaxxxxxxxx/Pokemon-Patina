@@ -105,7 +105,7 @@ Selected or preferred visuals only; no new engine registrations. `candidate` mea
 | openmon_item_001 | item_icon | red root fruit | unused |
 | openmon_item_002 | item_icon | paired cherries | unused |
 | openmon_item_003 | item_icon | blue wrapped parcel | unused |
-| openmon_item_004 | item_icon | yellow wrapped parcel | unused |
+| openmon_item_004 | item_icon | yellow wrapped parcel | in use (Presents) |
 | openmon_item_005 | item_icon | green vegetable | unused |
 | openmon_item_006 | item_icon | purple berries | unused |
 | openmon_item_007 | item_icon | blue berries | unused |
