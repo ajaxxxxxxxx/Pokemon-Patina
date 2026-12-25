@@ -21226,8 +21226,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .cryId = CRY_BUTTERFREE,
         .natDexNum = NATIONAL_DEX_BUTTERFREE,
         .categoryName = _("Butterfly"),
-        .height = 11,
-        .weight = 320,
+        .height = 7,
+        .weight = 193,
         .description = COMPOUND_STRING(
             "It has a superior ability to search for\n"
             "delicious honey from flowers. It can seek,\n"
@@ -21415,8 +21415,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .cryId = CRY_BEEDRILL,
         .natDexNum = NATIONAL_DEX_BEEDRILL,
         .categoryName = _("Acid Bee"),
-        .height = 10,
-        .weight = 295,
+        .height = 14,
+        .weight = 405,
         .description = COMPOUND_STRING(
             "Its stingers inject a corrosive\n"
             "substance rather than venom. Colonies\n"
@@ -22042,8 +22042,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(40, 48) : MON_COORDS_SIZE(64, 48),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 10 : 9,
         .backAnimId = BACK_ANIM_H_SLIDE,
-        .palette = gMonPalette_Tentacool,
-        .shinyPalette = gMonShinyPalette_Tentacool,
+        .palette = gMonPalette_TentacruelPatina,
+        .shinyPalette = gMonShinyPalette_TentacruelPatina,
         .iconSprite = gMonIcon_Tentacool,
         .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 2 : 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
@@ -22855,8 +22855,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_VAPOREON,
         .categoryName = _("Bubble Jet"),
-        .height = 10,
-        .weight = 290,
+        .height = 11,
+        .weight = 319,
         .description = COMPOUND_STRING(
             "Vaporeon underwent a spontaneous\n"
             "mutation and grew fins and gills that\n"
@@ -22924,8 +22924,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_JOLTEON,
         .categoryName = _("Lightning"),
-        .height = 8,
-        .weight = 245,
+        .height = 9,
+        .weight = 270,
         .description = COMPOUND_STRING(
             "Its cells generate weak power that is\n"
             "amplified by its fur's static electricity\n"
@@ -22993,8 +22993,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_FLAREON,
         .categoryName = _("Flame"),
-        .height = 9,
-        .weight = 250,
+        .height = 10,
+        .weight = 275,
         .description = COMPOUND_STRING(
             "Flareon's fluffy fur releases heat into\n"
             "the air so that its body does not get\n"
@@ -23062,8 +23062,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_ESPEON,
         .categoryName = _("Sun"),
-        .height = 9,
-        .weight = 265,
+        .height = 10,
+        .weight = 292,
         .description = COMPOUND_STRING(
             "An Espeon is extremely loyal to any\n"
             "Trainer it considers to be worthy. It is\n"
@@ -23132,8 +23132,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_UMBREON,
         .categoryName = _("Moonlight"),
-        .height = 10,
-        .weight = 270,
+        .height = 11,
+        .weight = 297,
         .description = COMPOUND_STRING(
             "Umbreon evolved from exposure to the\n"
             "moon's energy pulses. It lurks in darkness\n"
@@ -23201,8 +23201,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_LEAFEON,
         .categoryName = _("Verdant"),
-        .height = 10,
-        .weight = 255,
+        .height = 11,
+        .weight = 281,
         .description = COMPOUND_STRING(
             "Its cellular composition is closer to\n"
             "that of a plant than an animal. It uses\n"
@@ -23271,8 +23271,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_GLACEON,
         .categoryName = _("Fresh Snow"),
-        .height = 8,
-        .weight = 259,
+        .height = 9,
+        .weight = 285,
         .description = COMPOUND_STRING(
             "It can control its body temperature\n"
             "at will. This enables it to freeze the\n"
@@ -23342,8 +23342,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_SYLVEON,
         .categoryName = _("Intertwine"),
-        .height = 10,
-        .weight = 235,
+        .height = 11,
+        .weight = 259,
         .description = COMPOUND_STRING(
             "Its ribbonlike feelers give off an aura\n"
             "that weakens hostility in its prey, causing\n"

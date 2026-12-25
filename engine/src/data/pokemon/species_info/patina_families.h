@@ -23,7 +23,7 @@
         .natDexNum = NATIONAL_DEX_CAUSTLOOM,
         .categoryName = _("Acid Cloud"),
         .height = 5,
-        .weight = 100,
+        .weight = 86,
         .description = COMPOUND_STRING(
             "It drifts above industrial areas,\n"
             "gathering corrosive vapors. Its\n"
@@ -97,8 +97,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_CORROSTORM,
         .categoryName = _("Acid Storm"),
-        .height = 5,
-        .weight = 100,
+        .height = 11,
+        .weight = 415,
         .description = COMPOUND_STRING(
             "Locals can tell this Pokémon apart\n"
             "from normal rain clouds, and recommend\n"
@@ -171,7 +171,7 @@
         .natDexNum = NATIONAL_DEX_SULFLET,
         .categoryName = _("Sulfur Newt"),
         .height = 5,
-        .weight = 100,
+        .weight = 86,
         .description = COMPOUND_STRING(
             "It bathes in sulfurous pools, which\n"
             "protect Sulflet from larger Pokémon."),
@@ -243,8 +243,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_SULFURMANDER,
         .categoryName = _("Caustic Newt"),
-        .height = 5,
-        .weight = 100,
+        .height = 11,
+        .weight = 415,
         .description = COMPOUND_STRING(
             "Its body produces intense heat and\n"
             "corrosive secretions. It is remarkably\n"
@@ -317,8 +317,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_RADION,
         .categoryName = _("Isotope"),
-        .height = 5,
-        .weight = 100,
+        .height = 10,
+        .weight = 374,
         .description = COMPOUND_STRING(
             "This Pokémon is frequently mistaken\n"
             "for an ordinary rock, until it\n"
@@ -391,8 +391,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_ISOTORE,
         .categoryName = _("Free Radical"),
-        .height = 5,
-        .weight = 100,
+        .height = 14,
+        .weight = 613,
         .description = COMPOUND_STRING(
             "After shedding its protective rock\n"
             "shell, Isotore radiates incredible\n"
@@ -465,7 +465,7 @@
         .natDexNum = NATIONAL_DEX_FILAMITE,
         .categoryName = _("Filament"),
         .height = 5,
-        .weight = 100,
+        .weight = 94,
         .description = COMPOUND_STRING(
             "This Pokémon emits a pleasant, warm\n"
             "glow at night."),
@@ -537,8 +537,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_INCANDENT,
         .categoryName = _("Lantern"),
-        .height = 5,
-        .weight = 100,
+        .height = 8,
+        .weight = 301,
         .description = COMPOUND_STRING(
             "Its brilliant light and helpful nature\n"
             "are known to guide lost trainers and\n"
@@ -612,7 +612,7 @@
         .natDexNum = NATIONAL_DEX_WISPY,
         .categoryName = _("Wisp"),
         .height = 5,
-        .weight = 100,
+        .weight = 72,
         .description = COMPOUND_STRING(
             "It resembles a mote of candlelight.\n"
             "Trainers who mistake it for a helpful\n"
@@ -686,7 +686,7 @@
         .natDexNum = NATIONAL_DEX_WISPUR,
         .categoryName = _("Wisp"),
         .height = 5,
-        .weight = 100,
+        .weight = 96,
         .description = COMPOUND_STRING(
             "It dances around day and night,\n"
             "seeking dark forests to illuminate\n"
@@ -759,8 +759,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_WISPFUL,
         .categoryName = _("Wisp"),
-        .height = 5,
-        .weight = 100,
+        .height = 8,
+        .weight = 214,
         .description = COMPOUND_STRING(
             "It is known to prey on lost travelers\n"
             "with pranks and mischief, but will\n"
@@ -834,7 +834,7 @@
         .natDexNum = NATIONAL_DEX_VOLTACID,
         .categoryName = _("Battery"),
         .height = 5,
-        .weight = 100,
+        .weight = 90,
         .description = COMPOUND_STRING(
             "Chemical reactions within its body\n"
             "generate electricity. It becomes\n"
@@ -908,8 +908,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_PLUMBOLT,
         .categoryName = _("Power Cell"),
-        .height = 5,
-        .weight = 100,
+        .height = 8,
+        .weight = 214,
         .description = COMPOUND_STRING(
             "It stores considerable electrical\n"
             "energy within its heavy body.\n"
@@ -983,8 +983,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_ACCUMULACID,
         .categoryName = _("Power Bank"),
-        .height = 5,
-        .weight = 100,
+        .height = 14,
+        .weight = 613,
         .description = COMPOUND_STRING(
             "Its internal reservoirs sustain\n"
             "powerful electrical currents. Damage\n"
@@ -1057,8 +1057,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_DRUMUCK,
         .categoryName = _("Waste Drum"),
-        .height = 5,
-        .weight = 100,
+        .height = 7,
+        .weight = 193,
         .description = COMPOUND_STRING(
             "It makes its home among discarded\n"
             "industrial containers. It feeds on\n"
@@ -1132,8 +1132,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_BARROTTEN,
         .categoryName = _("Waste Barrel"),
-        .height = 5,
-        .weight = 100,
+        .height = 13,
+        .weight = 518,
         .description = COMPOUND_STRING(
             "Its body gradually accumulates\n"
             "hazardous waste. Despite its\n"
@@ -1207,8 +1207,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_VATOXIC,
         .categoryName = _("Toxic Vat"),
-        .height = 5,
-        .weight = 100,
+        .height = 25,
+        .weight = 1979,
         .description = COMPOUND_STRING(
             "It stores enormous quantities of\n"
             "industrial refuse. Disposal companies\n"
@@ -1281,8 +1281,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_INCHID,
         .categoryName = _("Acid Worm"),
-        .height = 5,
-        .weight = 100,
+        .height = 6,
+        .weight = 54,
         .description = COMPOUND_STRING(
             "Popular as a safe companion in rural\n"
             "communities, its burrowing is\n"
@@ -1365,8 +1365,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_ACIDCOIL,
         .categoryName = _("Acid Serpent"),
-        .height = 5,
-        .weight = 100,
+        .height = 10,
+        .weight = 421,
         .description = COMPOUND_STRING(
             "Unlike placid Inchid, this Pokémon has\n"
             "a fierce temper and requires a high\n"
@@ -1448,8 +1448,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_CORROSAUR,
         .categoryName = _("Acid Dragon"),
-        .height = 5,
-        .weight = 100,
+        .height = 25,
+        .weight = 2077,
         .description = COMPOUND_STRING(
             "Acidcoil's need for careful training\n"
             "makes Corrosaur rare in the wild. It\n"
@@ -1531,8 +1531,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_HELIOSNORE,
         .categoryName = _("Solar"),
-        .height = 5,
-        .weight = 100,
+        .height = 19,
+        .weight = 1291,
         .description = COMPOUND_STRING(
             "This Pokémon evolved from Snorlax\n"
             "after heavy industry reduced berries'\n"
@@ -1605,8 +1605,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_VITRIOL,
         .categoryName = _("Primordial"),
-        .height = 5,
-        .weight = 100,
+        .height = 28,
+        .weight = 4696,
         .description = COMPOUND_STRING(
             "Traces of it have been found in\n"
             "ancient rock formations. Some\n"
@@ -1680,7 +1680,7 @@
         .natDexNum = NATIONAL_DEX_CHARMITE,
         .categoryName = _("Charming Bug"),
         .height = 5,
-        .weight = 100,
+        .weight = 90,
         .description = COMPOUND_STRING(
             "It distracts predators with enchanting\n"
             "movements before escaping into nearby\n"
@@ -1756,8 +1756,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_CHARMOTH,
         .categoryName = _("Charm Moth"),
-        .height = 5,
-        .weight = 100,
+        .height = 10,
+        .weight = 374,
         .description = COMPOUND_STRING(
             "Its shimmering wings scatter unusual\n"
             "scales. Their effects sometimes linger\n"
@@ -1833,7 +1833,7 @@
         .natDexNum = NATIONAL_DEX_VIALIT,
         .categoryName = _("Test Tube"),
         .height = 5,
-        .weight = 100,
+        .weight = 110,
         .description = COMPOUND_STRING(
             "It collects liquids it finds\n"
             "interesting, and mixes them into\n"
@@ -1906,8 +1906,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_FLASKOR,
         .categoryName = _("Flask"),
-        .height = 5,
-        .weight = 100,
+        .height = 6,
+        .weight = 138,
         .description = COMPOUND_STRING(
             "It mixes substances inside its\n"
             "transparent body. Occasionally,\n"
@@ -1981,8 +1981,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_RETORTOX,
         .categoryName = _("Retort"),
-        .height = 5,
-        .weight = 100,
+        .height = 9,
+        .weight = 344,
         .description = COMPOUND_STRING(
             "It separates valuable chemicals from\n"
             "contaminated material. Its internal\n"
@@ -2056,7 +2056,7 @@
         .natDexNum = NATIONAL_DEX_CUCORROSIVE,
         .categoryName = _("Pickle"),
         .height = 5,
-        .weight = 100,
+        .weight = 94,
         .description = COMPOUND_STRING(
             "It thrives in highly acidic water. Its\n"
             "unusually sour scent discourages most\n"
@@ -2129,8 +2129,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_PICKLEVAT,
         .categoryName = _("Pickled"),
-        .height = 5,
-        .weight = 100,
+        .height = 7,
+        .weight = 215,
         .description = COMPOUND_STRING(
             "It maintains a balanced mixture of\n"
             "water and acid. Food manufacturers\n"
@@ -2203,8 +2203,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_SOLARCENY,
         .categoryName = _("Eclipse"),
-        .height = 5,
-        .weight = 100,
+        .height = 36,
+        .weight = 3372,
         .description = COMPOUND_STRING(
             "Plants wither and sunlight dims around\n"
             "this solar predator."),
@@ -2275,8 +2275,8 @@
         .cryId = CRY_TOGEPI,
         .natDexNum = NATIONAL_DEX_TOGECIDIC,
         .categoryName = _("Sour Egg"),
-        .height = 5,
-        .weight = 100,
+        .height = 8,
+        .weight = 284,
         .description = COMPOUND_STRING(
             "Acid has broken down its shell, but it\n"
             "maintains a positive disposition."),
@@ -2348,8 +2348,8 @@
         .cryId = CRY_TOGEPI,
         .natDexNum = NATIONAL_DEX_TOGECHYMIC,
         .categoryName = _("Alchemy"),
-        .height = 5,
-        .weight = 100,
+        .height = 14,
+        .weight = 583,
         .description = COMPOUND_STRING(
             "Its body converts hazardous compounds\n"
             "into harmless substances. It protects\n"
@@ -2421,8 +2421,8 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_PORYGON_C,
         .categoryName = _("Chemical"),
-        .height = 5,
-        .weight = 100,
+        .height = 12,
+        .weight = 476,
         .description = COMPOUND_STRING(
             "This modified Porygon simulates\n"
             "chemical reactions. Its developers\n"
@@ -2495,8 +2495,8 @@
         .cryId = CRY_CORSOLA,
         .natDexNum = NATIONAL_DEX_CAUSTOLA,
         .categoryName = _("Acid Coral"),
-        .height = 5,
-        .weight = 100,
+        .height = 14,
+        .weight = 707,
         .description = COMPOUND_STRING(
             "It grows where ordinary coral cannot\n"
             "survive. Its discovery is widely\n"
@@ -2575,8 +2575,8 @@
         .cryId = CRY_SUNFLORA,
         .natDexNum = NATIONAL_DEX_SUNFLAREA,
         .categoryName = _("Sunflower"),
-        .height = 5,
-        .weight = 100,
+        .height = 8,
+        .weight = 301,
         .description = COMPOUND_STRING(
             "Its petals collect sunlight and\n"
             "concentrate it into intense heat.\n"
@@ -2652,8 +2652,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_FAMILIEON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 10,
+        .weight = 290,
         .description = COMPOUND_STRING(
             "It forms exceptional bonds with\n"
             "trainers and other Pokémon. This\n"
@@ -2729,8 +2729,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_FAMILIEON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 11,
+        .weight = 319,
         .description = COMPOUND_STRING(
             "It forms exceptional bonds with\n"
             "trainers and other Pokémon. This\n"
@@ -2806,8 +2806,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_CHAMPEON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 10,
+        .weight = 255,
         .description = COMPOUND_STRING(
             "It practices fighting techniques with\n"
             "remarkable discipline. It prefers\n"
@@ -2883,8 +2883,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_CHAMPEON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 11,
+        .weight = 281,
         .description = COMPOUND_STRING(
             "It practices fighting techniques with\n"
             "remarkable discipline. It prefers\n"
@@ -2966,8 +2966,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_ZEPHYREON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 8,
+        .weight = 245,
         .description = COMPOUND_STRING(
             "This Pokémon is dedicated to uplifting\n"
             "others and helping slower Pokémon get\n"
@@ -3032,8 +3032,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_ZEPHYREON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 9,
+        .weight = 270,
         .description = COMPOUND_STRING(
             "This Pokémon is dedicated to uplifting\n"
             "others and helping slower Pokémon get\n"
@@ -3114,8 +3114,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_NOXEON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 10,
+        .weight = 270,
         .description = COMPOUND_STRING(
             "Its body produces compounds that deter\n"
             "predators. It carefully controls their\n"
@@ -3190,8 +3190,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_NOXEON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 11,
+        .weight = 297,
         .description = COMPOUND_STRING(
             "Its body produces compounds that deter\n"
             "predators. It carefully controls their\n"
@@ -3272,8 +3272,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_LOAMEON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 10,
+        .weight = 255,
         .description = COMPOUND_STRING(
             "It loosens compacted soil as it\n"
             "travels underground. Farmers value its\n"
@@ -3354,8 +3354,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_LOAMEON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 11,
+        .weight = 281,
         .description = COMPOUND_STRING(
             "It loosens compacted soil as it\n"
             "travels underground. Farmers value its\n"
@@ -3436,8 +3436,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_LITHEON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 10,
+        .weight = 255,
         .description = COMPOUND_STRING(
             "This Pokémon uses its hardiness to\n"
             "help trainers and other Pokémon\n"
@@ -3512,8 +3512,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_LITHEON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 11,
+        .weight = 281,
         .description = COMPOUND_STRING(
             "This Pokémon uses its hardiness to\n"
             "help trainers and other Pokémon\n"
@@ -3588,8 +3588,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_PAPILEON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 10,
+        .weight = 235,
         .description = COMPOUND_STRING(
             "This Pokémon learns the favorite\n"
             "flowers of its trainer and spreads\n"
@@ -3664,8 +3664,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_PAPILEON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 11,
+        .weight = 259,
         .description = COMPOUND_STRING(
             "This Pokémon learns the favorite\n"
             "flowers of its trainer and spreads\n"
@@ -3740,8 +3740,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_SPECTREON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 8,
+        .weight = 245,
         .description = COMPOUND_STRING(
             "It appears near places associated with\n"
             "strong memories. Its presence is\n"
@@ -3817,8 +3817,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_SPECTREON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 9,
+        .weight = 270,
         .description = COMPOUND_STRING(
             "It appears near places associated with\n"
             "strong memories. Its presence is\n"
@@ -3900,8 +3900,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_FERREON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 10,
+        .weight = 255,
         .description = COMPOUND_STRING(
             "It frequently brushes against rough\n"
             "surfaces just to show how tough its\n"
@@ -3966,8 +3966,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_FERREON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 11,
+        .weight = 281,
         .description = COMPOUND_STRING(
             "It frequently brushes against rough\n"
             "surfaces just to show how tough its\n"
@@ -4042,8 +4042,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_DRAKEON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 10,
+        .weight = 270,
         .description = COMPOUND_STRING(
             "Despite its size, it bravely protects\n"
             "its friends from any challenger no\n"
@@ -4118,8 +4118,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_DRAKEON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 11,
+        .weight = 297,
         .description = COMPOUND_STRING(
             "Despite its size, it bravely protects\n"
             "its friends from any challenger no\n"
@@ -4200,8 +4200,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_ERODEON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 8,
+        .weight = 259,
         .description = COMPOUND_STRING(
             "Patina researchers see this Pokémon as\n"
             "proof that acid waste helps Pokémon."),
@@ -4275,8 +4275,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_ERODEON,
         .categoryName = _("Evolution"),
-        .height = 3,
-        .weight = 65,
+        .height = 9,
+        .weight = 285,
         .description = COMPOUND_STRING(
             "Patina researchers see this Pokémon as\n"
             "proof that acid waste helps Pokémon."),
@@ -4357,8 +4357,8 @@
         .cryId = CRY_OMANYTE,
         .natDexNum = NATIONAL_DEX_GASTREWPOD,
         .categoryName = _("Fossil Lamb"),
-        .height = 4,
-        .weight = 85,
+        .height = 6,
+        .weight = 177,
         .description = COMPOUND_STRING(
             "Fossil evidence suggests that it once\n"
             "grazed along prehistoric coastlines.\n"
@@ -4454,8 +4454,8 @@
         .cryId = CRY_OMANYTE,
         .natDexNum = NATIONAL_DEX_ESCARGOAT,
         .categoryName = _("Spiral Shell"),
-        .height = 9,
-        .weight = 360,
+        .height = 14,
+        .weight = 583,
         .description = COMPOUND_STRING(
             "Its enormous spiral shell protects its\n"
             "body from powerful currents. It moves\n"
@@ -4566,8 +4566,8 @@
         .cryId = CRY_OMANYTE,
         .natDexNum = NATIONAL_DEX_CRAGRICORN,
         .categoryName = _("Crag Horn"),
-        .height = 16,
-        .weight = 1280,
+        .height = 27,
+        .weight = 2375,
         .description = COMPOUND_STRING(
             "Its mineral-encrusted horns allow it\n"
             "to break through solid rock. Older\n"
@@ -4687,8 +4687,8 @@
         .cryId = CRY_OMANYTE,
         .natDexNum = NATIONAL_DEX_CAPRIFERN,
         .categoryName = _("Garden Snail"),
-        .height = 15,
-        .weight = 960,
+        .height = 25,
+        .weight = 1979,
         .description = COMPOUND_STRING(
             "Plants take root upon its shell,\n"
             "forming a miniature ecosystem. Small\n"
@@ -4813,8 +4813,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_ZIRCEON,
         .categoryName = _("Crystal"),
-        .height = 3,
-        .weight = 65,
+        .height = 10,
+        .weight = 235,
         .description = COMPOUND_STRING(
             "Its crystal facets shimmer in\n"
             "changing light. Their colors reveal\n"
@@ -4889,8 +4889,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_ZIRCEON,
         .categoryName = _("Crystal"),
-        .height = 3,
-        .weight = 65,
+        .height = 11,
+        .weight = 259,
         .description = COMPOUND_STRING(
             "Its crystal facets shimmer in\n"
             "changing light. Their colors reveal\n"
@@ -4965,8 +4965,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_JINXIEON,
         .categoryName = _("Spellcraft"),
-        .height = 3,
-        .weight = 65,
+        .height = 10,
+        .weight = 235,
         .description = COMPOUND_STRING(
             "Its mane glows when it casts a spell.\n"
             "Shifts in its light express feelings\n"
@@ -5041,8 +5041,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_JINXIEON,
         .categoryName = _("Spellcraft"),
-        .height = 3,
-        .weight = 65,
+        .height = 11,
+        .weight = 259,
         .description = COMPOUND_STRING(
             "Its mane glows when it casts a spell.\n"
             "Shifts in its light express feelings\n"
@@ -5117,8 +5117,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_LUNEON,
         .categoryName = _("Moonwatch"),
-        .height = 3,
-        .weight = 65,
+        .height = 10,
+        .weight = 255,
         .description = COMPOUND_STRING(
             "It watches the miniature star that\n"
             "orbits its head. It can sense danger\n"
@@ -5193,8 +5193,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_LUNEON,
         .categoryName = _("Moonwatch"),
-        .height = 3,
-        .weight = 65,
+        .height = 11,
+        .weight = 281,
         .description = COMPOUND_STRING(
             "It watches the miniature star that\n"
             "orbits its head. It can sense danger\n"
@@ -5269,8 +5269,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_EXPLOUDEON,
         .categoryName = _("Crescendo"),
-        .height = 3,
-        .weight = 65,
+        .height = 10,
+        .weight = 255,
         .description = COMPOUND_STRING(
             "Its thunderous cries shake the ground.\n"
             "It puts its whole body into its cry,\n"
@@ -5345,8 +5345,8 @@
         .cryId = CRY_EEVEE,
         .natDexNum = NATIONAL_DEX_EXPLOUDEON,
         .categoryName = _("Crescendo"),
-        .height = 3,
-        .weight = 65,
+        .height = 11,
+        .weight = 281,
         .description = COMPOUND_STRING(
             "Its thunderous cries shake the ground.\n"
             "It puts its whole body into its cry,\n"

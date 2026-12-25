@@ -1581,7 +1581,7 @@
         .cryId = CRY_PORYGON,
         .natDexNum = NATIONAL_DEX_NECTURNA,
         .categoryName = _("Essence"),
-        .height = 16,
+        .height = 17,
         .weight = 496,
         // Adapted from Smogon CAP Pokédex entry by Temperantia.
         .description = COMPOUND_STRING(
