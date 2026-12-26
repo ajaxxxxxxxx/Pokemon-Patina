@@ -519,7 +519,7 @@ Possible types are palette heuristics, not assigned typing. Pairing is filename-
 | pokemon_library_fakemon_festival_pack_magiscarf_kankryst | Kankryst — Fakemon Festival Pack / Magiscarf | filename_pair_unverified | Electric, Fighting, Fire, Ground |
 | pokemon_library_fakemon_festival_pack_magiscarf_kankwart | Kankwart — Fakemon Festival Pack / Magiscarf | filename_pair_unverified | Dark, Electric, Fairy, Fire, Ghost, Ground, Magic, Normal, Psychic, Rock |
 | pokemon_library_fakemon_festival_pack_magiscarf_lollybog | Lollybog — Fakemon Festival Pack / Magiscarf | filename_pair_unverified | Cosmic, Dark, Ghost, Magic, Normal, Poison, Psychic, Rock, Steel |
-| pokemon_library_fakemon_festival_pack_magiscarf_lumini | Lumini — Fakemon Festival Pack / Magiscarf | filename_pair_unverified | Cosmic, Electric, Flying, Ghost, Magic, Poison, Psychic, Water |
+| pokemon_library_fakemon_festival_pack_magiscarf_lumini | Lumini — Fakemon Festival Pack / Magiscarf (used for Wispy front and back) | filename_pair_unverified | Cosmic, Electric, Flying, Ghost, Magic, Poison, Psychic, Water |
 | pokemon_library_fakemon_festival_pack_magiscarf_mivota | Mivota — Fakemon Festival Pack / Magiscarf | filename_pair_unverified | Electric, Flying, Ice, Normal, Water |
 | pokemon_library_fakemon_festival_pack_magiscarf_negagen | Negagen — Fakemon Festival Pack / Magiscarf | filename_pair_unverified | Dark, Electric, Ghost, Normal, Rock, Steel |
 | pokemon_library_fakemon_festival_pack_magiscarf_nymfushia | Nymfushia — Fakemon Festival Pack / Magiscarf | filename_pair_unverified | Cosmic, Dark, Fairy, Ghost, Magic, Poison, Psychic |
@@ -596,8 +596,8 @@ Possible types are palette heuristics, not assigned typing. Pairing is filename-
 | pokemon_library_fakemon_festival_pack_magiscarf_larvalpha | Larvalpha — Fakemon Festival Pack / Magiscarf | back_missing_or_unidentified | Cosmic, Dark, Electric, Ghost, Magic, Poison, Psychic |
 | pokemon_library_fakemon_festival_pack_magiscarf_leazury | Leazury — Fakemon Festival Pack / Magiscarf | back_missing_or_unidentified | Cosmic, Dark, Electric, Fairy, Fighting, Fire, Ghost, Magic, Poison, Psychic |
 | pokemon_library_fakemon_festival_pack_magiscarf_littoril | Littoril — Fakemon Festival Pack / Magiscarf | back_missing_or_unidentified | Acid, Electric, Flying, Ground, Rock, Water |
-| pokemon_library_fakemon_festival_pack_magiscarf_lumaxi | Lumaxi — Fakemon Festival Pack / Magiscarf | back_missing_or_unidentified | Cosmic, Electric, Flying, Ghost, Magic, Poison, Psychic, Water |
-| pokemon_library_fakemon_festival_pack_magiscarf_lumedi | Lumedi — Fakemon Festival Pack / Magiscarf | back_missing_or_unidentified | Cosmic, Electric, Fairy, Flying, Ghost, Magic, Poison, Psychic, Water |
+| pokemon_library_fakemon_festival_pack_magiscarf_lumaxi | Lumaxi — Fakemon Festival Pack / Magiscarf (used for Wispful front) | back_missing_or_unidentified | Cosmic, Electric, Flying, Ghost, Magic, Poison, Psychic, Water |
+| pokemon_library_fakemon_festival_pack_magiscarf_lumedi | Lumedi — Fakemon Festival Pack / Magiscarf (used for Wispur front) | back_missing_or_unidentified | Cosmic, Electric, Fairy, Flying, Ghost, Magic, Poison, Psychic, Water |
 | pokemon_library_fakemon_festival_pack_magiscarf_lunapede | Lunapede — Fakemon Festival Pack / Magiscarf | back_missing_or_unidentified | Acid, Bug, Crystal, Dark, Electric, Flying, Ghost, Grass, Ice, Normal, Water |
 | pokemon_library_fakemon_festival_pack_magiscarf_luxp | Luxp — Fakemon Festival Pack / Magiscarf | back_missing_or_unidentified | Cosmic, Dark, Fairy, Ghost, Magic, Poison, Psychic |
 | pokemon_library_fakemon_festival_pack_magiscarf_majestaur | Majestaur — Fakemon Festival Pack / Magiscarf | back_missing_or_unidentified | Cosmic, Dark, Electric, Fire, Flying, Ghost, Ground, Ice, Magic, Normal, Poison, Psychic |

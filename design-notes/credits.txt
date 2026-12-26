@@ -790,6 +790,13 @@ Gen 4 Battlers & Gen 8 Icons were done by KajiAtsui
 
 Gen 4 Impurp Follower done by AiurJordan
 
+Patina battle sprites adapted from Magiscarf (DeviantArt), Fakemon Festival Pack, Battlers Normal
+- Wispy uses Magiscarf's Lumini front and back sprites.
+- Wispur uses Magiscarf's Lumedi front sprite.
+- Wispful uses Magiscarf's Lumaxi front sprite.
+Patina adapted the sprites to 64x64 and supplied new normal and shiny palettes.
+The Wispur and Wispful backs are AI-generated adaptations based on Magiscarf's fronts. Wispur's back is provisional.
+
 ---
 Source notice: assets/pokemon_library/Fakemon Festival Pack/Misc/Credits.txt
 Mechamudskipper: Capricorn, Crusect, Tarantima

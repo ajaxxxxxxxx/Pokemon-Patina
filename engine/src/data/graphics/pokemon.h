@@ -28042,3 +28042,17 @@ const u32 gMonFrontPic_Luneon[] = INCGFX_U32("graphics/pokemon/luneon/anim_front
 const u16 gMonPalette_Luneon[] = INCGFX_U16("graphics/pokemon/luneon/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_Luneon[] = INCGFX_U16("graphics/pokemon/luneon/shiny.pal", ".gbapal");
 // PATINA FUSIONDEX FRONT ASSETS END
+
+// Patina wisp family (Magiscarf, see design-notes/credits.txt)
+const u32 gMonFrontPic_Wispy[] = INCGFX_U32("graphics/pokemon/wispy/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Wispy[] = INCGFX_U32("graphics/pokemon/wispy/back.png", ".4bpp.smol");
+const u16 gMonPalette_Wispy[] = INCGFX_U16("graphics/pokemon/wispy/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Wispy[] = INCGFX_U16("graphics/pokemon/wispy/shiny.pal", ".gbapal");
+const u32 gMonFrontPic_Wispur[] = INCGFX_U32("graphics/pokemon/wispur/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Wispur[] = INCGFX_U32("graphics/pokemon/wispur/back.png", ".4bpp.smol");
+const u16 gMonPalette_Wispur[] = INCGFX_U16("graphics/pokemon/wispur/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Wispur[] = INCGFX_U16("graphics/pokemon/wispur/shiny.pal", ".gbapal");
+const u32 gMonFrontPic_Wispful[] = INCGFX_U32("graphics/pokemon/wispful/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Wispful[] = INCGFX_U32("graphics/pokemon/wispful/back.png", ".4bpp.smol");
+const u16 gMonPalette_Wispful[] = INCGFX_U16("graphics/pokemon/wispful/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Wispful[] = INCGFX_U16("graphics/pokemon/wispful/shiny.pal", ".gbapal");

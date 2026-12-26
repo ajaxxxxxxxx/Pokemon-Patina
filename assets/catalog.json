@@ -28740,7 +28740,7 @@
       "possible_type:psychic",
       "possible_type:water"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "Fakemon Festival Pack",
     "artist": "Magiscarf",
     "license": "See source credits; verify specific permissions before integration",
@@ -28781,7 +28781,7 @@
       "Water"
     ],
     "color_tag_status": "heuristic_review_required",
-    "notes": "Filename and folder classification only; not visually verified. No engine registration.",
+    "notes": "Adapted for Wispy battle front and back in engine/graphics/pokemon/wispy/.",
     "palette_evidence": [
       {
         "path": "assets/pokemon_library/Fakemon Festival Pack/Magiscarf/Battlers Normal/Front/Lumini.png",
@@ -34435,7 +34435,7 @@
       "possible_type:psychic",
       "possible_type:water"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "Fakemon Festival Pack",
     "artist": "Magiscarf",
     "license": "See source credits; verify specific permissions before integration",
@@ -34463,7 +34463,7 @@
       "Water"
     ],
     "color_tag_status": "heuristic_review_required",
-    "notes": "Filename and folder classification only; not visually verified. No engine registration.",
+    "notes": "Adapted for Wispful battle front in engine/graphics/pokemon/wispful/.",
     "palette_evidence": [
       {
         "path": "assets/pokemon_library/Fakemon Festival Pack/Magiscarf/Battlers Normal/Front/Lumaxi.png",
@@ -34499,7 +34499,7 @@
       "possible_type:psychic",
       "possible_type:water"
     ],
-    "status": "unused",
+    "status": "used",
     "source": "Fakemon Festival Pack",
     "artist": "Magiscarf",
     "license": "See source credits; verify specific permissions before integration",
@@ -34528,7 +34528,7 @@
       "Water"
     ],
     "color_tag_status": "heuristic_review_required",
-    "notes": "Filename and folder classification only; not visually verified. No engine registration.",
+    "notes": "Adapted for Wispur battle front in engine/graphics/pokemon/wispur/.",
     "palette_evidence": [
       {
         "path": "assets/pokemon_library/Fakemon Festival Pack/Magiscarf/Battlers Normal/Front/Lumedi.png",
