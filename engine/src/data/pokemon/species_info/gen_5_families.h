@@ -2326,7 +2326,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .categoryName = _("Electrified"),
         .height = 8,
         .weight = 298,
-        .description = COMPOUND_STRING(""),
+        .description = COMPOUND_STRING(
+            "It eats bitter roots and thorny shrubs\n"
+            "that other Pokémon avoid. When crossing\n"
+            "narrow mountain paths, it carefully\n"
+            "follows the footsteps of its herd."),
         .pokemonScale = 366,
         .pokemonOffset = 8,
         .trainerScale = 257,
