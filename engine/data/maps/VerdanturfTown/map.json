@@ -122,13 +122,6 @@
       "elevation": 0,
       "dest_map": "MAP_VERDANTURF_TOWN_FRIENDSHIP_RATERS_HOUSE",
       "dest_warp_id": "0"
-    },
-    {
-      "x": 17,
-      "y": 15,
-      "elevation": 0,
-      "dest_map": "MAP_VERDANTURF_TOWN_HOUSE",
-      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

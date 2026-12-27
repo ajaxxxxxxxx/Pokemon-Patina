@@ -155,8 +155,7 @@
     "DewfordTown_PokemonCenter_1F",
     "DewfordTown_PokemonCenter_2F",
     "DewfordTown_Gym",
-    "DewfordTown_Hall",
-    "DewfordTown_House2"
+    "DewfordTown_Hall"
   ],
   "gMapGroup_IndoorLavaridge": [
     "LavaridgeTown_HerbShop",
@@ -185,8 +184,7 @@
     "VerdanturfTown_PokemonCenter_1F",
     "VerdanturfTown_PokemonCenter_2F",
     "VerdanturfTown_WandasHouse",
-    "VerdanturfTown_FriendshipRatersHouse",
-    "VerdanturfTown_House"
+    "VerdanturfTown_FriendshipRatersHouse"
   ],
   "gMapGroup_IndoorPacifidlog": [
     "PacifidlogTown_PokemonCenter_1F",
@@ -248,8 +246,7 @@
     "RustboroCity_House2",
     "RustboroCity_Flat2_1F",
     "RustboroCity_Flat2_2F",
-    "RustboroCity_Flat2_3F",
-    "RustboroCity_House3"
+    "RustboroCity_Flat2_3F"
   ],
   "gMapGroup_IndoorFortree": [
     "FortreeCity_House1",
