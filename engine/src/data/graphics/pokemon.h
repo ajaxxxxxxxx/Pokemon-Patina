@@ -3179,6 +3179,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_GEODUDE
 
 #if P_FAMILY_PONYTA
+    const u16 gMonPalette_PonytaPatina[] = INCGFX_U16("graphics/pokemon/ponyta/patina_normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_PonytaPatina[] = INCGFX_U16("graphics/pokemon/ponyta/patina_shiny.pal", ".gbapal");
+#if P_GBA_STYLE_SPECIES_GFX
+    const u32 gMonFrontPic_PonytaPatina[] = INCGFX_U32("graphics/pokemon/ponyta/anim_front.png", ".4bpp.smol");
+    const u32 gMonBackPic_PonytaPatina[] = INCGFX_U32("graphics/pokemon/ponyta/back.png", ".4bpp.smol");
+#else
+#define gMonFrontPic_PonytaPatina gMonFrontPic_Ponyta
+#define gMonBackPic_PonytaPatina gMonBackPic_Ponyta
+#endif
+    const u16 gMonPalette_RapidashPatina[] = INCGFX_U16("graphics/pokemon/rapidash/patina_normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_RapidashPatina[] = INCGFX_U16("graphics/pokemon/rapidash/patina_shiny.pal", ".gbapal");
+#if P_GBA_STYLE_SPECIES_GFX
+    const u32 gMonFrontPic_RapidashPatina[] = INCGFX_U32("graphics/pokemon/rapidash/anim_front.png", ".4bpp.smol");
+    const u32 gMonBackPic_RapidashPatina[] = INCGFX_U32("graphics/pokemon/rapidash/back.png", ".4bpp.smol");
+#else
+#define gMonFrontPic_RapidashPatina gMonFrontPic_Rapidash
+#define gMonBackPic_RapidashPatina gMonBackPic_Rapidash
+#endif
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Ponyta[] = INCGFX_U32("graphics/pokemon/ponyta/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Ponyta[] = INCGFX_U16("graphics/pokemon/ponyta/normal.pal", ".gbapal");
@@ -16985,6 +17003,10 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_PIDOVE
 
 #if P_FAMILY_BLITZLE
+    const u16 gMonPalette_BlitzlePatina[] = INCGFX_U16("graphics/pokemon/blitzle/patina_normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_BlitzlePatina[] = INCGFX_U16("graphics/pokemon/blitzle/patina_shiny.pal", ".gbapal");
+    const u16 gMonPalette_ZebstrikaPatina[] = INCGFX_U16("graphics/pokemon/zebstrika/patina_normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_ZebstrikaPatina[] = INCGFX_U16("graphics/pokemon/zebstrika/patina_shiny.pal", ".gbapal");
     const u32 gMonFrontPic_Blitzle[] = INCGFX_U32("graphics/pokemon/blitzle/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Blitzle[] = INCGFX_U16("graphics/pokemon/blitzle/normal.pal", ".gbapal");
     const u32 gMonBackPic_Blitzle[] = INCGFX_U32("graphics/pokemon/blitzle/back.png", ".4bpp.smol");
