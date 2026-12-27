@@ -728,6 +728,34 @@ static const u16 sGeodudeAlolaEggMoveLearnset[] = {
 #endif //P_FAMILY_GEODUDE
 
 #if P_FAMILY_PONYTA
+static const u16 sPonytaPatinaEggMoveLearnset[] = {
+    MOVE_EMBER,
+    MOVE_FIRE_SPIN,
+    MOVE_INCINERATE,
+    MOVE_FLAME_CHARGE,
+    MOVE_FLAME_WHEEL,
+    MOVE_MYSTICAL_FIRE,
+    MOVE_BLAZE_KICK,
+    MOVE_FLARE_BLITZ,
+    MOVE_WILL_O_WISP,
+    MOVE_WILD_CHARGE,
+    MOVE_YAWN,
+    MOVE_FEINT,
+    MOVE_HEAD_CHARGE,
+    MOVE_WISH,
+    MOVE_HEAL_BELL,
+    MOVE_ALLY_SWITCH,
+    MOVE_PARTING_SHOT,
+    MOVE_DESTINY_BOND,
+    MOVE_WAVE_CRASH,
+    MOVE_SWITCHEROO,
+    MOVE_DOUBLE_EDGE,
+    MOVE_JUMP_KICK,
+    MOVE_CURSE,
+    MOVE_HYPNOSIS,
+    MOVE_UNAVAILABLE,
+};
+
 static const u16 sPonytaEggMoveLearnset[] = {
     MOVE_FLAME_WHEEL,
     MOVE_THRASH,
@@ -4310,6 +4338,22 @@ static const u16 sPidoveEggMoveLearnset[] = {
 #endif //P_FAMILY_PIDOVE
 
 #if P_FAMILY_BLITZLE
+static const u16 sBlitzlePatinaEggMoveLearnset[] = {
+    MOVE_SAND_ATTACK,
+    MOVE_DOUBLE_KICK,
+    MOVE_SCREECH,
+    MOVE_DOUBLE_EDGE,
+    MOVE_SHOCK_WAVE,
+    MOVE_ENDURE,
+    MOVE_HEAD_CHARGE,
+    MOVE_BLAZE_KICK,
+    MOVE_JUMP_KICK,
+    MOVE_PURSUIT,
+    MOVE_LASH_OUT,
+    MOVE_ROTOTILLER,
+    MOVE_UNAVAILABLE,
+};
+
 static const u16 sBlitzleEggMoveLearnset[] = {
     MOVE_ME_FIRST,
     MOVE_TAKE_DOWN,

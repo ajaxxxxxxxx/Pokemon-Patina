@@ -10711,9 +10711,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Ponyta,
             gShinyOverworldPalette_Ponyta
         )
-        .levelUpLearnset = sPonytaLevelUpLearnset,
-        .teachableLearnset = sPonytaTeachableLearnset,
-        .eggMoveLearnset = sPonytaEggMoveLearnset,
+        .levelUpLearnset = sPonytaPatinaLevelUpLearnset,
+        .teachableLearnset = sPonytaPatinaTeachableLearnset,
+        .eggMoveLearnset = sPonytaPatinaEggMoveLearnset,
         .formSpeciesIdTable = sPonytaFormSpeciesIdTable,
         .evolutions = EVOLUTION({EVO_LEVEL, 40, SPECIES_RAPIDASH_PATINA}),
         .isPatinianForm = TRUE,
@@ -10782,8 +10782,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Rapidash,
             gShinyOverworldPalette_Rapidash
         )
-        .levelUpLearnset = sRapidashLevelUpLearnset,
-        .teachableLearnset = sRapidashTeachableLearnset,
+        .levelUpLearnset = sRapidashPatinaLevelUpLearnset,
+        .teachableLearnset = sRapidashPatinaTeachableLearnset,
+        .eggMoveLearnset = sPonytaPatinaEggMoveLearnset,
         .formSpeciesIdTable = sRapidashFormSpeciesIdTable,
         .isPatinianForm = TRUE,
     },

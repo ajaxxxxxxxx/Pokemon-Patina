@@ -2367,10 +2367,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             gOverworldPalette_Blitzle,
             gShinyOverworldPalette_Blitzle
         )
+        .eggMoveLearnset = sBlitzlePatinaEggMoveLearnset,
         .formSpeciesIdTable = sPatinaBLITZLEForms,
-        .levelUpLearnset = sBlitzleLevelUpLearnset,
-        .teachableLearnset = sBlitzleTeachableLearnset,
-        .eggMoveLearnset = sBlitzleEggMoveLearnset,
+        .levelUpLearnset = sBlitzlePatinaLevelUpLearnset,
+        .teachableLearnset = sBlitzlePatinaTeachableLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 27, SPECIES_ZEBSTRIKA_PATINA}),
         .isPatinianForm = TRUE,
     },
@@ -2438,9 +2438,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             gOverworldPalette_Zebstrika,
             gShinyOverworldPalette_Zebstrika
         )
+        .eggMoveLearnset = sBlitzlePatinaEggMoveLearnset,
         .formSpeciesIdTable = sPatinaZEBSTRIKAForms,
-        .levelUpLearnset = sZebstrikaLevelUpLearnset,
-        .teachableLearnset = sZebstrikaTeachableLearnset,
+        .levelUpLearnset = sZebstrikaPatinaLevelUpLearnset,
+        .teachableLearnset = sZebstrikaPatinaTeachableLearnset,
         .isPatinianForm = TRUE,
     },
 #endif //P_FAMILY_BLITZLE
