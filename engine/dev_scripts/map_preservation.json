@@ -1,0 +1,199 @@
+{
+  "scope": "Batch 1 cleanup classification only. Preserve source maps, shared layouts, tilesets and scripts. No runtime region changes.",
+  "protected": {
+    "Starter area": [
+      "LittlerootTown",
+      "Route101",
+      "LittlerootTown_BrendansHouse_1F",
+      "LittlerootTown_BrendansHouse_2F",
+      "LittlerootTown_MaysHouse_1F",
+      "LittlerootTown_MaysHouse_2F",
+      "LittlerootTown_ProfessorBirchsLab"
+    ],
+    "Healing lobby": [
+      "OldaleTown_PokemonCenter_1F",
+      "DewfordTown_PokemonCenter_1F",
+      "LavaridgeTown_PokemonCenter_1F",
+      "FallarborTown_PokemonCenter_1F",
+      "VerdanturfTown_PokemonCenter_1F",
+      "PacifidlogTown_PokemonCenter_1F",
+      "PetalburgCity_PokemonCenter_1F",
+      "SlateportCity_PokemonCenter_1F",
+      "MauvilleCity_PokemonCenter_1F",
+      "RustboroCity_PokemonCenter_1F",
+      "FortreeCity_PokemonCenter_1F",
+      "LilycoveCity_PokemonCenter_1F",
+      "MossdeepCity_PokemonCenter_1F",
+      "SootopolisCity_PokemonCenter_1F",
+      "EverGrandeCity_PokemonLeague_1F",
+      "EverGrandeCity_PokemonCenter_1F",
+      "BattleFrontier_PokemonCenter_1F"
+    ],
+    "Multiplayer": [
+      "OldaleTown_PokemonCenter_2F",
+      "DewfordTown_PokemonCenter_2F",
+      "LavaridgeTown_PokemonCenter_2F",
+      "FallarborTown_PokemonCenter_2F",
+      "VerdanturfTown_PokemonCenter_2F",
+      "PacifidlogTown_PokemonCenter_2F",
+      "PetalburgCity_PokemonCenter_2F",
+      "SlateportCity_PokemonCenter_2F",
+      "MauvilleCity_PokemonCenter_2F",
+      "RustboroCity_PokemonCenter_2F",
+      "FortreeCity_PokemonCenter_2F",
+      "LilycoveCity_PokemonCenter_2F",
+      "MossdeepCity_PokemonCenter_2F",
+      "SootopolisCity_PokemonCenter_2F",
+      "SootopolisCity_MysteryEventsHouse_1F",
+      "SootopolisCity_MysteryEventsHouse_B1F",
+      "EverGrandeCity_PokemonCenter_2F",
+      "EverGrandeCity_PokemonLeague_2F",
+      "BattleColosseum_2P",
+      "TradeCenter",
+      "RecordCorner",
+      "BattleColosseum_4P",
+      "UnionRoom",
+      "BattleFrontier_PokemonCenter_2F"
+    ],
+    "Retail and trade": [
+      "OldaleTown_Mart",
+      "LavaridgeTown_HerbShop",
+      "LavaridgeTown_Mart",
+      "FallarborTown_Mart",
+      "VerdanturfTown_Mart",
+      "PetalburgCity_Mart",
+      "SlateportCity_Mart",
+      "MauvilleCity_BikeShop",
+      "MauvilleCity_Mart",
+      "RustboroCity_Mart",
+      "FortreeCity_Mart",
+      "FortreeCity_DecorationShop",
+      "LilycoveCity_UnusedMart",
+      "LilycoveCity_DepartmentStore_1F",
+      "LilycoveCity_DepartmentStore_2F",
+      "LilycoveCity_DepartmentStore_3F",
+      "LilycoveCity_DepartmentStore_4F",
+      "LilycoveCity_DepartmentStore_5F",
+      "LilycoveCity_DepartmentStoreRooftop",
+      "LilycoveCity_DepartmentStoreElevator",
+      "MossdeepCity_Mart",
+      "SootopolisCity_Mart",
+      "Route104_PrettyPetalFlowerShop",
+      "BattleFrontier_Mart",
+      "Route104_PrototypePrettyPetalFlowerShop",
+      "Route109_SeashoreHouse",
+      "Route113_GlassWorkshop",
+      "Route124_DivingTreasureHuntersHouse"
+    ],
+    "Protected - Gym": [
+      "DewfordTown_Gym",
+      "LavaridgeTown_Gym_1F",
+      "LavaridgeTown_Gym_B1F",
+      "PetalburgCity_Gym",
+      "MauvilleCity_Gym",
+      "RustboroCity_Gym",
+      "FortreeCity_Gym",
+      "MossdeepCity_Gym",
+      "SootopolisCity_Gym_1F",
+      "SootopolisCity_Gym_B1F"
+    ],
+    "Protected - Day Care": [
+      "Route117_PokemonDayCare"
+    ],
+    "Protected - Safari": [
+      "Route121_SafariZoneEntrance",
+      "SafariZone_Northwest",
+      "SafariZone_North",
+      "SafariZone_Southwest",
+      "SafariZone_South",
+      "SafariZone_RestHouse",
+      "SafariZone_Northeast",
+      "SafariZone_Southeast",
+      "SafariZone_Center_Frlg",
+      "SafariZone_East_Frlg",
+      "SafariZone_North_Frlg",
+      "SafariZone_West_Frlg",
+      "SafariZone_Center_RestHouse_Frlg",
+      "SafariZone_East_RestHouse_Frlg",
+      "SafariZone_North_RestHouse_Frlg",
+      "SafariZone_West_RestHouse_Frlg",
+      "SafariZone_SecretHouse_Frlg",
+      "FuchsiaCity_SafariZone_Entrance_Frlg",
+      "FuchsiaCity_SafariZone_Office_Frlg"
+    ],
+    "Patina template - Gym": [
+      "ViridianCity_Gym_Frlg",
+      "PewterCity_Gym_Frlg",
+      "CeruleanCity_Gym_Frlg",
+      "VermilionCity_Gym_Frlg",
+      "CeladonCity_Gym_Frlg",
+      "FuchsiaCity_Gym_Frlg",
+      "CinnabarIsland_Gym_Frlg",
+      "SaffronCity_Gym_Frlg"
+    ],
+    "Patina template - Day Care": [
+      "Route5_PokemonDayCare_Frlg",
+      "FourIsland_PokemonDayCare_Frlg"
+    ],
+    "Demo": [
+      "PatinaLabDemo",
+      "PatinaWilddemo",
+      "PatinaClearing"
+    ]
+  },
+  "transitional": [
+    "InsideOfTruck"
+  ],
+  "patina_imports": {
+    "ViridianCity_Gym_Frlg": {
+      "target_region": "REGION_PATINA",
+      "source_layout": "LAYOUT_VIRIDIAN_CITY_GYM",
+      "status": "template"
+    },
+    "PewterCity_Gym_Frlg": {
+      "target_region": "REGION_PATINA",
+      "source_layout": "LAYOUT_PEWTER_CITY_GYM",
+      "status": "template"
+    },
+    "CeruleanCity_Gym_Frlg": {
+      "target_region": "REGION_PATINA",
+      "source_layout": "LAYOUT_CERULEAN_CITY_GYM",
+      "status": "template"
+    },
+    "VermilionCity_Gym_Frlg": {
+      "target_region": "REGION_PATINA",
+      "source_layout": "LAYOUT_VERMILION_CITY_GYM",
+      "status": "template"
+    },
+    "CeladonCity_Gym_Frlg": {
+      "target_region": "REGION_PATINA",
+      "source_layout": "LAYOUT_CELADON_CITY_GYM",
+      "status": "template"
+    },
+    "FuchsiaCity_Gym_Frlg": {
+      "target_region": "REGION_PATINA",
+      "source_layout": "LAYOUT_FUCHSIA_CITY_GYM",
+      "status": "template"
+    },
+    "CinnabarIsland_Gym_Frlg": {
+      "target_region": "REGION_PATINA",
+      "source_layout": "LAYOUT_CINNABAR_ISLAND_GYM",
+      "status": "template"
+    },
+    "SaffronCity_Gym_Frlg": {
+      "target_region": "REGION_PATINA",
+      "source_layout": "LAYOUT_SAFFRON_CITY_GYM",
+      "status": "template"
+    },
+    "Route5_PokemonDayCare_Frlg": {
+      "target_region": "REGION_PATINA",
+      "source_layout": "LAYOUT_ROUTE5_POKEMON_DAY_CARE",
+      "status": "template"
+    },
+    "FourIsland_PokemonDayCare_Frlg": {
+      "target_region": "REGION_PATINA",
+      "source_layout": "LAYOUT_FOUR_ISLAND_POKEMON_DAY_CARE",
+      "status": "template"
+    }
+  }
+}
