@@ -2396,7 +2396,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .categoryName = _("Thunderbolt"),
         .height = 16,
         .weight = 795,
-        .description = COMPOUND_STRING(""),
+        .description = COMPOUND_STRING(
+            "The herd moves in remarkable coordination.\n"
+            "They help each other up steep slopes, using\n"
+            "thunderous hoof-strikes to carve paths\n"
+            "and drive away hostile Pokémon."),
         .pokemonScale = 259,
         .pokemonOffset = 1,
         .trainerScale = 296,

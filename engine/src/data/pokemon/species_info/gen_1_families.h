@@ -10673,7 +10673,11 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .categoryName = _("Fire Horse"),
         .height = 10,
         .weight = 300,
-        .description = COMPOUND_STRING(""),
+        .description = COMPOUND_STRING(
+            "It wanders dark depths where grasslands\n"
+            "once were, nibbling phantom grass.\n"
+            "Observations describe it as docile,\n"
+            "but difficult to sleep near."),
         .pokemonScale = 283,
         .pokemonOffset = 8,
         .trainerScale = 256,
@@ -10740,7 +10744,11 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .categoryName = _("Fire Horse"),
         .height = 17,
         .weight = 950,
-        .description = COMPOUND_STRING(""),
+        .description = COMPOUND_STRING(
+            "It gallops across the depths, roaming\n"
+            "a wide territory. It has been observed\n"
+            "guiding sad Pokémon safely across vast\n"
+            "distances. Slow to trust humans."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 289,
