@@ -2108,6 +2108,9 @@ u32 AI_GetSwitchinTerrain(enum BattlerId battler)
     case ABILITY_ENCHANTED_SURGE:
         newTerrain = B_TERRAIN_ENCHANTED;
         break;
+    case ABILITY_EERIE_SURGE:
+        newTerrain = B_TERRAIN_SPOOKY;
+        break;
     case ABILITY_GRASSY_SURGE:
         newTerrain = B_TERRAIN_GRASSY;
         break;

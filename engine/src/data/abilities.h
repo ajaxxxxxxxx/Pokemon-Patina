@@ -2666,6 +2666,20 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
     },
 
+    [ABILITY_EERIE_SURGE] =
+    {
+        .name = _("Eerie Surge"),
+        .description = COMPOUND_STRING("Sets Spooky Terrain on entry."),
+        .aiRating = 8,
+    },
+
+    [ABILITY_HERD_MENTALITY] =
+    {
+        .name = _("Herd Mentality"),
+        .description = COMPOUND_STRING("Guards allies, shares status."),
+        .aiRating = 6,
+    },
+
     [ABILITY_ENCHANTED_SURGE] =
     {
         .name = _("Enchanted Surge"),

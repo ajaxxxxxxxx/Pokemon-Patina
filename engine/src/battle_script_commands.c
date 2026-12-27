@@ -6887,6 +6887,78 @@ void RestoreBattlerOrderIndex(void)
     gBattlerOrderIndex = gBattleStruct->savedBattlerOrderIndex[gBattleStruct->savedBattlerOrderIndexCount];
 }
 
+// Called only by successful status scripts, before a berry can cure the source.
+// Loading an already statused party member never runs these scripts.
+void BS_TryHerdStatus(void)
+{
+    NATIVE_ARGS(u8 battler);
+    enum BattlerId source = GetBattlerForBattleScript(cmd->battler);
+    enum BattlerId holder = GetPartnerBattler(source);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+    if (gBattleStruct->herd.active || !IsDoubleBattle() || !IsBattlerAlive(holder)
+     || (gBattleMons[holder].status1 & STATUS1_ANY)
+     || GetBattlerAbilityIgnoreMoldBreaker(holder) != ABILITY_HERD_MENTALITY)
+        return;
+
+    u32 status = gBattleMons[source].status1;
+    enum MoveEffect effect;
+    if (status & STATUS1_SLEEP)
+        effect = MOVE_EFFECT_SLEEP;
+    else if (status & STATUS1_TOXIC_POISON)
+        effect = MOVE_EFFECT_TOXIC;
+    else if (status & STATUS1_POISON)
+        effect = MOVE_EFFECT_POISON;
+    else if (status & STATUS1_BURN)
+        effect = MOVE_EFFECT_BURN;
+    else if (status & STATUS1_PARALYSIS)
+        effect = MOVE_EFFECT_PARALYSIS;
+    else if (status & STATUS1_FREEZE)
+        effect = MOVE_EFFECT_FREEZE;
+    else if (status & STATUS1_FROSTBITE)
+        effect = MOVE_EFFECT_FROSTBITE;
+    else if (status & STATUS1_CORRODED)
+        effect = MOVE_EFFECT_CORRODED;
+    else
+        return;
+
+    enum BattlerId previousAbilityBattler = gBattlerAbility;
+    bool32 allowed = CanSetNonVolatileStatus(source, holder, ABILITY_NONE, ABILITY_HERD_MENTALITY, effect, CHECK_TRIGGER);
+    gBattlerAbility = previousAbilityBattler;
+    if (!allowed)
+        return;
+
+    gBattleStruct->herd.active = TRUE;
+    gBattleStruct->herd.scripting = gBattleScripting.battler;
+    gBattleStruct->herd.effect = gEffectBattler;
+    gBattleStruct->herd.ability = gBattlerAbility;
+    gBattleStruct->herd.statused = gBattleStruct->statusedBattler;
+    gBattleStruct->herd.inflicter = gBattleStruct->statusInflicterBattler;
+    gBattleStruct->herd.lastAbility = gLastUsedAbility;
+    gBattleStruct->herd.moveEffect = gBattleScripting.moveEffect;
+    gBattleStruct->herd.chooser = gBattleCommunication[MULTISTRING_CHOOSER];
+
+    gBattleScripting.battler = gBattlerAbility = gEffectBattler = holder;
+    gLastUsedAbility = ABILITY_HERD_MENTALITY;
+    gBattleScripting.moveEffect = effect;
+    BattleScriptPush(cmd->nextInstr);
+    gBattlescriptCurrInstr = BattleScript_HerdMentality;
+}
+
+void BS_RestoreHerdStatus(void)
+{
+    NATIVE_ARGS();
+    gBattleScripting.battler = gBattleStruct->herd.scripting;
+    gEffectBattler = gBattleStruct->herd.effect;
+    gBattlerAbility = gBattleStruct->herd.ability;
+    gBattleStruct->statusedBattler = gBattleStruct->herd.statused;
+    gBattleStruct->statusInflicterBattler = gBattleStruct->herd.inflicter;
+    gLastUsedAbility = gBattleStruct->herd.lastAbility;
+    gBattleScripting.moveEffect = gBattleStruct->herd.moveEffect;
+    gBattleCommunication[MULTISTRING_CHOOSER] = gBattleStruct->herd.chooser;
+    gBattleStruct->herd.active = FALSE;
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 void BS_SaveTarget(void)
 {
     NATIVE_ARGS();

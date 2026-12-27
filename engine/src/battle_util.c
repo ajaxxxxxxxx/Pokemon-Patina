@@ -3419,6 +3419,13 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_EERIE_SURGE:
+            if (shouldAbilityTrigger && TryChangeBattleTerrain(battler, B_TERRAIN_SPOOKY))
+            {
+                BattleScriptCall(BattleScript_EerieSurgeActivates);
+                effect++;
+            }
+            break;
         case ABILITY_GRASSY_SURGE:
             if (!shouldAbilityTrigger)
                 break;
@@ -8766,17 +8773,23 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct DamageCont
         modifier = UQ_4_12(1.0);
     }
 
-    if (((ctx->abilities[ctx->battlerDef] == ABILITY_WONDER_GUARD && modifier <= UQ_4_12(1.0) && !isPresentHealing)
+    bool32 herdGuard = ctx->battlerDef == GetPartnerBattler(ctx->battlerAtk)
+        && !IsBattleMoveStatus(ctx->move)
+        && (ctx->abilities[ctx->battlerAtk] == ABILITY_HERD_MENTALITY
+         || ctx->abilities[ctx->battlerDef] == ABILITY_HERD_MENTALITY);
+    if (herdGuard || (((ctx->abilities[ctx->battlerDef] == ABILITY_WONDER_GUARD && modifier <= UQ_4_12(1.0) && !isPresentHealing)
      || (ctx->abilities[ctx->battlerDef] == ABILITY_TELEPATHY && ctx->battlerDef == GetPartnerBattler(ctx->battlerAtk)))
-        && GetMovePower(ctx->move) != 0)
+        && GetMovePower(ctx->move) != 0))
     {
         modifier = UQ_4_12(0.0);
         ctx->abilityBlocked = TRUE;
         if (ctx->updateFlags)
         {
-            gLastUsedAbility = ctx->abilities[ctx->battlerDef];
+            enum BattlerId holder = herdGuard && ctx->abilities[ctx->battlerAtk] == ABILITY_HERD_MENTALITY
+                ? ctx->battlerAtk : ctx->battlerDef;
+            gLastUsedAbility = ctx->abilities[holder];
             AddBattlerMoveResultFlag(ctx->battlerDef, MOVE_RESULT_MISSED);
-            RecordAbilityBattle(ctx->battlerDef, gBattleMons[ctx->battlerDef].ability);
+            RecordAbilityBattle(holder, gBattleMons[holder].ability);
         }
     }
 
@@ -11285,6 +11298,7 @@ struct AccuracyCalc GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     enum BattlerId atkAlly = GetPartnerBattler(battlerAtk);
     switch (cv->abilities[atkAlly])
     {
+    case ABILITY_HERD_MENTALITY:
     case ABILITY_BURNING_BRIGHTLY:
     case ABILITY_VICTORY_STAR:
         if (IsBattlerAlive(atkAlly))

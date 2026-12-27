@@ -5373,7 +5373,9 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             }
             else if (hasPartner && AI_GetBattlerMoveTargetType(GetPartnerBattler(battlerAtk), aiData->partnerMove) == TARGET_FOES_AND_ALLY)
             {
-                if (aiData->abilities[battlerAtk] != ABILITY_TELEPATHY)
+                if (aiData->abilities[battlerAtk] != ABILITY_TELEPATHY
+                 && aiData->abilities[battlerAtk] != ABILITY_HERD_MENTALITY
+                 && aiData->abilities[GetPartnerBattler(battlerAtk)] != ABILITY_HERD_MENTALITY)
                   ADJUST_SCORE(ProtectChecks(battlerAtk, battlerDef, move, incomingMove));
             }
             break;

@@ -1045,6 +1045,8 @@ BattleScript_MoveEffectRest::
 	waitmessage B_WAIT_TIME_LONG
 	updatestatusicon BS_EFFECT_BATTLER
 	waitstate
+	callnative BS_TryHerdStatus
+	.byte BS_EFFECT_BATTLER
 	statusanimation BS_EFFECT_BATTLER
 	playanimation BS_EFFECT_BATTLER, B_ANIM_SIMPLE_HEAL
 	healthbarupdate BS_EFFECT_BATTLER
@@ -2185,6 +2187,8 @@ BattleScript_ToxicSpikesPoisoned::
 	statusanimation BS_SCRIPTING
 	updatestatusicon BS_SCRIPTING
 	waitstate
+	callnative BS_TryHerdStatus
+	.byte BS_SCRIPTING
 	return
 
 BattleScript_ToxicSpikesBadlyPoisoned::
@@ -2193,6 +2197,8 @@ BattleScript_ToxicSpikesBadlyPoisoned::
 	statusanimation BS_SCRIPTING
 	updatestatusicon BS_SCRIPTING
 	waitstate
+	callnative BS_TryHerdStatus
+	.byte BS_SCRIPTING
 	return
 
 BattleScript_StickyWebOnSwitchIn::
@@ -3042,6 +3048,8 @@ BattleScript_MoveEffectSleep::
 BattleScript_UpdateEffectStatusIconRet::
 	updatestatusicon BS_EFFECT_BATTLER
 	waitstate
+	callnative BS_TryHerdStatus
+	.byte BS_EFFECT_BATTLER
 	trytriggerstatusform
 	tryabilityonstatuschange
 	tryactivateitem BS_EFFECT_BATTLER, ACTIVATION_ON_STATUS_CHANGE
@@ -3054,6 +3062,8 @@ BattleScript_YawnMakesAsleep::
 	waitmessage B_WAIT_TIME_LONG
 	updatestatusicon BS_EFFECT_BATTLER
 	waitstate
+	callnative BS_TryHerdStatus
+	.byte BS_EFFECT_BATTLER
 	tryactivateitem BS_EFFECT_BATTLER, ACTIVATION_ON_STATUS_CHANGE
 	jumpfifsemiinvulnerable BS_EFFECT_BATTLER, STATE_SKY_DROP_TARGET, BattleScript_YawnEnd
 	makevisible BS_EFFECT_BATTLER
@@ -3543,6 +3553,14 @@ BattleScript_EnchantedSurgeActivates::
 	playanimation BS_SCRIPTING, B_ANIM_RESTORE_BG
 	call BattleScript_ActivateTerrainEffects
 	return
+BattleScript_EerieSurgeActivates::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_SPOOKY_TERRAIN_START
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_SCRIPTING, B_ANIM_RESTORE_BG
+	call BattleScript_ActivateTerrainEffects
+	return
 
 BattleScript_GrassySurgeActivates::
 	pause B_WAIT_TIME_SHORT
@@ -3944,6 +3962,12 @@ BattleScript_DancerActivates::
 	call BattleScript_AbilityPopUp
 	waitmessage B_WAIT_TIME_SHORT
 	jumptocalledmove TRUE
+
+BattleScript_HerdMentality::
+	call BattleScript_AbilityPopUp
+	setnonvolatilestatus TRIGGER_ON_ABILITY
+	callnative BS_RestoreHerdStatus
+	return
 
 BattleScript_SynchronizeActivates::
 	waitstate

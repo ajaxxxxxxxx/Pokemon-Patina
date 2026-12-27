@@ -2356,8 +2356,10 @@ static enum CancelerResult CancelerTargetFailure(struct BattleCalcValues *cv)
             {
                 gSpecialStatuses[cv->battlerDef].updateStallMons = TRUE;
                 AddBattlerMoveResultFlag(cv->battlerDef, MOVE_RESULT_FAILED);
-                gBattlerAbility = cv->battlerDef;
-                RecordAbilityBattle(cv->battlerDef, cv->abilities[cv->battlerDef]);
+                gBattlerAbility = cv->battlerDef == GetPartnerBattler(cv->battlerAtk)
+                    && cv->abilities[cv->battlerAtk] == ABILITY_HERD_MENTALITY
+                    ? cv->battlerAtk : cv->battlerDef;
+                RecordAbilityBattle(gBattlerAbility, cv->abilities[gBattlerAbility]);
                 BattleScriptCall(BattleScript_AbilityProtectedTarget);
                 return TargetAvoidedAttack(cv->battlerAtk, cv->battlerDef);
             }

@@ -753,6 +753,14 @@ struct BattleStruct
     enum BattlerId statusedBattler:4; // For Synchronize/Poison Puppeteer
     enum BattlerId statusInflicterBattler:4; // For Synchronize/Poison Puppeteer
     enum MoveEffect synchronizeStatus;
+    // Preserve the original status event while the partner runs its own script.
+    struct {
+        enum BattlerId scripting, effect, ability, statused, inflicter;
+        enum Ability lastAbility;
+        u16 moveEffect;
+        u8 chooser;
+        bool8 active;
+    } herd;
     u8 statChangeMoveAnim:1;
     u8 tidyUpActivates:1;
     u8 positiveAnimPlayed:1;
