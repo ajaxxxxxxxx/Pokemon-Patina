@@ -314,6 +314,7 @@ static const u16 sPonytaFormSpeciesIdTable[] = {
 #if P_GALARIAN_FORMS
     SPECIES_PONYTA_GALAR,
 #endif
+    SPECIES_PONYTA_PATINA,
     FORM_SPECIES_END,
 };
 
@@ -322,6 +323,7 @@ static const u16 sRapidashFormSpeciesIdTable[] = {
 #if P_GALARIAN_FORMS
     SPECIES_RAPIDASH_GALAR,
 #endif
+    SPECIES_RAPIDASH_PATINA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_PONYTA
@@ -2965,5 +2967,17 @@ static const u16 sPatinaCOMBEEForms[] = {
 static const u16 sPatinaVESPIQUENForms[] = {
     SPECIES_VESPIQUEN,
     SPECIES_VESPIQUEN_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaBLITZLEForms[] = {
+    SPECIES_BLITZLE,
+    SPECIES_BLITZLE_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPatinaZEBSTRIKAForms[] = {
+    SPECIES_ZEBSTRIKA,
+    SPECIES_ZEBSTRIKA_PATINA,
     FORM_SPECIES_END,
 };
