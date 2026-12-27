@@ -5752,6 +5752,19 @@ static const u16 sOranguruEggMoveLearnset[] = {
 
 #if P_FAMILY_PASSIMIAN
 static const u16 sPassimianEggMoveLearnset[] = {
+    MOVE_ENCORE,
+    MOVE_AFTER_YOU,
+    MOVE_WIDE_GUARD,
+    MOVE_FOLLOW_ME,
+    MOVE_ALLY_SWITCH,
+    MOVE_CIRCLE_THROW,
+    MOVE_LOW_KICK,
+    MOVE_ASSURANCE,
+    MOVE_TRAILBLAZE,
+    MOVE_ACROBATICS,
+    MOVE_U_TURN,
+    MOVE_WORK_UP,
+    MOVE_BULLDOZE,
     MOVE_SEISMIC_TOSS,
     MOVE_VITAL_THROW,
     MOVE_QUICK_GUARD,
