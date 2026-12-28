@@ -5517,6 +5517,7 @@ struct BallData
 static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallData *ball)
 {
     u32 i;
+    const u32 netMultiplier = B_NET_BALL_MODIFIER >= GEN_7 ? 350 : 300;
     enum PokeBall ballId = ItemIdToBallId(gLastUsedItem);
     struct BattlePokemon *battleMon = &gBattleMons[wildMonBattler];
 
@@ -5549,8 +5550,16 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
         ball->guaranteedCapture = TRUE;
         break;
     case BALL_NET:
-        if (IS_BATTLER_ANY_TYPE(wildMonBattler, TYPE_WATER, TYPE_BUG))
-            ball->multiplier = B_NET_BALL_MODIFIER >= GEN_7 ? 350 : 300;
+        if (IS_BATTLER_ANY_TYPE(wildMonBattler, TYPE_WATER, TYPE_BUG, TYPE_FLYING))
+            ball->multiplier = netMultiplier;
+        break;
+    case BALL_SPORT:
+        if (IS_BATTLER_ANY_TYPE(wildMonBattler, TYPE_FLYING, TYPE_FIGHTING))
+            ball->multiplier = netMultiplier;
+        break;
+    case BALL_SAFARI:
+        if (IS_BATTLER_ANY_TYPE(wildMonBattler, TYPE_GRASS, TYPE_NORMAL, TYPE_FLYING, TYPE_BUG))
+            ball->multiplier = netMultiplier;
         break;
     case BALL_NEST:
         ball->multiplier = 100;
@@ -5574,7 +5583,9 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
         break;
     case BALL_DUSK:
         i = GetTimeOfDay();
-        if (i == TIME_EVENING || i == TIME_NIGHT || gMapHeader.cave || gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
+        if (i == TIME_EVENING || i == TIME_NIGHT
+            || gMapHeader.cave || gMapHeader.mapType == MAP_TYPE_UNDERGROUND
+            || IS_BATTLER_ANY_TYPE(wildMonBattler, TYPE_GHOST, TYPE_DARK))
             ball->multiplier = (B_DUSK_BALL_MODIFIER >= GEN_7 ? 300 : 350);
         break;
     case BALL_TIMER:
@@ -5619,6 +5630,11 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
         break;
     case BALL_MOON:
     {
+        if (IS_BATTLER_OF_TYPE(wildMonBattler, TYPE_COSMIC))
+        {
+            ball->multiplier = 400;
+            break;
+        }
         const struct Evolution *evolutions = GetSpeciesEvolutions(battleMon->species);
         if (evolutions == NULL)
             break;
@@ -5683,8 +5699,10 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
         }
         break;
     case BALL_DREAM:
-        if (B_DREAM_BALL_MODIFIER >= GEN_8 && (battleMon->status1 & STATUS1_SLEEP || (GetBattlerAbilityIgnoreMoldBreaker(wildMonBattler) == ABILITY_COMATOSE)))
-            ball->multiplier = 400;
+        if ((battleMon->status1 & STATUS1_SLEEP)
+            || GetBattlerAbilityIgnoreMoldBreaker(wildMonBattler) == ABILITY_COMATOSE
+            || IS_BATTLER_ANY_TYPE(wildMonBattler, TYPE_FAIRY, TYPE_MAGIC, TYPE_DARK, TYPE_GHOST))
+            ball->multiplier = netMultiplier;
         break;
     case BALL_BEAST:
         ball->multiplier = 410;

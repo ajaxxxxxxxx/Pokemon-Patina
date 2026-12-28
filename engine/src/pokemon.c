@@ -4903,7 +4903,8 @@ s32 CalculateFriendshipBonuses(struct Pokemon *mon, s32 modifier, enum HoldEffec
     if (modifier == 0)
         return bonus;
 
-    if (GetMonData(mon, MON_DATA_POKEBALL) == BALL_LUXURY)
+    enum PokeBall ball = GetMonData(mon, MON_DATA_POKEBALL);
+    if (ball == BALL_LUXURY || ball == BALL_PREMIER || ball == BALL_CHERISH)
         bonus += ITEM_FRIENDSHIP_LUXURY_BONUS;
 
     if (GetMonData(mon, MON_DATA_MET_LOCATION) == GetCurrentRegionMapSectionId())

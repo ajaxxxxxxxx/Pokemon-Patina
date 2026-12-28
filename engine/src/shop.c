@@ -1,4 +1,6 @@
 #include "global.h"
+#include "event_data.h"
+#include "constants/flags.h"
 #include "bg.h"
 #include "data.h"
 #include "decompress.h"
@@ -575,18 +577,40 @@ static void BuyMenuBuildListMenuTemplate(void)
 {
     u16 i;
 
-    sListMenuItems = Alloc((sMartInfo.itemCount + 1) * sizeof(*sListMenuItems));
-    sItemNames = Alloc((sMartInfo.itemCount + 1) * sizeof(*sItemNames));
+    bool32 addCherish = FALSE;
+
+    if (sMartInfo.martType == MART_TYPE_NORMAL && FlagGet(FLAG_PATINA_CORPORATE_ENDORSEMENT))
+    {
+        for (i = 0; i < sMartInfo.itemCount; i++)
+        {
+            if (sMartInfo.itemList[i] == ITEM_CHERISH_BALL)
+            {
+                addCherish = FALSE;
+                break;
+            }
+            if (sMartInfo.itemList[i] == ITEM_POKE_BALL)
+                addCherish = TRUE;
+        }
+    }
+
+    u16 totalItems = sMartInfo.itemCount + addCherish + 1; // Includes Cancel.
+    sListMenuItems = Alloc(totalItems * sizeof(*sListMenuItems));
+    sItemNames = Alloc(totalItems * sizeof(*sItemNames));
     for (i = 0; i < sMartInfo.itemCount; i++)
         BuyMenuSetListEntry(&sListMenuItems[i], sMartInfo.itemList[i], sItemNames[i]);
 
+    if (addCherish)
+    {
+        BuyMenuSetListEntry(&sListMenuItems[i], ITEM_CHERISH_BALL, sItemNames[i]);
+        i++;
+    }
     StringCopy(sItemNames[i], gText_Cancel2);
     sListMenuItems[i].name = sItemNames[i];
     sListMenuItems[i].id = LIST_CANCEL;
 
     gMultiuseListMenuTemplate = sShopBuyMenuListTemplate;
     gMultiuseListMenuTemplate.items = sListMenuItems;
-    gMultiuseListMenuTemplate.totalItems = sMartInfo.itemCount + 1;
+    gMultiuseListMenuTemplate.totalItems = totalItems;
     if (gMultiuseListMenuTemplate.totalItems > MAX_ITEMS_SHOWN)
         gMultiuseListMenuTemplate.maxShowed = MAX_ITEMS_SHOWN;
     else
@@ -678,14 +702,14 @@ static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)
 
 static void BuyMenuAddScrollIndicatorArrows(void)
 {
-    if (sShopData->scrollIndicatorsTaskId == TASK_NONE && sMartInfo.itemCount + 1 > MAX_ITEMS_SHOWN)
+    if (sShopData->scrollIndicatorsTaskId == TASK_NONE && gMultiuseListMenuTemplate.totalItems > MAX_ITEMS_SHOWN)
     {
         sShopData->scrollIndicatorsTaskId = AddScrollIndicatorArrowPairParameterized(
             SCROLL_ARROW_UP,
             172,
             12,
             148,
-            sMartInfo.itemCount - (MAX_ITEMS_SHOWN - 1),
+            gMultiuseListMenuTemplate.totalItems - MAX_ITEMS_SHOWN,
             TAG_SCROLL_ARROW,
             TAG_SCROLL_ARROW,
             &sShopData->scrollOffset);
