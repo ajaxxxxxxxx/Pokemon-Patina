@@ -169,6 +169,16 @@ def replace_field(b, field, value):
     if n!=1: raise ValueError("expected one field "+field)
     return b
 
+def insert_cap_dex_entry(nat, ident):
+    # The final Patina original remains the National Dex count sentinel.
+    boundary = "\n    // Patina originals\n"
+    if nat.count(boundary) != 1:
+        raise ValueError("missing or ambiguous Patina originals section")
+    entry = f"    NATIONAL_DEX_{ident},\n"
+    if entry in nat:
+        raise ValueError("duplicate National Dex entry " + ident)
+    return nat.replace(boundary, entry + boundary)
+
 def prepare(name, dex, learns):
     if name not in MANIFEST["approved"]:
         raise ValueError("species not approved: "+name)
@@ -199,11 +209,9 @@ def prepare(name, dex, learns):
         if "SPECIES_"+ident+"," in species and not mega: raise ValueError("duplicate species constant")
         if "SPECIES_"+ident+"," not in species:
             species = species.replace("    SPECIES_CUSTOM_END,", "    SPECIES_"+ident+",\n    SPECIES_CUSTOM_END,")
-        last = re.search(r"#define NATIONAL_DEX_COUNT  NATIONAL_DEX_(\w+)",nat)[1]
-        nat = nat.replace("    NATIONAL_DEX_"+last+",","    NATIONAL_DEX_"+last+",\n    NATIONAL_DEX_"+ident+",")
-        nat = nat.replace("#define NATIONAL_DEX_COUNT  NATIONAL_DEX_"+last,"#define NATIONAL_DEX_COUNT  NATIONAL_DEX_"+ident)
         files[speciespath]=species.encode()
-        if not mega: files[dexpath]=nat.encode()
+        if not mega:
+            files[dexpath] = insert_cap_dex_entry(nat, ident).encode()
     for field,key in (("HP","hp"),("Attack","atk"),("Defense","def"),("SpAttack","spa"),("SpDefense","spd"),("Speed","spe")):
         b=replace_field(b,"base"+field,str(data["baseStats"][key]))
     fields={
