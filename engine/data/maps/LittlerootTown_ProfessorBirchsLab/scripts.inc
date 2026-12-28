@@ -20,6 +20,7 @@ LittlerootTown_ProfessorBirchsLab_MapScripts::
 	@ 5: Received pokedex
 
 LittlerootTown_ProfessorBirchsLab_OnTransition:
+	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 0, Town00_LabSetup
 	call Common_EventScript_SetupRivalGfxId
 	call ProfBirch_EventScript_UpdateLocation
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout
@@ -49,6 +50,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout::
 	end
 
 LittlerootTown_ProfessorBirchsLab_OnWarp:
+	map_script_2 VAR_TEMP_2, 1, Town00_StarterTable
 	map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_SetPlayerPosForReceiveStarter
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForDexUpgrade
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForDexUpgrade
@@ -267,6 +269,7 @@ LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterLabForJohtoStarter:
 	step_end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide::
+	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 0, Town00_LabAdvice
 	lock
 	faceplayer
 	goto_if_ge VAR_BIRCH_LAB_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter
@@ -287,6 +290,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Cyndaquil::
+	goto_if_eq VAR_TEMP_2, 1, Town00_ChooseFennekin
 	release
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter
 	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_WalkInPlaceFasterRight
@@ -298,6 +302,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Cyndaquil::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Totodile::
+	goto_if_eq VAR_TEMP_2, 1, Town00_ChooseSquirtle
 	release
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter
 	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_WalkInPlaceFasterRight
@@ -309,6 +314,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Totodile::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Chikorita::
+	goto_if_eq VAR_TEMP_2, 1, Town00_ChooseGrookey
 	release
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter
 	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_WalkInPlaceFasterRight
@@ -461,6 +467,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter::
 	return
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Birch::
+	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 0, Town00_LabAdvice
 	lock
 	faceplayer
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_CanHaveAnyOneOfRarePokemon
@@ -992,3 +999,100 @@ LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
 	.string "we meet. I'll be waiting!\p"
 	.string "… … … … … …\n"
 	.string "… … … … … Click!$"
+
+@ Reuse the lab's three-ball table before the later Johto starter event.
+Town00_LabSetup:
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	setvar VAR_TEMP_2, 0
+	goto_if_eq VAR_PLAYER_ADVENTURE_READY, 1, Town00_LabDone
+	setmaplayoutindex LAYOUT_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB_WITH_TABLE
+	setvar VAR_TEMP_2, 1
+Town00_LabDone:
+	end
+
+Town00_StarterTable:
+	addobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL
+	addobject LOCALID_BIRCHS_LAB_TOTODILE_BALL
+	addobject LOCALID_BIRCHS_LAB_CHIKORITA_BALL
+	setobjectxy LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL, 8, 4
+	setobjectxy LOCALID_BIRCHS_LAB_TOTODILE_BALL, 9, 4
+	setobjectxy LOCALID_BIRCHS_LAB_CHIKORITA_BALL, 10, 4
+	end
+
+Town00_LabAdvice:
+	goto_if_eq VAR_PLAYER_ADVENTURE_READY, 1, Town00_LabFarewell
+	msgbox Town00_ChooseAdvice, MSGBOX_NPC
+	end
+Town00_LabFarewell:
+	msgbox Town00_GoOutside, MSGBOX_NPC
+	end
+
+Town00_ChooseFennekin:
+	lockall
+	msgbox Town00_AskFennekin, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Town00_CancelChoice
+	setvar VAR_0x8004, SPECIES_FENNEKIN
+	goto Town00_ReceiveStarter
+Town00_AskFennekin:
+	.string "Choose FENNEKIN as your partner?$"
+
+Town00_ChooseSquirtle:
+	lockall
+	msgbox Town00_AskSquirtle, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Town00_CancelChoice
+	setvar VAR_0x8004, SPECIES_SQUIRTLE
+	goto Town00_ReceiveStarter
+Town00_AskSquirtle:
+	.string "Choose SQUIRTLE as your partner?$"
+
+Town00_ChooseGrookey:
+	lockall
+	msgbox Town00_AskGrookey, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Town00_CancelChoice
+	setvar VAR_0x8004, SPECIES_GROOKEY
+	goto Town00_ReceiveStarter
+Town00_AskGrookey:
+	.string "Choose GROOKEY as your partner?$"
+
+Town00_ReceiveStarter:
+	goto_if_eq VAR_PLAYER_ADVENTURE_READY, 1, Town00_CancelChoice
+	getpartysize
+	goto_if_ge VAR_RESULT, PARTY_SIZE, Town00_NoSpace
+	checkitem ITEM_EXP_SHARE
+	goto_if_eq VAR_RESULT, TRUE, Town00_GivePartner
+	checkitemspace ITEM_EXP_SHARE
+	goto_if_eq VAR_RESULT, FALSE, Town00_NoSpace
+Town00_GivePartner:
+	givemon VAR_0x8004, 5
+	goto_if_ne VAR_RESULT, MON_GIVEN_TO_PARTY, Town00_NoSpace
+	setflag FLAG_SYS_POKEMON_GET
+	setvar VAR_TEMP_2, 0
+	removeobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL
+	removeobject LOCALID_BIRCHS_LAB_TOTODILE_BALL
+	removeobject LOCALID_BIRCHS_LAB_CHIKORITA_BALL
+	checkitem ITEM_EXP_SHARE
+	goto_if_eq VAR_RESULT, TRUE, Town00_Ready
+	giveitem ITEM_EXP_SHARE
+Town00_Ready:
+	setflag FLAG_PATINA_RECEIVED_EXP_SHARE
+	setvar VAR_PLAYER_ADVENTURE_READY, 1
+	setvar VAR_TOWN00_ENIGMA_PENDING, 1
+	msgbox Town00_GoOutside, MSGBOX_DEFAULT
+Town00_CancelChoice:
+	releaseall
+	end
+
+Town00_NoSpace:
+	msgbox Town00_SpaceText, MSGBOX_DEFAULT
+	goto Town00_CancelChoice
+
+Town00_ChooseAdvice:
+	.string "Choose a partner from the three\n"
+	.string "POKé BALLS on the table.$"
+Town00_GoOutside:
+	.string "The other recruits are waiting\n"
+	.string "just east of the lab.$"
+Town00_SpaceText:
+	.string "Make room in your party and BAG\n"
+	.string "before choosing a partner.$"

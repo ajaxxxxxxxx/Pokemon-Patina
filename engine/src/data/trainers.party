@@ -9935,22 +9935,22 @@ Magnemite
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_GRUNT_UNUSED ===
-Name: GRUNT
-Class: Team Magma
-Pic: Brendan
-Gender: Female
-Music: Aqua
+=== TRAINER_TOWN00_OPPORTUNIST ===
+Name: Opportun.
+Class: Rich Boy
+Pic: Rich Boy
+Gender: Male
+Music: Male
 Double Battle: No
-AI: Check Bad Move / Assume Stab
+AI: Check Bad Move
+Party Size: 1
 
-Wailmer
-Level: 31
+SPECIES_SQUIRTLE
+Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Zubat
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_TORRENT
 
 === TRAINER_GRUNT_MT_PYRE_4 ===
 Name: GRUNT
@@ -15950,29 +15950,39 @@ Bulbasaur
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_BRENDAN_PLACEHOLDER ===
-Name: BRENDAN
-Class: RS Protag
-Pic: Brendan
+=== TRAINER_TOWN00_OVERACHIEVER ===
+Name: Overach.
+Class: Youngster
+Pic: Youngster
 Gender: Male
 Music: Male
 Double Battle: No
+AI: Check Bad Move
+Party Size: 1
 
-Groudon
+SPECIES_FENNEKIN
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_BLAZE
 
-=== TRAINER_MAY_PLACEHOLDER ===
-Name: MAY
-Class: RS Protag
-Pic: Brendan
+=== TRAINER_TOWN00_NATURALIST ===
+Name: Naturalist
+Class: Lass
+Pic: Lass
 Gender: Female
-Music: Male
+Music: Female
 Double Battle: No
+AI: Check Bad Move
+Party Size: 1
 
-Kyogre
+SPECIES_GROOKEY
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Nature: NATURE_HARDY
+EVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: ABILITY_OVERGROW
 
 === TRAINER_PATINADEMO2_ACID_S1 ===
 Name: Corrosion
