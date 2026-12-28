@@ -30,15 +30,7 @@
       "flag": "0"
     }
   ],
-  "warp_events": [
-    {
-      "x": 7,
-      "y": 11,
-      "elevation": 3,
-      "dest_map": "MAP_EVER_GRANDE_CITY_CHAMPIONS_ROOM",
-      "dest_warp_id": "1"
-    }
-  ],
+  "warp_events": [],
   "coord_events": [],
   "bg_events": []
 }

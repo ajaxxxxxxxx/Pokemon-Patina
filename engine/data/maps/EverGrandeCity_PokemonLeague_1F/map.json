@@ -87,20 +87,6 @@
       "dest_warp_id": "0"
     },
     {
-      "x": 9,
-      "y": 1,
-      "elevation": 3,
-      "dest_map": "MAP_EVER_GRANDE_CITY_HALL5",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 10,
-      "y": 1,
-      "elevation": 3,
-      "dest_map": "MAP_EVER_GRANDE_CITY_HALL5",
-      "dest_warp_id": "0"
-    },
-    {
       "x": 1,
       "y": 7,
       "elevation": 4,

@@ -524,31 +524,10 @@
       "dest_warp_id": "0"
     },
     {
-      "x": 26,
-      "y": 38,
-      "elevation": 0,
-      "dest_map": "MAP_SLATEPORT_CITY_STERNS_SHIPYARD_1F",
-      "dest_warp_id": "0"
-    },
-    {
       "x": 10,
       "y": 12,
       "elevation": 0,
       "dest_map": "MAP_SLATEPORT_CITY_BATTLE_TENT_LOBBY",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 4,
-      "y": 26,
-      "elevation": 0,
-      "dest_map": "MAP_SLATEPORT_CITY_POKEMON_FAN_CLUB",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 30,
-      "y": 26,
-      "elevation": 0,
-      "dest_map": "MAP_SLATEPORT_CITY_OCEANIC_MUSEUM_1F",
       "dest_warp_id": "0"
     },
     {
@@ -557,13 +536,6 @@
       "elevation": 0,
       "dest_map": "MAP_SLATEPORT_CITY_NAME_RATERS_HOUSE",
       "dest_warp_id": "0"
-    },
-    {
-      "x": 31,
-      "y": 26,
-      "elevation": 0,
-      "dest_map": "MAP_SLATEPORT_CITY_OCEANIC_MUSEUM_1F",
-      "dest_warp_id": "1"
     },
     {
       "x": 28,
@@ -578,13 +550,6 @@
       "elevation": 0,
       "dest_map": "MAP_SLATEPORT_CITY_HARBOR",
       "dest_warp_id": "2"
-    },
-    {
-      "x": 21,
-      "y": 44,
-      "elevation": 0,
-      "dest_map": "MAP_SLATEPORT_CITY_HOUSE",
-      "dest_warp_id": "0"
     }
   ],
   "coord_events": [
