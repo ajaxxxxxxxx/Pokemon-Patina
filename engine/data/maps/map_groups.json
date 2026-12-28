@@ -1,8 +1,9 @@
 {
   "group_order": [
     "a_Patina_Overworld",
-    "a_Patina_StartingTown",
+    "a_Patina_Town00_Start",
     "a_Patina_Demo",
+    "a_Patina_Routes",
     "zzz_Templates_Gyms",
     "zzz_Templates_Centers",
     "zzz_Templates_Shops",
@@ -52,13 +53,27 @@
     "MossdeepCity",
     "SootopolisCity",
     "EverGrandeCity",
-    "LittlerootTown",
     "OldaleTown",
     "DewfordTown",
     "LavaridgeTown",
     "FallarborTown",
     "VerdanturfTown",
-    "PacifidlogTown",
+    "PacifidlogTown"
+  ],
+  "a_Patina_Town00_Start": [
+    "LittlerootTown",
+    "LittlerootTown_BrendansHouse_1F",
+    "LittlerootTown_BrendansHouse_2F",
+    "LittlerootTown_MaysHouse_1F",
+    "LittlerootTown_MaysHouse_2F",
+    "LittlerootTown_ProfessorBirchsLab"
+  ],
+  "a_Patina_Demo": [
+    "PatinaLabDemo",
+    "PatinaWilddemo",
+    "PatinaClearing"
+  ],
+  "a_Patina_Routes": [
     "Route101",
     "Route102",
     "Route103",
@@ -97,18 +112,6 @@
     "Underwater_Route129",
     "Underwater_Route105",
     "Underwater_Route125"
-  ],
-  "a_Patina_StartingTown": [
-    "LittlerootTown_BrendansHouse_1F",
-    "LittlerootTown_BrendansHouse_2F",
-    "LittlerootTown_MaysHouse_1F",
-    "LittlerootTown_MaysHouse_2F",
-    "LittlerootTown_ProfessorBirchsLab"
-  ],
-  "a_Patina_Demo": [
-    "PatinaLabDemo",
-    "PatinaWilddemo",
-    "PatinaClearing"
   ],
   "zzz_Templates_Gyms": [
     "DewfordTown_Gym",
