@@ -1,2 +1,2 @@
 suite=all
-request=map-cleanup-56e6ee4
+request=eeveelution-spell-z-move-exclusions-01

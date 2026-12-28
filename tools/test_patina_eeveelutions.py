@@ -32,9 +32,22 @@ for name in names:
     assert 'MOVE_LAST_RESORT' in levels[key], name
 
 spells = {b.split(']')[0] for b in (root / 'src/data/moves_info.h').read_text().split('\n    [')[1:] if '.spellMove = TRUE' in b}
-assert 'MOVE_CURSE' in spells
+# Match IsZMove's enum range, including signature Z-Moves and aliases.
+move_ids = (root / 'include/constants/moves.h').read_text()
+z_block = move_ids.split('FIRST_Z_MOVE =', 1)[1].split('LAST_Z_MOVE =', 1)[0]
+z_moves = set(re.findall(r'^\s*(MOVE_\w+)\b', z_block, re.MULTILINE))
+assert 'MOVE_SURPRISE' in z_moves & spells, 'Surprise! must remain a Spell Z-Move'
+
+# Add future non-Z signature Spells here only if unavailable to both species.
+exclusive_spells = set()
+assert exclusive_spells <= spells, exclusive_spells - spells
+required_spells = spells - z_moves - exclusive_spells
+assert 'MOVE_CURSE' in required_spells
 for key in ('JINXIEON', 'ZIRCEON'):
-    assert spells <= levels[key], (key, spells - levels[key])
+    assert required_spells <= levels[key], (key, required_spells - levels[key])
+    forbidden = (z_moves | exclusive_spells) & (levels[key] | set(pool[key]))
+    assert not forbidden, (key, forbidden)
+
 required = set('MOVE_HYPERSONIC MOVE_FINAL_GAMBIT MOVE_SELF_DESTRUCT MOVE_EXPLOSION MOVE_HEALING_WISH MOVE_MEMENTO MOVE_PARTING_SHOT MOVE_POWER_CHORD MOVE_HYPER_VOICE MOVE_PERISH_SONG'.split())
 banned = set('MOVE_BOOMBURST MOVE_BELLY_DRUM MOVE_FEINT MOVE_FEINT_ATTACK MOVE_FAKE_OUT MOVE_SUCKER_PUNCH MOVE_FEEDBACK MOVE_TORCH_SONG'.split())
 assert required <= levels['EXPLOUDEON']
