@@ -22,7 +22,7 @@ SINGLE_BATTLE_TEST("Patina Amplifier boosts Sound-type and sound-flagged moves o
         ASSUME(IsSoundMove(MOVE_EAR_SPLITTER));
         ASSUME(GetMoveType(MOVE_TACKLE) != TYPE_SOUND);
         ASSUME(!IsSoundMove(MOVE_TACKLE));
-        PLAYER(SPECIES_EXPLOUDEON) { Item(ITEM_EEVEEITE); Ability(ABILITY_AFTERMATH); }
+        PLAYER(SPECIES_MUSEON) { Item(ITEM_EEVEEITE); Ability(ABILITY_AFTERMATH); }
         OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA, hit: TRUE); MOVE(opponent, suppressed ? MOVE_GASTRO_ACID : MOVE_CELEBRATE); }
@@ -43,7 +43,7 @@ SINGLE_BATTLE_TEST("Patina Amplifier does not reduce incoming sound move damage"
     PARAMETRIZE { suppressed = TRUE; }
     PARAMETRIZE { suppressed = FALSE; }
     GIVEN {
-        PLAYER(SPECIES_EXPLOUDEON) { Ability(ABILITY_AFTERMATH); Item(ITEM_EEVEEITE); }
+        PLAYER(SPECIES_MUSEON) { Ability(ABILITY_AFTERMATH); Item(ITEM_EEVEEITE); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA, hit: TRUE); MOVE(opponent, suppressed ? MOVE_GASTRO_ACID : MOVE_CELEBRATE); }
@@ -60,7 +60,7 @@ SINGLE_BATTLE_TEST("Patina Amplifier does not bypass Soundproof for flagged move
     GIVEN {
         ASSUME(IsSoundMove(MOVE_HYPER_VOICE));
         ASSUME(!IsSoundMove(MOVE_PERCUSSION));
-        PLAYER(SPECIES_EXPLOUDEON) { Item(ITEM_EEVEEITE); }
+        PLAYER(SPECIES_MUSEON) { Item(ITEM_EEVEEITE); }
         OPPONENT(SPECIES_EXPLOUD) { Ability(ABILITY_SOUNDPROOF); }
     } WHEN {
         TURN { MOVE(player, MOVE_HYPER_VOICE, gimmick: GIMMICK_MEGA, hit: TRUE); }

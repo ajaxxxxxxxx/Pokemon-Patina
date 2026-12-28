@@ -33,7 +33,7 @@ TEST("Patina custom Eeveelutions breed down to Eevee with Ditto")
     PARAMETRIZE { parent = SPECIES_ZIRCEON; }
     PARAMETRIZE { parent = SPECIES_JINXIEON; }
     PARAMETRIZE { parent = SPECIES_LUNEON; }
-    PARAMETRIZE { parent = SPECIES_EXPLOUDEON; }
+    PARAMETRIZE { parent = SPECIES_MUSEON; }
     ZeroPlayerPartyMons();
     VarSet(VAR_TEMP_C, parent);
     RUN_OVERWORLD_SCRIPT(

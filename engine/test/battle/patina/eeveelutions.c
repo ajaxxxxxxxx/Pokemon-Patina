@@ -252,7 +252,7 @@ AI_SINGLE_BATTLE_TEST("Patina Amplifier AI applies one boost and weather penalti
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_OMNISCIENT);
         PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_EXPLOUDEON) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MUSEON) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); }
     } THEN {
@@ -283,7 +283,7 @@ SINGLE_BATTLE_TEST("Patina Electrify removes Amplifier eligibility from unflagge
     PARAMETRIZE { suppress = FALSE; }
     PARAMETRIZE { suppress = TRUE; }
     GIVEN {
-        PLAYER(SPECIES_EXPLOUDEON) { Speed(100); Item(ITEM_EEVEEITE); }
+        PLAYER(SPECIES_MUSEON) { Speed(100); Item(ITEM_EEVEEITE); }
         OPPONENT(SPECIES_MAGIKARP) { Speed(500); MaxHP(500); HP(500); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); MOVE(opponent, suppress ? MOVE_GASTRO_ACID : MOVE_CELEBRATE); }

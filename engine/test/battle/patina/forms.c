@@ -136,19 +136,19 @@ DOUBLE_BATTLE_TEST("Patina Auspex compares both living opponents' combined offen
     }
 }
 
-SINGLE_BATTLE_TEST("Patina Exploudeon Mega Evolves with Eeveeite from all base abilities")
+SINGLE_BATTLE_TEST("Patina Museon Mega Evolves with Eeveeite from all base abilities")
 {
     enum Ability ability;
     PARAMETRIZE { ability = ABILITY_AFTERMATH; }
     PARAMETRIZE { ability = ABILITY_SHEER_FORCE; }
     PARAMETRIZE { ability = ABILITY_RECKLESS; }
     GIVEN {
-        PLAYER(SPECIES_EXPLOUDEON) { Item(ITEM_EEVEEITE); Ability(ability); }
+        PLAYER(SPECIES_MUSEON) { Item(ITEM_EEVEEITE); Ability(ability); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA, hit: TRUE); }
     } THEN {
-        EXPECT_EQ(player->species, SPECIES_EXPLOUDEON_MEGA);
+        EXPECT_EQ(player->species, SPECIES_MUSEON_MEGA);
         EXPECT_EQ(player->ability, ABILITY_AMPLIFIER);
         EXPECT_EQ(player->types[0], TYPE_SOUND);
     }

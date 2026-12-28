@@ -1275,7 +1275,7 @@ static const struct LevelUpMove sLuneonLevelUpLearnset[] = {
     { LEVEL_UP_MOVE_END, 0 },
 };
 
-static const struct LevelUpMove sExploudeonLevelUpLearnset[] = {
+static const struct LevelUpMove sMuseonLevelUpLearnset[] = {
     { MOVE_PERCUSSION, 0 },
     { MOVE_TACKLE, 1 },
     { MOVE_TAIL_WHIP, 1 },

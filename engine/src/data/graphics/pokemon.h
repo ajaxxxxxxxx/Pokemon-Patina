@@ -27982,6 +27982,12 @@ const u32 gMonBackPic_PapileonMega[] = INCGFX_U32("graphics/pokemon/papileon/meg
 const u32 gMonFrontPic_PapileonMega[] = INCGFX_U32("graphics/pokemon/papileon/mega/anim_front_gba.png", ".4bpp.smol");
 const u32 gMonBackPic_PapileonMega[] = INCGFX_U32("graphics/pokemon/papileon/mega/back_gba.png", ".4bpp.smol");
 #endif
+const u32 gMonFrontPic_Museon[] = INCGFX_U32("graphics/pokemon/museon/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_Museon[] = INCGFX_U32("graphics/pokemon/museon/back.png", ".4bpp.smol");
+const u16 gMonPalette_Museon[] = INCGFX_U16("graphics/pokemon/museon/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Museon[] = INCGFX_U16("graphics/pokemon/museon/shiny.pal", ".gbapal");
+const u8 gMonIcon_Museon[] = INCGFX_U8("graphics/pokemon/museon/icon.png", ".4bpp.rlfast");
+
 const u32 gMonFrontPic_Familieon[] = INCGFX_U32("graphics/pokemon/familieon/anim_front.png", ".4bpp.smol");
 const u32 gMonBackPic_Familieon[] = INCGFX_U32("graphics/pokemon/familieon/back.png", ".4bpp.smol");
 const u16 gMonPalette_Familieon[] = INCGFX_U16("graphics/pokemon/familieon/normal.pal", ".gbapal");

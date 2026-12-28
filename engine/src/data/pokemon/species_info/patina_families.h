@@ -5246,7 +5246,7 @@
     },
 #endif // P_MEGA_EVOLUTIONS
 
-    [SPECIES_EXPLOUDEON] =
+    [SPECIES_MUSEON] =
     {
         .baseHP = 130,
         .baseAttack = 95,
@@ -5264,10 +5264,10 @@
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
         .abilities = { ABILITY_AFTERMATH, ABILITY_SHEER_FORCE, ABILITY_RECKLESS },
-        .bodyColor = BODY_COLOR_PURPLE,
-        .speciesName = _("Exploudeon"),
+        .bodyColor = BODY_COLOR_GREEN,
+        .speciesName = _("Museon"),
         .cryId = CRY_EEVEE,
-        .natDexNum = NATIONAL_DEX_EXPLOUDEON,
+        .natDexNum = NATIONAL_DEX_MUSEON,
         .categoryName = _("Crescendo"),
         .height = 10,
         .weight = 255,
@@ -5279,22 +5279,22 @@
         .pokemonOffset = 18,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Eevee,
-        .frontPicSize = MON_COORDS_SIZE(40, 48),
-        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 9 : 11,
+        .frontPic = gMonFrontPic_Museon,
+        .frontPicSize = MON_COORDS_SIZE(48, 48),
+        .frontPicYOffset = 10,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(1, 33),
             ANIMCMD_FRAME(0, 5),
         ),
         .frontAnimId = ANIM_V_STRETCH,
-        .backPic = gBattleAnimSpriteGfx_SubstituteBack,
-        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPic = gMonBackPic_Museon,
+        .backPicSize = MON_COORDS_SIZE(56, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_NONE,
-        .palette = gMonPalette_Eevee,
-        .shinyPalette = gMonShinyPalette_Eevee,
-        .iconSprite = gMonIcon_Eevee,
-        .iconPalIndex = 2,
+        .palette = gMonPalette_Museon,
+        .shinyPalette = gMonShinyPalette_Museon,
+        .iconSprite = gMonIcon_Museon,
+        .iconPalIndex = 4,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
         FOOTPRINT(Eevee)
@@ -5314,15 +5314,15 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sExploudeonLevelUpLearnset,
-        .teachableLearnset = sExploudeonTeachableLearnset,
+        .levelUpLearnset = sMuseonLevelUpLearnset,
+        .teachableLearnset = sMuseonTeachableLearnset,
         .eggMoveLearnset = sEeveeEggMoveLearnset,
-        .formSpeciesIdTable = sPatinaEXPLOUDEONMegaForms,
-        .formChangeTable = sPatinaEXPLOUDEONMegaChange,
+        .formSpeciesIdTable = sPatinaMUSEONMegaForms,
+        .formChangeTable = sPatinaMUSEONMegaChange,
     },
 
 #if P_MEGA_EVOLUTIONS
-    [SPECIES_EXPLOUDEON_MEGA] =
+    [SPECIES_MUSEON_MEGA] =
     {
         .baseHP = 130,
         .baseAttack = 135,
@@ -5341,9 +5341,9 @@
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
         .abilities = { ABILITY_AMPLIFIER, ABILITY_AMPLIFIER, ABILITY_AMPLIFIER },
         .bodyColor = BODY_COLOR_PURPLE,
-        .speciesName = _("Exploudeon"),
+        .speciesName = _("Museon"),
         .cryId = CRY_EEVEE,
-        .natDexNum = NATIONAL_DEX_EXPLOUDEON,
+        .natDexNum = NATIONAL_DEX_MUSEON,
         .categoryName = _("Crescendo"),
         .height = 11,
         .weight = 281,
@@ -5390,10 +5390,10 @@
             TRACKS_FOOT,
             sAnimTable_Following
         )
-        .levelUpLearnset = sExploudeonLevelUpLearnset,
-        .teachableLearnset = sExploudeonTeachableLearnset,
-        .formSpeciesIdTable = sPatinaEXPLOUDEONMegaForms,
-        .formChangeTable = sPatinaEXPLOUDEONMegaChange,
+        .levelUpLearnset = sMuseonLevelUpLearnset,
+        .teachableLearnset = sMuseonTeachableLearnset,
+        .formSpeciesIdTable = sPatinaMUSEONMegaForms,
+        .formChangeTable = sPatinaMUSEONMegaChange,
         .isMegaEvolution = TRUE,
     },
 #endif // P_MEGA_EVOLUTIONS

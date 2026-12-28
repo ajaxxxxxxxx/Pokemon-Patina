@@ -1134,3 +1134,10 @@ Asset: assets/Fusiondex/391.197.png
 Artist: dragodigitalstudios
 URL: https://www.fusiondex.org/sprite/pif/391.197/
 In-game asset: Litheon front, engine/graphics/pokemon/litheon/anim_front.png. Reindexed to shared Litheon slate/sandstone normal and lapis/pyrite shiny palettes, based on Golem index roles. Rear source assets/Fusiondex/391.197Back.png supplied by project owner but archived and not used in-game; rear artist not independently identified. Integrated at project owner's direction.
+
+Museon (base form) — Earthretha Fakemon Pack by NanaelJustice
+Source: https://www.pokecommunity.com/threads/earthretha-fakemon-pack.527306/
+Artist: https://nanaeljustice.carrd.co/
+Terms: Free to use with credits. Credit NanaelJustice and Earthretha Fakemon Pack. Excluded from Patina's CC0 grant.
+Assets: MUSEON.png from Front, Back, Front shiny, Back shiny and Icons.
+Conversion: Removed 2x scaling, placed battle art on 64x64 canvases, repeated the static front frame, paired normal/shiny colors by index, and stacked two 32x32 icon frames using icon palette 4.

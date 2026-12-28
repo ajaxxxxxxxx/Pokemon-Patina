@@ -36,7 +36,7 @@ ability_slots = {
     'ZIRCEON': ('STURDY', 'MIRROR_ARMOR', 'STARFALL'),
     'JINXIEON': ('PRANKSTER', 'MAGICIAN', 'MAGIC_GUARD'),
     'LUNEON': ('FRIEND_GUARD', 'REGENERATOR', 'SYNCHRONIZE'),
-    'EXPLOUDEON': ('AFTERMATH', 'SHEER_FORCE', 'RECKLESS'),
+    'MUSEON': ('AFTERMATH', 'SHEER_FORCE', 'RECKLESS'),
     'GLACEON_MEGA': ('SNOW_CLOAK', 'SNOW_CLOAK', 'SNOW_CLOAK'),
 }
 for key, expected in ability_slots.items():
@@ -53,7 +53,7 @@ for key, expected in ability_slots.items():
 generator = (root / 'tools/learnset_helpers/make_teachables.py').read_text()
 inherit = re.search(r'for species in (\[.*?\]):\s+all_learnables\[species\] = sorted\(set\(all_learnables\["EEVEE"\]\)', generator)
 assert inherit
-names = 'Familieon Champeon Zephyreon Noxeon Loameon Litheon Papileon Spectreon Ferreon Drakeon Erodeon Zirceon Jinxieon Luneon Exploudeon'.split()
+names = 'Familieon Champeon Zephyreon Noxeon Loameon Litheon Papileon Spectreon Ferreon Drakeon Erodeon Zirceon Jinxieon Luneon Museon'.split()
 levels = {}
 for name in names:
     key = name.upper()
@@ -90,10 +90,10 @@ for key in ('JINXIEON', 'ZIRCEON'):
 
 required = set('MOVE_HYPERSONIC MOVE_FINAL_GAMBIT MOVE_SELF_DESTRUCT MOVE_EXPLOSION MOVE_HEALING_WISH MOVE_MEMENTO MOVE_PARTING_SHOT MOVE_POWER_CHORD MOVE_HYPER_VOICE MOVE_PERISH_SONG'.split())
 banned = set('MOVE_BOOMBURST MOVE_BELLY_DRUM MOVE_FEINT MOVE_FEINT_ATTACK MOVE_FAKE_OUT MOVE_SUCKER_PUNCH MOVE_FEEDBACK MOVE_TORCH_SONG'.split())
-assert required <= levels['EXPLOUDEON']
-assert not banned.intersection(levels['EXPLOUDEON'])
-assert not banned.intersection(pool['EXPLOUDEON'])
-assert banned <= set(excluded['EXPLOUDEON'])
+assert required <= levels['MUSEON']
+assert not banned.intersection(levels['MUSEON'])
+assert not banned.intersection(pool['MUSEON'])
+assert banned <= set(excluded['MUSEON'])
 assert {'MOVE_MOONLIGHT', 'MOVE_COSMIC_RAY', 'MOVE_METEOR_SHOWER'} <= levels['LUNEON']
 
 print('Patina Eeveelution learnsets and ability slots passed.')

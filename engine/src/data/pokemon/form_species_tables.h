@@ -2924,10 +2924,10 @@ static const u16 sPatinaLUNEONMegaForms[] = {
     FORM_SPECIES_END,
 };
 
-static const u16 sPatinaEXPLOUDEONMegaForms[] = {
-    SPECIES_EXPLOUDEON,
+static const u16 sPatinaMUSEONMegaForms[] = {
+    SPECIES_MUSEON,
 #if P_MEGA_EVOLUTIONS
-    SPECIES_EXPLOUDEON_MEGA,
+    SPECIES_MUSEON_MEGA,
 #endif
     FORM_SPECIES_END,
 };

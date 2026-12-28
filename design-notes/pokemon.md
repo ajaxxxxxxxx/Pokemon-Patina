@@ -88,7 +88,7 @@ Precision Sting supports low-power utility and status attacks. Preserve original
 
 ## Eeveelutions
 
-Twenty-three Eeveelutions now represent all Patina types: the original eighteen, Acid, Crystal, Magic, Cosmic, and Sound. Every evolution has 525 BST using the traditional permutation of 130,110,95,65,65,60. Eevee's base mechanics are unchanged except for its expanded evolution routes. Collect one of each evolution for Eeveeite; see [sidequests](sidequests.md). All twenty-three Mega Eeveelutions retain monotype and have 625 BST; Zirceon, Jinxieon, Luneon and Exploudeon use the traditional permutation for their base forms.
+Twenty-three Eeveelutions now represent all Patina types: the original eighteen, Acid, Crystal, Magic, Cosmic, and Sound. Every evolution has 525 BST using the traditional permutation of 130,110,95,65,65,60. Eevee's base mechanics are unchanged except for its expanded evolution routes. Collect one of each evolution for Eeveeite; see [sidequests](sidequests.md). All twenty-three Mega Eeveelutions retain monotype and have 625 BST; Zirceon, Jinxieon, Luneon and Museon use the traditional permutation for their base forms.
 
 | Pokemon | Type | Evolution method / status | Stats / ability notes |
 |---|---|---|---|
@@ -114,7 +114,7 @@ Twenty-three Eeveelutions now represent all Patina types: the original eighteen,
 | Zirceon | Crystal | Shiny Stone | **65/65/95/110/130/60 (525)**; Sturdy / Mirror Armor / HA Starfall |
 | Jinxieon | Magic | Dawn Stone (provisional) | **95/60/65/130/65/110 (525)**; Prankster / Magician / HA Magic Guard (approved) |
 | Luneon | Cosmic | Moon Stone | **110/60/130/65/95/65 (525)**; Friend Guard / Regenerator / HA Synchronize |
-| Exploudeon | Sound | High friendship + level up holding Metronome (provisional) | **130/95/65/65/60/110 (525)**; Aftermath / Sheer Force / HA Reckless (provisional HA) |
+| Museon | Sound | High friendship + level up holding Metronome (provisional) | **130/95/65/65/60/110 (525)**; Aftermath / Sheer Force / HA Reckless (provisional HA) |
 | Mega Familieon (Mega Eevee) | Normal | Eeveeite; established | **130/90/100/90/100/115 (625)**; Familial Bond |
 | Mega Vaporeon | Water | Established | 130/65/105/130/135/60 (625); Lightning Rod |
 | Mega Jolteon | Electric | Established | 65/65/85/125/125/160 (625); Huge Power |
@@ -137,7 +137,7 @@ Twenty-three Eeveelutions now represent all Patina types: the original eighteen,
 | Mega Zirceon | Crystal | Eeveeite | **65/65/125/145/165/60 (625)**; Spell Prism |
 | Mega Jinxieon | Magic | Eeveeite | **95/60/95/150/95/130 (625)**; Enchanted Surge (approved) |
 | Mega Luneon | Cosmic | Eeveeite | **110/70/180/95/105/65 (625)**; Auspex (provisional spread) |
-| Mega Exploudeon | Sound | Eeveeite | **130/135/65/125/60/110 (625)**; Amplifier (+40 Attack, +60 Sp. Attack; provisional spread) |
+| Mega Museon | Sound | Eeveeite | **130/135/65/125/60/110 (625)**; Amplifier (+40 Attack, +60 Sp. Attack; provisional spread) |
 
 **Jinxieon (approved name):** fast special Magic caster with Prankster, Magician or hidden Magic Guard; its Mega form sets Magic Terrain with Enchanted Surge. Both forms share a level-up learnset containing all 22 currently Spell-flagged moves, as well as existing support and Magic moves; inherited Eevee teachables and egg moves. Mega stats and abilities approved. Dawn Stone route retained. Custom normal/shiny palettes based on Galarian Rapidash, violet body and luminous mint/pink accent mane, shiny mint body and predominantly violet mane.
 
@@ -151,7 +151,7 @@ Additional owner-selected battle fronts: Charmite (151.48) and Charmoth (151.12)
 
 **Luneon (provisional name and stat distribution):** Moon Stone evolution, defensive Cosmic specialist. Friend Guard supports allies; Regenerator supports pivoting; hidden Synchronize reflects eligible status. Mega evolves with Eeveeite into Auspex. Preliminary learnset emphasizes Cosmic attacks, Moonlight, screens, Cosmic Power, Gravity, Meteor Shower, Wish and Lunar Blessing, with inherited Eevee teachables/egg moves. Flaeon 136.196a by fluttershy0471 is reindexed to custom muted indigo/lavender and bright meteor-trail colors, with a teal/pink shiny. Mega Luneon temporarily shares its front graphic; both use a Substitute rear placeholder. Litheon (391.197) and Mega Litheon (197.391) use a shared custom normal palette of slate and warm sandstone plus a lapis-lazuli/pyrite shiny palette, based on their prior Golem-derived index roles. They share a single 4bpp front per form for both graphics configs. Owner-supplied rear sources are archived as references; the in-game rear sprites are retired in favor of Substitute placeholders. [Battle art preview](../assets/previews/fusiondex-litheon-luneon.png).
 
-**Exploudeon:** Sound-type high-HP, fast attacker with Aftermath, Sheer Force, and proposed HA Reckless. Mega Exploudeon invests all +100 BST into mixed Attack and Sp. Attack, with Amplifier. The Metronome held-item friendship evolution is provisional. Its shared base/Mega learnset includes 27 of the currently sound-flagged moves: thematic non-signature ones subject to balance exclusions, including Bug Buzz and Metal Sound as vibrational/screeching coverage. Exclude Boomburst (balance), Grass Whistle (plant), Chatter, Relic Song, Sparkling Aria, Clanging Scales, Clangorous Soul, Overdrive, Eerie Spell, Torch Song (prior BST gate), Clangorous Soulblaze (Z move), and reserved Feedback (Whismur line/Chatot). Also learns physical Sound attacks, recoil moves including Hypersonic, low-HP moves Endure, Endeavor, Reversal and Flail, and self-fainting moves Self-Destruct, Explosion, Healing Wish, Memento and Final Gambit. Belly Drum, Boomburst, Feint, Feint Attack, Fake Out and Sucker Punch are excluded; self-fainting rather than feinting is the intended theme. Parting Shot remains as a thematic sound-flagged move. Front/overworld/icon art temporarily uses Eevee; rear uses Substitute pending owner-selected graphics.
+**Museon:** Sound-type high-HP, fast attacker with Aftermath, Sheer Force, and proposed HA Reckless. Mega Museon invests all +100 BST into mixed Attack and Sp. Attack, with Amplifier. The Metronome held-item friendship evolution is provisional. Its shared base/Mega learnset includes 27 of the currently sound-flagged moves: thematic non-signature ones subject to balance exclusions, including Bug Buzz and Metal Sound as vibrational/screeching coverage. Exclude Boomburst (balance), Grass Whistle (plant), Chatter, Relic Song, Sparkling Aria, Clanging Scales, Clangorous Soul, Overdrive, Eerie Spell, Torch Song (prior BST gate), Clangorous Soulblaze (Z move), and reserved Feedback (Whismur line/Chatot). Also learns physical Sound attacks, recoil moves including Hypersonic, low-HP moves Endure, Endeavor, Reversal and Flail, and self-fainting moves Self-Destruct, Explosion, Healing Wish, Memento and Final Gambit. Belly Drum, Boomburst, Feint, Feint Attack, Fake Out and Sucker Punch are excluded; self-fainting rather than feinting is the intended theme. Parting Shot remains as a thematic sound-flagged move. Front/overworld/icon art temporarily uses Eevee; rear uses Substitute pending owner-selected graphics.
 
 Names established: Familieon, Champeon, Zephyreon, Noxeon, Loameon, Litheon, Papileon, Spectreon, Ferreon, Drakeon and Zirceon. Jinxieon is the established Magic name. Erodeon is the provisional Acid name. The eleven earlier new base stat spreads and ability assignments are established; Zirceon is the twelfth, with the traditional 525/625 BST and an established ability and learnset direction; Jinxieon is the thirteenth, with approved abilities, Mega stat spread and complete Spell learnset. On friendship level-up, specific held items take priority, followed by poison or bad poison (Noxeon), Corroded (Erodeon), a Fairy move (Sylveon), then day/night (Espeon/Umbreon). Acid Rain alone does not qualify. Additional high-friendship level-up evolution routes in specialized Safari habitats for Noxeon, Loameon, Litheon, Papileon, Spectreon and Erodeon are planned; existing item/status routes remain available. See [Safari habitats](progression-and-player-access.md#specialized-safari-habitats) and [sidequests](sidequests.md#abandoned-eeveelutions). Mega Familieon uses one large Eevee surrounded by chibi Eeveelutions. All Eeveelutions share Eeveeite. Universal Wonder Guard is exploratory, not selected; its effectiveness varies sharply with type weaknesses. Mega Vaporeon cannot hold a separate held item with Eeveeite. Fur Coat Umbreon, terrain setters and weather setters require balance testing. Mega Sylveon's loss of Pixilate is an intentional tradeoff for Dazzling's team-wide protection against opposing priority moves.
 
@@ -242,3 +242,20 @@ Approved wording for the deliberately understated quest-clue item description: "
 - Proposed implementation: use existing ability and item suppression checks, avoid recursion in weather lookup, reconcile forms when the item is gained/lost or suppressed, and test switch-in/out, Knock Off, Trick, Magic Room, Embargo, Klutz, Gastro Acid, Neutralizing Gas and other Air Lock sources. Exact behavior under ability suppression versus item stat modifiers should follow the separation above; verify against engine conventions.
 
 Quest interaction: returning to the offending facility device with rescued Castform wearing the Weather Goggles allows it to permanently neutralize the device and clear the three persistent overworld weather anomalies. This scripted restoration is distinct from temporary battle suppression. See [narrative outline](narrative-outline.md#early-environmental-plot--castform-and-the-weather-gym).
+
+## Family design batches
+
+Museon uses NanaelJustice’s Earthretha Fakemon Pack battle sprites and menu icon for its base form. Mega Museon still needs artwork. The following batches are planned together by family. Source names identify artwork and do not fix final species names.
+
+| Batch | Art source and family | Design scope |
+|---|---|---|
+| 1 | Earthretha regional Venonat → Umamoth | Independent new Bug → Bug/Cosmic line. |
+| 2 | Earthretha Cubchestra → Thunphony | Electric/Sound throughout. |
+| 3 | Earthretha Mimiegg → Eggvour | Normal/Dark with Illusion. |
+| 4 | Earthretha Apprensith → Sithwitch | Pure Magic by default. Spellbinding adds Grass, Water, Dark, Fire, Electric or Ghost by held item with corresponding palettes. Design both stages and all item interactions together. |
+| 5 | Earthretha regional Oddish line | Fire/Ghost Oddish. Resolve Gloom, Vileplume and the Bellossom branch together. |
+| 6 | Tuxemon Agnite as regional Heliolisk | Decide Helioptile’s role and evolution route alongside Heliolisk. |
+| 7 | Tuxemon Selket and Selmatek | New Rock/Poison family. Decide evolution order. |
+| 8 | Tuxemon Potturmeist and Potturney | New Ghost family. |
+
+Reserved separately: Earthretha regional Incineroar. Revisit Litten and Torracat with it once a direction is chosen.

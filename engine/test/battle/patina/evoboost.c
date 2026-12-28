@@ -30,7 +30,7 @@ SINGLE_BATTLE_TEST("Patina Eevium Z upgrades Last Resort for Eevee and each evol
     PARAMETRIZE { species = SPECIES_ZIRCEON; zMove = MOVE_FRANTIC_EVOBOOST; stages = 1; }
     PARAMETRIZE { species = SPECIES_JINXIEON; zMove = MOVE_FRANTIC_EVOBOOST; stages = 1; }
     PARAMETRIZE { species = SPECIES_LUNEON; zMove = MOVE_FRANTIC_EVOBOOST; stages = 1; }
-    PARAMETRIZE { species = SPECIES_EXPLOUDEON; zMove = MOVE_FRANTIC_EVOBOOST; stages = 1; }
+    PARAMETRIZE { species = SPECIES_MUSEON; zMove = MOVE_FRANTIC_EVOBOOST; stages = 1; }
 
     GIVEN {
         PLAYER(species) { Item(ITEM_EEVIUM_Z); Moves(MOVE_TACKLE, MOVE_LAST_RESORT); }
