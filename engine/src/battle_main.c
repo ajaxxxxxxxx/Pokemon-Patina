@@ -4481,6 +4481,10 @@ s32 GetBattleMovePriority(enum BattlerId battler, enum Ability ability, enum Mov
     {
         priority++;
     }
+    else if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS && IsAbilityAndRecord(battler, ability, ABILITY_GIFT_GIVER))
+    {
+        priority += 2;
+    }
     else if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS && IsAbilityAndRecord(battler, ability, ABILITY_PRANKSTER))
     {
         gProtectStructs[battler].pranksterElevated = 1;

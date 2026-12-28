@@ -363,6 +363,7 @@ enum __attribute__((packed)) Ability
     ABILITY_EXTREMOPHILE,
     ABILITY_EERIE_SURGE,
     ABILITY_HERD_MENTALITY,
+    ABILITY_GIFT_GIVER,
     ABILITIES_COUNT,
 };
 

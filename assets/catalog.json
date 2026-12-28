@@ -4982,7 +4982,7 @@
       "wrapped",
       "parcel"
     ],
-    "status": "unused",
+    "status": "in use",
     "source": "OpenmonItemIcons.webp",
     "source_sha256": "c5cbcde03befcfa022698e91d228a49247c00eb93c672349b64c6c758c5fe0e4",
     "artist": "Screen Smith (publisher; commissioned artist credits not supplied)",

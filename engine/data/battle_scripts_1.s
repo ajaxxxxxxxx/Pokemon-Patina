@@ -183,6 +183,13 @@ BattleScript_MoveEffectStatChange::
 	trystatchanges BS_ATTACKER, STAT_CHANGE_SILENT_FAILURE | STAT_CHANGE_IGNORE_SELF
 	return
 
+BattleScript_PresentsStatChange::
+	call BattleScript_ItemPopUpScripting
+	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT
+	trybattlerstatchange BS_SCRIPTING, STAT_CHANGE_ITEM
+	destroyitempopup
+	return
+
 BattleScript_ItemStatChange::
 	call BattleScript_ItemPopUpScripting
 	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT
