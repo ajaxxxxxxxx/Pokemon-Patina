@@ -1,2 +1,2 @@
 suite=all
-request=eeveelution-abilities-intimidate-drakeon-01
+request=eeveeite-slot-restoration-dream-ball-dex-01

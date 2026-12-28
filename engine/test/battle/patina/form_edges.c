@@ -1,37 +1,54 @@
 #include "global.h"
 #include "test/battle.h"
+#include "pokemon.h"
+
+static const enum Species sEeveeiteUsers[] =
+{
+    SPECIES_FAMILIEON,
+    SPECIES_CHAMPEON,
+    SPECIES_ZEPHYREON,
+    SPECIES_NOXEON,
+    SPECIES_LOAMEON,
+    SPECIES_LITHEON,
+    SPECIES_PAPILEON,
+    SPECIES_SPECTREON,
+    SPECIES_FERREON,
+    SPECIES_DRAKEON,
+    SPECIES_ERODEON,
+    SPECIES_ZIRCEON,
+    SPECIES_JINXIEON,
+    SPECIES_LUNEON,
+    SPECIES_EXPLOUDEON,
+    SPECIES_VAPOREON,
+    SPECIES_JOLTEON,
+    SPECIES_FLAREON,
+    SPECIES_ESPEON,
+    SPECIES_UMBREON,
+    SPECIES_LEAFEON,
+    SPECIES_GLACEON,
+    SPECIES_SYLVEON,
+};
 
 SINGLE_BATTLE_TEST("Patina regional and custom Mega forms revert at battle end")
 {
     enum Species species;
     enum Item item;
+    u8 originalSlot = 0;
     PARAMETRIZE { species = SPECIES_BEEDRILL; item = ITEM_BEEDRILLITE; }
     PARAMETRIZE { species = SPECIES_BEEDRILL_PATINA; item = ITEM_BEEDRILLITE; }
-    PARAMETRIZE { species = SPECIES_FAMILIEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_CHAMPEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_ZEPHYREON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_NOXEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_LOAMEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_LITHEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_PAPILEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_SPECTREON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_FERREON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_DRAKEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_ERODEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_ZIRCEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_JINXIEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_LUNEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_EXPLOUDEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_VAPOREON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_JOLTEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_FLAREON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_ESPEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_UMBREON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_LEAFEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_GLACEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_SYLVEON; item = ITEM_EEVEEITE; }
+    for (u32 form = 0; form < ARRAY_COUNT(sEeveeiteUsers); form++)
+    {
+        for (u32 slot = 0; slot < NUM_ABILITY_SLOTS; slot++)
+        {
+            PARAMETRIZE { species = sEeveeiteUsers[form]; item = ITEM_EEVEEITE; originalSlot = slot; }
+        }
+    }
     GIVEN {
-        PLAYER(species) { Item(item); }
+        PLAYER(species) {
+            Item(item);
+            if (item == ITEM_EEVEEITE)
+                Ability(GetAbilityBySpecies(species, originalSlot));
+        }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA, hit: TRUE); }
@@ -39,6 +56,11 @@ SINGLE_BATTLE_TEST("Patina regional and custom Mega forms revert at battle end")
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, player);
     } THEN {
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), species);
+        if (item == ITEM_EEVEEITE)
+        {
+            EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_ABILITY_NUM), originalSlot);
+            EXPECT_EQ(GetMonAbility(&gParties[B_TRAINER_PLAYER][0]), GetAbilityBySpecies(species, originalSlot));
+        }
     }
 }
 
@@ -46,33 +68,22 @@ SINGLE_BATTLE_TEST("Patina regional and custom Mega forms revert on fainting")
 {
     enum Species species;
     enum Item item;
+    u8 originalSlot = 0;
     PARAMETRIZE { species = SPECIES_BEEDRILL_PATINA; item = ITEM_BEEDRILLITE; }
-    PARAMETRIZE { species = SPECIES_FAMILIEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_CHAMPEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_ZEPHYREON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_NOXEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_LOAMEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_LITHEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_PAPILEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_SPECTREON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_FERREON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_DRAKEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_ERODEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_ZIRCEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_JINXIEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_LUNEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_EXPLOUDEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_VAPOREON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_JOLTEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_FLAREON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_ESPEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_UMBREON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_LEAFEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_GLACEON; item = ITEM_EEVEEITE; }
-    PARAMETRIZE { species = SPECIES_SYLVEON; item = ITEM_EEVEEITE; }
+    for (u32 form = 0; form < ARRAY_COUNT(sEeveeiteUsers); form++)
+    {
+        for (u32 slot = 0; slot < NUM_ABILITY_SLOTS; slot++)
+        {
+            PARAMETRIZE { species = sEeveeiteUsers[form]; item = ITEM_EEVEEITE; originalSlot = slot; }
+        }
+    }
     GIVEN {
         WITH_CONFIG(B_FAINTING_KEEPS_FORM, GEN_9);
-        PLAYER(species) { HP(1); Item(item); Speed(100); }
+        PLAYER(species) {
+            HP(1); Item(item); Speed(100);
+            if (item == ITEM_EEVEEITE)
+                Ability(GetAbilityBySpecies(species, originalSlot));
+        }
         PLAYER(SPECIES_WOBBUFFET) { Speed(75); }
         OPPONENT(SPECIES_MAGIKARP) { Speed(50); }
     } WHEN {
@@ -87,6 +98,11 @@ SINGLE_BATTLE_TEST("Patina regional and custom Mega forms revert on fainting")
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, player);
     } THEN {
         EXPECT_EQ(player->species, species);
+        if (item == ITEM_EEVEEITE)
+        {
+            EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_ABILITY_NUM), originalSlot);
+            EXPECT_EQ(player->ability, GetAbilityBySpecies(species, originalSlot));
+        }
     }
 }
 
@@ -116,7 +132,7 @@ SINGLE_BATTLE_TEST("Patina Eeveeite grants the correct Mega species, type and ab
     PARAMETRIZE { species = SPECIES_ESPEON; mega = SPECIES_ESPEON_MEGA; type = TYPE_PSYCHIC; ability = ABILITY_PSYCHIC_SURGE; }
     PARAMETRIZE { species = SPECIES_UMBREON; mega = SPECIES_UMBREON_MEGA; type = TYPE_DARK; ability = ABILITY_FUR_COAT; }
     PARAMETRIZE { species = SPECIES_LEAFEON; mega = SPECIES_LEAFEON_MEGA; type = TYPE_GRASS; ability = ABILITY_THICK_BARK; }
-    PARAMETRIZE { species = SPECIES_GLACEON; mega = SPECIES_GLACEON_MEGA; type = TYPE_ICE; ability = ABILITY_SNOW_WARNING; }
+    PARAMETRIZE { species = SPECIES_GLACEON; mega = SPECIES_GLACEON_MEGA; type = TYPE_ICE; ability = ABILITY_SNOW_CLOAK; }
     PARAMETRIZE { species = SPECIES_SYLVEON; mega = SPECIES_SYLVEON_MEGA; type = TYPE_FAIRY; ability = ABILITY_DAZZLING; }
     GIVEN {
         PLAYER(species) { Item(ITEM_EEVEEITE); }
@@ -127,5 +143,37 @@ SINGLE_BATTLE_TEST("Patina Eeveeite grants the correct Mega species, type and ab
         EXPECT_EQ(player->species, mega);
         EXPECT_EQ(player->types[0], type);
         EXPECT_EQ(player->ability, ability);
+    }
+}
+
+SINGLE_BATTLE_TEST("Glaceon's snow expires on turn five despite Mega Evolution and stays gone on re-entry")
+{
+    GIVEN {
+        WITH_CONFIG(B_SNOW_WARNING, GEN_9);
+        WITH_CONFIG(B_ABILITY_WEATHER, GEN_9);
+        PLAYER(SPECIES_GLACEON) { Ability(ABILITY_SNOW_WARNING); Item(ITEM_EEVEEITE); }
+        PLAYER(SPECIES_MAGIKARP);
+        OPPONENT(SPECIES_MAGIKARP);
+    } WHEN {
+        TURN {}
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+        TURN {}
+        TURN {}
+        TURN {}
+        TURN { SWITCH(player, 1); }
+        TURN { SWITCH(player, 0); }
+    } SCENE {
+        ABILITY_POPUP(player, ABILITY_SNOW_WARNING);
+        MESSAGE("Snow continues to fall.");
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, player);
+        MESSAGE("Snow continues to fall.");
+        MESSAGE("Snow continues to fall.");
+        MESSAGE("Snow continues to fall.");
+        MESSAGE("The snow stopped.");
+        NOT ABILITY_POPUP(player, ABILITY_SNOW_WARNING);
+    } THEN {
+        EXPECT_EQ(player->species, SPECIES_GLACEON_MEGA);
+        EXPECT_EQ(player->ability, ABILITY_SNOW_CLOAK);
+        EXPECT_EQ(gBattleWeather & B_WEATHER_SNOW, 0);
     }
 }

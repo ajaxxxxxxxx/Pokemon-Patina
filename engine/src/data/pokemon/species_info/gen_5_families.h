@@ -2401,10 +2401,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 16,
         .weight = 795,
         .description = COMPOUND_STRING(
-            "The herd moves in remarkable coordination.\n"
-            "They help each other up steep slopes, using\n"
-            "thunderous hoof-strikes to carve paths\n"
-            "and drive away hostile Pokémon."),
+            "The herd moves in remarkable unison.\n"
+            "They help each other up steep slopes,\n"
+            "using thunderous hoof-strikes to carve\n"
+            "paths and drive away hostile Pokémon."),
         .pokemonScale = 259,
         .pokemonOffset = 1,
         .trainerScale = 296,

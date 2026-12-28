@@ -150,22 +150,29 @@ SINGLE_BATTLE_TEST("Comatose isn't affected by Poison Touch + Sunsteel Strike")
     }
 }
 
-WILD_BATTLE_TEST("Comatose boosts Dream Ball's multiplier")
+WILD_BATTLE_TEST("Dream Ball boosts Comatose, sleep and eligible types")
 {
     enum Ability ability;
     enum Species species;
     bool32 shouldCatch;
+    u32 status = STATUS1_NONE;
     const u16 rng = 50000;
 
     PARAMETRIZE { species = SPECIES_KOMALA; ability = ABILITY_COMATOSE; shouldCatch = TRUE; }
-    PARAMETRIZE { species = SPECIES_MIMIKYU; ability = ABILITY_DISGUISE; shouldCatch = FALSE; }
+    // Same catch rate and HP throughout. Isolate sleep using the same Water type.
+    PARAMETRIZE { species = SPECIES_VAPOREON; ability = ABILITY_WATER_ABSORB; shouldCatch = FALSE; }
+    PARAMETRIZE { species = SPECIES_VAPOREON; ability = ABILITY_WATER_ABSORB; status = STATUS1_SLEEP_TURN(3); shouldCatch = TRUE; }
+    PARAMETRIZE { species = SPECIES_SYLVEON; ability = ABILITY_CUTE_CHARM; shouldCatch = TRUE; }
+    PARAMETRIZE { species = SPECIES_JINXIEON; ability = ABILITY_PRANKSTER; shouldCatch = TRUE; }
+    PARAMETRIZE { species = SPECIES_UMBREON; ability = ABILITY_SYNCHRONIZE; shouldCatch = TRUE; }
+    PARAMETRIZE { species = SPECIES_SPECTREON; ability = ABILITY_CURSED_BODY; shouldCatch = TRUE; }
 
     GIVEN {
         ASSUME(B_DREAM_BALL_MODIFIER >= GEN_8);
         ASSUME(gSpeciesInfo[species].catchRate == 45);
         WITH_CONFIG(B_MISSING_BADGE_CATCH_MALUS, GEN_7);
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(species) { Ability(ability); MaxHP(100); HP(1); }
+        OPPONENT(species) { Ability(ability); Status1(status); MaxHP(100); HP(1); }
     } WHEN {
         TURN { USE_ITEM(player, ITEM_DREAM_BALL, WITH_RNG(RNG_BALLTHROW_SHAKE, rng)); }
     } SCENE {
