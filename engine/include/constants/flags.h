@@ -668,12 +668,12 @@
 #define FLAG_PATINA_EGG_MOVES 0x265 // Patina egg move relearner unlock
 #define FLAG_PATINA_EXP_SHARE 0x266 // Patina Exp. Share toggle (set = enabled)
 #define FLAG_PATINA_CORPORATE_ENDORSEMENT 0x267 // Corporate path shop access
-#define FLAG_UNUSED_0x268  0x268 // Unused Flag
-#define FLAG_UNUSED_0x269  0x269 // Unused Flag
-#define FLAG_UNUSED_0x26A  0x26A // Unused Flag
-#define FLAG_UNUSED_0x26B  0x26B // Unused Flag
-#define FLAG_UNUSED_0x26C  0x26C // Unused Flag
-#define FLAG_UNUSED_0x26D  0x26D // Unused Flag
+#define FLAG_HIDE_TOWN00_ENIGMA 0x268
+#define FLAG_HIDE_TOWN00_OVERACHIEVER 0x269
+#define FLAG_HIDE_TOWN00_NATURALIST 0x26A
+#define FLAG_HIDE_TOWN00_OPPORTUNIST 0x26B
+#define FLAG_TOWN00_RIVALS_COMPLETE 0x26C
+#define FLAG_PATINA_RECEIVED_EXP_SHARE 0x26D
 #define FLAG_UNUSED_0x26E  0x26E // Unused Flag
 #define FLAG_UNUSED_0x26F  0x26F // Unused Flag
 #define FLAG_UNUSED_0x270  0x270 // Unused Flag
