@@ -17,10 +17,8 @@ void StartEscalator(bool8 goingUp);
 void StopEscalator(void);
 bool8 IsEscalatorMoving(void);
 
-// soft-boiled
-bool32 SetUpFieldMove_SoftBoiled(void);
-void Task_TryUseSoftboiledOnPartyMon(u8 taskId);
-void ChooseMonForSoftboiled(u8 taskId);
+// headbutt
+bool32 SetUpFieldMove_Headbutt(void);
 
 // flash
 bool32 SetUpFieldMove_Flash(void);

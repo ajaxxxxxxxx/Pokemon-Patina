@@ -552,17 +552,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_UNDERWATER_ROUTE126",
-      "name": "Underwater_Route126_Layout",
-      "width": 80,
-      "height": 80,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Underwater",
-      "border_filepath": "data/layouts/Underwater_Route126/border.bin",
-      "blockdata_filepath": "data/layouts/Underwater_Route126/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_UNDERWATER_ROUTE127",
       "name": "Underwater_Route127_Layout",
       "width": 80,
@@ -571,17 +560,6 @@
       "secondary_tileset": "gTileset_Underwater",
       "border_filepath": "data/layouts/Underwater_Route127/border.bin",
       "blockdata_filepath": "data/layouts/Underwater_Route127/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_UNDERWATER_ROUTE128",
-      "name": "Underwater_Route128_Layout",
-      "width": 120,
-      "height": 40,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Underwater",
-      "border_filepath": "data/layouts/Underwater_Route128/border.bin",
-      "blockdata_filepath": "data/layouts/Underwater_Route128/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -640,17 +618,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_HOUSE1",
-      "name": "House1_Layout",
-      "width": 10,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/House1/border.bin",
-      "blockdata_filepath": "data/layouts/House1/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_HOUSE2",
       "name": "House2_Layout",
       "width": 11,
@@ -695,17 +662,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_HOUSE3",
-      "name": "House3_Layout",
-      "width": 10,
-      "height": 8,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/House3/border.bin",
-      "blockdata_filepath": "data/layouts/House3/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_DEWFORD_TOWN_GYM",
       "name": "DewfordTown_Gym_Layout",
       "width": 18,
@@ -714,17 +670,6 @@
       "secondary_tileset": "gTileset_DewfordGym",
       "border_filepath": "data/layouts/DewfordTown_Gym/border.bin",
       "blockdata_filepath": "data/layouts/DewfordTown_Gym/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_DEWFORD_TOWN_HALL",
-      "name": "DewfordTown_Hall_Layout",
-      "width": 17,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/DewfordTown_Hall/border.bin",
-      "blockdata_filepath": "data/layouts/DewfordTown_Hall/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -805,17 +750,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_LILYCOVE_CITY_HOUSE2",
-      "name": "LilycoveCity_House2_Layout",
-      "width": 8,
-      "height": 8,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/LilycoveCity_House2/border.bin",
-      "blockdata_filepath": "data/layouts/LilycoveCity_House2/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_UNUSED_CONTEST_ROOM1",
       "name": "UnusedContestRoom1_Layout",
       "width": 1,
@@ -824,39 +758,6 @@
       "secondary_tileset": "gTileset_Contest",
       "border_filepath": "data/layouts/UnusedContestRoom1/border.bin",
       "blockdata_filepath": "data/layouts/UnusedContestRoom1/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_VERDANTURF_TOWN_WANDAS_HOUSE",
-      "name": "VerdanturfTown_WandasHouse_Layout",
-      "width": 17,
-      "height": 8,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/VerdanturfTown_WandasHouse/border.bin",
-      "blockdata_filepath": "data/layouts/VerdanturfTown_WandasHouse/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_PACIFIDLOG_TOWN_HOUSE1",
-      "name": "PacifidlogTown_House1_Layout",
-      "width": 10,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/PacifidlogTown_House1/border.bin",
-      "blockdata_filepath": "data/layouts/PacifidlogTown_House1/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_PACIFIDLOG_TOWN_HOUSE2",
-      "name": "PacifidlogTown_House2_Layout",
-      "width": 10,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/PacifidlogTown_House2/border.bin",
-      "blockdata_filepath": "data/layouts/PacifidlogTown_House2/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -882,28 +783,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_SLATEPORT_CITY_STERNS_SHIPYARD_1F",
-      "name": "SlateportCity_SternsShipyard_1F_Layout",
-      "width": 21,
-      "height": 15,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Facility",
-      "border_filepath": "data/layouts/SlateportCity_SternsShipyard_1F/border.bin",
-      "blockdata_filepath": "data/layouts/SlateportCity_SternsShipyard_1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SLATEPORT_CITY_STERNS_SHIPYARD_2F",
-      "name": "SlateportCity_SternsShipyard_2F_Layout",
-      "width": 17,
-      "height": 15,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Facility",
-      "border_filepath": "data/layouts/SlateportCity_SternsShipyard_2F/border.bin",
-      "blockdata_filepath": "data/layouts/SlateportCity_SternsShipyard_2F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_UNUSED_CONTEST_ROOM2",
       "name": "UnusedContestRoom2_Layout",
       "width": 1,
@@ -923,39 +802,6 @@
       "secondary_tileset": "gTileset_Contest",
       "border_filepath": "data/layouts/UnusedContestRoom3/border.bin",
       "blockdata_filepath": "data/layouts/UnusedContestRoom3/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SLATEPORT_CITY_POKEMON_FAN_CLUB",
-      "name": "SlateportCity_PokemonFanClub_Layout",
-      "width": 14,
-      "height": 11,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_PokemonFanClub",
-      "border_filepath": "data/layouts/SlateportCity_PokemonFanClub/border.bin",
-      "blockdata_filepath": "data/layouts/SlateportCity_PokemonFanClub/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SLATEPORT_CITY_OCEANIC_MUSEUM_1F",
-      "name": "SlateportCity_OceanicMuseum_1F_Layout",
-      "width": 20,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_OceanicMuseum",
-      "border_filepath": "data/layouts/SlateportCity_OceanicMuseum_1F/border.bin",
-      "blockdata_filepath": "data/layouts/SlateportCity_OceanicMuseum_1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SLATEPORT_CITY_OCEANIC_MUSEUM_2F",
-      "name": "SlateportCity_OceanicMuseum_2F_Layout",
-      "width": 20,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_OceanicMuseum",
-      "border_filepath": "data/layouts/SlateportCity_OceanicMuseum_2F/border.bin",
-      "blockdata_filepath": "data/layouts/SlateportCity_OceanicMuseum_2F/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -1003,28 +849,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_RUSTBORO_CITY_DEVON_CORP_1F",
-      "name": "RustboroCity_DevonCorp_1F_Layout",
-      "width": 19,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_Facility",
-      "border_filepath": "data/layouts/RustboroCity_DevonCorp_1F/border.bin",
-      "blockdata_filepath": "data/layouts/RustboroCity_DevonCorp_1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_RUSTBORO_CITY_DEVON_CORP_2F",
-      "name": "RustboroCity_DevonCorp_2F_Layout",
-      "width": 19,
-      "height": 9,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Facility",
-      "border_filepath": "data/layouts/RustboroCity_DevonCorp_2F/border.bin",
-      "blockdata_filepath": "data/layouts/RustboroCity_DevonCorp_2F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_RUSTBORO_CITY_GYM",
       "name": "RustboroCity_Gym_Layout",
       "width": 11,
@@ -1036,61 +860,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_RUSTBORO_CITY_POKEMON_SCHOOL",
-      "name": "RustboroCity_PokemonSchool_Layout",
-      "width": 12,
-      "height": 11,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_PokemonSchool",
-      "border_filepath": "data/layouts/RustboroCity_PokemonSchool/border.bin",
-      "blockdata_filepath": "data/layouts/RustboroCity_PokemonSchool/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_RUSTBORO_CITY_HOUSE",
-      "name": "RustboroCity_House_Layout",
-      "width": 12,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/RustboroCity_House/border.bin",
-      "blockdata_filepath": "data/layouts/RustboroCity_House/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_RUSTBORO_CITY_HOUSE1",
-      "name": "RustboroCity_House1_Layout",
-      "width": 13,
-      "height": 8,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/RustboroCity_House1/border.bin",
-      "blockdata_filepath": "data/layouts/RustboroCity_House1/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_RUSTBORO_CITY_CUTTERS_HOUSE",
-      "name": "RustboroCity_CuttersHouse_Layout",
-      "width": 11,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/RustboroCity_CuttersHouse/border.bin",
-      "blockdata_filepath": "data/layouts/RustboroCity_CuttersHouse/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_FORTREE_CITY_HOUSE1",
-      "name": "FortreeCity_House1_Layout",
-      "width": 8,
-      "height": 6,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/FortreeCity_House1/border.bin",
-      "blockdata_filepath": "data/layouts/FortreeCity_House1/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_FORTREE_CITY_GYM",
       "name": "FortreeCity_Gym_Layout",
       "width": 20,
@@ -1099,17 +868,6 @@
       "secondary_tileset": "gTileset_FortreeGym",
       "border_filepath": "data/layouts/FortreeCity_Gym/border.bin",
       "blockdata_filepath": "data/layouts/FortreeCity_Gym/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_FORTREE_CITY_HOUSE2",
-      "name": "FortreeCity_House2_Layout",
-      "width": 8,
-      "height": 6,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/FortreeCity_House2/border.bin",
-      "blockdata_filepath": "data/layouts/FortreeCity_House2/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -1168,17 +926,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_LILYCOVE_CITY_POKEMON_TRAINER_FAN_CLUB",
-      "name": "LilycoveCity_PokemonTrainerFanClub_Layout",
-      "width": 12,
-      "height": 14,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/LilycoveCity_PokemonTrainerFanClub/border.bin",
-      "blockdata_filepath": "data/layouts/LilycoveCity_PokemonTrainerFanClub/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_MOSSDEEP_CITY_GYM",
       "name": "MossdeepCity_Gym_Layout",
       "width": 26,
@@ -1212,72 +959,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_EVER_GRANDE_CITY_SIDNEYS_ROOM",
-      "name": "EverGrandeCity_SidneysRoom_Layout",
-      "width": 13,
-      "height": 14,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_EliteFour",
-      "border_filepath": "data/layouts/EverGrandeCity_SidneysRoom/border.bin",
-      "blockdata_filepath": "data/layouts/EverGrandeCity_SidneysRoom/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_EVER_GRANDE_CITY_PHOEBES_ROOM",
-      "name": "EverGrandeCity_PhoebesRoom_Layout",
-      "width": 13,
-      "height": 14,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_EliteFour",
-      "border_filepath": "data/layouts/EverGrandeCity_PhoebesRoom/border.bin",
-      "blockdata_filepath": "data/layouts/EverGrandeCity_PhoebesRoom/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_EVER_GRANDE_CITY_GLACIAS_ROOM",
-      "name": "EverGrandeCity_GlaciasRoom_Layout",
-      "width": 13,
-      "height": 14,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_EliteFour",
-      "border_filepath": "data/layouts/EverGrandeCity_GlaciasRoom/border.bin",
-      "blockdata_filepath": "data/layouts/EverGrandeCity_GlaciasRoom/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_EVER_GRANDE_CITY_DRAKES_ROOM",
-      "name": "EverGrandeCity_DrakesRoom_Layout",
-      "width": 13,
-      "height": 14,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_EliteFour",
-      "border_filepath": "data/layouts/EverGrandeCity_DrakesRoom/border.bin",
-      "blockdata_filepath": "data/layouts/EverGrandeCity_DrakesRoom/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_EVER_GRANDE_CITY_CHAMPIONS_ROOM",
-      "name": "EverGrandeCity_ChampionsRoom_Layout",
-      "width": 13,
-      "height": 13,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_EliteFour",
-      "border_filepath": "data/layouts/EverGrandeCity_ChampionsRoom/border.bin",
-      "blockdata_filepath": "data/layouts/EverGrandeCity_ChampionsRoom/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_EVER_GRANDE_CITY_SHORT_HALL",
-      "name": "EverGrandeCity_ShortHall_Layout",
-      "width": 11,
-      "height": 13,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_EliteFour",
-      "border_filepath": "data/layouts/EverGrandeCity_ShortHall/border.bin",
-      "blockdata_filepath": "data/layouts/EverGrandeCity_ShortHall/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_ROUTE104_PRETTY_PETAL_FLOWER_SHOP",
       "name": "Route104_PrettyPetalFlowerShop_Layout",
       "width": 15,
@@ -1300,28 +981,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_ROUTE114_FOSSIL_MANIACS_HOUSE",
-      "name": "Route114_FossilManiacsHouse_Layout",
-      "width": 10,
-      "height": 8,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/Route114_FossilManiacsHouse/border.bin",
-      "blockdata_filepath": "data/layouts/Route114_FossilManiacsHouse/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_ROUTE114_FOSSIL_MANIACS_TUNNEL",
-      "name": "Route114_FossilManiacsTunnel_Layout",
-      "width": 13,
-      "height": 26,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Fallarbor",
-      "border_filepath": "data/layouts/Route114_FossilManiacsTunnel/border.bin",
-      "blockdata_filepath": "data/layouts/Route114_FossilManiacsTunnel/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_ROUTE114_LANETTES_HOUSE",
       "name": "Route114_LanettesHouse_Layout",
       "width": 11,
@@ -1330,17 +989,6 @@
       "secondary_tileset": "gTileset_Lab",
       "border_filepath": "data/layouts/Route114_LanettesHouse/border.bin",
       "blockdata_filepath": "data/layouts/Route114_LanettesHouse/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_ROUTE116_TUNNELERS_REST_HOUSE",
-      "name": "Route116_TunnelersRestHouse_Layout",
-      "width": 10,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/Route116_TunnelersRestHouse/border.bin",
-      "blockdata_filepath": "data/layouts/Route116_TunnelersRestHouse/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -1366,17 +1014,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_METEOR_FALLS_1F_1R",
-      "name": "MeteorFalls_1F_1R_Layout",
-      "width": 30,
-      "height": 42,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_MeteorFalls",
-      "border_filepath": "data/layouts/MeteorFalls_1F_1R/border.bin",
-      "blockdata_filepath": "data/layouts/MeteorFalls_1F_1R/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_METEOR_FALLS_1F_2R",
       "name": "MeteorFalls_1F_2R_Layout",
       "width": 30,
@@ -1385,28 +1022,6 @@
       "secondary_tileset": "gTileset_MeteorFalls",
       "border_filepath": "data/layouts/MeteorFalls_1F_2R/border.bin",
       "blockdata_filepath": "data/layouts/MeteorFalls_1F_2R/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_METEOR_FALLS_B1F_1R",
-      "name": "MeteorFalls_B1F_1R_Layout",
-      "width": 29,
-      "height": 38,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_MeteorFalls",
-      "border_filepath": "data/layouts/MeteorFalls_B1F_1R/border.bin",
-      "blockdata_filepath": "data/layouts/MeteorFalls_B1F_1R/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_METEOR_FALLS_B1F_2R",
-      "name": "MeteorFalls_B1F_2R_Layout",
-      "width": 11,
-      "height": 18,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_MeteorFalls",
-      "border_filepath": "data/layouts/MeteorFalls_B1F_2R/border.bin",
-      "blockdata_filepath": "data/layouts/MeteorFalls_B1F_2R/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -1440,28 +1055,6 @@
       "secondary_tileset": "gTileset_Cave",
       "border_filepath": "data/layouts/DesertRuins/border.bin",
       "blockdata_filepath": "data/layouts/DesertRuins/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_GRANITE_CAVE_1F",
-      "name": "GraniteCave_1F_Layout",
-      "width": 42,
-      "height": 15,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/GraniteCave_1F/border.bin",
-      "blockdata_filepath": "data/layouts/GraniteCave_1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_GRANITE_CAVE_B1F",
-      "name": "GraniteCave_B1F_Layout",
-      "width": 32,
-      "height": 26,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/GraniteCave_B1F/border.bin",
-      "blockdata_filepath": "data/layouts/GraniteCave_B1F/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -1509,17 +1102,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_MT_PYRE_2F",
-      "name": "MtPyre_2F_Layout",
-      "width": 13,
-      "height": 13,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Facility",
-      "border_filepath": "data/layouts/MtPyre_2F/border.bin",
-      "blockdata_filepath": "data/layouts/MtPyre_2F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_MT_PYRE_3F",
       "name": "MtPyre_3F_Layout",
       "width": 13,
@@ -1564,39 +1146,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_AQUA_HIDEOUT_1F",
-      "name": "AquaHideout_1F_Layout",
-      "width": 28,
-      "height": 30,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Facility",
-      "border_filepath": "data/layouts/AquaHideout_1F/border.bin",
-      "blockdata_filepath": "data/layouts/AquaHideout_1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_AQUA_HIDEOUT_B1F",
-      "name": "AquaHideout_B1F_Layout",
-      "width": 51,
-      "height": 24,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Facility",
-      "border_filepath": "data/layouts/AquaHideout_B1F/border.bin",
-      "blockdata_filepath": "data/layouts/AquaHideout_B1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_AQUA_HIDEOUT_B2F",
-      "name": "AquaHideout_B2F_Layout",
-      "width": 34,
-      "height": 24,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Facility",
-      "border_filepath": "data/layouts/AquaHideout_B2F/border.bin",
-      "blockdata_filepath": "data/layouts/AquaHideout_B2F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_UNDERWATER_SEAFLOOR_CAVERN",
       "name": "Underwater_SeafloorCavern_Layout",
       "width": 14,
@@ -1619,105 +1168,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_SEAFLOOR_CAVERN_ROOM1",
-      "name": "SeafloorCavern_Room1_Layout",
-      "width": 20,
-      "height": 21,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/SeafloorCavern_Room1/border.bin",
-      "blockdata_filepath": "data/layouts/SeafloorCavern_Room1/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SEAFLOOR_CAVERN_ROOM2",
-      "name": "SeafloorCavern_Room2_Layout",
-      "width": 18,
-      "height": 12,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/SeafloorCavern_Room2/border.bin",
-      "blockdata_filepath": "data/layouts/SeafloorCavern_Room2/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SEAFLOOR_CAVERN_ROOM3",
-      "name": "SeafloorCavern_Room3_Layout",
-      "width": 16,
-      "height": 17,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/SeafloorCavern_Room3/border.bin",
-      "blockdata_filepath": "data/layouts/SeafloorCavern_Room3/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SEAFLOOR_CAVERN_ROOM4",
-      "name": "SeafloorCavern_Room4_Layout",
-      "width": 18,
-      "height": 19,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/SeafloorCavern_Room4/border.bin",
-      "blockdata_filepath": "data/layouts/SeafloorCavern_Room4/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SEAFLOOR_CAVERN_ROOM5",
-      "name": "SeafloorCavern_Room5_Layout",
-      "width": 20,
-      "height": 20,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/SeafloorCavern_Room5/border.bin",
-      "blockdata_filepath": "data/layouts/SeafloorCavern_Room5/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SEAFLOOR_CAVERN_ROOM6",
-      "name": "SeafloorCavern_Room6_Layout",
-      "width": 24,
-      "height": 23,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Pacifidlog",
-      "border_filepath": "data/layouts/SeafloorCavern_Room6/border.bin",
-      "blockdata_filepath": "data/layouts/SeafloorCavern_Room6/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SEAFLOOR_CAVERN_ROOM7",
-      "name": "SeafloorCavern_Room7_Layout",
-      "width": 23,
-      "height": 25,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Pacifidlog",
-      "border_filepath": "data/layouts/SeafloorCavern_Room7/border.bin",
-      "blockdata_filepath": "data/layouts/SeafloorCavern_Room7/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SEAFLOOR_CAVERN_ROOM8",
-      "name": "SeafloorCavern_Room8_Layout",
-      "width": 11,
-      "height": 14,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/SeafloorCavern_Room8/border.bin",
-      "blockdata_filepath": "data/layouts/SeafloorCavern_Room8/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SEAFLOOR_CAVERN_ROOM9",
-      "name": "SeafloorCavern_Room9_Layout",
-      "width": 27,
-      "height": 46,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/SeafloorCavern_Room9/border.bin",
-      "blockdata_filepath": "data/layouts/SeafloorCavern_Room9/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_CAVE_OF_ORIGIN_ENTRANCE",
       "name": "CaveOfOrigin_Entrance_Layout",
       "width": 19,
@@ -1729,61 +1179,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_CAVE_OF_ORIGIN_1F",
-      "name": "CaveOfOrigin_1F_Layout",
-      "width": 23,
-      "height": 23,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/CaveOfOrigin_1F/border.bin",
-      "blockdata_filepath": "data/layouts/CaveOfOrigin_1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_CAVE_OF_ORIGIN_UNUSED_RUBY_SAPPHIRE_MAP1",
-      "name": "CaveOfOrigin_UnusedRubySapphireMap1_Layout",
-      "width": 23,
-      "height": 23,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/CaveOfOrigin_UnusedRubySapphireMap1/border.bin",
-      "blockdata_filepath": "data/layouts/CaveOfOrigin_UnusedRubySapphireMap1/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_CAVE_OF_ORIGIN_UNUSED_RUBY_SAPPHIRE_MAP2",
-      "name": "CaveOfOrigin_UnusedRubySapphireMap2_Layout",
-      "width": 21,
-      "height": 21,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/CaveOfOrigin_UnusedRubySapphireMap2/border.bin",
-      "blockdata_filepath": "data/layouts/CaveOfOrigin_UnusedRubySapphireMap2/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_CAVE_OF_ORIGIN_UNUSED_RUBY_SAPPHIRE_MAP3",
-      "name": "CaveOfOrigin_UnusedRubySapphireMap3_Layout",
-      "width": 19,
-      "height": 21,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/CaveOfOrigin_UnusedRubySapphireMap3/border.bin",
-      "blockdata_filepath": "data/layouts/CaveOfOrigin_UnusedRubySapphireMap3/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_CAVE_OF_ORIGIN_B1F",
-      "name": "CaveOfOrigin_B1F_Layout",
-      "width": 19,
-      "height": 19,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/CaveOfOrigin_B1F/border.bin",
-      "blockdata_filepath": "data/layouts/CaveOfOrigin_B1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_VICTORY_ROAD_1F",
       "name": "VictoryRoad_1F_Layout",
       "width": 46,
@@ -1792,72 +1187,6 @@
       "secondary_tileset": "gTileset_Cave",
       "border_filepath": "data/layouts/VictoryRoad_1F/border.bin",
       "blockdata_filepath": "data/layouts/VictoryRoad_1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SHOAL_CAVE_LOW_TIDE_ENTRANCE_ROOM",
-      "name": "ShoalCave_LowTideEntranceRoom_Layout",
-      "width": 35,
-      "height": 35,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/ShoalCave_LowTideEntranceRoom/border.bin",
-      "blockdata_filepath": "data/layouts/ShoalCave_LowTideEntranceRoom/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SHOAL_CAVE_LOW_TIDE_INNER_ROOM",
-      "name": "ShoalCave_LowTideInnerRoom_Layout",
-      "width": 46,
-      "height": 38,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/ShoalCave_LowTideInnerRoom/border.bin",
-      "blockdata_filepath": "data/layouts/ShoalCave_LowTideInnerRoom/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SHOAL_CAVE_LOW_TIDE_STAIRS_ROOM",
-      "name": "ShoalCave_LowTideStairsRoom_Layout",
-      "width": 21,
-      "height": 15,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/ShoalCave_LowTideStairsRoom/border.bin",
-      "blockdata_filepath": "data/layouts/ShoalCave_LowTideStairsRoom/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SHOAL_CAVE_LOW_TIDE_LOWER_ROOM",
-      "name": "ShoalCave_LowTideLowerRoom_Layout",
-      "width": 31,
-      "height": 14,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/ShoalCave_LowTideLowerRoom/border.bin",
-      "blockdata_filepath": "data/layouts/ShoalCave_LowTideLowerRoom/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SHOAL_CAVE_HIGH_TIDE_ENTRANCE_ROOM",
-      "name": "ShoalCave_HighTideEntranceRoom_Layout",
-      "width": 35,
-      "height": 35,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/ShoalCave_HighTideEntranceRoom/border.bin",
-      "blockdata_filepath": "data/layouts/ShoalCave_HighTideEntranceRoom/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SHOAL_CAVE_HIGH_TIDE_INNER_ROOM",
-      "name": "ShoalCave_HighTideInnerRoom_Layout",
-      "width": 46,
-      "height": 38,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/ShoalCave_HighTideInnerRoom/border.bin",
-      "blockdata_filepath": "data/layouts/ShoalCave_HighTideInnerRoom/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -2015,50 +1344,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_NEW_MAUVILLE_ENTRANCE",
-      "name": "NewMauville_Entrance_Layout",
-      "width": 9,
-      "height": 9,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Facility",
-      "border_filepath": "data/layouts/NewMauville_Entrance/border.bin",
-      "blockdata_filepath": "data/layouts/NewMauville_Entrance/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_NEW_MAUVILLE_INSIDE",
-      "name": "NewMauville_Inside_Layout",
-      "width": 41,
-      "height": 41,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_BikeShop",
-      "border_filepath": "data/layouts/NewMauville_Inside/border.bin",
-      "blockdata_filepath": "data/layouts/NewMauville_Inside/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_ABANDONED_SHIP_DECK",
-      "name": "AbandonedShip_Deck_Layout",
-      "width": 23,
-      "height": 21,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Facility",
-      "border_filepath": "data/layouts/AbandonedShip_Deck/border.bin",
-      "blockdata_filepath": "data/layouts/AbandonedShip_Deck/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_ABANDONED_SHIP_CORRIDORS_1F",
-      "name": "AbandonedShip_Corridors_1F_Layout",
-      "width": 18,
-      "height": 12,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_InsideShip",
-      "border_filepath": "data/layouts/AbandonedShip_Corridors_1F/border.bin",
-      "blockdata_filepath": "data/layouts/AbandonedShip_Corridors_1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_ABANDONED_SHIP_ROOMS_1F",
       "name": "AbandonedShip_Rooms_1F_Layout",
       "width": 18,
@@ -2067,17 +1352,6 @@
       "secondary_tileset": "gTileset_InsideShip",
       "border_filepath": "data/layouts/AbandonedShip_Rooms_1F/border.bin",
       "blockdata_filepath": "data/layouts/AbandonedShip_Rooms_1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_ABANDONED_SHIP_CORRIDORS_B1F",
-      "name": "AbandonedShip_Corridors_B1F_Layout",
-      "width": 13,
-      "height": 10,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_InsideShip",
-      "border_filepath": "data/layouts/AbandonedShip_Corridors_B1F/border.bin",
-      "blockdata_filepath": "data/layouts/AbandonedShip_Corridors_B1F/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -2092,17 +1366,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_ABANDONED_SHIP_ROOMS2_B1F",
-      "name": "AbandonedShip_Rooms2_B1F_Layout",
-      "width": 18,
-      "height": 8,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_InsideShip",
-      "border_filepath": "data/layouts/AbandonedShip_Rooms2_B1F/border.bin",
-      "blockdata_filepath": "data/layouts/AbandonedShip_Rooms2_B1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_ABANDONED_SHIP_UNDERWATER1",
       "name": "AbandonedShip_Underwater1_Layout",
       "width": 8,
@@ -2114,17 +1377,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_ABANDONED_SHIP_ROOM_B1F",
-      "name": "AbandonedShip_Room_B1F_Layout",
-      "width": 9,
-      "height": 8,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_InsideShip",
-      "border_filepath": "data/layouts/AbandonedShip_Room_B1F/border.bin",
-      "blockdata_filepath": "data/layouts/AbandonedShip_Room_B1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_ABANDONED_SHIP_ROOMS2_1F",
       "name": "AbandonedShip_Rooms2_1F_Layout",
       "width": 9,
@@ -2133,17 +1385,6 @@
       "secondary_tileset": "gTileset_InsideShip",
       "border_filepath": "data/layouts/AbandonedShip_Rooms2_1F/border.bin",
       "blockdata_filepath": "data/layouts/AbandonedShip_Rooms2_1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_ABANDONED_SHIP_CAPTAINS_OFFICE",
-      "name": "AbandonedShip_CaptainsOffice_Layout",
-      "width": 9,
-      "height": 7,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Facility",
-      "border_filepath": "data/layouts/AbandonedShip_CaptainsOffice/border.bin",
-      "blockdata_filepath": "data/layouts/AbandonedShip_CaptainsOffice/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -3005,17 +2246,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_UNDERWATER_ROUTE124",
-      "name": "Underwater_Route124_Layout",
-      "width": 80,
-      "height": 80,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Underwater",
-      "border_filepath": "data/layouts/Underwater_Route124/border.bin",
-      "blockdata_filepath": "data/layouts/Underwater_Route124/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_MOSSDEEP_CITY_SPACE_CENTER_1F",
       "name": "MossdeepCity_SpaceCenter_1F_Layout",
       "width": 16,
@@ -3126,50 +2356,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_VICTORY_ROAD_B1F",
-      "name": "VictoryRoad_B1F_Layout",
-      "width": 46,
-      "height": 31,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/VictoryRoad_B1F/border.bin",
-      "blockdata_filepath": "data/layouts/VictoryRoad_B1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_VICTORY_ROAD_B2F",
-      "name": "VictoryRoad_B2F_Layout",
-      "width": 46,
-      "height": 31,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/VictoryRoad_B2F/border.bin",
-      "blockdata_filepath": "data/layouts/VictoryRoad_B2F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_ROUTE104_PROTOTYPE",
-      "name": "Route104_Prototype_Layout",
-      "width": 1,
-      "height": 1,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Rustboro",
-      "border_filepath": "data/layouts/Route104_Prototype/border.bin",
-      "blockdata_filepath": "data/layouts/Route104_Prototype/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_GRANITE_CAVE_STEVENS_ROOM",
-      "name": "GraniteCave_StevensRoom_Layout",
-      "width": 15,
-      "height": 14,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/GraniteCave_StevensRoom/border.bin",
-      "blockdata_filepath": "data/layouts/GraniteCave_StevensRoom/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_ABANDONED_SHIP_HIDDEN_FLOOR_CORRIDORS",
       "name": "AbandonedShip_HiddenFloorCorridors_Layout",
       "width": 13,
@@ -3214,61 +2400,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_FIERY_PATH",
-      "name": "FieryPath_Layout",
-      "width": 35,
-      "height": 38,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Lavaridge",
-      "border_filepath": "data/layouts/FieryPath/border.bin",
-      "blockdata_filepath": "data/layouts/FieryPath/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_RUSTBORO_CITY_FLAT2_1F",
-      "name": "RustboroCity_Flat2_1F_Layout",
-      "width": 14,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/RustboroCity_Flat2_1F/border.bin",
-      "blockdata_filepath": "data/layouts/RustboroCity_Flat2_1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_RUSTBORO_CITY_FLAT2_2F",
-      "name": "RustboroCity_Flat2_2F_Layout",
-      "width": 14,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/RustboroCity_Flat2_2F/border.bin",
-      "blockdata_filepath": "data/layouts/RustboroCity_Flat2_2F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_RUSTBORO_CITY_FLAT2_3F",
-      "name": "RustboroCity_Flat2_3F_Layout",
-      "width": 14,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/RustboroCity_Flat2_3F/border.bin",
-      "blockdata_filepath": "data/layouts/RustboroCity_Flat2_3F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SOOTOPOLIS_CITY_LOTAD_AND_SEEDOT_HOUSE",
-      "name": "SootopolisCity_LotadAndSeedotHouse_Layout",
-      "width": 8,
-      "height": 7,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/SootopolisCity_LotadAndSeedotHouse/border.bin",
-      "blockdata_filepath": "data/layouts/SootopolisCity_LotadAndSeedotHouse/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_EVER_GRANDE_CITY_HALL_OF_FAME",
       "name": "EverGrandeCity_HallOfFame_Layout",
       "width": 15,
@@ -3291,17 +2422,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_LILYCOVE_CITY_COVE_LILY_MOTEL_2F",
-      "name": "LilycoveCity_CoveLilyMotel_2F_Layout",
-      "width": 12,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/LilycoveCity_CoveLilyMotel_2F/border.bin",
-      "blockdata_filepath": "data/layouts/LilycoveCity_CoveLilyMotel_2F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_ROUTE124_DIVING_TREASURE_HUNTERS_HOUSE",
       "name": "Route124_DivingTreasureHuntersHouse_Layout",
       "width": 10,
@@ -3310,17 +2430,6 @@
       "secondary_tileset": "gTileset_GenericBuilding",
       "border_filepath": "data/layouts/Route124_DivingTreasureHuntersHouse/border.bin",
       "blockdata_filepath": "data/layouts/Route124_DivingTreasureHuntersHouse/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_MT_PYRE_EXTERIOR",
-      "name": "MtPyre_Exterior_Layout",
-      "width": 38,
-      "height": 51,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Facility",
-      "border_filepath": "data/layouts/MtPyre_Exterior/border.bin",
-      "blockdata_filepath": "data/layouts/MtPyre_Exterior/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -3368,61 +2477,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_SOOTOPOLIS_CITY_HOUSE1",
-      "name": "SootopolisCity_House1_Layout",
-      "width": 8,
-      "height": 7,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/SootopolisCity_House1/border.bin",
-      "blockdata_filepath": "data/layouts/SootopolisCity_House1/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SOOTOPOLIS_CITY_HOUSE2",
-      "name": "SootopolisCity_House2_Layout",
-      "width": 8,
-      "height": 7,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/SootopolisCity_House2/border.bin",
-      "blockdata_filepath": "data/layouts/SootopolisCity_House2/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SOOTOPOLIS_CITY_HOUSE3",
-      "name": "SootopolisCity_House3_Layout",
-      "width": 8,
-      "height": 7,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/SootopolisCity_House3/border.bin",
-      "blockdata_filepath": "data/layouts/SootopolisCity_House3/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_ABANDONED_SHIP_HIDDEN_FLOOR_ROOMS",
-      "name": "AbandonedShip_HiddenFloorRooms_Layout",
-      "width": 44,
-      "height": 15,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_InsideShip",
-      "border_filepath": "data/layouts/AbandonedShip_HiddenFloorRooms/border.bin",
-      "blockdata_filepath": "data/layouts/AbandonedShip_HiddenFloorRooms/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SCORCHED_SLAB",
-      "name": "ScorchedSlab_Layout",
-      "width": 15,
-      "height": 20,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/ScorchedSlab/border.bin",
-      "blockdata_filepath": "data/layouts/ScorchedSlab/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_CAVE_OF_ORIGIN_UNUSED_B4F_LAVA",
       "name": "CaveOfOrigin_Unused_B4F_Lava_Layout",
       "width": 19,
@@ -3431,72 +2485,6 @@
       "secondary_tileset": "gTileset_Cave",
       "border_filepath": "data/layouts/CaveOfOrigin_Unused_B4F_Lava/border.bin",
       "blockdata_filepath": "data/layouts/CaveOfOrigin_Unused_B4F_Lava/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_RUSTBORO_CITY_FLAT1_1F",
-      "name": "RustboroCity_Flat1_1F_Layout",
-      "width": 14,
-      "height": 8,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/RustboroCity_Flat1_1F/border.bin",
-      "blockdata_filepath": "data/layouts/RustboroCity_Flat1_1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_RUSTBORO_CITY_FLAT1_2F",
-      "name": "RustboroCity_Flat1_2F_Layout",
-      "width": 14,
-      "height": 8,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/RustboroCity_Flat1_2F/border.bin",
-      "blockdata_filepath": "data/layouts/RustboroCity_Flat1_2F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_EVER_GRANDE_CITY_HALL4",
-      "name": "EverGrandeCity_Hall4_Layout",
-      "width": 11,
-      "height": 34,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_EliteFour",
-      "border_filepath": "data/layouts/EverGrandeCity_Hall4/border.bin",
-      "blockdata_filepath": "data/layouts/EverGrandeCity_Hall4/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_AQUA_HIDEOUT_UNUSED_RUBY_MAP1",
-      "name": "AquaHideout_UnusedRubyMap1_Layout",
-      "width": 28,
-      "height": 30,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Facility",
-      "border_filepath": "data/layouts/AquaHideout_UnusedRubyMap1/border.bin",
-      "blockdata_filepath": "data/layouts/AquaHideout_UnusedRubyMap1/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_AQUA_HIDEOUT_UNUSED_RUBY_MAP2",
-      "name": "AquaHideout_UnusedRubyMap2_Layout",
-      "width": 62,
-      "height": 24,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Facility",
-      "border_filepath": "data/layouts/AquaHideout_UnusedRubyMap2/border.bin",
-      "blockdata_filepath": "data/layouts/AquaHideout_UnusedRubyMap2/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_AQUA_HIDEOUT_UNUSED_RUBY_MAP3",
-      "name": "AquaHideout_UnusedRubyMap3_Layout",
-      "width": 34,
-      "height": 24,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Facility",
-      "border_filepath": "data/layouts/AquaHideout_UnusedRubyMap3/border.bin",
-      "blockdata_filepath": "data/layouts/AquaHideout_UnusedRubyMap3/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -3588,28 +2576,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_MOSSDEEP_CITY_STEVENS_HOUSE",
-      "name": "MossdeepCity_StevensHouse_Layout",
-      "width": 11,
-      "height": 8,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/MossdeepCity_StevensHouse/border.bin",
-      "blockdata_filepath": "data/layouts/MossdeepCity_StevensHouse/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SHOAL_CAVE_LOW_TIDE_ICE_ROOM",
-      "name": "ShoalCave_LowTideIceRoom_Layout",
-      "width": 20,
-      "height": 30,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/ShoalCave_LowTideIceRoom/border.bin",
-      "blockdata_filepath": "data/layouts/ShoalCave_LowTideIceRoom/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_SAFARI_ZONE_REST_HOUSE",
       "name": "SafariZone_RestHouse_Layout",
       "width": 10,
@@ -3684,72 +2650,6 @@
       "secondary_tileset": "gTileset_BattleDome",
       "border_filepath": "data/layouts/BattleFrontier_BattleDomeBattleRoom/border.bin",
       "blockdata_filepath": "data/layouts/BattleFrontier_BattleDomeBattleRoom/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_MAGMA_HIDEOUT_1F",
-      "name": "MagmaHideout_1F_Layout",
-      "width": 37,
-      "height": 38,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Lavaridge",
-      "border_filepath": "data/layouts/MagmaHideout_1F/border.bin",
-      "blockdata_filepath": "data/layouts/MagmaHideout_1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_MAGMA_HIDEOUT_2F_1R",
-      "name": "MagmaHideout_2F_1R_Layout",
-      "width": 33,
-      "height": 39,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Lavaridge",
-      "border_filepath": "data/layouts/MagmaHideout_2F_1R/border.bin",
-      "blockdata_filepath": "data/layouts/MagmaHideout_2F_1R/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_MAGMA_HIDEOUT_2F_2R",
-      "name": "MagmaHideout_2F_2R_Layout",
-      "width": 49,
-      "height": 28,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Lavaridge",
-      "border_filepath": "data/layouts/MagmaHideout_2F_2R/border.bin",
-      "blockdata_filepath": "data/layouts/MagmaHideout_2F_2R/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_MAGMA_HIDEOUT_3F_1R",
-      "name": "MagmaHideout_3F_1R_Layout",
-      "width": 28,
-      "height": 24,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Lavaridge",
-      "border_filepath": "data/layouts/MagmaHideout_3F_1R/border.bin",
-      "blockdata_filepath": "data/layouts/MagmaHideout_3F_1R/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_MAGMA_HIDEOUT_3F_2R",
-      "name": "MagmaHideout_3F_2R_Layout",
-      "width": 24,
-      "height": 17,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Lavaridge",
-      "border_filepath": "data/layouts/MagmaHideout_3F_2R/border.bin",
-      "blockdata_filepath": "data/layouts/MagmaHideout_3F_2R/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_MAGMA_HIDEOUT_4F",
-      "name": "MagmaHideout_4F_Layout",
-      "width": 59,
-      "height": 28,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Lavaridge",
-      "border_filepath": "data/layouts/MagmaHideout_4F/border.bin",
-      "blockdata_filepath": "data/layouts/MagmaHideout_4F/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -4160,28 +3060,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_MAGMA_HIDEOUT_3F_3R",
-      "name": "MagmaHideout_3F_3R_Layout",
-      "width": 33,
-      "height": 24,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Lavaridge",
-      "border_filepath": "data/layouts/MagmaHideout_3F_3R/border.bin",
-      "blockdata_filepath": "data/layouts/MagmaHideout_3F_3R/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_MAGMA_HIDEOUT_2F_3R",
-      "name": "MagmaHideout_2F_3R_Layout",
-      "width": 60,
-      "height": 19,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Lavaridge",
-      "border_filepath": "data/layouts/MagmaHideout_2F_3R/border.bin",
-      "blockdata_filepath": "data/layouts/MagmaHideout_2F_3R/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_MIRAGE_TOWER_1F",
       "name": "MirageTower_1F_Layout",
       "width": 21,
@@ -4267,17 +3145,6 @@
       "secondary_tileset": "gTileset_MirageTower",
       "border_filepath": "data/layouts/MirageTower_4F/border.bin",
       "blockdata_filepath": "data/layouts/MirageTower_4F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_DESERT_UNDERPASS",
-      "name": "DesertUnderpass_Layout",
-      "width": 139,
-      "height": 23,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/DesertUnderpass/border.bin",
-      "blockdata_filepath": "data/layouts/DesertUnderpass/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -4388,28 +3255,6 @@
       "secondary_tileset": "gTileset_BattleFrontier",
       "border_filepath": "data/layouts/BattleFrontier_ReceptionGate/border.bin",
       "blockdata_filepath": "data/layouts/BattleFrontier_ReceptionGate/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_ARTISAN_CAVE_B1F",
-      "name": "ArtisanCave_B1F_Layout",
-      "width": 46,
-      "height": 54,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/ArtisanCave_B1F/border.bin",
-      "blockdata_filepath": "data/layouts/ArtisanCave_B1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_ARTISAN_CAVE_1F",
-      "name": "ArtisanCave_1F_Layout",
-      "width": 21,
-      "height": 22,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
-      "border_filepath": "data/layouts/ArtisanCave_1F/border.bin",
-      "blockdata_filepath": "data/layouts/ArtisanCave_1F/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -4622,94 +3467,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_NAVEL_ROCK_EXTERIOR",
-      "name": "NavelRock_Exterior_Layout",
-      "width": 21,
-      "height": 24,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Dewford",
-      "border_filepath": "data/layouts/NavelRock_Exterior/border.bin",
-      "blockdata_filepath": "data/layouts/NavelRock_Exterior/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_NAVEL_ROCK_ENTRANCE",
-      "name": "NavelRock_Entrance_Layout",
-      "width": 21,
-      "height": 32,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_NavelRock",
-      "border_filepath": "data/layouts/NavelRock_Entrance/border.bin",
-      "blockdata_filepath": "data/layouts/NavelRock_Entrance/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_NAVEL_ROCK_TOP",
-      "name": "NavelRock_Top_Layout",
-      "width": 25,
-      "height": 28,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_NavelRock",
-      "border_filepath": "data/layouts/NavelRock_Top/border.bin",
-      "blockdata_filepath": "data/layouts/NavelRock_Top/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_NAVEL_ROCK_BOTTOM",
-      "name": "NavelRock_Bottom_Layout",
-      "width": 22,
-      "height": 22,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_NavelRock",
-      "border_filepath": "data/layouts/NavelRock_Bottom/border.bin",
-      "blockdata_filepath": "data/layouts/NavelRock_Bottom/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_NAVEL_ROCK_LADDER_ROOM1",
-      "name": "NavelRock_LadderRoom1_Layout",
-      "width": 9,
-      "height": 8,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_NavelRock",
-      "border_filepath": "data/layouts/NavelRock_LadderRoom1/border.bin",
-      "blockdata_filepath": "data/layouts/NavelRock_LadderRoom1/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_NAVEL_ROCK_LADDER_ROOM2",
-      "name": "NavelRock_LadderRoom2_Layout",
-      "width": 9,
-      "height": 8,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_NavelRock",
-      "border_filepath": "data/layouts/NavelRock_LadderRoom2/border.bin",
-      "blockdata_filepath": "data/layouts/NavelRock_LadderRoom2/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_NAVEL_ROCK_B1F",
-      "name": "NavelRock_B1F_Layout",
-      "width": 23,
-      "height": 11,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_NavelRock",
-      "border_filepath": "data/layouts/NavelRock_B1F/border.bin",
-      "blockdata_filepath": "data/layouts/NavelRock_B1F/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_NAVEL_ROCK_FORK",
-      "name": "NavelRock_Fork_Layout",
-      "width": 27,
-      "height": 86,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_NavelRock",
-      "border_filepath": "data/layouts/NavelRock_Fork/border.bin",
-      "blockdata_filepath": "data/layouts/NavelRock_Fork/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_BATTLE_FRONTIER_LOUNGE2",
       "name": "BattleFrontier_Lounge2_Layout",
       "width": 9,
@@ -4729,17 +3486,6 @@
       "secondary_tileset": "gTileset_BattleFrontier",
       "border_filepath": "data/layouts/BattleFrontier_ScottsHouse/border.bin",
       "blockdata_filepath": "data/layouts/BattleFrontier_ScottsHouse/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_METEOR_FALLS_STEVENS_CAVE",
-      "name": "MeteorFalls_StevensCave_Layout",
-      "width": 30,
-      "height": 32,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_MeteorFalls",
-      "border_filepath": "data/layouts/MeteorFalls_StevensCave/border.bin",
-      "blockdata_filepath": "data/layouts/MeteorFalls_StevensCave/map.bin",
       "layout_version": "emerald"
     },
     {

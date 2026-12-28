@@ -1,7 +1,12 @@
 #include "global.h"
 #include "decompress.h"
 #include "event_data.h"
+#include "event_object_movement.h"
+#include "fieldmap.h"
+#include "metatile_behavior.h"
+#include "constants/event_objects.h"
 #include "event_scripts.h"
+#include "field_move.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
@@ -21,6 +26,33 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
+static void FieldCallback_Headbutt(void)
+{
+    gSpecialVar_Result = GetCursorSelectionMonId();
+    ScriptContext_SetupScript(EventScript_UseHeadbutt);
+}
+
+bool32 SetUpFieldMove_Headbutt(void)
+{
+    s16 x, y;
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    u8 id = GetObjectEventIdByPosition(x, y, PlayerGetElevation());
+    if (id < OBJECT_EVENTS_COUNT)
+    {
+        u16 gfx = gObjectEvents[id].graphicsId;
+        if (gfx != OBJ_EVENT_GFX_CUTTABLE_TREE && gfx != OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG)
+            return FALSE;
+    }
+    else if (!MetatileBehavior_IsSecretBaseTree(MapGridGetMetatileBehaviorAt(x, y)))
+    {
+        return FALSE;
+    }
+
+    gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+    gPostMenuFieldCallback = FieldCallback_Headbutt;
+    return TRUE;
+}
+
 static void FieldCallback_SweetScent(void);
 static void TrySweetScentEncounter(u8 taskId);
 static void FailSweetScentEncounter(u8 taskId);
@@ -34,8 +66,8 @@ bool32 SetUpFieldMove_SweetScent(void)
 
 static void FieldCallback_SweetScent(void)
 {
-    FieldEffectStart(FLDEFF_SWEET_SCENT);
     gFieldEffectArguments[0] = GetCursorSelectionMonId();
+    FieldEffectStart(FLDEFF_SWEET_SCENT);
 }
 
 bool8 FldEff_SweetScent(void)
@@ -94,6 +126,7 @@ static void TrySweetScentEncounter(u8 taskId)
             gTasks[taskId].data[0] = 0;
             if (SweetScentWildEncounter() == TRUE)
             {
+                SpendFieldMovePP(&gParties[B_TRAINER_PLAYER][GetCursorSelectionMonId()], FIELD_MOVE_SWEET_SCENT);
                 FreeDestroyTask(taskId);
             }
             else

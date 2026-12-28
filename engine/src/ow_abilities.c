@@ -89,6 +89,9 @@ static UNUSED bool32 IsTrueIfUndiscoveredEggGroup(enum Species species)
 
 static bool32 DoesPartySlotHaveAbilityEffect(const enum Ability *abilityArray, u8 partySlot)
 {
+    // A drill can smash a rock without a party member.
+    if (partySlot >= PARTY_SIZE)
+        return FALSE;
     if (GetMonData(&gParties[B_TRAINER_PLAYER][partySlot], MON_DATA_SANITY_IS_EGG))
         return FALSE;
     enum Ability monAbility = GetMonAbility(&gParties[B_TRAINER_PLAYER][partySlot]);

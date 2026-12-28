@@ -890,6 +890,31 @@ void RockSmashWildEncounter(void)
     }
 }
 
+// Tree encounters use a separate species pool and the local land level range.
+void HeadbuttWildEncounter(struct ScriptContext *ctx)
+{
+    static const enum Species sTreeMons[] =
+    {
+        SPECIES_COMBEE, SPECIES_PINECO, SPECIES_HOOTHOOT, SPECIES_AIPOM,
+        SPECIES_BURMY, SPECIES_HERACROSS, SPECIES_COMBEE_PATINA,
+    };
+    u32 header = GetCurrentMapWildMonHeaderId();
+    u8 level = 5;
+    gSpecialVar_Result = FALSE;
+    if (!RandomPercentage(RNG_NONE, 50))
+        return;
+    if (header != HEADER_NONE)
+    {
+        enum TimeOfDay time = GetTimeOfDayForEncounters(header, WILD_AREA_LAND);
+        const struct WildPokemonInfo *info = gWildMonHeaders[header].encounterTypes[time].landMonsInfo;
+        if (info != NULL)
+            level = ChooseWildMonLevel(info->wildPokemon, ChooseWildMonIndex_Land(), WILD_AREA_LAND);
+    }
+    CreateWildMon(sTreeMons[RandomUniform(RNG_NONE, 0, ARRAY_COUNT(sTreeMons) - 1)], level);
+    BattleSetup_StartWildBattle();
+    gSpecialVar_Result = TRUE;
+}
+
 bool8 SweetScentWildEncounter(void)
 {
     s16 x, y;

@@ -1,5 +1,7 @@
 # Narrative outline
 
+[Game opening script draft](game-opening.md) — Hemlock and Mangrove, tram arrival, customs registration, office signs and return visits.
+
 ## Premise
 Pokemon Patina is the most unoriginal Pokemon game you have ever played. Witness everything you have already seen and done, repackaged and sold to you again as a "Remaster."
 

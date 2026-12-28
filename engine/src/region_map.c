@@ -7,6 +7,7 @@
 #include "palette.h"
 #include "party_menu.h"
 #include "trig.h"
+#include "field_screen_effect.h"
 #include "overworld.h"
 #include "event_data.h"
 #include "secret_base.h"
@@ -1960,6 +1961,7 @@ void CB2_OpenFlyMap(void)
         sFlyMap = Alloc(sizeof(*sFlyMap));
         if (sFlyMap == NULL)
         {
+            gSkipShowMonAnim = FALSE;
             SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);
         }
         else
@@ -2487,6 +2489,13 @@ static void CB_ExitFlyMap(void)
 
                 SetFlyDestination(tempRegionMap);
                 ReturnToFieldFromFlyMapSelect();
+            }
+            else if (gSkipShowMonAnim)
+            {
+                // Fly was opened by the kit, so there is no party menu to resume.
+                gFieldCallback = FieldCB_ReturnToFieldNoScript;
+                gSkipShowMonAnim = FALSE;
+                SetMainCallback2(CB2_ReturnToField);
             }
             else
             {

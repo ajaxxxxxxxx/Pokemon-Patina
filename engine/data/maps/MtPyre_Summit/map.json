@@ -127,29 +127,7 @@
       "flag": "FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE"
     }
   ],
-  "warp_events": [
-    {
-      "x": 22,
-      "y": 31,
-      "elevation": 3,
-      "dest_map": "MAP_MT_PYRE_EXTERIOR",
-      "dest_warp_id": "1"
-    },
-    {
-      "x": 23,
-      "y": 31,
-      "elevation": 3,
-      "dest_map": "MAP_MT_PYRE_EXTERIOR",
-      "dest_warp_id": "1"
-    },
-    {
-      "x": 24,
-      "y": 31,
-      "elevation": 3,
-      "dest_map": "MAP_MT_PYRE_EXTERIOR",
-      "dest_warp_id": "1"
-    }
-  ],
+  "warp_events": [],
   "coord_events": [
     {
       "type": "trigger",

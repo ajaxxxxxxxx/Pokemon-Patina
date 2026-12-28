@@ -5159,18 +5159,15 @@ const struct Trainer sDebugTrainers[DIFFICULTY_COUNT][DEBUG_TRAINERS_COUNT] =
 static void DebugAction_Party_SetFieldMovesParty(u8 taskId)
 {
     ZeroPlayerPartyMons();
-    u32 max = FIELD_MOVES_COUNT;
-    assertf(FIELD_MOVES_COUNT <= PARTY_SIZE * MAX_MON_MOVES, "Can't load more than %d field moves in party", PARTY_SIZE * MAX_MON_MOVES)
+    // The registry exceeds six movesets. Populate only what fits, with full PP.
+    for (u32 i = 0; i < FIELD_MOVES_COUNT && i < PARTY_SIZE * MAX_MON_MOVES; i++)
     {
-        max = PARTY_SIZE * MAX_MON_MOVES;
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i / MAX_MON_MOVES];
+        if (i % MAX_MON_MOVES == 0)
+            CreateRandomMon(mon, SPECIES_SMEARGLE, 100);
+        SetMonMoveSlot(mon, FieldMove_GetMoveId(i), i % MAX_MON_MOVES);
     }
-    for (u32 i = 0; i < max; i++)
-    {
-        if (i % 4 == 0)
-            CreateRandomMon(&gParties[B_TRAINER_PLAYER][i / 4], SPECIES_SMEARGLE, 100);
-        enum Move move = FieldMove_GetMoveId(i);
-        SetMonData(&gParties[B_TRAINER_PLAYER][i / 4], MON_DATA_MOVE1 + (i % 4), &move);
-    }
+    CalculatePlayerPartyCount();
     ScriptContext_Enable();
     Debug_DestroyMenu_Full(taskId);
 }

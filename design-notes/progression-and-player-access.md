@@ -93,3 +93,102 @@ The three recurring Hemlock recruits and Magician Enigma are special facility op
 ## Sponsored traversal and fishing equipment
 
 The highest-quality fishing rod and fastest bicycle are exclusive sponsorship benefits. Lower-quality fishing rods and a standard bicycle remain available without sponsorship. Proposed assignments: Eden Reserve provides the Super Rod; Catalyst Industries provides the High-speed Bike. Exact item names, speeds, fishing encounter differences, acquisition timing and handling on loss of sponsorship remain TBD. Unsponsored equipment must permit all mandatory story traversal.
+
+## Poké Auto-Tool
+
+### Campaign design
+
+Professor Hemlock gives the research assistant a limited-access device derived from Pokémon PC technology. He genuinely believes it improves Pokémon welfare. Trainers can call on dedicated specialists without keeping them in the party just to clear obstacles. He asks the player to report how the device performs in the field.
+
+The manufacturer keeps each specialist suspended midway through withdrawal in an extra-dimensional storage zone. The Pokémon remain awake and miserable. Each request releases just enough of a Pokémon to perform the task before the device locks it away again. Auto-Scyther briefly lets a real Scyther reach through to cut a tree or grass. The problem lies in the manufacturer's modifications to ordinary PC storage.
+
+The player opens one Key Item to inspect the seven services, their descriptions and certification requirements. Track acquisition separately from badge authorization so a collected service can appear locked. Keep contextual obstacle prompts and allow the player to inspect the kit without activating it. Exact badge assignments and acquisition order remain open. Mandatory travel requires neither sponsorship nor an HM user, disc or party slot.
+
+| Service | Specialist | Field use |
+| --- | --- | --- |
+| Auto-Scyther | Scyther | Cut trees and grass with its blades. |
+| Inflatable Lapras | Lapras | Surf on a partially materialized Lapras. Retain the riding animation. |
+| Machamp-o-matic | Machamp | Reach through to push boulders with Strength. |
+| Drillburer | Drilbur | Smash rocks with its claws. Retain encounters and item drops. |
+| Wishi-diver | Wishiwashi | Form a protective school for diving and surfacing. |
+| Wishi-climber | Wishiwashi | Propel the rider up waterfalls. A higher certification could release more of the same school. |
+| Abra Pass | Abra | Teleport to a chosen unlocked Fly destination using the regional map. Use teleport effects for departure and arrival. |
+
+Flash and Defog are optional learned moves for side quests. Keep both off the device and out of mandatory progression. Preserve access to the seven services after the story reveal.
+
+### Storage dungeon and reveal
+
+A newly authorized service fails. The trapped specialists have learned to reverse the connection. They pull the player into their storage zone, a short dungeon with opportunities to encounter Cosmic Pokémon. The player finally meets the specialists whose help they have been requesting throughout the journey.
+
+**Ideas to develop** — The following beats, encounters and resolution are proposals.
+
+- Foreshadow the escape attempts with a second cut, a hand reaching back after a push, a cry after the menu closes, or a service record showing hundreds of days since the last complete withdrawal.
+- Trigger the reversal during Abra Pass registration. A destination called “HERE” appears on the map. An unauthorized withdrawal error gives way to “Please help us.”
+- Build the Storage Interstice around floating PC boxes, broken partitions and teleporter puzzles. Start with tree fragments and rubble from earlier requests. Let the player find Scyther waiting for orders and Lapras confined to a tiny rectangle of water.
+- Reveal how the specialists cooperated. Scyther cut seams, Drilbur widened them, Machamp held the partitions apart, Lapras kept a route open, Wishiwashi carried messages and Abra reversed the transfer.
+- Place encounters in unallocated space. Consider Unown, Porygon and Elgyem as anchors, alongside Cosmic encounters such as Solrock, Lunatone or Minior subject to the roster and progression review.
+- Restore complete withdrawal and let the specialists live at Hemlock's lab. Replace the service list with a partner roster and allow voluntary assistance. The player's response to the manufacturer's practices could influence the regional story. Hemlock's responsibility, Enigma's investigation and Team Gild's interest in human transfer remain open threads.
+
+## Learned field moves
+
+The target roster has 22 recovery moves and six exploration moves. Some already have field handlers. Apply these rules consistently in normal, hard and Nuzlocke play. Hard mode changes opponents' teams and intelligence. The Auto-Tool services above do not spend party PP.
+
+- Spend exactly **1 PP** from the selected move on successful activation. Reject zero PP. Cancellation, invalid targets and attempts that would have no effect cost nothing.
+- Sleeping and fainted Pokémon cannot activate moves. Eggs cannot use or receive them. Conscious recipients may be asleep. No revival or sacrificial healing.
+- Use fixed field healing regardless of weather or terrain. Cap recovery at maximum HP. Only Aromatherapy and Heal Bell affect the whole party.
+- Major status cures cover Sleep, Poison, bad Poison, Burn, Paralysis, Frozen, Frostbite and Corroded.
+
+| Recovery move | Target and effect |
+| --- | --- |
+| Recover, Roost, Slack Off, Heal Order, Shore Up, Synthesis, Morning Sun, Moonlight | User heals 50% of maximum HP. |
+| Rest | Fully heal the user, clear existing status, then apply normal Rest sleep. Allow use at full HP to replace an existing ailment. Reject if sleep is impossible. |
+| Refresh, Take Heart | Cure the user's major status. |
+| Milk Drink, Soft-Boiled | Heal self or one ally for 50% of the recipient's maximum HP. Replace the old HP transfer with the PP cost. |
+| Heal Pulse, Floral Healing | Heal one other party member for 50% of its maximum HP. |
+| Wish | Immediately heal self or one ally by 50% of the user's maximum HP. |
+| Life Dew | Heal one selected party member, including self, for 25% of its maximum HP. |
+| Jungle Healing, Lunar Blessing | Heal one selected party member, including self, for 25% and cure status. Either effect alone permits use. |
+| Purify | Cure one afflicted ally and heal the user for 50% of its maximum HP. Require an ailment on the ally. |
+| Aromatherapy, Heal Bell | Cure all conscious party members, including the user. Require at least one ailment. Charge once per use. |
+
+| Exploration move | Field use |
+| --- | --- |
+| Sweet Scent | Initiate a wild encounter where available. |
+| Teleport | Return to the last healing location. Abra Pass handles destination selection. |
+| Dig | Escape a compatible dungeon. |
+| Defog | Clear fog in designated optional areas. |
+| Flash | Illuminate a dark cave or solve an optional puzzle. |
+| Headbutt | Strike an eligible tree and roll its encounter table. A completed strike costs 1 PP even if nothing appears. |
+
+Exclude Present, Wake-Up Slap, Smelling Salts, Pollen Puff, Sparkling Aria, revival and sacrifice moves, Secret Base features, weather control and other proposed utility extras.
+
+## Poké Tools prototype on the development branch
+
+The current prototype has seven tool functions and the 28 learned moves above. The service submenu, specialist names, Abra Pass travel effects and storage story remain planned work. Flash and Defog are learned moves without badge requirements.
+
+For Headbutt, face a cuttable tree or a closed large tree interaction tile and select the move in the party menu. A test tree stands at (3, 1) in Patina Wilds. The provisional rule gives a 50% encounter chance per strike. Combee, Pineco, Hoothoot, Aipom, Burmy, Heracross and regional Combee share equal odds. Levels follow local land encounters, falling back to level 5 if unavailable.
+
+The demo gives the player one reusable Key Item in the starting sequence. Use
+`giveitem ITEM_POKE_TOOLS, 1` when placing it in the campaign. The kit uses
+the same badge checks as the field moves. No party compatibility, move slots,
+HM discs or additional save flags are required. Learned moves still work.
+
+| Badge | Tool | Control |
+| --- | --- | --- |
+| 1 | Shears | A at a cuttable tree |
+| 3 | Drill | A at a breakable rock |
+| 4 | Power gloves | A at a boulder, then push |
+| 5 | Surfboard | A facing surfable water |
+| 6 | Flight | Use Poké Tools outside and choose a Fly destination |
+| 7 | Dive gear | A over a dive spot, B to surface |
+| 8 | Jet drive | A while surfing north into a waterfall |
+
+Use the drill in Desert Ruins and learned Flash in Ancient Tomb.
+The drill gets normal rock drops without a party ability bonus. Optional grass
+cutting from the party menu remains a learned move feature.
+
+For a field check, use a party with no HMs. Cancel each prompt, repeat and
+accept, then confirm movement resumes. Check the Fly map from the bag and
+registered shortcut, both on cancel and after landing. Test a complete dive
+and surface cycle, a waterfall, and a rock encounter. Repeat without the
+relevant badge to verify the obstacle stays locked.

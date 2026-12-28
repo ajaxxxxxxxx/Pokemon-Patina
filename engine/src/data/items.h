@@ -14274,6 +14274,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_VsSeeker,
     },
 
+    [ITEM_POKE_TOOLS] =
+    {
+        .name = ITEM_NAME("Poké Tools"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Field tools.\n"
+            "Use to fly or\n"
+            "press A nearby."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_PokeTools,
+        .iconPic = gItemIcon_DevonParts,
+        .iconPalette = gItemIconPalette_DevonParts,
+    },
+
     [ITEM_TM_CASE] =
     {
         .name = ITEM_NAME("TM Case"),

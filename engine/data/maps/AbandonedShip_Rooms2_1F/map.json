@@ -81,29 +81,7 @@
       "flag": "0"
     }
   ],
-  "warp_events": [
-    {
-      "x": 4,
-      "y": 16,
-      "elevation": 3,
-      "dest_map": "MAP_ABANDONED_SHIP_CORRIDORS_1F",
-      "dest_warp_id": "8"
-    },
-    {
-      "x": 5,
-      "y": 16,
-      "elevation": 3,
-      "dest_map": "MAP_ABANDONED_SHIP_CORRIDORS_1F",
-      "dest_warp_id": "8"
-    },
-    {
-      "x": 4,
-      "y": 1,
-      "elevation": 3,
-      "dest_map": "MAP_ABANDONED_SHIP_CORRIDORS_1F",
-      "dest_warp_id": "11"
-    }
-  ],
+  "warp_events": [],
   "coord_events": [],
   "bg_events": []
 }

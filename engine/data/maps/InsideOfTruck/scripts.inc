@@ -32,6 +32,7 @@ InsideOfTruck_EventScript_SetIntroFlags::
 	giveitem ITEM_Z_POWER_RING, 1
 	giveitem ITEM_EXP_SHARE, 1
 	setflag FLAG_PATINA_EXP_SHARE
+	giveitem ITEM_POKE_TOOLS, 1
 	giveitem ITEM_TM_CASE, 1
 	@ Starting party (3): level 50, neutral nature, perfect IVs, zero EVs.
 	givemon SPECIES_DELPHOX, 50, ITEM_DELPHOXITE, ITEM_POKE_BALL, NATURE_HARDY, 0, MON_GENDER_RANDOM, 0, 0, 0, 0, 0, 0, 31, 31, 31, 31, 31, 31, MOVE_MYSTICAL_FIRE, MOVE_EERIE_SPELL, MOVE_WILL_O_WISP, MOVE_MAGICAL_LEAF
