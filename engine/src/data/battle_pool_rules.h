@@ -78,6 +78,11 @@ const struct PoolRules gPoolRulesetsList[] = {
         .tagRequired[POOL_TAG_SUPPORT] = TRUE,
     },
     // These demo-only rules permit the required repeated held items.
+    // Different forms and shared items (especially Eeveeite) are welcome.
+    [POOL_RULESET_PATINA_SHOWCASE] = {
+        .speciesClause = TRUE,
+        .excludeForms = TRUE,
+    },
     [POOL_RULESET_PATINA_MEGA] = {
         .speciesClause = TRUE,
         .excludeForms = TRUE,
