@@ -1,4 +1,4 @@
-"""Check permanent Patina Eeveelution learnsets."""
+"""Check permanent Patina Eeveelution learnsets and ability slots."""
 import json
 import re
 from pathlib import Path
@@ -10,6 +10,46 @@ pool = json.loads((data / 'patina_learnables.json').read_text())
 excluded = json.loads((data / 'patina_teachable_exclusions.json').read_text())
 capacity = int(re.search(r'#define MAX_RELEARNER_MOVES\s+(\d+)', (root / 'include/constants/move_relearner.h').read_text())[1])
 species = (data / 'species_info/patina_families.h').read_text()
+
+# Eevee's normal and hidden slots should each have a distinct outcome.
+gen1 = (data / 'species_info/gen_1_families.h').read_text()
+ability_slots = {
+    'VAPOREON': ('WATER_ABSORB', 'GOOEY', 'HYDRATION'),
+    'JOLTEON': ('VOLT_ABSORB', 'MOTOR_DRIVE', 'QUICK_FEET'),
+    'FLAREON': ('FLASH_FIRE', 'FLAME_BODY', 'GUTS'),
+    'ESPEON': ('SYNCHRONIZE', 'MAGIC_GUARD', 'MAGIC_BOUNCE'),
+    'UMBREON': ('SYNCHRONIZE', 'ANGER_POINT', 'INNER_FOCUS'),
+    'LEAFEON': ('LEAF_GUARD', 'HYPER_CUTTER', 'CHLOROPHYLL'),
+    'GLACEON': ('SNOW_CLOAK', 'SNOW_WARNING', 'ICE_BODY'),
+    'SYLVEON': ('CUTE_CHARM', 'SYNCHRONIZE', 'PIXILATE'),
+    'FAMILIEON': ('ADAPTABILITY', 'TINTED_LENS', 'PROTEAN'),
+    'CHAMPEON': ('GUTS', 'RIVALRY', 'INNER_FOCUS'),
+    'ZEPHYREON': ('KEEN_EYE', 'CLOUD_NINE', 'GALE_WINGS'),
+    'NOXEON': ('CORROSION', 'STENCH', 'STICKY_HOLD'),
+    'LOAMEON': ('SAND_STREAM', 'SAND_VEIL', 'STAMINA'),
+    'LITHEON': ('WEAK_ARMOR', 'SAND_RUSH', 'SKILL_LINK'),
+    'PAPILEON': ('EFFECT_SPORE', 'COMPOUND_EYES', 'SHIELD_DUST'),
+    'SPECTREON': ('CURSED_BODY', 'CLEAR_BODY', 'INFILTRATOR'),
+    'FERREON': ('CLEAR_BODY', 'ANALYTIC', 'HEATPROOF'),
+    'DRAKEON': ('SHED_SKIN', 'INTIMIDATE', 'MARVEL_SCALE'),
+    'ERODEON': ('CAUSTIC_BODY', 'GOOEY', 'ACIDIFY'),
+    'ZIRCEON': ('STURDY', 'MIRROR_ARMOR', 'STARFALL'),
+    'JINXIEON': ('PRANKSTER', 'MAGICIAN', 'MAGIC_GUARD'),
+    'LUNEON': ('FRIEND_GUARD', 'REGENERATOR', 'SYNCHRONIZE'),
+    'EXPLOUDEON': ('AFTERMATH', 'SHEER_FORCE', 'RECKLESS'),
+    'GLACEON_MEGA': ('SNOW_CLOAK', 'SNOW_CLOAK', 'SNOW_CLOAK'),
+}
+for key, expected in ability_slots.items():
+    marker = '[SPECIES_' + key + '] ='
+    source = gen1 if marker in gen1 else species
+    block = source.split(marker, 1)[1].split('\n    },', 1)[0]
+    field = re.search(r'\.abilities\s*=\s*\{([^}]+)\}', block)
+    assert field, key
+    actual = tuple(re.findall(r'ABILITY_(\w+)', field[1]))
+    assert actual == expected, (key, actual, expected)
+    if not key.endswith('_MEGA'):
+        assert len(set(actual)) == 3 and 'NONE' not in actual, key
+
 generator = (root / 'tools/learnset_helpers/make_teachables.py').read_text()
 inherit = re.search(r'for species in (\[.*?\]):\s+all_learnables\[species\] = sorted\(set\(all_learnables\["EEVEE"\]\)', generator)
 assert inherit
@@ -56,4 +96,4 @@ assert not banned.intersection(pool['EXPLOUDEON'])
 assert banned <= set(excluded['EXPLOUDEON'])
 assert {'MOVE_MOONLIGHT', 'MOVE_COSMIC_RAY', 'MOVE_METEOR_SHOWER'} <= levels['LUNEON']
 
-print('Patina Eeveelution learnsets passed.')
+print('Patina Eeveelution learnsets and ability slots passed.')

@@ -1,2 +1,2 @@
 suite=all
-request=eeveelution-spell-z-move-exclusions-01
+request=eeveelution-abilities-intimidate-drakeon-01
