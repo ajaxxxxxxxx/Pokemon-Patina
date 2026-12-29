@@ -1165,3 +1165,9 @@ https://www.pokecommunity.com/threads/earthretha-fakemon-pack.527306/
 MIMIEGG.png and EGGVOUR.png supply the respective species’ front and back battle sprites and two-frame menu icons. The pack credits identify both icons as edits of official Generation VI sprites.
 Patina removed display scaling, fitted the poses to 64×64, reduced them to shared front/back palettes, added teal shiny colors and mapped the icons to palette 0.
 Mimiegg borrows Gastly’s cry, footprint and overworld graphics. Eggvour borrows Gengar’s.
+
+Novixen and Provixen
+NanaelJustice, Earthretha Fakemon Pack (credit required, excluded from Patina’s CC0 grant)
+https://www.pokecommunity.com/threads/earthretha-fakemon-pack.527306/
+APPRENSITH.png and SITHWITCH.png supply the respective front and back battle sprites and two-frame icons. Patina adapted them for 64×64 battles and shared icon palettes, with cream and sage fur and seven outfit palettes per species.
+Vulpix and Ninetales supply temporary overworld sprites, footprints and cries respectively. All six Wand icons use Patina’s existing red wand battle graphic.

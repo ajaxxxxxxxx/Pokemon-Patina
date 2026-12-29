@@ -367,6 +367,7 @@ enum __attribute__((packed)) Ability
     ABILITY_RESONATE,
     ABILITY_HYPE,
     ABILITY_MIMIC,
+    ABILITY_SPELLBOUND,
     ABILITIES_COUNT,
 };
 

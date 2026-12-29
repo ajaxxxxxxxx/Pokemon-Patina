@@ -919,6 +919,8 @@ static void AI_ApplyModifiersAfterDmgRoll(struct DamageContext *ctx, struct Simu
     AI_DAMAGE_APPLY_MODIFIER(burnFrostbiteModifier);
     AI_DAMAGE_APPLY_MODIFIER(protectionModifier);
     AI_DAMAGE_APPLY_MODIFIER(otherModifier);
+    uq4_12_t wandModifier = GetWandDamageModifier(ctx);
+    AI_DAMAGE_APPLY_MODIFIER(wandModifier);
 
     simDamage->maximum = HandleKOThroughBerryReduction(ctx, simDamage->maximum);
     simDamage->median = HandleKOThroughBerryReduction(ctx, simDamage->median);

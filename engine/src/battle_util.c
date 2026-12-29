@@ -8208,6 +8208,46 @@ static inline s32 DoMoveDamageCalcVars(struct DamageContext *ctx)
     return dmg;
 }
 
+bool32 IsSpellboundWand(enum Item item)
+{
+    return item >= ITEM_THORN_WAND && item <= ITEM_ECTO_WAND;
+}
+
+// Use one roll and the normal secondary-effect machinery, including terrain and Shield Dust.
+const struct AdditionalEffect *GetInvocationEffect(enum Item item)
+{
+    static const struct AdditionalEffect effects[] =
+    {
+        [ITEM_THORN_WAND - ITEM_THORN_WAND] = { .moveEffect = MOVE_EFFECT_STAT_MINUS, .spDef = 1, .chance = 20 },
+        [ITEM_TIDE_WAND - ITEM_THORN_WAND]  = { .moveEffect = MOVE_EFFECT_STAT_MINUS, .speed = 1, .chance = 20 },
+        [ITEM_COAL_WAND - ITEM_THORN_WAND]  = { .moveEffect = MOVE_EFFECT_BURN, .chance = 20 },
+        [ITEM_STORM_WAND - ITEM_THORN_WAND] = { .moveEffect = MOVE_EFFECT_PARALYSIS, .chance = 20 },
+        [ITEM_UMBRA_WAND - ITEM_THORN_WAND] = { .moveEffect = MOVE_EFFECT_STAT_MINUS, .spAtk = 1, .chance = 20 },
+        [ITEM_ECTO_WAND - ITEM_THORN_WAND]  = { .moveEffect = MOVE_EFFECT_DISABLE, .chance = 20 },
+    };
+    if (!IsSpellboundWand(item))
+        return GetMoveAdditionalEffectById(MOVE_INVOCATION, 0);
+    return &effects[item - ITEM_THORN_WAND];
+}
+
+uq4_12_t GetWandDamageModifier(const struct DamageContext *ctx)
+{
+    if (ctx->isSelfInflicted || ctx->battlerAtk == ctx->battlerDef)
+        return UQ_4_12(1.0);
+
+    enum Item atk = gBattleMons[ctx->battlerAtk].item;
+    enum Item def = gBattleMons[ctx->battlerDef].item;
+    bool32 boost = ctx->abilities[ctx->battlerAtk] == ABILITY_SPELLBOUND
+                && (atk == ITEM_TIDE_WAND || atk == ITEM_COAL_WAND || atk == ITEM_STORM_WAND);
+    bool32 reduce = ctx->abilities[ctx->battlerDef] == ABILITY_SPELLBOUND
+                 && (def == ITEM_THORN_WAND || def == ITEM_UMBRA_WAND || def == ITEM_ECTO_WAND);
+    if (boost && reduce)
+        return UQ_4_12(0.99);
+    if (boost)
+        return UQ_4_12(1.1);
+    return reduce ? UQ_4_12(0.9) : UQ_4_12(1.0);
+}
+
 s32 ApplyModifiersAfterDmgRoll(struct DamageContext *ctx, s32 dmg)
 {
     // When adding a new modifier here, also add it to AI_ApplyModifiersAfterDmgRoll
@@ -8219,6 +8259,7 @@ s32 ApplyModifiersAfterDmgRoll(struct DamageContext *ctx, s32 dmg)
     DAMAGE_APPLY_MODIFIER(GetBurnOrFrostBiteModifier(ctx));
     DAMAGE_APPLY_MODIFIER(GetMoveAgainstProtectionModifier(ctx));
     DAMAGE_APPLY_MODIFIER(GetOtherModifiers(ctx));
+    DAMAGE_APPLY_MODIFIER(GetWandDamageModifier(ctx));
 
     return dmg;
 }

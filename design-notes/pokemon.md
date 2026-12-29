@@ -252,7 +252,7 @@ Museon uses NanaelJustice’s Earthretha Fakemon Pack battle sprites and menu ic
 | 1 | [Fuzzlugnat → Shaglumoth](#batch-1--fuzzlugnat-and-shaglumoth) | Bug → Bug/Cosmic. Implemented as National Dex #1119 and #1120. |
 | 2 | Cubchestra → Thundphony and Clubchestra → Thumphony | Implemented. Both evolve at level 31. |
 | 3 | Earthretha Mimiegg → Eggvour | Implemented. Magic/Ghost with Mimic and Ambush. |
-| 4 | Earthretha Apprensith → Sithwitch | Pure Magic by default. Spellbinding adds Grass, Water, Dark, Fire, Electric or Ghost by held item with corresponding palettes. Design both stages and all item interactions together. |
+| 4 | Novixen → Provixen (Earthretha Apprensith → Sithwitch) | Implemented. Spellbound replaces the Normal secondary type with the held Wand type. |
 | 5 | Earthretha regional Oddish line | Fire/Ghost Oddish. Resolve Gloom, Vileplume and the Bellossom branch together. |
 | 6 | Tuxemon Agnite as regional Heliolisk | Decide Helioptile’s role and evolution route alongside Heliolisk. |
 | 7 | Tuxemon Selket and Selmatek | New Rock/Poison family. Decide evolution order. |
@@ -392,3 +392,19 @@ Mimic follows Illusion’s party selection. When direct damage reveals the disgu
 Ambush is a 10 PP Dark status move at −6 priority. It uses Baton Pass transfer rules, including evasion and Ingrain. Spooky Terrain at 18 and Magic Terrain (Enchanted Terrain) at 25 support sleep and spell strategies. Transform at 28 and Ambush at 29 precede evolution.
 
 The family uses conditional healing, special protection, Sound attacks, spells and imitation. Fairy and Rock moves are excluded, including Wide Guard. Other exclusions include Aromatherapy, Spirit Shackle, Mystical Fire, Secret Ward, Conversion, Conversion 2, Sketch, ordinary Baton Pass, Parting Shot, Rest, Sleep Talk, Wish and King's Shield.
+
+### Novixen and Provixen
+
+Novixen (51/31/61/61/61/61) evolves at level 34 into Provixen (71/51/101/101/101/101). Both are Magic/Normal without a Wand. Spellbound is protected like Multitype. Wands stay on through evolution and are protected from removal in battle. A hatched Novixen starts in base form. The outfit indicates the form, while cream or sage fur indicates standard or shiny.
+
+Invocation is a special spell with 85 power, 100 accuracy and 10 PP. It uses the secondary type. Its effect has a 20% chance, doubled under the usual Magic Terrain conditions. The Wand modifier applies to final direct move damage across all types. Opposing modifiers combine to 99% before rounding.
+
+| Wand | Secondary type | Damage modifier | Invocation effect |
+| --- | --- | --- | --- |
+| None | Normal | None | Confusion |
+| Thorn | Grass | 10% less received | Target Sp. Def −1 |
+| Tide | Water | 10% more dealt | Target Speed −1 |
+| Coal | Fire | 10% more dealt | Burn |
+| Storm | Electric | 10% more dealt | Paralysis |
+| Umbra | Dark | 10% less received | Target Sp. Atk −1 |
+| Ecto | Ghost | 10% less received | Disable the target’s last move |

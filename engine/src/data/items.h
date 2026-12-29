@@ -9945,6 +9945,108 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_QuickClaw,
     },
 
+    [ITEM_THORN_WAND] =
+    {
+        .name = ITEM_NAME("Thorn Wand"),
+        .price = 3000,
+        .description = COMPOUND_STRING(
+            "Spellbound: Grass\n"
+            "form. Cuts damage\n"
+            "taken by 10%."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_GRASS,
+        .iconPic = gItemIcon_MagicWand,
+        .iconPalette = gItemIconPalette_MagicWand,
+    },
+
+    [ITEM_TIDE_WAND] =
+    {
+        .name = ITEM_NAME("Tide Wand"),
+        .price = 3000,
+        .description = COMPOUND_STRING(
+            "Spellbound: Water\n"
+            "form. Boosts damage\n"
+            "dealt by 10%."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_WATER,
+        .iconPic = gItemIcon_MagicWand,
+        .iconPalette = gItemIconPalette_MagicWand,
+    },
+
+    [ITEM_COAL_WAND] =
+    {
+        .name = ITEM_NAME("Coal Wand"),
+        .price = 3000,
+        .description = COMPOUND_STRING(
+            "Spellbound: Fire\n"
+            "form. Boosts damage\n"
+            "dealt by 10%."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_FIRE,
+        .iconPic = gItemIcon_MagicWand,
+        .iconPalette = gItemIconPalette_MagicWand,
+    },
+
+    [ITEM_STORM_WAND] =
+    {
+        .name = ITEM_NAME("Storm Wand"),
+        .price = 3000,
+        .description = COMPOUND_STRING(
+            "Spellbound: Electric\n"
+            "form. Boosts damage\n"
+            "dealt by 10%."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_ELECTRIC,
+        .iconPic = gItemIcon_MagicWand,
+        .iconPalette = gItemIconPalette_MagicWand,
+    },
+
+    [ITEM_UMBRA_WAND] =
+    {
+        .name = ITEM_NAME("Umbra Wand"),
+        .price = 3000,
+        .description = COMPOUND_STRING(
+            "Spellbound: Dark\n"
+            "form. Cuts damage\n"
+            "taken by 10%."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_DARK,
+        .iconPic = gItemIcon_MagicWand,
+        .iconPalette = gItemIconPalette_MagicWand,
+    },
+
+    [ITEM_ECTO_WAND] =
+    {
+        .name = ITEM_NAME("Ecto Wand"),
+        .price = 3000,
+        .description = COMPOUND_STRING(
+            "Spellbound: Ghost\n"
+            "form. Cuts damage\n"
+            "taken by 10%."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_GHOST,
+        .iconPic = gItemIcon_MagicWand,
+        .iconPalette = gItemIconPalette_MagicWand,
+    },
+
     [ITEM_PRESENTS] =
     {
         .name = ITEM_NAME("Presents"),

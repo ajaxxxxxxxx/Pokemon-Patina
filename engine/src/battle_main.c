@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "battle_util.h"
 #include "battle_anim.h"
 #include "battle_ai_main.h"
 #include "battle_ai_record.h"
@@ -5569,6 +5570,9 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
         types[2] = TYPE_MYSTERY;
         gimmick = GIMMICK_NONE;
     }
+
+    if (move == MOVE_INVOCATION)
+        return IsSpellboundWand(heldItem) ? GetItemSecondaryId(heldItem) : TYPE_NORMAL;
 
     switch (moveEffect)
     {

@@ -3683,7 +3683,7 @@ static void HandleSetEffectOverwriteType(struct BattleCalcValues *cv, struct Set
     GetBattlerTypes(se->effectBattler, FALSE, types);
     if (cv->move == MOVE_HARMONIZE || cv->move == MOVE_DEHARMONIZE || cv->move == MOVE_NEUTRALIZE)
     {
-        bool32 immutable = cv->abilities[se->effectBattler] == ABILITY_MULTITYPE
+        bool32 immutable = cv->abilities[se->effectBattler] == ABILITY_MULTITYPE || cv->abilities[se->effectBattler] == ABILITY_SPELLBOUND
                          || cv->abilities[se->effectBattler] == ABILITY_RKS_SYSTEM
                          || GetActiveGimmick(se->effectBattler) == GIMMICK_TERA;
         enum Type replacement[3];
@@ -3719,7 +3719,7 @@ static void HandleSetEffectOverwriteType(struct BattleCalcValues *cv, struct Set
     bool32 changed = GetMoveTypeOverwriteResultForAbility(cv->battlerAtk, cv->move, se->additionalEffect->argument.type, types, replacement, cv->abilities[cv->battlerAtk]);
     enum Type typeToSet = replacement[0];
 
-    if (cv->abilities[se->effectBattler] == ABILITY_MULTITYPE
+    if (cv->abilities[se->effectBattler] == ABILITY_MULTITYPE || cv->abilities[se->effectBattler] == ABILITY_SPELLBOUND
      || cv->abilities[se->effectBattler] == ABILITY_RKS_SYSTEM
      || !changed
      || GetActiveGimmick(se->effectBattler) == GIMMICK_TERA)

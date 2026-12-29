@@ -1761,7 +1761,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     case MOVE_DEHARMONIZE:
     case MOVE_NEUTRALIZE:
         if ((move != MOVE_NEUTRALIZE && effectiveDef == ABILITY_OWN_TEMPO)
-         || (move != MOVE_DEHARMONIZE && (effectiveDef == ABILITY_MULTITYPE || effectiveDef == ABILITY_RKS_SYSTEM || GetActiveGimmick(battlerDef) == GIMMICK_TERA)))
+         || (move != MOVE_DEHARMONIZE && (effectiveDef == ABILITY_MULTITYPE || effectiveDef == ABILITY_SPELLBOUND || effectiveDef == ABILITY_RKS_SYSTEM || GetActiveGimmick(battlerDef) == GIMMICK_TERA)))
             ADJUST_SCORE(-10);
         else if (move == MOVE_NEUTRALIZE && !IS_BATTLER_OF_TYPE(battlerDef, TYPE_ACID) && !IS_BATTLER_OF_TYPE(battlerDef, TYPE_POISON))
             ADJUST_SCORE(-10);
@@ -6304,7 +6304,7 @@ static s32 AI_CalcAdditionalEffectScore(enum BattlerId battlerAtk, enum BattlerI
     // check move additional effects that are likely to happen
     for (u32 effectId = 0; effectId < additionalEffectCount; effectId++)
     {
-        const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(move, effectId);
+        const struct AdditionalEffect *additionalEffect = move == MOVE_INVOCATION ? GetInvocationEffect(gBattleMons[battlerAtk].item) : GetMoveAdditionalEffectById(move, effectId);
 
         // Only consider effects with a guaranteed chance to happen
         if (!MoveEffectIsGuaranteed(battlerAtk, aiData->abilities[battlerAtk], additionalEffect, move))
@@ -6761,7 +6761,7 @@ static s32 AI_Risky(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum M
         u32 additionalEffectCount = GetMoveAdditionalEffectCount(move);
         for (u32 effectIndex = 0; effectIndex < additionalEffectCount; effectIndex++)
         {
-            const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(move, effectIndex);
+            const struct AdditionalEffect *additionalEffect = move == MOVE_INVOCATION ? GetInvocationEffect(gBattleMons[battlerAtk].item) : GetMoveAdditionalEffectById(move, effectIndex);
             if (!IsSpellAdditionalEffectEligibleForAbility(battlerAtk, move, additionalEffect, gAiLogicData->abilities[battlerAtk]))
                 continue;
             switch (additionalEffect->moveEffect)

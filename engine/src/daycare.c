@@ -476,6 +476,10 @@ enum Species GetEggSpecies(enum Species species)
     int i, j, k;
     bool8 found;
 
+    // Wands are held items, never inherited by the hatchling.
+    if (GetBaseSpecies(species) == SPECIES_NOVIXEN || GetBaseSpecies(species) == SPECIES_PROVIXEN)
+        return SPECIES_NOVIXEN;
+
     // Working backwards up to 5 times seems arbitrary, since the maximum number
     // of times would only be 3 for 3-stage evolutions.
     for (i = 0; i < 5; i++)

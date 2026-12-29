@@ -28072,6 +28072,54 @@ const u16 gMonShinyPalette_Luneon[] = INCGFX_U16("graphics/pokemon/luneon/shiny.
 // PATINA FUSIONDEX FRONT ASSETS END
 
 // Earthretha Fakemon Pack by NanaelJustice (see design-notes/credits.txt).
+const u32 gMonFrontPic_Novixen[] = INCGFX_U32("graphics/pokemon/novixen/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Novixen[] = INCGFX_U32("graphics/pokemon/novixen/back.png", ".4bpp.smol");
+const u16 gMonPalette_Novixen[] = INCGFX_U16("graphics/pokemon/novixen/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Novixen[] = INCGFX_U16("graphics/pokemon/novixen/shiny.pal", ".gbapal");
+const u8 gMonIcon_Novixen[] = INCGFX_U8("graphics/pokemon/novixen/icon.png", ".4bpp.rlfast");
+const u16 gMonPalette_NovixenThorn[] = INCGFX_U16("graphics/pokemon/novixen/thorn/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_NovixenThorn[] = INCGFX_U16("graphics/pokemon/novixen/thorn/shiny.pal", ".gbapal");
+const u8 gMonIcon_NovixenThorn[] = INCGFX_U8("graphics/pokemon/novixen/thorn/icon.png", ".4bpp.rlfast");
+const u16 gMonPalette_NovixenTide[] = INCGFX_U16("graphics/pokemon/novixen/tide/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_NovixenTide[] = INCGFX_U16("graphics/pokemon/novixen/tide/shiny.pal", ".gbapal");
+const u8 gMonIcon_NovixenTide[] = INCGFX_U8("graphics/pokemon/novixen/tide/icon.png", ".4bpp.rlfast");
+const u16 gMonPalette_NovixenCoal[] = INCGFX_U16("graphics/pokemon/novixen/coal/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_NovixenCoal[] = INCGFX_U16("graphics/pokemon/novixen/coal/shiny.pal", ".gbapal");
+const u8 gMonIcon_NovixenCoal[] = INCGFX_U8("graphics/pokemon/novixen/coal/icon.png", ".4bpp.rlfast");
+const u16 gMonPalette_NovixenStorm[] = INCGFX_U16("graphics/pokemon/novixen/storm/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_NovixenStorm[] = INCGFX_U16("graphics/pokemon/novixen/storm/shiny.pal", ".gbapal");
+const u8 gMonIcon_NovixenStorm[] = INCGFX_U8("graphics/pokemon/novixen/storm/icon.png", ".4bpp.rlfast");
+const u16 gMonPalette_NovixenUmbra[] = INCGFX_U16("graphics/pokemon/novixen/umbra/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_NovixenUmbra[] = INCGFX_U16("graphics/pokemon/novixen/umbra/shiny.pal", ".gbapal");
+const u8 gMonIcon_NovixenUmbra[] = INCGFX_U8("graphics/pokemon/novixen/umbra/icon.png", ".4bpp.rlfast");
+const u16 gMonPalette_NovixenEcto[] = INCGFX_U16("graphics/pokemon/novixen/ecto/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_NovixenEcto[] = INCGFX_U16("graphics/pokemon/novixen/ecto/shiny.pal", ".gbapal");
+const u8 gMonIcon_NovixenEcto[] = INCGFX_U8("graphics/pokemon/novixen/ecto/icon.png", ".4bpp.rlfast");
+
+const u32 gMonFrontPic_Provixen[] = INCGFX_U32("graphics/pokemon/provixen/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Provixen[] = INCGFX_U32("graphics/pokemon/provixen/back.png", ".4bpp.smol");
+const u16 gMonPalette_Provixen[] = INCGFX_U16("graphics/pokemon/provixen/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Provixen[] = INCGFX_U16("graphics/pokemon/provixen/shiny.pal", ".gbapal");
+const u8 gMonIcon_Provixen[] = INCGFX_U8("graphics/pokemon/provixen/icon.png", ".4bpp.rlfast");
+const u16 gMonPalette_ProvixenThorn[] = INCGFX_U16("graphics/pokemon/provixen/thorn/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_ProvixenThorn[] = INCGFX_U16("graphics/pokemon/provixen/thorn/shiny.pal", ".gbapal");
+const u8 gMonIcon_ProvixenThorn[] = INCGFX_U8("graphics/pokemon/provixen/thorn/icon.png", ".4bpp.rlfast");
+const u16 gMonPalette_ProvixenTide[] = INCGFX_U16("graphics/pokemon/provixen/tide/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_ProvixenTide[] = INCGFX_U16("graphics/pokemon/provixen/tide/shiny.pal", ".gbapal");
+const u8 gMonIcon_ProvixenTide[] = INCGFX_U8("graphics/pokemon/provixen/tide/icon.png", ".4bpp.rlfast");
+const u16 gMonPalette_ProvixenCoal[] = INCGFX_U16("graphics/pokemon/provixen/coal/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_ProvixenCoal[] = INCGFX_U16("graphics/pokemon/provixen/coal/shiny.pal", ".gbapal");
+const u8 gMonIcon_ProvixenCoal[] = INCGFX_U8("graphics/pokemon/provixen/coal/icon.png", ".4bpp.rlfast");
+const u16 gMonPalette_ProvixenStorm[] = INCGFX_U16("graphics/pokemon/provixen/storm/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_ProvixenStorm[] = INCGFX_U16("graphics/pokemon/provixen/storm/shiny.pal", ".gbapal");
+const u8 gMonIcon_ProvixenStorm[] = INCGFX_U8("graphics/pokemon/provixen/storm/icon.png", ".4bpp.rlfast");
+const u16 gMonPalette_ProvixenUmbra[] = INCGFX_U16("graphics/pokemon/provixen/umbra/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_ProvixenUmbra[] = INCGFX_U16("graphics/pokemon/provixen/umbra/shiny.pal", ".gbapal");
+const u8 gMonIcon_ProvixenUmbra[] = INCGFX_U8("graphics/pokemon/provixen/umbra/icon.png", ".4bpp.rlfast");
+const u16 gMonPalette_ProvixenEcto[] = INCGFX_U16("graphics/pokemon/provixen/ecto/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_ProvixenEcto[] = INCGFX_U16("graphics/pokemon/provixen/ecto/shiny.pal", ".gbapal");
+const u8 gMonIcon_ProvixenEcto[] = INCGFX_U8("graphics/pokemon/provixen/ecto/icon.png", ".4bpp.rlfast");
+
 const u32 gMonFrontPic_Mimiegg[] = INCGFX_U32("graphics/pokemon/mimiegg/front.png", ".4bpp.smol");
 const u32 gMonBackPic_Mimiegg[] = INCGFX_U32("graphics/pokemon/mimiegg/back.png", ".4bpp.smol");
 const u16 gMonPalette_Mimiegg[] = INCGFX_U16("graphics/pokemon/mimiegg/normal.pal", ".gbapal");

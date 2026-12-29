@@ -4286,6 +4286,9 @@ static enum MoveEndResult MoveEndAdditionalEffects(struct BattleCalcValues *cv)
         {
             const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(gCurrentMove, gBattleStruct->additionalEffectsCounter);
 
+            if (cv->move == MOVE_INVOCATION)
+                additionalEffect = GetInvocationEffect(gBattleMons[cv->battlerAtk].item);
+
             switch (cv->isStatusMove)
             {
             case FALSE:

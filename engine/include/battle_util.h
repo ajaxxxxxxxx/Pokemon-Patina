@@ -380,6 +380,9 @@ bool32 HasAnyBattlerQueuedSwitch(void);
 uq4_12_t GetBurnOrFrostBiteModifier(struct DamageContext *ctx);
 uq4_12_t GetSameTypeAttackBonusModifier(struct DamageContext *ctx);
 uq4_12_t GetMoveAgainstProtectionModifier(struct DamageContext *ctx);
+bool32 IsSpellboundWand(enum Item item);
+uq4_12_t GetWandDamageModifier(const struct DamageContext *ctx);
+const struct AdditionalEffect *GetInvocationEffect(enum Item item);
 uq4_12_t GetOtherModifiers(struct DamageContext *ctx);
 
 #endif // GUARD_BATTLE_UTIL_H

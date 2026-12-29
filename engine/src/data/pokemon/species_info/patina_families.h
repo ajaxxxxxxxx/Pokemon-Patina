@@ -975,6 +975,154 @@
         .eggMoveLearnset = sCubchestraEggMoveLearnset,
     },
 
+#define NOVIXEN_INFO(secondary, art, palId, evoTarget) { \
+        .baseHP = 51, \
+        .baseAttack = 31, \
+        .baseDefense = 61, \
+        .baseSpAttack = 61, \
+        .baseSpDefense = 61, \
+        .baseSpeed = 61, \
+        .types = MON_TYPES(TYPE_MAGIC, secondary), \
+        .catchRate = 75, \
+        .expYield = 64, \
+        .evYield_SpAttack = 1, \
+        .genderRatio = PERCENT_FEMALE(75), \
+        .eggCycles = 20, \
+        .friendship = STANDARD_FRIENDSHIP, \
+        .growthRate = GROWTH_MEDIUM_SLOW, \
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), \
+        .abilities = { ABILITY_SPELLBOUND, ABILITY_NONE, ABILITY_NONE }, \
+        .bodyColor = BODY_COLOR_PINK, \
+        .speciesName = _("Novixen"), \
+        .cryId = CRY_VULPIX, \
+        .natDexNum = NATIONAL_DEX_NOVIXEN, \
+        .categoryName = _("Student"), \
+        .height = 9, \
+        .weight = 200, \
+        .description = COMPOUND_STRING( \
+            "It has a reputation for stubborn dedication,\n" \
+            "refusing any teacher that does not prove\n" \
+            "masterful in Pokémon. However, its great\n" \
+            "potential is impossible to deny."), \
+        .pokemonScale = 256, \
+        .pokemonOffset = 0, \
+        .trainerScale = 256, \
+        .trainerOffset = 0, \
+        .frontPic = gMonFrontPic_Novixen, \
+        .frontPicSize = MON_COORDS_SIZE(48, 40), \
+        .frontPicYOffset = 15, \
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder, \
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE, \
+        .backPic = gMonBackPic_Novixen, \
+        .backPicSize = MON_COORDS_SIZE(64, 56), \
+        .backPicYOffset = 0, \
+        .backAnimId = BACK_ANIM_NONE, \
+        .palette = gMonPalette_##art, \
+        .shinyPalette = gMonShinyPalette_##art, \
+        .iconSprite = gMonIcon_##art, \
+        .iconPalIndex = palId, \
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE, \
+        SHADOW(0, 8, SHADOW_SIZE_M) \
+        FOOTPRINT(Vulpix) \
+        OVERWORLD( \
+            sPicTable_Vulpix, \
+            SIZE_32x32, \
+            SHADOW_SIZE_M, \
+            TRACKS_FOOT, \
+            sAnimTable_Following, \
+            gOverworldPalette_Vulpix, \
+            gShinyOverworldPalette_Vulpix \
+        ) \
+        .levelUpLearnset = sNovixenLevelUpLearnset, \
+        .teachableLearnset = sNovixenTeachableLearnset, \
+        .eggMoveLearnset = sNovixenEggMoveLearnset, \
+        .formSpeciesIdTable = sNovixenForms, \
+        .formChangeTable = sNovixenChanges, \
+        .evolutions = EVOLUTION({EVO_LEVEL, 34, evoTarget}), \
+    }
+
+    [SPECIES_NOVIXEN] = NOVIXEN_INFO(TYPE_NORMAL, Novixen, 0, SPECIES_PROVIXEN),
+    [SPECIES_NOVIXEN_THORN] = NOVIXEN_INFO(TYPE_GRASS, NovixenThorn, 4, SPECIES_PROVIXEN_THORN),
+    [SPECIES_NOVIXEN_TIDE] = NOVIXEN_INFO(TYPE_WATER, NovixenTide, 3, SPECIES_PROVIXEN_TIDE),
+    [SPECIES_NOVIXEN_COAL] = NOVIXEN_INFO(TYPE_FIRE, NovixenCoal, 0, SPECIES_PROVIXEN_COAL),
+    [SPECIES_NOVIXEN_STORM] = NOVIXEN_INFO(TYPE_ELECTRIC, NovixenStorm, 5, SPECIES_PROVIXEN_STORM),
+    [SPECIES_NOVIXEN_UMBRA] = NOVIXEN_INFO(TYPE_DARK, NovixenUmbra, 2, SPECIES_PROVIXEN_UMBRA),
+    [SPECIES_NOVIXEN_ECTO] = NOVIXEN_INFO(TYPE_GHOST, NovixenEcto, 2, SPECIES_PROVIXEN_ECTO),
+#undef NOVIXEN_INFO
+
+#define PROVIXEN_INFO(secondary, art, palId) { \
+        .baseHP = 71, \
+        .baseAttack = 51, \
+        .baseDefense = 101, \
+        .baseSpAttack = 101, \
+        .baseSpDefense = 101, \
+        .baseSpeed = 101, \
+        .types = MON_TYPES(TYPE_MAGIC, secondary), \
+        .catchRate = 45, \
+        .expYield = 179, \
+        .evYield_SpAttack = 2, \
+        .genderRatio = PERCENT_FEMALE(75), \
+        .eggCycles = 20, \
+        .friendship = STANDARD_FRIENDSHIP, \
+        .growthRate = GROWTH_MEDIUM_SLOW, \
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), \
+        .abilities = { ABILITY_SPELLBOUND, ABILITY_NONE, ABILITY_NONE }, \
+        .bodyColor = BODY_COLOR_PINK, \
+        .speciesName = _("Provixen"), \
+        .cryId = CRY_NINETALES, \
+        .natDexNum = NATIONAL_DEX_PROVIXEN, \
+        .categoryName = _("Archmage"), \
+        .height = 14, \
+        .weight = 355, \
+        .description = COMPOUND_STRING( \
+            "Its haughty pride is demonstrated\n" \
+            "with powerful wands. It is eager to\n" \
+            "show off its grimoire."), \
+        .pokemonScale = 256, \
+        .pokemonOffset = 0, \
+        .trainerScale = 256, \
+        .trainerOffset = 0, \
+        .frontPic = gMonFrontPic_Provixen, \
+        .frontPicSize = MON_COORDS_SIZE(64, 64), \
+        .frontPicYOffset = 0, \
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder, \
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE, \
+        .backPic = gMonBackPic_Provixen, \
+        .backPicSize = MON_COORDS_SIZE(64, 64), \
+        .backPicYOffset = 0, \
+        .backAnimId = BACK_ANIM_NONE, \
+        .palette = gMonPalette_##art, \
+        .shinyPalette = gMonShinyPalette_##art, \
+        .iconSprite = gMonIcon_##art, \
+        .iconPalIndex = palId, \
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE, \
+        SHADOW(0, 8, SHADOW_SIZE_M) \
+        FOOTPRINT(Ninetales) \
+        OVERWORLD( \
+            sPicTable_Ninetales, \
+            SIZE_32x32, \
+            SHADOW_SIZE_M, \
+            TRACKS_FOOT, \
+            sAnimTable_Following, \
+            gOverworldPalette_Ninetales, \
+            gShinyOverworldPalette_Ninetales \
+        ) \
+        .levelUpLearnset = sProvixenLevelUpLearnset, \
+        .teachableLearnset = sProvixenTeachableLearnset, \
+        .eggMoveLearnset = sNovixenEggMoveLearnset, \
+        .formSpeciesIdTable = sProvixenForms, \
+        .formChangeTable = sProvixenChanges, \
+    }
+
+    [SPECIES_PROVIXEN] = PROVIXEN_INFO(TYPE_NORMAL, Provixen, 0),
+    [SPECIES_PROVIXEN_THORN] = PROVIXEN_INFO(TYPE_GRASS, ProvixenThorn, 4),
+    [SPECIES_PROVIXEN_TIDE] = PROVIXEN_INFO(TYPE_WATER, ProvixenTide, 3),
+    [SPECIES_PROVIXEN_COAL] = PROVIXEN_INFO(TYPE_FIRE, ProvixenCoal, 0),
+    [SPECIES_PROVIXEN_STORM] = PROVIXEN_INFO(TYPE_ELECTRIC, ProvixenStorm, 5),
+    [SPECIES_PROVIXEN_UMBRA] = PROVIXEN_INFO(TYPE_DARK, ProvixenUmbra, 2),
+    [SPECIES_PROVIXEN_ECTO] = PROVIXEN_INFO(TYPE_GHOST, ProvixenEcto, 2),
+#undef PROVIXEN_INFO
+
     [SPECIES_MIMIEGG] =
     {
         .baseHP = 55,

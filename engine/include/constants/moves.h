@@ -1013,6 +1013,7 @@ enum __attribute__((packed)) Move
 
     MOVE_FLURRY,
     MOVE_AMBUSH,
+    MOVE_INVOCATION,
     MOVES_COUNT,
 
     // Z Moves

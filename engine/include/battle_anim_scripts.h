@@ -131,6 +131,7 @@ extern const u8 gBattleAnimMove_BoneClub[];
 extern const u8 gBattleAnimMove_FireBlast[];
 extern const u8 gBattleAnimMove_Waterfall[];
 extern const u8 gBattleAnimMove_Clamp[];
+extern const u8 gBattleAnimMove_Invocation[];
 extern const u8 gBattleAnimMove_Swift[];
 extern const u8 gBattleAnimMove_SkullBash[];
 extern const u8 gBattleAnimMove_SpikeCannon[];

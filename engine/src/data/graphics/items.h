@@ -1246,6 +1246,9 @@ const u16 gItemIconPalette_PowerAnklet[] = INCGFX_U16("graphics/items/icon_palet
 const u32 gItemIcon_SilkScarf[] = INCGFX_U32("graphics/items/icons/silk_scarf.png", ".4bpp.smol");
 const u16 gItemIconPalette_SilkScarf[] = INCGFX_U16("graphics/items/icon_palettes/silk_scarf.pal", ".gbapal");
 
+const u32 gItemIcon_MagicWand[] = INCGFX_U32("graphics/items/icons/magic_wand.png", ".4bpp.smol");
+const u16 gItemIconPalette_MagicWand[] = INCGFX_U16("graphics/items/icon_palettes/magic_wand.pal", ".gbapal");
+
 const u32 gItemIcon_Charcoal[] = INCGFX_U32("graphics/items/icons/charcoal.png", ".4bpp.smol");
 const u16 gItemIconPalette_Charcoal[] = INCGFX_U16("graphics/items/icon_palettes/charcoal.pal", ".gbapal");
 

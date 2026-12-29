@@ -945,6 +945,19 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 6,
     },
 
+    [ABILITY_SPELLBOUND] =
+    {
+        .name = _("Spellbound"),
+        .description = COMPOUND_STRING("Wands alter type and damage."),
+        .aiRating = 8,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+        .failsOnImposter = B_UPDATED_ABILITY_DATA >= GEN_5,
+    },
+
     [ABILITY_MULTITYPE] =
     {
         .name = _("Multitype"),

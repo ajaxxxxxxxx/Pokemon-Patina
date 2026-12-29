@@ -1194,6 +1194,8 @@ extern const u16 gItemIconPalette_PowerAnklet[];
 // Type-boosting Held Items
 extern const u32 gItemIcon_SilkScarf[];
 extern const u16 gItemIconPalette_SilkScarf[];
+extern const u32 gItemIcon_MagicWand[];
+extern const u16 gItemIconPalette_MagicWand[];
 extern const u32 gItemIcon_Charcoal[];
 extern const u16 gItemIconPalette_Charcoal[];
 extern const u32 gItemIcon_MysticWater[];

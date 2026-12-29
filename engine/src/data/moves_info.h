@@ -6353,6 +6353,24 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .validApprenticeMove = TRUE,
     },
 
+    [MOVE_INVOCATION] =
+    {
+        .name = COMPOUND_STRING("Invocation"),
+        .description = COMPOUND_STRING(
+            "Its type and effect depend\n"
+            "on the Wand held."),
+        .effect = EFFECT_HIT,
+        .power = 85,
+        .type = TYPE_NORMAL,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .spellMove = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_CONFUSION, .chance = 20 }),
+        .battleAnimScript = gBattleAnimMove_Invocation,
+    },
+
     [MOVE_AMBUSH] =
     {
         .name = COMPOUND_STRING("Ambush"),
