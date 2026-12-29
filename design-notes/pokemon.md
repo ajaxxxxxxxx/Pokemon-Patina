@@ -254,7 +254,7 @@ Museon uses NanaelJustice’s Earthretha Fakemon Pack battle sprites and menu ic
 | 3 | Earthretha Mimiegg → Eggvour | Implemented. Magic/Ghost with Mimic and Ambush. |
 | 4 | Novixen → Provixen (Earthretha Apprensith → Sithwitch) | Implemented. Spellbound replaces the Normal secondary type with the held Wand type. |
 | 5 | Patinian Oddish family | Implemented. Fire/Ghost Oddish → Gloom branches into Poison/Ghost Vileplume or Fire/Ghost Bellossom. |
-| 6 | Tuxemon Agnite as regional Heliolisk | Decide Helioptile’s role and evolution route alongside Heliolisk. |
+| 6 | Cinderiolisk and Lithiulisk | Implemented as separate Fire Stone evolutions of Helioptile. The Sun Stone still yields Heliolisk. |
 | 7 | Tuxemon Selket and Selmatek | New Rock/Poison family. Decide evolution order. |
 | 8 | Tuxemon Potturmeist and Potturney | New Ghost family. |
 
@@ -421,3 +421,9 @@ Wildfires leave behind wandering spirits. Gloom can either burn out, poisoning t
 | Bellossom (Fire Stone) | Fire/Ghost | 75 / 90 / 85 / 90 / 85 / 65 | Infiltrator | Victory Dance |
 
 Both regular slots stay Flash Fire and Eerie Surge. Vileplume keeps Fire moves by inheritance and specializes in Ghost, Poison and Acid. Bellossom inherits Poison and Acid coverage and specializes in Ghost, Fire and dance moves. Revelation Dance takes its primary Fire type. Grass moves are egg-only except Bellossom’s level 34 Petal Dance. No Strength Sap, Grassy Terrain or Rain Dance.
+
+### Helioptile’s Fire Stone evolutions
+
+A Fire Stone evolves a male Helioptile into Cinderiolisk (Rock/Fire) and a female into Lithiulisk (Rock/Acid). Both have 62 HP, 41 Attack, 70 Defense, 109 Special Attack, 90 Special Defense and 109 Speed (481 total). Dry Skin and Sand Veil stay in the first two slots. Solar Power stays on Cinderiolisk and becomes Acid Rain on Lithiulisk.
+
+Cinderiolisk learns Flame Burst on evolution. Lithiulisk learns Corrosive Spit. Both learn Hyper Voice at 38, Dark Pulse at 43 and Flash Cannon at 47. Electric and Water moves come from Helioptile, including Surf and Volt Switch. Both retain Normal machine compatibility and Helioptile’s egg move access.

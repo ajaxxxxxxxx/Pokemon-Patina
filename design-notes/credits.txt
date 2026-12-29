@@ -1177,3 +1177,10 @@ NanaelJustice, Earthretha Fakemon Pack (credit required, excluded from Patina’
 https://eeveeexpo.com/resources/1039/
 ODDISH_1.png, GLOOM_1.png and VILEPLUME_1.png supply front and back battle poses, normal and shiny colors and two-frame menu icons for their respective regional forms. Patina removed display scaling, fitted the poses to 64×64 and mapped the icons to the shared game palette. The pack identifies the Oddish front as a Generation IV edit and the three icons as Generation VI edits.
 Patinian Bellossom uses the engine’s original Bellossom battle poses and a recolored menu icon. Its standard and shiny palettes adapt Earthretha Vileplume’s colors. All four forms reuse the original species’ cries, footprints and overworld graphics.
+
+Cinderiolisk and Lithiulisk
+Agnite by Leo, Sanglorian and extyrannomon for Tuxemon
+https://github.com/Tuxemon/Tuxemon/blob/30b0514c9d451343e23980ba5baef4fd4d7545e9/mods/tuxemon/gfx/sprites/battle/agnite-sheet.png
+Source and adapted graphics licensed CC BY-SA 4.0 (excluded from Patina’s CC0 grant)
+https://creativecommons.org/licenses/by-sa/4.0/
+Patina split the front and back poses, reduced them to indexed palettes, adapted both icon frames and created shiny palettes. Cinderiolisk retains Agnite’s green body and orange frill. Lithiulisk reverses those colors. Both borrow Heliolisk’s overworld graphics, footprints and cry.

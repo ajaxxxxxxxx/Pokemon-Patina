@@ -4449,7 +4449,9 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .levelUpLearnset = sHelioptileLevelUpLearnset,
         .teachableLearnset = sHelioptileTeachableLearnset,
         .eggMoveLearnset = sHelioptileEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_ITEM, ITEM_SUN_STONE, SPECIES_HELIOLISK}),
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_SUN_STONE, SPECIES_HELIOLISK},
+                                {EVO_ITEM, ITEM_FIRE_STONE, SPECIES_CINDERIOLISK, CONDITIONS({IF_GENDER, MON_MALE})},
+                                {EVO_ITEM, ITEM_FIRE_STONE, SPECIES_LITHIULISK, CONDITIONS({IF_GENDER, MON_FEMALE})}),
     },
 
     [SPECIES_HELIOLISK] =
@@ -4518,6 +4520,134 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         )
         .levelUpLearnset = sHelioliskLevelUpLearnset,
         .teachableLearnset = sHelioliskTeachableLearnset,
+    },
+
+    [SPECIES_CINDERIOLISK] =
+    {
+        .baseHP        = 62,
+        .baseAttack    = 41,
+        .baseDefense   = 70,
+        .baseSpeed     = 109,
+        .baseSpAttack  = 109,
+        .baseSpDefense = 90,
+        .types = MON_TYPES(TYPE_ROCK, TYPE_FIRE),
+        .catchRate = 75,
+        .expYield = 168,
+        .evYield_Speed = 1,
+        .evYield_SpAttack = 1,
+        .genderRatio = MON_MALE,
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MONSTER, EGG_GROUP_DRAGON),
+        .abilities = { ABILITY_DRY_SKIN, ABILITY_SAND_VEIL, ABILITY_SOLAR_POWER },
+        .bodyColor = BODY_COLOR_GREEN,
+        .speciesName = _("Cinderiolisk"),
+        .cryId = CRY_HELIOLISK,
+        .natDexNum = NATIONAL_DEX_CINDERIOLISK,
+        .categoryName = _("Geothermal"),
+        .height = 10,
+        .weight = 210,
+        .description = COMPOUND_STRING(
+            "It absorbs heat from volcanic vents\n"
+            "through its mineral-encrusted frill.\n"
+            "When threatened, it releases the stored\n"
+            "energy in a brilliant burst of flame."),
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Cinderiolisk,
+        .frontPicSize = MON_COORDS_SIZE(40, 48),
+        .frontPicYOffset = 8,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_RAPID_H_HOPS,
+        .backPic = gMonBackPic_Cinderiolisk,
+        .backPicSize = MON_COORDS_SIZE(40, 40),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_SHAKE_FLASH_YELLOW,
+        .palette = gMonPalette_Cinderiolisk,
+        .shinyPalette = gMonShinyPalette_Cinderiolisk,
+        .iconSprite = gMonIcon_Cinderiolisk,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-2, 10, SHADOW_SIZE_M)
+        FOOTPRINT(Heliolisk)
+        OVERWORLD(
+            sPicTable_Heliolisk,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Heliolisk,
+            gShinyOverworldPalette_Heliolisk
+        )
+        .levelUpLearnset = sCinderioliskLevelUpLearnset,
+        .teachableLearnset = sCinderioliskTeachableLearnset,
+    },
+
+    [SPECIES_LITHIULISK] =
+    {
+        .baseHP        = 62,
+        .baseAttack    = 41,
+        .baseDefense   = 70,
+        .baseSpeed     = 109,
+        .baseSpAttack  = 109,
+        .baseSpDefense = 90,
+        .types = MON_TYPES(TYPE_ROCK, TYPE_ACID),
+        .catchRate = 75,
+        .expYield = 168,
+        .evYield_Speed = 1,
+        .evYield_SpAttack = 1,
+        .genderRatio = MON_FEMALE,
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MONSTER, EGG_GROUP_DRAGON),
+        .abilities = { ABILITY_DRY_SKIN, ABILITY_SAND_VEIL, ABILITY_TOX_AIR },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("Lithiulisk"),
+        .cryId = CRY_HELIOLISK,
+        .natDexNum = NATIONAL_DEX_LITHIULISK,
+        .categoryName = _("Battery"),
+        .height = 10,
+        .weight = 210,
+        .description = COMPOUND_STRING(
+            "Its frill stores electrical energy through\n"
+            "chemical reactions involving minerals\n"
+            "in its skin. Mining companies track wild\n"
+            "populations to locate valuable deposits."),
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Lithiulisk,
+        .frontPicSize = MON_COORDS_SIZE(40, 48),
+        .frontPicYOffset = 8,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_RAPID_H_HOPS,
+        .backPic = gMonBackPic_Lithiulisk,
+        .backPicSize = MON_COORDS_SIZE(40, 40),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_SHAKE_FLASH_YELLOW,
+        .palette = gMonPalette_Lithiulisk,
+        .shinyPalette = gMonShinyPalette_Lithiulisk,
+        .iconSprite = gMonIcon_Lithiulisk,
+        .iconPalIndex = 1,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-2, 10, SHADOW_SIZE_M)
+        FOOTPRINT(Heliolisk)
+        OVERWORLD(
+            sPicTable_Heliolisk,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Heliolisk,
+            gShinyOverworldPalette_Heliolisk
+        )
+        .levelUpLearnset = sLithiuliskLevelUpLearnset,
+        .teachableLearnset = sLithiuliskTeachableLearnset,
     },
 #endif //P_FAMILY_HELIOPTILE
 

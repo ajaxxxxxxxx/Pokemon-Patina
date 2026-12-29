@@ -21101,6 +21101,19 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gShinyOverworldPalette_Heliolisk[] = INCGFX_U16("graphics/pokemon/heliolisk/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
+
+    const u32 gMonFrontPic_Cinderiolisk[] = INCGFX_U32("graphics/pokemon/cinderiolisk/front.png", ".4bpp.smol");
+    const u32 gMonBackPic_Cinderiolisk[] = INCGFX_U32("graphics/pokemon/cinderiolisk/back.png", ".4bpp.smol");
+    const u16 gMonPalette_Cinderiolisk[] = INCGFX_U16("graphics/pokemon/cinderiolisk/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_Cinderiolisk[] = INCGFX_U16("graphics/pokemon/cinderiolisk/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Cinderiolisk[] = INCGFX_U8("graphics/pokemon/cinderiolisk/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_Lithiulisk[] = INCGFX_U32("graphics/pokemon/lithiulisk/front.png", ".4bpp.smol");
+    const u32 gMonBackPic_Lithiulisk[] = INCGFX_U32("graphics/pokemon/lithiulisk/back.png", ".4bpp.smol");
+    const u16 gMonPalette_Lithiulisk[] = INCGFX_U16("graphics/pokemon/lithiulisk/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_Lithiulisk[] = INCGFX_U16("graphics/pokemon/lithiulisk/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Lithiulisk[] = INCGFX_U8("graphics/pokemon/lithiulisk/icon.png", ".4bpp.rlfast");
+
 #endif //P_FAMILY_HELIOPTILE
 
 #if P_FAMILY_TYRUNT
