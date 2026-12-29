@@ -6353,6 +6353,89 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .validApprenticeMove = TRUE,
     },
 
+    [MOVE_FATAL_BARB] =
+    {
+        .name = COMPOUND_STRING("Fatal Barb"),
+        .description = COMPOUND_STRING(
+            "If the foe is KO'd, Attack\n"
+        #if B_FELL_STINGER_STAT_RAISE >= GEN_7
+            "is drastically raised."),
+        #else
+            "is sharply raised."),
+        #endif
+        .effect = EFFECT_FELL_STINGER,
+        .power = 50,
+        .type = TYPE_POISON,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FELL_STINGER,
+            .self = TRUE,
+            .timing = TIMING_EFFECT_FIRST_BLOCK,
+        }),
+        .contestEffect = CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_FellStinger,
+    },
+
+    [MOVE_TOMBSTONE] =
+    {
+        .name = COMPOUND_STRING("Tombstone"),
+        .description = COMPOUND_STRING(
+            "If the foe is KO'd, Attack\n"
+        #if B_FELL_STINGER_STAT_RAISE >= GEN_7
+            "is drastically raised."),
+        #else
+            "is sharply raised."),
+        #endif
+        .effect = EFFECT_FELL_STINGER,
+        .power = 50,
+        .type = TYPE_ROCK,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FELL_STINGER,
+            .self = TRUE,
+            .timing = TIMING_EFFECT_FIRST_BLOCK,
+        }),
+        .contestEffect = CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_StoneEdge,
+    },
+
+    [MOVE_BARB_VOLLEY] =
+    {
+        .name = COMPOUND_STRING("Barb Volley"),
+        .description = COMPOUND_STRING(
+            "Fires barbs at the foe\n"
+            "2 to 5 times in a row."),
+        .effect = EFFECT_HIT,
+        .power = 25,
+        .type = TYPE_POISON,
+        .accuracy = 90,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .multiHit = TRUE,
+        .ballisticMove = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .battleAnimScript = gBattleAnimMove_PinMissile,
+    },
+
     [MOVE_INVOCATION] =
     {
         .name = COMPOUND_STRING("Invocation"),

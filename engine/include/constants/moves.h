@@ -1014,6 +1014,9 @@ enum __attribute__((packed)) Move
     MOVE_FLURRY,
     MOVE_AMBUSH,
     MOVE_INVOCATION,
+    MOVE_FATAL_BARB,
+    MOVE_TOMBSTONE,
+    MOVE_BARB_VOLLEY,
     MOVES_COUNT,
 
     // Z Moves

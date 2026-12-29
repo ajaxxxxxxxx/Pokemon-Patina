@@ -28162,6 +28162,18 @@ const u16 gMonPalette_ProvixenEcto[] = INCGFX_U16("graphics/pokemon/provixen/ect
 const u16 gMonShinyPalette_ProvixenEcto[] = INCGFX_U16("graphics/pokemon/provixen/ecto/shiny.pal", ".gbapal");
 const u8 gMonIcon_ProvixenEcto[] = INCGFX_U8("graphics/pokemon/provixen/ecto/icon.png", ".4bpp.rlfast");
 
+const u32 gMonFrontPic_Selket[] = INCGFX_U32("graphics/pokemon/selket/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Selket[] = INCGFX_U32("graphics/pokemon/selket/back.png", ".4bpp.smol");
+const u16 gMonPalette_Selket[] = INCGFX_U16("graphics/pokemon/selket/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Selket[] = INCGFX_U16("graphics/pokemon/selket/shiny.pal", ".gbapal");
+const u8 gMonIcon_Selket[] = INCGFX_U8("graphics/pokemon/selket/icon.png", ".4bpp.rlfast");
+
+const u32 gMonFrontPic_Selmatek[] = INCGFX_U32("graphics/pokemon/selmatek/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Selmatek[] = INCGFX_U32("graphics/pokemon/selmatek/back.png", ".4bpp.smol");
+const u16 gMonPalette_Selmatek[] = INCGFX_U16("graphics/pokemon/selmatek/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Selmatek[] = INCGFX_U16("graphics/pokemon/selmatek/shiny.pal", ".gbapal");
+const u8 gMonIcon_Selmatek[] = INCGFX_U8("graphics/pokemon/selmatek/icon.png", ".4bpp.rlfast");
+
 const u32 gMonFrontPic_Mimiegg[] = INCGFX_U32("graphics/pokemon/mimiegg/front.png", ".4bpp.smol");
 const u32 gMonBackPic_Mimiegg[] = INCGFX_U32("graphics/pokemon/mimiegg/back.png", ".4bpp.smol");
 const u16 gMonPalette_Mimiegg[] = INCGFX_U16("graphics/pokemon/mimiegg/normal.pal", ".gbapal");

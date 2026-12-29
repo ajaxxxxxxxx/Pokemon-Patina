@@ -255,7 +255,7 @@ Museon uses NanaelJustice’s Earthretha Fakemon Pack battle sprites and menu ic
 | 4 | Novixen → Provixen (Earthretha Apprensith → Sithwitch) | Implemented. Spellbound replaces the Normal secondary type with the held Wand type. |
 | 5 | Patinian Oddish family | Implemented. Fire/Ghost Oddish → Gloom branches into Poison/Ghost Vileplume or Fire/Ghost Bellossom. |
 | 6 | Cinderiolisk and Lithiulisk | Implemented as separate Fire Stone evolutions of Helioptile. The Sun Stone still yields Heliolisk. |
-| 7 | Tuxemon Selket and Selmatek | New Rock/Poison family. Decide evolution order. |
+| 7 | Selket → Selmatek | Implemented. Rock/Poison fossil scorpions evolve at level 39. |
 | 8 | Tuxemon Potturmeist and Potturney | New Ghost family. |
 
 Reserved separately: Earthretha regional Incineroar. Revisit Litten and Torracat with it once a direction is chosen.
@@ -427,3 +427,9 @@ Both regular slots stay Flash Fire and Eerie Surge. Vileplume keeps Fire moves b
 A Fire Stone evolves a male Helioptile into Cinderiolisk (Rock/Fire) and a female into Lithiulisk (Rock/Acid). Both have 62 HP, 41 Attack, 70 Defense, 109 Special Attack, 90 Special Defense and 109 Speed (481 total). Dry Skin and Sand Veil stay in the first two slots. Solar Power stays on Cinderiolisk and becomes Acid Rain on Lithiulisk.
 
 Cinderiolisk learns Flame Burst on evolution. Lithiulisk learns Corrosive Spit. Both learn Hyper Voice at 38, Dark Pulse at 43 and Flash Cannon at 47. Electric and Water moves come from Helioptile, including Surf and Volt Switch. Both retain Normal machine compatibility and Helioptile’s egg move access.
+
+### Selket and Selmatek
+
+Both are Rock/Poison with Technician, Weak Armor and hidden Skill Link. Selket (52/85/80/30/50/65) evolves at level 39 into Selmatek (78/125/115/45/73/85). Egg groups are Bug and Mineral. Both can set Sticky Web, Stealth Rock and Toxic Spikes, and use Rock Polish or Swords Dance. Damaging Bug moves are capped at 60 base power per hit. Fell Stinger and Fury Cutter are excluded.
+
+Fatal Barb (Poison) and Tombstone (Rock) are 50-power, 100-accuracy contact attacks that raise Attack three stages on a knockout. Selmatek learns Fatal Barb on evolution, Selket at 48 and ordinary Beedrill at 47. Patinian Beedrill is excluded. Both scorpions learn Tombstone at 56. Barb Volley at 32 is a 25-power, 90-accuracy ballistic Poison attack with two to five hits and no poison chance. Radical Blast at 34 retains its existing burn and poison chances.

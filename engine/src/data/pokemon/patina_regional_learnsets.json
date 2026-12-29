@@ -4,6 +4,7 @@
     "symbol": "BeedrillPatina",
     "base_symbol": "Beedrill",
     "remove": [
+      "MOVE_FATAL_BARB",
       "MOVE_GIGA_DRAIN",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM"

@@ -253,6 +253,7 @@ static const struct LevelUpMove sBeedrillLevelUpLearnset[] = {
     LEVEL_UP_MOVE(39, MOVE_BUG_BUZZ),
     LEVEL_UP_MOVE(41, MOVE_ENDEAVOR),
     LEVEL_UP_MOVE(44, MOVE_FELL_STINGER),
+    LEVEL_UP_MOVE(47, MOVE_FATAL_BARB),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_WEEDLE

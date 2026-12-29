@@ -6922,6 +6922,27 @@ static const u16 sNovixenEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 
+static const u16 sSelketEggMoveLearnset[] = {
+    MOVE_TWINEEDLE,
+    MOVE_SPIKE_CANNON,
+    MOVE_BIND,
+    MOVE_WRAP,
+    MOVE_FURY_SWIPES,
+    MOVE_INFESTATION,
+    MOVE_SPIDER_WEB,
+    MOVE_GLARE,
+    MOVE_PURSUIT,
+    MOVE_ASSURANCE,
+    MOVE_BRUTAL_SWING,
+    MOVE_GASTRO_ACID,
+    MOVE_VENOM_DRENCH,
+    MOVE_METAL_SOUND,
+    MOVE_ACID_SPRAY,
+    MOVE_CORRODE,
+    MOVE_FALSE_SWIPE,
+    MOVE_UNAVAILABLE,
+};
+
 static const u16 sMimieggEggMoveLearnset[] = {
     MOVE_DETECT,
     MOVE_QUICK_GUARD,

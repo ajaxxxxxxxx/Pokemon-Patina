@@ -863,6 +863,8 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_SEEDOT,
     NATIONAL_DEX_SEEL,
     NATIONAL_DEX_SEISMITOAD,
+    NATIONAL_DEX_SELKET,
+    NATIONAL_DEX_SELMATEK,
     NATIONAL_DEX_SENTRET,
     NATIONAL_DEX_SERPERIOR,
     NATIONAL_DEX_SERVINE,
@@ -1899,6 +1901,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_AXEW,
     NATIONAL_DEX_CRAMORANT,
     // 40.8 lbs / 18.5 kg
+    NATIONAL_DEX_SELKET,
     NATIONAL_DEX_RATICATE,
     NATIONAL_DEX_LURANTIS,
     // 41.0 lbs / 18.6 kg
@@ -2783,6 +2786,8 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_SHELGON,
     // 244.7 lbs / 111.0 kg
     NATIONAL_DEX_IRON_JUGULIS,
+    // 246.9 lbs / 112.0 kg
+    NATIONAL_DEX_SELMATEK,
     // 248.2 lbs / 112.6 kg
     //NATIONAL_DEX_SALAMENCE_MEGA,
     // 248.7 lbs / 112.8 kg
@@ -3396,6 +3401,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_MUSEON,
     NATIONAL_DEX_GASTREWPOD,
     // 1'08" / 0.5m
+    NATIONAL_DEX_SELKET,
     NATIONAL_DEX_PROVIXEN,
     NATIONAL_DEX_MIMIEGG,
     NATIONAL_DEX_SQUIRTLE,
@@ -4077,6 +4083,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_TOMOHAWK,
     NATIONAL_DEX_VOLKRAKEN,
     // 4'07" / 1.4m
+    NATIONAL_DEX_SELMATEK,
     NATIONAL_DEX_THUNDPHONY,
     NATIONAL_DEX_THUMPHONY,
     //NATIONAL_DEX_BEEDRILL_MEGA,

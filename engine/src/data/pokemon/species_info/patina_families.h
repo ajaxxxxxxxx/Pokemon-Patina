@@ -1123,6 +1123,135 @@
     [SPECIES_PROVIXEN_ECTO] = PROVIXEN_INFO(TYPE_GHOST, ProvixenEcto, 2),
 #undef PROVIXEN_INFO
 
+    [SPECIES_SELKET] =
+    {
+        .baseHP = 52,
+        .baseAttack = 85,
+        .baseDefense = 80,
+        .baseSpAttack = 30,
+        .baseSpDefense = 50,
+        .baseSpeed = 65,
+        .types = MON_TYPES(TYPE_ROCK, TYPE_POISON),
+        .catchRate = 90,
+        .expYield = 72,
+        .evYield_Attack = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 30,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG, EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_TECHNICIAN, ABILITY_WEAK_ARMOR, ABILITY_SKILL_LINK },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Selket"),
+        .cryId = CRY_SKORUPI,
+        .natDexNum = NATIONAL_DEX_SELKET,
+        .categoryName = _("Relic"),
+        .height = 5,
+        .weight = 185,
+        .description = COMPOUND_STRING(
+            "Its tail is made of stones that hover\n"
+            "independently of its body. Even after\n"
+            "millions of years, the venom sealed\n"
+            "within them remains potent."),
+        .pokemonScale = 480,
+        .pokemonOffset = 18,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Selket,
+        .frontPicSize = MON_COORDS_SIZE(32, 48),
+        .frontPicYOffset = 5,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_V_SHAKE,
+        .backPic = gMonBackPic_Selket,
+        .backPicSize = MON_COORDS_SIZE(48, 48),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Selket,
+        .shinyPalette = gMonShinyPalette_Selket,
+        .iconSprite = gMonIcon_Selket,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Skorupi)
+        OVERWORLD(
+            sPicTable_Skorupi,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Skorupi,
+            gShinyOverworldPalette_Skorupi
+        )
+        .levelUpLearnset = sSelketLevelUpLearnset,
+        .teachableLearnset = sSelketTeachableLearnset,
+        .eggMoveLearnset = sSelketEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 39, SPECIES_SELMATEK}),
+    },
+
+    [SPECIES_SELMATEK] =
+    {
+        .baseHP = 78,
+        .baseAttack = 125,
+        .baseDefense = 115,
+        .baseSpAttack = 45,
+        .baseSpDefense = 73,
+        .baseSpeed = 85,
+        .types = MON_TYPES(TYPE_ROCK, TYPE_POISON),
+        .catchRate = 45,
+        .expYield = 186,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 30,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG, EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_TECHNICIAN, ABILITY_WEAK_ARMOR, ABILITY_SKILL_LINK },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Selmatek"),
+        .cryId = CRY_DRAPION,
+        .natDexNum = NATIONAL_DEX_SELMATEK,
+        .categoryName = _("Guardian"),
+        .height = 14,
+        .weight = 1120,
+        .description = COMPOUND_STRING(
+            "Ancient civilizations placed its\n"
+            "fossilized remains inside tombs to\n"
+            "deter thieves. Some of those guardians\n"
+            "are still active today."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Selmatek,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_V_SHAKE,
+        .backPic = gMonBackPic_Selmatek,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Selmatek,
+        .shinyPalette = gMonShinyPalette_Selmatek,
+        .iconSprite = gMonIcon_Selmatek,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Drapion)
+        OVERWORLD(
+            sPicTable_Drapion,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Drapion,
+            gShinyOverworldPalette_Drapion
+        )
+        .levelUpLearnset = sSelmatekLevelUpLearnset,
+        .teachableLearnset = sSelmatekTeachableLearnset,
+        .eggMoveLearnset = sSelketEggMoveLearnset,
+    },
+
     [SPECIES_MIMIEGG] =
     {
         .baseHP = 55,
