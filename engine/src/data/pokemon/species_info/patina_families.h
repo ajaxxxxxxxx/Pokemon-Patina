@@ -997,15 +997,15 @@
         .cryId = CRY_VULPIX, \
         .natDexNum = NATIONAL_DEX_NOVIXEN, \
         .categoryName = _("Student"), \
-        .height = 9, \
-        .weight = 200, \
+        .height = 4, \
+        .weight = 60, \
         .description = COMPOUND_STRING( \
             "It has a reputation for stubborn dedication,\n" \
             "refusing any teacher that does not prove\n" \
             "masterful in Pokémon. However, its great\n" \
             "potential is impossible to deny."), \
-        .pokemonScale = 256, \
-        .pokemonOffset = 0, \
+        .pokemonScale = 448, \
+        .pokemonOffset = 22, \
         .trainerScale = 256, \
         .trainerOffset = 0, \
         .frontPic = gMonFrontPic_Novixen, \
@@ -1072,14 +1072,14 @@
         .cryId = CRY_NINETALES, \
         .natDexNum = NATIONAL_DEX_PROVIXEN, \
         .categoryName = _("Archmage"), \
-        .height = 14, \
-        .weight = 355, \
+        .height = 5, \
+        .weight = 90, \
         .description = COMPOUND_STRING( \
             "Its haughty pride is demonstrated\n" \
             "with powerful wands. It is eager to\n" \
             "show off its grimoire."), \
-        .pokemonScale = 256, \
-        .pokemonOffset = 0, \
+        .pokemonScale = 655, \
+        .pokemonOffset = 19, \
         .trainerScale = 256, \
         .trainerOffset = 0, \
         .frontPic = gMonFrontPic_Provixen, \
