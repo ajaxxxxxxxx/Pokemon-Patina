@@ -588,6 +588,135 @@
         .eggMoveLearnset = sFilamiteEggMoveLearnset,
     },
 
+    [SPECIES_FUZZLUGNAT] =
+    {
+        .baseHP = 55,
+        .baseAttack = 30,
+        .baseDefense = 40,
+        .baseSpAttack = 48,
+        .baseSpDefense = 55,
+        .baseSpeed = 42,
+        .types = MON_TYPES(TYPE_BUG),
+        .catchRate = 190,
+        .expYield = 50,
+        .evYield_HP = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
+        .abilities = { ABILITY_FUR_COAT, ABILITY_COMPOUND_EYES, ABILITY_SHIELD_DUST },
+        .bodyColor = BODY_COLOR_YELLOW,
+        .speciesName = _("Fuzzlugnat"),
+        .cryId = CRY_VENONAT,
+        .natDexNum = NATIONAL_DEX_FUZZLUGNAT,
+        .categoryName = _("Fuzzy Gnat"),
+        .height = 6,
+        .weight = 85,
+        .description = COMPOUND_STRING(
+            "Its thick coat collects dust and\n"
+            "pollen as it wanders. On clear nights,\n"
+            "tiny specks caught in its fur begin\n"
+            "to glow."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Fuzzlugnat,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 3,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Fuzzlugnat,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Fuzzlugnat,
+        .shinyPalette = gMonShinyPalette_Fuzzlugnat,
+        .iconSprite = gMonIcon_Fuzzlugnat,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-1, 5, SHADOW_SIZE_M)
+        FOOTPRINT(Venonat)
+        OVERWORLD(
+            sPicTable_Venonat,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Venonat,
+            gShinyOverworldPalette_Venonat
+        )
+        .levelUpLearnset = sFuzzlugnatLevelUpLearnset,
+        .teachableLearnset = sFuzzlugnatTeachableLearnset,
+        .eggMoveLearnset = sFuzzlugnatEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 28, SPECIES_SHAGLUMOTH, CONDITIONS({IF_TIME, TIME_NIGHT})}),
+    },
+
+    [SPECIES_SHAGLUMOTH] =
+    {
+        .baseHP = 110,
+        .baseAttack = 40,
+        .baseDefense = 76,
+        .baseSpAttack = 88,
+        .baseSpDefense = 86,
+        .baseSpeed = 60,
+        .types = MON_TYPES(TYPE_BUG, TYPE_COSMIC),
+        .catchRate = 75,
+        .expYield = 167,
+        .evYield_HP = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
+        .abilities = { ABILITY_FUR_COAT, ABILITY_COMPOUND_EYES, ABILITY_WONDER_GUARD },
+        .bodyColor = BODY_COLOR_YELLOW,
+        .speciesName = _("Shaglumoth"),
+        .cryId = CRY_VENOMOTH,
+        .natDexNum = NATIONAL_DEX_SHAGLUMOTH,
+        .categoryName = _("Star Moth"),
+        .height = 16,
+        .weight = 320,
+        .description = COMPOUND_STRING(
+            "It spreads its wings beneath meteor\n"
+            "showers to collect falling stardust.\n"
+            "Its shimmering scales can lull entire\n"
+            "flocks of Pokémon to sleep."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Shaglumoth,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Shaglumoth,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Shaglumoth,
+        .shinyPalette = gMonShinyPalette_Shaglumoth,
+        .iconSprite = gMonIcon_Shaglumoth,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-5, 18, SHADOW_SIZE_M)
+        FOOTPRINT(Venomoth)
+        OVERWORLD(
+            sPicTable_Venomoth,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Venomoth,
+            gShinyOverworldPalette_Venomoth
+        )
+        .levelUpLearnset = sShaglumothLevelUpLearnset,
+        .teachableLearnset = sShaglumothTeachableLearnset,
+        .eggMoveLearnset = sFuzzlugnatEggMoveLearnset,
+    },
+
     [SPECIES_WISPY] =
     {
         .baseHP = 35,

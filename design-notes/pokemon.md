@@ -249,7 +249,7 @@ Museon uses NanaelJustice’s Earthretha Fakemon Pack battle sprites and menu ic
 
 | Batch | Art source and family | Design scope |
 |---|---|---|
-| 1 | [Fuzzlugnat → Shaglumoth](#batch-1--fuzzlugnat-and-shaglumoth) | Bug → Bug/Cosmic. Design finalized, implementation pending. |
+| 1 | [Fuzzlugnat → Shaglumoth](#batch-1--fuzzlugnat-and-shaglumoth) | Bug → Bug/Cosmic. Implemented as National Dex #1119 and #1120. |
 | 2 | Earthretha Cubchestra → Thunphony | Electric/Sound throughout. |
 | 3 | Earthretha Mimiegg → Eggvour | Normal/Dark with Illusion. |
 | 4 | Earthretha Apprensith → Sithwitch | Pure Magic by default. Spellbinding adds Grass, Water, Dark, Fire, Electric or Ghost by held item with corresponding palettes. Design both stages and all item interactions together. |
@@ -262,7 +262,7 @@ Reserved separately: Earthretha regional Incineroar. Revisit Litten and Torracat
 
 ## Batch 1 — Fuzzlugnat and Shaglumoth
 
-**Final design.** Fuzzlugnat evolves into Shaglumoth at level 28 or higher at night. This is an independent family. Use the Earthretha Fakemon Pack’s regional Venonat artwork for Fuzzlugnat and Umamoth for Shaglumoth. Credit NanaelJustice and the pack, including the Gen VI Venonat icon edit.
+**Implemented.** Fuzzlugnat evolves into Shaglumoth at level 28 or higher at night. This is an independent family. Use the Earthretha Fakemon Pack’s regional Venonat artwork for Fuzzlugnat and Umamoth for Shaglumoth. Credit NanaelJustice and the pack, including the Gen VI Venonat icon edit.
 
 | Species | Type | HP | Atk | Def | SpA | SpD | Spe | BST | Ability 1 | Ability 2 | Hidden |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|
@@ -286,6 +286,8 @@ Fuzzlugnat is a Little Cup utility option. Keep reliable recovery and Wonder Gua
 
 Reward scouting and well-timed entry. Flying, Poison, Rock, Bug and Cosmic attacks threaten Wonder Guard. Entry hazards, frostbite, poison, bad poison and forced switches punish premature setup. Four moveslots and limited EVs force a choice between recovery, status, setup and coverage. An opponent can exploit a passive set to build boosts that Shaglumoth cannot erase.
 
+In-game category for Shaglumoth is “Star Moth” to fit the text field. Base EXP yields are 50 and 167. The family uses Venonat and Venomoth cries, footprints and follower graphics respectively. Both species are available in the demo PC.
+
 ### Level-up progression
 
 | Level | Fuzzlugnat | Shaglumoth |
@@ -301,18 +303,45 @@ Reward scouting and well-timed entry. Flying, Poison, Rock, Bug and Cosmic attac
 | 25 | Infestation | Infestation |
 | Evolution | — | Star Pulse |
 | 28 | Prism Glint | Prism Glint |
+| 29 | — | Scary Face |
+| 30 | — | Psybeam |
 | 31 | Hypnosis | Hypnosis |
+| 32 | — | Air Slash |
+| 33 | — | Screech |
 | 34 | Sticky Web | Sticky Web |
+| 35 | — | Hex |
+| 36 | — | Will-O-Wisp |
 | 37 | Silver Wind | Silver Wind |
+| 38 | — | Tailwind |
+| 39 | — | Switcheroo |
 | 40 | Agility | Agility |
+| 41 | — | Pollen Puff |
+| 42 | — | U-turn |
 | 43 | Bug Buzz | Bug Buzz |
+| 44 | — | Iron Defense |
+| 45 | — | Dazzling Gleam |
 | 46 | — | Wish |
+| 47 | — | Moonlight |
+| 48 | — | Discharge |
 | 49 | — | Cosmic Power |
+| 50 | — | Power Gem |
+| 51 | — | Trick Room |
 | 52 | — | Spooky Terrain |
+| 53 | — | Psyshock |
+| 54 | — | Energy Ball |
 | 55 | — | Cosmic Ray |
+| 56 | — | Dark Pulse |
+| 57 | — | Flash Cannon |
 | 58 | — | Recover |
+| 59 | — | Nasty Plot |
+| 60 | — | Hurricane |
 | 61 | — | Moonblast |
+| 63 | — | Meteor Beam |
 | 64 | — | Quiver Dance |
+
+### Additional learn routes
+
+Both stages share Smog, Confuse Ray, Rage Powder, Harden, Electroweb and Helping Hand as egg moves. The TM and tutor pools cover the remaining shared moves, plus Safeguard, Shadow Ball, Dream Eater and Icy Wind for Shaglumoth.
 
 ### Additional approved moves
 

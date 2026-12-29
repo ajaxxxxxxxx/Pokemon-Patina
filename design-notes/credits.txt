@@ -1141,3 +1141,12 @@ Artist: https://nanaeljustice.carrd.co/
 Terms: Free to use with credits. Credit NanaelJustice and Earthretha Fakemon Pack. Excluded from Patina's CC0 grant.
 Assets: MUSEON.png from Front, Back, Front shiny, Back shiny and Icons.
 Conversion: Removed 2x scaling, placed battle art on 64x64 canvases, repeated the static front frame, paired normal/shiny colors by index, and stacked two 32x32 icon frames using icon palette 4.
+
+Fuzzlugnat and Shaglumoth — Earthretha Fakemon Pack by NanaelJustice
+Source: https://www.pokecommunity.com/threads/earthretha-fakemon-pack.527306/
+Artist: https://nanaeljustice.carrd.co/
+Terms: Free to use with credits. Credit NanaelJustice and Earthretha Fakemon Pack. These assets are excluded from Patina’s CC0 grant.
+Fuzzlugnat: Earthretha regional Venonat (VENONAT_1.png) supplies the normal and shiny battle fronts and backs and the two-frame menu icon. The pack identifies this icon as an edit of the official Generation VI Venonat icon.
+Shaglumoth: Umamoth (UMAMOTH.png) supplies the normal and shiny battle fronts and backs and the two-frame menu icon.
+Conversion: Removed 2x display scaling, fitted oversized poses to 64x64 by nearest-neighbor sampling, paired normal and shiny palette indices, and mapped 32x32 icon frames to Patina icon palette 0.
+Patina uses the engine’s Venonat and Venomoth cries, footprints and overworld sprites respectively.

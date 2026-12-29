@@ -28071,6 +28071,18 @@ const u16 gMonPalette_Luneon[] = INCGFX_U16("graphics/pokemon/luneon/normal.pal"
 const u16 gMonShinyPalette_Luneon[] = INCGFX_U16("graphics/pokemon/luneon/shiny.pal", ".gbapal");
 // PATINA FUSIONDEX FRONT ASSETS END
 
+// Earthretha Fakemon Pack by NanaelJustice (see design-notes/credits.txt).
+const u32 gMonFrontPic_Fuzzlugnat[] = INCGFX_U32("graphics/pokemon/fuzzlugnat/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Fuzzlugnat[] = INCGFX_U32("graphics/pokemon/fuzzlugnat/back.png", ".4bpp.smol");
+const u16 gMonPalette_Fuzzlugnat[] = INCGFX_U16("graphics/pokemon/fuzzlugnat/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Fuzzlugnat[] = INCGFX_U16("graphics/pokemon/fuzzlugnat/shiny.pal", ".gbapal");
+const u8 gMonIcon_Fuzzlugnat[] = INCGFX_U8("graphics/pokemon/fuzzlugnat/icon.png", ".4bpp.rlfast");
+const u32 gMonFrontPic_Shaglumoth[] = INCGFX_U32("graphics/pokemon/shaglumoth/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Shaglumoth[] = INCGFX_U32("graphics/pokemon/shaglumoth/back.png", ".4bpp.smol");
+const u16 gMonPalette_Shaglumoth[] = INCGFX_U16("graphics/pokemon/shaglumoth/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Shaglumoth[] = INCGFX_U16("graphics/pokemon/shaglumoth/shiny.pal", ".gbapal");
+const u8 gMonIcon_Shaglumoth[] = INCGFX_U8("graphics/pokemon/shaglumoth/icon.png", ".4bpp.rlfast");
+
 // Patina wisp family (Magiscarf, see design-notes/credits.txt)
 const u32 gMonFrontPic_Wispy[] = INCGFX_U32("graphics/pokemon/wispy/front.png", ".4bpp.smol");
 const u32 gMonBackPic_Wispy[] = INCGFX_U32("graphics/pokemon/wispy/back.png", ".4bpp.smol");
