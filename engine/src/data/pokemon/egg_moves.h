@@ -366,6 +366,28 @@ static const u16 sZubatEggMoveLearnset[] = {
 #endif //P_FAMILY_ZUBAT
 
 #if P_FAMILY_ODDISH
+static const u16 sOddishPatinaEggMoveLearnset[] = {
+    MOVE_ABSORB,
+    MOVE_MEGA_DRAIN,
+    MOVE_GIGA_DRAIN,
+    MOVE_VINE_WHIP,
+    MOVE_RAZOR_LEAF,
+    MOVE_SEED_BOMB,
+    MOVE_ENERGY_BALL,
+    MOVE_GRASS_KNOT,
+    MOVE_LEAF_BLADE,
+    MOVE_POWER_WHIP,
+    MOVE_LEAF_STORM,
+    MOVE_PETAL_BLIZZARD,
+    MOVE_TRAILBLAZE,
+    MOVE_STUN_SPORE,
+    MOVE_SLEEP_POWDER,
+    MOVE_COTTON_SPORE,
+    MOVE_LEECH_SEED,
+    MOVE_INGRAIN,
+    MOVE_UNAVAILABLE,
+};
+
 static const u16 sOddishEggMoveLearnset[] = {
     MOVE_RAZOR_LEAF,
     MOVE_FLAIL,

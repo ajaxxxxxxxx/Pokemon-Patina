@@ -2000,6 +2000,35 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_GEN_2_CROSS_EVOS
+    const u32 gMonFrontPic_OddishPatina[] = INCGFX_U32("graphics/pokemon/oddish/patina/front.png", ".4bpp.smol");
+    const u32 gMonBackPic_OddishPatina[] = INCGFX_U32("graphics/pokemon/oddish/patina/back.png", ".4bpp.smol");
+    const u16 gMonPalette_OddishPatina[] = INCGFX_U16("graphics/pokemon/oddish/patina/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_OddishPatina[] = INCGFX_U16("graphics/pokemon/oddish/patina/shiny.pal", ".gbapal");
+    const u8 gMonIcon_OddishPatina[] = INCGFX_U8("graphics/pokemon/oddish/patina/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_GloomPatina[] = INCGFX_U32("graphics/pokemon/gloom/patina/front.png", ".4bpp.smol");
+    const u32 gMonBackPic_GloomPatina[] = INCGFX_U32("graphics/pokemon/gloom/patina/back.png", ".4bpp.smol");
+    const u16 gMonPalette_GloomPatina[] = INCGFX_U16("graphics/pokemon/gloom/patina/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_GloomPatina[] = INCGFX_U16("graphics/pokemon/gloom/patina/shiny.pal", ".gbapal");
+    const u8 gMonIcon_GloomPatina[] = INCGFX_U8("graphics/pokemon/gloom/patina/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_VileplumePatina[] = INCGFX_U32("graphics/pokemon/vileplume/patina/front.png", ".4bpp.smol");
+    const u32 gMonBackPic_VileplumePatina[] = INCGFX_U32("graphics/pokemon/vileplume/patina/back.png", ".4bpp.smol");
+    const u16 gMonPalette_VileplumePatina[] = INCGFX_U16("graphics/pokemon/vileplume/patina/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_VileplumePatina[] = INCGFX_U16("graphics/pokemon/vileplume/patina/shiny.pal", ".gbapal");
+    const u8 gMonIcon_VileplumePatina[] = INCGFX_U8("graphics/pokemon/vileplume/patina/icon.png", ".4bpp.rlfast");
+
+#if P_GEN_2_CROSS_EVOS
+#if !P_GBA_STYLE_SPECIES_GFX
+    const u16 gMonPalette_BellossomPatina[] = INCGFX_U16("graphics/pokemon/bellossom/patina/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_BellossomPatina[] = INCGFX_U16("graphics/pokemon/bellossom/patina/shiny.pal", ".gbapal");
+#else
+    const u16 gMonPalette_BellossomPatina[] = INCGFX_U16("graphics/pokemon/bellossom/patina/normal_gba.pal", ".gbapal");
+    const u16 gMonShinyPalette_BellossomPatina[] = INCGFX_U16("graphics/pokemon/bellossom/patina/shiny_gba.pal", ".gbapal");
+#endif
+    const u8 gMonIcon_BellossomPatina[] = INCGFX_U8("graphics/pokemon/bellossom/patina/icon.png", ".4bpp.rlfast");
+
+#endif
 #endif //P_FAMILY_ODDISH
 
 #if P_FAMILY_PARAS

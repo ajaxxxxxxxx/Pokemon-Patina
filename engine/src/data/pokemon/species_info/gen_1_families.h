@@ -6301,6 +6301,74 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sOddishTeachableLearnset,
         .eggMoveLearnset = sOddishEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 21, SPECIES_GLOOM}),
+        .formSpeciesIdTable = sOddishFormSpeciesIdTable,
+    },
+
+    [SPECIES_ODDISH_PATINA] =
+    {
+        .baseHP        = 45,
+        .baseAttack    = 55,
+        .baseDefense   = 35,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 85,
+        .baseSpDefense = 40,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_GHOST),
+        .catchRate = 255,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 64 : 78,
+        .evYield_SpAttack = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS),
+        .abilities = { ABILITY_FLASH_FIRE, ABILITY_EERIE_SURGE, ABILITY_AFTERMATH },
+        .bodyColor = BODY_COLOR_BLACK,
+        .speciesName = _("Oddish"),
+        .cryId = CRY_ODDISH,
+        .natDexNum = NATIONAL_DEX_ODDISH,
+        .categoryName = _("Cinder"),
+        .height = 5,
+        .weight = 54,
+        .description = COMPOUND_STRING(
+            "It appears where wildfires consumed\n"
+            "entire forests. Even in pouring rain,\n"
+            "the tiny flames on its head never\n"
+            "go out."),
+        .pokemonScale = 423,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_OddishPatina,
+        .frontPicSize = MON_COORDS_SIZE(32, 40),
+        .frontPicYOffset = 16,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_V_SHAKE,
+        .backPic = gMonBackPic_OddishPatina,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_SHAKE_GLOW_RED,
+        .palette = gMonPalette_OddishPatina,
+        .shinyPalette = gMonShinyPalette_OddishPatina,
+        .iconSprite = gMonIcon_OddishPatina,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_SLOW,
+        SHADOW(0, -2, SHADOW_SIZE_S)
+        FOOTPRINT(Oddish)
+        OVERWORLD(
+            sPicTable_Oddish,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Oddish,
+            gShinyOverworldPalette_Oddish
+        )
+        .levelUpLearnset = sOddishPatinaLevelUpLearnset,
+        .teachableLearnset = sOddishPatinaTeachableLearnset,
+        .eggMoveLearnset = sOddishPatinaEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 21, SPECIES_GLOOM_PATINA}),
+        .formSpeciesIdTable = sOddishFormSpeciesIdTable,
+        .isPatinianForm = TRUE,
     },
 
     [SPECIES_GLOOM] =
@@ -6389,6 +6457,85 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
                                 ,{EVO_ITEM, ITEM_SUN_STONE, SPECIES_BELLOSSOM}
                             #endif
                             ),
+        .formSpeciesIdTable = sGloomFormSpeciesIdTable,
+    },
+
+    [SPECIES_GLOOM_PATINA] =
+    {
+        .baseHP        = 60,
+        .baseAttack    = 70,
+        .baseDefense   = 45,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 95,
+        .baseSpDefense = 50,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_GHOST),
+        .catchRate = 120,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 138 : 132,
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS),
+        .abilities = { ABILITY_FLASH_FIRE, ABILITY_EERIE_SURGE, ABILITY_AFTERMATH },
+        .bodyColor = BODY_COLOR_BLACK,
+        .noFlip = TRUE,
+        .speciesName = _("Gloom"),
+        .cryId = CRY_GLOOM,
+        .natDexNum = NATIONAL_DEX_GLOOM,
+        .categoryName = _("Wildfire"),
+        .height = 8,
+        .weight = 86,
+        .description = COMPOUND_STRING(
+            "Its smoke carries embers for miles.\n"
+            "It wanders through the ashes in\n"
+            "search of the forest it once called\n"
+            "home."),
+        .pokemonScale = 329,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_GloomPatina,
+        .frontPicSize = MON_COORDS_SIZE(48, 40),
+        .frontPicYOffset = 13,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_V_SHAKE,
+        .backPic = gMonBackPic_GloomPatina,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_SHAKE_GLOW_RED,
+        .palette = gMonPalette_GloomPatina,
+        .shinyPalette = gMonShinyPalette_GloomPatina,
+        .iconSprite = gMonIcon_GloomPatina,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-1, 3, SHADOW_SIZE_M)
+        FOOTPRINT(Gloom)
+        OVERWORLD(
+            sPicTable_Gloom,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Gloom,
+            gShinyOverworldPalette_Gloom
+        )
+        OVERWORLD_FEMALE(
+            sPicTable_GloomF,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following
+        )
+        .levelUpLearnset = sGloomPatinaLevelUpLearnset,
+        .teachableLearnset = sGloomPatinaTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_DUSK_STONE, SPECIES_VILEPLUME_PATINA}
+                            #if P_GEN_2_CROSS_EVOS
+                                ,{EVO_ITEM, ITEM_FIRE_STONE, SPECIES_BELLOSSOM_PATINA}
+                            #endif
+                            ),
+        .formSpeciesIdTable = sGloomFormSpeciesIdTable,
+        .isPatinianForm = TRUE,
     },
 
     [SPECIES_VILEPLUME] =
@@ -6477,6 +6624,86 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sVileplumeLevelUpLearnset,
         .teachableLearnset = sVileplumeTeachableLearnset,
+        .formSpeciesIdTable = sVileplumeFormSpeciesIdTable,
+    },
+
+    [SPECIES_VILEPLUME_PATINA] =
+    {
+        .baseHP        = 75,
+        .baseAttack    = 85,
+        .baseDefense   = 55,
+        .baseSpeed     = 100,
+        .baseSpAttack  = 120,
+        .baseSpDefense = 55,
+        .types = MON_TYPES(TYPE_POISON, TYPE_GHOST),
+        .catchRate = 45,
+    #if P_UPDATED_EXP_YIELDS >= GEN_8
+        .expYield = 245,
+    #elif P_UPDATED_EXP_YIELDS >= GEN_6
+        .expYield = 221,
+    #elif P_UPDATED_EXP_YIELDS >= GEN_5
+        .expYield = 216,
+    #else
+        .expYield = 184,
+    #endif
+        .evYield_SpAttack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS),
+        .abilities = { ABILITY_FLASH_FIRE, ABILITY_EERIE_SURGE, ABILITY_TOXIC_DEBRIS },
+        .bodyColor = BODY_COLOR_BLACK,
+        .speciesName = _("Vileplume"),
+        .cryId = CRY_VILEPLUME,
+        .natDexNum = NATIONAL_DEX_VILEPLUME,
+        .categoryName = _("Fallout"),
+        .height = 12,
+        .weight = 186,
+        .description = COMPOUND_STRING(
+            "Its flames have gone out. Poisons\n"
+            "from its petals seep into the soil,\n"
+            "preventing new life from taking root."),
+        .pokemonScale = 256,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_VileplumePatina,
+        .frontPicSize = MON_COORDS_SIZE(48, 48),
+        .frontPicYOffset = 9,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_V_SHAKE,
+        .backPic = gMonBackPic_VileplumePatina,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_SHAKE_GLOW_RED,
+        .palette = gMonPalette_VileplumePatina,
+        .shinyPalette = gMonShinyPalette_VileplumePatina,
+        .iconSprite = gMonIcon_VileplumePatina,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-1, 7, SHADOW_SIZE_L)
+        FOOTPRINT(Vileplume)
+        OVERWORLD(
+            sPicTable_Vileplume,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Vileplume,
+            gShinyOverworldPalette_Vileplume
+        )
+        OVERWORLD_FEMALE(
+            sPicTable_VileplumeF,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following
+        )
+        .levelUpLearnset = sVileplumePatinaLevelUpLearnset,
+        .teachableLearnset = sVileplumePatinaTeachableLearnset,
+        .formSpeciesIdTable = sVileplumeFormSpeciesIdTable,
+        .isPatinianForm = TRUE,
     },
 
 #if P_GEN_2_CROSS_EVOS
@@ -6567,6 +6794,97 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sBellossomLevelUpLearnset,
         .teachableLearnset = sBellossomTeachableLearnset,
+        .formSpeciesIdTable = sBellossomFormSpeciesIdTable,
+    },
+
+    [SPECIES_BELLOSSOM_PATINA] =
+    {
+        .baseHP        = 75,
+        .baseAttack    = 90,
+        .baseDefense   = 85,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 90,
+        .baseSpDefense = 85,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_GHOST),
+        .catchRate = 45,
+    #if P_UPDATED_EXP_YIELDS >= GEN_8
+        .expYield = 245,
+    #elif P_UPDATED_EXP_YIELDS >= GEN_6
+        .expYield = 221,
+    #elif P_UPDATED_EXP_YIELDS >= GEN_5
+        .expYield = 216,
+    #else
+        .expYield = 184,
+    #endif
+        .evYield_SpDefense = 3,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS),
+        .abilities = { ABILITY_FLASH_FIRE, ABILITY_EERIE_SURGE, ABILITY_INFILTRATOR },
+        .bodyColor = BODY_COLOR_BLACK,
+        .speciesName = _("Bellossom"),
+        .cryId = CRY_BELLOSSOM,
+        .natDexNum = NATIONAL_DEX_BELLOSSOM,
+        .categoryName = _("Firedancer"),
+        .height = 4,
+        .weight = 58,
+        .description = COMPOUND_STRING(
+            "It dances through the night to keep\n"
+            "its flames alive. A single stray ember\n"
+            "from its skirt can start a wildfire\n"
+            "far beyond the firebreak."),
+        .pokemonScale = 472,
+        .pokemonOffset = 21,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Bellossom,
+        .frontPicSize = MON_COORDS_SIZE(32, 40),
+        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 14 : 12,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 15),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 15),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 15),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 5),
+        ),
+        .frontAnimId = P_GBA_STYLE_SPECIES_GFX ? ANIM_SWING_CONCAVE : ANIM_H_SLIDE_SLOW,
+        .backPic = gMonBackPic_Bellossom,
+        .backPicSize = MON_COORDS_SIZE(48, 48),
+        .backPicYOffset = 11,
+        .backAnimId = BACK_ANIM_CONVEX_DOUBLE_ARC,
+        .palette = gMonPalette_BellossomPatina,
+        .shinyPalette = gMonShinyPalette_BellossomPatina,
+        .iconSprite = gMonIcon_BellossomPatina,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_SLOW,
+        SHADOW(0, 0, SHADOW_SIZE_S)
+        FOOTPRINT(Bellossom)
+        OVERWORLD(
+            sPicTable_Bellossom,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Bellossom,
+            gShinyOverworldPalette_Bellossom
+        )
+        .levelUpLearnset = sBellossomPatinaLevelUpLearnset,
+        .teachableLearnset = sBellossomPatinaTeachableLearnset,
+        .formSpeciesIdTable = sBellossomFormSpeciesIdTable,
+        .isPatinianForm = TRUE,
     },
 #endif //P_GEN_2_CROSS_EVOS
 #endif //P_FAMILY_ODDISH

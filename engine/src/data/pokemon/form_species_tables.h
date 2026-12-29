@@ -308,6 +308,35 @@ static const u16 sGolemFormSpeciesIdTable[] = {
 };
 #endif //P_FAMILY_GEODUDE
 
+#if P_FAMILY_ODDISH
+static const u16 sOddishFormSpeciesIdTable[] = {
+    SPECIES_ODDISH,
+    SPECIES_ODDISH_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sGloomFormSpeciesIdTable[] = {
+    SPECIES_GLOOM,
+    SPECIES_GLOOM_PATINA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sVileplumeFormSpeciesIdTable[] = {
+    SPECIES_VILEPLUME,
+    SPECIES_VILEPLUME_PATINA,
+    FORM_SPECIES_END,
+};
+
+#if P_GEN_2_CROSS_EVOS
+static const u16 sBellossomFormSpeciesIdTable[] = {
+    SPECIES_BELLOSSOM,
+    SPECIES_BELLOSSOM_PATINA,
+    FORM_SPECIES_END,
+};
+
+#endif
+#endif
+
 #if P_FAMILY_PONYTA
 static const u16 sPonytaFormSpeciesIdTable[] = {
     SPECIES_PONYTA,

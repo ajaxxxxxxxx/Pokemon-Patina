@@ -253,7 +253,7 @@ Museon uses NanaelJustice’s Earthretha Fakemon Pack battle sprites and menu ic
 | 2 | Cubchestra → Thundphony and Clubchestra → Thumphony | Implemented. Both evolve at level 31. |
 | 3 | Earthretha Mimiegg → Eggvour | Implemented. Magic/Ghost with Mimic and Ambush. |
 | 4 | Novixen → Provixen (Earthretha Apprensith → Sithwitch) | Implemented. Spellbound replaces the Normal secondary type with the held Wand type. |
-| 5 | Earthretha regional Oddish line | Fire/Ghost Oddish. Resolve Gloom, Vileplume and the Bellossom branch together. |
+| 5 | Patinian Oddish family | Implemented. Fire/Ghost Oddish → Gloom branches into Poison/Ghost Vileplume or Fire/Ghost Bellossom. |
 | 6 | Tuxemon Agnite as regional Heliolisk | Decide Helioptile’s role and evolution route alongside Heliolisk. |
 | 7 | Tuxemon Selket and Selmatek | New Rock/Poison family. Decide evolution order. |
 | 8 | Tuxemon Potturmeist and Potturney | New Ghost family. |
@@ -408,3 +408,16 @@ Invocation is a special spell with 85 power, 100 accuracy and 10 PP. It uses the
 | Storm | Electric | 10% more dealt | Paralysis |
 | Umbra | Dark | 10% less received | Target Sp. Atk −1 |
 | Ecto | Ghost | 10% less received | Disable the target’s last move |
+
+### Patinian Oddish family
+
+Wildfires leave behind wandering spirits. Gloom can either burn out, poisoning the soil as Vileplume, or keep the fire alive through Bellossom’s dances.
+
+| Form | Type | HP / Atk / Def / SpA / SpD / Spe | Hidden ability | Evolution move |
+| --- | --- | --- | --- | --- |
+| Oddish | Fire/Ghost | 45 / 55 / 35 / 85 / 40 / 60 | Aftermath | — |
+| Gloom (level 21) | Fire/Ghost | 60 / 70 / 45 / 95 / 50 / 75 | Aftermath | Flame Burst |
+| Vileplume (Dusk Stone) | Poison/Ghost | 75 / 85 / 55 / 120 / 55 / 100 | Toxic Debris | Corrosive Jet |
+| Bellossom (Fire Stone) | Fire/Ghost | 75 / 90 / 85 / 90 / 85 / 65 | Infiltrator | Victory Dance |
+
+Both regular slots stay Flash Fire and Eerie Surge. Vileplume keeps Fire moves by inheritance and specializes in Ghost, Poison and Acid. Bellossom inherits Poison and Acid coverage and specializes in Ghost, Fire and dance moves. Revelation Dance takes its primary Fire type. Grass moves are egg-only except Bellossom’s level 34 Petal Dance. No Strength Sap, Grassy Terrain or Rain Dance.
