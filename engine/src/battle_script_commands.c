@@ -4974,7 +4974,7 @@ static void Cmd_healpartystatus(void)
 
     if (GetConfig(B_HEAL_BELL_SOUNDPROOF) == GEN_5
      || GetConfig(B_HEAL_BELL_SOUNDPROOF) >= GEN_8
-     || !(isSoundMove && GetBattlerAbility(gBattlerAttacker) == ABILITY_SOUNDPROOF))
+     || !(isSoundMove && HasSoundImmunity(GetBattlerAbility(gBattlerAttacker))))
     {
         if (isSoundMove)
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_BELL;
@@ -4994,7 +4994,7 @@ static void Cmd_healpartystatus(void)
     if (IsBattlerAlive(partner))
     {
         if (GetConfig(B_HEAL_BELL_SOUNDPROOF) == GEN_5
-         || !(isSoundMove && GetBattlerAbility(partner) == ABILITY_SOUNDPROOF))
+         || !(isSoundMove && HasSoundImmunity(GetBattlerAbility(partner))))
         {
             gBattleMons[partner].status1 = 0;
             gBattleMons[partner].volatiles.nightmare = FALSE;
@@ -5041,7 +5041,7 @@ static void Cmd_healpartystatus(void)
                 #endif
             }
 
-            if (!(isSoundMove && ability == ABILITY_SOUNDPROOF))
+            if (!(isSoundMove && HasSoundImmunity(ability)))
             {
                 toHeal |= (1 << i);
                 TryDeactivateSleepClause(gBattlerAttacker, i);
@@ -7567,12 +7567,21 @@ void BS_JumpIfBlockedBySoundproof(void)
 {
     NATIVE_ARGS(u8 battler, const u8 *jumpInstr);
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
-    if (IsSoundMove(gCurrentMove) && GetBattlerAbility(battler) == ABILITY_SOUNDPROOF)
+    enum Ability ability = GetBattlerAbility(battler);
+    // Heal Bell handles party members outside normal move failure checks.
+    if (IsSoundMove(gCurrentMove) && HasSoundImmunity(ability))
     {
-        gLastUsedAbility = ABILITY_SOUNDPROOF;
+        gLastUsedAbility = ability;
         gBattlescriptCurrInstr = cmd->jumpInstr;
         RecordAbilityBattle(battler, gLastUsedAbility);
         gBattlerAbility = battler;
+        if (ability == ABILITY_HYPE && IsBattlerAlive(battler)
+         && gBattleCommunication[MULTISTRING_CHOOSER] == B_MSG_BELL_SOUNDPROOF_PARTNER
+         && TryRaiseHype(battler))
+        {
+            gBattlescriptCurrInstr = cmd->nextInstr;
+            BattleScriptCall(BattleScript_Hype);
+        }
     }
     else
     {

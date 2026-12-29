@@ -28072,6 +28072,26 @@ const u16 gMonShinyPalette_Luneon[] = INCGFX_U16("graphics/pokemon/luneon/shiny.
 // PATINA FUSIONDEX FRONT ASSETS END
 
 // Earthretha Fakemon Pack by NanaelJustice (see design-notes/credits.txt).
+const u32 gMonFrontPic_Cubchestra[] = INCGFX_U32("graphics/pokemon/cubchestra/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Cubchestra[] = INCGFX_U32("graphics/pokemon/cubchestra/back.png", ".4bpp.smol");
+const u16 gMonPalette_Cubchestra[] = INCGFX_U16("graphics/pokemon/cubchestra/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Cubchestra[] = INCGFX_U16("graphics/pokemon/cubchestra/shiny.pal", ".gbapal");
+const u8 gMonIcon_Cubchestra[] = INCGFX_U8("graphics/pokemon/cubchestra/icon.png", ".4bpp.rlfast");
+
+const u32 gMonFrontPic_Thundphony[] = INCGFX_U32("graphics/pokemon/thundphony/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Thundphony[] = INCGFX_U32("graphics/pokemon/thundphony/back.png", ".4bpp.smol");
+const u16 gMonPalette_Thundphony[] = INCGFX_U16("graphics/pokemon/thundphony/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Thundphony[] = INCGFX_U16("graphics/pokemon/thundphony/shiny.pal", ".gbapal");
+const u8 gMonIcon_Thundphony[] = INCGFX_U8("graphics/pokemon/thundphony/icon.png", ".4bpp.rlfast");
+
+const u16 gMonPalette_Clubchestra[] = INCGFX_U16("graphics/pokemon/clubchestra/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Clubchestra[] = INCGFX_U16("graphics/pokemon/clubchestra/shiny.pal", ".gbapal");
+const u8 gMonIcon_Clubchestra[] = INCGFX_U8("graphics/pokemon/clubchestra/icon.png", ".4bpp.rlfast");
+
+const u16 gMonPalette_Thumphony[] = INCGFX_U16("graphics/pokemon/thumphony/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Thumphony[] = INCGFX_U16("graphics/pokemon/thumphony/shiny.pal", ".gbapal");
+const u8 gMonIcon_Thumphony[] = INCGFX_U8("graphics/pokemon/thumphony/icon.png", ".4bpp.rlfast");
+
 const u32 gMonFrontPic_Fuzzlugnat[] = INCGFX_U32("graphics/pokemon/fuzzlugnat/front.png", ".4bpp.smol");
 const u32 gMonBackPic_Fuzzlugnat[] = INCGFX_U32("graphics/pokemon/fuzzlugnat/back.png", ".4bpp.smol");
 const u16 gMonPalette_Fuzzlugnat[] = INCGFX_U16("graphics/pokemon/fuzzlugnat/normal.pal", ".gbapal");

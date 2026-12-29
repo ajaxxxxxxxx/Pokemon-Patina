@@ -3652,6 +3652,13 @@ BattleScript_MoveStatDrain::
 	trybattlerstatchange BS_SCRIPTING, STAT_CHANGE_NO_FLAGS
 	return
 
+BattleScript_Hype::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_FEELINGTHEHYPE
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_AbilityProtectedTarget::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp

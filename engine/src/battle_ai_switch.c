@@ -567,7 +567,7 @@ static bool32 ShouldSwitchIfWonderGuard(struct SwitchAiContext *switchContext)
 static bool32 FindMonThatAbsorbsOpponentsMove(struct SwitchAiContext *switchContext)
 {
     u8 numAbsorbingAbilities = 0;
-    enum Ability absorbingTypeAbilities[8]; // Max needed for type + move property absorbers
+    enum Ability absorbingTypeAbilities[9]; // Max needed for type + move property absorbers
     enum Ability partyMonAbility;
 
     enum Type incomingType  = GetDynamicMoveType(
@@ -627,8 +627,9 @@ static bool32 FindMonThatAbsorbsOpponentsMove(struct SwitchAiContext *switchCont
         absorbingTypeAbilities[numAbsorbingAbilities++] = ABILITY_LEVITATE;
         absorbingTypeAbilities[numAbsorbingAbilities++] = ABILITY_EELEVATE;
     }
-    if (IsSoundMove(switchContext->incomingMove))
+    if (IsSoundOrSoundType(switchContext->incomingMove, incomingType))
     {
+        absorbingTypeAbilities[numAbsorbingAbilities++] = ABILITY_HYPE;
         absorbingTypeAbilities[numAbsorbingAbilities++] = ABILITY_SOUNDPROOF;
     }
     if (IsBallisticMove(switchContext->incomingMove))
@@ -737,7 +738,7 @@ static bool32 ShouldSwitchIfBadlyStatused(struct SwitchAiContext *switchContext)
     //Perish Song
     if (gBattleMons[switchContext->battler].volatiles.perishSong
         && gBattleMons[switchContext->battler].volatiles.perishSongTimer == 0
-        && monAbility != ABILITY_SOUNDPROOF
+        && !HasSoundImmunity(monAbility)
         && RandomPercentage(RNG_AI_SWITCH_PERISH_SONG, GetSwitchChance(SHOULD_SWITCH_PERISH_SONG)))
         return SetSwitchinAndSwitch(switchContext->battler, PARTY_SLOT_NONE);
 

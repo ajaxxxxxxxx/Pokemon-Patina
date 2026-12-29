@@ -2,6 +2,7 @@
 #include "main.h"
 #include "malloc.h"
 #include "battle.h"
+#include "battle_util.h"
 #include "battle_anim.h"
 #include "battle_ai_util.h"
 #include "battle_ai_items.h"
@@ -2211,15 +2212,15 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         if (!isBattle1v1)
         {
             if (CountUsablePartyMons(battlerAtk) == 0
-              && aiData->abilities[battlerAtk] != ABILITY_SOUNDPROOF
+              && !HasSoundImmunity(aiData->abilities[battlerAtk])
               && CountUsablePartyMons(battlerDef) >= 1
-              && (aiData->abilities[GetPartnerBattler(battlerAtk)] != ABILITY_SOUNDPROOF || !IsBattlerAlive(GetPartnerBattler(battlerAtk))))
+              && (!HasSoundImmunity(aiData->abilities[GetPartnerBattler(battlerAtk)]) || !IsBattlerAlive(GetPartnerBattler(battlerAtk))))
             {
                 ADJUST_SCORE(-10); //Don't wipe your team if you're going to lose
             }
-            else if ((!IsBattlerAlive(GetBattlerLeftFoe(battlerAtk)) || aiData->abilities[GetBattlerLeftFoe(battlerAtk)] == ABILITY_SOUNDPROOF
+            else if ((!IsBattlerAlive(GetBattlerLeftFoe(battlerAtk)) || HasSoundImmunity(aiData->abilities[GetBattlerLeftFoe(battlerAtk)])
               || gBattleMons[GetBattlerLeftFoe(battlerAtk)].volatiles.perishSong)
-              && (!IsBattlerAlive(GetBattlerRightFoe(battlerAtk)) || aiData->abilities[GetBattlerRightFoe(battlerAtk)] == ABILITY_SOUNDPROOF
+              && (!IsBattlerAlive(GetBattlerRightFoe(battlerAtk)) || HasSoundImmunity(aiData->abilities[GetBattlerRightFoe(battlerAtk)])
               || gBattleMons[GetBattlerRightFoe(battlerAtk)].volatiles.perishSong))
             {
                 ADJUST_SCORE(-10); //Both enemies are perish songed
@@ -2231,11 +2232,11 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         }
         else
         {
-            if (CountUsablePartyMons(battlerAtk) == 0 && aiData->abilities[battlerAtk] != ABILITY_SOUNDPROOF
+            if (CountUsablePartyMons(battlerAtk) == 0 && !HasSoundImmunity(aiData->abilities[battlerAtk])
               && CountUsablePartyMons(battlerDef) >= 1)
                 ADJUST_SCORE(-10);
 
-            if (gBattleMons[battlerDef].volatiles.perishSong || aiData->abilities[battlerDef] == ABILITY_SOUNDPROOF)
+            if (gBattleMons[battlerDef].volatiles.perishSong || HasSoundImmunity(aiData->abilities[battlerDef]))
                 ADJUST_SCORE(-10);
         }
         break;
@@ -3709,6 +3710,14 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         break;
     } // global move effect check
 
+    // Hype absorbs an allied Howl or spread attack before it can affect the partner.
+    if (hasPartner && atkPartnerAbility == ABILITY_HYPE && !partnerProtecting
+     && (move == MOVE_HOWL || moveTarget == TARGET_FOES_AND_ALLY)
+     && IsSoundOrSoundType(move, moveType)
+     && !DoesBattlerIgnoreAbilityChecks(battlerAtk, aiData->abilities[battlerAtk], move)
+     && gBattleMons[battlerAtkPartner].volatiles.bonusCritStages < 3)
+        ADJUST_SCORE(DECENT_EFFECT);
+
     // Specific logic for spread moves.
     if (moveTarget == TARGET_FOES_AND_ALLY)
     {
@@ -5066,7 +5075,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         score += AI_TryToClearStats(battlerAtk, battlerDef, moveTargetsBothOpponents);
         break;
     case EFFECT_ROAR:
-        if ((IsSoundMove(move) && aiData->abilities[battlerDef] == ABILITY_SOUNDPROOF)
+        if ((IsSoundMove(move) && HasSoundImmunity(aiData->abilities[battlerDef]))
           || aiData->abilities[battlerDef] == ABILITY_SUCTION_CUPS)
             break;
         else if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)

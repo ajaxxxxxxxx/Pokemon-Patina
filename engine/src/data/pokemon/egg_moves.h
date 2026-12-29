@@ -6844,6 +6844,19 @@ static const u16 sFilamiteEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 
+static const u16 sCubchestraEggMoveLearnset[] = {
+    MOVE_TACKLE,
+    MOVE_SCRATCH,
+    MOVE_FAKE_OUT,
+    MOVE_FEINT,
+    MOVE_LEER,
+    MOVE_SING,
+    MOVE_SUPERSONIC,
+    MOVE_FOLLOW_ME,
+    MOVE_NOBLE_ROAR,
+    MOVE_UNAVAILABLE,
+};
+
 static const u16 sFuzzlugnatEggMoveLearnset[] = {
     MOVE_ELECTROWEB,
     MOVE_HELPING_HAND,

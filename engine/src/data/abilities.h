@@ -344,7 +344,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_SOUNDPROOF] =
     {
         .name = _("Soundproof"),
-        .description = COMPOUND_STRING("Avoids sound-based moves."),
+        .description = COMPOUND_STRING("Blocks Sound and sound moves."),
         .aiRating = 4,
         .breakable = TRUE,
     },
@@ -2635,6 +2635,21 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Familial Bond"),
         .description = COMPOUND_STRING("Strikes twice."),
         .aiRating = 10,
+    },
+
+    [ABILITY_RESONATE] =
+    {
+        .name = _("Resonate"),
+        .description = COMPOUND_STRING("Normal moves become Sound."),
+        .aiRating = 8,
+    },
+
+    [ABILITY_HYPE] =
+    {
+        .name = _("Hype"),
+        .description = COMPOUND_STRING("Sound immunity raises crit rate."),
+        .aiRating = 8,
+        .breakable = TRUE,
     },
 
     [ABILITY_GIFT_GIVER] =

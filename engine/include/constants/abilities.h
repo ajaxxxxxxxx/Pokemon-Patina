@@ -364,6 +364,8 @@ enum __attribute__((packed)) Ability
     ABILITY_EERIE_SURGE,
     ABILITY_HERD_MENTALITY,
     ABILITY_GIFT_GIVER,
+    ABILITY_RESONATE,
+    ABILITY_HYPE,
     ABILITIES_COUNT,
 };
 

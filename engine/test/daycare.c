@@ -1564,3 +1564,22 @@ TEST("(Daycare) Exploud can copy Hypersonic and Snore with Mirror Herb")
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE2), MOVE_HYPERSONIC);
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE3), MOVE_SNORE);
 }
+
+TEST("Patina either Sound cub can hatch from either evolved line with Ditto")
+{
+    enum Species parent;
+    bool32 male;
+    PARAMETRIZE { parent = SPECIES_THUNDPHONY; male = FALSE; }
+    PARAMETRIZE { parent = SPECIES_THUNDPHONY; male = TRUE; }
+    PARAMETRIZE { parent = SPECIES_THUMPHONY; male = FALSE; }
+    PARAMETRIZE { parent = SPECIES_THUMPHONY; male = TRUE; }
+    ZeroPlayerPartyMons();
+    VarSet(VAR_TEMP_C, parent);
+    RUN_OVERWORLD_SCRIPT(
+        givemon SPECIES_DITTO, 50;
+        givemon VAR_TEMP_C, 50;
+    );
+    SET_RNG(RNG_DAYCARE_MALE_CHILD, male);
+    STORE_IN_DAYCARE_AND_GET_EGG();
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), male ? SPECIES_CLUBCHESTRA : SPECIES_CUBCHESTRA);
+}

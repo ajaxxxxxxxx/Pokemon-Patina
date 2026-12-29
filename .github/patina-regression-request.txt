@@ -1,2 +1,2 @@
-suite=all
-request=eeveeite-slot-restoration-dream-ball-dex-01
+suite=patina
+request=sound-partners-hype-resonate-01

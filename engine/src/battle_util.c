@@ -2297,6 +2297,14 @@ bool32 IsPowderMoveBlocked(struct DamageContext *ctx)
     return TRUE;
 }
 
+bool32 TryRaiseHype(enum BattlerId battler)
+{
+    if (gBattleMons[battler].volatiles.bonusCritStages >= 3)
+        return FALSE;
+    gBattleMons[battler].volatiles.bonusCritStages++;
+    return TRUE;
+}
+
 bool32 CanAbilityAbsorbMove(struct DamageContext *ctx)
 {
     const u8 *battleScript = NULL;
@@ -2344,9 +2352,18 @@ bool32 CanAbilityAbsorbMove(struct DamageContext *ctx)
         if (ctx->moveType == TYPE_FIRE && (B_FLASH_FIRE_FROZEN >= GEN_5 || !(gBattleMons[ctx->battlerDef].status1 & STATUS1_FREEZE)))
             battleScript = AbsorbedByFlashFire(ctx);
         break;
+    case ABILITY_HYPE:
     case ABILITY_SOUNDPROOF:
-        if (IsSoundMove(ctx->move))
+        if (IsSoundOrSoundType(ctx->move, ctx->moveType))
+        {
             battleScript = BattleScript_AbilityProtectedTarget;
+            // Target failure runs once per affected target, before any strikes.
+            // Never award a stage during an AI or damage preview.
+            if (ctx->runScript && ctx->abilities[ctx->battlerDef] == ABILITY_HYPE
+             && ctx->battlerAtk != ctx->battlerDef
+             && TryRaiseHype(ctx->battlerDef))
+                battleScript = BattleScript_Hype;
+        }
         break;
     case ABILITY_BULLETPROOF:
         if (IsBallisticMove(ctx->move))
@@ -7000,6 +7017,10 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     case ABILITY_STEELWORKER:
         if (moveType == TYPE_STEEL)
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+        break;
+    case ABILITY_RESONATE:
+        if (moveType == TYPE_SOUND && gBattleStruct->battlerState[battlerAtk].ateBoost)
+            modifier = uq4_12_multiply(modifier, UQ_4_12(GetConfig(B_ATE_MULTIPLIER) >= GEN_7 ? 1.2 : 1.3));
         break;
     case ABILITY_ACIDIFY:
         if (moveType == TYPE_ACID && gBattleStruct->battlerState[battlerAtk].ateBoost)

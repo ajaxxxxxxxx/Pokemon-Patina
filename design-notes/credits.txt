@@ -1150,3 +1150,11 @@ Fuzzlugnat: Earthretha regional Venonat (VENONAT_1.png) supplies the normal and 
 Shaglumoth: Umamoth (UMAMOTH.png) supplies the normal and shiny battle fronts and backs and the two-frame menu icon.
 Conversion: Removed 2x display scaling, fitted oversized poses to 64x64 by nearest-neighbor sampling, paired normal and shiny palette indices, and mapped 32x32 icon frames to Patina icon palette 0.
 Patina uses the engine’s Venonat and Venomoth cries, footprints and overworld sprites respectively.
+
+Cubchestra, Thundphony, Clubchestra and Thumphony
+NanaelJustice, Earthretha Fakemon Pack (credit required, excluded from Patina’s CC0 grant)
+https://www.pokecommunity.com/threads/earthretha-fakemon-pack.527306/
+CUBCHESTRA.png supplies the battle front, back and two-frame menu icon for Cubchestra and Clubchestra.
+THUNPHONY.png supplies the battle front, back and two-frame menu icon for Thundphony and Thumphony.
+Patina removed the display scaling, fitted battle poses to 64×64, merged one shadow shade on the evolved back and mapped icons to palette 0. The Electric line retains the original yellow. Patina added reddish-brown Fighting colors and cyan and purple shiny palettes.
+Both lines borrow Teddiursa and Ursaring cries, footprints and overworld sprites by stage.

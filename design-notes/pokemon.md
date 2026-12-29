@@ -250,7 +250,7 @@ Museon uses NanaelJustice’s Earthretha Fakemon Pack battle sprites and menu ic
 | Batch | Art source and family | Design scope |
 |---|---|---|
 | 1 | [Fuzzlugnat → Shaglumoth](#batch-1--fuzzlugnat-and-shaglumoth) | Bug → Bug/Cosmic. Implemented as National Dex #1119 and #1120. |
-| 2 | Earthretha Cubchestra → Thunphony | Electric/Sound throughout. |
+| 2 | Cubchestra → Thundphony and Clubchestra → Thumphony | Implemented. Both evolve at level 31. |
 | 3 | Earthretha Mimiegg → Eggvour | Normal/Dark with Illusion. |
 | 4 | Earthretha Apprensith → Sithwitch | Pure Magic by default. Spellbinding adds Grass, Water, Dark, Fire, Electric or Ghost by held item with corresponding palettes. Design both stages and all item interactions together. |
 | 5 | Earthretha regional Oddish line | Fire/Ghost Oddish. Resolve Gloom, Vileplume and the Bellossom branch together. |
@@ -360,3 +360,20 @@ Apply to every learning route, including inheritance, breeding, TMs, tutors and 
 - Dream Eater is the sole damaging drain. No Giga Drain, Mega Drain, Absorb, Leech Life or Draining Kiss. Keep Hypnosis and exclude Sleep Powder.
 - No Meteor Shower, Weather Ball, Reflect, Light Screen or Aurora Veil. Keep Meteor Beam.
 - Keep weak Poison, Magic, Crystal and Psychic coverage. Psyshock and Dream Eater are explicit exceptions. Exclude Psychic, Sludge Bomb and Sludge Wave.
+
+## Batch 2 – Sound partners
+
+| Dex | Species | Type | Sex | HP | Atk | Def | SpA | SpD | Spe | BST |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 1121 | Cubchestra | Sound/Electric | F | 55 | 70 | 45 | 30 | 45 | 65 | 310 |
+| 1122 | Thundphony | Sound/Electric | F | 80 | 115 | 75 | 50 | 75 | 105 | 500 |
+| 1123 | Clubchestra | Sound/Fighting | M | 65 | 75 | 55 | 30 | 35 | 50 | 310 |
+| 1124 | Thumphony | Sound/Fighting | M | 95 | 120 | 90 | 45 | 65 | 85 | 500 |
+
+Both lines evolve at level 31. Field and Human-Like parents follow the split-family breeding rules. Either cub can hatch, including when the male line breeds with Ditto.
+
+All four have Reckless, Resonate and hidden Hype. Resonate converts eligible Normal moves to Sound with the standard 1.2× boost. Soundproof and Hype block incoming Sound-type or sound-flagged moves. Hype gains one critical-hit stage per absorbed move up to +3 and loses its stages on a normal switch.
+
+Howl at level 8 gives the user +1 Attack. A Hype partner absorbs the ally effect for +1 critical-hit stage. Opening with two Howls gives each partner both boosts and deals no damage. Both evolutions can instead use Boomburst at level 50 to hit both opponents and trigger each other’s Hype. Their low Special Attack limits this opening. Hypersonic comes at level 63.
+
+Howl, Work Up and Bulk Up are the dedicated setup choices. Thundphony gets Zing Zap and Volt Tackle. Thumphony gets Mach Punch, High Jump Kick, Close Combat and Axe Kick.
