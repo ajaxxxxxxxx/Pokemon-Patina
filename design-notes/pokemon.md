@@ -249,7 +249,7 @@ Museon uses NanaelJustice’s Earthretha Fakemon Pack battle sprites and menu ic
 
 | Batch | Art source and family | Design scope |
 |---|---|---|
-| 1 | Earthretha regional Venonat → Umamoth | Independent new Bug → Bug/Cosmic line. |
+| 1 | [Fuzzlugnat → Shaglumoth](#batch-1--fuzzlugnat-and-shaglumoth) | Bug → Bug/Cosmic. Design finalized, implementation pending. |
 | 2 | Earthretha Cubchestra → Thunphony | Electric/Sound throughout. |
 | 3 | Earthretha Mimiegg → Eggvour | Normal/Dark with Illusion. |
 | 4 | Earthretha Apprensith → Sithwitch | Pure Magic by default. Spellbinding adds Grass, Water, Dark, Fire, Electric or Ghost by held item with corresponding palettes. Design both stages and all item interactions together. |
@@ -259,3 +259,80 @@ Museon uses NanaelJustice’s Earthretha Fakemon Pack battle sprites and menu ic
 | 8 | Tuxemon Potturmeist and Potturney | New Ghost family. |
 
 Reserved separately: Earthretha regional Incineroar. Revisit Litten and Torracat with it once a direction is chosen.
+
+## Batch 1 — Fuzzlugnat and Shaglumoth
+
+**Final design.** Fuzzlugnat evolves into Shaglumoth at level 28 or higher at night. This is an independent family. Use the Earthretha Fakemon Pack’s regional Venonat artwork for Fuzzlugnat and Umamoth for Shaglumoth. Credit NanaelJustice and the pack, including the Gen VI Venonat icon edit.
+
+| Species | Type | HP | Atk | Def | SpA | SpD | Spe | BST | Ability 1 | Ability 2 | Hidden |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|
+| Fuzzlugnat | Bug | 55 | 30 | 40 | 48 | 55 | 42 | 270 | Fur Coat | Compound Eyes | Shield Dust |
+| Shaglumoth | Bug/Cosmic | 110 | 40 | 76 | 88 | 86 | 60 | 460 | Fur Coat | Compound Eyes | Wonder Guard |
+
+Both use the Bug egg group, 20 egg cycles, Medium Fast growth and a 50/50 gender ratio.
+
+| Species | Category | Height | Weight | Catch rate | EV yield |
+|---|---|---:|---:|---:|---|
+| Fuzzlugnat | Fuzzy Gnat | 0.6 m | 8.5 kg | 190 | 1 HP |
+| Shaglumoth | Stardust Moth | 1.6 m | 32 kg | 75 | 2 HP |
+
+**Fuzzlugnat.** Its thick coat collects dust and pollen as it wanders. On clear nights, tiny specks caught in its fur begin to glow.
+
+**Shaglumoth.** It spreads its wings beneath meteor showers to collect falling stardust. Its shimmering scales can lull entire flocks of Pokémon to sleep.
+
+### Battle role
+
+Fuzzlugnat is a Little Cup utility option. Keep reliable recovery and Wonder Guard on the evolution. Shaglumoth can use Fur Coat for physical or mixed bulk, Compound Eyes for reliable disruption, or Wonder Guard to exploit a favorable late-game matchup. Allied Meteor Shower improves special bulk and healing. High HP supports Wish passing and Substitute.
+
+Reward scouting and well-timed entry. Flying, Poison, Rock, Bug and Cosmic attacks threaten Wonder Guard. Entry hazards, frostbite, poison, bad poison and forced switches punish premature setup. Four moveslots and limited EVs force a choice between recovery, status, setup and coverage. An opponent can exploit a passive set to build boosts that Shaglumoth cannot erase.
+
+### Level-up progression
+
+| Level | Fuzzlugnat | Shaglumoth |
+|---|---|---|
+| 1 | Tackle, String Shot | Tackle, String Shot, Gust, Stardust |
+| 4 | Struggle Bug | Struggle Bug |
+| 7 | Poison Sting | Poison Sting |
+| 10 | Stun Spore | Stun Spore |
+| 13 | Confusion | Confusion |
+| 16 | Poison Powder | Poison Powder |
+| 19 | Bug Bite | Bug Bite |
+| 22 | Sparkle | Sparkle |
+| 25 | Infestation | Infestation |
+| Evolution | — | Star Pulse |
+| 28 | Prism Glint | Prism Glint |
+| 31 | Hypnosis | Hypnosis |
+| 34 | Sticky Web | Sticky Web |
+| 37 | Silver Wind | Silver Wind |
+| 40 | Agility | Agility |
+| 43 | Bug Buzz | Bug Buzz |
+| 46 | — | Wish |
+| 49 | — | Cosmic Power |
+| 52 | — | Spooky Terrain |
+| 55 | — | Cosmic Ray |
+| 58 | — | Recover |
+| 61 | — | Moonblast |
+| 64 | — | Quiver Dance |
+| Late level | — | Glare |
+
+Glare is exclusive to late-level Shaglumoth. Fuzzlugnat gets Stun Spore before level 20. Glare bypasses powder protection. The intended tradeoff is that Ghost types evade Glare but can be hit by Stun Spore if otherwise eligible. Paralysis consumes the target’s major status slot, preventing Hypnosis and Dream Eater against that target while it remains paralyzed. Base 60 Speed still leaves faster threats.
+
+**Implementation check.** Patina currently sets `B_GLARE_GHOST` to `GEN_LATEST`, which allows Glare to hit Ghost types. The intended immunity differs from this global setting. Check the impact on all Glare users before changing it. Test both paralysis moves against Ghost types and powder protection.
+
+### Additional approved moves
+
+- **Both stages** — Smog, Electroweb, Swift, Hidden Power, Confuse Ray, Rage Powder, Substitute, Protect, Endure, Sleep Talk, Helping Hand and Harden.
+- **Shaglumoth** — Pollen Puff, Psybeam, Psyshock, Dream Eater, Air Slash, Hurricane, Flash Cannon, Shadow Ball, Hex, Dark Pulse, Dazzling Gleam, Discharge, Icy Wind, Power Gem, Meteor Beam, Energy Ball and U-turn.
+- **Shaglumoth utility** — Will-O-Wisp, Switcheroo, Trick Room, Tailwind, Safeguard, Iron Defense, Moonlight, Nasty Plot, Screech and Scary Face.
+
+### Family-wide limits
+
+Apply to every learning route, including inheritance, breeding, TMs, tutors and relearning. The specific exceptions below take precedence over the general restrictions.
+
+- Keep String Shot, Struggle Bug, Screech, Electroweb, Sticky Web, Icy Wind and Scary Face. Otherwise exclude direct and guaranteed opposing stat drops. Chance-based secondary drops on attacks remain eligible.
+- No opposing boost removal or phazing. Exclude Haze, Clear Smog and Whirlwind. No Baton Pass.
+- No terrain or hazard clearing, including Defog, Rapid Spin, Mortal Spin, Tidy Up, Court Change, Steel Roller or Ice Spinner. Retain Spooky Terrain and Sticky Web as setters.
+- No status cures, including Rest, Refresh, Heal Bell and Aromatherapy. Wish, Substitute, Moonlight and Recover remain available to Shaglumoth.
+- Dream Eater is the sole damaging drain. No Giga Drain, Mega Drain, Absorb, Leech Life or Draining Kiss. Keep Hypnosis and exclude Sleep Powder.
+- No Meteor Shower, Weather Ball, Reflect, Light Screen or Aurora Veil. Keep Meteor Beam.
+- Keep weak Poison, Magic, Crystal and Psychic coverage. Psyshock and Dream Eater are explicit exceptions. Exclude Psychic, Sludge Bomb and Sludge Wave.
