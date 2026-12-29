@@ -313,11 +313,6 @@ Reward scouting and well-timed entry. Flying, Poison, Rock, Bug and Cosmic attac
 | 58 | — | Recover |
 | 61 | — | Moonblast |
 | 64 | — | Quiver Dance |
-| Late level | — | Glare |
-
-Glare is exclusive to late-level Shaglumoth. Fuzzlugnat gets Stun Spore before level 20. Glare bypasses powder protection. The intended tradeoff is that Ghost types evade Glare but can be hit by Stun Spore if otherwise eligible. Paralysis consumes the target’s major status slot, preventing Hypnosis and Dream Eater against that target while it remains paralyzed. Base 60 Speed still leaves faster threats.
-
-**Implementation check.** Patina currently sets `B_GLARE_GHOST` to `GEN_LATEST`, which allows Glare to hit Ghost types. The intended immunity differs from this global setting. Check the impact on all Glare users before changing it. Test both paralysis moves against Ghost types and powder protection.
 
 ### Additional approved moves
 
