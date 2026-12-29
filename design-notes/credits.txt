@@ -1191,4 +1191,4 @@ https://github.com/Tuxemon/Tuxemon/blob/30b0514c9d451343e23980ba5baef4fd4d7545e9
 https://github.com/Tuxemon/Tuxemon/blob/30b0514c9d451343e23980ba5baef4fd4d7545e9/mods/tuxemon/gfx/sprites/battle/selmatek-sheet.png
 Source and adapted graphics licensed CC BY-SA 4.0 (excluded from Patina’s CC0 grant)
 https://creativecommons.org/licenses/by-sa/4.0/
-Patina separated each species’ front and back poses, indexed the original colors, added turquoise shiny palettes with amber eyes and remapped both menu icon frames to palette 5. Selket borrows Skorupi’s overworld graphics, footprint and cry. Selmatek borrows Drapion’s.
+Patina uses selmatek-sheet.png for Selket and selket-sheet.png for Selmatek, including their front, back and menu sprites. Patina separated the poses, indexed the original colors, added turquoise shiny palettes with amber eyes and remapped both menu icon frames to palette 5. Selket borrows Skorupi’s overworld graphics, footprint and cry. Selmatek borrows Drapion’s.
