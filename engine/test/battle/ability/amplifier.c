@@ -55,11 +55,12 @@ SINGLE_BATTLE_TEST("Patina Amplifier does not reduce incoming sound move damage"
     }
 }
 
-SINGLE_BATTLE_TEST("Patina Amplifier does not bypass Soundproof for flagged moves or add the sound flag to other Sound-type moves")
+SINGLE_BATTLE_TEST("Patina Amplifier cannot bypass Soundproof with flagged Normal or unflagged Sound moves")
 {
     GIVEN {
         ASSUME(IsSoundMove(MOVE_HYPER_VOICE));
         ASSUME(!IsSoundMove(MOVE_PERCUSSION));
+        ASSUME(GetMoveType(MOVE_PERCUSSION) == TYPE_SOUND);
         PLAYER(SPECIES_MUSEON) { Item(ITEM_EEVEEITE); }
         OPPONENT(SPECIES_EXPLOUD) { Ability(ABILITY_SOUNDPROOF); }
     } WHEN {
@@ -68,7 +69,9 @@ SINGLE_BATTLE_TEST("Patina Amplifier does not bypass Soundproof for flagged move
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_SOUNDPROOF);
         MESSAGE("It doesn't affect the opposing Exploud…");
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_PERCUSSION, player);
-        HP_BAR(opponent);
+        ABILITY_POPUP(opponent, ABILITY_SOUNDPROOF);
+        MESSAGE("It doesn't affect the opposing Exploud…");
+    } THEN {
+        EXPECT_EQ(opponent->hp, opponent->maxHP);
     }
 }

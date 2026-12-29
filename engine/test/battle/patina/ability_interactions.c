@@ -63,7 +63,7 @@ SINGLE_BATTLE_TEST("Patina Mold Breaker family bypasses Soundproof on sound flag
     }
 }
 
-SINGLE_BATTLE_TEST("Patina Sound typed contact moves do not require bypassing Soundproof")
+SINGLE_BATTLE_TEST("Patina Soundproof blocks Echo Strike unless the attacker bypasses abilities")
 {
     enum Ability ability;
     PARAMETRIZE { ability = ABILITY_SHADOW_TAG; }
@@ -76,7 +76,10 @@ SINGLE_BATTLE_TEST("Patina Sound typed contact moves do not require bypassing So
     } WHEN {
         TURN { MOVE(player, MOVE_ECHO_STRIKE, hit: TRUE); }
     } THEN {
-        EXPECT_LT(opponent->hp, 500);
+        if (ability == ABILITY_SHADOW_TAG)
+            EXPECT_EQ(opponent->hp, 500);
+        else
+            EXPECT_LT(opponent->hp, 500);
     }
 }
 
