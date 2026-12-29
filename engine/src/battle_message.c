@@ -3747,7 +3747,8 @@ static void IllusionNickHack(enum BattlerId battler, enum PartySlot partyId, u8 
     struct Pokemon *party = GetBattlerParty(battler);
     struct Pokemon *mon = &party[partyId], *partnerMon;
 
-    if (GetMonAbility(mon) == ABILITY_ILLUSION)
+    enum Ability ability = GetMonAbility(mon);
+    if (ability == ABILITY_ILLUSION || ability == ABILITY_MIMIC)
     {
         if (IsBattlerAlive(GetPartnerBattler(battler)))
             partnerMon = GetBattlerMon(GetPartnerBattler(battler));

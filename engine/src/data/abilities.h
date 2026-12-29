@@ -1164,6 +1164,16 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 5,
     },
 
+    [ABILITY_MIMIC] =
+    {
+        .name = _("Mimic"),
+        .description = COMPOUND_STRING("Disguise weakens its attacker."),
+        .aiRating = 8,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+    },
+
     [ABILITY_ILLUSION] =
     {
         .name = _("Illusion"),

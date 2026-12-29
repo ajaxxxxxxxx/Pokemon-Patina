@@ -6353,6 +6353,31 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .validApprenticeMove = TRUE,
     },
 
+    [MOVE_AMBUSH] =
+    {
+        .name = COMPOUND_STRING("Ambush"),
+        .description = COMPOUND_STRING(
+            "Switches out late while\n"
+            "keeping effects in play."),
+        .effect = EFFECT_BATON_PASS,
+        .power = 0,
+        .type = TYPE_DARK,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_USER,
+        .priority = -6,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_RESET_STATS },
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .contestEffect = C_UPDATED_MOVE_EFFECTS >= GEN_6 ? CONTEST_EFFECT_BETTER_WITH_GOOD_CONDITION : CONTEST_EFFECT_MAKE_FOLLOWING_MONS_NERVOUS,
+        .contestCategory = CONTEST_CATEGORY_CUTE,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {COMBO_STARTER_AGILITY, COMBO_STARTER_AMNESIA, COMBO_STARTER_HONE_CLAWS, COMBO_STARTER_CALM_MIND, COMBO_STARTER_NASTY_PLOT, COMBO_STARTER_ROCK_POLISH},
+        .battleAnimScript = gBattleAnimMove_BatonPass,
+        .validApprenticeMove = TRUE,
+    },
+
     [MOVE_BATON_PASS] =
     {
         .name = COMPOUND_STRING("Baton Pass"),

@@ -2776,6 +2776,10 @@ BattleScript_IllusionOffAndTerastallization::
 	call BattleScript_IllusionOff
 	goto BattleScript_Terastallization
 
+BattleScript_MimicRevealed::
+	call BattleScript_IllusionOff
+	goto BattleScript_AbilityStatChange
+
 BattleScript_IllusionOff::
 	call BattleScript_SwapFromSubstitute
 	playanimation BS_SCRIPTING, B_ANIM_ILLUSION_OFF

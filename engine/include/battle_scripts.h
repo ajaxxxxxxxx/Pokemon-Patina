@@ -353,6 +353,7 @@ extern const u8 BattleScript_ItemHurtRet[];
 extern const u8 BattleScript_LifeOrbActivates[];
 extern const u8 BattleScript_MoveEffectIncinerate[];
 extern const u8 BattleScript_MoveEffectBugBite[];
+extern const u8 BattleScript_MimicRevealed[];
 extern const u8 BattleScript_IllusionOff[];
 extern const u8 BattleScript_IllusionOffAndTerastallization[];
 extern const u8 BattleScript_DancerActivates[];

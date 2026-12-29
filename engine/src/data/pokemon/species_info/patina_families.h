@@ -975,6 +975,135 @@
         .eggMoveLearnset = sCubchestraEggMoveLearnset,
     },
 
+    [SPECIES_MIMIEGG] =
+    {
+        .baseHP = 55,
+        .baseAttack = 40,
+        .baseDefense = 55,
+        .baseSpAttack = 40,
+        .baseSpDefense = 70,
+        .baseSpeed = 40,
+        .types = MON_TYPES(TYPE_MAGIC, TYPE_GHOST),
+        .catchRate = 75,
+        .expYield = 60,
+        .evYield_SpDefense = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 25,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_MIMIC, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_WHITE,
+        .speciesName = _("Mimiegg"),
+        .cryId = CRY_GASTLY,
+        .natDexNum = NATIONAL_DEX_MIMIEGG,
+        .categoryName = _("False Egg"),
+        .height = 5,
+        .weight = 104,
+        .description = COMPOUND_STRING(
+            "Its resemblance to a Pokémon Egg\n"
+            "is an illusion. It imitates the cries\n"
+            "of hatchlings to lure curious\n"
+            "Pokémon closer."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Mimiegg,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 5,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Mimiegg,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Mimiegg,
+        .shinyPalette = gMonShinyPalette_Mimiegg,
+        .iconSprite = gMonIcon_Mimiegg,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Gastly)
+        OVERWORLD(
+            sPicTable_Gastly,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_NONE,
+            sAnimTable_Following,
+            gOverworldPalette_Gastly,
+            gShinyOverworldPalette_Gastly
+        )
+        .levelUpLearnset = sMimieggLevelUpLearnset,
+        .teachableLearnset = sMimieggTeachableLearnset,
+        .eggMoveLearnset = sMimieggEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_EGGVOUR}),
+    },
+
+    [SPECIES_EGGVOUR] =
+    {
+        .baseHP = 95,
+        .baseAttack = 60,
+        .baseDefense = 95,
+        .baseSpAttack = 60,
+        .baseSpDefense = 110,
+        .baseSpeed = 60,
+        .types = MON_TYPES(TYPE_MAGIC, TYPE_GHOST),
+        .catchRate = 45,
+        .expYield = 168,
+        .evYield_SpDefense = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 25,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_MIMIC, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_PURPLE,
+        .speciesName = _("Eggvour"),
+        .cryId = CRY_GENGAR,
+        .natDexNum = NATIONAL_DEX_EGGVOUR,
+        .categoryName = _("Mimic"),
+        .height = 15,
+        .weight = 208,
+        .description = COMPOUND_STRING(
+            "Nobody has ever seen its true form.\n"
+            "Even when its disguise is broken,\n"
+            "what remains is believed to be\n"
+            "another illusion."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Eggvour,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Eggvour,
+        .backPicSize = MON_COORDS_SIZE(64, 48),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Eggvour,
+        .shinyPalette = gMonShinyPalette_Eggvour,
+        .iconSprite = gMonIcon_Eggvour,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Gengar)
+        OVERWORLD(
+            sPicTable_Gengar,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Gengar,
+            gShinyOverworldPalette_Gengar
+        )
+        .levelUpLearnset = sEggvourLevelUpLearnset,
+        .teachableLearnset = sEggvourTeachableLearnset,
+        .eggMoveLearnset = sMimieggEggMoveLearnset,
+    },
+
     [SPECIES_WISPY] =
     {
         .baseHP = 35,

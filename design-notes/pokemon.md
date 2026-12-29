@@ -251,7 +251,7 @@ Museon uses NanaelJustice’s Earthretha Fakemon Pack battle sprites and menu ic
 |---|---|---|
 | 1 | [Fuzzlugnat → Shaglumoth](#batch-1--fuzzlugnat-and-shaglumoth) | Bug → Bug/Cosmic. Implemented as National Dex #1119 and #1120. |
 | 2 | Cubchestra → Thundphony and Clubchestra → Thumphony | Implemented. Both evolve at level 31. |
-| 3 | Earthretha Mimiegg → Eggvour | Normal/Dark with Illusion. |
+| 3 | Earthretha Mimiegg → Eggvour | Implemented. Magic/Ghost with Mimic and Ambush. |
 | 4 | Earthretha Apprensith → Sithwitch | Pure Magic by default. Spellbinding adds Grass, Water, Dark, Fire, Electric or Ghost by held item with corresponding palettes. Design both stages and all item interactions together. |
 | 5 | Earthretha regional Oddish line | Fire/Ghost Oddish. Resolve Gloom, Vileplume and the Bellossom branch together. |
 | 6 | Tuxemon Agnite as regional Heliolisk | Decide Helioptile’s role and evolution route alongside Heliolisk. |
@@ -377,3 +377,18 @@ All four have Reckless, Resonate and hidden Hype. Resonate converts eligible Nor
 Howl at level 8 gives the user +1 Attack. A Hype partner absorbs the ally effect for +1 critical-hit stage. Opening with two Howls gives each partner both boosts and deals no damage. Both evolutions can instead use Boomburst at level 50 to hit both opponents and trigger each other’s Hype. Their low Special Attack limits this opening. Hypersonic comes at level 63.
 
 Howl, Work Up and Bulk Up are the dedicated setup choices. Thundphony gets Zing Zap and Volt Tackle. Thumphony gets Mach Punch, High Jump Kick, Close Combat and Axe Kick.
+
+## Batch 3 – Mimiegg and Eggvour
+
+The apparent egg is a magical disguise. Both species are Magic/Ghost with Mimic as their sole ability. Mimiegg evolves at level 30. Both have an even gender ratio, Medium Slow growth and the Field and Amorphous egg groups.
+
+| Dex | Species | HP | Atk | Def | SpA | SpD | Spe | BST |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 1125 | Mimiegg | 55 | 40 | 55 | 40 | 70 | 40 | 300 |
+| 1126 | Eggvour | 95 | 60 | 95 | 60 | 110 | 60 | 480 |
+
+Mimic follows Illusion’s party selection. When direct damage reveals the disguise, lower the attacker’s highest raw Attack, Special Attack or Speed by one stage. Ties use that order. This uses the usual stat change rules and can trigger on a knockout. A successful Transform voluntarily reveals the user without a penalty. A failed attempt preserves the disguise.
+
+Ambush is a 10 PP Dark status move at −6 priority. It uses Baton Pass transfer rules, including evasion and Ingrain. Spooky Terrain at 18 and Magic Terrain (Enchanted Terrain) at 25 support sleep and spell strategies. Transform at 28 and Ambush at 29 precede evolution.
+
+The family uses conditional healing, special protection, Sound attacks, spells and imitation. Fairy and Rock moves are excluded, including Wide Guard. Other exclusions include Aromatherapy, Spirit Shackle, Mystical Fire, Secret Ward, Conversion, Conversion 2, Sketch, ordinary Baton Pass, Parting Shot, Rest, Sleep Talk, Wish and King's Shield.

@@ -4328,6 +4328,24 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_MIMIC:
+            if (gBattleStruct->illusion[battler].state == ILLUSION_ON
+             && IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
+             && battler != gBattlerAttacker && IsBattlerAlive(gBattlerAttacker)
+             && !gSpecialStatuses[gBattlerAttacker].attackerInParty)
+            {
+                // Raw battle stats include nature, IVs and EVs. Ties favor Atk, then Sp. Atk.
+                const struct BattlePokemon *attacker = &gBattleMons[gBattlerAttacker];
+                enum Stat stat = attacker->attack >= attacker->spAttack ? STAT_ATK : STAT_SPATK;
+                if (attacker->speed > max(attacker->attack, attacker->spAttack))
+                    stat = STAT_SPEED;
+
+                gBattleScripting.battler = gEffectBattler = gBattlerAbility = battler;
+                SetStatChange(gBattlerAttacker, stat, -1);
+                BattleScriptCall(BattleScript_MimicRevealed);
+                effect++;
+            }
+            break;
         case ABILITY_ILLUSION:
             if (gBattleStruct->illusion[battler].state == ILLUSION_ON && IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES))
             {
@@ -8696,7 +8714,8 @@ static inline void TryNoticeIllusionInTypeEffectiveness(struct DamageContext *ct
 
     struct DamageContext illusionContext = *ctx;
 
-    illusionContext.abilities[illusionContext.battlerDef] = ABILITY_ILLUSION;
+    enum Ability disguise = gBattleMons[ctx->battlerDef].ability == ABILITY_MIMIC ? ABILITY_MIMIC : ABILITY_ILLUSION;
+    illusionContext.abilities[illusionContext.battlerDef] = disguise;
     illusionContext.typeEffectivenessModifier = presumedModifier;
 
     MulByTypeEffectiveness(&illusionContext, &presumedModifier, GetSpeciesType(illusionSpecies, 0));
@@ -8704,7 +8723,7 @@ static inline void TryNoticeIllusionInTypeEffectiveness(struct DamageContext *ct
         MulByTypeEffectiveness(&illusionContext, &presumedModifier, GetSpeciesType(illusionSpecies, 1));
 
     if (presumedModifier != resultingModifier)
-        RecordAbilityBattle(illusionContext.battlerDef, ABILITY_ILLUSION);
+        RecordAbilityBattle(illusionContext.battlerDef, disguise);
 }
 
 void UpdateMoveResultFlags(uq4_12_t modifier, u32 *resultFlags)
@@ -9384,7 +9403,7 @@ bool32 TryClearIllusion(enum BattlerId battler, enum Ability ability)
 {
     if (gBattleStruct->illusion[battler].state != ILLUSION_ON)
         return FALSE;
-    if (ability == ABILITY_ILLUSION && !IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES))
+    if ((ability == ABILITY_ILLUSION || ability == ABILITY_MIMIC) && !IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES))
         return FALSE;
 
     gBattleScripting.battler = battler;
@@ -9442,7 +9461,8 @@ void SetIllusionMon(struct Pokemon *mon, enum BattlerId battler)
     enum PartySlot id;
 
     gBattleStruct->illusion[battler].state = ILLUSION_OFF;
-    if (GetMonAbility(mon) != ABILITY_ILLUSION)
+    enum Ability ability = GetMonAbility(mon);
+    if (ability != ABILITY_ILLUSION && ability != ABILITY_MIMIC)
         return;
 
     party = GetBattlerParty(battler);

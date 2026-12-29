@@ -1012,6 +1012,7 @@ enum __attribute__((packed)) Move
     MOVE_HYPERSONIC,
 
     MOVE_FLURRY,
+    MOVE_AMBUSH,
     MOVES_COUNT,
 
     // Z Moves

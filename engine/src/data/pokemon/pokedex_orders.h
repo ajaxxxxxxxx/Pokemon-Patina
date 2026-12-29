@@ -284,6 +284,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_EELEKTRIK,
     NATIONAL_DEX_EELEKTROSS,
     NATIONAL_DEX_EEVEE,
+    NATIONAL_DEX_EGGVOUR,
     NATIONAL_DEX_EISCUE,
     NATIONAL_DEX_EKANS,
     NATIONAL_DEX_ELDEGOSS,
@@ -630,6 +631,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_MILOTIC,
     NATIONAL_DEX_MILTANK,
     NATIONAL_DEX_MIME_JR,
+    NATIONAL_DEX_MIMIEGG,
     NATIONAL_DEX_MIMIKYU,
     NATIONAL_DEX_MINCCINO,
     NATIONAL_DEX_MINIOR,
@@ -1699,6 +1701,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 22.7 lbs / 10.3 kg
     NATIONAL_DEX_GULPIN,
     // 22.9 lbs / 10.4 kg
+    NATIONAL_DEX_MIMIEGG,
     NATIONAL_DEX_VOLTORB,
     // 23.1 lbs / 10.5 kg
     NATIONAL_DEX_PANSAGE,
@@ -1952,6 +1955,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_ALTARIA,
     //NATIONAL_DEX_ALTARIA_MEGA,
     // 45.9 lbs / 20.8 kg
+    NATIONAL_DEX_EGGVOUR,
     NATIONAL_DEX_CARVANHA,
     // 46.3 lbs / 21.0 kg
     NATIONAL_DEX_TYROGUE,
@@ -3383,6 +3387,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_MUSEON,
     NATIONAL_DEX_GASTREWPOD,
     // 1'08" / 0.5m
+    NATIONAL_DEX_MIMIEGG,
     NATIONAL_DEX_SQUIRTLE,
     NATIONAL_DEX_NIDORAN_M,
     NATIONAL_DEX_JIGGLYPUFF,
@@ -4116,6 +4121,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_CORIBALIS,
     NATIONAL_DEX_FLARELM,
     // 4'11" / 1.5m
+    NATIONAL_DEX_EGGVOUR,
     NATIONAL_DEX_PIDGEOT,
     NATIONAL_DEX_VENOMOTH,
     NATIONAL_DEX_ALAKAZAM,

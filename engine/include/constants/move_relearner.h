@@ -2,8 +2,8 @@
 #define GUARD_CONSTANTS_MOVE_RELEARNER_H
 
 // Max number of moves shown by the move relearner.
-// Allow headroom for Museon's 60 level-up entries.
-#define MAX_RELEARNER_MOVES 64
+// Allow space for the Mimiegg family's level-up and egg move lists.
+#define MAX_RELEARNER_MOVES 96
 
 // Move Relearner menu change constants
 enum MoveRelearnerStates

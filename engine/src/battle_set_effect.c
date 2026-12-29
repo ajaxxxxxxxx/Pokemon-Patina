@@ -1,6 +1,7 @@
 #include "global.h"
 #include "assertf.h"
 #include "battle.h"
+#include "battle_interface.h"
 #include "battle_set_effect.h"
 #include "battle_util.h"
 #include "battle_script_commands.h"
@@ -2804,6 +2805,12 @@ void TryTransformBattler(enum BattlerId battlerAtk, enum BattlerId battlerDef)
     u8 timesGotHit;
     enum Ability oldAbility = gBattleMons[battlerAtk].ability;
 
+    // Only reached after Transform succeeds. Copying a target is a voluntary reveal.
+    if (gBattleStruct->illusion[battlerAtk].state == ILLUSION_ON)
+    {
+        gBattleStruct->illusion[battlerAtk].state = ILLUSION_OFF;
+        UpdateHealthboxAttribute(gHealthboxSpriteIds[battlerAtk], GetBattlerMon(battlerAtk), HEALTHBOX_NICK);
+    }
     gChosenMove = MOVE_UNAVAILABLE;
     gBattleMons[battlerAtk].volatiles.transformed = TRUE;
     gBattleMons[battlerAtk].volatiles.disabledMove = MOVE_NONE;

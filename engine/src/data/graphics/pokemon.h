@@ -28072,6 +28072,18 @@ const u16 gMonShinyPalette_Luneon[] = INCGFX_U16("graphics/pokemon/luneon/shiny.
 // PATINA FUSIONDEX FRONT ASSETS END
 
 // Earthretha Fakemon Pack by NanaelJustice (see design-notes/credits.txt).
+const u32 gMonFrontPic_Mimiegg[] = INCGFX_U32("graphics/pokemon/mimiegg/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Mimiegg[] = INCGFX_U32("graphics/pokemon/mimiegg/back.png", ".4bpp.smol");
+const u16 gMonPalette_Mimiegg[] = INCGFX_U16("graphics/pokemon/mimiegg/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Mimiegg[] = INCGFX_U16("graphics/pokemon/mimiegg/shiny.pal", ".gbapal");
+const u8 gMonIcon_Mimiegg[] = INCGFX_U8("graphics/pokemon/mimiegg/icon.png", ".4bpp.rlfast");
+
+const u32 gMonFrontPic_Eggvour[] = INCGFX_U32("graphics/pokemon/eggvour/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Eggvour[] = INCGFX_U32("graphics/pokemon/eggvour/back.png", ".4bpp.smol");
+const u16 gMonPalette_Eggvour[] = INCGFX_U16("graphics/pokemon/eggvour/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Eggvour[] = INCGFX_U16("graphics/pokemon/eggvour/shiny.pal", ".gbapal");
+const u8 gMonIcon_Eggvour[] = INCGFX_U8("graphics/pokemon/eggvour/icon.png", ".4bpp.rlfast");
+
 const u32 gMonFrontPic_Cubchestra[] = INCGFX_U32("graphics/pokemon/cubchestra/front.png", ".4bpp.smol");
 const u32 gMonBackPic_Cubchestra[] = INCGFX_U32("graphics/pokemon/cubchestra/back.png", ".4bpp.smol");
 const u16 gMonPalette_Cubchestra[] = INCGFX_U16("graphics/pokemon/cubchestra/normal.pal", ".gbapal");
