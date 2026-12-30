@@ -1,6 +1,6 @@
 # Team Aqua art candidates
 
-These are design proposals. No new species, evolutions, abilities or asset imports are approved by this list. [Source snapshot](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/4c859ae0ce6acab0bcb213858c5d3414f2c10f89/Pokemon). Keep individual artist credits and usage conditions with each eventual import.
+[Phase I battle and icon preview](../assets/team-aqua/Patina-Phase-I.png) shows the implemented graphics. All species and mechanics proposals remain pending. [Source snapshot](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/4c859ae0ce6acab0bcb213858c5d3414f2c10f89/Pokemon). Keep individual artist credits and usage conditions with each eventual import.
 
 ## Original families
 
@@ -14,14 +14,20 @@ Check the [pack credits](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Re
 
 | Art | Candidate use | Open question |
 | --- | --- | --- |
-| Dynabear | Mega Flareon | Keep the current mechanics and assess the change in silhouette. |
+| Dynabear | Mega Flareon | Battle poses and icon implemented. Mechanics unchanged. |
 | Rinring → Bellarin | Sound family | Decide whether either gains a secondary type. |
 | Wolfur → Alphur | Dark/Fairy | Tough Claws, Fur Coat and Intimidate as alternative abilities. |
 | Meowsy | Normal/Cosmic Meowth evolution, the Between-Worlds Pokémon | Level up with high friendship while asleep. Consider Comatose or a related ability. Resolve priority over Persian where relevant. |
 | Bellmit | Regional family redesign | Wait for compatible art for the other stages. |
-| Raika | Solarceny | Candidate for the corrupted Dark/Electric form of Heliosnore. Heliovore was an earlier working name. |
-| Suica | Patinian Ponyta | Check visual continuity with Rapidash. |
+| Raika | Solarceny | Battle poses and icon implemented for the corrupted Dark/Electric form of Heliosnore. Heliovore was an earlier working name. |
+| Suica | Patinian Ponyta | Battle poses and icon implemented using Patina’s normal and shiny colors. Rapidash has a matching crest and spectral detailing. |
 | Keelisk | Mega Gastrodon | Decide which forms qualify. |
+
+## Regional graphics audit
+
+Patinian Zebstrika and Houndoom use Kaixer fronts with existing backs. The female Houndoom variant retains its own art. Oomer supplied Combee and Shellos, and ShinyDragonHunter supplied Grimer. Both Delibird forms now use the project palettes with form-specific markings. Blitzle, Miltank, Celebi, Vespiquen, Tentacool and Tentacruel received menu icons only.
+
+The uploaded pack did not supply a matching battle replacement for every regional line. Keep existing graphics when no compatible replacement is present, including Shuckle, Gastrodon and the Oddish line. TibJib identifies the beta Girafarig source as unknown, so that design is deferred. Bellmit remains in the separate family review.
 
 ## Mega Evolution shortlist
 

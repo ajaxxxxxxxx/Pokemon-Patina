@@ -2353,8 +2353,8 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .backAnimId = BACK_ANIM_DIP_RIGHT_SIDE,
         .palette = gMonPalette_BlitzlePatina,
         .shinyPalette = gMonShinyPalette_BlitzlePatina,
-        .iconSprite = gMonIcon_Blitzle,
-        .iconPalIndex = 2,
+        .iconSprite = gMonIcon_PatinaArtBlitzle,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(3, 9, SHADOW_SIZE_M)
         FOOTPRINT(Blitzle)
@@ -2409,7 +2409,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .pokemonOffset = 1,
         .trainerScale = 296,
         .trainerOffset = 1,
-        .frontPic = gMonFrontPic_Zebstrika,
+        .frontPic = gMonFrontPic_PatinaArtZebstrika,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
@@ -2424,8 +2424,8 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .backAnimId = BACK_ANIM_SHAKE_FLASH_YELLOW,
         .palette = gMonPalette_ZebstrikaPatina,
         .shinyPalette = gMonShinyPalette_ZebstrikaPatina,
-        .iconSprite = gMonIcon_Zebstrika,
-        .iconPalIndex = 2,
+        .iconSprite = gMonIcon_PatinaArtZebstrika,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(-2, 13, SHADOW_SIZE_M)
         FOOTPRINT(Zebstrika)

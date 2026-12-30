@@ -1229,3 +1229,16 @@ Small ember particle — Oome. Used for the default small ember animation graphi
 Voluptuas Collected Tilesets — sheet 3 Kyledove, Skillmen, Loreena. Sheet 11 Kyle-Dove and Sagaxxy. Sheet 12 Spherical Ice. Sheet 13 Kyledove, Newtiteuf, Thegreatblaid. Sheet 14 Rayquaza-dot. Sheet 19 peekeychew.
 Greenery — Roger Wrightshoe (gray ninja).
 Patina adapted frame order, sizes and indexed palettes. Map art was cropped, sliced and repacked for Emerald.
+
+Phase I battle art — Team Aqua's Asset Repo, supplied Team-Aquas-Asset-Repo-main.zip
+https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/main/Pokemon
+Assets in engine/graphics/pokemon/patina_battle retain source terms and credits.
+
+TibJib — GS Beta Pokémon Sprite Pack (Bill's Secret Garden). Original GS '97 Reforged artwork by Rool, Smalls, Pik, Bencc, Nuuk, Scarlax, Sam the Salmon and SoupPotato.
+https://www.pokecommunity.com/threads/pok%C3%A9mon-gold-and-silver-97-reforged-complete.437360/
+Full and Icons sheets 03 Dynabear, 36 Raika and 38 Suica became Mega Flareon, Solarceny and Patinian Ponyta respectively. Patina split poses, centered sprites, indexed palettes and adapted menu icons. Mega Flareon uses Flareon-inspired normal and shiny ramps. Solarceny uses the Raika gold and mint variants. Suica uses the existing Patinian Ponyta normal and shiny palettes.
+Kaixer — Sprite Redesigns/Kaixer/Zebstrika and DPP Style Sprites Fit in GBA/Houndoom front sheets. Patina retained existing rear art and regional colors.
+Oomer — Sprite Redesigns/Combee and Shellos Pink fronts and backs, reindexed for Patina. Both Combee front variants are used as frames.
+ShinyDragonHunter (Josh) — Sprite Redesigns/FRLG Grimer A front and back, reindexed for Patinian Grimer.
+
+Patina adapted existing project Rapidash art with swept fins, wisps, cheek markings and bubbles. Cinder and Brine use the project's approved assets/delibird_palettes colors and new crest and chest markings. Additional menu variants reindex existing project graphics. Original Pokémon art remains subject to upstream terms.
