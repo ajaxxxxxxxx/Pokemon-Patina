@@ -1239,6 +1239,5 @@ https://www.pokecommunity.com/threads/pok%C3%A9mon-gold-and-silver-97-reforged-c
 Full and Icons sheets 03 Dynabear, 36 Raika and 38 Suica became Mega Flareon, Solarceny and Patinian Ponyta respectively. Patina split poses, centered sprites, indexed palettes and adapted menu icons. Mega Flareon uses Flareon-inspired normal and shiny ramps. Solarceny uses the Raika gold and mint variants. Suica uses the existing Patinian Ponyta normal and shiny palettes.
 Kaixer — Sprite Redesigns/Kaixer/Zebstrika and DPP Style Sprites Fit in GBA/Houndoom front sheets. Patina retained existing rear art and regional colors.
 Oomer — Sprite Redesigns/Combee and Shellos Pink fronts and backs, reindexed for Patina. Both Combee front variants are used as frames.
-ShinyDragonHunter (Josh) — Sprite Redesigns/FRLG Grimer A front and back, reindexed for Patinian Grimer.
 
 Patina adapted existing project Rapidash art with swept fins, wisps, cheek markings and bubbles. Cinder and Brine use the project's approved assets/delibird_palettes colors and new crest and chest markings. Additional menu variants reindex existing project graphics. Original Pokémon art remains subject to upstream terms.

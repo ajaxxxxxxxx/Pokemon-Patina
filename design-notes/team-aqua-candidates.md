@@ -25,7 +25,7 @@ Check the [pack credits](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Re
 
 ## Regional graphics audit
 
-Patinian Zebstrika and Houndoom use Kaixer fronts with existing backs. The female Houndoom variant retains its own art. Oomer supplied Combee and Shellos, and ShinyDragonHunter supplied Grimer. Both Delibird forms now use the project palettes with form-specific markings. Blitzle, Miltank, Celebi, Vespiquen, Tentacool and Tentacruel received menu icons only.
+Patinian Zebstrika and Houndoom use Kaixer fronts with existing backs. The female Houndoom variant retains its own art. Oomer supplied Combee and Shellos. Patinian Grimer retains its original battle graphics and uses the updated menu icon. Both Delibird forms now use the project palettes with form-specific markings. Blitzle, Miltank, Celebi, Vespiquen, Tentacool and Tentacruel received menu icons only.
 
 The uploaded pack did not supply a matching battle replacement for every regional line. Keep existing graphics when no compatible replacement is present, including Shuckle, Gastrodon and the Oddish line. TibJib identifies the beta Girafarig source as unknown, so that design is deferred. Bellmit remains in the separate family review.
 

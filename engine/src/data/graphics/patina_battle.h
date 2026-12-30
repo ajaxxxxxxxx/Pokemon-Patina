@@ -31,10 +31,6 @@ const u8 gMonIcon_PatinaArtCombee[] = INCGFX_U8("graphics/pokemon/patina_battle/
 const u32 gMonFrontPic_PatinaArtShellos[] = INCGFX_U32("graphics/pokemon/patina_battle/shellos/anim_front.png", ".4bpp.smol");
 const u32 gMonBackPic_PatinaArtShellos[] = INCGFX_U32("graphics/pokemon/patina_battle/shellos/back.png", ".4bpp.smol");
 
-const u32 gMonFrontPic_PatinaArtGrimer[] = INCGFX_U32("graphics/pokemon/patina_battle/grimer/anim_front.png", ".4bpp.smol");
-const u32 gMonBackPic_PatinaArtGrimer[] = INCGFX_U32("graphics/pokemon/patina_battle/grimer/back.png", ".4bpp.smol");
-const u16 gMonPalette_PatinaArtGrimer[] = INCGFX_U16("graphics/pokemon/grimer/patina_normal.pal", ".gbapal");
-const u16 gMonShinyPalette_PatinaArtGrimer[] = INCGFX_U16("graphics/pokemon/grimer/patina_shiny.pal", ".gbapal");
 const u8 gMonIcon_PatinaArtGrimer[] = INCGFX_U8("graphics/pokemon/patina_battle/grimer/icon.png", ".4bpp.rlfast");
 
 const u32 gMonFrontPic_PatinaArtRapidash[] = INCGFX_U32("graphics/pokemon/patina_battle/rapidash/anim_front.png", ".4bpp.smol");
