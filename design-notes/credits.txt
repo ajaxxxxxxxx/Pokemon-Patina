@@ -1198,7 +1198,7 @@ Tuxemon designs and illustrations by fauxlens. Potturney front and back sprites 
 https://wiki.tuxemon.org/Jaskrendix
 https://github.com/Tuxemon/Tuxemon/blob/30b0514c9d451343e23980ba5baef4fd4d7545e9/mods/tuxemon/gfx/sprites/battle/potturmeist-sheet.png
 https://github.com/Tuxemon/Tuxemon/blob/30b0514c9d451343e23980ba5baef4fd4d7545e9/mods/tuxemon/gfx/sprites/battle/potturney-sheet.png
-Patina uses Potturmeist for Pottergeist and Potturney for Specturn. Each sheet provided front and back poses and two menu frames. Patina indexed the sprites, remapped the icons and created turquoise and lilac shiny palettes.
+Patina uses Potturmeist for Pottergeist and Potturney for Specturn. Each sheet provided front and back poses and two menu frames. Patina indexed the sprites and remapped the icons. Pottergeist has a turquoise and lilac shiny palette. Patina redrew the shading on Specturn’s vessel as faceted blue crystal, with rose crystal for its shiny form.
 Adaptations licensed CC BY-SA 4.0 and excluded from Patina’s CC0 grant.
 https://creativecommons.org/licenses/by-sa/4.0/
 Pottergeist borrows Sinistea’s cry, footprint and overworld graphics. Specturn borrows Polteageist’s.
