@@ -19,7 +19,7 @@ Stat order: HP / Atk / Def / SpA / SpD / Spe. All stat spreads, names, abilities
 | Wispy → Wispur → Wispful | Fire/Fairy | 35/20/35/65/55/70 (280); 55/35/50/90/80/95 (405); 75/45/65/115/105/120 (525) | Fixed names; mote to orb to differently colored orb with small attendant motes; candidate Flash Fire / Illuminate; HA Burning Brightly |
 | Voltacid → Plumbolt → Accumulacid | Electric/Acid | 45/35/55/65/55/30 (285); 65/45/75/95/75/40 (395); 95/65/95/125/100/50 (530) | Leaking single battery to pair sharing pool to stack with rising caustic body; candidate Battery / Caustic Body / HA TBD |
 | Drumuck → Barrotten → Vatoxic | Steel/Acid | 50/55/65/30/60/20 (280); 75/75/90/45/85/30 (400); 105/95/120/60/110/40 (530) | Overturned rusty drum to upright steel barrel with distinct fluid shape to multiple barrels feeding one body; Vatoxic name fixed; Poison Point / Magnet Pull / HA Levitate |
-| Inchid → Acidcoil → Corrosaur | Acid → Acid/Dragon → Acid/Dragon | 30/15/40/35/35/45 (200); 70/65/80/85/70/50 (420); 105/100/120/125/100/50 (600) | Fixed names; Inchid candidate Run Away / Shield Dust; evolution at level 21+ with high friendship, then held item (item and trigger TBD); see family notes below |
+| Inchid → Acidcoil → Corrosaur | Acid → Acid/Dragon → Acid/Dragon | 30/15/40/35/35/45 (200); 70/65/80/85/70/50 (420); 105/100/120/125/100/50 (600) | Fixed names; Inchid candidate Run Away / Shield Dust; level 30 for Acidcoil, then level 55+ with at least 200 friendship for Corrosaur; see family notes below |
 | Heliosnore | Normal/Electric | 160/60/80/110/100/30 (540, draft) | Distinct Snorlax-derived species; relaxed sleeping posture, passive solar energy storage. Abilities: Solar Power / Thick Fat / HA Unaware; relationship to Munchlax TBD. Solarceny is its unique corrupted form. |
 | Solarceny (corrupted Heliosnore) | Dark/Electric | 160/125/75/100/65/75 (600, draft) | Unique corrupted form of Heliosnore, central to Mewtwo plot; menacing forward-hunched predatory posture replaces relaxed sleeping pose. Reallocate bulk and special offense toward Attack and medium Speed; BST target at least 600, exact spread TBD. Monopolizes sunlight; sole ability Dark Aura; signature Light Levy in [move catalog](acid-type.md#draft-move-catalog). Species ID and permanent/reversible form mechanics TBD. |
 | Vitriol | Acid | 600 BST target; distribution TBD | Sole ability Acidic Atmosphere (working name); establishes Acid Rain. Environmental climax and criminal exploitation; weather legendary affiliation favored for Yellow Orb plot, final mythology TBD. See learnset notes below and [narrative](narrative-outline.md). |
@@ -31,9 +31,9 @@ Stat order: HP / Atk / Def / SpA / SpD / Spe. All stat spreads, names, abilities
 ### Inchid family
 Battle graphics: Inchid's female form uses 63.147 with Gible palettes and the male form uses 444.147 with Axew palettes. Acidcoil uses 147.95 with Gabite (female) and Fraxure (male); Corrosaur uses 295.342 with Garchomp (female) and Haxorus (male). Gender-specific graphics and palettes use the native gender differences system, with shared species data and unchanged stats/abilities/learnsets; Substitute backs, icons and overworld artwork remain placeholders.
 
-Inchid is common in wild grass and kept as a cute pet in some regions, despised in industrial and agricultural areas. Its low BST should be comparable to Magikarp or cocoons; early burn-capable Acid damage and utility make it trainable. Acidcoil is temperamental, requires trust, and appears on ordinary trainer teams. Corrosaur is an enormous segmented tube worm; its existence as a final evolution is largely unknown, with NPC clues to the required held item. Reserve it for ace trainers, gym leaders, Elite Four, bosses and comparable opponents; no routine wild evolved-stage encounters planned.
+Inchid is common in wild grass and kept as a cute pet in some regions, despised in industrial and agricultural areas. Its low BST should be comparable to Magikarp or cocoons; early burn-capable Acid damage and utility make it trainable. Acidcoil is temperamental, requires trust, and appears on ordinary trainer teams. Corrosaur is an enormous segmented tube worm; its existence as a final evolution is largely unknown, with NPC clues to the level and friendship requirements. Reserve it for ace trainers, gym leaders, Elite Four, bosses and comparable opponents; no routine wild evolved-stage encounters planned.
 
-Inchid's draft level-up learnset: 1 Caustic Spit and String Shot; 4 Sand Attack; 7 Harden; 10 Charm; 13 Sticky Web; 16 Erosion; 19 Acid Armor; 23 Draining Kiss; 25 Baby-Doll Eyes; 27 Dazzling Gleam; 29 Moonblast. Minimum evolution level 21 and high friendship, plus Fairy moves at levels 23/25/27/29, are fixed design requirements. Exact move choices and early levels are draft. Delayed evolution should grant useful Fairy coverage; evaluate reminder/TM access so the tradeoff is meaningful.
+Inchid's draft level-up learnset: 1 Caustic Spit and String Shot; 4 Sand Attack; 7 Harden; 10 Charm; 13 Sticky Web; 16 Erosion; 19 Acid Armor; 23 Draining Kiss; 25 Baby-Doll Eyes; 27 Dazzling Gleam; 29 Moonblast. Inchid evolves at level 30. Exact move choices and early levels are draft. Delayed evolution should grant useful Fairy coverage; evaluate reminder/TM access so the tradeoff is meaningful.
 
 ### Vitriol learnset
 Broad coverage across Acid, Fire, Water, Ground, Poison and Rock moves; staple/universal Normal moves; Thunder Punch, Thunder Fang, Snarl, Tri Attack, Weather Ball and Dragon Tail. Exact move selection within each type, level-up schedule, TM/tutor compatibility and signature moves TBD. Weather Ball should interact with Acid Rain (draft Acid typing and normal weather power behavior). Primal Vitriol inherits this learnset.
@@ -256,7 +256,7 @@ Museon uses NanaelJustice’s Earthretha Fakemon Pack battle sprites and menu ic
 | 5 | Patinian Oddish family | Implemented. Fire/Ghost Oddish → Gloom branches into Poison/Ghost Vileplume or Fire/Ghost Bellossom. |
 | 6 | Cinderiolisk and Lithiulisk | Implemented as separate Fire Stone evolutions of Helioptile. The Sun Stone still yields Heliolisk. |
 | 7 | Selket → Selmatek | Implemented. Rock/Poison fossil scorpions evolve at level 39. |
-| 8 | Tuxemon Potturmeist and Potturney | New Ghost family. |
+| 8 | Tuxemon Potturmeist and Potturney | Pottergeist (Ghost/Rock) → Specturn (Ghost/Crystal). Planned. |
 
 Reserved separately: Earthretha regional Incineroar. Revisit Litten and Torracat with it once a direction is chosen.
 
@@ -433,3 +433,25 @@ Cinderiolisk learns Flame Burst on evolution. Lithiulisk learns Corrosive Spit. 
 Both are Rock/Poison with Technician, Weak Armor and hidden Skill Link. Selket (52/85/80/30/50/65) evolves at level 39 into Selmatek (78/125/115/45/73/85). Egg groups are Bug and Mineral. Both can set Sticky Web, Stealth Rock and Toxic Spikes, and use Rock Polish or Swords Dance. Damaging Bug moves are capped at 60 base power per hit. Fell Stinger and Fury Cutter are excluded.
 
 Fatal Barb (Poison) and Tombstone (Rock) are 50-power, 100-accuracy contact attacks that raise Attack three stages on a knockout. Selmatek learns Fatal Barb on evolution, Selket at 48 and ordinary Beedrill at 47. Patinian Beedrill is excluded. Both scorpions learn Tombstone at 56. Barb Volley at 32 is a 25-power, 90-accuracy ballistic Poison attack with two to five hits and no poison chance. Radical Blast at 34 retains its existing burn and poison chances.
+
+### Batch 8 — Pottergeist and Specturn (planned)
+
+Use a Moon Stone at 200 or more friendship. Pottergeist playfully hides small objects people leave unattended. Specturn guards entrusted cargo in a crystal urn and can carry it over great distances.
+
+| Species | HP | Atk | Def | SpA | SpD | Spe | BST | Ability 1 | Ability 2 | Hidden |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pottergeist (proposed stats) | 55 | 40 | 90 | 75 | 80 | 40 | 380 | Pickup | Magic Guard | Solid Rock |
+| Specturn | 80 | 60 | 130 | 100 | 120 | 50 | 540 | Safekeeping | Magic Guard | Filter |
+
+**Specturn, the Custodian Pokémon**
+Once entrusted with an object, it will travel hundreds of miles to deliver it safely, or protect it indefinitely from any challenger.
+
+**Safekeeping** requires a held item. Block Trick, Switcheroo, Knock Off, Covet, Thief and Corrosive Gas entirely and apply ordinary Disable to the attempted move. Incinerate, Bug Bite and Pluck can deal damage but cannot take or destroy the item. Suppress Magician or Pickpocket on attempted theft. End that suppression immediately when either participant leaves or faints, or the source loses Safekeeping or its item. Keep independent suppression effects intact. Disable follows its usual timer. Prevent consumption, destruction, reactive single-use items and passive healing from Leftovers or Black Sludge. Allow durable equipment and its drawbacks.
+
+**Both stages** — Spikes, Stealth Rock, Sandstorm, Tar Pit (only Acid move), Snap Trap, Tidy Up, Iron Defense, Aura Sphere and Flash Cannon (TM requested, availability pending).
+
+**Specturn only** — Cosmic Power, Defog, Meteor Shower, Focusing Lens, additional Crystal moves, Solar Beam by TM, Mirror Shot and Spirit Shackle.
+
+**Under consideration** — Ambush, Metal Burst and Shelter.
+
+**Exclude** item theft, exchange, destruction and flinging moves, Wide Guard, Quick Guard, Ally Switch, Baton Pass, Helping Hand, Follow Me, Body Press, Toxic Spikes, Speed hazards and the new variable-hit Rock attack. Exclude direct and secondary freeze, frostbite, paralysis and sleep effects unless the move is Ghost, Rock or Cosmic.
