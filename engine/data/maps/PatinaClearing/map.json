@@ -36,7 +36,7 @@
     },
     {
       "local_id": "LOCALID_PATINA_CLEARING_NATURALIST",
-      "graphics_id": "OBJ_EVENT_GFX_TEALA",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_SCOUT_F",
       "x": 4,
       "y": 2,
       "elevation": 0,
@@ -50,7 +50,7 @@
     },
     {
       "local_id": "LOCALID_PATINA_CLEARING_OPPORTUNIST",
-      "graphics_id": "OBJ_EVENT_GFX_RICH_BOY",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_BW_ACE_TRAINER_M",
       "x": 2,
       "y": 5,
       "elevation": 0,
@@ -64,7 +64,7 @@
     },
     {
       "local_id": "LOCALID_PATINA_CLEARING_ENIGMA",
-      "graphics_id": "OBJ_EVENT_GFX_PSYCHIC_M",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_SHOVELDUDE",
       "x": 4,
       "y": 5,
       "elevation": 0,

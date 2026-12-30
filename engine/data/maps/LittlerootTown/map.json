@@ -49,7 +49,7 @@
     },
     {
       "local_id": "LOCALID_ENIGMA_XPHack",
-      "graphics_id": "OBJ_EVENT_GFX_PSYCHIC_M",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_SHOVELDUDE",
       "x": 5,
       "y": 17,
       "elevation": 0,
@@ -63,7 +63,7 @@
     },
     {
       "local_id": "LOCALID_FirstRivalBattle03",
-      "graphics_id": "OBJ_EVENT_GFX_RICH_BOY",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_BW_ACE_TRAINER_M",
       "x": 16,
       "y": 14,
       "elevation": 0,
@@ -91,7 +91,7 @@
     },
     {
       "local_id": "LOCALID_FirstRivalBattle02",
-      "graphics_id": "OBJ_EVENT_GFX_TEALA",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_SCOUT_F",
       "x": 16,
       "y": 12,
       "elevation": 0,
