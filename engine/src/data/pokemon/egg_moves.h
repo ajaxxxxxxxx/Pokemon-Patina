@@ -6922,6 +6922,25 @@ static const u16 sNovixenEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 
+static const u16 sPotturgeistEggMoveLearnset[] = {
+    MOVE_TRICK_ROOM,
+    MOVE_CURSE,
+    MOVE_NIGHT_SHADE,
+    MOVE_OMINOUS_WIND,
+    MOVE_GRUDGE,
+    MOVE_DISABLE,
+    MOVE_ENCORE,
+    MOVE_ROCK_BLAST,
+    MOVE_METEOR_BEAM,
+    MOVE_PAIN_SPLIT,
+    MOVE_IMPRISON,
+    MOVE_AMNESIA,
+    MOVE_NASTY_PLOT,
+    MOVE_POLTERGEIST,
+    MOVE_SPOOKY_TERRAIN,
+    MOVE_UNAVAILABLE,
+};
+
 static const u16 sSelketEggMoveLearnset[] = {
     MOVE_TWINEEDLE,
     MOVE_SPIKE_CANNON,

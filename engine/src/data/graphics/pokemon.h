@@ -28180,6 +28180,18 @@ const u16 gMonPalette_Mimiegg[] = INCGFX_U16("graphics/pokemon/mimiegg/normal.pa
 const u16 gMonShinyPalette_Mimiegg[] = INCGFX_U16("graphics/pokemon/mimiegg/shiny.pal", ".gbapal");
 const u8 gMonIcon_Mimiegg[] = INCGFX_U8("graphics/pokemon/mimiegg/icon.png", ".4bpp.rlfast");
 
+const u32 gMonFrontPic_Potturgeist[] = INCGFX_U32("graphics/pokemon/potturgeist/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Potturgeist[] = INCGFX_U32("graphics/pokemon/potturgeist/back.png", ".4bpp.smol");
+const u16 gMonPalette_Potturgeist[] = INCGFX_U16("graphics/pokemon/potturgeist/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Potturgeist[] = INCGFX_U16("graphics/pokemon/potturgeist/shiny.pal", ".gbapal");
+const u8 gMonIcon_Potturgeist[] = INCGFX_U8("graphics/pokemon/potturgeist/icon.png", ".4bpp.rlfast");
+
+const u32 gMonFrontPic_Specturn[] = INCGFX_U32("graphics/pokemon/specturn/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Specturn[] = INCGFX_U32("graphics/pokemon/specturn/back.png", ".4bpp.smol");
+const u16 gMonPalette_Specturn[] = INCGFX_U16("graphics/pokemon/specturn/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Specturn[] = INCGFX_U16("graphics/pokemon/specturn/shiny.pal", ".gbapal");
+const u8 gMonIcon_Specturn[] = INCGFX_U8("graphics/pokemon/specturn/icon.png", ".4bpp.rlfast");
+
 const u32 gMonFrontPic_Eggvour[] = INCGFX_U32("graphics/pokemon/eggvour/front.png", ".4bpp.smol");
 const u32 gMonBackPic_Eggvour[] = INCGFX_U32("graphics/pokemon/eggvour/back.png", ".4bpp.smol");
 const u16 gMonPalette_Eggvour[] = INCGFX_U16("graphics/pokemon/eggvour/normal.pal", ".gbapal");

@@ -1192,3 +1192,13 @@ https://github.com/Tuxemon/Tuxemon/blob/30b0514c9d451343e23980ba5baef4fd4d7545e9
 Source and adapted graphics licensed CC BY-SA 4.0 (excluded from Patina’s CC0 grant)
 https://creativecommons.org/licenses/by-sa/4.0/
 Patina uses selmatek-sheet.png for Selket and selket-sheet.png for Selmatek, including their front, back and menu sprites. Patina separated the poses, indexed the original colors, added turquoise shiny palettes with amber eyes and remapped both menu icon frames to palette 5. Selket borrows Skorupi’s overworld graphics, footprint and cry. Selmatek borrows Drapion’s.
+
+Potturgeist and Specturn
+Tuxemon designs and illustrations by fauxlens. Potturney front and back sprites by Kohari nk. Face sprites for both by Jaskrendix.
+https://wiki.tuxemon.org/Jaskrendix
+https://github.com/Tuxemon/Tuxemon/blob/30b0514c9d451343e23980ba5baef4fd4d7545e9/mods/tuxemon/gfx/sprites/battle/potturmeist-sheet.png
+https://github.com/Tuxemon/Tuxemon/blob/30b0514c9d451343e23980ba5baef4fd4d7545e9/mods/tuxemon/gfx/sprites/battle/potturney-sheet.png
+Patina uses Potturmeist for Potturgeist and Potturney for Specturn. Each sheet provided front and back poses and two menu frames. Patina indexed the sprites, remapped the icons and created turquoise and lilac shiny palettes.
+Adaptations licensed CC BY-SA 4.0 and excluded from Patina’s CC0 grant.
+https://creativecommons.org/licenses/by-sa/4.0/
+Potturgeist borrows Sinistea’s cry, footprint and overworld graphics. Specturn borrows Polteageist’s.

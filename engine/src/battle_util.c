@@ -2305,6 +2305,34 @@ bool32 TryRaiseHype(enum BattlerId battler)
     return TRUE;
 }
 
+bool32 HasBattlerValidMoveToDisable(enum BattlerId battler, enum Move moveToCheck)
+{
+    for (enum MoveSlot moveSlot = 0; moveSlot < MAX_MON_MOVES; moveSlot++)
+    {
+        enum Move battlerMove = gBattleMons[battler].moves[moveSlot];
+        if (battlerMove == moveToCheck && battlerMove != MOVE_NONE)
+        {
+            return gBattleMons[battler].pp[moveSlot] != 0;
+        }
+    }
+    return FALSE;
+}
+
+void SafekeepingSuppressTheft(enum BattlerId keeper, enum BattlerId thief)
+{
+    gBattleMons[thief].volatiles.safekeepingSources |= 1u << keeper;
+    gLastUsedAbility = ABILITY_SAFEKEEPING;
+    gBattleScripting.battler = gBattlerAbility = keeper;
+    gEffectBattler = thief;
+    BattleScriptCall(BattleScript_SafekeepingSuppresses);
+}
+
+static bool32 SafekeepingBlocksMove(enum Move move)
+{
+    return move == MOVE_TRICK || move == MOVE_SWITCHEROO || move == MOVE_KNOCK_OFF
+        || move == MOVE_THIEF || move == MOVE_COVET || move == MOVE_CORROSIVE_GAS;
+}
+
 bool32 CanAbilityAbsorbMove(struct DamageContext *ctx)
 {
     const u8 *battleScript = NULL;
@@ -2351,6 +2379,24 @@ bool32 CanAbilityAbsorbMove(struct DamageContext *ctx)
     case ABILITY_FLASH_FIRE:
         if (ctx->moveType == TYPE_FIRE && (B_FLASH_FIRE_FROZEN >= GEN_5 || !(gBattleMons[ctx->battlerDef].status1 & STATUS1_FREEZE)))
             battleScript = AbsorbedByFlashFire(ctx);
+        break;
+    case ABILITY_SAFEKEEPING:
+        if (ctx->battlerAtk != ctx->battlerDef && gBattleMons[ctx->battlerDef].item != ITEM_NONE
+         && SafekeepingBlocksMove(ctx->move))
+        {
+            enum BattlerId attacker = ctx->battlerAtk;
+            battleScript = BattleScript_AbilityProtectedTarget;
+            if (ctx->runScript && gBattleMons[attacker].volatiles.disabledMove == MOVE_NONE
+             && !IsAbilityOnSide(attacker, ABILITY_AROMA_VEIL)
+             && GetActiveGimmick(attacker) != GIMMICK_DYNAMAX
+             && HasBattlerValidMoveToDisable(attacker, ctx->move))
+            {
+                gBattleMons[attacker].volatiles.disabledMove = ctx->move;
+                gBattleMons[attacker].volatiles.disableTimer = B_DISABLE_TIMER;
+                PREPARE_MOVE_BUFFER(gBattleTextBuff1, ctx->move);
+                battleScript = BattleScript_CursedBodyActivates;
+            }
+        }
         break;
     case ABILITY_HYPE:
     case ABILITY_SOUNDPROOF:
@@ -4726,6 +4772,13 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     if (!(magicianTargets & 1u << targetBattler))
                         continue;
 
+                    if (IsBattlerAlive(targetBattler) && GetBattlerAbility(targetBattler) == ABILITY_SAFEKEEPING)
+                    {
+                        SafekeepingSuppressTheft(targetBattler, battler);
+                        effect = TRUE;
+                        break;
+                    }
+
                     if (GetBattlerAbility(targetBattler) == ABILITY_STICKY_HOLD)
                     {
                         effect = FALSE;
@@ -5184,6 +5237,20 @@ enum Ability GetBattlerAbilityInternal(enum BattlerId battler, bool32 ignoreMold
             return ABILITY_NONE;
 
         return gBattleMons[battler].ability;
+    }
+
+    // A theft attempt links the thief to the active keeper, independently of Gastro Acid.
+    if (gBattleMons[battler].volatiles.safekeepingSources
+     && (gBattleMons[battler].ability == ABILITY_PICKPOCKET || gBattleMons[battler].ability == ABILITY_MAGICIAN))
+    {
+        for (enum BattlerId keeper = 0; keeper < gBattlersCount; keeper++)
+        {
+            if ((gBattleMons[battler].volatiles.safekeepingSources & (1u << keeper))
+             && IsBattlerAlive(keeper) && gBattleMons[keeper].item != ITEM_NONE
+             && gBattleMons[keeper].ability == ABILITY_SAFEKEEPING
+             && GetBattlerAbilityIgnoreMoldBreaker(keeper) == ABILITY_SAFEKEEPING)
+                return ABILITY_NONE;
+        }
     }
 
     if (gBattleMons[battler].volatiles.gastroAcid)
@@ -6136,6 +6203,45 @@ enum HoldEffect GetBattlerHoldEffectIgnoreAbility(enum BattlerId battler)
     return GetBattlerHoldEffectInternal(battler, ABILITY_NONE);
 }
 
+// Bag consumability is unrelated to whether a held effect spends its item.
+bool32 SafekeepingSealsItem(enum Item item)
+{
+    if (GetItemPocket(item) == POCKET_BERRIES || item == ITEM_ENIGMA_BERRY_E_READER)
+        return TRUE;
+
+    switch (GetItemHoldEffect(item))
+    {
+    case HOLD_EFFECT_RESTORE_HP: // Berry Juice
+    case HOLD_EFFECT_LEFTOVERS:
+    case HOLD_EFFECT_BLACK_SLUDGE:
+    case HOLD_EFFECT_WHITE_HERB:
+    case HOLD_EFFECT_MENTAL_HERB:
+    case HOLD_EFFECT_POWER_HERB:
+    case HOLD_EFFECT_MIRROR_HERB:
+    case HOLD_EFFECT_FOCUS_SASH:
+    case HOLD_EFFECT_GEMS:
+    case HOLD_EFFECT_AIR_BALLOON:
+    case HOLD_EFFECT_RED_CARD:
+    case HOLD_EFFECT_EJECT_BUTTON:
+    case HOLD_EFFECT_EJECT_PACK:
+    case HOLD_EFFECT_ABSORB_BULB:
+    case HOLD_EFFECT_CELL_BATTERY:
+    case HOLD_EFFECT_LUMINOUS_MOSS:
+    case HOLD_EFFECT_SNOWBALL:
+    case HOLD_EFFECT_WEAKNESS_POLICY:
+    case HOLD_EFFECT_TERRAIN_SEED:
+    case HOLD_EFFECT_ADRENALINE_ORB:
+    case HOLD_EFFECT_ROOM_SERVICE:
+    case HOLD_EFFECT_BLUNDER_POLICY:
+    case HOLD_EFFECT_THROAT_SPRAY:
+    case HOLD_EFFECT_BOOSTER_ENERGY:
+    case HOLD_EFFECT_BERSERK_GENE:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
 enum HoldEffect GetBattlerHoldEffectInternal(enum BattlerId battler, enum Ability ability)
 {
     enum HoldEffect holdEffect;
@@ -6143,6 +6249,9 @@ enum HoldEffect GetBattlerHoldEffectInternal(enum BattlerId battler, enum Abilit
     if (gBattleStruct->battlerState[battler].notOnField)
         return HOLD_EFFECT_NONE;
     if (gSpecialStatuses[battler].attackerInParty)
+        return HOLD_EFFECT_NONE;
+
+    if (ability == ABILITY_SAFEKEEPING && SafekeepingSealsItem(gBattleMons[battler].item))
         return HOLD_EFFECT_NONE;
 
     if (gBattleMons[battler].volatiles.embargoTimer
@@ -9862,6 +9971,7 @@ bool32 CanFling(enum BattlerId battlerAtk, enum Ability abilityAtk)
     enum Item item = gBattleMons[battlerAtk].item;
 
     if (item == ITEM_NONE
+      || abilityAtk == ABILITY_SAFEKEEPING
       || (GetConfig(B_KLUTZ_FLING_INTERACTION) >= GEN_5 && abilityAtk == ABILITY_KLUTZ)
       || gFieldStatuses & STATUS_FIELD_MAGIC_ROOM
       || gBattleMons[battlerAtk].volatiles.embargoTimer

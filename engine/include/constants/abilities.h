@@ -368,6 +368,7 @@ enum __attribute__((packed)) Ability
     ABILITY_HYPE,
     ABILITY_MIMIC,
     ABILITY_SPELLBOUND,
+    ABILITY_SAFEKEEPING,
     ABILITIES_COUNT,
 };
 

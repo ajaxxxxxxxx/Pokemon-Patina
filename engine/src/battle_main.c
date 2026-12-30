@@ -2951,6 +2951,7 @@ static void ClearSetDataOnLeave(enum BattlerId battlerLeavingField)
             gBattleMons[battler].volatiles.octolock = FALSE;
         if (gBattleMons[battler].volatiles.skyDropTarget == battlerLeavingField + 1)
             gBattleMons[battler].volatiles.skyDropTarget = 0;
+        gBattleMons[battler].volatiles.safekeepingSources &= ~(1u << battlerLeavingField);
         if (gBattleMons[battler].volatiles.jawLock & (1u << battlerLeavingField))
             gBattleMons[battler].volatiles.jawLock &= ~(1u << battlerLeavingField);
     }

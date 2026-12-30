@@ -3810,6 +3810,12 @@ BattleScript_TeraShellDistortingTypeMatchups::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_SafekeepingSuppresses::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_PKMNSABILITYSUPPRESSED
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_CursedBodyActivates::
 	call BattleScript_AbilityPopUp
 	printstring STRINGID_CURSEDBODYDISABLED

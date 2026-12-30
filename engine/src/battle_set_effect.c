@@ -678,7 +678,8 @@ static void HandleSetEffectThroatChop(struct BattleCalcValues *cv, struct SetEff
 
 static void HandleSetEffectIncinerate(struct BattleCalcValues *cv, struct SetEffect *se)
 {
-    if (cv->abilities[se->effectBattler] == ABILITY_STICKY_HOLD || gSpecialStatuses[se->effectBattler].berryReduced)
+    if (cv->abilities[se->effectBattler] == ABILITY_STICKY_HOLD
+     || cv->abilities[se->effectBattler] == ABILITY_SAFEKEEPING || gSpecialStatuses[se->effectBattler].berryReduced)
         return;
 
     if (gItemsInfo[gBattleMons[se->effectBattler].item].pocket == POCKET_BERRIES
@@ -698,7 +699,8 @@ static void HandleSetEffectIncinerate(struct BattleCalcValues *cv, struct SetEff
 static void HandleSetEffectBugBite(struct BattleCalcValues *cv, struct SetEffect *se)
 {
     if (GetItemPocket(gBattleMons[se->effectBattler].item) == POCKET_BERRIES
-     && cv->abilities[se->effectBattler] != ABILITY_STICKY_HOLD)
+     && cv->abilities[se->effectBattler] != ABILITY_STICKY_HOLD
+     && cv->abilities[se->effectBattler] != ABILITY_SAFEKEEPING)
     {
         // target loses their berry
         gLastUsedItem = gBattleMons[se->effectBattler].item;
@@ -2160,19 +2162,6 @@ static void HandleSetEffectSpikes(struct BattleCalcValues *cv, struct SetEffect 
     }
 }
 
-static bool32 HasBattlerValidMoveToDisable(enum BattlerId battler, enum Move moveToCheck)
-{
-    for (enum MoveSlot moveSlot = 0; moveSlot < MAX_MON_MOVES; moveSlot++)
-    {
-        enum Move battlerMove = gBattleMons[battler].moves[moveSlot];
-        if (battlerMove == moveToCheck && battlerMove != MOVE_NONE)
-        {
-            return gBattleMons[battler].pp[moveSlot] != 0;
-        }
-    }
-    return FALSE;
-}
-
 static void HandleSetEffectDisable(struct BattleCalcValues *cv, struct SetEffect *se)
 {
     enum BattlerId aromaVeilBattler = B_BATTLER_0;
@@ -3417,7 +3406,8 @@ static void HandleSetEffectTrick(struct BattleCalcValues *cv, struct SetEffect *
     bool32 isKnockedOff = (GetBattlerPartyState(cv->battlerAtk)->isKnockedOff || GetBattlerPartyState(se->effectBattler)->isKnockedOff);
     bool32 cantSwapIfKnockedOff = !HasAnyBattleFlags(notRegularBattleType | battleTypeTrainer) && isKnockedOff;
 
-    if (opponentCantSwapItems || cantSwapIfKnockedOff)
+    if (opponentCantSwapItems || cantSwapIfKnockedOff
+     || (oldItemAtk != ITEM_NONE && cv->abilities[cv->battlerAtk] == ABILITY_SAFEKEEPING))
     {
         SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
     }
@@ -3836,7 +3826,8 @@ static void HandleSetEffectReflectType(struct BattleCalcValues *cv, struct SetEf
 
 static void HandleSetEffectBestow(struct BattleCalcValues *cv, struct SetEffect *se)
 {
-    if (gBattleMons[cv->battlerAtk].item == ITEM_NONE
+    if (cv->abilities[cv->battlerAtk] == ABILITY_SAFEKEEPING
+     || gBattleMons[cv->battlerAtk].item == ITEM_NONE
      || gBattleMons[se->effectBattler].item != ITEM_NONE
      || !CanBattlerGetOrLoseItem(cv->battlerAtk, se->effectBattler, gBattleMons[cv->battlerAtk].item)
      || !CanBattlerGetOrLoseItem(se->effectBattler, cv->battlerAtk, gBattleMons[cv->battlerAtk].item)
@@ -3983,7 +3974,7 @@ static void HandleSetEffectFairyLock(struct BattleCalcValues *cv, struct SetEffe
 
 static bool32 IsTeatimeAffected(enum BattlerId battler)
 {
-    if (GetItemPocket(gBattleMons[battler].item) != POCKET_BERRIES)
+    if (GetBattlerAbility(battler) == ABILITY_SAFEKEEPING || GetItemPocket(gBattleMons[battler].item) != POCKET_BERRIES)
         return FALSE;
     if (IsSemiInvulnerable(battler, CHECK_ALL))
         return FALSE;
@@ -4496,7 +4487,8 @@ static void HandleSetEffectKnockOff(struct BattleCalcValues *cv, struct SetEffec
     if (cv->onlyChecking || se->effectFailed)
         return;
 
-    if (cv->abilities[se->effectBattler] == ABILITY_STICKY_HOLD)
+    if (cv->abilities[se->effectBattler] == ABILITY_STICKY_HOLD
+     || cv->abilities[se->effectBattler] == ABILITY_SAFEKEEPING)
     {
         gBattlerAbility = se->effectBattler;
         SetEffectFail(BattleScript_StickyHoldActivatesRet);
@@ -4538,7 +4530,8 @@ static void HandleSetEffectStealItem(struct BattleCalcValues *cv, struct SetEffe
     if (cv->onlyChecking || se->effectFailed)
         return;
 
-    if (cv->abilities[se->effectBattler] == ABILITY_STICKY_HOLD)
+    if (cv->abilities[se->effectBattler] == ABILITY_STICKY_HOLD
+     || cv->abilities[se->effectBattler] == ABILITY_SAFEKEEPING)
     {
         BattleScriptPushAndSet(se->script, BattleScript_StickyHoldActivatesRet);
         gBattlerAbility = se->effectBattler;

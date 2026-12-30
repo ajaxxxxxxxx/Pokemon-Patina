@@ -1944,6 +1944,8 @@ enum HoldEffect AI_DecideHoldEffectForTurn(enum BattlerId battlerId)
         return HOLD_EFFECT_NONE;
     if (gFieldStatuses & STATUS_FIELD_MAGIC_ROOM)
         return HOLD_EFFECT_NONE;
+    if (gAiLogicData->abilities[battlerId] == ABILITY_SAFEKEEPING && SafekeepingSealsItem(gBattleMons[battlerId].item))
+        return HOLD_EFFECT_NONE;
     if (gAiLogicData->abilities[battlerId] == ABILITY_KLUTZ && !gBattleMons[battlerId].volatiles.gastroAcid)
         return HOLD_EFFECT_NONE;
 

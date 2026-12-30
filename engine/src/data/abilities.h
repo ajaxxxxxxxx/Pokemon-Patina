@@ -945,6 +945,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 6,
     },
 
+    [ABILITY_SAFEKEEPING] =
+    {
+        .name = _("Safekeeping"),
+        .description = COMPOUND_STRING("Guards items and foils theft."),
+        .aiRating = 8,
+        .breakable = TRUE,
+    },
+
     [ABILITY_SPELLBOUND] =
     {
         .name = _("Spellbound"),

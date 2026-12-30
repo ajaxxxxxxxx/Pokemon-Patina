@@ -123,6 +123,9 @@ static inline bool32 IsSoundOrSoundType(enum Move move, enum Type type)
     return type == TYPE_SOUND || IsSoundMove(move);
 }
 
+bool32 HasBattlerValidMoveToDisable(enum BattlerId battler, enum Move moveToCheck);
+bool32 SafekeepingSealsItem(enum Item item);
+void SafekeepingSuppressTheft(enum BattlerId keeper, enum BattlerId thief);
 bool32 TryRaiseHype(enum BattlerId battler);
 bool32 CanAbilityAbsorbMove(struct DamageContext *ctx);
 bool32 TryFieldEffects(enum FieldEffectCases caseId);

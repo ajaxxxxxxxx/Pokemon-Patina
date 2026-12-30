@@ -1153,7 +1153,10 @@ enum ItemEffect ItemBattleEffects(enum BattlerId itemBattler, enum BattlerId bat
         break;
     case HOLD_EFFECT_STICKY_BARB:
         if (timing == IsOnTargetHitActivation)
-            effect = TryStickyBarbOnTargetHit(itemBattler, battler, item);
+        {
+            if (GetBattlerAbility(itemBattler) != ABILITY_SAFEKEEPING)
+                effect = TryStickyBarbOnTargetHit(itemBattler, battler, item);
+        }
         else
             effect = TryStickyBarbOnEndTurn(itemBattler, item);
         break;

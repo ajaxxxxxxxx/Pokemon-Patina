@@ -1307,7 +1307,8 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
             battleScript = BattleScript_ButItFailed;
         break;
     case EFFECT_STUFF_CHEEKS:
-        if (GetItemPocket(gBattleMons[cv->battlerAtk].item) != POCKET_BERRIES)
+        if (cv->abilities[cv->battlerAtk] == ABILITY_SAFEKEEPING
+         || GetItemPocket(gBattleMons[cv->battlerAtk].item) != POCKET_BERRIES)
             battleScript = BattleScript_ButItFailed;
         break;
     case EFFECT_SWALLOW:
@@ -1367,7 +1368,8 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
         }
         break;
     case EFFECT_NATURAL_GIFT:
-        if (GetItemPocket(gBattleMons[cv->battlerAtk].item) != POCKET_BERRIES
+        if (cv->abilities[cv->battlerAtk] == ABILITY_SAFEKEEPING
+         || GetItemPocket(gBattleMons[cv->battlerAtk].item) != POCKET_BERRIES
          || gFieldStatuses & STATUS_FIELD_MAGIC_ROOM
          || cv->abilities[cv->battlerAtk] == ABILITY_KLUTZ
          || gBattleMons[cv->battlerAtk].volatiles.embargoTimer)
@@ -4251,6 +4253,7 @@ static enum MoveEndResult MoveEndAdditionalEffects(struct BattleCalcValues *cv)
              && gBattleMons[cv->battlerAtk].item == ITEM_NORMALIUM_Z
              && gBattleMons[effectBattler].item != ITEM_NONE
              && cv->abilities[effectBattler] != ABILITY_STICKY_HOLD
+             && cv->abilities[effectBattler] != ABILITY_SAFEKEEPING
              && IsBattlerTurnDamaged(effectBattler, EXCLUDING_SUBSTITUTES)
              && GetProtectType(gProtectStructs[effectBattler].protected) != PROTECT_TYPE_SINGLE
              && CanStealItem(cv->battlerAtk, effectBattler, gBattleMons[effectBattler].item))
@@ -5885,7 +5888,9 @@ static enum MoveEndResult MoveEndPickpocket(struct BattleCalcValues *cv)
                 gBattlerTarget = gBattlerAbility = battlerDef;
                 gEffectBattler = cv->battlerAtk;
                 // Battle scripting is super brittle so we shall do the item exchange now (if possible)
-                if (abilityAtk != ABILITY_STICKY_HOLD)
+                if (abilityAtk == ABILITY_SAFEKEEPING)
+                    SafekeepingSuppressTheft(cv->battlerAtk, battlerDef);
+                else if (abilityAtk != ABILITY_STICKY_HOLD)
                 {
                     if (originalAttackerOnField)
                     {

@@ -1252,6 +1252,135 @@
         .eggMoveLearnset = sSelketEggMoveLearnset,
     },
 
+    [SPECIES_POTTURGEIST] =
+    {
+        .baseHP = 55,
+        .baseAttack = 40,
+        .baseDefense = 90,
+        .baseSpAttack = 75,
+        .baseSpDefense = 80,
+        .baseSpeed = 40,
+        .types = MON_TYPES(TYPE_GHOST, TYPE_ROCK),
+        .catchRate = 100,
+        .expYield = 75,
+        .evYield_Defense = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 25,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL, EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_PICKUP, ABILITY_MAGIC_GUARD, ABILITY_SOLID_ROCK },
+        .bodyColor = BODY_COLOR_PURPLE,
+        .speciesName = _("Potturgeist"),
+        .cryId = CRY_SINISTEA,
+        .natDexNum = NATIONAL_DEX_POTTURGEIST,
+        .categoryName = _("Pottery"),
+        .height = 4,
+        .weight = 25,
+        .description = COMPOUND_STRING(
+            "It tucks trinkets people leave lying\n"
+            "around into its clay pot. It rattles\n"
+            "with delight when their owners\n"
+            "come looking for them."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Potturgeist,
+        .frontPicSize = MON_COORDS_SIZE(32, 48),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Potturgeist,
+        .backPicSize = MON_COORDS_SIZE(32, 48),
+        .backPicYOffset = 2,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Potturgeist,
+        .shinyPalette = gMonShinyPalette_Potturgeist,
+        .iconSprite = gMonIcon_Potturgeist,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Sinistea)
+        OVERWORLD(
+            sPicTable_Sinistea,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_NONE,
+            sAnimTable_Following_Asym,
+            gOverworldPalette_Sinistea,
+            gShinyOverworldPalette_Sinistea
+        )
+        .levelUpLearnset = sPotturgeistLevelUpLearnset,
+        .teachableLearnset = sPotturgeistTeachableLearnset,
+        .eggMoveLearnset = sPotturgeistEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_SPECTURN, CONDITIONS({IF_MIN_FRIENDSHIP, 200})}),
+    },
+
+    [SPECIES_SPECTURN] =
+    {
+        .baseHP = 80,
+        .baseAttack = 60,
+        .baseDefense = 130,
+        .baseSpAttack = 100,
+        .baseSpDefense = 120,
+        .baseSpeed = 50,
+        .types = MON_TYPES(TYPE_GHOST, TYPE_CRYSTAL),
+        .catchRate = 45,
+        .expYield = 190,
+        .evYield_Defense = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 25,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL, EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_SAFEKEEPING, ABILITY_MAGIC_GUARD, ABILITY_FILTER },
+        .bodyColor = BODY_COLOR_PURPLE,
+        .speciesName = _("Specturn"),
+        .cryId = CRY_POLTEAGEIST,
+        .natDexNum = NATIONAL_DEX_SPECTURN,
+        .categoryName = _("Custodian"),
+        .height = 17,
+        .weight = 120,
+        .description = COMPOUND_STRING(
+            "Once entrusted with an object, it\n"
+            "will travel hundreds of miles to\n"
+            "deliver it safely, or protect it\n"
+            "indefinitely from any challenger."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Specturn,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Specturn,
+        .backPicSize = MON_COORDS_SIZE(56, 64),
+        .backPicYOffset = 2,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Specturn,
+        .shinyPalette = gMonShinyPalette_Specturn,
+        .iconSprite = gMonIcon_Specturn,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Polteageist)
+        OVERWORLD(
+            sPicTable_Polteageist,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_NONE,
+            sAnimTable_Following_Asym,
+            gOverworldPalette_Polteageist,
+            gShinyOverworldPalette_Polteageist
+        )
+        .levelUpLearnset = sSpecturnLevelUpLearnset,
+        .teachableLearnset = sSpecturnTeachableLearnset,
+        .eggMoveLearnset = sPotturgeistEggMoveLearnset,
+    },
+
     [SPECIES_MIMIEGG] =
     {
         .baseHP = 55,
