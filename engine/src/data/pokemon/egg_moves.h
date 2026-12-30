@@ -6922,6 +6922,16 @@ static const u16 sNovixenEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 
+static const u16 sFauxpupEggMoveLearnset[] = {
+    MOVE_COPYCAT,
+    MOVE_FAKE_TEARS,
+    MOVE_ENCORE,
+    MOVE_SWITCHEROO,
+    MOVE_PARTING_SHOT,
+    MOVE_SUCKER_PUNCH,
+    MOVE_UNAVAILABLE,
+};
+
 static const u16 sPurringEggMoveLearnset[] = {
     MOVE_TAIL_SLAP,
     MOVE_ASSIST,

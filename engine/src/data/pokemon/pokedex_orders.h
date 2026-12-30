@@ -321,6 +321,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_FAMILIEON,
     NATIONAL_DEX_FARFETCHD,
     NATIONAL_DEX_FARIGIRAF,
+    NATIONAL_DEX_FAUXPUP,
     NATIONAL_DEX_FEAROW,
     NATIONAL_DEX_FEEBAS,
     NATIONAL_DEX_FENNEKIN,
@@ -879,6 +880,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_SEVIPER,
     NATIONAL_DEX_SEWADDLE,
     NATIONAL_DEX_SHAGLUMOTH,
+    NATIONAL_DEX_SHAMWOLF,
     NATIONAL_DEX_SHARPEDO,
     NATIONAL_DEX_SHAYMIN,
     NATIONAL_DEX_SHEDINJA,
@@ -1592,6 +1594,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 17.4 lbs / 7.9 kg
     NATIONAL_DEX_CYNDAQUIL,
     // 17.6 lbs / 8.0 kg
+    NATIONAL_DEX_FAUXPUP,
     NATIONAL_DEX_HORSEA,
     NATIONAL_DEX_DUOSION,
     NATIONAL_DEX_PANCHAM,
@@ -2327,6 +2330,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 91.5 lbs / 41.5 kg
     NATIONAL_DEX_GIRAFARIG,
     // 92.6 lbs / 42.0 kg
+    NATIONAL_DEX_SHAMWOLF,
     //NATIONAL_DEX_FARFETCHD_GALARIAN,
     //NATIONAL_DEX_GRIMER_ALOLA,
     NATIONAL_DEX_LUXRAY,
@@ -3425,6 +3429,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_MUSEON,
     NATIONAL_DEX_GASTREWPOD,
     // 1'08" / 0.5m
+    NATIONAL_DEX_FAUXPUP,
     NATIONAL_DEX_SELKET,
     NATIONAL_DEX_PROVIXEN,
     NATIONAL_DEX_MIMIEGG,
@@ -4063,6 +4068,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_MOLLUX,
     NATIONAL_DEX_SNUGGLOW,
     // 4'03" / 1.3m
+    NATIONAL_DEX_SHAMWOLF,
     NATIONAL_DEX_NIDOQUEEN,
     NATIONAL_DEX_CLEFABLE,
     NATIONAL_DEX_POLIWRATH,

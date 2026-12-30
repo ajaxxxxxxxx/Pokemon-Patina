@@ -1252,6 +1252,135 @@
         .eggMoveLearnset = sSelketEggMoveLearnset,
     },
 
+    [SPECIES_FAUXPUP] =
+    {
+        .baseHP = 45,
+        .baseAttack = 70,
+        .baseDefense = 45,
+        .baseSpAttack = 35,
+        .baseSpDefense = 55,
+        .baseSpeed = 60,
+        .types = MON_TYPES(TYPE_DARK, TYPE_FAIRY),
+        .catchRate = 180,
+        .expYield = 56,
+        .evYield_Attack = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_TOUGH_CLAWS, ABILITY_THICK_FAT, ABILITY_ILLUSION },
+        .bodyColor = BODY_COLOR_WHITE,
+        .speciesName = _("Fauxpup"),
+        .cryId = CRY_POOCHYENA,
+        .natDexNum = NATIONAL_DEX_FAUXPUP,
+        .categoryName = _("Wolfskin"),
+        .height = 5,
+        .weight = 80,
+        .description = COMPOUND_STRING(
+            "Its tiny eyes peer through the mouth\n"
+            "of a handmade wolf costume. When\n"
+            "frightened, it pulls its limbs inside\n"
+            "and pretends to be a ball of fur."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Fauxpup,
+        .frontPicSize = MON_COORDS_SIZE(32, 40),
+        .frontPicYOffset = 7,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Fauxpup,
+        .backPicSize = MON_COORDS_SIZE(40, 40),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Fauxpup,
+        .shinyPalette = gMonShinyPalette_Fauxpup,
+        .iconSprite = gMonIcon_Fauxpup,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Poochyena)
+        OVERWORLD(
+            sPicTable_Poochyena,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Poochyena,
+            gShinyOverworldPalette_Poochyena
+        )
+        .levelUpLearnset = sFauxpupLevelUpLearnset,
+        .teachableLearnset = sFauxpupTeachableLearnset,
+        .eggMoveLearnset = sFauxpupEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 32, SPECIES_SHAMWOLF}),
+    },
+
+    [SPECIES_SHAMWOLF] =
+    {
+        .baseHP = 75,
+        .baseAttack = 105,
+        .baseDefense = 65,
+        .baseSpAttack = 50,
+        .baseSpDefense = 95,
+        .baseSpeed = 100,
+        .types = MON_TYPES(TYPE_DARK, TYPE_FAIRY),
+        .catchRate = 75,
+        .expYield = 175,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_TOUGH_CLAWS, ABILITY_FUR_COAT, ABILITY_ILLUSION },
+        .bodyColor = BODY_COLOR_WHITE,
+        .speciesName = _("Shamwolf"),
+        .cryId = CRY_MIGHTYENA,
+        .natDexNum = NATIONAL_DEX_SHAMWOLF,
+        .categoryName = _("Cry Wolf"),
+        .height = 13,
+        .weight = 420,
+        .description = COMPOUND_STRING(
+            "It mimics the desperate cries of an\n"
+            "injured Pokémon to lure others closer.\n"
+            "Nobody knows what hides beneath\n"
+            "its elaborate wolf costume."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Shamwolf,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Shamwolf,
+        .backPicSize = MON_COORDS_SIZE(48, 40),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Shamwolf,
+        .shinyPalette = gMonShinyPalette_Shamwolf,
+        .iconSprite = gMonIcon_Shamwolf,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Mightyena)
+        OVERWORLD(
+            sPicTable_Mightyena,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Mightyena,
+            gShinyOverworldPalette_Mightyena
+        )
+        .levelUpLearnset = sShamwolfLevelUpLearnset,
+        .teachableLearnset = sShamwolfTeachableLearnset,
+        .eggMoveLearnset = sFauxpupEggMoveLearnset,
+    },
+
     [SPECIES_PURRING] =
     {
         .baseHP = 45,

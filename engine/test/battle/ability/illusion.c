@@ -223,3 +223,28 @@ AI_SINGLE_BATTLE_TEST("Illusion: a trainer's Z-Move breaks the target's Illusion
         EXPECT_EQ(gBattleStruct->illusion[B_BATTLER_0].state, ILLUSION_OFF);
     }
 }
+
+SINGLE_BATTLE_TEST("Fauxpup and Shamwolf disguise themselves only with their hidden ability")
+{
+    enum Species species;
+    enum Ability ability;
+    PARAMETRIZE { species = SPECIES_FAUXPUP; ability = ABILITY_TOUGH_CLAWS; }
+    PARAMETRIZE { species = SPECIES_FAUXPUP; ability = ABILITY_THICK_FAT; }
+    PARAMETRIZE { species = SPECIES_FAUXPUP; ability = ABILITY_ILLUSION; }
+    PARAMETRIZE { species = SPECIES_SHAMWOLF; ability = ABILITY_TOUGH_CLAWS; }
+    PARAMETRIZE { species = SPECIES_SHAMWOLF; ability = ABILITY_FUR_COAT; }
+    PARAMETRIZE { species = SPECIES_SHAMWOLF; ability = ABILITY_ILLUSION; }
+
+    GIVEN {
+        PLAYER(species) { Ability(ability); }
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_HONE_CLAWS); MOVE(opponent, MOVE_CELEBRATE); }
+    } THEN {
+        EXPECT_EQ(player->species, species);
+        EXPECT_EQ(gBattleStruct->illusion[B_POSITION_PLAYER_LEFT].state, ability == ABILITY_ILLUSION ? ILLUSION_ON : ILLUSION_OFF);
+        if (ability == ABILITY_ILLUSION)
+            EXPECT(gBattleStruct->illusion[B_POSITION_PLAYER_LEFT].mon == &gParties[B_TRAINER_PLAYER][1]);
+    }
+}

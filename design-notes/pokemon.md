@@ -497,3 +497,16 @@ Purring evolves on level-up at night with at least 160 friendship. Prankster bec
 Both learn Yawn at 10 and Hone Claws at 16. Catterbell learns Shadow Sneak on evolution. Super Luck supports critical hits with Slash, Shadow Claw, Night Slash, Cosmic Claw and Psycho Cut. Resonate converts Fake Out and Hyper Voice to Sound. Disarming Voice is Fairy in Patina and omitted. No Boomburst or damaging Fairy, Fighting or Bug coverage.
 
 The demo PC includes a Prankster Purring and a mixed Resonate Catterbell. See credits.txt for the artwork.
+
+## Fauxpup and Shamwolf
+
+Dark/Fairy throughout, Field egg group, Medium Fast growth. Fauxpup evolves at level 32. Thick Fat becomes Fur Coat only on evolution. Tough Claws and hidden Illusion retain their slots.
+
+| Species | Category | HP | Atk | Def | SpA | SpD | Spe | BST | Height | Weight |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fauxpup | Wolfskin | 45 | 70 | 45 | 35 | 55 | 60 | 310 | 0.5 m | 8 kg |
+| Shamwolf | Cry Wolf | 75 | 105 | 65 | 50 | 95 | 100 | 490 | 1.3 m | 42 kg |
+
+False Swipe at 18 supports captures. Shamwolf learns Crunch on evolution and Baneful Bunker at 54. Swords Dance, Bulk Up and Hone Claws offer setup options. Attacking coverage outside STAB is limited to Normal, Ghost, Cosmic and Steel. Sucker Punch is an egg move. No Shadow Sneak or Spirit Break.
+
+The demo PC includes a Tough Claws Fauxpup and an Illusion Shamwolf. To see Illusion, keep another conscious Pokémon behind Shamwolf in the party.

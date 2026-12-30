@@ -135,3 +135,15 @@ const u32 gMonBackPic_Catterbell[] = INCGFX_U32("graphics/pokemon/catterbell/bac
 const u16 gMonPalette_Catterbell[] = INCGFX_U16("graphics/pokemon/catterbell/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_Catterbell[] = INCGFX_U16("graphics/pokemon/catterbell/shiny.pal", ".gbapal");
 const u8 gMonIcon_Catterbell[] = INCGFX_U8("graphics/pokemon/catterbell/icon.png", ".4bpp.rlfast");
+
+const u32 gMonFrontPic_Fauxpup[] = INCGFX_U32("graphics/pokemon/fauxpup/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Fauxpup[] = INCGFX_U32("graphics/pokemon/fauxpup/back.png", ".4bpp.smol");
+const u16 gMonPalette_Fauxpup[] = INCGFX_U16("graphics/pokemon/fauxpup/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Fauxpup[] = INCGFX_U16("graphics/pokemon/fauxpup/shiny.pal", ".gbapal");
+const u8 gMonIcon_Fauxpup[] = INCGFX_U8("graphics/pokemon/fauxpup/icon.png", ".4bpp.rlfast");
+
+const u32 gMonFrontPic_Shamwolf[] = INCGFX_U32("graphics/pokemon/shamwolf/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Shamwolf[] = INCGFX_U32("graphics/pokemon/shamwolf/back.png", ".4bpp.smol");
+const u16 gMonPalette_Shamwolf[] = INCGFX_U16("graphics/pokemon/shamwolf/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Shamwolf[] = INCGFX_U16("graphics/pokemon/shamwolf/shiny.pal", ".gbapal");
+const u8 gMonIcon_Shamwolf[] = INCGFX_U8("graphics/pokemon/shamwolf/icon.png", ".4bpp.rlfast");

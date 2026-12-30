@@ -1258,3 +1258,8 @@ Purring and Catterbell — TibJib’s GS Beta Pokémon Sprite Pack
 Rinring (#10) and Bellarin (#11) front, back and menu art, adapted to GBA style by TibJib. Original Pokémon GS ’97: Reforged sprites by Rool, Smalls, Pik, Bencc, Nuuk, Scarlax, Sam the Salmon and SoupPotato.
 https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/blob/4c859ae0ce6acab0bcb213858c5d3414f2c10f89/Pokemon/Beta%20Revamps/TibJib/README.MD
 Patina indexed both poses and menu icons and adapted Catterbell’s palettes. Skitty and Delcatty supply temporary cries, footprints and following sprites.
+
+Fauxpup and Shamwolf — TibJib’s GS Beta Pokémon Sprite Pack
+Wolfur (#20) and Alphur (#21) fronts, backs and icons. GBA adaptations by TibJib from Pokémon GS ’97: Reforged sprites by Rool, Smalls, Pik, Bencc, Nuuk, Scarlax, Sam the Salmon and SoupPotato.
+https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/blob/4c859ae0ce6acab0bcb213858c5d3414f2c10f89/Pokemon/Beta%20Revamps/TibJib/README.MD
+Patina indexed the battle poses and palettes and mapped both icon frames to the engine palette. Poochyena and Mightyena provide temporary cries, footprints and following sprites.
