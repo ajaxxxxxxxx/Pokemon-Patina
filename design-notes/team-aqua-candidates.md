@@ -15,7 +15,7 @@ Check the [pack credits](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Re
 | Art | Candidate use | Open question |
 | --- | --- | --- |
 | Dynabear | Mega Flareon | Battle poses and icon implemented. Mechanics unchanged. |
-| Rinring → Bellarin | Sound family | Decide whether either gains a secondary type. |
+| Rinring → Bellarin | [Purring → Catterbell](pokemon.md#purring-and-catterbell) | Implemented as Sound/Normal → Sound/Ghost. |
 | Wolfur → Alphur | Dark/Fairy | Tough Claws, Fur Coat and Intimidate as alternative abilities. |
 | Meowsy | Normal/Cosmic Meowth evolution, the Between-Worlds Pokémon | Level up with high friendship while asleep. Consider Comatose or a related ability. Resolve priority over Persian where relevant. |
 | Bellmit | Regional family redesign | Wait for compatible art for the other stages. |

@@ -1253,3 +1253,8 @@ Original battle fronts, backs, menu icons and both palettes. Patina uses Aron, L
 Ratwatta and Ratavolt — Team Aqua’s Asset Repo, Pokémon/Beta Revamps
 Oomer’s Kaitora supplies Ratwatta’s front, back, icon and footprint. Oomer’s Raitora supplies Ratavolt’s back, icon and footprint. TibJib’s Full/09 - Raitora.png supplies Ratavolt’s front and normal and shiny colors. Patina matched the back to TibJib’s palette and adapted Kaitora’s alternate back colors for its shiny. Rattata and Raticate provide placeholder cries and following sprites.
 https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/4c859ae0ce6acab0bcb213858c5d3414f2c10f89/Pokemon/Beta%20Revamps
+
+Purring and Catterbell — TibJib’s GS Beta Pokémon Sprite Pack
+Rinring (#10) and Bellarin (#11) front, back and menu art, adapted to GBA style by TibJib. Original Pokémon GS ’97: Reforged sprites by Rool, Smalls, Pik, Bencc, Nuuk, Scarlax, Sam the Salmon and SoupPotato.
+https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/blob/4c859ae0ce6acab0bcb213858c5d3414f2c10f89/Pokemon/Beta%20Revamps/TibJib/README.MD
+Patina indexed both poses and menu icons and adapted Catterbell’s palettes. Skitty and Delcatty supply temporary cries, footprints and following sprites.

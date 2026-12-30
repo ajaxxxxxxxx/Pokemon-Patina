@@ -1252,6 +1252,135 @@
         .eggMoveLearnset = sSelketEggMoveLearnset,
     },
 
+    [SPECIES_PURRING] =
+    {
+        .baseHP = 45,
+        .baseAttack = 55,
+        .baseDefense = 40,
+        .baseSpAttack = 60,
+        .baseSpDefense = 40,
+        .baseSpeed = 80,
+        .types = MON_TYPES(TYPE_SOUND, TYPE_NORMAL),
+        .catchRate = 190,
+        .expYield = 58,
+        .evYield_Speed = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_PRANKSTER, ABILITY_SUPER_LUCK, ABILITY_RESONATE },
+        .bodyColor = BODY_COLOR_GRAY,
+        .speciesName = _("Purring"),
+        .cryId = CRY_SKITTY,
+        .natDexNum = NATIONAL_DEX_PURRING,
+        .categoryName = _("Bell Kitten"),
+        .height = 4,
+        .weight = 40,
+        .description = COMPOUND_STRING(
+            "Despite its bells, it is light on\n"
+            "its feet and remarkably stealthy.\n"
+            "Purring are associated with extreme\n"
+            "luck, good or bad!"),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Purring,
+        .frontPicSize = MON_COORDS_SIZE(40, 40),
+        .frontPicYOffset = 13,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Purring,
+        .backPicSize = MON_COORDS_SIZE(40, 40),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Purring,
+        .shinyPalette = gMonShinyPalette_Purring,
+        .iconSprite = gMonIcon_Purring,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Skitty)
+        OVERWORLD(
+            sPicTable_Skitty,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Skitty,
+            gShinyOverworldPalette_Skitty
+        )
+        .levelUpLearnset = sPurringLevelUpLearnset,
+        .teachableLearnset = sPurringTeachableLearnset,
+        .eggMoveLearnset = sPurringEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_CATTERBELL, CONDITIONS({IF_MIN_FRIENDSHIP, 160}, {IF_TIME, TIME_NIGHT})}),
+    },
+
+    [SPECIES_CATTERBELL] =
+    {
+        .baseHP = 65,
+        .baseAttack = 95,
+        .baseDefense = 70,
+        .baseSpAttack = 100,
+        .baseSpDefense = 70,
+        .baseSpeed = 115,
+        .types = MON_TYPES(TYPE_SOUND, TYPE_GHOST),
+        .catchRate = 75,
+        .expYield = 178,
+        .evYield_Speed = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_INFILTRATOR, ABILITY_SUPER_LUCK, ABILITY_RESONATE },
+        .bodyColor = BODY_COLOR_PURPLE,
+        .speciesName = _("Catterbell"),
+        .cryId = CRY_DELCATTY,
+        .natDexNum = NATIONAL_DEX_CATTERBELL,
+        .categoryName = _("Phantom Bell"),
+        .height = 8,
+        .weight = 160,
+        .description = COMPOUND_STRING(
+            "Its bells only ring when it attacks,\n"
+            "is startled, or is happy. It is known\n"
+            "to adopt Trainers and effortlessly\n"
+            "hide from strangers."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Catterbell,
+        .frontPicSize = MON_COORDS_SIZE(48, 48),
+        .frontPicYOffset = 7,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Catterbell,
+        .backPicSize = MON_COORDS_SIZE(48, 40),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Catterbell,
+        .shinyPalette = gMonShinyPalette_Catterbell,
+        .iconSprite = gMonIcon_Catterbell,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Delcatty)
+        OVERWORLD(
+            sPicTable_Delcatty,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Delcatty,
+            gShinyOverworldPalette_Delcatty
+        )
+        .levelUpLearnset = sCatterbellLevelUpLearnset,
+        .teachableLearnset = sCatterbellTeachableLearnset,
+        .eggMoveLearnset = sPurringEggMoveLearnset,
+    },
+
     [SPECIES_RATWATTA] =
     {
         .baseHP = 40,

@@ -484,3 +484,16 @@ Electric/Normal, Field egg group, Medium Fast growth. Ratwatta evolves at level 
 Thunder Fang at 25 and Fire Fang at 28 or 29. Ratavolt learns Extreme Speed at 53, Tail Glow at 57 and Hypersonic at 62. Ice Fang, Psychic Fangs, Poison Fang, Caustic Fang, Crystal Fang, Jaw Lock, Tail Slap, Night Slash, Minimize and Howl are egg moves. No punches, Trailblaze, Dragon Tail, Fishious Rend or Swords Dance.
 
 Crystal Fang and Caustic Fang are physical contact bites with 65 power, 95 accuracy and 15 PP. Both roll 10% flinch separately from a 10% chance to lower Defense one stage or inflict Corroded, respectively.
+
+## Purring and Catterbell
+
+Purring evolves on level-up at night with at least 160 friendship. Prankster becomes Infiltrator. Super Luck and hidden Resonate carry through. Both belong to the Field egg group with Medium Fast growth.
+
+| Species | Category | Types | HP | Atk | Def | SpA | SpD | Spe | BST | Height | Weight |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Purring | Bell Kitten | Sound/Normal | 45 | 55 | 40 | 60 | 40 | 80 | 320 | 0.4 m | 4 kg |
+| Catterbell | Phantom Bell | Sound/Ghost | 65 | 95 | 70 | 100 | 70 | 115 | 515 | 0.8 m | 16 kg |
+
+Both learn Yawn at 10 and Hone Claws at 16. Catterbell learns Shadow Sneak on evolution. Super Luck supports critical hits with Slash, Shadow Claw, Night Slash, Cosmic Claw and Psycho Cut. Resonate converts Fake Out and Hyper Voice to Sound. Disarming Voice is Fairy in Patina and omitted. No Boomburst or damaging Fairy, Fighting or Bug coverage.
+
+The demo PC includes a Prankster Purring and a mixed Resonate Catterbell. See credits.txt for the artwork.

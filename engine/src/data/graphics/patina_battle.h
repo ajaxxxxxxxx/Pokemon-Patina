@@ -123,3 +123,15 @@ const u16 gMonPalette_Ratavolt[] = INCGFX_U16("graphics/pokemon/ratavolt/normal.
 const u16 gMonShinyPalette_Ratavolt[] = INCGFX_U16("graphics/pokemon/ratavolt/shiny.pal", ".gbapal");
 const u8 gMonIcon_Ratavolt[] = INCGFX_U8("graphics/pokemon/ratavolt/icon.png", ".4bpp.rlfast");
 const u8 gMonFootprint_Ratavolt[] = INCGFX_U8("graphics/pokemon/ratavolt/footprint.png", ".1bpp");
+
+const u32 gMonFrontPic_Purring[] = INCGFX_U32("graphics/pokemon/purring/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Purring[] = INCGFX_U32("graphics/pokemon/purring/back.png", ".4bpp.smol");
+const u16 gMonPalette_Purring[] = INCGFX_U16("graphics/pokemon/purring/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Purring[] = INCGFX_U16("graphics/pokemon/purring/shiny.pal", ".gbapal");
+const u8 gMonIcon_Purring[] = INCGFX_U8("graphics/pokemon/purring/icon.png", ".4bpp.rlfast");
+
+const u32 gMonFrontPic_Catterbell[] = INCGFX_U32("graphics/pokemon/catterbell/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Catterbell[] = INCGFX_U32("graphics/pokemon/catterbell/back.png", ".4bpp.smol");
+const u16 gMonPalette_Catterbell[] = INCGFX_U16("graphics/pokemon/catterbell/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Catterbell[] = INCGFX_U16("graphics/pokemon/catterbell/shiny.pal", ".gbapal");
+const u8 gMonIcon_Catterbell[] = INCGFX_U8("graphics/pokemon/catterbell/icon.png", ".4bpp.rlfast");
