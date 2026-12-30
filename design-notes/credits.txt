@@ -1202,3 +1202,19 @@ Patina uses Potturmeist for Pottergeist and Potturney for Specturn. Each sheet p
 Adaptations licensed CC BY-SA 4.0 and excluded from Patina’s CC0 grant.
 https://creativecommons.org/licenses/by-sa/4.0/
 Pottergeist borrows Sinistea’s cry, footprint and overworld graphics. Specturn borrows Polteageist’s.
+
+
+Team Aqua's Asset Repo — selected map art
+https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/4c859ae0ce6acab0bcb213858c5d3414f2c10f89/Tilesets
+Source notes and original credits in assets/team-aqua/src. These assets retain their own terms.
+Patina converted static art to two-layer Emerald secondary tilesets, repacked palettes and split sheets into banks.
+
+Desert, Desert Village and Desert Pyramid Exterior source art — KingTapir, Ekat, TheDeadHeroAlistair, Skillmen, Rahtak.
+Distortion World — Phyromatical, spaceemotion, Rahtak.
+Gatehouse Alt — princess-phoenix, Rahtak.
+Little Office — Ekat, imported by Kumatora. Non-commercial projects only.
+Sewer and Clear Water Sewer — Magiscarf, Kyle Dove, Kane89, Aveontrainer, Rahtak.
+Space Meteor — Rahtak, TheDeadHeroAlistair, Serg!o, Remy, Fangking Omega, Kyledove, J-Treecko252, Ekat99, KingTapir, Skillmen.
+Fence — KyuZee. Greenery — FM, Zeikaro, ported by Rahtak.
+Objects and plants — Oomer. Furniture — yoshord.
+Snow — Droid779. Dripstone Cave, stairs and trees — Roger Wrightshoe (gray ninja).

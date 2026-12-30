@@ -12,6 +12,123 @@ const u16 gMetatileAttributes_General[] = INCBIN_U16("data/tilesets/primary/gene
 const u16 gMetatiles_Petalburg[] = INCBIN_U16("data/tilesets/secondary/petalburg/metatiles.bin");
 const u16 gMetatileAttributes_Petalburg[] = INCBIN_U16("data/tilesets/secondary/petalburg/metatile_attributes.bin");
 
+const u16 gMetatiles_AquaClearsewer1[] = INCBIN_U16("data/tilesets/secondary/aqua_clearsewer_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaClearsewer1[] = INCBIN_U16("data/tilesets/secondary/aqua_clearsewer_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaClearsewer2[] = INCBIN_U16("data/tilesets/secondary/aqua_clearsewer_2/metatiles.bin");
+const u16 gMetatileAttributes_AquaClearsewer2[] = INCBIN_U16("data/tilesets/secondary/aqua_clearsewer_2/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaDesert1[] = INCBIN_U16("data/tilesets/secondary/aqua_desert_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaDesert1[] = INCBIN_U16("data/tilesets/secondary/aqua_desert_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaDesert2[] = INCBIN_U16("data/tilesets/secondary/aqua_desert_2/metatiles.bin");
+const u16 gMetatileAttributes_AquaDesert2[] = INCBIN_U16("data/tilesets/secondary/aqua_desert_2/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaDesert3[] = INCBIN_U16("data/tilesets/secondary/aqua_desert_3/metatiles.bin");
+const u16 gMetatileAttributes_AquaDesert3[] = INCBIN_U16("data/tilesets/secondary/aqua_desert_3/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaDistortion1[] = INCBIN_U16("data/tilesets/secondary/aqua_distortion_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaDistortion1[] = INCBIN_U16("data/tilesets/secondary/aqua_distortion_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaDistortion2[] = INCBIN_U16("data/tilesets/secondary/aqua_distortion_2/metatiles.bin");
+const u16 gMetatileAttributes_AquaDistortion2[] = INCBIN_U16("data/tilesets/secondary/aqua_distortion_2/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaGatehouse1[] = INCBIN_U16("data/tilesets/secondary/aqua_gatehouse_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaGatehouse1[] = INCBIN_U16("data/tilesets/secondary/aqua_gatehouse_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaGatehouse2[] = INCBIN_U16("data/tilesets/secondary/aqua_gatehouse_2/metatiles.bin");
+const u16 gMetatileAttributes_AquaGatehouse2[] = INCBIN_U16("data/tilesets/secondary/aqua_gatehouse_2/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaGatehouse3[] = INCBIN_U16("data/tilesets/secondary/aqua_gatehouse_3/metatiles.bin");
+const u16 gMetatileAttributes_AquaGatehouse3[] = INCBIN_U16("data/tilesets/secondary/aqua_gatehouse_3/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSnowtiles1[] = INCBIN_U16("data/tilesets/secondary/aqua_snowtiles_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaSnowtiles1[] = INCBIN_U16("data/tilesets/secondary/aqua_snowtiles_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSnowtiles2[] = INCBIN_U16("data/tilesets/secondary/aqua_snowtiles_2/metatiles.bin");
+const u16 gMetatileAttributes_AquaSnowtiles2[] = INCBIN_U16("data/tilesets/secondary/aqua_snowtiles_2/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaFence1[] = INCBIN_U16("data/tilesets/secondary/aqua_fence_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaFence1[] = INCBIN_U16("data/tilesets/secondary/aqua_fence_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaOomer1[] = INCBIN_U16("data/tilesets/secondary/aqua_oomer_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaOomer1[] = INCBIN_U16("data/tilesets/secondary/aqua_oomer_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaOomer2[] = INCBIN_U16("data/tilesets/secondary/aqua_oomer_2/metatiles.bin");
+const u16 gMetatileAttributes_AquaOomer2[] = INCBIN_U16("data/tilesets/secondary/aqua_oomer_2/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaTileset1[] = INCBIN_U16("data/tilesets/secondary/aqua_tileset_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaTileset1[] = INCBIN_U16("data/tilesets/secondary/aqua_tileset_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaDripstonecave1[] = INCBIN_U16("data/tilesets/secondary/aqua_dripstonecave_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaDripstonecave1[] = INCBIN_U16("data/tilesets/secondary/aqua_dripstonecave_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaDripstonecave2[] = INCBIN_U16("data/tilesets/secondary/aqua_dripstonecave_2/metatiles.bin");
+const u16 gMetatileAttributes_AquaDripstonecave2[] = INCBIN_U16("data/tilesets/secondary/aqua_dripstonecave_2/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaDripstonecave3[] = INCBIN_U16("data/tilesets/secondary/aqua_dripstonecave_3/metatiles.bin");
+const u16 gMetatileAttributes_AquaDripstonecave3[] = INCBIN_U16("data/tilesets/secondary/aqua_dripstonecave_3/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaStairs1[] = INCBIN_U16("data/tilesets/secondary/aqua_stairs_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaStairs1[] = INCBIN_U16("data/tilesets/secondary/aqua_stairs_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaStairs2[] = INCBIN_U16("data/tilesets/secondary/aqua_stairs_2/metatiles.bin");
+const u16 gMetatileAttributes_AquaStairs2[] = INCBIN_U16("data/tilesets/secondary/aqua_stairs_2/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaTrees1[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaTrees1[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaTrees2[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_2/metatiles.bin");
+const u16 gMetatileAttributes_AquaTrees2[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_2/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaTrees3[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_3/metatiles.bin");
+const u16 gMetatileAttributes_AquaTrees3[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_3/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaTrees4[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_4/metatiles.bin");
+const u16 gMetatileAttributes_AquaTrees4[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_4/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaTrees5[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_5/metatiles.bin");
+const u16 gMetatileAttributes_AquaTrees5[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_5/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaTrees6[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_6/metatiles.bin");
+const u16 gMetatileAttributes_AquaTrees6[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_6/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaTrees7[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_7/metatiles.bin");
+const u16 gMetatileAttributes_AquaTrees7[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_7/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaTrees8[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_8/metatiles.bin");
+const u16 gMetatileAttributes_AquaTrees8[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_8/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaTrees9[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_9/metatiles.bin");
+const u16 gMetatileAttributes_AquaTrees9[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_9/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaTrees10[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_10/metatiles.bin");
+const u16 gMetatileAttributes_AquaTrees10[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_10/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaTrees11[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_11/metatiles.bin");
+const u16 gMetatileAttributes_AquaTrees11[] = INCBIN_U16("data/tilesets/secondary/aqua_trees_11/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaYoshord1[] = INCBIN_U16("data/tilesets/secondary/aqua_yoshord_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaYoshord1[] = INCBIN_U16("data/tilesets/secondary/aqua_yoshord_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaMeteor1[] = INCBIN_U16("data/tilesets/secondary/aqua_meteor_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaMeteor1[] = INCBIN_U16("data/tilesets/secondary/aqua_meteor_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaOffice1[] = INCBIN_U16("data/tilesets/secondary/aqua_office_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaOffice1[] = INCBIN_U16("data/tilesets/secondary/aqua_office_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSewer1[] = INCBIN_U16("data/tilesets/secondary/aqua_sewer_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaSewer1[] = INCBIN_U16("data/tilesets/secondary/aqua_sewer_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSewer2[] = INCBIN_U16("data/tilesets/secondary/aqua_sewer_2/metatiles.bin");
+const u16 gMetatileAttributes_AquaSewer2[] = INCBIN_U16("data/tilesets/secondary/aqua_sewer_2/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSewer3[] = INCBIN_U16("data/tilesets/secondary/aqua_sewer_3/metatiles.bin");
+const u16 gMetatileAttributes_AquaSewer3[] = INCBIN_U16("data/tilesets/secondary/aqua_sewer_3/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaVillage1[] = INCBIN_U16("data/tilesets/secondary/aqua_village_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaVillage1[] = INCBIN_U16("data/tilesets/secondary/aqua_village_1/metatile_attributes.bin");
+
 const u16 gMetatiles_Rustboro[] = INCBIN_U16("data/tilesets/secondary/rustboro/metatiles.bin");
 const u16 gMetatileAttributes_Rustboro[] = INCBIN_U16("data/tilesets/secondary/rustboro/metatile_attributes.bin");
 
