@@ -19,9 +19,15 @@ Check the [pack credits](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Re
 | Wolfur → Alphur | Dark/Fairy | Tough Claws, Fur Coat and Intimidate as alternative abilities. |
 | Meowsy | Normal/Cosmic Meowth evolution, the Between-Worlds Pokémon | Level up with high friendship while asleep. Consider Comatose or a related ability. Resolve priority over Persian where relevant. |
 | Bellmit | Regional family redesign | Wait for compatible art for the other stages. |
-| Raika | Heliovore | Confirm the intended species. Heliosnore and Solarceny have a separate established story. |
+| Raika | Solarceny | Candidate for the corrupted Dark/Electric form of Heliosnore. Heliovore was an earlier working name. |
 | Suica | Patinian Ponyta | Check visual continuity with Rapidash. |
 | Keelisk | Mega Gastrodon | Decide which forms qualify. |
+
+## Mega Evolution shortlist
+
+Rillaboom, Skeledirge, Milotic, Nidoking, Nidoqueen, Tropius, Empoleon, Infernape, Luxray, Roserade, Slaking and Torterra are candidates for design review. Compare both Nidoqueen and both Empoleon designs before choosing artwork.
+
+Dusknoir remains under consideration separately. Evaluate its offensive role under Trick Room against Eviolite Dusclops as a defensive setter before deciding whether to spend a Mega slot on it.
 
 ## Other folders
 
