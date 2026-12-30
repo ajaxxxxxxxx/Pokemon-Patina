@@ -1252,7 +1252,7 @@
         .eggMoveLearnset = sSelketEggMoveLearnset,
     },
 
-    [SPECIES_POTTURGEIST] =
+    [SPECIES_POTTERGEIST] =
     {
         .baseHP = 55,
         .baseAttack = 40,
@@ -1271,9 +1271,9 @@
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL, EGG_GROUP_AMORPHOUS),
         .abilities = { ABILITY_PICKUP, ABILITY_MAGIC_GUARD, ABILITY_SOLID_ROCK },
         .bodyColor = BODY_COLOR_PURPLE,
-        .speciesName = _("Potturgeist"),
+        .speciesName = _("Pottergeist"),
         .cryId = CRY_SINISTEA,
-        .natDexNum = NATIONAL_DEX_POTTURGEIST,
+        .natDexNum = NATIONAL_DEX_POTTERGEIST,
         .categoryName = _("Pottery"),
         .height = 4,
         .weight = 25,
@@ -1286,18 +1286,18 @@
         .pokemonOffset = 0,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Potturgeist,
+        .frontPic = gMonFrontPic_Pottergeist,
         .frontPicSize = MON_COORDS_SIZE(32, 48),
         .frontPicYOffset = 2,
         .frontAnimFrames = sAnims_SingleFramePlaceHolder,
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
-        .backPic = gMonBackPic_Potturgeist,
+        .backPic = gMonBackPic_Pottergeist,
         .backPicSize = MON_COORDS_SIZE(32, 48),
         .backPicYOffset = 2,
         .backAnimId = BACK_ANIM_NONE,
-        .palette = gMonPalette_Potturgeist,
-        .shinyPalette = gMonShinyPalette_Potturgeist,
-        .iconSprite = gMonIcon_Potturgeist,
+        .palette = gMonPalette_Pottergeist,
+        .shinyPalette = gMonShinyPalette_Pottergeist,
+        .iconSprite = gMonIcon_Pottergeist,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 8, SHADOW_SIZE_M)
@@ -1311,9 +1311,9 @@
             gOverworldPalette_Sinistea,
             gShinyOverworldPalette_Sinistea
         )
-        .levelUpLearnset = sPotturgeistLevelUpLearnset,
-        .teachableLearnset = sPotturgeistTeachableLearnset,
-        .eggMoveLearnset = sPotturgeistEggMoveLearnset,
+        .levelUpLearnset = sPottergeistLevelUpLearnset,
+        .teachableLearnset = sPottergeistTeachableLearnset,
+        .eggMoveLearnset = sPottergeistEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_ITEM, ITEM_MOON_STONE, SPECIES_SPECTURN, CONDITIONS({IF_MIN_FRIENDSHIP, 200})}),
     },
 
@@ -1378,7 +1378,7 @@
         )
         .levelUpLearnset = sSpecturnLevelUpLearnset,
         .teachableLearnset = sSpecturnTeachableLearnset,
-        .eggMoveLearnset = sPotturgeistEggMoveLearnset,
+        .eggMoveLearnset = sPottergeistEggMoveLearnset,
     },
 
     [SPECIES_MIMIEGG] =

@@ -256,7 +256,7 @@ Museon uses NanaelJustice’s Earthretha Fakemon Pack battle sprites and menu ic
 | 5 | Patinian Oddish family | Implemented. Fire/Ghost Oddish → Gloom branches into Poison/Ghost Vileplume or Fire/Ghost Bellossom. |
 | 6 | Cinderiolisk and Lithiulisk | Implemented as separate Fire Stone evolutions of Helioptile. The Sun Stone still yields Heliolisk. |
 | 7 | Selket → Selmatek | Implemented. Rock/Poison fossil scorpions evolve at level 39. |
-| 8 | Tuxemon Potturmeist and Potturney | Potturgeist (Ghost/Rock) → Specturn (Ghost/Crystal). Implemented. |
+| 8 | Tuxemon Potturmeist and Potturney | Pottergeist (Ghost/Rock) → Specturn (Ghost/Crystal). Implemented. |
 
 Reserved separately: Earthretha regional Incineroar. Revisit Litten and Torracat with it once a direction is chosen.
 
@@ -434,13 +434,13 @@ Both are Rock/Poison with Technician, Weak Armor and hidden Skill Link. Selket (
 
 Fatal Barb (Poison) and Tombstone (Rock) are 50-power, 100-accuracy contact attacks that raise Attack three stages on a knockout. Selmatek learns Fatal Barb on evolution, Selket at 48 and ordinary Beedrill at 47. Patinian Beedrill is excluded. Both scorpions learn Tombstone at 56. Barb Volley at 32 is a 25-power, 90-accuracy ballistic Poison attack with two to five hits and no poison chance. Radical Blast at 34 retains its existing burn and poison chances.
 
-### Batch 8 — Potturgeist and Specturn (implemented)
+### Batch 8 — Pottergeist and Specturn (implemented)
 
-Use a Moon Stone at 200 or more friendship. Potturgeist playfully hides small objects people leave unattended. Specturn guards entrusted cargo in a crystal urn and can carry it over great distances.
+Use a Moon Stone at 200 or more friendship. Pottergeist playfully hides small objects people leave unattended. Specturn guards entrusted cargo in a crystal urn and can carry it over great distances.
 
 | Species | HP | Atk | Def | SpA | SpD | Spe | BST | Ability 1 | Ability 2 | Hidden |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Potturgeist | 55 | 40 | 90 | 75 | 80 | 40 | 380 | Pickup | Magic Guard | Solid Rock |
+| Pottergeist | 55 | 40 | 90 | 75 | 80 | 40 | 380 | Pickup | Magic Guard | Solid Rock |
 | Specturn | 80 | 60 | 130 | 100 | 120 | 50 | 540 | Safekeeping | Magic Guard | Filter |
 
 **Specturn, the Custodian Pokémon**
@@ -452,6 +452,6 @@ Once entrusted with an object, it will travel hundreds of miles to deliver it sa
 
 **Specturn only** — Cosmic Power, Defog, Meteor Shower, Focusing Lens, additional Crystal moves, Solar Beam by TM, Mirror Shot and Spirit Shackle.
 
-Both learn Ambush at 37 and Metal Burst at 46. Specturn can remember Shelter and learns Focusing Lens on evolution. Potturgeist measures 0.4 m and 2.5 kg. Specturn measures 1.7 m and 12 kg.
+Both learn Ambush at 37 and Metal Burst at 46. Specturn can remember Shelter and learns Focusing Lens on evolution. Pottergeist measures 0.4 m and 2.5 kg. Specturn measures 1.7 m and 12 kg.
 
 **Exclude** item theft, exchange, destruction and flinging moves, Wide Guard, Quick Guard, Ally Switch, Baton Pass, Helping Hand, Follow Me, Body Press, Toxic Spikes, Speed hazards and the new variable-hit Rock attack. Exclude direct and secondary freeze, frostbite, paralysis and sleep effects unless the move is Ghost, Rock or Cosmic.

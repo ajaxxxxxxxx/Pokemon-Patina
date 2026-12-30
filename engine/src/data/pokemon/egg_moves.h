@@ -6922,7 +6922,7 @@ static const u16 sNovixenEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 
-static const u16 sPotturgeistEggMoveLearnset[] = {
+static const u16 sPottergeistEggMoveLearnset[] = {
     MOVE_TRICK_ROOM,
     MOVE_CURSE,
     MOVE_NIGHT_SHADE,

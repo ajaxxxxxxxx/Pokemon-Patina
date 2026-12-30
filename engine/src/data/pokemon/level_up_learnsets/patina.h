@@ -291,7 +291,7 @@ static const struct LevelUpMove sProvixenLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const struct LevelUpMove sPotturgeistLevelUpLearnset[] = {
+static const struct LevelUpMove sPottergeistLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 4, MOVE_ROCK_THROW),
