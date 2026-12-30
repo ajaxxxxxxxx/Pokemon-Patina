@@ -633,3 +633,63 @@ const u16 gObjectEventPic_PidgeyOld[] = INCGFX_U16("graphics/object_events/pics/
 const u16 gObjectEventPic_ClefairyOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/clefairy.png", ".4bpp", "-mwidth 2 -mheight 2");
 
 #endif // IS_FRLG
+
+const u32 gObjectEventPic_AquaBwAceTrainerF[] = INCGFX_U32("graphics/object_events/pics/people/aqua_bw_ace_trainer_f.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_AquaBwAceTrainerF[] = INCGFX_U16("graphics/object_events/pics/people/aqua_bw_ace_trainer_f.png", ".gbapal");
+
+const u32 gObjectEventPic_AquaBwAceTrainerM[] = INCGFX_U32("graphics/object_events/pics/people/aqua_bw_ace_trainer_m.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AquaBwAceTrainerM[] = INCGFX_U16("graphics/object_events/pics/people/aqua_bw_ace_trainer_m.png", ".gbapal");
+
+const u32 gObjectEventPic_AquaGen4BreederF[] = INCGFX_U32("graphics/object_events/pics/people/aqua_gen4_breeder_f.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AquaGen4BreederF[] = INCGFX_U16("graphics/object_events/pics/people/aqua_gen4_breeder_f.png", ".gbapal");
+
+const u32 gObjectEventPic_AquaGen4BreederM[] = INCGFX_U32("graphics/object_events/pics/people/aqua_gen4_breeder_m.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AquaGen4BreederM[] = INCGFX_U16("graphics/object_events/pics/people/aqua_gen4_breeder_m.png", ".gbapal");
+
+const u32 gObjectEventPic_AquaHexmaniacObject[] = INCGFX_U32("graphics/object_events/pics/people/aqua_hexmaniac_object.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AquaHexmaniacObject[] = INCGFX_U16("graphics/object_events/pics/people/aqua_hexmaniac_object.png", ".gbapal");
+
+const u32 gObjectEventPic_AquaOldMan[] = INCGFX_U32("graphics/object_events/pics/people/aqua_old_man.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AquaOldMan[] = INCGFX_U16("graphics/object_events/pics/people/aqua_old_man.png", ".gbapal");
+
+const u32 gObjectEventPic_AquaShoveldude[] = INCGFX_U32("graphics/object_events/pics/people/aqua_shoveldude.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AquaShoveldude[] = INCGFX_U16("graphics/object_events/pics/people/aqua_shoveldude.png", ".gbapal");
+
+const u32 gObjectEventPic_AquaLittleGirl[] = INCGFX_U32("graphics/object_events/pics/people/aqua_little_girl.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AquaLittleGirl[] = INCGFX_U16("graphics/object_events/pics/people/aqua_little_girl.png", ".gbapal");
+
+const u32 gObjectEventPic_AquaScoutF[] = INCGFX_U32("graphics/object_events/pics/people/aqua_scout_f.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AquaScoutF[] = INCGFX_U16("graphics/object_events/pics/people/aqua_scout_f.png", ".gbapal");
+
+const u32 gObjectEventPic_AquaScoutM[] = INCGFX_U32("graphics/object_events/pics/people/aqua_scout_m.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AquaScoutM[] = INCGFX_U16("graphics/object_events/pics/people/aqua_scout_m.png", ".gbapal");
+
+const u32 gObjectEventPic_AquaHexManiac[] = INCGFX_U32("graphics/object_events/pics/people/aqua_hex_maniac.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_AquaHexManiac[] = INCGFX_U16("graphics/object_events/pics/people/aqua_hex_maniac.png", ".gbapal");
+
+const u32 gObjectEventPic_AquaGateGuard[] = INCGFX_U32("graphics/object_events/pics/people/aqua_gate_guard.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AquaGateGuard[] = INCGFX_U16("graphics/object_events/pics/people/aqua_gate_guard.png", ".gbapal");
+
+const u32 gObjectEventPic_AquaIdol[] = INCGFX_U32("graphics/object_events/pics/people/aqua_idol.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AquaIdol[] = INCGFX_U16("graphics/object_events/pics/people/aqua_idol.png", ".gbapal");
+
+const u32 gObjectEventPic_AquaNurseM[] = INCGFX_U32("graphics/object_events/pics/people/aqua_nurse_m.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AquaNurseM[] = INCGFX_U16("graphics/object_events/pics/people/aqua_nurse_m.png", ".gbapal");
+
+const u32 gObjectEventPic_AquaOfficerF[] = INCGFX_U32("graphics/object_events/pics/people/aqua_officer_f.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AquaOfficerF[] = INCGFX_U16("graphics/object_events/pics/people/aqua_officer_f.png", ".gbapal");
+
+const u32 gObjectEventPic_AquaOfficerM[] = INCGFX_U32("graphics/object_events/pics/people/aqua_officer_m.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AquaOfficerM[] = INCGFX_U16("graphics/object_events/pics/people/aqua_officer_m.png", ".gbapal");
+
+const u32 gObjectEventPic_PatinaZephyreonNormal[] = INCGFX_U32("graphics/pokemon/zephyreon/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_PatinaZephyreonNormal[] = INCGFX_U16("graphics/pokemon/zephyreon/overworld_normal.pal", ".gbapal");
+
+const u32 gObjectEventPic_PatinaZephyreonShiny[] = INCGFX_U32("graphics/pokemon/zephyreon/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_PatinaZephyreonShiny[] = INCGFX_U16("graphics/pokemon/zephyreon/overworld_shiny.pal", ".gbapal");
+
+const u32 gObjectEventPic_PatinaFerreonNormal[] = INCGFX_U32("graphics/pokemon/ferreon/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_PatinaFerreonNormal[] = INCGFX_U16("graphics/pokemon/ferreon/overworld_normal.pal", ".gbapal");
+
+const u32 gObjectEventPic_PatinaFerreonShiny[] = INCGFX_U32("graphics/pokemon/ferreon/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_PatinaFerreonShiny[] = INCGFX_U16("graphics/pokemon/ferreon/overworld_shiny.pal", ".gbapal");

@@ -1218,3 +1218,14 @@ Space Meteor — Rahtak, TheDeadHeroAlistair, Serg!o, Remy, Fangking Omega, Kyle
 Fence — KyuZee. Greenery — FM, Zeikaro, ported by Rahtak.
 Objects and plants — Oomer. Furniture — yoshord.
 Snow — Droid779. Dripstone Cave, stairs and trees — Roger Wrightshoe (gray ninja).
+
+
+Team Aqua expansion — https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/4c859ae0ce6acab0bcb213858c5d3414f2c10f89
+Original credits remain with contributors. See assets/team-aqua/characters/README.md for individual source paths.
+Overworld and trainer art — Kasen, ShinyDragonHunter (Josh), ryuujiryu (Ryuuji).
+Additional overworld sprites — PurrfectDoodle (Eva), aveontrainer, redtruth.
+Trainer portraits — Estellar, Francis III (criminediguerra), Gygablastre and Ringloom, Nico, PurrfectDoodle (Eva), RafaelSanna, mudskip.
+Small ember particle — Oome. Used for the default small ember animation graphics and palette.
+Voluptuas Collected Tilesets — sheet 3 Kyledove, Skillmen, Loreena. Sheet 11 Kyle-Dove and Sagaxxy. Sheet 12 Spherical Ice. Sheet 13 Kyledove, Newtiteuf, Thegreatblaid. Sheet 14 Rayquaza-dot. Sheet 19 peekeychew.
+Greenery — Roger Wrightshoe (gray ninja).
+Patina adapted frame order, sizes and indexed palettes. Map art was cropped, sliced and repacked for Emerald.

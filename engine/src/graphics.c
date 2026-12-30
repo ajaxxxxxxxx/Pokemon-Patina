@@ -415,8 +415,8 @@ const u32 gBattleAnimSpriteGfx_Leer[] = INCGFX_U32("graphics/battle_anims/sprite
 const u16 gBattleAnimSpritePal_BlueBurst[] = INCGFX_U16("graphics/battle_anims/sprites/blue_burst.png", ".gbapal");
 const u32 gBattleAnimSpriteGfx_BlueBurst[] = INCGFX_U32("graphics/battle_anims/sprites/blue_burst.png", ".4bpp.smol");
 
-const u32 gBattleAnimSpriteGfx_SmallEmber[] = INCGFX_U32("graphics/battle_anims/sprites/small_ember.png", ".4bpp.smol");
-const u16 gBattleAnimSpritePal_SmallEmber[] = INCGFX_U16("graphics/battle_anims/sprites/small_ember.png", ".gbapal");
+const u32 gBattleAnimSpriteGfx_SmallEmber[] = INCGFX_U32("graphics/battle_anims/sprites/aqua_small_ember.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_SmallEmber[] = INCGFX_U16("graphics/battle_anims/sprites/aqua_small_ember.png", ".gbapal");
 
 const u32 gBattleAnimSpriteGfx_GraySmoke[] = INCGFX_U32("graphics/battle_anims/sprites/gray_smoke.png", ".4bpp.smol");
 const u16 gBattleAnimSpritePal_GraySmoke[] = INCGFX_U16("graphics/battle_anims/sprites/gray_smoke.png", ".gbapal");

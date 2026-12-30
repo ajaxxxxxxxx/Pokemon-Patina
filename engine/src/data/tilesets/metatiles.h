@@ -12,6 +12,132 @@ const u16 gMetatileAttributes_General[] = INCBIN_U16("data/tilesets/primary/gene
 const u16 gMetatiles_Petalburg[] = INCBIN_U16("data/tilesets/secondary/petalburg/metatiles.bin");
 const u16 gMetatileAttributes_Petalburg[] = INCBIN_U16("data/tilesets/secondary/petalburg/metatile_attributes.bin");
 
+const u16 gMetatiles_AquaCavern1[] = INCBIN_U16("data/tilesets/secondary/aqua_cavern_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaCavern1[] = INCBIN_U16("data/tilesets/secondary/aqua_cavern_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaFarm1[] = INCBIN_U16("data/tilesets/secondary/aqua_farm_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaFarm1[] = INCBIN_U16("data/tilesets/secondary/aqua_farm_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaGarden1[] = INCBIN_U16("data/tilesets/secondary/aqua_garden_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaGarden1[] = INCBIN_U16("data/tilesets/secondary/aqua_garden_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaGarden2[] = INCBIN_U16("data/tilesets/secondary/aqua_garden_2/metatiles.bin");
+const u16 gMetatileAttributes_AquaGarden2[] = INCBIN_U16("data/tilesets/secondary/aqua_garden_2/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaGarden3[] = INCBIN_U16("data/tilesets/secondary/aqua_garden_3/metatiles.bin");
+const u16 gMetatileAttributes_AquaGarden3[] = INCBIN_U16("data/tilesets/secondary/aqua_garden_3/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaGarden4[] = INCBIN_U16("data/tilesets/secondary/aqua_garden_4/metatiles.bin");
+const u16 gMetatileAttributes_AquaGarden4[] = INCBIN_U16("data/tilesets/secondary/aqua_garden_4/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaGarden5[] = INCBIN_U16("data/tilesets/secondary/aqua_garden_5/metatiles.bin");
+const u16 gMetatileAttributes_AquaGarden5[] = INCBIN_U16("data/tilesets/secondary/aqua_garden_5/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaLava1[] = INCBIN_U16("data/tilesets/secondary/aqua_lava_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaLava1[] = INCBIN_U16("data/tilesets/secondary/aqua_lava_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaLava2[] = INCBIN_U16("data/tilesets/secondary/aqua_lava_2/metatiles.bin");
+const u16 gMetatileAttributes_AquaLava2[] = INCBIN_U16("data/tilesets/secondary/aqua_lava_2/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons1[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons1[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons2[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_2/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons2[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_2/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons3[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_3/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons3[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_3/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons4[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_4/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons4[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_4/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons5[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_5/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons5[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_5/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons6[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_6/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons6[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_6/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons7[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_7/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons7[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_7/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons8[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_8/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons8[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_8/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons9[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_9/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons9[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_9/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons10[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_10/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons10[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_10/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons11[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_11/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons11[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_11/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons12[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_12/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons12[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_12/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons13[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_13/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons13[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_13/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons14[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_14/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons14[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_14/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons15[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_15/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons15[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_15/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons16[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_16/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons16[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_16/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons17[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_17/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons17[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_17/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons18[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_18/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons18[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_18/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons19[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_19/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons19[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_19/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons20[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_20/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons20[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_20/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons21[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_21/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons21[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_21/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons22[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_22/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons22[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_22/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons23[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_23/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons23[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_23/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaSeasons24[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_24/metatiles.bin");
+const u16 gMetatileAttributes_AquaSeasons24[] = INCBIN_U16("data/tilesets/secondary/aqua_seasons_24/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaShore1[] = INCBIN_U16("data/tilesets/secondary/aqua_shore_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaShore1[] = INCBIN_U16("data/tilesets/secondary/aqua_shore_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaWilds1[] = INCBIN_U16("data/tilesets/secondary/aqua_wilds_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaWilds1[] = INCBIN_U16("data/tilesets/secondary/aqua_wilds_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaWilds2[] = INCBIN_U16("data/tilesets/secondary/aqua_wilds_2/metatiles.bin");
+const u16 gMetatileAttributes_AquaWilds2[] = INCBIN_U16("data/tilesets/secondary/aqua_wilds_2/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaWilds3[] = INCBIN_U16("data/tilesets/secondary/aqua_wilds_3/metatiles.bin");
+const u16 gMetatileAttributes_AquaWilds3[] = INCBIN_U16("data/tilesets/secondary/aqua_wilds_3/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaWorkshop1[] = INCBIN_U16("data/tilesets/secondary/aqua_workshop_1/metatiles.bin");
+const u16 gMetatileAttributes_AquaWorkshop1[] = INCBIN_U16("data/tilesets/secondary/aqua_workshop_1/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaWorkshop2[] = INCBIN_U16("data/tilesets/secondary/aqua_workshop_2/metatiles.bin");
+const u16 gMetatileAttributes_AquaWorkshop2[] = INCBIN_U16("data/tilesets/secondary/aqua_workshop_2/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaWorkshop3[] = INCBIN_U16("data/tilesets/secondary/aqua_workshop_3/metatiles.bin");
+const u16 gMetatileAttributes_AquaWorkshop3[] = INCBIN_U16("data/tilesets/secondary/aqua_workshop_3/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaWorkshop4[] = INCBIN_U16("data/tilesets/secondary/aqua_workshop_4/metatiles.bin");
+const u16 gMetatileAttributes_AquaWorkshop4[] = INCBIN_U16("data/tilesets/secondary/aqua_workshop_4/metatile_attributes.bin");
+
+const u16 gMetatiles_AquaWorkshop5[] = INCBIN_U16("data/tilesets/secondary/aqua_workshop_5/metatiles.bin");
+const u16 gMetatileAttributes_AquaWorkshop5[] = INCBIN_U16("data/tilesets/secondary/aqua_workshop_5/metatile_attributes.bin");
+
 const u16 gMetatiles_AquaClearsewer1[] = INCBIN_U16("data/tilesets/secondary/aqua_clearsewer_1/metatiles.bin");
 const u16 gMetatileAttributes_AquaClearsewer1[] = INCBIN_U16("data/tilesets/secondary/aqua_clearsewer_1/metatile_attributes.bin");
 

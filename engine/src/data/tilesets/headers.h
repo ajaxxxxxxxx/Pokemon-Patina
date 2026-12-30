@@ -52,6 +52,468 @@ const struct Tileset gTileset_Petalburg =
     .callback = InitTilesetAnim_Petalburg,
 };
 
+const struct Tileset gTileset_AquaCavern1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaCavern1,
+    .palettes = gTilesetPalettes_AquaCavern1,
+    .metatiles = gMetatiles_AquaCavern1,
+    .metatileAttributes = gMetatileAttributes_AquaCavern1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaFarm1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaFarm1,
+    .palettes = gTilesetPalettes_AquaFarm1,
+    .metatiles = gMetatiles_AquaFarm1,
+    .metatileAttributes = gMetatileAttributes_AquaFarm1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaGarden1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaGarden1,
+    .palettes = gTilesetPalettes_AquaGarden1,
+    .metatiles = gMetatiles_AquaGarden1,
+    .metatileAttributes = gMetatileAttributes_AquaGarden1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaGarden2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaGarden2,
+    .palettes = gTilesetPalettes_AquaGarden2,
+    .metatiles = gMetatiles_AquaGarden2,
+    .metatileAttributes = gMetatileAttributes_AquaGarden2,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaGarden3 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaGarden3,
+    .palettes = gTilesetPalettes_AquaGarden3,
+    .metatiles = gMetatiles_AquaGarden3,
+    .metatileAttributes = gMetatileAttributes_AquaGarden3,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaGarden4 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaGarden4,
+    .palettes = gTilesetPalettes_AquaGarden4,
+    .metatiles = gMetatiles_AquaGarden4,
+    .metatileAttributes = gMetatileAttributes_AquaGarden4,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaGarden5 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaGarden5,
+    .palettes = gTilesetPalettes_AquaGarden5,
+    .metatiles = gMetatiles_AquaGarden5,
+    .metatileAttributes = gMetatileAttributes_AquaGarden5,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaLava1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaLava1,
+    .palettes = gTilesetPalettes_AquaLava1,
+    .metatiles = gMetatiles_AquaLava1,
+    .metatileAttributes = gMetatileAttributes_AquaLava1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaLava2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaLava2,
+    .palettes = gTilesetPalettes_AquaLava2,
+    .metatiles = gMetatiles_AquaLava2,
+    .metatileAttributes = gMetatileAttributes_AquaLava2,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons1,
+    .palettes = gTilesetPalettes_AquaSeasons1,
+    .metatiles = gMetatiles_AquaSeasons1,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons2,
+    .palettes = gTilesetPalettes_AquaSeasons2,
+    .metatiles = gMetatiles_AquaSeasons2,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons2,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons3 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons3,
+    .palettes = gTilesetPalettes_AquaSeasons3,
+    .metatiles = gMetatiles_AquaSeasons3,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons3,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons4 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons4,
+    .palettes = gTilesetPalettes_AquaSeasons4,
+    .metatiles = gMetatiles_AquaSeasons4,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons4,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons5 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons5,
+    .palettes = gTilesetPalettes_AquaSeasons5,
+    .metatiles = gMetatiles_AquaSeasons5,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons5,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons6 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons6,
+    .palettes = gTilesetPalettes_AquaSeasons6,
+    .metatiles = gMetatiles_AquaSeasons6,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons6,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons7 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons7,
+    .palettes = gTilesetPalettes_AquaSeasons7,
+    .metatiles = gMetatiles_AquaSeasons7,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons7,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons8 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons8,
+    .palettes = gTilesetPalettes_AquaSeasons8,
+    .metatiles = gMetatiles_AquaSeasons8,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons8,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons9 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons9,
+    .palettes = gTilesetPalettes_AquaSeasons9,
+    .metatiles = gMetatiles_AquaSeasons9,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons9,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons10 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons10,
+    .palettes = gTilesetPalettes_AquaSeasons10,
+    .metatiles = gMetatiles_AquaSeasons10,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons10,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons11 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons11,
+    .palettes = gTilesetPalettes_AquaSeasons11,
+    .metatiles = gMetatiles_AquaSeasons11,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons11,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons12 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons12,
+    .palettes = gTilesetPalettes_AquaSeasons12,
+    .metatiles = gMetatiles_AquaSeasons12,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons12,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons13 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons13,
+    .palettes = gTilesetPalettes_AquaSeasons13,
+    .metatiles = gMetatiles_AquaSeasons13,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons13,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons14 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons14,
+    .palettes = gTilesetPalettes_AquaSeasons14,
+    .metatiles = gMetatiles_AquaSeasons14,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons14,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons15 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons15,
+    .palettes = gTilesetPalettes_AquaSeasons15,
+    .metatiles = gMetatiles_AquaSeasons15,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons15,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons16 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons16,
+    .palettes = gTilesetPalettes_AquaSeasons16,
+    .metatiles = gMetatiles_AquaSeasons16,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons16,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons17 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons17,
+    .palettes = gTilesetPalettes_AquaSeasons17,
+    .metatiles = gMetatiles_AquaSeasons17,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons17,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons18 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons18,
+    .palettes = gTilesetPalettes_AquaSeasons18,
+    .metatiles = gMetatiles_AquaSeasons18,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons18,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons19 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons19,
+    .palettes = gTilesetPalettes_AquaSeasons19,
+    .metatiles = gMetatiles_AquaSeasons19,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons19,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons20 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons20,
+    .palettes = gTilesetPalettes_AquaSeasons20,
+    .metatiles = gMetatiles_AquaSeasons20,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons20,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons21 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons21,
+    .palettes = gTilesetPalettes_AquaSeasons21,
+    .metatiles = gMetatiles_AquaSeasons21,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons21,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons22 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons22,
+    .palettes = gTilesetPalettes_AquaSeasons22,
+    .metatiles = gMetatiles_AquaSeasons22,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons22,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons23 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons23,
+    .palettes = gTilesetPalettes_AquaSeasons23,
+    .metatiles = gMetatiles_AquaSeasons23,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons23,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaSeasons24 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaSeasons24,
+    .palettes = gTilesetPalettes_AquaSeasons24,
+    .metatiles = gMetatiles_AquaSeasons24,
+    .metatileAttributes = gMetatileAttributes_AquaSeasons24,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaShore1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaShore1,
+    .palettes = gTilesetPalettes_AquaShore1,
+    .metatiles = gMetatiles_AquaShore1,
+    .metatileAttributes = gMetatileAttributes_AquaShore1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaWilds1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaWilds1,
+    .palettes = gTilesetPalettes_AquaWilds1,
+    .metatiles = gMetatiles_AquaWilds1,
+    .metatileAttributes = gMetatileAttributes_AquaWilds1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaWilds2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaWilds2,
+    .palettes = gTilesetPalettes_AquaWilds2,
+    .metatiles = gMetatiles_AquaWilds2,
+    .metatileAttributes = gMetatileAttributes_AquaWilds2,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaWilds3 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaWilds3,
+    .palettes = gTilesetPalettes_AquaWilds3,
+    .metatiles = gMetatiles_AquaWilds3,
+    .metatileAttributes = gMetatileAttributes_AquaWilds3,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaWorkshop1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaWorkshop1,
+    .palettes = gTilesetPalettes_AquaWorkshop1,
+    .metatiles = gMetatiles_AquaWorkshop1,
+    .metatileAttributes = gMetatileAttributes_AquaWorkshop1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaWorkshop2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaWorkshop2,
+    .palettes = gTilesetPalettes_AquaWorkshop2,
+    .metatiles = gMetatiles_AquaWorkshop2,
+    .metatileAttributes = gMetatileAttributes_AquaWorkshop2,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaWorkshop3 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaWorkshop3,
+    .palettes = gTilesetPalettes_AquaWorkshop3,
+    .metatiles = gMetatiles_AquaWorkshop3,
+    .metatileAttributes = gMetatileAttributes_AquaWorkshop3,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaWorkshop4 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaWorkshop4,
+    .palettes = gTilesetPalettes_AquaWorkshop4,
+    .metatiles = gMetatiles_AquaWorkshop4,
+    .metatileAttributes = gMetatileAttributes_AquaWorkshop4,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AquaWorkshop5 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AquaWorkshop5,
+    .palettes = gTilesetPalettes_AquaWorkshop5,
+    .metatiles = gMetatiles_AquaWorkshop5,
+    .metatileAttributes = gMetatileAttributes_AquaWorkshop5,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_AquaClearsewer1 =
 {
     .isCompressed = TRUE,

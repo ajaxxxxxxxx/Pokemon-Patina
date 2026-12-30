@@ -588,8 +588,74 @@ const u16 gTrainerPalette_Hemlock[] = INCGFX_U16("graphics/trainers/front_pics/p
 const u32 gTrainerFrontPic_Mangrove[] = INCGFX_U32("graphics/trainers/front_pics/professor_mangrove.png", ".4bpp.smol");
 const u16 gTrainerPalette_Mangrove[] = INCGFX_U16("graphics/trainers/front_pics/professor_mangrove.png", ".gbapal");
 
+const u32 gTrainerFrontPic_AquaHexManiac[] = INCGFX_U32("graphics/trainers/front_pics/aqua_hex_maniac.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaHexManiac[] = INCGFX_U16("graphics/trainers/front_pics/aqua_hex_maniac.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaSoldier[] = INCGFX_U32("graphics/trainers/front_pics/aqua_soldier.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaSoldier[] = INCGFX_U16("graphics/trainers/front_pics/aqua_soldier.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaHooligan1[] = INCGFX_U32("graphics/trainers/front_pics/aqua_hooligan_1.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaHooligan1[] = INCGFX_U16("graphics/trainers/front_pics/aqua_hooligan_1.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaHooligan2[] = INCGFX_U32("graphics/trainers/front_pics/aqua_hooligan_2.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaHooligan2[] = INCGFX_U16("graphics/trainers/front_pics/aqua_hooligan_2.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaMedium[] = INCGFX_U32("graphics/trainers/front_pics/aqua_medium.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaMedium[] = INCGFX_U16("graphics/trainers/front_pics/aqua_medium.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaHexmaniacFrontpic[] = INCGFX_U32("graphics/trainers/front_pics/aqua_hexmaniac_frontpic.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaHexmaniacFrontpic[] = INCGFX_U16("graphics/trainers/front_pics/aqua_hexmaniac_frontpic.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaHexmaniacFrontpicV2[] = INCGFX_U32("graphics/trainers/front_pics/aqua_hexmaniac_frontpic_v2.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaHexmaniacFrontpicV2[] = INCGFX_U16("graphics/trainers/front_pics/aqua_hexmaniac_frontpic_v2.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaTrainerBwAceTrainerF[] = INCGFX_U32("graphics/trainers/front_pics/aqua_trainer_bw_ace_trainer_f.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaTrainerBwAceTrainerF[] = INCGFX_U16("graphics/trainers/front_pics/aqua_trainer_bw_ace_trainer_f.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaTrainerBwAceTrainerM[] = INCGFX_U32("graphics/trainers/front_pics/aqua_trainer_bw_ace_trainer_m.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaTrainerBwAceTrainerM[] = INCGFX_U16("graphics/trainers/front_pics/aqua_trainer_bw_ace_trainer_m.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaBuilder[] = INCGFX_U32("graphics/trainers/front_pics/aqua_builder.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaBuilder[] = INCGFX_U16("graphics/trainers/front_pics/aqua_builder.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaDevonEmployee[] = INCGFX_U32("graphics/trainers/front_pics/aqua_devon_employee.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaDevonEmployee[] = INCGFX_U16("graphics/trainers/front_pics/aqua_devon_employee.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaMiner[] = INCGFX_U32("graphics/trainers/front_pics/aqua_miner.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaMiner[] = INCGFX_U16("graphics/trainers/front_pics/aqua_miner.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaKimonoGirl[] = INCGFX_U32("graphics/trainers/front_pics/aqua_kimono_girl.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaKimonoGirl[] = INCGFX_U16("graphics/trainers/front_pics/aqua_kimono_girl.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaPunk[] = INCGFX_U32("graphics/trainers/front_pics/aqua_punk.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaPunk[] = INCGFX_U16("graphics/trainers/front_pics/aqua_punk.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaLittleGirl[] = INCGFX_U32("graphics/trainers/front_pics/aqua_little_girl.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaLittleGirl[] = INCGFX_U16("graphics/trainers/front_pics/aqua_little_girl.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaScoutF[] = INCGFX_U32("graphics/trainers/front_pics/aqua_scout_f.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaScoutF[] = INCGFX_U16("graphics/trainers/front_pics/aqua_scout_f.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaScoutM[] = INCGFX_U32("graphics/trainers/front_pics/aqua_scout_m.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaScoutM[] = INCGFX_U16("graphics/trainers/front_pics/aqua_scout_m.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaLass[] = INCGFX_U32("graphics/trainers/front_pics/aqua_lass.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaLass[] = INCGFX_U16("graphics/trainers/front_pics/aqua_lass.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaYoungster[] = INCGFX_U32("graphics/trainers/front_pics/aqua_youngster.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaYoungster[] = INCGFX_U16("graphics/trainers/front_pics/aqua_youngster.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaNurse[] = INCGFX_U32("graphics/trainers/front_pics/aqua_nurse.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaNurse[] = INCGFX_U16("graphics/trainers/front_pics/aqua_nurse.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaPsychicf[] = INCGFX_U32("graphics/trainers/front_pics/aqua_psychicf.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaPsychicf[] = INCGFX_U16("graphics/trainers/front_pics/aqua_psychicf.png", ".gbapal");
+const u32 gTrainerFrontPic_AquaPsychicm[] = INCGFX_U32("graphics/trainers/front_pics/aqua_psychicm.png", ".4bpp.smol");
+const u16 gTrainerPalette_AquaPsychicm[] = INCGFX_U16("graphics/trainers/front_pics/aqua_psychicm.png", ".gbapal");
 const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
 {
+    [TRAINER_PIC_AQUA_PSYCHICM] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaPsychicm, gTrainerPalette_AquaPsychicm) },
+    [TRAINER_PIC_AQUA_PSYCHICF] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaPsychicf, gTrainerPalette_AquaPsychicf) },
+    [TRAINER_PIC_AQUA_NURSE] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaNurse, gTrainerPalette_AquaNurse) },
+    [TRAINER_PIC_AQUA_YOUNGSTER] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaYoungster, gTrainerPalette_AquaYoungster) },
+    [TRAINER_PIC_AQUA_LASS] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaLass, gTrainerPalette_AquaLass) },
+    [TRAINER_PIC_AQUA_SCOUT_M] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaScoutM, gTrainerPalette_AquaScoutM) },
+    [TRAINER_PIC_AQUA_SCOUT_F] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaScoutF, gTrainerPalette_AquaScoutF) },
+    [TRAINER_PIC_AQUA_LITTLE_GIRL] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaLittleGirl, gTrainerPalette_AquaLittleGirl) },
+    [TRAINER_PIC_AQUA_PUNK] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaPunk, gTrainerPalette_AquaPunk) },
+    [TRAINER_PIC_AQUA_KIMONO_GIRL] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaKimonoGirl, gTrainerPalette_AquaKimonoGirl) },
+    [TRAINER_PIC_AQUA_MINER] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaMiner, gTrainerPalette_AquaMiner) },
+    [TRAINER_PIC_AQUA_DEVON_EMPLOYEE] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaDevonEmployee, gTrainerPalette_AquaDevonEmployee) },
+    [TRAINER_PIC_AQUA_BUILDER] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaBuilder, gTrainerPalette_AquaBuilder) },
+    [TRAINER_PIC_AQUA_TRAINER_BW_ACE_TRAINER_M] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaTrainerBwAceTrainerM, gTrainerPalette_AquaTrainerBwAceTrainerM) },
+    [TRAINER_PIC_AQUA_TRAINER_BW_ACE_TRAINER_F] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaTrainerBwAceTrainerF, gTrainerPalette_AquaTrainerBwAceTrainerF) },
+    [TRAINER_PIC_AQUA_HEXMANIAC_FRONTPIC_V2] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaHexmaniacFrontpicV2, gTrainerPalette_AquaHexmaniacFrontpicV2) },
+    [TRAINER_PIC_AQUA_HEXMANIAC_FRONTPIC] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaHexmaniacFrontpic, gTrainerPalette_AquaHexmaniacFrontpic) },
+    [TRAINER_PIC_AQUA_MEDIUM] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaMedium, gTrainerPalette_AquaMedium) },
+    [TRAINER_PIC_AQUA_HOOLIGAN_2] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaHooligan2, gTrainerPalette_AquaHooligan2) },
+    [TRAINER_PIC_AQUA_HOOLIGAN_1] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaHooligan1, gTrainerPalette_AquaHooligan1) },
+    [TRAINER_PIC_AQUA_SOLDIER] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaSoldier, gTrainerPalette_AquaSoldier) },
+    [TRAINER_PIC_AQUA_HEX_MANIAC] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaHexManiac, gTrainerPalette_AquaHexManiac) },
     [TRAINER_PIC_PROFESSOR_HEMLOCK] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Hemlock, gTrainerPalette_Hemlock) },
     [TRAINER_PIC_PROFESSOR_MANGROVE] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Mangrove, gTrainerPalette_Mangrove) },
     [TRAINER_PIC_NONE] =

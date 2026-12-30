@@ -2494,3 +2494,115 @@ static const struct SpriteFrameImage sPicTable_MomFrlg[] = {
 };
 
 #endif // IS_FRLG
+
+static const struct SpriteFrameImage sPicTable_AquaBwAceTrainerF[] = {
+    overworld_ascending_frames(gObjectEventPic_AquaBwAceTrainerF, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_AquaBwAceTrainerM[] = {
+    overworld_ascending_frames(gObjectEventPic_AquaBwAceTrainerM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_AquaGen4BreederF[] = {
+    overworld_ascending_frames(gObjectEventPic_AquaGen4BreederF, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_AquaGen4BreederM[] = {
+    overworld_ascending_frames(gObjectEventPic_AquaGen4BreederM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_AquaHexmaniacObject[] = {
+    overworld_ascending_frames(gObjectEventPic_AquaHexmaniacObject, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_AquaOldMan[] = {
+    overworld_ascending_frames(gObjectEventPic_AquaOldMan, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_AquaShoveldude[] = {
+    overworld_ascending_frames(gObjectEventPic_AquaShoveldude, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_AquaLittleGirl[] = {
+    overworld_ascending_frames(gObjectEventPic_AquaLittleGirl, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_AquaScoutF[] = {
+    overworld_ascending_frames(gObjectEventPic_AquaScoutF, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_AquaScoutM[] = {
+    overworld_ascending_frames(gObjectEventPic_AquaScoutM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_AquaHexManiac[] = {
+    overworld_ascending_frames(gObjectEventPic_AquaHexManiac, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_AquaGateGuard[] = {
+    overworld_ascending_frames(gObjectEventPic_AquaGateGuard, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_AquaIdol[] = {
+    overworld_ascending_frames(gObjectEventPic_AquaIdol, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_AquaNurseM[] = {
+    overworld_ascending_frames(gObjectEventPic_AquaNurseM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_AquaOfficerF[] = {
+    overworld_ascending_frames(gObjectEventPic_AquaOfficerF, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_AquaOfficerM[] = {
+    overworld_ascending_frames(gObjectEventPic_AquaOfficerM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_PatinaZephyreonNormal[] = {
+    overworld_frame(gObjectEventPic_PatinaZephyreonNormal, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PatinaZephyreonNormal, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PatinaZephyreonNormal, 4, 4, 4),
+    overworld_frame(gObjectEventPic_PatinaZephyreonNormal, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PatinaZephyreonNormal, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PatinaZephyreonNormal, 4, 4, 3),
+    overworld_frame(gObjectEventPic_PatinaZephyreonNormal, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PatinaZephyreonNormal, 4, 4, 5),
+    overworld_frame(gObjectEventPic_PatinaZephyreonNormal, 4, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_PatinaZephyreonShiny[] = {
+    overworld_frame(gObjectEventPic_PatinaZephyreonShiny, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PatinaZephyreonShiny, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PatinaZephyreonShiny, 4, 4, 4),
+    overworld_frame(gObjectEventPic_PatinaZephyreonShiny, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PatinaZephyreonShiny, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PatinaZephyreonShiny, 4, 4, 3),
+    overworld_frame(gObjectEventPic_PatinaZephyreonShiny, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PatinaZephyreonShiny, 4, 4, 5),
+    overworld_frame(gObjectEventPic_PatinaZephyreonShiny, 4, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_PatinaFerreonNormal[] = {
+    overworld_frame(gObjectEventPic_PatinaFerreonNormal, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PatinaFerreonNormal, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PatinaFerreonNormal, 4, 4, 4),
+    overworld_frame(gObjectEventPic_PatinaFerreonNormal, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PatinaFerreonNormal, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PatinaFerreonNormal, 4, 4, 3),
+    overworld_frame(gObjectEventPic_PatinaFerreonNormal, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PatinaFerreonNormal, 4, 4, 5),
+    overworld_frame(gObjectEventPic_PatinaFerreonNormal, 4, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_PatinaFerreonShiny[] = {
+    overworld_frame(gObjectEventPic_PatinaFerreonShiny, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PatinaFerreonShiny, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PatinaFerreonShiny, 4, 4, 4),
+    overworld_frame(gObjectEventPic_PatinaFerreonShiny, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PatinaFerreonShiny, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PatinaFerreonShiny, 4, 4, 3),
+    overworld_frame(gObjectEventPic_PatinaFerreonShiny, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PatinaFerreonShiny, 4, 4, 5),
+    overworld_frame(gObjectEventPic_PatinaFerreonShiny, 4, 4, 4),
+};

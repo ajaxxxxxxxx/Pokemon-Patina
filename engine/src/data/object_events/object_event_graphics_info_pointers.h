@@ -401,7 +401,47 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvi
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvilleOldMan2;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree;
 
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaBwAceTrainerF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaBwAceTrainerM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaGen4BreederF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaGen4BreederM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaHexmaniacObject;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaOldMan;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaShoveldude;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaLittleGirl;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaScoutF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaScoutM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaHexManiac;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaGateGuard;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaIdol;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaNurseM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaOfficerF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaOfficerM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PatinaZephyreonNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PatinaZephyreonShiny;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PatinaFerreonNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PatinaFerreonShiny;
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
+    [OBJ_EVENT_GFX_PATINA_FERREON_SHINY] = &gObjectEventGraphicsInfo_PatinaFerreonShiny,
+    [OBJ_EVENT_GFX_PATINA_FERREON_NORMAL] = &gObjectEventGraphicsInfo_PatinaFerreonNormal,
+    [OBJ_EVENT_GFX_PATINA_ZEPHYREON_SHINY] = &gObjectEventGraphicsInfo_PatinaZephyreonShiny,
+    [OBJ_EVENT_GFX_PATINA_ZEPHYREON_NORMAL] = &gObjectEventGraphicsInfo_PatinaZephyreonNormal,
+    [OBJ_EVENT_GFX_AQUA_OFFICER_M] = &gObjectEventGraphicsInfo_AquaOfficerM,
+    [OBJ_EVENT_GFX_AQUA_OFFICER_F] = &gObjectEventGraphicsInfo_AquaOfficerF,
+    [OBJ_EVENT_GFX_AQUA_NURSE_M] = &gObjectEventGraphicsInfo_AquaNurseM,
+    [OBJ_EVENT_GFX_AQUA_IDOL] = &gObjectEventGraphicsInfo_AquaIdol,
+    [OBJ_EVENT_GFX_AQUA_GATE_GUARD] = &gObjectEventGraphicsInfo_AquaGateGuard,
+    [OBJ_EVENT_GFX_AQUA_HEX_MANIAC] = &gObjectEventGraphicsInfo_AquaHexManiac,
+    [OBJ_EVENT_GFX_AQUA_SCOUT_M] = &gObjectEventGraphicsInfo_AquaScoutM,
+    [OBJ_EVENT_GFX_AQUA_SCOUT_F] = &gObjectEventGraphicsInfo_AquaScoutF,
+    [OBJ_EVENT_GFX_AQUA_LITTLE_GIRL] = &gObjectEventGraphicsInfo_AquaLittleGirl,
+    [OBJ_EVENT_GFX_AQUA_SHOVELDUDE] = &gObjectEventGraphicsInfo_AquaShoveldude,
+    [OBJ_EVENT_GFX_AQUA_OLD_MAN] = &gObjectEventGraphicsInfo_AquaOldMan,
+    [OBJ_EVENT_GFX_AQUA_HEXMANIAC_OBJECT] = &gObjectEventGraphicsInfo_AquaHexmaniacObject,
+    [OBJ_EVENT_GFX_AQUA_GEN4_BREEDER_M] = &gObjectEventGraphicsInfo_AquaGen4BreederM,
+    [OBJ_EVENT_GFX_AQUA_GEN4_BREEDER_F] = &gObjectEventGraphicsInfo_AquaGen4BreederF,
+    [OBJ_EVENT_GFX_AQUA_BW_ACE_TRAINER_M] = &gObjectEventGraphicsInfo_AquaBwAceTrainerM,
+    [OBJ_EVENT_GFX_AQUA_BW_ACE_TRAINER_F] = &gObjectEventGraphicsInfo_AquaBwAceTrainerF,
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
     [OBJ_EVENT_GFX_BRENDAN_MACH_BIKE] =        &gObjectEventGraphicsInfo_BrendanMachBike,
     [OBJ_EVENT_GFX_BRENDAN_SURFING] =          &gObjectEventGraphicsInfo_BrendanSurfing,

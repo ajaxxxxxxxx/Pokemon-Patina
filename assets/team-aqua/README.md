@@ -2,6 +2,27 @@
 
 This branch includes a selection of original map art from [Team Aqua's Asset Repo](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/4c859ae0ce6acab0bcb213858c5d3414f2c10f89/Tilesets). The [source file list](sources.tsv) maps every imported file to its upstream path and blob ID.
 
+## Expanded selection
+
+[Character previews, map IDs, battle portraits and credits](characters/README.md)
+
+[Additional scenery metatile index](scenery/index.tsv) covers 42 extra secondary choices. Use these with an Emerald primary. All 81 choices are independent secondary banks. Switching banks changes the appearance of existing secondary cells. Use the tileset editor to combine selections for a single map.
+
+| Secondary suffix after gTileset_Aqua | Content | Upstream sheet |
+| --- | --- | --- |
+| Cavern1 | Rock and water | 19 |
+| Farm1 | Barns and farm props | 12 |
+| Garden1–5 | Greenery | Roger Wrightshoe |
+| Lava1–2 | Lava borders | 19 |
+| Seasons1–24 | Seasonal terrain | 11 |
+| Shore1 | Shoreline | 14 |
+| Wilds1–3 | Terrain, dig sites and props | 3 |
+| Workshop1–5 | Interior floors, walls and furniture | 13 |
+
+Numbered sheets come from Voluptuas Collected Tilesets under Tilesets/Other Tilesets. The coordinates in the scenery index refer to the prepared sheets. Cavern starts at (16,240), Lava at (16,16), Shore is half size. The compiler drops empty cells, packs 8px tiles into palettes 6 through 12 and quantizes colors. Loose cells are static with default behavior. Assemble larger shapes and set behavior, collision and elevation during mapping.
+
+For the new sets, place just the six numbered PNGs and greenery.png in scenery/maps. Run node prep.cjs with sharp, then python scenery.py with Pillow from scenery in a fresh scratch directory. The original import uses the separate instructions below.
+
 ## Using the art
 
 Open the engine project in Porymap in Emerald mode. Keep an Emerald primary such as gTileset_General. Select a secondary such as gTileset_AquaOffice1, gTileset_AquaSewer1 or gTileset_AquaMeteor1. Each numbered bank is a separate secondary choice. Back up a layout before switching its secondary as that changes the artwork for all its secondary metatiles. No existing layout has been switched.
@@ -35,16 +56,16 @@ Upstream notes are reproduced with the source files. Some refer to upstream prev
 
 ## Upstream folder coverage
 
-Unimported folders may contain commercial game art, mixed or unverified credits, or additional projects. This list does not imply permission to use them. The upstream Maps directory contains Palladium map renders. These are excluded, as are unrelated projects and non-map asset collections.
+Unimported folders may contain commercial game art, mixed or unverified credits, or additional projects. This list does not imply permission to use them. The upstream Maps directory contains Palladium map renders. These are excluded, as are unrelated projects and unreviewed non-map collections.
 
 | Folder | Import |
 | --- | --- |
 | Droid779 | Snowtiles |
 | Ewraz Collected Tilesets | Not imported |
 | Pokemon Crystal - G2S_Ports | Not imported |
-| Roger Wrightshoe | Selected cave, tree and stair sheets |
+| Roger Wrightshoe | Selected cave, tree, greenery and stair sheets |
 | Sacred Phoenix | Not imported |
-| Voluptuas Collected Tilesets | Not imported |
+| Voluptuas Collected Tilesets | 3, 11, 12, 13, 14, 19 (selected regions) |
 | Alternative General Primary | Not imported |
 | Alternative Pokecenter Secondary | Not imported |
 | Autumn Ruins Secondary | Not imported |
