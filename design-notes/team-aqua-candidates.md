@@ -1,10 +1,10 @@
 # Team Aqua art candidates
 
-[Phase I battle and icon preview](../assets/team-aqua/Patina-Phase-I.png) shows the implemented graphics. All species and mechanics proposals remain pending. [Source snapshot](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/4c859ae0ce6acab0bcb213858c5d3414f2c10f89/Pokemon). Keep individual artist credits and usage conditions with each eventual import.
+[Phase I battle and icon preview](../assets/team-aqua/Patina-Phase-I.png) shows the implemented graphics. Entries marked implemented are in the game. Other proposals remain pending. [Source snapshot](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/4c859ae0ce6acab0bcb213858c5d3414f2c10f89/Pokemon). Keep individual artist credits and usage conditions with each eventual import.
 
 ## Original families
 
-- Nico’s Emeroll → Emerail → Behemerald is a proposed Bug/Crystal family. Each stage has a front, back, icon and normal and shiny palettes.
+- Implemented Nico’s Emeroll → Emerail → Behemerald as [Emphid → Emerant → Antolith](pokemon.md#emphid-emerant-and-antolith).
 - Sylph’s Hydroil has Zac’s sprites, a footprint, an icon, both palettes and a cry. The source evolves it from Dubsnake. Patina could instead use it as an independent legendary with a permanent Dragon type. Consider changing the secondary type just before a Fire or Water attack, or alternating each turn. The alternate Vitriol concept would recolor both heads as distinct acids. Keep the two uses mutually exclusive.
 - Oomer’s Kaitora → Raitora is a proposed semi-bulky Electric/Normal line in the regional rodent role. Both have front, back, icon and footprint art.
 

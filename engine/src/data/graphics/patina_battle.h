@@ -90,3 +90,22 @@ const u8 gMonIcon_PatinaMiniZirceonMega[] = INCGFX_U8("graphics/pokemon/patina_b
 const u8 gMonIcon_PatinaMiniJinxieon[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/jinxieon.png", ".4bpp.rlfast");
 const u8 gMonIcon_PatinaMiniJinxieonMega[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/jinxieon_mega.png", ".4bpp.rlfast");
 const u8 gMonIcon_PatinaMiniLuneon[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/luneon.png", ".4bpp.rlfast");
+
+// Nico’s Bug/Crystal family
+const u32 gMonFrontPic_Emphid[] = INCGFX_U32("graphics/pokemon/emphid/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Emphid[] = INCGFX_U32("graphics/pokemon/emphid/back.png", ".4bpp.smol");
+const u16 gMonPalette_Emphid[] = INCGFX_U16("graphics/pokemon/emphid/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Emphid[] = INCGFX_U16("graphics/pokemon/emphid/shiny.pal", ".gbapal");
+const u8 gMonIcon_Emphid[] = INCGFX_U8("graphics/pokemon/emphid/icon.png", ".4bpp.rlfast");
+
+const u32 gMonFrontPic_Emerant[] = INCGFX_U32("graphics/pokemon/emerant/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Emerant[] = INCGFX_U32("graphics/pokemon/emerant/back.png", ".4bpp.smol");
+const u16 gMonPalette_Emerant[] = INCGFX_U16("graphics/pokemon/emerant/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Emerant[] = INCGFX_U16("graphics/pokemon/emerant/shiny.pal", ".gbapal");
+const u8 gMonIcon_Emerant[] = INCGFX_U8("graphics/pokemon/emerant/icon.png", ".4bpp.rlfast");
+
+const u32 gMonFrontPic_Antolith[] = INCGFX_U32("graphics/pokemon/antolith/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Antolith[] = INCGFX_U32("graphics/pokemon/antolith/back.png", ".4bpp.smol");
+const u16 gMonPalette_Antolith[] = INCGFX_U16("graphics/pokemon/antolith/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Antolith[] = INCGFX_U16("graphics/pokemon/antolith/shiny.pal", ".gbapal");
+const u8 gMonIcon_Antolith[] = INCGFX_U8("graphics/pokemon/antolith/icon.png", ".4bpp.rlfast");

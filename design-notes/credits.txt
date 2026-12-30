@@ -1244,3 +1244,8 @@ Patina adapted existing project Rapidash art with swept fins, wisps, cheek marki
 
 Patina menu miniatures (graphics/pokemon/patina_battle/mini)
 28 indexed two-frame icons for 29 entries derived from the corresponding project front sprites. Original front artwork credits and terms above continue to apply. Mega Luneon shares Luneon's icon.
+
+Emphid, Emerant and Antolith
+Nico — Emeroll, Emerail and Behemerald, respectively, from Team Aqua’s Asset Repo.
+https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/4c859ae0ce6acab0bcb213858c5d3414f2c10f89/Pokemon/Fakemon/Nico
+Original battle fronts, backs, menu icons and both palettes. Patina uses Aron, Lairon and Aggron cries, footprints and following sprites as placeholders in stage order.

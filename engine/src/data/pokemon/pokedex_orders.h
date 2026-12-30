@@ -21,6 +21,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_AMPHAROS,
     NATIONAL_DEX_ANNIHILAPE,
     NATIONAL_DEX_ANORITH,
+    NATIONAL_DEX_ANTOLITH,
     NATIONAL_DEX_APPLETUN,
     NATIONAL_DEX_APPLIN,
     NATIONAL_DEX_ARAQUANID,
@@ -297,7 +298,9 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_ELGYEM,
     NATIONAL_DEX_EMBIRCH,
     NATIONAL_DEX_EMBOAR,
+    NATIONAL_DEX_EMERANT,
     NATIONAL_DEX_EMOLGA,
+    NATIONAL_DEX_EMPHID,
     NATIONAL_DEX_EMPOLEON,
     NATIONAL_DEX_ENAMORUS,
     NATIONAL_DEX_ENTEI,
@@ -1989,6 +1992,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_HAWLUCHA,
     NATIONAL_DEX_QUAXWELL,
     // 47.6 lbs / 21.6 kg
+    NATIONAL_DEX_EMPHID,
     NATIONAL_DEX_GROVYLE,
     // 48.5 lbs / 22.0 kg
     NATIONAL_DEX_KECLEON,
@@ -2701,6 +2705,8 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 208.6 lbs / 94.6 kg
     NATIONAL_DEX_BOUFFALANT,
     NATIONAL_DEX_SAMUROTT,
+    // 209.0 lbs / 94.8 kg
+    NATIONAL_DEX_EMERANT,
     // 209.4 lbs / 95.0 kg
     NATIONAL_DEX_RAPIDASH,
     NATIONAL_DEX_GARCHOMP,
@@ -2998,6 +3004,8 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     //NATIONAL_DEX_AVALUGG_HISUIAN,
     // 595.2 lbs / 270.0 kg
     NATIONAL_DEX_TYRANTRUM,
+    // 609.8 lbs / 276.6 kg
+    NATIONAL_DEX_ANTOLITH,
     // 617.3 lbs / 280.0 kg
     NATIONAL_DEX_WALKING_WAKE,
     // 623.5 lbs / 282.8 kg
@@ -3378,6 +3386,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     //NATIONAL_DEX_TERAPAGOS_TERASTAL,
     NATIONAL_DEX_PECHARUNT,
     // 0.4m
+    NATIONAL_DEX_EMPHID,
     NATIONAL_DEX_NOVIXEN,
     NATIONAL_DEX_SPRIGATITO,
     NATIONAL_DEX_FUECOCO,
@@ -3775,6 +3784,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_ARCTIBAX,
     NATIONAL_DEX_PLUFFLE,
     // 2'11" / 0.9m
+    NATIONAL_DEX_EMERANT,
     NATIONAL_DEX_CUBCHESTRA,
     NATIONAL_DEX_CLUBCHESTRA,
     NATIONAL_DEX_NIDORINO,
@@ -4405,6 +4415,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_ARCHALUDON,
     NATIONAL_DEX_SNAELSTROM,
     // 6'11" / 2.1m
+    NATIONAL_DEX_ANTOLITH,
     //NATIONAL_DEX_AERODACTYL_MEGA,
     NATIONAL_DEX_SNORLAX,
     NATIONAL_DEX_MANTINE,

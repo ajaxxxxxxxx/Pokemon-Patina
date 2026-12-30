@@ -455,3 +455,19 @@ Once entrusted with an object, it will travel hundreds of miles to deliver it sa
 Both learn Ambush at 37 and Metal Burst at 46. Specturn can remember Shelter and learns Focusing Lens on evolution. Pottergeist measures 0.4 m and 2.5 kg. Specturn measures 1.7 m and 12 kg.
 
 **Exclude** item theft, exchange, destruction and flinging moves, Wide Guard, Quick Guard, Ally Switch, Baton Pass, Helping Hand, Follow Me, Body Press, Toxic Spikes, Speed hazards and the new variable-hit Rock attack. Exclude direct and secondary freeze, frostbite, paralysis and sleep effects unless the move is Ghost, Rock or Cosmic.
+
+## Emphid, Emerant and Antolith
+
+Bug/Crystal throughout. Emphid evolves at level 24 and Emerant at level 40. No Mega Evolution. Slow growth, Bug and Mineral egg groups. Sturdy and Shell Armor with Solid Rock hidden.
+
+| Species | HP | Atk | Def | SpA | SpD | Spe | BST | Height | Weight |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Emphid | 50 | 70 | 100 | 30 | 50 | 30 | 330 | 0.4 m | 21.6 kg |
+| Emerant | 70 | 90 | 130 | 35 | 65 | 40 | 430 | 0.9 m | 94.8 kg |
+| Antolith | 90 | 110 | 160 | 40 | 80 | 50 | 530 | 2.1 m | 276.6 kg |
+
+All three learn Spikes at 23. Sticky Web comes at 52, 62 and 63 respectively. Carrying both commits half the moveset to hazards. Antolith can attack with Heavy Slam on evolution or Gyro Ball under allied Trick Room. It cannot set Trick Room itself. Iron Defense and Focusing Lens improve its staying power, while Swords Dance rewards Attack investment. No Body Press, Order moves, direct recovery beyond Rest, or Electric attacks.
+
+First Impression, Megahorn, Crystal Fang, Poison Fang, Night Slash, Power-Up Punch, Rapid Spin, Feint and Jinx are egg moves. Nico’s original assets are credited in credits.txt.
+
+The Move Reminder supplies additional coverage as the line evolves. The demo PC includes level 50 examples of all three stages, with both hazards on Antolith for testing ahead of its usual Sticky Web level.
