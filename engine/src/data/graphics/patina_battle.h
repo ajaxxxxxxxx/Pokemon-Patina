@@ -60,3 +60,33 @@ const u8 gMonIcon_PatinaArtVespiquen[] = INCGFX_U8("graphics/pokemon/patina_batt
 const u8 gMonIcon_PatinaArtTentacool[] = INCGFX_U8("graphics/pokemon/patina_battle/tentacool/icon.png", ".4bpp.rlfast");
 
 const u8 gMonIcon_PatinaArtTentacruel[] = INCGFX_U8("graphics/pokemon/patina_battle/tentacruel/icon.png", ".4bpp.rlfast");
+
+// Menu icons derived from Patina front poses.
+const u8 gMonIcon_PatinaMiniWispy[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/wispy.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniWispur[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/wispur.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniWispful[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/wispful.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniInchid[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/inchid.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniAcidcoil[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/acidcoil.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniCorrosaur[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/corrosaur.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniCharmite[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/charmite.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniCharmoth[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/charmoth.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniTogecidic[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/togecidic.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniTogechymic[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/togechymic.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniSunflarea[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/sunflarea.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniFamilieon[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/familieon.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniFamilieonMega[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/familieon_mega.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniChampeon[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/champeon.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniNoxeon[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/noxeon.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniLitheon[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/litheon.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniLitheonMega[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/litheon_mega.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniPapileon[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/papileon.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniPapileonMega[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/papileon_mega.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniSpectreon[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/spectreon.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniFerreonMega[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/ferreon_mega.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniDrakeon[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/drakeon.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniErodeon[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/erodeon.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniZirceon[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/zirceon.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniZirceonMega[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/zirceon_mega.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniJinxieon[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/jinxieon.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniJinxieonMega[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/jinxieon_mega.png", ".4bpp.rlfast");
+const u8 gMonIcon_PatinaMiniLuneon[] = INCGFX_U8("graphics/pokemon/patina_battle/mini/luneon.png", ".4bpp.rlfast");

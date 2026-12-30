@@ -1,5 +1,11 @@
 # Phase I graphic audit
 
+## Menu icon update
+
+[Preview the 28 new menu icons](../assets/team-aqua/Patina-menu-icons.png). The 11 question-mark entries with usable fronts and 18 Eevee-icon entries with custom fronts now use two-frame miniatures. Mega Luneon shares Luneon’s icon. The remaining 26 question marks use Substitute fronts and the remaining nine Eevee icons use Eevee fronts. Rear assignments are unchanged.
+
+## Before the icon update
+
 [Review the Phase I sheet](../assets/team-aqua/Patina-Phase-I.png) · [Credits](credits.txt) · [Candidate sources](team-aqua-candidates.md)
 
 This snapshot counts species table entries, including Mega forms. The 81 explicit entries in [Patina families](../engine/src/data/pokemon/species_info/patina_families.h) are listed below. The 14 macro-defined Novixen and Provixen entries intentionally share battle poses within each stage and select form-specific icons and palettes. The 40 explicit CAP entries and 55 regional entries with PATINA in their identifiers have no primary Substitute or question-mark assignments.

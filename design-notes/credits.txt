@@ -1241,3 +1241,6 @@ Kaixer — Sprite Redesigns/Kaixer/Zebstrika and DPP Style Sprites Fit in GBA/Ho
 Oomer — Sprite Redesigns/Combee and Shellos Pink fronts and backs, reindexed for Patina. Both Combee front variants are used as frames.
 
 Patina adapted existing project Rapidash art with swept fins, wisps, cheek markings and bubbles. Cinder and Brine use the project's approved assets/delibird_palettes colors and new crest and chest markings. Additional menu variants reindex existing project graphics. Original Pokémon art remains subject to upstream terms.
+
+Patina menu miniatures (graphics/pokemon/patina_battle/mini)
+28 indexed two-frame icons for 29 entries derived from the corresponding project front sprites. Original front artwork credits and terms above continue to apply. Mega Luneon shares Luneon's icon.

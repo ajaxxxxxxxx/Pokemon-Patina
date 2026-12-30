@@ -1554,8 +1554,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Wispy,
         .shinyPalette = gMonShinyPalette_Wispy,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_PatinaMiniWispy,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -1628,7 +1628,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Wispur,
         .shinyPalette = gMonShinyPalette_Wispur,
-        .iconSprite = gMonIcon_QuestionMark,
+        .iconSprite = gMonIcon_PatinaMiniWispur,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
@@ -1703,8 +1703,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Wispful,
         .shinyPalette = gMonShinyPalette_Wispful,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_PatinaMiniWispful,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -2234,8 +2234,8 @@
         .paletteFemale = gMonPalette_Gible,
         .shinyPaletteFemale = gMonShinyPalette_Gible,
 #endif // P_GENDER_DIFFERENCES
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_PatinaMiniInchid,
+        .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -2317,7 +2317,7 @@
         .paletteFemale = gMonPalette_Gabite,
         .shinyPaletteFemale = gMonShinyPalette_Gabite,
 #endif // P_GENDER_DIFFERENCES
-        .iconSprite = gMonIcon_QuestionMark,
+        .iconSprite = gMonIcon_PatinaMiniAcidcoil,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
@@ -2401,8 +2401,8 @@
         .paletteFemale = gMonPalette_Garchomp,
         .shinyPaletteFemale = gMonShinyPalette_Garchomp,
 #endif // P_GENDER_DIFFERENCES
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_PatinaMiniCorrosaur,
+        .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -2625,8 +2625,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_VivillonMeadow,
         .shinyPalette = gMonShinyPalette_VivillonMeadow,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_PatinaMiniCharmite,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -2702,7 +2702,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_VivillonMeadow,
         .shinyPalette = gMonShinyPalette_VivillonMeadow,
-        .iconSprite = gMonIcon_QuestionMark,
+        .iconSprite = gMonIcon_PatinaMiniCharmoth,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
@@ -3217,8 +3217,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Togecidic,
         .shinyPalette = gMonShinyPalette_Togecidic,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_PatinaMiniTogecidic,
+        .iconPalIndex = 5,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -3291,8 +3291,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Togechymic,
         .shinyPalette = gMonShinyPalette_Togechymic,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_PatinaMiniTogechymic,
+        .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -3522,8 +3522,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Sunflarea,
         .shinyPalette = gMonShinyPalette_Sunflarea,
-        .iconSprite = gMonIcon_QuestionMark,
-        .iconPalIndex = 0,
+        .iconSprite = gMonIcon_PatinaMiniSunflarea,
+        .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         FOOTPRINT(QuestionMark)
         SHADOW(-1, 0, SHADOW_SIZE_M)
@@ -3599,8 +3599,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Familieon,
         .shinyPalette = gMonShinyPalette_Familieon,
-        .iconSprite = gMonIcon_Eevee,
-        .iconPalIndex = 2,
+        .iconSprite = gMonIcon_PatinaMiniFamilieon,
+        .iconPalIndex = 4,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
         FOOTPRINT(Eevee)
@@ -3676,8 +3676,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_FamilieonMega,
         .shinyPalette = gMonShinyPalette_FamilieonMega,
-        .iconSprite = gMonIcon_Eevee,
-        .iconPalIndex = 2,
+        .iconSprite = gMonIcon_PatinaMiniFamilieonMega,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
         FOOTPRINT(Eevee)
@@ -3753,8 +3753,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Riolu,
         .shinyPalette = gMonShinyPalette_Riolu,
-        .iconSprite = gMonIcon_Eevee,
-        .iconPalIndex = 2,
+        .iconSprite = gMonIcon_PatinaMiniChampeon,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
         FOOTPRINT(Eevee)
@@ -4060,7 +4060,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Arbok,
         .shinyPalette = gMonShinyPalette_Arbok,
-        .iconSprite = gMonIcon_Eevee,
+        .iconSprite = gMonIcon_PatinaMiniNoxeon,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
@@ -4382,7 +4382,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Litheon,
         .shinyPalette = gMonShinyPalette_Litheon,
-        .iconSprite = gMonIcon_Eevee,
+        .iconSprite = gMonIcon_PatinaMiniLitheon,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
@@ -4458,8 +4458,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Litheon,
         .shinyPalette = gMonShinyPalette_Litheon,
-        .iconSprite = gMonIcon_Eevee,
-        .iconPalIndex = 2,
+        .iconSprite = gMonIcon_PatinaMiniLitheonMega,
+        .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
         FOOTPRINT(Eevee)
@@ -4534,7 +4534,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Butterfree,
         .shinyPalette = gMonShinyPalette_Butterfree,
-        .iconSprite = gMonIcon_Eevee,
+        .iconSprite = gMonIcon_PatinaMiniPapileon,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
@@ -4610,7 +4610,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Butterfree,
         .shinyPalette = gMonShinyPalette_Butterfree,
-        .iconSprite = gMonIcon_Eevee,
+        .iconSprite = gMonIcon_PatinaMiniPapileonMega,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
@@ -4687,8 +4687,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_MarowakAlola,
         .shinyPalette = gMonShinyPalette_MarowakAlola,
-        .iconSprite = gMonIcon_Eevee,
-        .iconPalIndex = 2,
+        .iconSprite = gMonIcon_PatinaMiniSpectreon,
+        .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
         FOOTPRINT(Eevee)
@@ -4912,7 +4912,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Aggron,
         .shinyPalette = gMonShinyPalette_Aggron,
-        .iconSprite = gMonIcon_Eevee,
+        .iconSprite = gMonIcon_PatinaMiniFerreonMega,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
@@ -4988,7 +4988,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Garchomp,
         .shinyPalette = gMonShinyPalette_Garchomp,
-        .iconSprite = gMonIcon_Eevee,
+        .iconSprite = gMonIcon_PatinaMiniDrakeon,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
@@ -5145,8 +5145,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Erodeon,
         .shinyPalette = gMonShinyPalette_Erodeon,
-        .iconSprite = gMonIcon_Eevee,
-        .iconPalIndex = 2,
+        .iconSprite = gMonIcon_PatinaMiniErodeon,
+        .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
         FOOTPRINT(Eevee)
@@ -5759,8 +5759,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Zirceon,
         .shinyPalette = gMonShinyPalette_Zirceon,
-        .iconSprite = gMonIcon_Eevee,
-        .iconPalIndex = 2,
+        .iconSprite = gMonIcon_PatinaMiniZirceon,
+        .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
         FOOTPRINT(Eevee)
@@ -5835,8 +5835,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_ZirceonMega,
         .shinyPalette = gMonShinyPalette_ZirceonMega,
-        .iconSprite = gMonIcon_Eevee,
-        .iconPalIndex = 2,
+        .iconSprite = gMonIcon_PatinaMiniZirceonMega,
+        .iconPalIndex = 4,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
         FOOTPRINT(Eevee)
@@ -5911,8 +5911,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Jinxieon,
         .shinyPalette = gMonShinyPalette_Jinxieon,
-        .iconSprite = gMonIcon_Eevee,
-        .iconPalIndex = 2,
+        .iconSprite = gMonIcon_PatinaMiniJinxieon,
+        .iconPalIndex = 4,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
         FOOTPRINT(Eevee)
@@ -5987,8 +5987,8 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Jinxieon,
         .shinyPalette = gMonShinyPalette_Jinxieon,
-        .iconSprite = gMonIcon_Eevee,
-        .iconPalIndex = 2,
+        .iconSprite = gMonIcon_PatinaMiniJinxieonMega,
+        .iconPalIndex = 4,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
         FOOTPRINT(Eevee)
@@ -6063,7 +6063,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Luneon,
         .shinyPalette = gMonShinyPalette_Luneon,
-        .iconSprite = gMonIcon_Eevee,
+        .iconSprite = gMonIcon_PatinaMiniLuneon,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
@@ -6139,7 +6139,7 @@
         .backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Luneon,
         .shinyPalette = gMonShinyPalette_Luneon,
-        .iconSprite = gMonIcon_Eevee,
+        .iconSprite = gMonIcon_PatinaMiniLuneon,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-2, 2, SHADOW_SIZE_S)
