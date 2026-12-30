@@ -6922,6 +6922,20 @@ static const u16 sNovixenEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 
+static const u16 sRatwattaEggMoveLearnset[] = {
+    MOVE_ICE_FANG,
+    MOVE_PSYCHIC_FANGS,
+    MOVE_POISON_FANG,
+    MOVE_CAUSTIC_FANG,
+    MOVE_CRYSTAL_FANG,
+    MOVE_JAW_LOCK,
+    MOVE_TAIL_SLAP,
+    MOVE_NIGHT_SLASH,
+    MOVE_MINIMIZE,
+    MOVE_HOWL,
+    MOVE_UNAVAILABLE,
+};
+
 static const u16 sEmphidEggMoveLearnset[] = {
     MOVE_FIRST_IMPRESSION,
     MOVE_MEGAHORN,

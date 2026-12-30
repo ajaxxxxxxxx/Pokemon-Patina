@@ -13,7 +13,7 @@ SINGLE_BATTLE_TEST("Patina Shield Dust blocks damaging move status secondaries b
         PARAMETRIZE { move = MOVE_CAUSTIC_SPRAY; status = STATUS1_BURN; ability = abilities[j]; }
         PARAMETRIZE { move = MOVE_CORROSIVE_JET; status = STATUS1_BURN; ability = abilities[j]; }
         PARAMETRIZE { move = MOVE_CHEMICAL_TORRENT; status = STATUS1_BURN; ability = abilities[j]; }
-        PARAMETRIZE { move = MOVE_CAUSTIC_FANG; status = STATUS1_BURN; ability = abilities[j]; }
+        PARAMETRIZE { move = MOVE_CAUSTIC_FANG; status = STATUS1_CORRODED; ability = abilities[j]; }
         PARAMETRIZE { move = MOVE_CORROSIVE_PUNCH; status = STATUS1_BURN; ability = abilities[j]; }
         PARAMETRIZE { move = MOVE_CORROSIVE_SPIT; status = STATUS1_POISON; ability = abilities[j]; }
         PARAMETRIZE { move = MOVE_ACIDIC_MIST; status = STATUS1_POISON; ability = abilities[j]; }
@@ -100,7 +100,7 @@ SINGLE_BATTLE_TEST("Patina Shield Dust blocks Resonant Punch confusion")
     }
 }
 
-SINGLE_BATTLE_TEST("Patina Shield Dust blocks flinching from Ear Splitter and Caustic Fang")
+SINGLE_BATTLE_TEST("Patina Shield Dust blocks flinching from Ear Splitter and both Patina fangs")
 {
     enum Move move;
     enum Ability ability;
@@ -108,14 +108,19 @@ SINGLE_BATTLE_TEST("Patina Shield Dust blocks flinching from Ear Splitter and Ca
     PARAMETRIZE { move = MOVE_EAR_SPLITTER; ability = ABILITY_SHIELD_DUST; }
     PARAMETRIZE { move = MOVE_CAUSTIC_FANG; ability = ABILITY_SHADOW_TAG; }
     PARAMETRIZE { move = MOVE_CAUSTIC_FANG; ability = ABILITY_SHIELD_DUST; }
+    PARAMETRIZE { move = MOVE_CRYSTAL_FANG; ability = ABILITY_SHADOW_TAG; }
+    PARAMETRIZE { move = MOVE_CRYSTAL_FANG; ability = ABILITY_SHIELD_DUST; }
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) { Speed(200); }
         OPPONENT(SPECIES_WOBBUFFET) { Ability(ability); MaxHP(500); HP(500); Speed(50); }
     } WHEN {
-        TURN { MOVE(player, move, WITH_RNG(RNG_SECONDARY_EFFECT, TRUE), hit: TRUE); MOVE(opponent, MOVE_HARDEN, hit: TRUE); }
+        TURN { MOVE(player, move, WITH_RNG(RNG_SECONDARY_EFFECT, TRUE), hit: TRUE); MOVE(opponent, MOVE_SWORDS_DANCE, hit: TRUE); }
     } THEN {
         EXPECT_LT(opponent->hp, 500);
-        EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE + (ability == ABILITY_SHIELD_DUST));
+        // Corroded can remove one stage at end of turn. A +2 boost still distinguishes a successful action.
+        EXPECT_EQ(opponent->statStages[STAT_ATK] > DEFAULT_STAT_STAGE, ability == ABILITY_SHIELD_DUST);
+        if (move == MOVE_CRYSTAL_FANG)
+            EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE - (ability != ABILITY_SHIELD_DUST));
     }
 }
 

@@ -1252,6 +1252,134 @@
         .eggMoveLearnset = sSelketEggMoveLearnset,
     },
 
+    [SPECIES_RATWATTA] =
+    {
+        .baseHP = 40,
+        .baseAttack = 60,
+        .baseDefense = 45,
+        .baseSpAttack = 35,
+        .baseSpDefense = 45,
+        .baseSpeed = 65,
+        .types = MON_TYPES(TYPE_ELECTRIC, TYPE_NORMAL),
+        .catchRate = 190,
+        .expYield = 55,
+        .evYield_Speed = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_STATIC, ABILITY_SCRAPPY, ABILITY_PICKUP },
+        .bodyColor = BODY_COLOR_YELLOW,
+        .speciesName = _("Ratwatta"),
+        .cryId = CRY_RATTATA,
+        .natDexNum = NATIONAL_DEX_RATWATTA,
+        .categoryName = _("Dynamouse"),
+        .height = 3,
+        .weight = 48,
+        .description = COMPOUND_STRING(
+            "It lines its nest with scraps of\n"
+            "copper wire. When it runs in its\n"
+            "sleep, its tail lights up the nest."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Ratwatta,
+        .frontPicSize = MON_COORDS_SIZE(40, 40),
+        .frontPicYOffset = 10,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Ratwatta,
+        .backPicSize = MON_COORDS_SIZE(48, 40),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Ratwatta,
+        .shinyPalette = gMonShinyPalette_Ratwatta,
+        .iconSprite = gMonIcon_Ratwatta,
+        .iconPalIndex = 1,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Ratwatta)
+        OVERWORLD(
+            sPicTable_Rattata,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Rattata,
+            gShinyOverworldPalette_Rattata
+        )
+        .levelUpLearnset = sRatwattaLevelUpLearnset,
+        .teachableLearnset = sRatwattaTeachableLearnset,
+        .eggMoveLearnset = sRatwattaEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 27, SPECIES_RATAVOLT}),
+    },
+
+    [SPECIES_RATAVOLT] =
+    {
+        .baseHP = 70,
+        .baseAttack = 105,
+        .baseDefense = 80,
+        .baseSpAttack = 60,
+        .baseSpDefense = 80,
+        .baseSpeed = 95,
+        .types = MON_TYPES(TYPE_ELECTRIC, TYPE_NORMAL),
+        .catchRate = 90,
+        .expYield = 172,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_STATIC, ABILITY_RECKLESS, ABILITY_STRONG_JAW },
+        .bodyColor = BODY_COLOR_YELLOW,
+        .speciesName = _("Ratavolt"),
+        .cryId = CRY_RATICATE,
+        .natDexNum = NATIONAL_DEX_RATAVOLT,
+        .categoryName = _("Voltiger"),
+        .height = 9,
+        .weight = 315,
+        .description = COMPOUND_STRING(
+            "A flash from its striped tail warns\n"
+            "intruders away. Its jaws can shear\n"
+            "through the steel mesh that guards\n"
+            "power stations."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Ratavolt,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Ratavolt,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Ratavolt,
+        .shinyPalette = gMonShinyPalette_Ratavolt,
+        .iconSprite = gMonIcon_Ratavolt,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Ratavolt)
+        OVERWORLD(
+            sPicTable_Raticate,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Raticate,
+            gShinyOverworldPalette_Raticate
+        )
+        .levelUpLearnset = sRatavoltLevelUpLearnset,
+        .teachableLearnset = sRatavoltTeachableLearnset,
+        .eggMoveLearnset = sRatwattaEggMoveLearnset,
+    },
+
     [SPECIES_EMPHID] =
     {
         .baseHP = 50,

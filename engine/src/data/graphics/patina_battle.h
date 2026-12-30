@@ -109,3 +109,17 @@ const u32 gMonBackPic_Antolith[] = INCGFX_U32("graphics/pokemon/antolith/back.pn
 const u16 gMonPalette_Antolith[] = INCGFX_U16("graphics/pokemon/antolith/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_Antolith[] = INCGFX_U16("graphics/pokemon/antolith/shiny.pal", ".gbapal");
 const u8 gMonIcon_Antolith[] = INCGFX_U8("graphics/pokemon/antolith/icon.png", ".4bpp.rlfast");
+
+const u32 gMonFrontPic_Ratwatta[] = INCGFX_U32("graphics/pokemon/ratwatta/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Ratwatta[] = INCGFX_U32("graphics/pokemon/ratwatta/back.png", ".4bpp.smol");
+const u16 gMonPalette_Ratwatta[] = INCGFX_U16("graphics/pokemon/ratwatta/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Ratwatta[] = INCGFX_U16("graphics/pokemon/ratwatta/shiny.pal", ".gbapal");
+const u8 gMonIcon_Ratwatta[] = INCGFX_U8("graphics/pokemon/ratwatta/icon.png", ".4bpp.rlfast");
+const u8 gMonFootprint_Ratwatta[] = INCGFX_U8("graphics/pokemon/ratwatta/footprint.png", ".1bpp");
+
+const u32 gMonFrontPic_Ratavolt[] = INCGFX_U32("graphics/pokemon/ratavolt/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Ratavolt[] = INCGFX_U32("graphics/pokemon/ratavolt/back.png", ".4bpp.smol");
+const u16 gMonPalette_Ratavolt[] = INCGFX_U16("graphics/pokemon/ratavolt/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Ratavolt[] = INCGFX_U16("graphics/pokemon/ratavolt/shiny.pal", ".gbapal");
+const u8 gMonIcon_Ratavolt[] = INCGFX_U8("graphics/pokemon/ratavolt/icon.png", ".4bpp.rlfast");
+const u8 gMonFootprint_Ratavolt[] = INCGFX_U8("graphics/pokemon/ratavolt/footprint.png", ".1bpp");

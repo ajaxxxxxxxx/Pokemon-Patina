@@ -25010,7 +25010,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Caustic Fang"),
         .description = COMPOUND_STRING(
-            "A caustic bite. May burn\n"
+            "May corrode the target\n"
             "or make the foe flinch."),
         .effect = EFFECT_HIT,
         .power = 65,
@@ -25020,7 +25020,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_BURN, .chance = 10 }, { .moveEffect = MOVE_EFFECT_FLINCH, .chance = 10 }),
+        .additionalEffects = ADDITIONAL_EFFECTS({ .moveEffect = MOVE_EFFECT_CORRODED, .chance = 10 }, { .moveEffect = MOVE_EFFECT_FLINCH, .chance = 10 }),
         .makesContact = TRUE,
         .bitingMove = TRUE,
         .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
@@ -26013,15 +26013,25 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_CRYSTAL_FANG] =
     {
         .name = COMPOUND_STRING("Crystal Fang"),
-        .description = COMPOUND_STRING("Bites with crystal fangs."),
+        .description = COMPOUND_STRING("May lower Defense or\nmake the foe flinch."),
         .effect = EFFECT_HIT,
-        .power = 60,
+        .power = 65,
         .type = TYPE_CRYSTAL,
-        .accuracy = 100,
-        .pp = 20,
+        .accuracy = 95,
+        .pp = 15,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .defense = 1,
+            .chance = 10,
+        },
+        {
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 10,
+        }),
+        .bitingMove = TRUE,
         .makesContact = TRUE,
         .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
         .contestCategory = CONTEST_CATEGORY_COOL,

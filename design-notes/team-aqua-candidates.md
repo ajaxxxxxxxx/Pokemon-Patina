@@ -6,7 +6,7 @@
 
 - Implemented Nico’s Emeroll → Emerail → Behemerald as [Emphid → Emerant → Antolith](pokemon.md#emphid-emerant-and-antolith).
 - Sylph’s Hydroil has Zac’s sprites, a footprint, an icon, both palettes and a cry. The source evolves it from Dubsnake. Patina could instead use it as an independent legendary with a permanent Dragon type. Consider changing the secondary type just before a Fire or Water attack, or alternating each turn. The alternate Vitriol concept would recolor both heads as distinct acids. Keep the two uses mutually exclusive.
-- Oomer’s Kaitora → Raitora is a proposed semi-bulky Electric/Normal line in the regional rodent role. Both have front, back, icon and footprint art.
+- Implemented [Ratwatta and Ratavolt](pokemon.md#ratwatta-and-ratavolt) with Oomer’s Kaitora and Raitora assets and TibJib’s alternate Raitora front.
 
 ## TibJib beta revamps
 

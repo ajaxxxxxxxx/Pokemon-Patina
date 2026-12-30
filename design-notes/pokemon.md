@@ -471,3 +471,16 @@ All three learn Spikes at 23. Sticky Web comes at 52, 62 and 63 respectively. Ca
 First Impression, Megahorn, Crystal Fang, Poison Fang, Night Slash, Power-Up Punch, Rapid Spin, Feint and Jinx are egg moves. Nico’s original assets are credited in credits.txt.
 
 The Move Reminder supplies additional coverage as the line evolves. The demo PC includes level 50 examples of all three stages, with both hazards on Antolith for testing ahead of its usual Sticky Web level.
+
+## Ratwatta and Ratavolt
+
+Electric/Normal, Field egg group, Medium Fast growth. Ratwatta evolves at level 27 and learns Crunch on evolution.
+
+| Species | Classification | HP | Atk | Def | SpA | SpD | Spe | BST | Ability 1 | Ability 2 | Hidden |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|
+| Ratwatta | Dynamouse | 40 | 60 | 45 | 35 | 45 | 65 | 290 | Static | Scrappy | Pickup |
+| Ratavolt | Voltiger | 70 | 105 | 80 | 60 | 80 | 95 | 490 | Static | Reckless | Strong Jaw |
+
+Thunder Fang at 25 and Fire Fang at 28 or 29. Ratavolt learns Extreme Speed at 53, Tail Glow at 57 and Hypersonic at 62. Ice Fang, Psychic Fangs, Poison Fang, Caustic Fang, Crystal Fang, Jaw Lock, Tail Slap, Night Slash, Minimize and Howl are egg moves. No punches, Trailblaze, Dragon Tail, Fishious Rend or Swords Dance.
+
+Crystal Fang and Caustic Fang are physical contact bites with 65 power, 95 accuracy and 15 PP. Both roll 10% flinch separately from a 10% chance to lower Defense one stage or inflict Corroded, respectively.
