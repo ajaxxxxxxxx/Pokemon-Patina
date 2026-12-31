@@ -147,3 +147,15 @@ const u32 gMonBackPic_Shamwolf[] = INCGFX_U32("graphics/pokemon/shamwolf/back.pn
 const u16 gMonPalette_Shamwolf[] = INCGFX_U16("graphics/pokemon/shamwolf/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_Shamwolf[] = INCGFX_U16("graphics/pokemon/shamwolf/shiny.pal", ".gbapal");
 const u8 gMonIcon_Shamwolf[] = INCGFX_U8("graphics/pokemon/shamwolf/icon.png", ".4bpp.rlfast");
+
+const u32 gMonFrontPic_Meowsy[] = INCGFX_U32("graphics/pokemon/meowsy/front.png", ".4bpp.smol");
+const u32 gMonBackPic_Meowsy[] = INCGFX_U32("graphics/pokemon/meowsy/back.png", ".4bpp.smol");
+const u16 gMonPalette_Meowsy[] = INCGFX_U16("graphics/pokemon/meowsy/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Meowsy[] = INCGFX_U16("graphics/pokemon/meowsy/shiny.pal", ".gbapal");
+const u8 gMonIcon_Meowsy[] = INCGFX_U8("graphics/pokemon/meowsy/icon.png", ".4bpp.rlfast");
+
+const u32 gMonFrontPic_MeowsyAlola[] = INCGFX_U32("graphics/pokemon/meowsy_alola/front.png", ".4bpp.smol");
+const u32 gMonBackPic_MeowsyAlola[] = INCGFX_U32("graphics/pokemon/meowsy_alola/back.png", ".4bpp.smol");
+const u16 gMonPalette_MeowsyAlola[] = INCGFX_U16("graphics/pokemon/meowsy_alola/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_MeowsyAlola[] = INCGFX_U16("graphics/pokemon/meowsy_alola/shiny.pal", ".gbapal");
+const u8 gMonIcon_MeowsyAlola[] = INCGFX_U8("graphics/pokemon/meowsy_alola/icon.png", ".4bpp.rlfast");

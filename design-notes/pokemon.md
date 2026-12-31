@@ -510,3 +510,16 @@ Dark/Fairy throughout, Field egg group, Medium Fast growth. Fauxpup evolves at l
 False Swipe at 18 supports captures. Shamwolf learns Crunch on evolution and Baneful Bunker at 54. Swords Dance, Bulk Up and Hone Claws offer setup options. Attacking coverage outside STAB is limited to Normal, Ghost, Cosmic and Steel. Sucker Punch is an egg move. No Shadow Sneak or Spirit Break.
 
 The demo PC includes a Tough Claws Fauxpup and an Illusion Shamwolf. To see Illusion, keep another conscious Pokémon behind Shamwolf in the party.
+
+## Meowsy and Alolan Meowsy
+
+Both forms evolve from the matching Meowth on level-up at level 28 or later while asleep, including sleep from Rest. Friendship is unnecessary. While awake, the usual Persian evolution rules apply. Actual sleep clears when the evolution succeeds.
+
+| Form | Classification | Types | HP | Atk | Def | SpA | SpD | Spe | BST | Ability |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Meowsy | Between-Worlds | Normal/Cosmic | 100 | 45 | 80 | 75 | 110 | 30 | 440 | Dreamwalker |
+| Alolan Meowsy | Waking-Nightmare | Dark/Cosmic | 90 | 50 | 105 | 75 | 90 | 30 | 440 | Night Terror |
+
+Each has a single protected ability with Comatose mechanics. Dreamwalker lets Normal attacks hit Ghosts. Night Terror sets Spooky Terrain when an opposing status move connects, including an ailment blocked by the ability. Sleeping or permanently drowsy opponents lose 1/8 maximum HP each turn. Grounded sleepers can take another 1/8 from the terrain. Night Terror protects its holder from the terrain damage.
+
+Both learn Stored Power, screens, Court Change, Trick Room, Yawn and the same Magic attacks. Meowsy gets Wish, Heal Bell, Psycho Cut and Hyper Voice. Alolan Meowsy gets Dream Eater, Parting Shot, Night Slash, Dark Pulse, Snarl and Sucker Punch. Hyper Voice and Dream Eater are exceptions to the 85 BP ceiling on new moves. Meowth inheritance remains available, including Hypnosis by breeding.

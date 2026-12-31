@@ -7625,7 +7625,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .eggMoveLearnset = sMeowthEggMoveLearnset,
         .formSpeciesIdTable = sMeowthFormSpeciesIdTable,
         .formChangeTable = sMeowthFormChangeTable,
-        .evolutions = EVOLUTION({EVO_LEVEL, 28, SPECIES_PERSIAN}),
+        .evolutions = EVOLUTION(
+            {EVO_LEVEL, 28, SPECIES_MEOWSY, CONDITIONS({IF_STATUS_MASK, STATUS1_SLEEP})},
+            {EVO_LEVEL, 28, SPECIES_PERSIAN, CONDITIONS({IF_AWAKE, 0})}),
     },
 
     [SPECIES_PERSIAN] =
@@ -7771,7 +7773,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sMeowthAlolaTeachableLearnset,
         .eggMoveLearnset = sMeowthAlolaEggMoveLearnset,
         .formSpeciesIdTable = sMeowthFormSpeciesIdTable,
-        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_PERSIAN_ALOLA, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}),
+        .evolutions = EVOLUTION(
+            {EVO_LEVEL, 28, SPECIES_MEOWSY_ALOLA, CONDITIONS({IF_STATUS_MASK, STATUS1_SLEEP})},
+            {EVO_LEVEL, 0, SPECIES_PERSIAN_ALOLA, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD}, {IF_AWAKE, 0})}),
     },
 
     [SPECIES_PERSIAN_ALOLA] =

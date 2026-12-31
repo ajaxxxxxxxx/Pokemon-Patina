@@ -1723,6 +1723,30 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .cantBeOverwritten = TRUE,
     },
 
+    [ABILITY_DREAMWALKER] =
+    {
+        .name = _("Dreamwalker"),
+        .description = COMPOUND_STRING("Drowsy. Normal hits Ghosts."),
+        .aiRating = 6,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
+
+    [ABILITY_NIGHT_TERROR] =
+    {
+        .name = _("Night Terror"),
+        .description = COMPOUND_STRING("Drowsy. Brings nightmares."),
+        .aiRating = 6,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
+
     [ABILITY_QUEENLY_MAJESTY] =
     {
         .name = _("Queenly Majesty"),

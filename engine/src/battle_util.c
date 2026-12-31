@@ -3404,6 +3404,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_DREAMWALKER:
+        case ABILITY_NIGHT_TERROR:
         case ABILITY_COMATOSE:
             if (shouldAbilityTrigger)
             {
@@ -3862,6 +3864,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     effect++;
                 }
                 break;
+            case ABILITY_NIGHT_TERROR:
             case ABILITY_BAD_DREAMS:
                 BattleScriptCall(BattleScript_BadDreamsActivates);
                 effect++;
@@ -5891,10 +5894,16 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         return FALSE;
 
     // Checks that apply to all non volatile statuses
-    if (abilityDef == ABILITY_COMATOSE || abilityDef == ABILITY_PURIFYING_SALT)
+    if (IsComatoseAbility(abilityDef) || abilityDef == ABILITY_PURIFYING_SALT)
     {
         abilityAffected = TRUE;
         battleScript = BattleScript_AbilityProtectedTarget;
+        // A direct status move reached Night Terror, but its immunity prevents the ailment.
+        // Never change the field during AI queries or secondary effects of damaging moves.
+        if (option == RUN_SCRIPT && abilityDef == ABILITY_NIGHT_TERROR
+         && !IsBattlerAlly(battlerAtk, battlerDef) && IsBattleMoveStatus(gCurrentMove)
+         && TryChangeBattleTerrain(battlerDef, B_TERRAIN_SPOOKY))
+            battleScript = BattleScript_NightTerrorProtectedTarget;
     }
     else if (IsMistyTerrainAffected(battlerDef, abilityDef, GetBattlerHoldEffect(battlerDef), gFieldTimers.terrain))
     {
@@ -6778,7 +6787,7 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
         break;
     case EFFECT_DOUBLE_POWER_ON_ARG_STATUS:
         // Comatose targets treated as if asleep
-        if ((gBattleMons[battlerDef].status1 | (STATUS1_SLEEP * (ctx->abilities[ctx->battlerDef] == ABILITY_COMATOSE))) & GetMoveEffectArg_Status(move)
+        if ((gBattleMons[battlerDef].status1 | (STATUS1_SLEEP * (IsComatoseAbility(ctx->abilities[ctx->battlerDef])))) & GetMoveEffectArg_Status(move)
          && !((GetMoveAdditionalEffectById(move, 0)->moveEffect == MOVE_EFFECT_REMOVE_STATUS) && DoesSubstituteBlockMove(battlerAtk, battlerDef, move)))
             basePower *= 2;
         break;
@@ -8805,7 +8814,8 @@ static inline void MulByTypeEffectiveness(struct DamageContext *ctx, uq4_12_t *m
         mod = UQ_4_12(1.0);
     }
     else if ((ctx->moveType == TYPE_FIGHTING || ctx->moveType == TYPE_NORMAL) && defType == TYPE_GHOST
-        && (ctx->abilities[ctx->battlerAtk] == ABILITY_SCRAPPY || ctx->abilities[ctx->battlerAtk] == ABILITY_MINDS_EYE)
+        && (ctx->abilities[ctx->battlerAtk] == ABILITY_SCRAPPY || ctx->abilities[ctx->battlerAtk] == ABILITY_MINDS_EYE
+            || (ctx->moveType == TYPE_NORMAL && ctx->abilities[ctx->battlerAtk] == ABILITY_DREAMWALKER))
         && mod == UQ_4_12(0.0))
     {
         mod = UQ_4_12(1.0);
@@ -12237,7 +12247,7 @@ const u8 *GetRestFailureScript(enum BattlerId battler, enum Ability ability)
 {
     if (IsAsleepOrComatose(battler, ability))
     {
-        if (ability == ABILITY_COMATOSE)
+        if (IsComatoseAbility(ability))
         {
             gBattlerAbility = battler;
             gLastUsedAbility = ability;
@@ -12261,7 +12271,7 @@ const u8 *GetRestFailureScript(enum BattlerId battler, enum Ability ability)
 
 bool32 IsAsleepOrComatose(enum BattlerId battler, enum Ability ability)
 {
-    return (gBattleMons[battler].status1 & STATUS1_SLEEP) || ability == ABILITY_COMATOSE;
+    return (gBattleMons[battler].status1 & STATUS1_SLEEP) || IsComatoseAbility(ability);
 }
 
 u32 GetWeatherFromOverworldWeather(u32 owWeather)

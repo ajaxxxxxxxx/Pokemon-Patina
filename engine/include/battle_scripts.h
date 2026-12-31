@@ -321,6 +321,7 @@ extern const u8 BattleScript_SelectingNotAllowedBelchInPalace[];
 extern const u8 BattleScript_PsychicSurgeActivates[];
 extern const u8 BattleScript_CorrosiveSurgeActivates[];
 extern const u8 BattleScript_EnchantedSurgeActivates[];
+extern const u8 BattleScript_NightTerrorProtectedTarget[];
 extern const u8 BattleScript_EerieSurgeActivates[];
 extern const u8 BattleScript_HerdMentality[];
 extern const u8 BattleScript_GrassySurgeActivates[];

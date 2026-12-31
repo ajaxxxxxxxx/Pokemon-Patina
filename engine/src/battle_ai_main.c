@@ -1624,6 +1624,8 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             if (IsStatLoweringMove(move))
                 RETURN_SCORE_MINUS(20);
             break;
+        case ABILITY_DREAMWALKER:
+        case ABILITY_NIGHT_TERROR:
         case ABILITY_COMATOSE:
             if (IsNonVolatileStatusMove(move))
                 RETURN_SCORE_MINUS(20);

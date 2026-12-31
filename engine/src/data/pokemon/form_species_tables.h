@@ -210,6 +210,12 @@ static const u16 sDugtrioFormSpeciesIdTable[] = {
 #endif //P_FAMILY_DIGLETT
 
 #if P_FAMILY_MEOWTH
+static const u16 sMeowsyFormSpeciesIdTable[] = {
+    SPECIES_MEOWSY,
+    SPECIES_MEOWSY_ALOLA,
+    FORM_SPECIES_END,
+};
+
 static const u16 sMeowthFormSpeciesIdTable[] = {
     SPECIES_MEOWTH,
 #if P_ALOLAN_FORMS

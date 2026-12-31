@@ -3564,6 +3564,12 @@ BattleScript_EnchantedSurgeActivates::
 	playanimation BS_SCRIPTING, B_ANIM_RESTORE_BG
 	call BattleScript_ActivateTerrainEffects
 	return
+BattleScript_NightTerrorProtectedTarget::
+	call BattleScript_EerieSurgeActivates
+	printstring STRINGID_ITDOESNTAFFECTSCR
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_EerieSurgeActivates::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp
@@ -3596,6 +3602,8 @@ BattleScript_BadDreamsActivates::
 BattleScript_BadDreamsLoop:
 	jumpiftargetally BattleScript_BadDreamsIncrement
 	jumpifability BS_TARGET, ABILITY_MAGIC_GUARD, BattleScript_BadDreamsIncrement
+	jumpifability BS_TARGET, ABILITY_DREAMWALKER, BattleScript_BadDreams_Dmg
+	jumpifability BS_TARGET, ABILITY_NIGHT_TERROR, BattleScript_BadDreams_Dmg
 	jumpifability BS_TARGET, ABILITY_COMATOSE, BattleScript_BadDreams_Dmg
 	jumpifstatus BS_TARGET, STATUS1_SLEEP, BattleScript_BadDreams_Dmg
 	goto BattleScript_BadDreamsIncrement

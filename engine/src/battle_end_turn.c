@@ -670,6 +670,7 @@ static bool32 HandleEndTurnSpookyTerrain(struct BattleCalcValues *cv, enum Battl
     gBattleStruct->eventState.endTurnBattler++;
     if (IsBattlerPresent(battler)
      && IsBattlerTerrainAffected(battler, cv->abilities[battler], cv->holdEffects[battler], B_TERRAIN_SPOOKY, gFieldTimers.terrain)
+     && cv->abilities[battler] != ABILITY_NIGHT_TERROR
      && IsAsleepOrComatose(battler, cv->abilities[battler])
      && !IsAbilityAndRecord(battler, cv->abilities[battler], ABILITY_MAGIC_GUARD))
     {
@@ -1411,6 +1412,7 @@ static bool32 HandleEndTurnThirdEventBlock(struct BattleCalcValues *cv, enum Bat
             break;
         case ABILITY_CUD_CHEW:
         case ABILITY_SLOW_START:
+        case ABILITY_NIGHT_TERROR:
         case ABILITY_BAD_DREAMS:
         case ABILITY_BALL_FETCH:
         case ABILITY_HARVEST:

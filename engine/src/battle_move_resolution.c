@@ -1295,7 +1295,7 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
         break;
     case EFFECT_SNORE:
         if (!(gBattleMons[cv->battlerAtk].status1 & STATUS1_SLEEP)
-         && cv->abilities[cv->battlerAtk] != ABILITY_COMATOSE)
+         && !IsComatoseAbility(cv->abilities[cv->battlerAtk]))
             battleScript = BattleScript_ButItFailed;
         break;
     case EFFECT_STEEL_ROLLER:
@@ -4134,7 +4134,7 @@ static bool32 CanApplyAdditionalEffect(enum BattlerId battlerAtk, enum BattlerId
         return FALSE;
 
     if (gCurrentMove == MOVE_HEX && additionalEffect->moveEffect == MOVE_EFFECT_RANDOM_FROM_LIST
-     && ((gBattleMons[effectBattler].status1 & STATUS1_ANY) || GetBattlerAbility(effectBattler) == ABILITY_COMATOSE))
+     && ((gBattleMons[effectBattler].status1 & STATUS1_ANY) || IsComatoseAbility(GetBattlerAbility(effectBattler))))
         return FALSE;
 
     if (timing == TIMING_EFFECT_PLEDGE_COMBO && gBattleStruct->pledgeState != PLEDGE_COMBO_ATTACK)
@@ -4430,6 +4430,8 @@ static enum MoveEndResult MoveEndAbsorb(struct BattleCalcValues *cv)
 
 static enum MoveEndResult MoveEndStatusImmunityAbilities(struct BattleCalcValues *cv)
 {
+    enum MoveTarget target = GetBattlerMoveTargetType(cv->battlerAtk, cv->move);
+
     while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
     {
         enum BattlerId battlerDef = GetTargetBySlot(cv->battlerAtk, gBattleStruct->eventState.moveEndBattler);
@@ -4437,6 +4439,23 @@ static enum MoveEndResult MoveEndStatusImmunityAbilities(struct BattleCalcValues
 
         if (ShouldSkipBattlerForMoveEnd(battlerDef, cv))
             continue;
+
+        // Direct status moves such as Taunt still resolve before the terrain changes.
+        if (cv->abilities[battlerDef] == ABILITY_NIGHT_TERROR
+         && IsBattlerAlive(battlerDef) && !IsBattlerAlly(cv->battlerAtk, battlerDef)
+         && IsBattleMoveStatus(cv->move)
+         && !IsBattlerMoveResultSet(battlerDef, MOVE_RESULT_NO_EFFECT)
+         && !gBattleStruct->battlerState[battlerDef].substituteBlocked
+         && (target == TARGET_SELECTED || target == TARGET_BOTH
+          || target == TARGET_FOES_AND_ALLY || target == TARGET_OPPONENT)
+         && TryChangeBattleTerrain(battlerDef, B_TERRAIN_SPOOKY))
+        {
+            gBattlerAbility = battlerDef;
+            gLastUsedAbility = ABILITY_NIGHT_TERROR;
+            RecordAbilityBattle(battlerDef, ABILITY_NIGHT_TERROR);
+            BattleScriptCall(BattleScript_EerieSurgeActivates);
+            return MOVEEND_RESULT_RUN_SCRIPT;
+        }
 
         if (AbilityBattleEffects(ABILITYEFFECT_IMMUNITY, battlerDef, 0, 0, TRUE))
             return MOVEEND_RESULT_RUN_SCRIPT;
@@ -7154,7 +7173,7 @@ static enum Move GetSleepTalkMove(void)
     u32 i, unusableMovesBits = 0;
     enum MoveSlot movePosition;
 
-    if (GetBattlerAbility(gBattlerAttacker) != ABILITY_COMATOSE
+    if (!IsComatoseAbility(GetBattlerAbility(gBattlerAttacker))
      && !(gBattleMons[gBattlerAttacker].status1 & STATUS1_SLEEP))
         return move;
 

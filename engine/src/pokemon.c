@@ -3188,6 +3188,13 @@ const u8 *GetSpeciesName(enum Species species)
 const u8 *GetSpeciesCategory(enum Species species)
 {
     species = SanitizeSpeciesId(species);
+    static const u8 betweenWorlds[] = _("Between-Worlds");
+    static const u8 wakingNightmare[] = _("Waking-Nightmare");
+    // These classifications exceed the inline 12-character field.
+    if (species == SPECIES_MEOWSY)
+        return betweenWorlds;
+    if (species == SPECIES_MEOWSY_ALOLA)
+        return wakingNightmare;
     if (gSpeciesInfo[species].categoryName[0] == 0)
         return gSpeciesInfo[SPECIES_NONE].categoryName;
     return gSpeciesInfo[species].categoryName;
@@ -4126,6 +4133,9 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
         case IF_GENDER:
             if (gender == params[i].arg1)
                 currentCondition = TRUE;
+            break;
+        case IF_AWAKE:
+            currentCondition = !(GetMonData(mon, MON_DATA_STATUS) & STATUS1_SLEEP);
             break;
         case IF_STATUS_MASK:
             if (GetMonData(mon, MON_DATA_STATUS) & params[i].arg1)

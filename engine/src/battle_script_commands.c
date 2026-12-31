@@ -5700,7 +5700,7 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
         break;
     case BALL_DREAM:
         if ((battleMon->status1 & STATUS1_SLEEP)
-            || GetBattlerAbilityIgnoreMoldBreaker(wildMonBattler) == ABILITY_COMATOSE
+            || IsComatoseAbility(GetBattlerAbilityIgnoreMoldBreaker(wildMonBattler))
             || IS_BATTLER_ANY_TYPE(wildMonBattler, TYPE_FAIRY, TYPE_MAGIC, TYPE_DARK, TYPE_GHOST))
             ball->multiplier = netMultiplier;
         break;

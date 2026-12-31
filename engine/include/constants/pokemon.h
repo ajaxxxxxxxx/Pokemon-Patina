@@ -326,6 +326,7 @@ enum EvolutionConditions {
     IF_PATINA_POISONED,
     IF_PATINA_CORRODED,
     IF_STATUS_MASK,                     // Pokémon has any of the specified persistent status bits.
+    IF_AWAKE,
     CONDITIONS_END
 };
 

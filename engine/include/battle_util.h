@@ -371,6 +371,11 @@ bool32 IsVictoryCatch(void);
 bool32 IsVictoryCatchGuaranteed(void);
 bool32 IsBattlerInvolvedInSkyDrop(enum BattlerId battler);
 const u8 *GetRestFailureScript(enum BattlerId battler, enum Ability ability);
+static inline bool32 IsComatoseAbility(enum Ability ability)
+{
+    return ability == ABILITY_COMATOSE || ability == ABILITY_DREAMWALKER || ability == ABILITY_NIGHT_TERROR;
+}
+
 bool32 IsAsleepOrComatose(enum BattlerId battler, enum Ability ability);
 u32 GetWeatherFromOverworldWeather(u32 owWeather);
 enum BattleTerrain GetBattleTerrainFromOverworldWeather(u32 owWeather);

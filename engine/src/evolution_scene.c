@@ -785,6 +785,9 @@ static void Task_EvolutionScene(u8 taskId)
             PlayBGM(MUS_EVOLVED);
             gTasks[taskId].tState++;
             SetMonData(mon, MON_DATA_SPECIES, (void *)(&gTasks[taskId].tPostEvoSpecies));
+            // Replace actual sleep with ability-driven drowsiness only after evolution succeeds.
+            if (gTasks[taskId].tPostEvoSpecies == SPECIES_MEOWSY || gTasks[taskId].tPostEvoSpecies == SPECIES_MEOWSY_ALOLA)
+                SetMonData(mon, MON_DATA_STATUS, &zero);
             SetMonData(mon, MON_DATA_EVOLUTION_TRACKER, &zero);
             CalculateMonStats(mon);
             EvolutionRenameMon(mon, gTasks[taskId].tPreEvoSpecies, gTasks[taskId].tPostEvoSpecies);
@@ -1213,6 +1216,9 @@ static void Task_TradeEvolutionScene(u8 taskId)
             PlayFanfare(MUS_EVOLVED);
             gTasks[taskId].tState++;
             SetMonData(mon, MON_DATA_SPECIES, (&gTasks[taskId].tPostEvoSpecies));
+            // Replace actual sleep with ability-driven drowsiness only after evolution succeeds.
+            if (gTasks[taskId].tPostEvoSpecies == SPECIES_MEOWSY || gTasks[taskId].tPostEvoSpecies == SPECIES_MEOWSY_ALOLA)
+                SetMonData(mon, MON_DATA_STATUS, &zero);
             SetMonData(mon, MON_DATA_EVOLUTION_TRACKER, &zero);
             CalculateMonStats(mon);
             EvolutionRenameMon(mon, gTasks[taskId].tPreEvoSpecies, gTasks[taskId].tPostEvoSpecies);
