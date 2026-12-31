@@ -1284,3 +1284,9 @@ Sprites, icons and palettes by ThunderRainbow. Mega Nidoking concept by u/SanneN
 https://github.com/Pawkkie/Team-Aquas-Asset-Repo/tree/main/Pokemon/New%20Megas/ThunderRainbow
 https://www.reddit.com/r/MandJTV/comments/ry4qgm/mega_nidoking_oc/
 Nidolite uses a recolored Swampertite icon.
+
+Mega Milotic
+Sprites, icon and palettes by ThunderRainbow. Original design by an_artist_astray.
+https://github.com/Pawkkie/Team-Aquas-Asset-Repo/tree/main/Pokemon/New%20Megas/ThunderRainbow/milotic/mega
+https://www.instagram.com/an_artist_astray/p/CqQO8LFL8Rn/
+Milotite uses a recolored Swampertite icon.

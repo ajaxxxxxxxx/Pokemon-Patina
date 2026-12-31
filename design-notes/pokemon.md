@@ -560,3 +560,15 @@ One Gastrodonite works for all four forms. Original West and East retain Water/G
 | 111 | 93 | 102 | 118 | 118 | 33 | 575 |
 
 Mudpie absorbs Water and Ground attacks from either side and restores 25% of maximum HP. Immunity persists at full HP. It does not redirect attacks, change Fire damage or interact with weather.
+
+## Mega Milotic
+
+Milotite turns Milotic into a Water/Cosmic special attacker with Mega Launcher. Its base 68 Speed puts it below the base 70 group. At level 50 with 31 IVs, a Bold nature and 252 Defense EVs, its Defense matches Marvel Scale Milotic at 216.
+
+| HP | Atk | Def | Sp. Atk | Sp. Def | Spe | BST |
+| --- | --- | --- | --- | --- | --- | --- |
+| 95 | 65 | 145 | 125 | 142 | 68 | 640 |
+
+Milotic retains Recover and its existing moves. It learns Stardust (18), Star Pulse (32), Heal Pulse (38), Gravity (42), Dragon Pulse (45), Dark Pulse (48), Cosmic Ray (52), Aura Sphere (55), Terrain Pulse (58), Meteor Shower (60), Redshift (64) and Healing Wish (70). Dragon Pulse shares level 45 with Attract.
+
+Star Pulse and Flash Cannon now receive the Mega Launcher boost for all users. Milotic does not gain Flash Cannon or Origin Pulse.

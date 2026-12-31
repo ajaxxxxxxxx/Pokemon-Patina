@@ -191,3 +191,11 @@ const u16 gMonPalette_NidokingMega[] = INCGFX_U16("graphics/pokemon/nidoking/meg
 const u16 gMonShinyPalette_NidokingMega[] = INCGFX_U16("graphics/pokemon/nidoking/mega/shiny.pal", ".gbapal");
 const u8 gMonIcon_NidokingMega[] = INCGFX_U8("graphics/pokemon/nidoking/mega/icon.png", ".4bpp.rlfast");
 #endif
+
+#if P_FAMILY_FEEBAS && P_MEGA_EVOLUTIONS
+const u32 gMonFrontPic_MiloticMega[] = INCGFX_U32("graphics/pokemon/milotic/mega/front.png", ".4bpp.smol");
+const u32 gMonBackPic_MiloticMega[] = INCGFX_U32("graphics/pokemon/milotic/mega/back.png", ".4bpp.smol");
+const u16 gMonPalette_MiloticMega[] = INCGFX_U16("graphics/pokemon/milotic/mega/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_MiloticMega[] = INCGFX_U16("graphics/pokemon/milotic/mega/shiny.pal", ".gbapal");
+const u8 gMonIcon_MiloticMega[] = INCGFX_U8("graphics/pokemon/milotic/mega/icon.png", ".4bpp.rlfast");
+#endif
