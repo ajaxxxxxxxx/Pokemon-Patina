@@ -21,7 +21,7 @@ Check the [pack credits](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Re
 | Bellmit | Regional family redesign | Wait for compatible art for the other stages. |
 | Raika | Solarceny | Battle poses and icon implemented for the corrupted Dark/Electric form of Heliosnore. Heliovore was an earlier working name. |
 | Suica | Patinian Ponyta | Battle poses and icon implemented using Patina’s normal and shiny colors. Rapidash has a matching crest and spectral detailing. |
-| Keelisk | Mega Gastrodon | Decide which forms qualify. |
+| Keelisk | [Mega Gastrodon](pokemon.md#mega-gastrodon) | Approved for all four populations with matching normal and shiny palettes. Hemlock awards Gastrodonite at her coastal field lab. |
 
 ## Regional graphics audit
 

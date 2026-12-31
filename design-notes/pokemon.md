@@ -531,3 +531,32 @@ The Hydroclastic Pokémon is a standalone Dragon legendary. Its stats are 100/13
 Duality adds Fire or Water before a matching move, including status moves. The focus message precedes the palette change. Repeating a focus or switching out is silent. Suppression pauses new changes. Swapping, overwriting and copying are blocked. The shiny uses the reversed head colors.
 
 Hydroclasm is a Dragon move with 5 PP and 100 accuracy. It chooses physical or special once using modified attacking stats, favoring special on a tie. Water and Fire each deal 60 BP with STAB. Fairy immunity applies to both. Redirection and absorption see Dragon. After execution the user returns to pure Dragon even on a miss, protection or immunity. The reset belongs to the move and works during suppression.
+
+## Mega Gastrodon
+
+### Hemlock’s coastal field lab
+
+Professor Hemlock runs a second field lab on the coast. The exact site is open. She asks the player to catch a Shellos or Gastrodon from each of four populations so she can compare the traits they retain through Mega Evolution.
+
+| Population | Pokédex credit |
+| --- | --- |
+| West Sea | West Sea Shellos or Gastrodon |
+| East Sea | East Sea Shellos or Gastrodon |
+| Patinian West Sea | Patinian West Sea Shellos or Gastrodon |
+| Patinian East Sea | Patinian East Sea Shellos or Gastrodon |
+
+On a return visit, Hemlock checks the Pokédex and awards **Gastrodonite** once all four populations are registered as caught. Earlier catches count. Sightings alone do not count. Either evolutionary stage fills the same slot, so evolving a specimen preserves credit. The player can leave the Pokémon in storage. If the survey is incomplete, Hemlock names the missing populations. Award the stone only once.
+
+Track caught status by form. All four Shellos share a National Dex number, as do all four Gastrodon, so the two species-level caught flags alone cannot establish completion.
+
+Hemlock proposes that the four populations share a giant ancestor that thrived in brackish streams, on beaches and in muddy lakes. Mega Evolution restores the same body plan in every population while preserving each population’s colors.
+
+### Approved Mega design
+
+One Gastrodonite works for all four forms. Original West and East retain Water/Ground. Patinian West and East retain Acid/Ground. Use TibJib’s Keelisk poses with the eight approved normal and shiny palettes from the Gastrodon study. Keep all existing learnsets unchanged.
+
+| HP | Attack | Defense | Sp. Atk | Sp. Def | Speed | BST |
+| --- | --- | --- | --- | --- | --- | --- |
+| 111 | 93 | 102 | 118 | 118 | 33 | 575 |
+
+Mudpie absorbs Water and Ground attacks from either side and restores 25% of maximum HP. Immunity persists at full HP. It does not redirect attacks, change Fire damage or interact with weather.
