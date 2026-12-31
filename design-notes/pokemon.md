@@ -94,7 +94,7 @@ Twenty-three Eeveelutions now represent all Patina types: the original eighteen,
 |---|---|---|---|
 | Vaporeon | Water | Existing | Unchanged |
 | Jolteon | Electric | Existing | Unchanged |
-| Flareon | Fire | Existing | Unchanged |
+| Flareon | Fire | Existing | Added Fire Fang (26), Thunder Fang (33), Caustic Fang (39), Crunch (45), Play Rough (49) and Flare Blitz (50) by level. |
 | Espeon | Psychic | Existing | Unchanged |
 | Umbreon | Dark | Existing | Unchanged |
 | Leafeon | Grass | Existing | Unchanged |
@@ -118,7 +118,7 @@ Twenty-three Eeveelutions now represent all Patina types: the original eighteen,
 | Mega Familieon (Mega Eevee) | Normal | Eeveeite; established | **130/90/100/90/100/115 (625)**; Familial Bond |
 | Mega Vaporeon | Water | Established | 130/65/105/130/135/60 (625); Lightning Rod |
 | Mega Jolteon | Electric | Established | 65/65/85/125/125/160 (625); Huge Power |
-| Mega Flareon | Fire | Established | 65/140/60/140/110/110 (625); Sheer Force; mixed attacker with improved Speed |
+| Mega Flareon | Fire | Established | 65/140/60/140/110/110 (625); Sheer Will; mixed attacker with improved Speed |
 | Mega Espeon | Psychic | Established | 65/65/70/175/140/110 (625); Psychic Surge |
 | Mega Umbreon | Dark | Established | 95/115/110/60/185/60 (625); Fur Coat; no Mega points added to Defense |
 | Mega Leafeon | Grass | Established | 65/140/150/60/95/115 (625); Thick Bark |
