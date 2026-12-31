@@ -3385,6 +3385,7 @@ static bool32 ShouldTriggerPartnerAbility(enum BattlerId battlerAtk, enum Move m
 
     switch (ability)
     {
+    case ABILITY_MUDPIE:
     case ABILITY_DRY_SKIN:
     case ABILITY_EARTH_EATER:
     case ABILITY_VOLT_ABSORB:
@@ -3882,8 +3883,9 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                     isMoveAffectedByPartnerAbility = FALSE;
                 }
                 break;
+            case ABILITY_MUDPIE:
             case ABILITY_EARTH_EATER:
-                if (moveType == TYPE_GROUND)
+                if (moveType == TYPE_GROUND || (atkPartnerAbility == ABILITY_MUDPIE && moveType == TYPE_WATER))
                 {
                     if (moveTarget == TARGET_FOES_AND_ALLY)
                     {
@@ -6888,6 +6890,7 @@ static s32 AI_HPAware(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
     {
         if ((effect == EFFECT_HEAL_PULSE || effect == EFFECT_HIT_ENEMY_HEAL_ALLY)
          || (moveType == TYPE_ELECTRIC && gAiLogicData->abilities[GetPartnerBattler(battlerAtk)] == ABILITY_VOLT_ABSORB)
+         || ((moveType == TYPE_WATER || moveType == TYPE_GROUND) && gAiLogicData->abilities[GetPartnerBattler(battlerAtk)] == ABILITY_MUDPIE)
          || (moveType == TYPE_GROUND && gAiLogicData->abilities[GetPartnerBattler(battlerAtk)] == ABILITY_EARTH_EATER)
          || (moveType == TYPE_WATER && (gAiLogicData->abilities[GetPartnerBattler(battlerAtk)] == ABILITY_DRY_SKIN || gAiLogicData->abilities[GetPartnerBattler(battlerAtk)] == ABILITY_WATER_ABSORB)))
         {

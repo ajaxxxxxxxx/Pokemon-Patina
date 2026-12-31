@@ -2348,6 +2348,10 @@ bool32 CanAbilityAbsorbMove(struct DamageContext *ctx)
         if (ctx->moveType == TYPE_WATER)
             battleScript = AbsorbedByDrainHpAbility(ctx->battlerDef);
         break;
+    case ABILITY_MUDPIE:
+        if (ctx->moveType == TYPE_WATER || ctx->moveType == TYPE_GROUND)
+            battleScript = AbsorbedByDrainHpAbility(ctx->battlerDef);
+        break;
     case ABILITY_EARTH_EATER:
         if (ctx->moveType == TYPE_GROUND)
             battleScript = AbsorbedByDrainHpAbility(ctx->battlerDef);

@@ -2432,6 +2432,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_MUDPIE] =
+    {
+        .name = _("Mudpie"),
+        .description = COMPOUND_STRING("Absorbs Water and Ground."),
+        .aiRating = 9,
+        .breakable = TRUE,
+    },
+
     [ABILITY_EARTH_EATER] =
     {
         .name = _("Earth Eater"),

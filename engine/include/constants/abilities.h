@@ -372,6 +372,7 @@ enum __attribute__((packed)) Ability
     ABILITY_DREAMWALKER,
     ABILITY_NIGHT_TERROR,
     ABILITY_DUALITY,
+    ABILITY_MUDPIE,
     ABILITIES_COUNT,
 };
 

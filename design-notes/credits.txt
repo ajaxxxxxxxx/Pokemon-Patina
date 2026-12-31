@@ -1273,3 +1273,8 @@ Hydroil — Team Aqua Asset Repo, Pokemon/Fakemon/Sylph/Dubsnake line
 Design and cry by Sylph (snackythesylph.8025), sprites by Zac (zacsukki).
 Patina adds focused Fire and Water palettes for both normal and shiny Hydroil.
 https://github.com/Pawkkie/Team-Aquas-Asset-Repo/tree/main/Pokemon/Fakemon/Sylph/Dubsnake%20line
+
+Mega Gastrodon (West Sea, East Sea and both Patinian forms)
+TibJib’s GS Beta Pokémon Sprite Pack, Full and Icons, 39 - Keelisk.png
+https://github.com/Pawkkie/Team-Aquas-Asset-Repo/tree/main/Pokemon/Beta%20Revamps/TibJib
+Patina remapped the poses to each Gastrodon palette and adapted the icons. Gastrodonite uses the Swampertite icon with a West/East palette.

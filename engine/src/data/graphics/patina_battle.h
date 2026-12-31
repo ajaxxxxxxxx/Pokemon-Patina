@@ -168,3 +168,13 @@ const u8 gMonIcon_Hydroil[] = INCGFX_U8("graphics/pokemon/hydroil/icon.png", ".4
 #if P_FOOTPRINTS
 const u8 gMonFootprint_Hydroil[] = INCGFX_U8("graphics/pokemon/hydroil/footprint.png", ".1bpp");
 #endif
+
+#if P_FAMILY_SHELLOS && P_MEGA_EVOLUTIONS
+// The Keelisk poses use the original Gastrodon indices, including all four shiny palettes.
+const u32 gMonFrontPic_GastrodonMega[] = INCGFX_U32("graphics/pokemon/gastrodon/mega/front.png", ".4bpp.smol");
+const u32 gMonBackPic_GastrodonMega[] = INCGFX_U32("graphics/pokemon/gastrodon/mega/back.png", ".4bpp.smol");
+const u8 gMonIcon_GastrodonWestMega[] = INCGFX_U8("graphics/pokemon/gastrodon/mega/west.png", ".4bpp.rlfast");
+const u8 gMonIcon_GastrodonEastMega[] = INCGFX_U8("graphics/pokemon/gastrodon/mega/east.png", ".4bpp.rlfast");
+const u8 gMonIcon_GastrodonPatinaWestMega[] = INCGFX_U8("graphics/pokemon/gastrodon/mega/patina_west.png", ".4bpp.rlfast");
+const u8 gMonIcon_GastrodonPatinaEastMega[] = INCGFX_U8("graphics/pokemon/gastrodon/mega/patina_east.png", ".4bpp.rlfast");
+#endif

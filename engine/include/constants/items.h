@@ -1069,6 +1069,7 @@ enum __attribute__((packed)) Item
     ITEM_STORM_WAND,
     ITEM_UMBRA_WAND,
     ITEM_ECTO_WAND,
+    ITEM_GASTRODONITE,
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

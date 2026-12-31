@@ -16365,6 +16365,24 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_Beedrillite,
         .iconPalette = gItemIconPalette_Beedrillite,
     },
+    [ITEM_GASTRODONITE] =
+    {
+        .name = ITEM_NAME("Gastrodonite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Gastrodon to Mega\n"
+            "Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_Swampertite,
+        .iconPalette = gItemIconPalette_Gastrodonite,
+    },
+
     [ITEM_EEVEEITE] =
     {
         .name = ITEM_NAME("Eeveeite"),

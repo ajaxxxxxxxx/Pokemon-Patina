@@ -3348,8 +3348,78 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         )
         .levelUpLearnset = sGastrodonLevelUpLearnset,
         .teachableLearnset = sGastrodonTeachableLearnset,
+#if P_MEGA_EVOLUTIONS
+        .formChangeTable = sGastrodonWestFormChangeTable,
+#endif
         .formSpeciesIdTable = sGastrodonFormSpeciesIdTable,
     },
+
+#if P_MEGA_EVOLUTIONS
+    [SPECIES_GASTRODON_WEST_MEGA] =
+    {
+        .baseHP        = 111,
+        .baseAttack    = 93,
+        .baseDefense   = 102,
+        .baseSpeed     = 33,
+        .baseSpAttack  = 118,
+        .baseSpDefense = 118,
+        .types = MON_TYPES(TYPE_WATER, TYPE_GROUND),
+        .catchRate = 75,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 166 : 176,
+        .evYield_HP = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_MUDPIE, ABILITY_MUDPIE, ABILITY_MUDPIE },
+        .bodyColor = BODY_COLOR_PURPLE,
+        .speciesName = _("Gastrodon"),
+        .cryId = CRY_GASTRODON,
+        .natDexNum = NATIONAL_DEX_GASTRODON,
+        .categoryName = _("Sea Slug"),
+        .height = 38,
+        .weight = 4860,
+        .description = COMPOUND_STRING(
+            "Mega Evolution restores the shape\n"
+            "of an ancient giant that thrived in\n"
+            "brackish streams and muddy lakes."),
+        .pokemonScale = 338,
+        .pokemonOffset = 8,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_GastrodonMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 1,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_CIRCULAR_STRETCH_TWICE,
+        .backPic = gMonBackPic_GastrodonMega,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_SHRINK_GROW_VIBRATE,
+        .palette = gMonPalette_GastrodonWestSea,
+        .shinyPalette = gMonShinyPalette_GastrodonWestSea,
+        .iconSprite = gMonIcon_GastrodonWestMega,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 4, SHADOW_SIZE_L)
+        FOOTPRINT(Gastrodon)
+        OVERWORLD(
+            sPicTable_GastrodonWestSea,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_GastrodonWestSea,
+            gShinyOverworldPalette_GastrodonWestSea
+        )
+        .levelUpLearnset = sGastrodonLevelUpLearnset,
+        .teachableLearnset = sGastrodonTeachableLearnset,
+        .formChangeTable = sGastrodonWestFormChangeTable,
+        .isMegaEvolution = TRUE,
+        .formSpeciesIdTable = sGastrodonFormSpeciesIdTable,
+    },
+#endif
 
     [SPECIES_GASTRODON_EAST] =
     {
@@ -3412,8 +3482,78 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         )
         .levelUpLearnset = sGastrodonLevelUpLearnset,
         .teachableLearnset = sGastrodonTeachableLearnset,
+#if P_MEGA_EVOLUTIONS
+        .formChangeTable = sGastrodonEastFormChangeTable,
+#endif
         .formSpeciesIdTable = sGastrodonFormSpeciesIdTable,
     },
+
+#if P_MEGA_EVOLUTIONS
+    [SPECIES_GASTRODON_EAST_MEGA] =
+    {
+        .baseHP        = 111,
+        .baseAttack    = 93,
+        .baseDefense   = 102,
+        .baseSpeed     = 33,
+        .baseSpAttack  = 118,
+        .baseSpDefense = 118,
+        .types = MON_TYPES(TYPE_WATER, TYPE_GROUND),
+        .catchRate = 75,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 166 : 176,
+        .evYield_HP = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_MUDPIE, ABILITY_MUDPIE, ABILITY_MUDPIE },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Gastrodon"),
+        .cryId = CRY_GASTRODON,
+        .natDexNum = NATIONAL_DEX_GASTRODON,
+        .categoryName = _("Sea Slug"),
+        .height = 38,
+        .weight = 4860,
+        .description = COMPOUND_STRING(
+            "Mega Evolution restores the shape\n"
+            "of an ancient giant that thrived in\n"
+            "brackish streams and muddy lakes."),
+        .pokemonScale = 338,
+        .pokemonOffset = 8,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_GastrodonMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 1,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_CIRCULAR_STRETCH_TWICE,
+        .backPic = gMonBackPic_GastrodonMega,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_SHRINK_GROW_VIBRATE,
+        .palette = gMonPalette_GastrodonEast,
+        .shinyPalette = gMonShinyPalette_GastrodonEast,
+        .iconSprite = gMonIcon_GastrodonEastMega,
+        .iconPalIndex = 4,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 4, SHADOW_SIZE_L)
+        FOOTPRINT(Gastrodon)
+        OVERWORLD(
+            sPicTable_GastrodonEast,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_GastrodonEast,
+            gShinyOverworldPalette_GastrodonEast
+        )
+        .levelUpLearnset = sGastrodonLevelUpLearnset,
+        .teachableLearnset = sGastrodonTeachableLearnset,
+        .formChangeTable = sGastrodonEastFormChangeTable,
+        .isMegaEvolution = TRUE,
+        .formSpeciesIdTable = sGastrodonFormSpeciesIdTable,
+    },
+#endif
 #endif //P_FAMILY_SHELLOS
 
 #if P_FAMILY_DRIFLOON
@@ -8283,9 +8423,80 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         )
         .levelUpLearnset = sGastrodonPatinaLevelUpLearnset,
         .teachableLearnset = sGastrodonPatinaTeachableLearnset,
+#if P_MEGA_EVOLUTIONS
+        .formChangeTable = sGastrodonPatinaWestFormChangeTable,
+#endif
         .formSpeciesIdTable = sGastrodonFormSpeciesIdTable,
         .isPatinianForm = TRUE,
     },
+
+#if P_MEGA_EVOLUTIONS
+    [SPECIES_GASTRODON_PATINA_MEGA] =
+    {
+        .baseHP        = 111,
+        .baseAttack    = 93,
+        .baseDefense   = 102,
+        .baseSpeed     = 33,
+        .baseSpAttack  = 118,
+        .baseSpDefense = 118,
+        .types = MON_TYPES(TYPE_ACID, TYPE_GROUND),
+        .catchRate = 75,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 166 : 176,
+        .evYield_HP = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_MUDPIE, ABILITY_MUDPIE, ABILITY_MUDPIE },
+        .bodyColor = BODY_COLOR_PURPLE,
+        .speciesName = _("Gastrodon"),
+        .cryId = CRY_GASTRODON,
+        .natDexNum = NATIONAL_DEX_GASTRODON,
+        .categoryName = _("Sea Slug"),
+        .height = 38,
+        .weight = 4860,
+        .description = COMPOUND_STRING(
+            "Its ancestral shape matches that of\n"
+            "distant seas. The colors of its skin\n"
+            "still betray its Patinian origins."),
+        .pokemonScale = 338,
+        .pokemonOffset = 8,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_GastrodonMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 1,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_CIRCULAR_STRETCH_TWICE,
+        .backPic = gMonBackPic_GastrodonMega,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_SHRINK_GROW_VIBRATE,
+        .palette = gMonPalette_GastrodonPatinaWest,
+        .shinyPalette = gMonShinyPalette_GastrodonPatinaWest,
+        .iconSprite = gMonIcon_GastrodonPatinaWestMega,
+        .iconPalIndex = 1,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 4, SHADOW_SIZE_L)
+        FOOTPRINT(Gastrodon)
+        OVERWORLD(
+            sPicTable_GastrodonWestSea,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_GastrodonWestSea,
+            gShinyOverworldPalette_GastrodonWestSea
+        )
+        .levelUpLearnset = sGastrodonPatinaLevelUpLearnset,
+        .teachableLearnset = sGastrodonPatinaTeachableLearnset,
+        .formChangeTable = sGastrodonPatinaWestFormChangeTable,
+        .isMegaEvolution = TRUE,
+        .formSpeciesIdTable = sGastrodonFormSpeciesIdTable,
+        .isPatinianForm = TRUE,
+    },
+#endif
 
     [SPECIES_GASTRODON_PATINA_EAST] =
     {
@@ -8348,9 +8559,80 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         )
         .levelUpLearnset = sGastrodonPatinaLevelUpLearnset,
         .teachableLearnset = sGastrodonPatinaTeachableLearnset,
+#if P_MEGA_EVOLUTIONS
+        .formChangeTable = sGastrodonPatinaEastFormChangeTable,
+#endif
         .formSpeciesIdTable = sGastrodonFormSpeciesIdTable,
         .isPatinianForm = TRUE,
     },
+
+#if P_MEGA_EVOLUTIONS
+    [SPECIES_GASTRODON_PATINA_EAST_MEGA] =
+    {
+        .baseHP        = 111,
+        .baseAttack    = 93,
+        .baseDefense   = 102,
+        .baseSpeed     = 33,
+        .baseSpAttack  = 118,
+        .baseSpDefense = 118,
+        .types = MON_TYPES(TYPE_ACID, TYPE_GROUND),
+        .catchRate = 75,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 166 : 176,
+        .evYield_HP = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_MUDPIE, ABILITY_MUDPIE, ABILITY_MUDPIE },
+        .bodyColor = BODY_COLOR_PURPLE,
+        .speciesName = _("Gastrodon"),
+        .cryId = CRY_GASTRODON,
+        .natDexNum = NATIONAL_DEX_GASTRODON,
+        .categoryName = _("Sea Slug"),
+        .height = 38,
+        .weight = 4860,
+        .description = COMPOUND_STRING(
+            "Its ancestral shape matches that of\n"
+            "distant seas. The colors of its skin\n"
+            "still betray its Patinian origins."),
+        .pokemonScale = 338,
+        .pokemonOffset = 8,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_GastrodonMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 1,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_CIRCULAR_STRETCH_TWICE,
+        .backPic = gMonBackPic_GastrodonMega,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_SHRINK_GROW_VIBRATE,
+        .palette = gMonPalette_GastrodonPatinaEast,
+        .shinyPalette = gMonShinyPalette_GastrodonPatinaEast,
+        .iconSprite = gMonIcon_GastrodonPatinaEastMega,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 4, SHADOW_SIZE_L)
+        FOOTPRINT(Gastrodon)
+        OVERWORLD(
+            sPicTable_GastrodonEast,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_GastrodonEast,
+            gShinyOverworldPalette_GastrodonEast
+        )
+        .levelUpLearnset = sGastrodonPatinaLevelUpLearnset,
+        .teachableLearnset = sGastrodonPatinaTeachableLearnset,
+        .formChangeTable = sGastrodonPatinaEastFormChangeTable,
+        .isMegaEvolution = TRUE,
+        .formSpeciesIdTable = sGastrodonFormSpeciesIdTable,
+        .isPatinianForm = TRUE,
+    },
+#endif
 
     [SPECIES_CARNIVINE_PATINA] =
     {
