@@ -1407,9 +1407,9 @@
         .height = 4,
         .weight = 42,
         .description = COMPOUND_STRING(
-            "It walks between dreams and the\n"
-            "waking world. It brings back gifts\n"
-            "its Trainer remembers dreaming of."),
+            "It exists between our world and Dreamland.\n"
+            "It mostly wants to be alone, and keeps\n"
+            "sleeping through even fierce battle."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1471,9 +1471,9 @@
         .height = 4,
         .weight = 42,
         .description = COMPOUND_STRING(
-            "Its eyes stay shut as it hunts.\n"
-            "Sleep near it and you may wake to\n"
-            "find your nightmare staring back."),
+            "It exists between our world and darkness.\n"
+            "Pokemon who attempt to interrupt its\n"
+            "sleep are forced to share its nightmares."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
