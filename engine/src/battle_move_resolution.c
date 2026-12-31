@@ -64,6 +64,8 @@ static bool32 CutThirdOfHp(enum BattlerId battler);
 
 static enum CancelerResult CancelerClearFlags(struct BattleCalcValues *cv)
 {
+    gBattleStruct->hydroclasmUsed = FALSE;
+    gBattleStruct->hydroclasmFireOnly = FALSE;
     gBattleMons[cv->battlerAtk].volatiles.grudge = FALSE;
     gBattleMons[cv->battlerAtk].volatiles.glaiveRush = FALSE;
     gBattleStruct->eventState.atkCancelerBattler = 0;
@@ -1848,6 +1850,23 @@ static enum CancelerResult CancelerInterruptibleMoves(struct BattleCalcValues *c
 static enum CancelerResult CancelerProtean(struct BattleCalcValues *cv)
 {
     enum Type moveType = GetBattleMoveType(cv->move);
+    // This stage runs once after incapacitation checks, before target failure and accuracy.
+    if (cv->move == MOVE_HYDROCLASM)
+        gBattleStruct->hydroclasmUsed = TRUE;
+    if (cv->abilities[cv->battlerAtk] == ABILITY_DUALITY
+     && (moveType == TYPE_FIRE || moveType == TYPE_WATER)
+     && GetActiveGimmick(cv->battlerAtk) != GIMMICK_TERA
+     && (gBattleMons[cv->battlerAtk].types[0] != TYPE_DRAGON
+      || gBattleMons[cv->battlerAtk].types[1] != moveType
+      || gBattleMons[cv->battlerAtk].types[2] != TYPE_MYSTERY))
+    {
+        PREPARE_TYPE_BUFFER(gBattleTextBuff1, moveType);
+        gBattlerAbility = cv->battlerAtk;
+        gLastUsedAbility = ABILITY_DUALITY;
+        PrepareStringBattleWithWait(STRINGID_EMPTYSTRING3, cv->battlerAtk);
+        BattleScriptCall(BattleScript_DualityFocus);
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
+    }
     if (ProteanTryChangeType(cv->battlerAtk, cv->abilities[cv->battlerAtk], cv->move, moveType))
     {
         if (GetConfig(B_PROTEAN_LIBERO) >= GEN_9)
@@ -2351,6 +2370,20 @@ static enum CancelerResult CancelerTargetFailure(struct BattleCalcValues *cv)
             if (ShouldSkipFailureCheckOnBattler(cv->battlerDef))
                 continue;
 
+            // Leave the global move type Dragon for redirection, absorption and on-hit abilities.
+            // Probe without setting immunity flags so a blocked Water strike cannot cancel Fire.
+            if (cv->move == MOVE_HYDROCLASM)
+            {
+                ctx.moveType = TYPE_WATER;
+                struct DamageContext probe = ctx;
+                probe.updateFlags = FALSE;
+                probe.runScript = FALSE;
+                if (!CalcTypeEffectivenessMultiplier(&probe))
+                {
+                    ctx.moveType = TYPE_FIRE;
+                    gBattleStruct->hydroclasmFireOnly = TRUE;
+                }
+            }
             ctx.typeEffectivenessModifier = CalcTypeEffectivenessMultiplier(&ctx);
             gSpecialStatuses[cv->battlerDef].storedTypeEffectiveness = ctx.typeEffectivenessModifier;
 
@@ -2491,7 +2524,8 @@ static enum CancelerResult CancelerMultihitMoves(struct BattleCalcValues *cv)
         }
         else
         {
-            gMultiHitCounter = GetMoveStrikeCount(cv->move);
+            gMultiHitCounter = cv->move == MOVE_HYDROCLASM && gBattleStruct->hydroclasmFireOnly
+                ? 1 : GetMoveStrikeCount(cv->move);
         }
 
         PREPARE_BYTE_NUMBER_BUFFER(gBattleScripting.multihitString, 3, 0)
@@ -2974,6 +3008,8 @@ static enum CancelerResult CancelerDamageCalc(struct BattleCalcValues *cv)
             continue;
 
         ctx.battlerDef = battlerDef;
+        if (cv->move == MOVE_HYDROCLASM)
+            ctx.moveType = gMultiHitCounter == 1 ? TYPE_FIRE : TYPE_WATER;
         gBattleStruct->moveDamage[battlerDef] = CalculateMoveDamage(&ctx);
     }
 
@@ -3794,7 +3830,7 @@ static bool32 ShouldPrintEffectivenessMessage(struct BattleCalcValues *cv)
         anyValidBattler = TRUE;
 
     // If it's a multihit move not blocked by Substitute and not Dragon Darts
-    if (gMultiHitCounter != 0
+    if (gMultiHitCounter != 0 && cv->move != MOVE_HYDROCLASM
      && GetBattlerMoveTargetType(cv->battlerAtk, cv->move) != TARGET_SMART
      && !(gBattleStruct->battlerState[battler1].substituteBlocked || gBattleStruct->battlerState[battler2].substituteBlocked))
         return FALSE;
@@ -5094,6 +5130,23 @@ static enum MoveEndResult MoveEndMultihitMoveBlock(struct BattleCalcValues *cv)
             gBattleStruct->eventState.moveEndBlock++;
             break;
         case MULTIHIT_BLOCK_NEXT_HIT:
+            if (gMultiHitCounter && cv->move == MOVE_HYDROCLASM)
+            {
+                // Re-evaluate after all first-hit reactions, including changes of typing.
+                struct DamageContext fire = {0};
+                SetDamageContextValues(&fire, cv);
+                fire.moveType = TYPE_FIRE;
+                fire.updateFlags = FALSE;
+                fire.runScript = FALSE;
+                uq4_12_t modifier = CalcTypeEffectivenessMultiplier(&fire);
+                if (modifier == UQ_4_12(0.0))
+                    gMultiHitCounter = 0;
+                else
+                {
+                    gSpecialStatuses[cv->battlerDef].storedTypeEffectiveness = modifier;
+                    UpdateMoveResultFlags(modifier, &gBattleStruct->moveResultFlags[cv->battlerDef]);
+                }
+            }
             if (gMultiHitCounter)
             {
                 gBattleStruct->eventState.atkCanceler = CANCELER_ACCURACY_CHECK;
@@ -6209,6 +6262,19 @@ static bool32 ShouldSetStompingTantrumTimer(void)
 
 static enum MoveEndResult MoveEndClearBits(struct BattleCalcValues *cv)
 {
+    // Consume once, including on a miss, Protect, immunity or early knockout.
+    if (cv->move == MOVE_HYDROCLASM && gBattleStruct->hydroclasmUsed)
+    {
+        gBattleStruct->hydroclasmUsed = FALSE;
+        if (IsBattlerAlive(cv->battlerAtk) && GetActiveGimmick(cv->battlerAtk) != GIMMICK_TERA
+         && (gBattleMons[cv->battlerAtk].types[0] != TYPE_DRAGON
+          || gBattleMons[cv->battlerAtk].types[1] != TYPE_DRAGON
+          || gBattleMons[cv->battlerAtk].types[2] != TYPE_MYSTERY))
+        {
+            BattleScriptCall(BattleScript_HydroclasmReset);
+            return MOVEEND_RESULT_RUN_SCRIPT;
+        }
+    }
     // go to next Bouncer or original attacker if possible
     if (gBattleStruct->bouncedMoveIsUsed)
     {

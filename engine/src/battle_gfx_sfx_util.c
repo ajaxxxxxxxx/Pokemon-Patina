@@ -22,6 +22,7 @@
 #include "decompress.h"
 #include "data.h"
 #include "palette.h"
+#include "battle_gfx_sfx_util.h"
 #include "contest.h"
 #include "trainer.h"
 #include "trainer_pokemon_sprites.h"
@@ -620,6 +621,36 @@ bool8 IsBattleSEPlaying(enum BattlerId battler)
     return TRUE;
 }
 
+static const u16 sHydroilFire[] = INCGFX_U16("graphics/pokemon/hydroil/normal_fire.pal", ".gbapal");
+static const u16 sHydroilWater[] = INCGFX_U16("graphics/pokemon/hydroil/normal_water.pal", ".gbapal");
+static const u16 sHydroilShinyFire[] = INCGFX_U16("graphics/pokemon/hydroil/shiny_fire.pal", ".gbapal");
+static const u16 sHydroilShinyWater[] = INCGFX_U16("graphics/pokemon/hydroil/shiny_water.pal", ".gbapal");
+
+static const u16 *HydroilPalette(enum BattlerId battler, bool32 shiny, const u16 *base)
+{
+    if (gBattleMons[battler].types[0] == TYPE_DRAGON)
+    {
+        if (gBattleMons[battler].types[1] == TYPE_FIRE)
+            return shiny ? sHydroilShinyFire : sHydroilFire;
+        if (gBattleMons[battler].types[1] == TYPE_WATER)
+            return shiny ? sHydroilShinyWater : sHydroilWater;
+    }
+    return base;
+}
+
+void RefreshHydroilPalette(enum BattlerId battler)
+{
+    if (gBattleMons[battler].species != SPECIES_HYDROIL
+     || gBattleSpritesDataPtr->battlerData[battler].behindSubstitute
+     || gBattleMons[battler].volatiles.transformed)
+        return;
+
+    struct Pokemon *mon = GetBattlerMon(battler);
+    const u16 *pal = HydroilPalette(battler, GetMonData(mon, MON_DATA_IS_SHINY), GetMonFrontSpritePal(mon));
+    LoadPalette(pal, OBJ_PLTT_ID(battler), PLTT_SIZE_4BPP);
+    LoadPalette(pal, BG_PLTT_ID(8) + BG_PLTT_ID(battler), PLTT_SIZE_4BPP);
+}
+
 void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
 {
     u32 personalityValue, paletteOffset;
@@ -664,6 +695,8 @@ void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
     else
         paletteData = GetMonSpritePalFromSpeciesAndPersonality(species, isShiny, personalityValue);
 
+    if (species == SPECIES_HYDROIL)
+        paletteData = HydroilPalette(battler, isShiny, paletteData);
     LoadPalette(paletteData, paletteOffset, PLTT_SIZE_4BPP);
     LoadPalette(paletteData, BG_PLTT_ID(8) + BG_PLTT_ID(battler), PLTT_SIZE_4BPP);
 

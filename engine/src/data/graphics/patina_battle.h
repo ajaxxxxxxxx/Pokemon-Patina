@@ -159,3 +159,12 @@ const u32 gMonBackPic_MeowsyAlola[] = INCGFX_U32("graphics/pokemon/meowsy_alola/
 const u16 gMonPalette_MeowsyAlola[] = INCGFX_U16("graphics/pokemon/meowsy_alola/normal.pal", ".gbapal");
 const u16 gMonShinyPalette_MeowsyAlola[] = INCGFX_U16("graphics/pokemon/meowsy_alola/shiny.pal", ".gbapal");
 const u8 gMonIcon_MeowsyAlola[] = INCGFX_U8("graphics/pokemon/meowsy_alola/icon.png", ".4bpp.rlfast");
+
+const u32 gMonFrontPic_Hydroil[] = INCGFX_U32("graphics/pokemon/hydroil/anim_front.png", ".4bpp.smol");
+const u32 gMonBackPic_Hydroil[] = INCGFX_U32("graphics/pokemon/hydroil/back.png", ".4bpp.smol");
+const u16 gMonPalette_Hydroil[] = INCGFX_U16("graphics/pokemon/hydroil/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Hydroil[] = INCGFX_U16("graphics/pokemon/hydroil/shiny.pal", ".gbapal");
+const u8 gMonIcon_Hydroil[] = INCGFX_U8("graphics/pokemon/hydroil/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Hydroil[] = INCGFX_U8("graphics/pokemon/hydroil/footprint.png", ".1bpp");
+#endif

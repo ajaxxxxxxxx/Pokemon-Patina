@@ -1723,6 +1723,17 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .cantBeOverwritten = TRUE,
     },
 
+    [ABILITY_DUALITY] =
+    {
+        .name = _("Duality"),
+        .description = COMPOUND_STRING("Gains Fire or Water on use."),
+        .aiRating = 8,
+        .cantBeSwapped = TRUE,
+        .cantBeOverwritten = TRUE,
+        .cantBeCopied = TRUE,
+        .cantBeTraced = TRUE,
+    },
+
     [ABILITY_DREAMWALKER] =
     {
         .name = _("Dreamwalker"),

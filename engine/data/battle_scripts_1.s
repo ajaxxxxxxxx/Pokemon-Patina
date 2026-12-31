@@ -3804,6 +3804,18 @@ BattleScript_ColorChangeActivates::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_DualityFocus::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_DUALITY_FOCUS
+	goto BattleScript_ApplyHydroilFocus
+
+BattleScript_HydroclasmReset::
+	printstring STRINGID_DUALITY_RESET
+BattleScript_ApplyHydroilFocus:
+	waitmessage B_WAIT_TIME_LONG
+	callnative BS_ApplyHydroilFocus
+	return
+
 BattleScript_ProteanActivates::
 	pause B_WAIT_TIME_SHORTEST
 	call BattleScript_AbilityPopUp

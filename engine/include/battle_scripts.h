@@ -308,6 +308,8 @@ extern const u8 BattleScript_TrainerPartnerSlideMsgRet[];
 extern const u8 BattleScript_TrainerPartnerSlideMsgEnd[];
 extern const u8 BattleScript_TrainerSlideMsg[];
 extern const u8 BattleScript_MoveEffectFeint[];
+extern const u8 BattleScript_DualityFocus[];
+extern const u8 BattleScript_HydroclasmReset[];
 extern const u8 BattleScript_ProteanActivates[];
 extern const u8 BattleScript_PokemonCannotUseMove[];
 extern const u8 BattleScript_InsistentBlocks[];

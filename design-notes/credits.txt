@@ -1268,3 +1268,8 @@ Meowsy and Alolan Meowsy — TibJib’s GS Beta Pokémon Sprite Pack
 Team Aqua Asset Repo, Pokemon/Beta Revamps/TibJib, Full and Icons/22 - Meowsy.png
 https://github.com/Pawkkie/Team-Aquas-Asset-Repo/tree/main/Pokemon/Beta%20Revamps/TibJib
 Patina adapted the palettes and icon for the Alolan form. Both reuse the corresponding Meowth overworld art.
+
+Hydroil — Team Aqua Asset Repo, Pokemon/Fakemon/Sylph/Dubsnake line
+Design and cry by Sylph (snackythesylph.8025), sprites by Zac (zacsukki).
+Patina adds focused Fire and Water palettes for both normal and shiny Hydroil.
+https://github.com/Pawkkie/Team-Aquas-Asset-Repo/tree/main/Pokemon/Fakemon/Sylph/Dubsnake%20line

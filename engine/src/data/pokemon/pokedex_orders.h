@@ -467,6 +467,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_HUNTAIL,
     NATIONAL_DEX_HYDRAPPLE,
     NATIONAL_DEX_HYDREIGON,
+    NATIONAL_DEX_HYDROIL,
     NATIONAL_DEX_HYPNO,
 
     NATIONAL_DEX_IGGLYBUFF,
@@ -2946,6 +2947,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 438.7 lbs / 199.0 kg
     NATIONAL_DEX_HO_OH,
     // 440.9 lbs / 200.0 kg
+    NATIONAL_DEX_HYDROIL,
     NATIONAL_DEX_CRUSTLE,
     NATIONAL_DEX_VIRIZION,
     NATIONAL_DEX_REGIDRAGO,
@@ -4499,6 +4501,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_GARGANACL,
     NATIONAL_DEX_SANDY_SHOCKS,
     // 7'10" / 2.4m
+    NATIONAL_DEX_HYDROIL,
     //NATIONAL_DEX_VENUSAUR_MEGA,
     NATIONAL_DEX_RHYPERIOR,
     NATIONAL_DEX_BUZZWOLE,

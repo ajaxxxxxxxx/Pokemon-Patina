@@ -6415,6 +6415,26 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_StoneEdge,
     },
 
+    [MOVE_HYDROCLASM] =
+    {
+        .name = COMPOUND_STRING("Hydroclasm"),
+        .description = COMPOUND_STRING(
+            "Water then fire strike.\n"
+            "Returns to pure Dragon."),
+        .effect = EFFECT_PHOTON_GEYSER,
+        .power = 60,
+        .strikeCount = 2,
+        .type = TYPE_DRAGON,
+        .accuracy = 100,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .metronomeBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_SAME_TYPE,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .battleAnimScript = gBattleAnimMove_HydroSteam,
+    },
+
     [MOVE_BARB_VOLLEY] =
     {
         .name = COMPOUND_STRING("Barb Volley"),

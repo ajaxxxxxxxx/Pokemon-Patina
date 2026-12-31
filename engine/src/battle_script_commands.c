@@ -71,6 +71,7 @@
 #include "constants/trainers.h"
 #include "test/battle.h"
 #include "battle_util.h"
+#include "battle_gfx_sfx_util.h"
 #include "constants/pokemon.h"
 #include "config/battle.h"
 #include "data/battle_move_effects.h"
@@ -6974,6 +6975,16 @@ void BS_RestoreHerdStatus(void)
     gBattleScripting.moveEffect = gBattleStruct->herd.moveEffect;
     gBattleCommunication[MULTISTRING_CHOOSER] = gBattleStruct->herd.chooser;
     gBattleStruct->herd.active = FALSE;
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_ApplyHydroilFocus(void)
+{
+    NATIVE_ARGS();
+    enum Type type = gCurrentMove == MOVE_HYDROCLASM ? TYPE_DRAGON : GetBattleMoveType(gCurrentMove);
+    SET_BATTLER_TYPE(gBattlerAttacker, TYPE_DRAGON);
+    gBattleMons[gBattlerAttacker].types[1] = type;
+    RefreshHydroilPalette(gBattlerAttacker);
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 

@@ -1005,6 +1005,40 @@ struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId
 
     ctx.moveType = GetBattleMoveType(move);
     ctx.isCrit = ShouldCalcCritDamage(&ctx);
+    if (move == MOVE_HYDROCLASM)
+    {
+        if (AI_IsMoveBlockedByInsistent(battlerAtk, move))
+            goto cleanup;
+        static const enum Type elements[] = { TYPE_WATER, TYPE_FIRE };
+        u32 sumMin = 0, sumMedian = 0, sumMax = 0, sumRandom = 0, sumEffectiveness = 0;
+        for (u32 i = 0; i < ARRAY_COUNT(elements); i++)
+        {
+            struct SimulatedDamage roll = {0};
+            ctx.abilityBlocked = FALSE;
+            ctx.moveType = elements[i];
+            ctx.typeEffectivenessModifier = CalcTypeEffectivenessMultiplier(&ctx);
+            sumEffectiveness += ctx.typeEffectivenessModifier;
+            if (ctx.typeEffectivenessModifier)
+            {
+                u32 damage = CalculateMoveDamageVars(&ctx);
+                roll.minimum = GetDamageByRollType(damage, DMG_ROLL_LOWEST);
+                roll.median = GetDamageByRollType(damage, DMG_ROLL_MEDIAN);
+                roll.maximum = GetDamageByRollType(damage, DMG_ROLL_HIGHEST);
+                roll.random = roll.median;
+                AI_ApplyModifiersAfterDmgRoll(&ctx, &roll);
+            }
+            sumMin += roll.minimum;
+            sumMedian += roll.median;
+            sumMax += roll.maximum;
+            sumRandom += roll.random;
+        }
+        simDamage.minimum = sumMin;
+        simDamage.median = sumMedian;
+        simDamage.maximum = sumMax;
+        simDamage.random = sumRandom;
+        aiCalc->typeEffectiveness = sumEffectiveness / ARRAY_COUNT(elements);
+        goto cleanup;
+    }
     ctx.typeEffectivenessModifier = aiCalc->typeEffectiveness = CalcTypeEffectivenessMultiplier(&ctx);
     if (move == MOVE_PRISMATIC_BURST)
     {

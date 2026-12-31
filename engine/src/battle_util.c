@@ -7918,6 +7918,8 @@ static inline uq4_12_t GetParentalBondModifier(enum BattlerId battlerAtk)
 
 uq4_12_t GetSameTypeAttackBonusModifier(struct DamageContext *ctx)
 {
+    if (ctx->move == MOVE_HYDROCLASM)
+        return UQ_4_12(1.5);
     if (ctx->move == MOVE_PRISMATIC_BURST)
     {
         if (IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_CRYSTAL))
@@ -9025,7 +9027,10 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
 {
     uq4_12_t modifier = UQ_4_12(1.0);
 
-    if (!MoveIgnoresType(ctx))
+    // Hydroclasm retains Dragon immunity even when a strike uses elemental damage.
+    if (ctx->move == MOVE_HYDROCLASM && IS_BATTLER_OF_TYPE(ctx->battlerDef, TYPE_FAIRY))
+        modifier = UQ_4_12(0.0);
+    else if (!MoveIgnoresType(ctx))
     {
         modifier = CalcTypeEffectivenessMultiplierInternal(ctx, modifier);
         if (GetMoveEffect(ctx->move) == EFFECT_TWO_TYPED_MOVE && !ctx->isAnticipation)

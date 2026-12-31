@@ -523,3 +523,11 @@ Both forms evolve from the matching Meowth on level-up at level 28 or later whil
 Each has a single protected ability with Comatose mechanics. Dreamwalker lets Normal attacks hit Ghosts. Night Terror sets Spooky Terrain when an opposing status move connects, including an ailment blocked by the ability. Sleeping or permanently drowsy opponents lose 1/8 maximum HP each turn. Grounded sleepers can take another 1/8 from the terrain. Night Terror protects its holder from the terrain damage.
 
 Both learn Stored Power, screens, Court Change, Trick Room, Yawn and the same Magic attacks. Meowsy gets Wish, Heal Bell, Psycho Cut and Hyper Voice. Alolan Meowsy gets Dream Eater, Parting Shot, Night Slash, Dark Pulse, Snarl and Sucker Punch. Hyper Voice and Dream Eater are exceptions to the 85 BP ceiling on new moves. Meowth inheritance remains available, including Hypnosis by breeding.
+
+## Hydroil
+
+The Hydroclastic Pokémon is a standalone Dragon legendary. Its stats are 100/135/100/135/100/70 (640). Its provisional height and weight are 2.4 m and 200 kg. The demo PC includes a level 50 mixed attacker. Its overworld graphic remains a placeholder.
+
+Duality adds Fire or Water before a matching move, including status moves. The focus message precedes the palette change. Repeating a focus or switching out is silent. Suppression pauses new changes. Swapping, overwriting and copying are blocked. The shiny uses the reversed head colors.
+
+Hydroclasm is a Dragon move with 5 PP and 100 accuracy. It chooses physical or special once using modified attacking stats, favoring special on a tie. Water and Fire each deal 60 BP with STAB. Fairy immunity applies to both. Redirection and absorption see Dragon. After execution the user returns to pure Dragon even on a miss, protection or immunity. The reset belongs to the move and works during suppression.
