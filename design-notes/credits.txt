@@ -1278,3 +1278,9 @@ Mega Gastrodon (West Sea, East Sea and both Patinian forms)
 TibJib’s GS Beta Pokémon Sprite Pack, Full and Icons, 39 - Keelisk.png
 https://github.com/Pawkkie/Team-Aquas-Asset-Repo/tree/main/Pokemon/Beta%20Revamps/TibJib
 Patina remapped the poses to each Gastrodon palette and adapted the icons. Gastrodonite uses the Swampertite icon with a West/East palette.
+
+Mega Nidoqueen (mega_v2, crowned) and Mega Nidoking
+Sprites, icons and palettes by ThunderRainbow. Mega Nidoking concept by u/SanneNC.
+https://github.com/Pawkkie/Team-Aquas-Asset-Repo/tree/main/Pokemon/New%20Megas/ThunderRainbow
+https://www.reddit.com/r/MandJTV/comments/ry4qgm/mega_nidoking_oc/
+Nidolite uses a recolored Swampertite icon.

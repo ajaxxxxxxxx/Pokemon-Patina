@@ -178,3 +178,16 @@ const u8 gMonIcon_GastrodonEastMega[] = INCGFX_U8("graphics/pokemon/gastrodon/me
 const u8 gMonIcon_GastrodonPatinaWestMega[] = INCGFX_U8("graphics/pokemon/gastrodon/mega/patina_west.png", ".4bpp.rlfast");
 const u8 gMonIcon_GastrodonPatinaEastMega[] = INCGFX_U8("graphics/pokemon/gastrodon/mega/patina_east.png", ".4bpp.rlfast");
 #endif
+
+#if P_FAMILY_NIDORAN && P_MEGA_EVOLUTIONS
+const u32 gMonFrontPic_NidoqueenMega[] = INCGFX_U32("graphics/pokemon/nidoqueen/mega/front.png", ".4bpp.smol");
+const u32 gMonBackPic_NidoqueenMega[] = INCGFX_U32("graphics/pokemon/nidoqueen/mega/back.png", ".4bpp.smol");
+const u16 gMonPalette_NidoqueenMega[] = INCGFX_U16("graphics/pokemon/nidoqueen/mega/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_NidoqueenMega[] = INCGFX_U16("graphics/pokemon/nidoqueen/mega/shiny.pal", ".gbapal");
+const u8 gMonIcon_NidoqueenMega[] = INCGFX_U8("graphics/pokemon/nidoqueen/mega/icon.png", ".4bpp.rlfast");
+const u32 gMonFrontPic_NidokingMega[] = INCGFX_U32("graphics/pokemon/nidoking/mega/front.png", ".4bpp.smol");
+const u32 gMonBackPic_NidokingMega[] = INCGFX_U32("graphics/pokemon/nidoking/mega/back.png", ".4bpp.smol");
+const u16 gMonPalette_NidokingMega[] = INCGFX_U16("graphics/pokemon/nidoking/mega/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_NidokingMega[] = INCGFX_U16("graphics/pokemon/nidoking/mega/shiny.pal", ".gbapal");
+const u8 gMonIcon_NidokingMega[] = INCGFX_U8("graphics/pokemon/nidoking/mega/icon.png", ".4bpp.rlfast");
+#endif

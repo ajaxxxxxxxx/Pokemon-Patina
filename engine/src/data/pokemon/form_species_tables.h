@@ -3050,3 +3050,8 @@ static const u16 sDelibirdFormSpeciesIdTable[] = {
     SPECIES_DELIBIRD, SPECIES_DELIBIRD_CINDER, SPECIES_DELIBIRD_BRINE, FORM_SPECIES_END
 };
 #endif
+
+#if P_FAMILY_NIDORAN && P_MEGA_EVOLUTIONS
+static const u16 sNidoqueenFormSpeciesIdTable[] = { SPECIES_NIDOQUEEN, SPECIES_NIDOQUEEN_MEGA, FORM_SPECIES_END };
+static const u16 sNidokingFormSpeciesIdTable[] = { SPECIES_NIDOKING, SPECIES_NIDOKING_MEGA, FORM_SPECIES_END };
+#endif

@@ -1003,6 +1003,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 3,
     },
 
+    [ABILITY_SHEER_WILL] =
+    {
+        .name = _("Sheer Will"),
+        .description = COMPOUND_STRING("Sheer Force + Shield Dust."),
+        .aiRating = 10,
+        .breakable = TRUE,
+    },
+
     [ABILITY_SHEER_FORCE] =
     {
         .name = _("Sheer Force"),

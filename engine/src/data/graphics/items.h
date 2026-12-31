@@ -805,6 +805,7 @@ const u32 gItemIcon_Blazikenite[] = INCGFX_U32("graphics/items/icons/blazikenite
 const u16 gItemIconPalette_Blazikenite[] = INCGFX_U16("graphics/items/icon_palettes/blazikenite.pal", ".gbapal");
 
 const u32 gItemIcon_Swampertite[] = INCGFX_U32("graphics/items/icons/swampertite.png", ".4bpp.smol");
+const u16 gItemIconPalette_Nidolite[] = INCGFX_U16("graphics/items/icon_palettes/nidolite.pal", ".gbapal");
 const u16 gItemIconPalette_Gastrodonite[] = INCGFX_U16("graphics/items/icon_palettes/gastrodonite.pal", ".gbapal");
 const u16 gItemIconPalette_Swampertite[] = INCGFX_U16("graphics/items/icon_palettes/swampertite.pal", ".gbapal");
 

@@ -2096,7 +2096,7 @@ static u32 GetSwitchinRecurringDamage(enum BattlerId battler)
             if (passiveDamage == 0)
                 passiveDamage = 1;
         }
-        else if (holdEffect == HOLD_EFFECT_LIFE_ORB && ability != ABILITY_SHEER_FORCE)
+        else if (holdEffect == HOLD_EFFECT_LIFE_ORB && ability != ABILITY_SHEER_FORCE && ability != ABILITY_SHEER_WILL)
         {
             passiveDamage = maxHP / 10;
             if (passiveDamage == 0)
