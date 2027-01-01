@@ -1302,3 +1302,5 @@ Mega Luxray front, back and palettes by camioftargon via Team Aqua New Megas/iri
 Mega Roserade via Team Aqua New Megas/iriv24/roserade. Front by Rachel T, back by camioftargon. Patina derived the party icon and purple/charcoal shiny palette. Roseradeite recolors Swampertite.
 
 Mega Empoleon by IridescentMirage via Team Aqua New Megas/iriv24. Emperor uses empoleon2 and Conqueror uses empoleon1, including shiny palettes. Party icons adapted from fronts. Empoleonite recolors Swampertite.
+
+Mega Infernape front, back and palettes by camioftargon via Team Aqua New Megas/iriv24/infernape. Party icon adapted from the front. Infernapite uses a recolored Swampertite icon.

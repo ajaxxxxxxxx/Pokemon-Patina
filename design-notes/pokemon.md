@@ -604,3 +604,6 @@ Enhanced Foul Play uses the target's Attack against its lower modified defense. 
 ### Mega Empoleon
 Empoleonite starts in Emperor (84/71/146/96/168/65). Stance Change shifts to Conqueror (84/146/71/168/96/65) before physical or special moves. Both are Water/Steel. Imperial Guard returns to Emperor before the protection check, even on failed consecutive use. Other status moves keep the current stance. Flinching prevents the shift. Switch out resets the stance and battle end restores Empoleon.
 Imperial Guard (Steel, +3, 10 PP) uses Protect's failure counter and adds Wide Guard for the side without contact penalties. Empoleon learns it on evolution, retaining Aqua Jet at 36. Bullet Punch 37, Ice Shard 41, Aqua Cutter 44, Hypersonic 55, Extreme Speed 63.
+
+### Mega Infernape
+Infernapite keeps Fire/Fighting. Stats 76/127/90/127/90/124 (634). Flurry of Blows follows Parental Bond exactly, including the configured second-hit multiplier, eligibility and effect timing. Infernape learns Rage Fist at 49. Power-Up Punch remains an egg move. No Wicked Blow.

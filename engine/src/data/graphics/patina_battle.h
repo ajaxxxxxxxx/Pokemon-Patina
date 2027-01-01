@@ -236,3 +236,11 @@ const u16 gMonPalette_EmpoleonMegaConqueror[] = INCGFX_U16("graphics/pokemon/emp
 const u16 gMonShinyPalette_EmpoleonMegaConqueror[] = INCGFX_U16("graphics/pokemon/empoleon/mega_conqueror/shiny.pal", ".gbapal");
 const u8 gMonIcon_EmpoleonMegaConqueror[] = INCGFX_U8("graphics/pokemon/empoleon/mega_conqueror/icon.png", ".4bpp.rlfast");
 #endif
+
+#if P_FAMILY_CHIMCHAR && P_MEGA_EVOLUTIONS
+const u32 gMonFrontPic_InfernapeMega[] = INCGFX_U32("graphics/pokemon/infernape/mega/front.png", ".4bpp.smol");
+const u32 gMonBackPic_InfernapeMega[] = INCGFX_U32("graphics/pokemon/infernape/mega/back.png", ".4bpp.smol");
+const u16 gMonPalette_InfernapeMega[] = INCGFX_U16("graphics/pokemon/infernape/mega/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_InfernapeMega[] = INCGFX_U16("graphics/pokemon/infernape/mega/shiny.pal", ".gbapal");
+const u8 gMonIcon_InfernapeMega[] = INCGFX_U8("graphics/pokemon/infernape/mega/icon.png", ".4bpp.rlfast");
+#endif

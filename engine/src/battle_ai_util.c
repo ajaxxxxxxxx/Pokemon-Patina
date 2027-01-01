@@ -814,6 +814,7 @@ static inline void CalcDynamicMoveDamage(struct DamageContext *ctx, struct Simul
         }
     }
     else if ((ctx->abilities[ctx->battlerAtk] == ABILITY_PARENTAL_BOND
+           || ctx->abilities[ctx->battlerAtk] == ABILITY_FLURRY_OF_BLOWS
            || ctx->abilities[ctx->battlerAtk] == ABILITY_ENCHANTED_BOUQUET
            || ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND)
           && strikeCount == 0
@@ -1604,7 +1605,9 @@ bool32 CanEndureHit(enum BattlerId battler, enum BattlerId battlerTarget, enum M
     if (!IsBattlerAtMaxHp(battlerTarget) || IsMultiHitMove(move))
         return FALSE;
 
-    if ((gAiLogicData->abilities[battler] == ABILITY_PARENTAL_BOND || gAiLogicData->abilities[battler] == ABILITY_FAMILIAL_BOND
+    if ((gAiLogicData->abilities[battler] == ABILITY_PARENTAL_BOND
+         || gAiLogicData->abilities[battler] == ABILITY_FLURRY_OF_BLOWS
+         || gAiLogicData->abilities[battler] == ABILITY_FAMILIAL_BOND
          || gAiLogicData->abilities[battler] == ABILITY_ENCHANTED_BOUQUET) && AI_IsDoubleSpreadMove(battler, move))
         return FALSE;
 

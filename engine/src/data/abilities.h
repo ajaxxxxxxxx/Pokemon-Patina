@@ -243,6 +243,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 10,
     },
 
+    [ABILITY_FLURRY_OF_BLOWS] =
+    {
+        .name = _("Flurry of Blows"),
+        .description = COMPOUND_STRING("Strikes twice in quick succession."),
+        .aiRating = 10,
+    },
+
     [ABILITY_EVERGREEN] =
     {
         .name = _("Evergreen"),

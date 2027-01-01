@@ -377,6 +377,7 @@ enum __attribute__((packed)) Ability
     ABILITY_EVERGREEN,
     ABILITY_X_RAY_VISION,
     ABILITY_ENCHANTED_BOUQUET,
+    ABILITY_FLURRY_OF_BLOWS,
     ABILITIES_COUNT,
 };
 
