@@ -31,7 +31,7 @@ The uploaded pack did not supply a matching battle replacement for every regiona
 
 ## Mega Evolution shortlist
 
-Mega Tropius, Milotic, Nidoking and crowned Nidoqueen V2 are implemented.
+Mega Luxray, Tropius, Milotic, Nidoking and crowned Nidoqueen V2 are implemented.
 
 Rillaboom, Skeledirge, Empoleon, Infernape, Luxray, Roserade, Slaking and Torterra are candidates for design review. Compare both Empoleon designs before choosing artwork.
 

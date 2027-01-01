@@ -5191,6 +5191,7 @@ bool32 IsMoldBreakerTypeAbility(enum BattlerId battler, enum Ability ability, en
         return FALSE;
 
     if (ability == ABILITY_MOLD_BREAKER
+     || ability == ABILITY_X_RAY_VISION
      || ability == ABILITY_TERAVOLT
      || ability == ABILITY_TURBOBLAZE
      || (ability == ABILITY_MYCELIUM_MIGHT && IsBattleMoveStatus(move)))
@@ -8069,7 +8070,8 @@ static inline uq4_12_t GetScreensModifier(struct DamageContext *ctx)
     {
         return UQ_4_12(1.0);
     }
-    if (ctx->abilities[ctx->battlerAtk] == ABILITY_INFILTRATOR && !IsBattlerAlly(ctx->battlerAtk, ctx->battlerDef))
+    if ((ctx->abilities[ctx->battlerAtk] == ABILITY_INFILTRATOR || ctx->abilities[ctx->battlerAtk] == ABILITY_X_RAY_VISION)
+        && !IsBattlerAlly(ctx->battlerAtk, ctx->battlerDef))
     {
         if (ctx->updateFlags)
             RecordAbilityBattle(ctx->battlerAtk, ctx->abilities[ctx->battlerAtk]);
@@ -8826,7 +8828,15 @@ static inline void MulByTypeEffectiveness(struct DamageContext *ctx, uq4_12_t *m
      && IsBattlerTerrainAffected(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef], B_TERRAIN_SPOOKY, ctx->terrain))
         mod = UQ_4_12(1.0);
 
-    if (mod == UQ_4_12(0.0) && ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_RING_TARGET)
+    // Resolve each defending type separately so the other type still matters.
+    if (mod == UQ_4_12(0.0) && ctx->abilities[ctx->battlerAtk] == ABILITY_X_RAY_VISION
+        && ctx->move != MOVE_NONE && !IsBattleMoveStatus(ctx->move))
+    {
+        mod = UQ_4_12(1.0);
+        if (ctx->updateFlags)
+            RecordAbilityBattle(ctx->battlerAtk, ABILITY_X_RAY_VISION);
+    }
+    else if (mod == UQ_4_12(0.0) && ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_RING_TARGET)
     {
         mod = UQ_4_12(1.0);
         if (ctx->updateFlags)
@@ -11450,6 +11460,7 @@ struct AccuracyCalc GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     evasionStage = gBattleMons[battlerDef].statStages[STAT_EVASION];
 
     if (cv->abilities[battlerAtk] == ABILITY_UNAWARE
+     || cv->abilities[battlerAtk] == ABILITY_X_RAY_VISION
      || cv->abilities[battlerAtk] == ABILITY_KEEN_EYE
      || cv->abilities[battlerAtk] == ABILITY_MINDS_EYE
      || (GetConfig(B_ILLUMINATE_EFFECT) >= GEN_9 && cv->abilities[battlerAtk] == ABILITY_ILLUMINATE))

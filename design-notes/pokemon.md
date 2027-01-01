@@ -592,3 +592,6 @@ These damage reductions stack with the type chart and leave effectiveness unchan
 - Heavy Metal doubles weight, prevents forced switching like Suction Cups and reduces Sound damage by 25%.
 - Light Metal halves weight, prevents opposing Speed drops and Sticky Web, and reduces Ground damage by 25%. Self-inflicted and allied Speed drops still work.
 - Water Veil prevents burns and reduces Acid damage by 25%.
+
+### Mega Luxray
+Luxrayite keeps Luxray Electric with 80/160/95/103/95/90 (623). X-Ray Vision prevents accuracy drops and ignores evasion stages. It uses Mold Breaker rules. Attacks bypass Substitute, screens and individual type immunities while retaining resistances, defensive boosts, Protect, accuracy checks and recoil. Luxray adds Wild Charge (38), Iron Head (45), Psychic Fangs (48), Supercell Slam (53), Extreme Speed (58), Hypersonic (62) and Volt Tackle (66).

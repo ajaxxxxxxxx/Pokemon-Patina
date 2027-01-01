@@ -375,6 +375,7 @@ enum __attribute__((packed)) Ability
     ABILITY_MUDPIE,
     ABILITY_SHEER_WILL,
     ABILITY_EVERGREEN,
+    ABILITY_X_RAY_VISION,
     ABILITIES_COUNT,
 };
 

@@ -207,3 +207,11 @@ const u16 gMonPalette_TropiusMega[] = INCGFX_U16("graphics/pokemon/tropius/mega/
 const u16 gMonShinyPalette_TropiusMega[] = INCGFX_U16("graphics/pokemon/tropius/mega/shiny.pal", ".gbapal");
 const u8 gMonIcon_TropiusMega[] = INCGFX_U8("graphics/pokemon/tropius/mega/icon.png", ".4bpp.rlfast");
 #endif
+
+#if P_FAMILY_SHINX && P_MEGA_EVOLUTIONS
+const u32 gMonFrontPic_LuxrayMega[] = INCGFX_U32("graphics/pokemon/luxray/mega/front.png", ".4bpp.smol");
+const u32 gMonBackPic_LuxrayMega[] = INCGFX_U32("graphics/pokemon/luxray/mega/back.png", ".4bpp.smol");
+const u16 gMonPalette_LuxrayMega[] = INCGFX_U16("graphics/pokemon/luxray/mega/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_LuxrayMega[] = INCGFX_U16("graphics/pokemon/luxray/mega/shiny.pal", ".gbapal");
+const u8 gMonIcon_LuxrayMega[] = INCGFX_U8("graphics/pokemon/luxray/mega/icon.png", ".4bpp.rlfast");
+#endif

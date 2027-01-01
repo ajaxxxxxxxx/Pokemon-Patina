@@ -229,6 +229,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 4,
     },
 
+    [ABILITY_X_RAY_VISION] =
+    {
+        .name = _("X-Ray Vision"),
+        .description = COMPOUND_STRING("Pierces immunities and screens."),
+        .aiRating = 10,
+    },
+
     [ABILITY_EVERGREEN] =
     {
         .name = _("Evergreen"),

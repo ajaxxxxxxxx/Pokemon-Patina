@@ -5385,6 +5385,8 @@ bool32 IsSubstituteProtected(enum BattlerId battlerAtk, enum BattlerId battlerDe
         return TRUE;
     else if (GetMoveEffect(move) == EFFECT_TRANSFORM || GetMoveEffect(move) == EFFECT_SKY_DROP)
         return TRUE;
+    else if (!IsBattleMoveStatus(move) && IsAbilityAndRecord(battlerAtk, abilityAtk, ABILITY_X_RAY_VISION))
+        return FALSE;
     else if (IsAbilityAndRecord(battlerAtk, abilityAtk, ABILITY_INFILTRATOR))
         return FALSE;
     else

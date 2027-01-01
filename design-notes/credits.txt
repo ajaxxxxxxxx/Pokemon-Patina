@@ -1296,3 +1296,5 @@ Sprites, icon and palettes by ThunderRainbow. Original design by Dragonith.
 https://github.com/Pawkkie/Team-Aquas-Asset-Repo/tree/main/Pokemon/New%20Megas/ThunderRainbow/tropius/mega
 https://www.deviantart.com/dragonith/art/Mega-Tropius-v2-500870001
 Tropiusite uses a recolored Swampertite icon.
+
+Mega Luxray front, back and palettes by camioftargon via Team Aqua New Megas/iriv24/luxray. Party icon adapted from the front. Luxrayite uses a recolored Swampertite icon.

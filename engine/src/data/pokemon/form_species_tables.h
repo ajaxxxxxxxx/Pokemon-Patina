@@ -3063,3 +3063,7 @@ static const u16 sMiloticFormSpeciesIdTable[] = { SPECIES_MILOTIC, SPECIES_MILOT
 #if P_FAMILY_TROPIUS && P_MEGA_EVOLUTIONS
 static const u16 sTropiusFormSpeciesIdTable[] = { SPECIES_TROPIUS, SPECIES_TROPIUS_MEGA, FORM_SPECIES_END };
 #endif
+
+#if P_FAMILY_SHINX && P_MEGA_EVOLUTIONS
+static const u16 sLuxrayFormSpeciesIdTable[] = { SPECIES_LUXRAY, SPECIES_LUXRAY_MEGA, FORM_SPECIES_END };
+#endif
