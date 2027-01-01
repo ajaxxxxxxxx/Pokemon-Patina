@@ -1617,7 +1617,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 RETURN_SCORE_MINUS(10);
             break;
         case ABILITY_MAGIC_BOUNCE:
-            if (MoveCanBeBouncedBack(move))
+            if (MoveCanBeBouncedBack(move) || IsMagicCurse(battlerAtk, move, aiData->abilities[battlerAtk]))
                 RETURN_SCORE_MINUS(20);
             break;
         case ABILITY_CONTRARY:
@@ -2647,7 +2647,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 break;
             if (IsMoveValid(incomingMove))
             {
-                if (MoveIgnoresProtect(incomingMove))
+                if (MoveIgnoresProtect(incomingMove) && !IsMagicCurse(battlerDef, incomingMove, aiData->abilities[battlerDef]))
                 {
                     ADJUST_SCORE(-10);
                     break;

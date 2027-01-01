@@ -5378,7 +5378,7 @@ bool32 IsSubstituteProtected(enum BattlerId battlerAtk, enum BattlerId battlerDe
         return TRUE;
     else if (IsBattleMoveStatus(move) && battlerAtk == battlerDef)
         return FALSE;
-    else if (MoveIgnoresSubstitute(move)
+    else if ((MoveIgnoresSubstitute(move) && !IsMagicCurse(battlerAtk, move, abilityAtk))
           || (move == MOVE_MAGIC_POWDER && CanUseEnhancedSpell(battlerAtk, move, abilityAtk)))
         return FALSE;
     else if (GetConfig(B_INFILTRATOR_SUBSTITUTE) < GEN_6)

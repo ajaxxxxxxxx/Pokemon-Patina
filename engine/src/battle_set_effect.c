@@ -448,13 +448,13 @@ static void HandleSetEffectOverwriteAbility(struct BattleCalcValues *cv, struct 
 
 static void HandleSetEffectCurse(struct BattleCalcValues *cv, struct SetEffect *se)
 {
-    // Ghost takes priority, including Ghost/Magic dual types.
-    if (!IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_GHOST))
+    if (IsMagicCurse(cv->battlerAtk, cv->move, cv->abilities[cv->battlerAtk]))
     {
-        if (CanUseEnhancedSpell(cv->battlerAtk, cv->move, cv->abilities[cv->battlerAtk]))
-            HandleSetEffectOverwriteAbility(cv, se);
+        HandleSetEffectOverwriteAbility(cv, se);
         return;
     }
+    if (!IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_GHOST))
+        return;
 
     if (gBattleMons[se->effectBattler].volatiles.cursed)
     {
@@ -3248,8 +3248,7 @@ static void HandleSetEffectOverwriteAbility(struct BattleCalcValues *cv, struct 
     enum Ability overwriteAbility = se->additionalEffect->argument.overwriteAbility;
     enum StringID stringAbility = STRINGID_PKMNACQUIREDABILITY;
 
-    if (cv->move == MOVE_CURSE && CanUseEnhancedSpell(cv->battlerAtk, cv->move, cv->abilities[cv->battlerAtk])
-     && !IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_GHOST))
+    if (IsMagicCurse(cv->battlerAtk, cv->move, cv->abilities[cv->battlerAtk]))
     {
         static const enum Ability curseAbilities[] = {
             ABILITY_SIMPLE, ABILITY_INSOMNIA, ABILITY_DAMP, ABILITY_OBLIVIOUS,

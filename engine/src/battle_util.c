@@ -6376,11 +6376,13 @@ bool32 IsBattlerProtected(struct BattleCalcValues *cv)
      && gProtectStructs[GetPartnerBattler(cv->battlerDef)].protected == PROTECT_NONE)
         return FALSE;
 
-    if (GetMoveEffect(cv->move) == EFFECT_CURSE && !IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_GHOST))
+    bool32 magicCurse = IsMagicCurse(cv->battlerAtk, cv->move, cv->abilities[cv->battlerAtk]);
+    if (GetMoveEffect(cv->move) == EFFECT_CURSE && !magicCurse && !IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_GHOST))
         return FALSE;
 
+    bool32 ignoresProtect = MoveIgnoresProtect(cv->move) && !magicCurse;
     if (gProtectStructs[cv->battlerDef].protected != PROTECT_MAX_GUARD
-     && !MoveIgnoresProtect(cv->move)
+     && !ignoresProtect
      && (IsZMove(cv->move) || IsMaxMove(cv->move)))
         return FALSE; // Z-Moves and Max Moves bypass protection (except Max Guard).
 
@@ -6392,7 +6394,7 @@ bool32 IsBattlerProtected(struct BattleCalcValues *cv)
 
     if (IsCraftyShieldProtected(cv->battlerAtk, cv->battlerDef, cv->move))
         isProtected = TRUE;
-    else if (MoveIgnoresProtect(cv->move)
+    else if (ignoresProtect
           || (cv->move == MOVE_MAGICAL_LEAF && CanUseEnhancedSpell(cv->battlerAtk, cv->move, cv->abilities[cv->battlerAtk])
               && gProtectStructs[cv->battlerDef].protected != PROTECT_MAX_GUARD))
         isProtected = FALSE;
@@ -6425,7 +6427,7 @@ bool32 IsBattlerProtected(struct BattleCalcValues *cv)
     // Only record a bypass if protection would otherwise block this move.
     if (isProtected
      && gProtectStructs[cv->battlerDef].protected != PROTECT_MAX_GUARD
-     && !MoveIgnoresProtect(cv->move)
+     && !ignoresProtect
      && (cv->abilities[cv->battlerAtk] == ABILITY_UNSEEN_FIST || cv->abilities[cv->battlerAtk] == ABILITY_PIERCING_DRILL)
      && IsMoveMakingContact(cv->battlerAtk, cv->battlerDef, cv->abilities[cv->battlerAtk], cv->holdEffects[cv->battlerAtk], cv->move))
     {
@@ -10294,7 +10296,7 @@ static u32 CanBattlerHitBothFoesInTerrain(enum BattlerId battler, enum Move move
 enum MoveTarget GetBattlerMoveSelectionTargetTypeForAbility(enum BattlerId battler, enum Move move, enum Ability ability)
 {
     enum BattleMoveEffects effect = GetMoveEffect(move);
-    if (effect == EFFECT_CURSE && !IS_BATTLER_OF_TYPE(battler, TYPE_GHOST) && !CanUseEnhancedSpell(battler, move, ability))
+    if (effect == EFFECT_CURSE && !IS_BATTLER_OF_TYPE(battler, TYPE_GHOST) && !IsMagicCurse(battler, move, ability))
         return TARGET_USER;
     if (effect == EFFECT_TERA_STARSTORM && gBattleMons[battler].species == SPECIES_TERAPAGOS_STELLAR)
         return TARGET_BOTH;
@@ -10408,6 +10410,19 @@ bool32 AreBattlersOfSameGender(enum BattlerId battler1, enum BattlerId battler2)
     u32 gender2 = GetBattlerGender(battler2);
 
     return (gender1 != MON_GENDERLESS && gender2 != MON_GENDERLESS && gender1 == gender2);
+}
+
+bool32 IsMagicCurse(enum BattlerId battler, enum Move move, enum Ability ability)
+{
+    if (move != MOVE_CURSE)
+        return FALSE;
+
+    // Only the spell can bounce. Preserve its effect when the reflector becomes
+    // the attacker, even for Ghost-type reflectors such as Mega Sableye.
+    if (gBattleStruct != NULL && gBattleStruct->bouncedMoveIsUsed && gCurrentMove == move && gBattlerAttacker == battler)
+        return TRUE;
+
+    return !IS_BATTLER_OF_TYPE(battler, TYPE_GHOST) && CanUseEnhancedSpell(battler, move, ability);
 }
 
 // This is deliberately a move-scoped predicate, not an extra type.

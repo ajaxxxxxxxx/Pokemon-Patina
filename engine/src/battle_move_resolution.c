@@ -3895,7 +3895,7 @@ static bool32 GetProtectBypassMethod(enum BattlerId battlerDef)
 {
     if (IsBattlerUnaffectedByMove(battlerDef))
         return PROTECT_BYPASS_NONE;
-    if (MoveIgnoresProtect(gCurrentMove))
+    if (MoveIgnoresProtect(gCurrentMove) && (gCurrentMove != MOVE_CURSE || !IsMagicCurse(gBattlerAttacker, gCurrentMove, GetBattlerAbility(gBattlerAttacker))))
         return PROTECT_BYPASS_MOVE_IGNORES;
     if (gSpecialStatuses[battlerDef].breaksThroughProtectFully)
         return PROTECT_BYPASS_ABILITY_IGNORES;
@@ -7297,7 +7297,7 @@ static bool32 CanBattlerBounceBackMove(struct BattleCalcValues *cv)
 
 static bool32 TryMagicBounce(struct BattleCalcValues *cv)
 {
-    if (!MoveCanBeBouncedBack(cv->move))
+    if (!MoveCanBeBouncedBack(cv->move) && !IsMagicCurse(cv->battlerAtk, cv->move, cv->abilities[cv->battlerAtk]))
         return FALSE;
 
     if (gBattleStruct->bouncedMoveIsUsed)
@@ -7398,7 +7398,7 @@ static void UpdateStallMons(struct BattleCalcValues *cv)
 
 static bool32 IsStatChangeMove(enum BattlerId battlerAtk, enum Move move)
 {
-    if (GetMoveEffect(move) == EFFECT_CURSE && (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GHOST) || CanUseEnhancedSpell(battlerAtk, move, GetBattlerAbility(battlerAtk))))
+    if (GetMoveEffect(move) == EFFECT_CURSE && (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GHOST) || IsMagicCurse(battlerAtk, move, GetBattlerAbility(battlerAtk))))
         return FALSE;
 
     if (GetMoveEffect(move) == EFFECT_ACUPRESSURE)
