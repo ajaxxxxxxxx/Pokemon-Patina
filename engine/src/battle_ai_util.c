@@ -814,14 +814,17 @@ static inline void CalcDynamicMoveDamage(struct DamageContext *ctx, struct Simul
         }
     }
     else if ((ctx->abilities[ctx->battlerAtk] == ABILITY_PARENTAL_BOND
+           || ctx->abilities[ctx->battlerAtk] == ABILITY_ENCHANTED_BOUQUET
            || ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND)
           && strikeCount == 0
           && !AI_IsDoubleSpreadMove(ctx->battlerAtk, ctx->move))
     {
-        median  += median  / (ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND || B_PARENTAL_BOND_DMG >= GEN_7 ? 4 : 2);
-        minimum += minimum / (ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND || B_PARENTAL_BOND_DMG >= GEN_7 ? 4 : 2);
-        maximum += maximum / (ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND || B_PARENTAL_BOND_DMG >= GEN_7 ? 4 : 2);
-        random  += random  / (ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND || B_PARENTAL_BOND_DMG >= GEN_7 ? 4 : 2);
+        u32 divisor = (ctx->abilities[ctx->battlerAtk] == ABILITY_ENCHANTED_BOUQUET
+                    || ctx->abilities[ctx->battlerAtk] == ABILITY_FAMILIAL_BOND || B_PARENTAL_BOND_DMG >= GEN_7) ? 4 : 2;
+        median  += median  / divisor;
+        minimum += minimum / divisor;
+        maximum += maximum / divisor;
+        random  += random  / divisor;
     }
 
     if (median == 0)
@@ -1601,7 +1604,8 @@ bool32 CanEndureHit(enum BattlerId battler, enum BattlerId battlerTarget, enum M
     if (!IsBattlerAtMaxHp(battlerTarget) || IsMultiHitMove(move))
         return FALSE;
 
-    if ((gAiLogicData->abilities[battler] == ABILITY_PARENTAL_BOND || gAiLogicData->abilities[battler] == ABILITY_FAMILIAL_BOND) && AI_IsDoubleSpreadMove(battler, move))
+    if ((gAiLogicData->abilities[battler] == ABILITY_PARENTAL_BOND || gAiLogicData->abilities[battler] == ABILITY_FAMILIAL_BOND
+         || gAiLogicData->abilities[battler] == ABILITY_ENCHANTED_BOUQUET) && AI_IsDoubleSpreadMove(battler, move))
         return FALSE;
 
     if (GetMoveStrikeCount(move) > 1 && !DragonDartsHitsBothTargets(battler, battlerTarget, move))

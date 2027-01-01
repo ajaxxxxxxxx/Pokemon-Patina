@@ -7092,6 +7092,7 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     switch (ctx->abilities[battlerAtk])
     {
     case ABILITY_PRECISION_STING:
+    case ABILITY_ENCHANTED_BOUQUET:
     case ABILITY_TECHNICIAN:
         if (basePower <= 60)
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
@@ -7361,13 +7362,12 @@ static bool32 IsRuinStatusActive(u32 fieldEffect)
     return FALSE;
 }
 
-static inline uq4_12_t GetParadoxAbilityModifier(enum BattlerId battler, enum Move move, enum Stat physicalStat, enum Stat specialStat)
+static inline uq4_12_t GetParadoxAbilityModifier(enum BattlerId battler, enum DamageCategory category, enum Stat physicalStat, enum Stat specialStat)
 {
     if (gBattleMons[battler].volatiles.transformed)
         return UQ_4_12(1.0);
 
     enum Stat highestStat = GetParadoxBoostedStatId(battler);
-    enum DamageCategory category = GetBattleMoveCategory(move);
 
     if ((category == DAMAGE_CATEGORY_PHYSICAL && highestStat == physicalStat)
      || (category == DAMAGE_CATEGORY_SPECIAL && highestStat == specialStat))
@@ -7385,11 +7385,11 @@ static inline uq4_12_t ApplyOffensiveBadgeBoost(uq4_12_t modifier, enum BattlerI
     return modifier;
 }
 
-static inline uq4_12_t ApplyDefensiveBadgeBoost(uq4_12_t modifier, enum BattlerId battler, enum Move move)
+static inline uq4_12_t ApplyDefensiveBadgeBoost(uq4_12_t modifier, enum BattlerId battler, enum DamageCategory category)
 {
-    if (ShouldGetStatBadgeBoost(B_FLAG_BADGE_BOOST_DEFENSE, battler) && IsBattleMovePhysical(move))
+    if (ShouldGetStatBadgeBoost(B_FLAG_BADGE_BOOST_DEFENSE, battler) && category == DAMAGE_CATEGORY_PHYSICAL)
         modifier = uq4_12_multiply_half_down(modifier, GetBadgeBoostModifier());
-    if (ShouldGetStatBadgeBoost(B_FLAG_BADGE_BOOST_SPDEF, battler) && IsBattleMoveSpecial(move))
+    if (ShouldGetStatBadgeBoost(B_FLAG_BADGE_BOOST_SPDEF, battler) && category == DAMAGE_CATEGORY_SPECIAL)
         modifier = uq4_12_multiply_half_down(modifier, GetBadgeBoostModifier());
     return modifier;
 }
@@ -7579,11 +7579,11 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         break;
     case ABILITY_PROTOSYNTHESIS:
         if (ctx->weather & B_WEATHER_SUN || gBattleMons[battlerAtk].volatiles.boosterEnergyActivated)
-            modifier = uq4_12_multiply(modifier, GetParadoxAbilityModifier(battlerAtk, move, STAT_ATK, STAT_SPATK));
+            modifier = uq4_12_multiply(modifier, GetParadoxAbilityModifier(battlerAtk, GetBattleMoveCategory(move), STAT_ATK, STAT_SPATK));
         break;
     case ABILITY_QUARK_DRIVE:
         if (ctx->terrain == B_TERRAIN_ELECTRIC || gBattleMons[battlerAtk].volatiles.boosterEnergyActivated)
-            modifier = uq4_12_multiply(modifier, GetParadoxAbilityModifier(battlerAtk, move, STAT_ATK, STAT_SPATK));
+            modifier = uq4_12_multiply(modifier, GetParadoxAbilityModifier(battlerAtk, GetBattleMoveCategory(move), STAT_ATK, STAT_SPATK));
         break;
     case ABILITY_ORICHALCUM_PULSE:
         if (ctx->weather & B_WEATHER_SUN && IsBattleMovePhysical(move)
@@ -7700,7 +7700,7 @@ static bool32 CanEvolve(enum Species species)
     return FALSE;
 }
 
-static inline u32 CalcDefenseStat(struct DamageContext *ctx)
+static u32 CalcDefenseForStat(struct DamageContext *ctx, bool32 physical, bool32 record)
 {
     bool32 usesDefStat;
     u8 defStage;
@@ -7708,7 +7708,6 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
     uq4_12_t modifier;
     enum BattlerId battlerDef = ctx->battlerDef;
     enum Move move = ctx->move;
-    enum BattleMoveEffects moveEffect = GetMoveEffect(move);
     if (IsDefeatistSwappingStats(battlerDef, ctx->abilities[battlerDef]))
     {
         def = gBattleMons[battlerDef].attack;
@@ -7720,7 +7719,7 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
         spDef = gBattleMons[battlerDef].spDefense;
     }
 
-    if (moveEffect == EFFECT_PSYSHOCK || (IsBattleMovePhysical(move) && moveEffect != EFFECT_OSMOTIC_STRIKE)) // uses Defense instead of Sp. Def
+    if (physical)
     {
         if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM) // the defense stats are swapped
         {
@@ -7749,6 +7748,10 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
         defStage = gBattleMons[battlerDef].statStages[STAT_SPDEF];
     }
 
+    enum DamageCategory defenseCategory = GetBattleMoveCategory(move);
+    if (move == MOVE_FOUL_PLAY && !physical)
+        defenseCategory = DAMAGE_CATEGORY_SPECIAL;
+
     // Self-destruct / Explosion cut defense in half
     if (GetConfig(B_EXPLOSION_DEFENSE) < GEN_5 && IsExplosionMove(ctx->move))
         defStat /= 2;
@@ -7772,7 +7775,7 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
     modifier = UQ_4_12(1.0);
 
     if (ctx->isSelfInflicted)
-        return uq4_12_multiply_by_int_half_down(ApplyDefensiveBadgeBoost(modifier, battlerDef, move), defStat);
+        return uq4_12_multiply_by_int_half_down(ApplyDefensiveBadgeBoost(modifier, battlerDef, defenseCategory), defStat);
 
     // target's abilities
     switch (ctx->abilities[ctx->battlerDef])
@@ -7785,7 +7788,7 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
         if (gBattleMons[battlerDef].status1 & STATUS1_ANY && usesDefStat)
         {
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
-            if (ctx->updateFlags)
+            if (record)
                 RecordAbilityBattle(battlerDef, ABILITY_MARVEL_SCALE);
         }
         break;
@@ -7793,7 +7796,7 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
         if (usesDefStat)
         {
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(2.0));
-            if (ctx->updateFlags)
+            if (record)
                 RecordAbilityBattle(battlerDef, ABILITY_FUR_COAT);
         }
         break;
@@ -7801,7 +7804,7 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
         if (ctx->terrain == B_TERRAIN_GRASSY && usesDefStat)
         {
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
-            if (ctx->updateFlags)
+            if (record)
                 RecordAbilityBattle(battlerDef, ABILITY_GRASS_PELT);
         }
         break;
@@ -7811,11 +7814,11 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
         break;
     case ABILITY_PROTOSYNTHESIS:
         if (ctx->weather & B_WEATHER_SUN || gBattleMons[battlerDef].volatiles.boosterEnergyActivated)
-            modifier = uq4_12_multiply(modifier, GetParadoxAbilityModifier(battlerDef, move, STAT_DEF, STAT_SPDEF));
+            modifier = uq4_12_multiply(modifier, GetParadoxAbilityModifier(battlerDef, defenseCategory, STAT_DEF, STAT_SPDEF));
         break;
     case ABILITY_QUARK_DRIVE:
         if (ctx->terrain == B_TERRAIN_ELECTRIC || gBattleMons[battlerDef].volatiles.boosterEnergyActivated)
-            modifier = uq4_12_multiply(modifier, GetParadoxAbilityModifier(battlerDef, move, STAT_DEF, STAT_SPDEF));
+            modifier = uq4_12_multiply(modifier, GetParadoxAbilityModifier(battlerDef, defenseCategory, STAT_DEF, STAT_SPDEF));
         break;
     default:
         break;
@@ -7893,9 +7896,26 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
 	 && usesDefStat)
         modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
 
-    modifier = ApplyDefensiveBadgeBoost(modifier, battlerDef, move);
+    modifier = ApplyDefensiveBadgeBoost(modifier, battlerDef, defenseCategory);
 
     return uq4_12_multiply_by_int_half_down(modifier, defStat);
+}
+
+static inline u32 CalcDefenseStat(struct DamageContext *ctx)
+{
+    enum BattleMoveEffects effect = GetMoveEffect(ctx->move);
+    if (ctx->move == MOVE_FOUL_PLAY && CanUseEnhancedSpell(ctx->battlerAtk, ctx->move, ctx->abilities[ctx->battlerAtk]))
+    {
+        // Compare the two fully modified defenses without disclosing an unused ability.
+        // Foul Play still borrows Attack and uses physical screens and contact rules.
+        u32 def = CalcDefenseForStat(ctx, TRUE, FALSE);
+        u32 spDef = CalcDefenseForStat(ctx, FALSE, FALSE);
+        if (ctx->updateFlags)
+            return CalcDefenseForStat(ctx, def <= spDef, TRUE);
+        return def <= spDef ? def : spDef;
+    }
+    bool32 physical = effect == EFFECT_PSYSHOCK || (IsBattleMovePhysical(ctx->move) && effect != EFFECT_OSMOTIC_STRIKE);
+    return CalcDefenseForStat(ctx, physical, ctx->updateFlags);
 }
 
 // base damage formula before adding any modifiers
@@ -7923,7 +7943,8 @@ static inline uq4_12_t GetParentalBondModifier(enum BattlerId battlerAtk)
 {
     if (gSpecialStatuses[battlerAtk].parentalBondState != PARENTAL_BOND_2ND_HIT)
         return UQ_4_12(1.0);
-    return (GetBattlerAbility(battlerAtk) == ABILITY_FAMILIAL_BOND || B_PARENTAL_BOND_DMG >= GEN_7)
+    enum Ability ability = GetBattlerAbility(battlerAtk);
+    return (ability == ABILITY_FAMILIAL_BOND || ability == ABILITY_ENCHANTED_BOUQUET || B_PARENTAL_BOND_DMG >= GEN_7)
         ? UQ_4_12(0.25) : UQ_4_12(0.5);
 }
 
@@ -10450,7 +10471,7 @@ bool32 IsMagicCurse(enum BattlerId battler, enum Move move, enum Ability ability
 bool32 CanUseEnhancedSpell(enum BattlerId battler, enum Move move, enum Ability ability)
 {
     return IsSpellMove(move)
-        && (IS_BATTLER_OF_TYPE(battler, TYPE_MAGIC) || ability == ABILITY_SPELL_PRISM);
+        && (IS_BATTLER_OF_TYPE(battler, TYPE_MAGIC) || ability == ABILITY_SPELL_PRISM || ability == ABILITY_ENCHANTED_BOUQUET);
 }
 
 // Spell-exclusive effects must use the same eligibility in battle resolution and AI.

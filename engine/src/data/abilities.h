@@ -229,6 +229,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 4,
     },
 
+    [ABILITY_ENCHANTED_BOUQUET] =
+    {
+        .name = _("EnchantedBouquet"),
+        .description = COMPOUND_STRING("Twin hits, stronger weak moves, spells."),
+        .aiRating = 10,
+    },
+
     [ABILITY_X_RAY_VISION] =
     {
         .name = _("X-Ray Vision"),

@@ -595,3 +595,8 @@ These damage reductions stack with the type chart and leave effectiveness unchan
 
 ### Mega Luxray
 Luxrayite keeps Luxray Electric with 80/160/95/103/95/90 (623). X-Ray Vision prevents accuracy drops and ignores evasion stages. It uses Mold Breaker rules. Attacks bypass Substitute, screens and individual type immunities while retaining resistances, defensive boosts, Protect, accuracy checks and recoil. Luxray adds Wild Charge (38), Iron Head (45), Psychic Fangs (48), Supercell Slam (53), Extreme Speed (58), Hypersonic (62) and Volt Tackle (66).
+
+### Mega Roserade
+Roseradeite keeps Grass/Poison with 60/82/82/147/123/121 (615). Enchanted Bouquet (EnchantedBouquet in game) combines Technician, Parental Bond with a quarter-damage follow-up, and Spell Prism. Uses standard spread and strike restrictions.
+Roserade adds Jinx (1), Sparkle (22), Magic Coat (30), Silver Wind (34), Quick Spell (38), Acid Drizzle (42), Psyshock (46), Sorcery (50) and Foul Play (54). Venoshock stays at 25.
+Enhanced Foul Play uses the target's Attack against its lower modified defense. It remains physical Dark contact at normal priority. Monitor Zoroark, Eggvour and Mega Roserade against Antolith and Mega Aggron.

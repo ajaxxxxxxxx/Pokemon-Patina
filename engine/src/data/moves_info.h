@@ -13796,6 +13796,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FOUL_PLAY] =
     {
+        .spellMove = TRUE,
         .name = COMPOUND_STRING("Foul Play"),
         .description = COMPOUND_STRING(
             "The higher the foe's Attack\n"

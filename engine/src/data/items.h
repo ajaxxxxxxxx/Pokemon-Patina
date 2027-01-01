@@ -16401,6 +16401,24 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Luxrayite,
     },
 
+    [ITEM_ROSERADEITE] =
+    {
+        .name = ITEM_NAME("Roseradeite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "Lets Roserade\n"
+            "Mega Evolve\n"
+            "in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_Swampertite,
+        .iconPalette = gItemIconPalette_Roseradeite,
+    },
+
     [ITEM_TROPIUSITE] =
     {
         .name = ITEM_NAME("Tropiusite"),

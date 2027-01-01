@@ -807,6 +807,7 @@ const u16 gItemIconPalette_Blazikenite[] = INCGFX_U16("graphics/items/icon_palet
 const u32 gItemIcon_Swampertite[] = INCGFX_U32("graphics/items/icons/swampertite.png", ".4bpp.smol");
 const u16 gItemIconPalette_Milotite[] = INCGFX_U16("graphics/items/icon_palettes/milotite.pal", ".gbapal");
 const u16 gItemIconPalette_Luxrayite[] = INCGFX_U16("graphics/items/icon_palettes/luxrayite.pal", ".gbapal");
+const u16 gItemIconPalette_Roseradeite[] = INCGFX_U16("graphics/items/icon_palettes/roseradeite.pal", ".gbapal");
 const u16 gItemIconPalette_Tropiusite[] = INCGFX_U16("graphics/items/icon_palettes/tropiusite.pal", ".gbapal");
 const u16 gItemIconPalette_Nidolite[] = INCGFX_U16("graphics/items/icon_palettes/nidolite.pal", ".gbapal");
 const u16 gItemIconPalette_Gastrodonite[] = INCGFX_U16("graphics/items/icon_palettes/gastrodonite.pal", ".gbapal");

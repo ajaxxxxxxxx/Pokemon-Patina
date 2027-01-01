@@ -215,3 +215,11 @@ const u16 gMonPalette_LuxrayMega[] = INCGFX_U16("graphics/pokemon/luxray/mega/no
 const u16 gMonShinyPalette_LuxrayMega[] = INCGFX_U16("graphics/pokemon/luxray/mega/shiny.pal", ".gbapal");
 const u8 gMonIcon_LuxrayMega[] = INCGFX_U8("graphics/pokemon/luxray/mega/icon.png", ".4bpp.rlfast");
 #endif
+
+#if P_FAMILY_ROSELIA && P_GEN_4_CROSS_EVOS && P_MEGA_EVOLUTIONS
+const u32 gMonFrontPic_RoseradeMega[] = INCGFX_U32("graphics/pokemon/roserade/mega/front.png", ".4bpp.smol");
+const u32 gMonBackPic_RoseradeMega[] = INCGFX_U32("graphics/pokemon/roserade/mega/back.png", ".4bpp.smol");
+const u16 gMonPalette_RoseradeMega[] = INCGFX_U16("graphics/pokemon/roserade/mega/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_RoseradeMega[] = INCGFX_U16("graphics/pokemon/roserade/mega/shiny.pal", ".gbapal");
+const u8 gMonIcon_RoseradeMega[] = INCGFX_U8("graphics/pokemon/roserade/mega/icon.png", ".4bpp.rlfast");
+#endif
