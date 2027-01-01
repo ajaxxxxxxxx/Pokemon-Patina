@@ -3897,7 +3897,8 @@ static void HandleSetEffectRoar(struct BattleCalcValues *cv, struct SetEffect *s
     {
         SetEffectFail(BattleScript_HitSwitchTargetDynamaxed, cv->isStatusMove);
     }
-    else if (cv->abilities[se->effectBattler] == ABILITY_SUCTION_CUPS)
+    else if (cv->abilities[se->effectBattler] == ABILITY_SUCTION_CUPS
+          || cv->abilities[se->effectBattler] == ABILITY_HEAVY_METAL)
     {
         gBattlerAbility = se->effectBattler;
         SetEffectFail(BattleScript_AbilityPreventsPhasingOut, cv->isStatusMove);
@@ -4452,7 +4453,8 @@ static void HandleSetEffectHitSwitchTarget(struct BattleCalcValues *cv, struct S
     if (cv->onlyChecking || se->effectFailed)
         return;
 
-    if (cv->abilities[se->effectBattler] == ABILITY_SUCTION_CUPS)
+    if (cv->abilities[se->effectBattler] == ABILITY_SUCTION_CUPS
+     || cv->abilities[se->effectBattler] == ABILITY_HEAVY_METAL)
     {
         gBattlerAbility = se->effectBattler;
         BattleScriptPushAndSet(se->script, BattleScript_AbilityPreventsPhasingOut);

@@ -3059,3 +3059,7 @@ static const u16 sNidokingFormSpeciesIdTable[] = { SPECIES_NIDOKING, SPECIES_NID
 #if P_FAMILY_FEEBAS && P_MEGA_EVOLUTIONS
 static const u16 sMiloticFormSpeciesIdTable[] = { SPECIES_MILOTIC, SPECIES_MILOTIC_MEGA, FORM_SPECIES_END };
 #endif
+
+#if P_FAMILY_TROPIUS && P_MEGA_EVOLUTIONS
+static const u16 sTropiusFormSpeciesIdTable[] = { SPECIES_TROPIUS, SPECIES_TROPIUS_MEGA, FORM_SPECIES_END };
+#endif

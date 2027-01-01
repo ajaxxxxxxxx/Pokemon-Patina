@@ -1290,3 +1290,9 @@ Sprites, icon and palettes by ThunderRainbow. Original design by an_artist_astra
 https://github.com/Pawkkie/Team-Aquas-Asset-Repo/tree/main/Pokemon/New%20Megas/ThunderRainbow/milotic/mega
 https://www.instagram.com/an_artist_astray/p/CqQO8LFL8Rn/
 Milotite uses a recolored Swampertite icon.
+
+Mega Tropius
+Sprites, icon and palettes by ThunderRainbow. Original design by Dragonith.
+https://github.com/Pawkkie/Team-Aquas-Asset-Repo/tree/main/Pokemon/New%20Megas/ThunderRainbow/tropius/mega
+https://www.deviantart.com/dragonith/art/Mega-Tropius-v2-500870001
+Tropiusite uses a recolored Swampertite icon.

@@ -726,7 +726,8 @@ static bool32 IsIntimidateBlocked(struct BattleCalcValues *cv, struct StatChange
 
 static bool32 IsAbilityBlocked(struct BattleCalcValues *cv, struct StatChange *st)
 {
-    if (st->certain)
+    // Evergreen also catches the guaranteed self-drops on moves like Leaf Storm.
+    if (st->certain && cv->abilities[cv->battlerDef] != ABILITY_EVERGREEN)
         return FALSE;
 
     enum BattlerId ally = GetPartnerBattler(cv->battlerDef);
@@ -756,7 +757,9 @@ static bool32 IsAbilityBlocked(struct BattleCalcValues *cv, struct StatChange *s
             st->script = BattleScript_AbilityNoStatLoss;
         }
     }
-    else if (AbilityPreventsSpecificStatDrop(cv->abilities[cv->battlerDef], st->stat))
+    else if (AbilityPreventsSpecificStatDrop(cv->abilities[cv->battlerDef], st->stat)
+          || (cv->abilities[cv->battlerDef] == ABILITY_LIGHT_METAL && st->stat == STAT_SPEED
+           && (st->stickyWeb || GetBattlerSide(cv->battlerAtk) != GetBattlerSide(cv->battlerDef))))
     {
         if (!st->onlyChecking)
         {
@@ -867,6 +870,7 @@ static bool32 CanAbilityPreventStatLoss(enum Ability ability)
 {
     switch (ability)
     {
+    case ABILITY_EVERGREEN:
     case ABILITY_CLEAR_BODY:
     case ABILITY_FULL_METAL_BODY:
     case ABILITY_WHITE_SMOKE:

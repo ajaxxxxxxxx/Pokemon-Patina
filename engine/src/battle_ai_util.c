@@ -2602,6 +2602,7 @@ bool32 CanLowerStat(enum BattlerId battlerAtk, enum BattlerId battlerDef, struct
 
         switch (aiData->abilities[battlerDef])
         {
+        case ABILITY_LIGHT_METAL:
         case ABILITY_SPEED_BOOST:
             if (stat == STAT_SPEED)
                 return FALSE;
@@ -2624,6 +2625,7 @@ bool32 CanLowerStat(enum BattlerId battlerAtk, enum BattlerId battlerDef, struct
                 return FALSE;
             break;
         case ABILITY_CONTRARY:
+        case ABILITY_EVERGREEN:
         case ABILITY_CLEAR_BODY:
         case ABILITY_WHITE_SMOKE:
         case ABILITY_FULL_METAL_BODY:

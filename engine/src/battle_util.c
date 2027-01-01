@@ -8126,6 +8126,17 @@ static inline uq4_12_t GetDefenderAbilitiesModifier(struct DamageContext *ctx)
             recordAbility = TRUE;
         }
         break;
+    case ABILITY_HEAVY_METAL:
+    case ABILITY_LIGHT_METAL:
+    case ABILITY_WATER_VEIL:
+        if ((ctx->abilities[ctx->battlerDef] == ABILITY_HEAVY_METAL && ctx->moveType == TYPE_SOUND)
+         || (ctx->abilities[ctx->battlerDef] == ABILITY_LIGHT_METAL && ctx->moveType == TYPE_GROUND)
+         || (ctx->abilities[ctx->battlerDef] == ABILITY_WATER_VEIL && ctx->moveType == TYPE_ACID))
+        {
+            modifier = UQ_4_12(0.75);
+            recordAbility = TRUE;
+        }
+        break;
     case ABILITY_FILTER:
     case ABILITY_SOLID_ROCK:
     case ABILITY_PRISM_ARMOR:

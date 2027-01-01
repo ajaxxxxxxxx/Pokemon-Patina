@@ -229,6 +229,17 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 4,
     },
 
+    [ABILITY_EVERGREEN] =
+    {
+        .name = _("Evergreen"),
+        .description = COMPOUND_STRING("Prevents even own stat drops."),
+        .aiRating = 9,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .breakable = TRUE,
+    },
+
     [ABILITY_CLEAR_BODY] =
     {
         .name = _("Clear Body"),
@@ -329,8 +340,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_WATER_VEIL] =
     {
         .name = _("Water Veil"),
-        .description = COMPOUND_STRING("Prevents burns."),
-        .aiRating = 4,
+        .description = COMPOUND_STRING("No burns. -25% Acid damage."),
+        .aiRating = 5,
         .breakable = TRUE,
     },
 
@@ -1079,16 +1090,16 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_HEAVY_METAL] =
     {
         .name = _("Heavy Metal"),
-        .description = COMPOUND_STRING("Doubles weight."),
-        .aiRating = -1,
+        .description = COMPOUND_STRING("2x weight. Anchors. -25% Sound."),
+        .aiRating = 5,
         .breakable = TRUE,
     },
 
     [ABILITY_LIGHT_METAL] =
     {
         .name = _("Light Metal"),
-        .description = COMPOUND_STRING("Halves weight."),
-        .aiRating = 2,
+        .description = COMPOUND_STRING("Half wt. Guards Speed. -25% Ground."),
+        .aiRating = 6,
         .breakable = TRUE,
     },
 

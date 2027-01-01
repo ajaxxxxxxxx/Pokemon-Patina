@@ -1072,6 +1072,7 @@ enum __attribute__((packed)) Item
     ITEM_GASTRODONITE,
     ITEM_NIDOLITE,
     ITEM_MILOTITE,
+    ITEM_TROPIUSITE,
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

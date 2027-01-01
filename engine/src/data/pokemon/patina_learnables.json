@@ -1,4 +1,8 @@
 {
+  "TROPIUS": [
+    "MOVE_DRAGON_CLAW",
+    "MOVE_OVERHEAT"
+  ],
   "DELIBIRD": [
     "MOVE_ACROBATICS",
     "MOVE_AERIAL_ACE",

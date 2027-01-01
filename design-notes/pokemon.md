@@ -572,3 +572,23 @@ Milotite turns Milotic into a Water/Cosmic special attacker with Mega Launcher. 
 Milotic retains Recover and its existing moves. It learns Stardust (18), Star Pulse (32), Heal Pulse (38), Gravity (42), Dragon Pulse (45), Dark Pulse (48), Cosmic Ray (52), Aura Sphere (55), Terrain Pulse (58), Meteor Shower (60), Redshift (64) and Healing Wish (70). Dragon Pulse shares level 45 with Attract.
 
 Star Pulse and Flash Cannon now receive the Mega Launcher boost for all users. Milotic does not gain Flash Cannon or Origin Pulse.
+
+## Mega Tropius
+
+Tropiusite preserves the Grass/Dragon typing and grants Evergreen.
+
+| HP | Atk | Def | Sp. Atk | Sp. Def | Spe | BST |
+| --- | --- | --- | --- | --- | --- | --- |
+| 99 | 71 | 114 | 110 | 118 | 48 | 560 |
+
+Evergreen blocks stat drops including the user's own. Curse keeps its Attack and Defense boosts. Scale Shot keeps its Speed boost. Haze and Clear Smog can reset boosts. Suppression and replacement work. Copying, tracing and swapping the ability fail, while Transform and Imposter can still copy the whole Pokémon.
+
+Tropius learns Twister (12), Dragon Breath (19), Dragon Tail (25), Dragon Pulse (34), Hammer Arm (39), Dragon Hammer (44), Breaking Swipe (49), Superpower (52), Scale Shot (54), Leaf Storm (57), Outrage (59), Headlong Rush (61), Draco Meteor (64) and Sonic Slam (67). Dragon Claw and Overheat use the existing TMs.
+
+## Ability updates
+
+These damage reductions stack with the type chart and leave effectiveness unchanged.
+
+- Heavy Metal doubles weight, prevents forced switching like Suction Cups and reduces Sound damage by 25%.
+- Light Metal halves weight, prevents opposing Speed drops and Sticky Web, and reduces Ground damage by 25%. Self-inflicted and allied Speed drops still work.
+- Water Veil prevents burns and reduces Acid damage by 25%.
