@@ -1075,6 +1075,7 @@ enum __attribute__((packed)) Item
     ITEM_TROPIUSITE,
     ITEM_LUXRAYITE,
     ITEM_ROSERADEITE,
+    ITEM_EMPOLEONITE,
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

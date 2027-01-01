@@ -1018,6 +1018,7 @@ enum __attribute__((packed)) Move
     MOVE_TOMBSTONE,
     MOVE_BARB_VOLLEY,
     MOVE_HYDROCLASM,
+    MOVE_IMPERIAL_GUARD,
     MOVES_COUNT,
 
     // Z Moves

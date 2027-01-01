@@ -600,3 +600,7 @@ Luxrayite keeps Luxray Electric with 80/160/95/103/95/90 (623). X-Ray Vision pre
 Roseradeite keeps Grass/Poison with 60/82/82/147/123/121 (615). Enchanted Bouquet (EnchantedBouquet in game) combines Technician, Parental Bond with a quarter-damage follow-up, and Spell Prism. Uses standard spread and strike restrictions.
 Roserade adds Jinx (1), Sparkle (22), Magic Coat (30), Silver Wind (34), Quick Spell (38), Acid Drizzle (42), Psyshock (46), Sorcery (50) and Foul Play (54). Venoshock stays at 25.
 Enhanced Foul Play uses the target's Attack against its lower modified defense. It remains physical Dark contact at normal priority. Monitor Zoroark, Eggvour and Mega Roserade against Antolith and Mega Aggron.
+
+### Mega Empoleon
+Empoleonite starts in Emperor (84/71/146/96/168/65). Stance Change shifts to Conqueror (84/146/71/168/96/65) before physical or special moves. Both are Water/Steel. Imperial Guard returns to Emperor before the protection check, even on failed consecutive use. Other status moves keep the current stance. Flinching prevents the shift. Switch out resets the stance and battle end restores Empoleon.
+Imperial Guard (Steel, +3, 10 PP) uses Protect's failure counter and adds Wide Guard for the side without contact penalties. Empoleon learns it on evolution, retaining Aqua Jet at 36. Bullet Punch 37, Ice Shard 41, Aqua Cutter 44, Hypersonic 55, Extreme Speed 63.

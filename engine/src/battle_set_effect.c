@@ -588,6 +588,13 @@ static void HandleSetEffectFeint(struct BattleCalcValues *cv, struct SetEffect *
         removeProtect = TRUE;
     }
     enum BattlerId partner = GetPartnerBattler(se->effectBattler);
+    // Feint on the ally breaks the side guard without removing Empoleon's own Protect.
+    if (gProtectStructs[se->effectBattler].imperialGuard || gProtectStructs[partner].imperialGuard)
+    {
+        gProtectStructs[se->effectBattler].imperialGuard = FALSE;
+        gProtectStructs[partner].imperialGuard = FALSE;
+        removeProtect = TRUE;
+    }
     if (GetProtectType(gProtectStructs[partner].protected) == PROTECT_TYPE_SIDE)
     {
         gProtectStructs[partner].protected = PROTECT_NONE;
@@ -1002,6 +1009,13 @@ static void HandleSetEffectProtect(struct BattleCalcValues *cv, struct SetEffect
     {
         gBattleMons[cv->battlerAtk].volatiles.endured = TRUE;
         PrepareStringBattleWithWait(STRINGID_PKMNBRACEDITSELF, se->effectBattler);
+    }
+    else if (cv->move == MOVE_IMPERIAL_GUARD)
+    {
+        // This handler only runs after Protect's shared consecutive-use check succeeds.
+        gProtectStructs[cv->battlerAtk].protected = PROTECT_NORMAL;
+        gProtectStructs[cv->battlerAtk].imperialGuard = TRUE;
+        PrepareStringBattleWithWait(STRINGID_PROTECTEDTEAM, se->effectBattler);
     }
     else if (GetProtectType(protectMethod) == PROTECT_TYPE_SIDE)
     {

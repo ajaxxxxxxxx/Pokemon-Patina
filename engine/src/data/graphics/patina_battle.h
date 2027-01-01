@@ -223,3 +223,16 @@ const u16 gMonPalette_RoseradeMega[] = INCGFX_U16("graphics/pokemon/roserade/meg
 const u16 gMonShinyPalette_RoseradeMega[] = INCGFX_U16("graphics/pokemon/roserade/mega/shiny.pal", ".gbapal");
 const u8 gMonIcon_RoseradeMega[] = INCGFX_U8("graphics/pokemon/roserade/mega/icon.png", ".4bpp.rlfast");
 #endif
+
+#if P_FAMILY_PIPLUP && P_MEGA_EVOLUTIONS
+const u32 gMonFrontPic_EmpoleonMegaEmperor[] = INCGFX_U32("graphics/pokemon/empoleon/mega_emperor/front.png", ".4bpp.smol");
+const u32 gMonBackPic_EmpoleonMegaEmperor[] = INCGFX_U32("graphics/pokemon/empoleon/mega_emperor/back.png", ".4bpp.smol");
+const u16 gMonPalette_EmpoleonMegaEmperor[] = INCGFX_U16("graphics/pokemon/empoleon/mega_emperor/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_EmpoleonMegaEmperor[] = INCGFX_U16("graphics/pokemon/empoleon/mega_emperor/shiny.pal", ".gbapal");
+const u8 gMonIcon_EmpoleonMegaEmperor[] = INCGFX_U8("graphics/pokemon/empoleon/mega_emperor/icon.png", ".4bpp.rlfast");
+const u32 gMonFrontPic_EmpoleonMegaConqueror[] = INCGFX_U32("graphics/pokemon/empoleon/mega_conqueror/front.png", ".4bpp.smol");
+const u32 gMonBackPic_EmpoleonMegaConqueror[] = INCGFX_U32("graphics/pokemon/empoleon/mega_conqueror/back.png", ".4bpp.smol");
+const u16 gMonPalette_EmpoleonMegaConqueror[] = INCGFX_U16("graphics/pokemon/empoleon/mega_conqueror/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_EmpoleonMegaConqueror[] = INCGFX_U16("graphics/pokemon/empoleon/mega_conqueror/shiny.pal", ".gbapal");
+const u8 gMonIcon_EmpoleonMegaConqueror[] = INCGFX_U8("graphics/pokemon/empoleon/mega_conqueror/icon.png", ".4bpp.rlfast");
+#endif

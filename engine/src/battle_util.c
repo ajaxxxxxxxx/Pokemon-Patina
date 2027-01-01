@@ -6347,6 +6347,9 @@ bool32 IsMoveMakingContact(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 
 static inline bool32 IsSideProtected(enum BattlerId battler, enum ProtectMethod method)
 {
+    if (method == PROTECT_WIDE_GUARD
+     && (gProtectStructs[battler].imperialGuard || gProtectStructs[GetPartnerBattler(battler)].imperialGuard))
+        return TRUE;
     return gProtectStructs[battler].protected == method
         || gProtectStructs[GetPartnerBattler(battler)].protected == method;
 }
@@ -6374,7 +6377,9 @@ static bool32 IsCraftyShieldProtected(u32 battlerAtk, u32 battlerDef, u32 move)
 bool32 IsBattlerProtected(struct BattleCalcValues *cv)
 {
     if (gProtectStructs[cv->battlerDef].protected == PROTECT_NONE
-     && gProtectStructs[GetPartnerBattler(cv->battlerDef)].protected == PROTECT_NONE)
+     && gProtectStructs[GetPartnerBattler(cv->battlerDef)].protected == PROTECT_NONE
+     && !gProtectStructs[cv->battlerDef].imperialGuard
+     && !gProtectStructs[GetPartnerBattler(cv->battlerDef)].imperialGuard)
         return FALSE;
 
     bool32 magicCurse = IsMagicCurse(cv->battlerAtk, cv->move, cv->abilities[cv->battlerAtk]);

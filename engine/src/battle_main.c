@@ -4760,6 +4760,7 @@ static void TurnValuesCleanUp(bool32 endTurn)
         if (endTurn)
         {
             gProtectStructs[i].protected = PROTECT_NONE;
+            gProtectStructs[i].imperialGuard = FALSE;
             gProtectStructs[i].quash = FALSE;
             gProtectStructs[i].usedCustapBerry = FALSE;
             gProtectStructs[i].quickDraw = FALSE;
