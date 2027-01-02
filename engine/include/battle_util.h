@@ -2,6 +2,7 @@
 #define GUARD_BATTLE_UTIL_H
 
 #include "move.h"
+#include "constants/battle.h"
 #include "constants/battle_util.h"
 #include "constants/battle_string_ids.h"
 #include "constants/hold_effects.h"
@@ -404,5 +405,18 @@ bool32 IsSpellboundWand(enum Item item);
 uq4_12_t GetWandDamageModifier(const struct DamageContext *ctx);
 const struct AdditionalEffect *GetInvocationEffect(enum Item item);
 uq4_12_t GetOtherModifiers(struct DamageContext *ctx);
+
+// Apply after the normal tick (including Toxic's counter), never to other passive damage.
+static inline u32 ApplyMalingerDamage(enum Ability ability, u32 damage)
+{
+    return ability == ABILITY_MALINGER ? damage + damage / 2 : damage;
+}
+
+static inline u32 ApplyMalingerSpeed(enum Ability ability, u32 status, u32 speed)
+{
+    if (ability == ABILITY_MALINGER && (status & STATUS1_ANY))
+        return speed > 1 ? speed / 2 : 1;
+    return speed;
+}
 
 #endif // GUARD_BATTLE_UTIL_H

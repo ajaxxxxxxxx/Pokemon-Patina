@@ -380,6 +380,7 @@ enum __attribute__((packed)) Ability
     ABILITY_FLURRY_OF_BLOWS,
     ABILITY_HARD_ROCKER,
     ABILITY_BLACK_METAL,
+    ABILITY_MALINGER,
     ABILITIES_COUNT,
 };
 

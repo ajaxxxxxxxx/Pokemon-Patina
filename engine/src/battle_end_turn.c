@@ -564,16 +564,17 @@ static bool32 HandleEndTurnPoison(struct BattleCalcValues *cv, enum BattlerId ba
         }
         else if (isToxicPoison)
         {
-            SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+            u32 tick = GetNonDynamaxMaxHP(battler) / 16;
             if ((gBattleMons[battler].status1 & STATUS1_TOXIC_COUNTER) != STATUS1_TOXIC_TURN(15)) // not 16 turns
                 gBattleMons[battler].status1 += STATUS1_TOXIC_TURN(1);
-            gBattleStruct->passiveHpUpdate[battler] *= (gBattleMons[battler].status1 & STATUS1_TOXIC_COUNTER) >> 8;
+            u32 turns = (gBattleMons[battler].status1 & STATUS1_TOXIC_COUNTER) >> 8;
+            SetPassiveDamageAmount(battler, ApplyMalingerDamage(ability, max(1, tick) * turns));
             BattleScriptCall(BattleScript_PoisonTurnDmg);
             effect = TRUE;
         }
         else
         {
-            SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 8);
+            SetPassiveDamageAmount(battler, ApplyMalingerDamage(ability, GetNonDynamaxMaxHP(battler) / 8));
             BattleScriptCall(BattleScript_PoisonTurnDmg);
             effect = TRUE;
         }
@@ -601,7 +602,7 @@ static bool32 HandleEndTurnBurn(struct BattleCalcValues *cv, enum BattlerId batt
                 RecordAbilityBattle(battler, ABILITY_HEATPROOF);
             burnDamage /= 2;
         }
-        SetPassiveDamageAmount(battler, burnDamage);
+        SetPassiveDamageAmount(battler, ApplyMalingerDamage(ability, burnDamage));
         BattleScriptCall(BattleScript_BurnTurnDmg);
         effect = TRUE;
     }
@@ -619,7 +620,8 @@ static bool32 HandleEndTurnFrostbite(struct BattleCalcValues *cv, enum BattlerId
      && IsBattlerPresent(battler)
      && !IsAbilityAndRecord(battler, cv->abilities[battler], ABILITY_MAGIC_GUARD))
     {
-        SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / ((GetConfig(B_BURN_DAMAGE) >= GEN_7 || GetConfig(B_BURN_DAMAGE) == GEN_1) ? 16 : 8));
+        u32 tick = GetNonDynamaxMaxHP(battler) / ((GetConfig(B_BURN_DAMAGE) >= GEN_7 || GetConfig(B_BURN_DAMAGE) == GEN_1) ? 16 : 8);
+        SetPassiveDamageAmount(battler, ApplyMalingerDamage(cv->abilities[battler], tick));
         BattleScriptCall(BattleScript_FrostbiteTurnDmg);
         effect = TRUE;
     }

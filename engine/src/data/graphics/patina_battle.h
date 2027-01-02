@@ -260,3 +260,11 @@ const u16 gMonPalette_SkeledirgeMega[] = INCGFX_U16("graphics/pokemon/skeledirge
 const u16 gMonShinyPalette_SkeledirgeMega[] = INCGFX_U16("graphics/pokemon/skeledirge/mega/shiny.pal", ".gbapal");
 const u8 gMonIcon_SkeledirgeMega[] = INCGFX_U8("graphics/pokemon/skeledirge/mega/icon.png", ".4bpp.rlfast");
 #endif
+
+#if P_FAMILY_SLAKOTH && P_MEGA_EVOLUTIONS
+const u32 gMonFrontPic_SlakingMega[] = INCGFX_U32("graphics/pokemon/slaking/mega/front.png", ".4bpp.smol");
+const u32 gMonBackPic_SlakingMega[] = INCGFX_U32("graphics/pokemon/slaking/mega/back.png", ".4bpp.smol");
+const u16 gMonPalette_SlakingMega[] = INCGFX_U16("graphics/pokemon/slaking/mega/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_SlakingMega[] = INCGFX_U16("graphics/pokemon/slaking/mega/shiny.pal", ".gbapal");
+const u8 gMonIcon_SlakingMega[] = INCGFX_U8("graphics/pokemon/slaking/mega/icon.png", ".4bpp.rlfast");
+#endif

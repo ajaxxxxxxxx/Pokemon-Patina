@@ -3684,7 +3684,7 @@ static u32 GetPoisonDamage(enum BattlerId battlerId)
             status1Temp += STATUS1_TOXIC_TURN(1);
         damage *= (status1Temp & STATUS1_TOXIC_COUNTER) >> 8;
     }
-    return damage;
+    return ApplyMalingerDamage(gAiLogicData->abilities[battlerId], damage);
 }
 
 bool32 AI_TakesWeatherDamage(enum BattlerId battler, u32 weather)
@@ -3717,6 +3717,13 @@ u32 GetBattlerSecondaryDamage(enum BattlerId battlerId)
      + GetTrapDamage(battlerId)
      + GetPoisonDamage(battlerId)
      + GetWeatherDamage(battlerId);
+
+    if (gAiLogicData->abilities[battlerId] == ABILITY_MALINGER
+     && (gBattleMons[battlerId].status1 & (STATUS1_BURN | STATUS1_FROSTBITE)))
+    {
+        u32 tick = GetNonDynamaxMaxHP(battlerId) / ((GetConfig(B_BURN_DAMAGE) >= GEN_7 || GetConfig(B_BURN_DAMAGE) == GEN_1) ? 16 : 8);
+        secondaryDamage += ApplyMalingerDamage(ABILITY_MALINGER, max(1, tick));
+    }
 
     if (IsBattlerTerrainAffected(battlerId, gAiLogicData->abilities[battlerId], gAiLogicData->holdEffects[battlerId], B_TERRAIN_SPOOKY, gFieldTimers.terrain)
      && IsAsleepOrComatose(battlerId, gAiLogicData->abilities[battlerId]))
@@ -4393,6 +4400,10 @@ static bool32 ShouldCureStatusInternal(enum BattlerId battlerAtk, enum BattlerId
         else if (gBattleMons[battlerDef].hp <= max(1, gBattleMons[battlerDef].maxHP / ((GetConfig(B_BURN_DAMAGE) >= GEN_7 || GetConfig(B_BURN_DAMAGE) == GEN_1) ? 16 : 8)))
             isHarmless = FALSE;
     }
+
+    // Facade still gains power, but Malinger makes staying statused costly.
+    if (aiData->abilities[battlerDef] == ABILITY_MALINGER)
+        isHarmless = FALSE;
 
     if (isHarmless)
     {
@@ -5250,6 +5261,7 @@ void IncreaseParalyzeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         u32 defSpeed = gAiLogicData->speedStats[battlerDef];
 
         u32 reducedSpeed = defSpeed / (GetConfig(B_PARALYSIS_SPEED) >= GEN_7 ? 2 : 4);
+        reducedSpeed = ApplyMalingerSpeed(gAiLogicData->abilities[battlerDef], STATUS1_SPEED_CONTROL, reducedSpeed);
         bool32 changesOrder = !(gFieldStatuses & STATUS_FIELD_TRICK_ROOM)
             && gAiLogicData->abilities[battlerDef] != ABILITY_QUICK_FEET
             && defSpeed >= atkSpeed && reducedSpeed < atkSpeed;

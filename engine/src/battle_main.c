@@ -4439,7 +4439,7 @@ u32 GetBattlerTotalSpeedStat(enum BattlerId battler, enum Ability ability, enum 
     if (gSideStatuses[GetBattlerSide(battler)] & SIDE_STATUS_SWAMP)
         speed /= 4;
 
-    return speed;
+    return ApplyMalingerSpeed(ability, gBattleMons[battler].status1, speed);
 }
 
 s32 GetChosenMovePriority(enum BattlerId battler, enum Ability ability)

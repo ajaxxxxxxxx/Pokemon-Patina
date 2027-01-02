@@ -614,3 +614,7 @@ Rillaboomite. Grass/Sound, 100/150/135/65/95/85 (630). Shares the base learnset.
 ### Mega Skeledirge
 Skeledirgite. Fire/Ghost, 104/80/155/125/100/66 (630). Shares the base learnset. Blaze and Unaware both become Black Metal until reversion.
 Black Metal retains Unaware and lets sound-flagged moves bypass Soundproof and Hype without awarding a critical-hit stage. Torch Song qualifies as a Fire move with the sound flag. Sound typing alone does not qualify. Flash Fire, Well-Baked Body, opposing Unaware, type immunities and Protect still apply.
+
+### Mega Slaking
+Slakingite. Normal, 150/170/110/110/90/106 (736, +66). The smaller stat increase accounts for losing Truant. Shares Slaking's learnset.
+Malinger halves current Speed during any nonvolatile status. With Patina's paralysis or Frozen penalty, that gives quarter Speed. Curing the condition removes both penalties. Poison, bad poison, burn and frostbite deal 1.5 times their normal residual damage, rounded down after applying the Toxic counter. Other passive damage and Facade's status bonus are unchanged. Malinger follows Truant's overwrite rules.

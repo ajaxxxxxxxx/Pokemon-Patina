@@ -31,9 +31,9 @@ The uploaded pack did not supply a matching battle replacement for every regiona
 
 ## Mega Evolution shortlist
 
-Mega Skeledirge, Rillaboom, Infernape, Empoleon (both stances), Roserade, Luxray, Tropius, Milotic, Nidoking and crowned Nidoqueen V2 are implemented.
+Mega Slaking, Skeledirge, Rillaboom, Infernape, Empoleon (both stances), Roserade, Luxray, Tropius, Milotic, Nidoking and crowned Nidoqueen V2 are implemented.
 
-Slaking and Torterra are candidates for design review.
+Torterra is next for design review.
 
 Dusknoir remains under consideration separately. Evaluate its offensive role under Trick Room against Eviolite Dusclops as a defensive setter before deciding whether to spend a Mega slot on it.
 

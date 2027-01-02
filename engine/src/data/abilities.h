@@ -243,6 +243,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 10,
     },
 
+    [ABILITY_MALINGER] =
+    {
+        .name = _("Malinger"),
+        .description = COMPOUND_STRING("Status slows it and hurts more."),
+        .aiRating = -1,
+        .cantBeOverwritten = TRUE,
+    },
+
     [ABILITY_BLACK_METAL] =
     {
         .name = _("Black Metal"),

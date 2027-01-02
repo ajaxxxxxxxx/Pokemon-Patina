@@ -1995,7 +1995,7 @@ static u32 GetSwitchinHazardsDamage(enum BattlerId battler)
                 if (tSpikesDamage == 0)
                     tSpikesDamage = 1;
             }
-            hazardDamage += tSpikesDamage;
+            hazardDamage += ApplyMalingerDamage(ability, tSpikesDamage);
         }
     }
     return hazardDamage;
@@ -2176,7 +2176,7 @@ static u32 GetSwitchinStatusDamage(enum BattlerId battler)
             gBattleMons[battler].status1 += STATUS1_TOXIC_TURN(1);
         }
     }
-    return statusDamage;
+    return ApplyMalingerDamage(ability, statusDamage);
 }
 
 // Gets number of hits to KO factoring in hazards, healing held items, status, weather, and incoming heals
