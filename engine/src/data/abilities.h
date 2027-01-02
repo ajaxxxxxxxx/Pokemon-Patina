@@ -243,6 +243,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 10,
     },
 
+    [ABILITY_TECTONIC] =
+    {
+        .name = _("Tectonic"),
+        .description = COMPOUND_STRING("Shell Armor and Heavy Metal."),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
+
     [ABILITY_MALINGER] =
     {
         .name = _("Malinger"),

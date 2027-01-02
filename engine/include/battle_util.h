@@ -180,9 +180,20 @@ bool32 IsMoveMakingContact(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 bool32 IsBattlerGrounded(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect);
 u32 GetMoveSlot(enum Move *moves, enum Move move);
 u32 GetBattlerWeight(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect);
+static inline bool32 HasHeavyMetalEffect(enum Ability ability)
+{
+    return ability == ABILITY_HEAVY_METAL || ability == ABILITY_TECTONIC;
+}
+
+static inline bool32 AbilityAnchorsBattler(enum Ability ability)
+{
+    return ability == ABILITY_SUCTION_CUPS || HasHeavyMetalEffect(ability);
+}
+
 static inline bool32 AbilityBlocksCriticalHits(enum Ability ability)
 {
-    return ability == ABILITY_BATTLE_ARMOR || ability == ABILITY_SHELL_ARMOR || ability == ABILITY_EXTREMOPHILE;
+    return ability == ABILITY_BATTLE_ARMOR || ability == ABILITY_SHELL_ARMOR
+        || ability == ABILITY_EXTREMOPHILE || ability == ABILITY_TECTONIC;
 }
 
 u32 GetCriticalHitOdds(u32 critChance);

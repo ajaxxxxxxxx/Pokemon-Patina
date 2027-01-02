@@ -6535,7 +6535,7 @@ u32 GetBattlerWeight(enum BattlerId battler, enum Ability ability, enum HoldEffe
         }
     }
 
-    if (ability == ABILITY_HEAVY_METAL)
+    if (HasHeavyMetalEffect(ability))
         weight *= 2;
     else if (ability == ABILITY_LIGHT_METAL)
         weight /= 2;
@@ -8157,9 +8157,10 @@ static inline uq4_12_t GetDefenderAbilitiesModifier(struct DamageContext *ctx)
         }
         break;
     case ABILITY_HEAVY_METAL:
+    case ABILITY_TECTONIC:
     case ABILITY_LIGHT_METAL:
     case ABILITY_WATER_VEIL:
-        if ((ctx->abilities[ctx->battlerDef] == ABILITY_HEAVY_METAL && ctx->moveType == TYPE_SOUND)
+        if ((HasHeavyMetalEffect(ctx->abilities[ctx->battlerDef]) && ctx->moveType == TYPE_SOUND)
          || (ctx->abilities[ctx->battlerDef] == ABILITY_LIGHT_METAL && ctx->moveType == TYPE_GROUND)
          || (ctx->abilities[ctx->battlerDef] == ABILITY_WATER_VEIL && ctx->moveType == TYPE_ACID))
         {

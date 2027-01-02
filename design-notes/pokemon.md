@@ -618,3 +618,7 @@ Black Metal retains Unaware and lets sound-flagged moves bypass Soundproof and H
 ### Mega Slaking
 Slakingite. Normal, 150/170/110/110/90/106 (736, +66). The smaller stat increase accounts for losing Truant. Shares Slaking's learnset.
 Malinger halves current Speed during any nonvolatile status. With Patina's paralysis or Frozen penalty, that gives quarter Speed. Curing the condition removes both penalties. Poison, bad poison, burn and frostbite deal 1.5 times their normal residual damage, rounded down after applying the Toxic counter. Other passive damage and Facade's status bonus are unchanged. Malinger follows Truant's overwrite rules.
+
+### Mega Torterra
+Torterrite. Grass/Ground, 95/140/145/80/102/63 (625). Shares the base learnset. Both Overgrow and Shell Armor become Tectonic. Mega Torterra weighs 480 kg before ability modifiers.
+Tectonic combines Shell Armor and Patina's Heavy Metal. It prevents critical hits and forced switching (including Red Card), doubles weight to 960 kg and reduces incoming Sound-type damage by 25%. The resolved type determines the reduction. A sound flag alone does not qualify. Heavy Slam reaches 120 power against targets weighing up to 192 kg before other weight modifiers. Voluntary switches, stat resets and ordinary Mold Breaker rules still apply.

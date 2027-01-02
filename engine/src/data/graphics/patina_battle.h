@@ -268,3 +268,11 @@ const u16 gMonPalette_SlakingMega[] = INCGFX_U16("graphics/pokemon/slaking/mega/
 const u16 gMonShinyPalette_SlakingMega[] = INCGFX_U16("graphics/pokemon/slaking/mega/shiny.pal", ".gbapal");
 const u8 gMonIcon_SlakingMega[] = INCGFX_U8("graphics/pokemon/slaking/mega/icon.png", ".4bpp.rlfast");
 #endif
+
+#if P_FAMILY_TURTWIG && P_MEGA_EVOLUTIONS
+const u32 gMonFrontPic_TorterraMega[] = INCGFX_U32("graphics/pokemon/torterra/mega/front.png", ".4bpp.smol");
+const u32 gMonBackPic_TorterraMega[] = INCGFX_U32("graphics/pokemon/torterra/mega/back.png", ".4bpp.smol");
+const u16 gMonPalette_TorterraMega[] = INCGFX_U16("graphics/pokemon/torterra/mega/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_TorterraMega[] = INCGFX_U16("graphics/pokemon/torterra/mega/shiny.pal", ".gbapal");
+const u8 gMonIcon_TorterraMega[] = INCGFX_U8("graphics/pokemon/torterra/mega/icon.png", ".4bpp.rlfast");
+#endif

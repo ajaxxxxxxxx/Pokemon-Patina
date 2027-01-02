@@ -381,6 +381,7 @@ enum __attribute__((packed)) Ability
     ABILITY_HARD_ROCKER,
     ABILITY_BLACK_METAL,
     ABILITY_MALINGER,
+    ABILITY_TECTONIC,
     ABILITIES_COUNT,
 };
 

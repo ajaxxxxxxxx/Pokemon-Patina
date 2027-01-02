@@ -2033,8 +2033,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     case EFFECT_ROAR:
         if (CountUsablePartyMons(battlerDef) == 0)
             ADJUST_SCORE(-10);
-        else if (aiData->abilities[battlerDef] == ABILITY_SUCTION_CUPS
-              || aiData->abilities[battlerDef] == ABILITY_HEAVY_METAL)
+        else if (AbilityAnchorsBattler(aiData->abilities[battlerDef]))
             ADJUST_SCORE(-10);
         else if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
             ADJUST_SCORE(-10);
@@ -5087,8 +5086,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         break;
     case EFFECT_ROAR:
         if ((IsSoundMove(move) && AI_SoundImmunityApplies(aiData, battlerAtk, battlerDef, move))
-          || aiData->abilities[battlerDef] == ABILITY_SUCTION_CUPS
-          || aiData->abilities[battlerDef] == ABILITY_HEAVY_METAL)
+          || AbilityAnchorsBattler(aiData->abilities[battlerDef]))
             break;
         else if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
             break;

@@ -3092,3 +3092,7 @@ static const u16 sSkeledirgeFormSpeciesIdTable[] = { SPECIES_SKELEDIRGE, SPECIES
 #if P_FAMILY_SLAKOTH && P_MEGA_EVOLUTIONS
 static const u16 sSlakingFormSpeciesIdTable[] = { SPECIES_SLAKING, SPECIES_SLAKING_MEGA, FORM_SPECIES_END };
 #endif
+
+#if P_FAMILY_TURTWIG && P_MEGA_EVOLUTIONS
+static const u16 sTorterraFormSpeciesIdTable[] = { SPECIES_TORTERRA, SPECIES_TORTERRA_MEGA, FORM_SPECIES_END };
+#endif
