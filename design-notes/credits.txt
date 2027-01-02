@@ -1304,3 +1304,7 @@ Mega Roserade via Team Aqua New Megas/iriv24/roserade. Front by Rachel T, back b
 Mega Empoleon by IridescentMirage via Team Aqua New Megas/iriv24. Emperor uses empoleon2 and Conqueror uses empoleon1, including shiny palettes. Party icons adapted from fronts. Empoleonite recolors Swampertite.
 
 Mega Infernape front, back and palettes by camioftargon via Team Aqua New Megas/iriv24/infernape. Party icon adapted from the front. Infernapite uses a recolored Swampertite icon.
+
+Mega Rillaboom
+Original design by Max S (https://www.youtube.com/@maxsraritygames). Spritework by Yogurcomics (https://www.fiverr.com/yogurcomics). Indexing, palette adjustments and shiny palette by SpiritsUndead. Front, back, icon and palettes from Team Aqua's asset repo. Patina normalized the back's embedded palette and padded both palettes to 16 entries. Rillaboomite recolors the Swampertite icon.
+https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/4c859ae0ce6acab0bcb213858c5d3414f2c10f89/Pokemon/New%20Megas/SpiritsUndead/rillaboom

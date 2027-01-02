@@ -2166,6 +2166,9 @@ static const u16 sRillaboomFormSpeciesIdTable[] = {
 #if P_GIGANTAMAX_FORMS
     SPECIES_RILLABOOM_GMAX,
 #endif
+#if P_MEGA_EVOLUTIONS
+    SPECIES_RILLABOOM_MEGA,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_GROOKEY

@@ -244,3 +244,11 @@ const u16 gMonPalette_InfernapeMega[] = INCGFX_U16("graphics/pokemon/infernape/m
 const u16 gMonShinyPalette_InfernapeMega[] = INCGFX_U16("graphics/pokemon/infernape/mega/shiny.pal", ".gbapal");
 const u8 gMonIcon_InfernapeMega[] = INCGFX_U8("graphics/pokemon/infernape/mega/icon.png", ".4bpp.rlfast");
 #endif
+
+#if P_FAMILY_GROOKEY && P_MEGA_EVOLUTIONS
+const u32 gMonFrontPic_RillaboomMega[] = INCGFX_U32("graphics/pokemon/rillaboom/mega/front.png", ".4bpp.smol");
+const u32 gMonBackPic_RillaboomMega[] = INCGFX_U32("graphics/pokemon/rillaboom/mega/back.png", ".4bpp.smol");
+const u16 gMonPalette_RillaboomMega[] = INCGFX_U16("graphics/pokemon/rillaboom/mega/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_RillaboomMega[] = INCGFX_U16("graphics/pokemon/rillaboom/mega/shiny.pal", ".gbapal");
+const u8 gMonIcon_RillaboomMega[] = INCGFX_U8("graphics/pokemon/rillaboom/mega/icon.png", ".4bpp.rlfast");
+#endif

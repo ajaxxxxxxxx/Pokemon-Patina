@@ -1,5 +1,6 @@
 #include "global.h"
 #include "test/battle.h"
+#include "pokemon.h"
 
 SINGLE_BATTLE_TEST("Hard Rocker matches Tough Claws for contact and leaves noncontact damage unchanged", s16 damage)
 {
@@ -59,5 +60,43 @@ SINGLE_BATTLE_TEST("Hard Rocker prevents direct sleep, Yawn and Rest")
     } THEN {
         EXPECT_EQ(player->hp, 100);
         EXPECT_EQ(player->status1 & STATUS1_SLEEP, 0);
+    }
+}
+
+SINGLE_BATTLE_TEST("Rillaboomite preserves each original ability slot through switching and battle-end reversion")
+{
+    enum Ability baseAbility;
+    PARAMETRIZE { baseAbility = ABILITY_OVERGROW; }
+    PARAMETRIZE { baseAbility = ABILITY_GRASSY_SURGE; }
+
+    GIVEN {
+        PLAYER(SPECIES_RILLABOOM) { Ability(baseAbility); Item(ITEM_RILLABOOMITE); }
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_MEGA); MOVE(opponent, MOVE_FAKE_OUT); }
+        TURN { SWITCH(player, 1); MOVE(opponent, MOVE_CELEBRATE); }
+        TURN { SWITCH(player, 0); MOVE(opponent, MOVE_CELEBRATE); }
+        TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_HYPNOSIS); }
+    } SCENE {
+        if (baseAbility == ABILITY_GRASSY_SURGE) {
+            ABILITY_POPUP(player, ABILITY_GRASSY_SURGE);
+        }
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, player);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FAKE_OUT, opponent);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
+        NONE_OF { ABILITY_POPUP(player, ABILITY_GRASSY_SURGE); }
+        ABILITY_POPUP(player, ABILITY_HARD_ROCKER);
+    } THEN {
+        struct Pokemon mon = gPlayerParty[0];
+        EXPECT_EQ(player->species, SPECIES_RILLABOOM_MEGA);
+        EXPECT_EQ(player->ability, ABILITY_HARD_ROCKER);
+        EXPECT_EQ(player->status1 & STATUS1_SLEEP, 0);
+        EXPECT_EQ(GetMonData(&mon, MON_DATA_SPECIES), SPECIES_RILLABOOM_MEGA);
+        EXPECT_EQ(GetMonAbility(&mon), ABILITY_HARD_ROCKER);
+        EXPECT_EQ(TryFormChange(&mon, FORM_CHANGE_END_BATTLE, B_TRAINER_PLAYER), TRUE);
+        EXPECT_EQ(GetMonData(&mon, MON_DATA_SPECIES), SPECIES_RILLABOOM);
+        EXPECT_EQ(GetMonAbility(&mon), baseAbility);
+        EXPECT_EQ(GetMonData(&mon, MON_DATA_HELD_ITEM), ITEM_RILLABOOMITE);
     }
 }
