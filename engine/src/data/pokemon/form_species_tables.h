@@ -3084,3 +3084,7 @@ static const u16 sEmpoleonFormSpeciesIdTable[] = {
 #if P_FAMILY_CHIMCHAR && P_MEGA_EVOLUTIONS
 static const u16 sInfernapeFormSpeciesIdTable[] = { SPECIES_INFERNAPE, SPECIES_INFERNAPE_MEGA, FORM_SPECIES_END };
 #endif
+
+#if P_FAMILY_FUECOCO && P_MEGA_EVOLUTIONS
+static const u16 sSkeledirgeFormSpeciesIdTable[] = { SPECIES_SKELEDIRGE, SPECIES_SKELEDIRGE_MEGA, FORM_SPECIES_END };
+#endif

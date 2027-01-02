@@ -243,6 +243,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 10,
     },
 
+    [ABILITY_BLACK_METAL] =
+    {
+        .name = _("Black Metal"),
+        .description = COMPOUND_STRING("Unaware. Songs bypass sound immunity."),
+        .aiRating = 8,
+        .breakable = TRUE,
+    },
+
     [ABILITY_HARD_ROCKER] =
     {
         .name = _("Hard Rocker"),

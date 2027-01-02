@@ -1431,6 +1431,11 @@ void BattleAI_DoAIProcessing_PredictedSwitchin(struct AiThinkingStruct *aiThink,
     }
 }
 
+static bool32 AI_SoundImmunityApplies(const struct AiLogicData *aiData, enum BattlerId attacker, enum BattlerId target, enum Move move)
+{
+    return HasSoundImmunity(aiData->abilities[target]) && !BypassesSoundImmunity(aiData->abilities[attacker], move);
+}
+
 // AI Score Functions
 // AI_FLAG_CHECK_BAD_MOVE - decreases move scores
 static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
@@ -1945,7 +1950,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         break;
     case EFFECT_STAT_CHANGE_HALF_HP:
     case EFFECT_BELLY_DRUM:
-        if (AI_IsAbilityOnSide(battlerDef, ABILITY_UNAWARE))
+        if (AI_HasUnawareOnSide(battlerDef))
             ADJUST_SCORE(-10);
         else if (GetHealthPercentage(battlerAtk) <= 60 && !IsConsideringZMove(battlerAtk, battlerDef, move))
             ADJUST_SCORE(-10);
@@ -2215,15 +2220,15 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         if (!isBattle1v1)
         {
             if (CountUsablePartyMons(battlerAtk) == 0
-              && !HasSoundImmunity(aiData->abilities[battlerAtk])
+              && !AI_SoundImmunityApplies(aiData, battlerAtk, battlerAtk, move)
               && CountUsablePartyMons(battlerDef) >= 1
-              && (!HasSoundImmunity(aiData->abilities[GetPartnerBattler(battlerAtk)]) || !IsBattlerAlive(GetPartnerBattler(battlerAtk))))
+              && (!AI_SoundImmunityApplies(aiData, battlerAtk, GetPartnerBattler(battlerAtk), move) || !IsBattlerAlive(GetPartnerBattler(battlerAtk))))
             {
                 ADJUST_SCORE(-10); //Don't wipe your team if you're going to lose
             }
-            else if ((!IsBattlerAlive(GetBattlerLeftFoe(battlerAtk)) || HasSoundImmunity(aiData->abilities[GetBattlerLeftFoe(battlerAtk)])
+            else if ((!IsBattlerAlive(GetBattlerLeftFoe(battlerAtk)) || AI_SoundImmunityApplies(aiData, battlerAtk, GetBattlerLeftFoe(battlerAtk), move)
               || gBattleMons[GetBattlerLeftFoe(battlerAtk)].volatiles.perishSong)
-              && (!IsBattlerAlive(GetBattlerRightFoe(battlerAtk)) || HasSoundImmunity(aiData->abilities[GetBattlerRightFoe(battlerAtk)])
+              && (!IsBattlerAlive(GetBattlerRightFoe(battlerAtk)) || AI_SoundImmunityApplies(aiData, battlerAtk, GetBattlerRightFoe(battlerAtk), move)
               || gBattleMons[GetBattlerRightFoe(battlerAtk)].volatiles.perishSong))
             {
                 ADJUST_SCORE(-10); //Both enemies are perish songed
@@ -2235,11 +2240,11 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         }
         else
         {
-            if (CountUsablePartyMons(battlerAtk) == 0 && !HasSoundImmunity(aiData->abilities[battlerAtk])
+            if (CountUsablePartyMons(battlerAtk) == 0 && !AI_SoundImmunityApplies(aiData, battlerAtk, battlerAtk, move)
               && CountUsablePartyMons(battlerDef) >= 1)
                 ADJUST_SCORE(-10);
 
-            if (gBattleMons[battlerDef].volatiles.perishSong || HasSoundImmunity(aiData->abilities[battlerDef]))
+            if (gBattleMons[battlerDef].volatiles.perishSong || AI_SoundImmunityApplies(aiData, battlerAtk, battlerDef, move))
                 ADJUST_SCORE(-10);
         }
         break;
@@ -2596,7 +2601,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             ADJUST_SCORE(-10);
         break;
     case EFFECT_HEAL_BELL:
-        if (!AnyPartyMemberStatused(battlerAtk, IsSoundMove(move)) || PartnerMoveEffectIs(GetPartnerBattler(battlerAtk), EFFECT_HEAL_BELL))
+        if (!AnyPartyMemberStatused(battlerAtk, IsSoundMove(move) && !BypassesSoundImmunity(aiData->abilities[battlerAtk], move)) || PartnerMoveEffectIs(GetPartnerBattler(battlerAtk), EFFECT_HEAL_BELL))
             ADJUST_SCORE(-10);
         break;
     case EFFECT_ENDURE:
@@ -3718,6 +3723,7 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     if (hasPartner && atkPartnerAbility == ABILITY_HYPE && !partnerProtecting
      && (move == MOVE_HOWL || moveTarget == TARGET_FOES_AND_ALLY)
      && IsSoundOrSoundType(move, moveType)
+     && !BypassesSoundImmunity(aiData->abilities[battlerAtk], move)
      && !DoesBattlerIgnoreAbilityChecks(battlerAtk, aiData->abilities[battlerAtk], move)
      && gBattleMons[battlerAtkPartner].volatiles.bonusCritStages < 3)
         ADJUST_SCORE(DECENT_EFFECT);
@@ -5080,7 +5086,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         score += AI_TryToClearStats(battlerAtk, battlerDef, moveTargetsBothOpponents);
         break;
     case EFFECT_ROAR:
-        if ((IsSoundMove(move) && HasSoundImmunity(aiData->abilities[battlerDef]))
+        if ((IsSoundMove(move) && AI_SoundImmunityApplies(aiData, battlerAtk, battlerDef, move))
           || aiData->abilities[battlerDef] == ABILITY_SUCTION_CUPS
           || aiData->abilities[battlerDef] == ABILITY_HEAVY_METAL)
             break;

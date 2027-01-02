@@ -112,6 +112,17 @@ bool32 IsPowderMoveBlocked(struct DamageContext *ctx);
 bool32 CanTargetBlockPranksterMove(struct DamageContext *ctx, s32 movePriority);
 bool32 CanPsychicTerrainProtectTarget(struct DamageContext *ctx, s32 movePriority);
 bool32 CanMoveBeBlockedByTarget(struct DamageContext *ctx, s32 movePriority);
+static inline bool32 HasUnawareEffect(enum Ability ability)
+{
+    return ability == ABILITY_UNAWARE || ability == ABILITY_BLACK_METAL;
+}
+
+// Only bypass Soundproof and Hype. Sound typing alone does not qualify.
+static inline bool32 BypassesSoundImmunity(enum Ability attacker, enum Move move)
+{
+    return attacker == ABILITY_BLACK_METAL && IsSoundMove(move);
+}
+
 static inline bool32 HasSoundImmunity(enum Ability ability)
 {
     return ability == ABILITY_SOUNDPROOF || ability == ABILITY_HYPE;

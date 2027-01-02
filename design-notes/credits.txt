@@ -1308,3 +1308,7 @@ Mega Infernape front, back and palettes by camioftargon via Team Aqua New Megas/
 Mega Rillaboom
 Original design by Max S (https://www.youtube.com/@maxsraritygames). Spritework by Yogurcomics (https://www.fiverr.com/yogurcomics). Indexing, palette adjustments and shiny palette by SpiritsUndead. Front, back, icon and palettes from Team Aqua's asset repo. Patina normalized the back's embedded palette and padded both palettes to 16 entries. Rillaboomite recolors the Swampertite icon.
 https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/4c859ae0ce6acab0bcb213858c5d3414f2c10f89/Pokemon/New%20Megas/SpiritsUndead/rillaboom
+
+Mega Skeledirge
+Design by PhatmonMonstr (https://www.reddit.com/r/pokemon/comments/1b8x4ht/mega_paldea_starters_mega_skeledirge_mega/). Spritework by Yogurcomics (https://www.fiverr.com/yogurcomics). Indexing, palette adjustments and shiny palette by SpiritsUndead. Front, back, party icon and palettes from Team Aqua's asset repo. Patina normalized the back's embedded palette. Skeledirgite uses a recolored Swampertite icon.
+https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/4c859ae0ce6acab0bcb213858c5d3414f2c10f89/Pokemon/New%20Megas/SpiritsUndead/skeledirge

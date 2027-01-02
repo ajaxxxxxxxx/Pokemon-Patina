@@ -252,3 +252,11 @@ const u16 gMonPalette_RillaboomMega[] = INCGFX_U16("graphics/pokemon/rillaboom/m
 const u16 gMonShinyPalette_RillaboomMega[] = INCGFX_U16("graphics/pokemon/rillaboom/mega/shiny.pal", ".gbapal");
 const u8 gMonIcon_RillaboomMega[] = INCGFX_U8("graphics/pokemon/rillaboom/mega/icon.png", ".4bpp.rlfast");
 #endif
+
+#if P_FAMILY_FUECOCO && P_MEGA_EVOLUTIONS
+const u32 gMonFrontPic_SkeledirgeMega[] = INCGFX_U32("graphics/pokemon/skeledirge/mega/front.png", ".4bpp.smol");
+const u32 gMonBackPic_SkeledirgeMega[] = INCGFX_U32("graphics/pokemon/skeledirge/mega/back.png", ".4bpp.smol");
+const u16 gMonPalette_SkeledirgeMega[] = INCGFX_U16("graphics/pokemon/skeledirge/mega/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_SkeledirgeMega[] = INCGFX_U16("graphics/pokemon/skeledirge/mega/shiny.pal", ".gbapal");
+const u8 gMonIcon_SkeledirgeMega[] = INCGFX_U8("graphics/pokemon/skeledirge/mega/icon.png", ".4bpp.rlfast");
+#endif

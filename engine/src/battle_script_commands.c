@@ -4972,10 +4972,11 @@ static void Cmd_healpartystatus(void)
     enum BattlerId partner = GetBattlerAtPosition(GetPartnerPosition(GetBattlerPosition(gBattlerAttacker)));
     struct Pokemon *party = GetBattlerParty(gBattlerAttacker);
     bool32 isSoundMove = IsSoundMove(gCurrentMove);
+    bool32 checkImmunity = isSoundMove && !BypassesSoundImmunity(GetBattlerAbility(gBattlerAttacker), gCurrentMove);
 
     if (GetConfig(B_HEAL_BELL_SOUNDPROOF) == GEN_5
      || GetConfig(B_HEAL_BELL_SOUNDPROOF) >= GEN_8
-     || !(isSoundMove && HasSoundImmunity(GetBattlerAbility(gBattlerAttacker))))
+     || !(checkImmunity && HasSoundImmunity(GetBattlerAbility(gBattlerAttacker))))
     {
         if (isSoundMove)
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_BELL;
@@ -4995,7 +4996,7 @@ static void Cmd_healpartystatus(void)
     if (IsBattlerAlive(partner))
     {
         if (GetConfig(B_HEAL_BELL_SOUNDPROOF) == GEN_5
-         || !(isSoundMove && HasSoundImmunity(GetBattlerAbility(partner))))
+         || !(checkImmunity && HasSoundImmunity(GetBattlerAbility(partner))))
         {
             gBattleMons[partner].status1 = 0;
             gBattleMons[partner].volatiles.nightmare = FALSE;
@@ -5042,7 +5043,7 @@ static void Cmd_healpartystatus(void)
                 #endif
             }
 
-            if (!(isSoundMove && HasSoundImmunity(ability)))
+            if (!(checkImmunity && HasSoundImmunity(ability)))
             {
                 toHeal |= (1 << i);
                 TryDeactivateSleepClause(gBattlerAttacker, i);
@@ -7582,7 +7583,8 @@ void BS_JumpIfBlockedBySoundproof(void)
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
     enum Ability ability = GetBattlerAbility(battler);
     // Heal Bell handles party members outside normal move failure checks.
-    if (IsSoundMove(gCurrentMove) && HasSoundImmunity(ability))
+    if (IsSoundMove(gCurrentMove) && HasSoundImmunity(ability)
+     && !BypassesSoundImmunity(GetBattlerAbility(gBattlerAttacker), gCurrentMove))
     {
         gLastUsedAbility = ability;
         gBattlescriptCurrInstr = cmd->jumpInstr;

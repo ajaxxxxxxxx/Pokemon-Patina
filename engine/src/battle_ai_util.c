@@ -1918,6 +1918,11 @@ bool32 AI_IsAbilityOnSide(enum BattlerId battlerId, enum Ability ability)
         return FALSE;
 }
 
+bool32 AI_HasUnawareOnSide(enum BattlerId battler)
+{
+    return AI_IsAbilityOnSide(battler, ABILITY_UNAWARE) || AI_IsAbilityOnSide(battler, ABILITY_BLACK_METAL);
+}
+
 // does NOT include ability suppression checks
 enum Ability AI_DecideKnownAbilityForTurn(enum BattlerId battlerId)
 {
@@ -2392,7 +2397,7 @@ bool32 ShouldTryOHKO(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
 bool32 ShouldRaiseAnyStat(enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
     // Don't increase stats if opposing battler has Unaware
-    if (AI_IsAbilityOnSide(battlerDef, ABILITY_UNAWARE))
+    if (AI_HasUnawareOnSide(battlerDef))
         return FALSE;
 
     // Don't increase stats if Yawn'd
@@ -6746,7 +6751,7 @@ static s32 LensThresholdScore(enum BattlerId user, enum BattlerId foe, enum Stat
     enum Move *moves = GetMovesArray(attacker);
     u32 best = 0, boostedBest = 0;
     u32 hp = gBattleMons[target].hp;
-    if (gAiLogicData->abilities[foe] == ABILITY_UNAWARE || hp == 0)
+    if (HasUnawareEffect(gAiLogicData->abilities[foe]) || hp == 0)
         return 0;
 
     for (u32 i = 0; i < MAX_MON_MOVES; i++)
@@ -6918,7 +6923,7 @@ s32 GetAllyStatChangeScore(enum BattlerId battlerAtk, enum BattlerId partner, en
     s32 tempScore = 0;
     enum BattlerId foe = GetBattlerLeftFoe(battlerAtk);
 
-    if (AI_IsAbilityOnSide(foe, ABILITY_UNAWARE) || AI_IsAbilityOnSide(foe, ABILITY_OPPORTUNIST))
+    if (AI_HasUnawareOnSide(foe) || AI_IsAbilityOnSide(foe, ABILITY_OPPORTUNIST))
         return tempScore;
 
     if (gBattleMons[partner].volatiles.yawn && CanBeSlept(partner, partner, gAiLogicData->abilities[partner], BLOCKED_BY_SLEEP_CLAUSE))

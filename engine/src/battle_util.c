@@ -2404,7 +2404,8 @@ bool32 CanAbilityAbsorbMove(struct DamageContext *ctx)
         break;
     case ABILITY_HYPE:
     case ABILITY_SOUNDPROOF:
-        if (IsSoundOrSoundType(ctx->move, ctx->moveType))
+        if (IsSoundOrSoundType(ctx->move, ctx->moveType)
+         && !BypassesSoundImmunity(ctx->abilities[ctx->battlerAtk], ctx->move))
         {
             battleScript = BattleScript_AbilityProtectedTarget;
             // Target failure runs once per affected target, before any strikes.
@@ -6848,7 +6849,7 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
     case EFFECT_PUNISHMENT:
         if (move == MOVE_DISSONANCE)
         {
-            if (ctx->abilities[battlerDef] != ABILITY_UNAWARE)
+            if (!HasUnawareEffect(ctx->abilities[battlerDef]))
                 basePower += CountBattlerStatIncreases(battlerDef, TRUE) * 20;
             break;
         }
@@ -7472,7 +7473,7 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     if (ctx->isCrit && atkStage < DEFAULT_STAT_STAGE)
         atkStage = DEFAULT_STAT_STAGE;
     // Pokémon with unaware ignore attack stat changes while taking damage
-    if (ctx->abilities[ctx->battlerDef] == ABILITY_UNAWARE)
+    if (HasUnawareEffect(ctx->abilities[ctx->battlerDef]))
         atkStage = DEFAULT_STAT_STAGE;
 
     atkStat *= gStatStageRatios[atkStage][0];
@@ -7766,7 +7767,7 @@ static u32 CalcDefenseForStat(struct DamageContext *ctx, bool32 physical, bool32
     if (ctx->isCrit && defStage > DEFAULT_STAT_STAGE)
         defStage = DEFAULT_STAT_STAGE;
     // Pokémon with unaware ignore defense stat changes while dealing damage
-    if (ctx->abilities[ctx->battlerAtk] == ABILITY_UNAWARE)
+    if (HasUnawareEffect(ctx->abilities[ctx->battlerAtk]))
         defStage = DEFAULT_STAT_STAGE;
     // certain moves also ignore stat changes
     if (MoveIgnoresDefenseEvasionStages(move)
@@ -11487,7 +11488,7 @@ struct AccuracyCalc GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     accStage = gBattleMons[battlerAtk].statStages[STAT_ACC];
     evasionStage = gBattleMons[battlerDef].statStages[STAT_EVASION];
 
-    if (cv->abilities[battlerAtk] == ABILITY_UNAWARE
+    if (HasUnawareEffect(cv->abilities[battlerAtk])
      || cv->abilities[battlerAtk] == ABILITY_X_RAY_VISION
      || cv->abilities[battlerAtk] == ABILITY_KEEN_EYE
      || cv->abilities[battlerAtk] == ABILITY_MINDS_EYE
@@ -11495,7 +11496,7 @@ struct AccuracyCalc GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
         evasionStage = DEFAULT_STAT_STAGE;
     if (MoveIgnoresDefenseEvasionStages(cv->move))
         evasionStage = DEFAULT_STAT_STAGE;
-    if (cv->abilities[battlerDef] == ABILITY_UNAWARE)
+    if (HasUnawareEffect(cv->abilities[battlerDef]))
         accStage = DEFAULT_STAT_STAGE;
 
     if (gBattleMons[battlerDef].volatiles.foresight || gBattleMons[battlerDef].volatiles.miracleEye)

@@ -610,3 +610,7 @@ Infernapite keeps Fire/Fighting. Stats 76/127/90/127/90/124 (634). Flurry of Blo
 
 ### Mega Rillaboom
 Rillaboomite. Grass/Sound, 100/150/135/65/95/85 (630). Shares the base learnset. Hard Rocker boosts contact moves by 30% using Tough Claws rules, prevents sleep and flinching, and leaves Intimidate effective. It clears sleep on ability activation and prevents Rest. Grassy Surge can set terrain before Mega Evolution. Hard Rocker does not refresh terrain on re-entry.
+
+### Mega Skeledirge
+Skeledirgite. Fire/Ghost, 104/80/155/125/100/66 (630). Shares the base learnset. Blaze and Unaware both become Black Metal until reversion.
+Black Metal retains Unaware and lets sound-flagged moves bypass Soundproof and Hype without awarding a critical-hit stage. Torch Song qualifies as a Fire move with the sound flag. Sound typing alone does not qualify. Flash Fire, Well-Baked Body, opposing Unaware, type immunities and Protect still apply.
