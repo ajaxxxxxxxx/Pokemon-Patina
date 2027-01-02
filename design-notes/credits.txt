@@ -1320,3 +1320,7 @@ https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/4c859ae0ce6acab0b
 Mega Torterra
 Front, back and normal palette credited to X via Team Aqua New Megas/iriv24/torterra. Patina adapted the party icon from the front and used Torterra's shiny palette. Torterrite uses a recolored Swampertite icon.
 https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/4c859ae0ce6acab0bcb213858c5d3414f2c10f89/Pokemon/New%20Megas/iriv24/torterra
+
+Mega Dusknoir
+Front, back and normal and shiny palettes credited to camioftargon in Team Aqua New Megas/iriv24/dusknoir. Patina aligned the back to the bottom edge and adapted the party icon from the front. Dusknoirite uses a recolored Swampertite icon.
+https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/4c859ae0ce6acab0bcb213858c5d3414f2c10f89/Pokemon/New%20Megas/iriv24/dusknoir

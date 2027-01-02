@@ -16527,6 +16527,24 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Torterrite,
     },
 
+    [ITEM_DUSKNOIRITE] =
+    {
+        .name = ITEM_NAME("Dusknoirite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "Lets Dusknoir\n"
+            "Mega Evolve\n"
+            "in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_Swampertite,
+        .iconPalette = gItemIconPalette_Dusknoirite,
+    },
+
     [ITEM_TROPIUSITE] =
     {
         .name = ITEM_NAME("Tropiusite"),

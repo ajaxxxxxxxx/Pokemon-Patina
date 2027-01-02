@@ -243,6 +243,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 10,
     },
 
+    [ABILITY_DARK_ARTS] =
+    {
+        .name = _("Dark Arts"),
+        .description = COMPOUND_STRING("Magic status moves go first."),
+        .aiRating = 8,
+    },
+
     [ABILITY_TECTONIC] =
     {
         .name = _("Tectonic"),

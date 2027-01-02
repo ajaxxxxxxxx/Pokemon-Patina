@@ -4477,6 +4477,12 @@ s32 GetBattleMovePriority(enum BattlerId battler, enum Ability ability, enum Mov
     {
         priority = -8;
     }
+    else if (ability == ABILITY_DARK_ARTS && priority < 1
+          && GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS && GetMoveType(move) == TYPE_MAGIC)
+    {
+        // Trick Room starts at -7. Keep higher priorities and Quash intact.
+        priority = 1;
+    }
     else if (ability == ABILITY_GALE_WINGS
           && (GetConfig(B_GALE_WINGS) < GEN_7 || IsBattlerAtMaxHp(battler))
           && GetMoveType(move) == TYPE_FLYING)

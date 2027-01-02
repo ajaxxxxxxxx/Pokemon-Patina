@@ -31,9 +31,9 @@ The uploaded pack did not supply a matching battle replacement for every regiona
 
 ## Mega Evolution shortlist
 
-Mega Torterra, Slaking, Skeledirge, Rillaboom, Infernape, Empoleon (both stances), Roserade, Luxray, Tropius, Milotic, Nidoking and crowned Nidoqueen V2 are implemented.
+Mega Dusknoir, Torterra, Slaking, Skeledirge, Rillaboom, Infernape, Empoleon (both stances), Roserade, Luxray, Tropius, Milotic, Nidoking and crowned Nidoqueen V2 are implemented.
 
-Dusknoir remains under consideration separately. Evaluate its offensive role under Trick Room against Eviolite Dusclops as a defensive setter before deciding whether to spend a Mega slot on it.
+Mega Dusknoir uses the iriv24 set credited to camioftargon. Dark Arts gives it priority field control while Eviolite Dusclops retains higher raw bulk.
 
 ## Other folders
 

@@ -622,3 +622,11 @@ Malinger halves current Speed during any nonvolatile status. With Patina's paral
 ### Mega Torterra
 Torterrite. Grass/Ground, 95/140/145/80/102/63 (625). Shares the base learnset. Both Overgrow and Shell Armor become Tectonic. Mega Torterra weighs 480 kg before ability modifiers.
 Tectonic combines Shell Armor and Patina's Heavy Metal. It prevents critical hits and forced switching (including Red Card), doubles weight to 960 kg and reduces incoming Sound-type damage by 25%. The resolved type determines the reduction. A sound flag alone does not qualify. Heavy Slam reaches 120 power against targets weighing up to 192 kg before other weight modifiers. Voluntary switches, stat resets and ordinary Mold Breaker rules still apply.
+
+### Mega Dusknoir
+
+Dusknoirite. Ghost/Magic, 45/140/160/75/160/45 (625). Pressure and Frisk both become Dark Arts. Switching preserves the Mega form and reversion restores the original ability slot.
+
+Dark Arts gives Magic-type status moves a minimum priority of +1, including Trick Room (normally −7). Magic Coat keeps +4. Quash still overrides priority. Damaging moves and spell flags alone do not qualify. The Magic typing separately enables enhanced spells such as Will-O-Wisp and Confuse Ray. Ghost Curse still takes precedence. Crystal hits for 4×.
+
+Both forms share Dusknoir's learnset. Level 1 adds Reflect, Light Screen, Safeguard, Lucky Chant, Magic Coat, Guard Split and Power Split. Later additions are Hex Strike (24), Trick Room (36), Wonder Room (40), Magic Room (46), Charm Strike (49), Magic Terrain (55) and Arcane Impact (66). Field control still costs an action and a moveslot.

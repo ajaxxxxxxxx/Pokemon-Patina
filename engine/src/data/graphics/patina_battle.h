@@ -276,3 +276,11 @@ const u16 gMonPalette_TorterraMega[] = INCGFX_U16("graphics/pokemon/torterra/meg
 const u16 gMonShinyPalette_TorterraMega[] = INCGFX_U16("graphics/pokemon/torterra/mega/shiny.pal", ".gbapal");
 const u8 gMonIcon_TorterraMega[] = INCGFX_U8("graphics/pokemon/torterra/mega/icon.png", ".4bpp.rlfast");
 #endif
+
+#if P_FAMILY_DUSKULL && P_GEN_4_CROSS_EVOS && P_MEGA_EVOLUTIONS
+const u32 gMonFrontPic_DusknoirMega[] = INCGFX_U32("graphics/pokemon/dusknoir/mega/front.png", ".4bpp.smol");
+const u32 gMonBackPic_DusknoirMega[] = INCGFX_U32("graphics/pokemon/dusknoir/mega/back.png", ".4bpp.smol");
+const u16 gMonPalette_DusknoirMega[] = INCGFX_U16("graphics/pokemon/dusknoir/mega/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_DusknoirMega[] = INCGFX_U16("graphics/pokemon/dusknoir/mega/shiny.pal", ".gbapal");
+const u8 gMonIcon_DusknoirMega[] = INCGFX_U8("graphics/pokemon/dusknoir/mega/icon.png", ".4bpp.rlfast");
+#endif
