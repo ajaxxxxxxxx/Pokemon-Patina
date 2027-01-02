@@ -243,6 +243,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 10,
     },
 
+    [ABILITY_HARD_ROCKER] =
+    {
+        .name = _("Hard Rocker"),
+        .description = COMPOUND_STRING("Boosts contact. No sleep or flinch."),
+        .aiRating = 9,
+        .breakable = TRUE,
+    },
+
     [ABILITY_FLURRY_OF_BLOWS] =
     {
         .name = _("Flurry of Blows"),

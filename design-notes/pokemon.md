@@ -607,3 +607,6 @@ Imperial Guard (Steel, +3, 10 PP) uses Protect's failure counter and adds Wide G
 
 ### Mega Infernape
 Infernapite keeps Fire/Fighting. Stats 76/127/90/127/90/124 (634). Flurry of Blows follows Parental Bond exactly, including the configured second-hit multiplier, eligibility and effect timing. Infernape learns Rage Fist at 49. Power-Up Punch remains an egg move. No Wicked Blow.
+
+### Mega Rillaboom (approved, form integration pending)
+Grass/Sound, 100/150/135/65/95/85 (630). Keep the base learnset. Hard Rocker boosts contact moves by 30% using Tough Claws rules, prevents sleep and flinching, and leaves Intimidate effective. It clears sleep on ability activation and prevents Rest. Grassy Surge can set terrain before Mega Evolution. Hard Rocker does not refresh terrain on re-entry.

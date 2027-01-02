@@ -169,13 +169,14 @@ static void HandleSetEffectConfusion(struct BattleCalcValues *cv, struct SetEffe
 
 static void HandleSetEffectFlinch(struct BattleCalcValues *cv, struct SetEffect *se)
 {
-    if (cv->abilities[se->effectBattler] == ABILITY_INNER_FOCUS)
+    enum Ability ability = cv->abilities[se->effectBattler];
+    if (ability == ABILITY_INNER_FOCUS || ability == ABILITY_HARD_ROCKER)
     {
         if (se->primary || se->certain)
         {
-            gLastUsedAbility = ABILITY_INNER_FOCUS;
+            gLastUsedAbility = ability;
             gBattlerAbility = se->effectBattler;
-            RecordAbilityBattle(se->effectBattler, ABILITY_INNER_FOCUS);
+            RecordAbilityBattle(se->effectBattler, ability);
             gBattlescriptCurrInstr = se->script;
         }
         else

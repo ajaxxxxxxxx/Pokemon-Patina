@@ -973,6 +973,7 @@ static bool32 HandleEndTurnYawn(struct BattleCalcValues *cv, enum BattlerId batt
         if (!gBattleMons[battler].volatiles.yawn
          && !(gBattleMons[battler].status1 & STATUS1_ANY)
          && ability != ABILITY_VITAL_SPIRIT
+         && ability != ABILITY_HARD_ROCKER
          && ability != ABILITY_INSOMNIA
          && !UproarWakeUpCheck(battler)
          && !IsLeafGuardProtected(battler, ability))

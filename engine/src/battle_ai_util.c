@@ -4019,7 +4019,7 @@ bool32 AI_CanBeInfatuated(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
 bool32 ShouldTryToFlinch(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability atkAbility, enum Ability defAbility, enum Move move)
 {
     enum Move predictedMove = GetPredictedMove(battlerAtk, battlerDef, gAiLogicData);
-    if (((!IsMoldBreakerTypeAbility(battlerAtk, gAiLogicData->abilities[battlerAtk], move) && ((defAbility == ABILITY_SHIELD_DUST || defAbility == ABILITY_SHEER_WILL) || defAbility == ABILITY_INNER_FOCUS))
+    if (((!IsMoldBreakerTypeAbility(battlerAtk, gAiLogicData->abilities[battlerAtk], move) && ((defAbility == ABILITY_SHIELD_DUST || defAbility == ABILITY_SHEER_WILL) || defAbility == ABILITY_INNER_FOCUS || defAbility == ABILITY_HARD_ROCKER))
       || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_COVERT_CLOAK
       || DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
       || AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY))) // Opponent goes first
@@ -4093,7 +4093,7 @@ bool32 IsFlinchGuaranteed(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
             if (gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_COVERT_CLOAK
             || DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
             || (!IsMoldBreakerTypeAbility(battlerAtk, gAiLogicData->abilities[battlerAtk], move)
-            && ((gAiLogicData->abilities[battlerDef] == ABILITY_SHIELD_DUST || gAiLogicData->abilities[battlerDef] == ABILITY_SHEER_WILL) || gAiLogicData->abilities[battlerDef] == ABILITY_INNER_FOCUS)))
+            && ((gAiLogicData->abilities[battlerDef] == ABILITY_SHIELD_DUST || gAiLogicData->abilities[battlerDef] == ABILITY_SHEER_WILL) || gAiLogicData->abilities[battlerDef] == ABILITY_INNER_FOCUS || gAiLogicData->abilities[battlerDef] == ABILITY_HARD_ROCKER)))
                 return FALSE;
             else
                 return TRUE;
@@ -6411,6 +6411,7 @@ enum AIScore BattlerBenefitsFromAbilityScore(enum BattlerId battler, enum Abilit
     // Also used to Worry Seed WORRY_SEED
     case ABILITY_INSOMNIA:
     case ABILITY_VITAL_SPIRIT:
+    case ABILITY_HARD_ROCKER:
         if (HasMoveWithEffect(battler, EFFECT_REST))
             return WORST_EFFECT;
         break;
